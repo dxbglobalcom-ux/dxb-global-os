@@ -1,0 +1,37 @@
+== per schema: schema | owner | tables | part | views | matviews | foreign | seqs | fn invoker | fn definer | fn trigger | fn evtrig | fn pseudo-arg | procs | aggs | ext-member fns | types(non-array, non-rowtype) | rel owners | fn owners
+  _realtime | postgres | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | supabase_admin | ∅
+  auth | supabase_admin | 23 | 0 | 0 | 0 | 0 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | supabase_auth_admin | supabase_auth_admin
+  dxb_internal | postgres | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | postgres | ∅
+  extensions | postgres | 0 | 0 | 2 | 0 | 0 | 0 | 55 | 0 | 0 | 6 | 0 | 0 | 0 | 49 | 0 | supabase_admin | supabase_admin
+  graphql | supabase_admin | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ∅ | ∅
+  graphql_public | supabase_admin | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ∅ | supabase_admin
+  net | supabase_admin | 2 | 0 | 0 | 0 | 0 | 1 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 12 | 2 | supabase_admin | supabase_admin
+  pgboss | postgres | 10 | 2 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | postgres | postgres
+  pgbouncer | pgbouncer | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ∅ | supabase_admin
+  public | pg_database_owner | 62 | 0 | 34 | 0 | 0 | 14 | 140 | 90 | 31 | 0 | 13 | 0 | 4 | 118 | 3 | postgres | postgres,supabase_admin
+  realtime | supabase_admin | 7 | 1 | 0 | 0 | 0 | 1 | 15 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | supabase_admin,supabase_realtime_admin | supabase_admin,supabase_realtime_admin
+  storage | supabase_admin | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ∅ | ∅
+  supabase_functions | supabase_admin | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | supabase_functions_admin | supabase_functions_admin
+  supabase_migrations | postgres | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | postgres | ∅
+  vault | supabase_admin | 1 | 0 | 1 | 0 | 0 | 0 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | supabase_admin | supabase_admin
+== totals: relations(r,p,v,m,f) | sequences | functions(all prokind) | of which aggregates | indexes(not counted)
+  153 | 18 | 333 | 4 | 271
+== extensions per schema of their members: ext | schema | member fns
+  pg_stat_statements | extensions | 3
+  pgcrypto | extensions | 36
+  uuid-ossp | extensions | 10
+  pg_net | net | 12
+  plpgsql | pg_catalog | 3
+  vector | public | 118
+  supabase_vault | vault | 5
+== public functions by owner and ext-membership: owner | ext member | definer | count
+  postgres | f | f | 26
+  postgres | f | t | 90
+  supabase_admin | t | f | 118
+== public relation kinds by owner
+  postgres | S | 14
+  postgres | i | 124
+  postgres | r | 62
+  postgres | v | 34
+== ledger of the old chain: rows in supabase_migrations.schema_migrations
+  188

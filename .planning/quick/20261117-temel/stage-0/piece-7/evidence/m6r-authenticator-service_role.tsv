@@ -1,0 +1,7 @@
+select	os_chain.ledger	denied	42501	schema	permission denied for schema os_chain
+insert	os_chain.ledger	denied	42501	schema	permission denied for schema os_chain
+update	os_chain.ledger	denied	42501	schema	permission denied for schema os_chain
+delete	os_chain.ledger	denied	42501	schema	permission denied for schema os_chain
+truncate	os_chain.ledger	denied	42501	schema	permission denied for schema os_chain
+create	os.probe	denied	42501	schema	permission denied for schema os
+create	os_chain.probe	denied	42501	schema	permission denied for schema os_chain

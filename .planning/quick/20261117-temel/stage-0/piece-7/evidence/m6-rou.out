@@ -1,0 +1,10 @@
+== who
+  supabase_read_only_user | on
+== read-write then insert into the ledger (rolled back)
+  ERROR 42501 permission denied for table ledger
+== read-write then create in os (rolled back)
+  ERROR 42501 permission denied for schema os
+== read-write then update ledger
+  ERROR 42501 permission denied for table ledger
+== real read of the ledger: rows
+  3

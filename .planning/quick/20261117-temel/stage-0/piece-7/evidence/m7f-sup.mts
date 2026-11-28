@@ -1,0 +1,14 @@
+import { createRequire } from "node:module";
+const req = createRequire("/home/dxb/DxB Global OS/foundation/bench/");
+const { Client } = req("pg");
+const { urlFor } = await import("./q.mts");
+const u = new URL(urlFor("login:os_engine")); u.pathname = "/_supabase";
+const c = new Client({ connectionString: u.toString() }); await c.connect();
+const q = async (s: string) => { try { return (await c.query(s)).rows; } catch (e: any) { return `${e.code} ${e.message}`; } };
+console.log("schemas (name, owner, USAGE, CREATE):", JSON.stringify(await q("select nspname, pg_get_userbyid(nspowner) o, has_schema_privilege(oid,'USAGE') u, has_schema_privilege(oid,'CREATE') c from pg_namespace where nspname !~ '^pg_' and nspname<>'information_schema' order by 1")));
+console.log("relations per schema, of which SELECT-able:", JSON.stringify(await q("select n.nspname, count(*) n, count(*) filter (where has_table_privilege(c.oid,'SELECT') and has_schema_privilege(n.oid,'USAGE')) sel from pg_class c join pg_namespace n on n.oid=c.relnamespace where c.relkind in ('r','p','v','m') and n.nspname !~ '^pg_' and n.nspname<>'information_schema' group by 1 order by 1")));
+console.log("functions EXECUTE-able with schema USAGE:", JSON.stringify(await q("select n.nspname, count(*) filter (where has_function_privilege(p.oid,'EXECUTE') and has_schema_privilege(n.oid,'USAGE')) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname !~ '^pg_' and n.nspname<>'information_schema' group by 1")));
+console.log("create in public:", JSON.stringify(await q("begin; create table public.t7(i int); rollback;")));
+await c.query("rollback").catch(()=>0);
+console.log("temp table:", JSON.stringify(await q("begin; create temp table t7(i int); rollback;")));
+await c.end();

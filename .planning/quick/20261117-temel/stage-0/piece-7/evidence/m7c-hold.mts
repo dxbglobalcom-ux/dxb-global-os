@@ -1,0 +1,11 @@
+import { createRequire } from "node:module";
+const req = createRequire("/home/dxb/DxB Global OS/foundation/bench/");
+const { Client } = req("pg");
+const { urlFor } = await import("./q.mts");
+const [who, via, secs] = process.argv.slice(2);
+const c = new Client({ connectionString: urlFor(who) }); await c.connect();
+if (via !== "-") await c.query(`set role ${via}`);
+const r = await c.query("select current_user, pg_try_advisory_lock(8030867441089341806::bigint) g");
+console.log(`HOLDER ${r.rows[0].current_user} granted=${r.rows[0].g}`);
+await new Promise((res) => setTimeout(res, Number(secs) * 1000));
+await c.end(); console.log("HOLDER released");

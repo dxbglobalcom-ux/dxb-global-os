@@ -1,0 +1,14 @@
+#### holder: login:os_reader -
+HOLDER os_reader granted=true
+CHAIN_REFUSED busy
+chain exit=2 secs=.381623417
+HOLDER released
+#### holder: pw:authenticator anon
+HOLDER anon granted=true
+CHAIN_REFUSED busy
+chain exit=2 secs=.368685708
+HOLDER released
+#### released; chain once more
+[chain] reference: 0 files
+CHAIN_GREEN applied=0 standing=2 functions=0 reference=0
+exit=0

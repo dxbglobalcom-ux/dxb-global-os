@@ -1,0 +1,122 @@
+== roles: name login super createrole createdb bypassrls repl inherit connlimit validuntil hasconfig
+  anon | f | f | f | f | f | f | t | -1 | f | 1
+  authenticated | f | f | f | f | f | f | t | -1 | f | 1
+  authenticator | t | f | f | f | f | f | f | -1 | f | 1
+  dashboard_user | f | f | t | t | f | t | t | -1 | f | 0
+  os_engine | t | f | f | f | f | f | f | -1 | f | 0
+  os_executor | t | f | f | f | f | f | f | -1 | f | 0
+  os_intake | t | f | f | f | f | f | f | -1 | f | 0
+  os_owner | f | f | f | f | f | f | f | -1 | f | 0
+  os_reader | t | f | f | f | f | f | f | -1 | f | 0
+  pg_checkpoint | f | f | f | f | f | f | t | -1 | f | 0
+  pg_create_subscription | f | f | f | f | f | f | t | -1 | f | 0
+  pg_database_owner | f | f | f | f | f | f | t | -1 | f | 0
+  pg_execute_server_program | f | f | f | f | f | f | t | -1 | f | 0
+  pg_maintain | f | f | f | f | f | f | t | -1 | f | 0
+  pg_monitor | f | f | f | f | f | f | t | -1 | f | 0
+  pg_read_all_data | f | f | f | f | f | f | t | -1 | f | 0
+  pg_read_all_settings | f | f | f | f | f | f | t | -1 | f | 0
+  pg_read_all_stats | f | f | f | f | f | f | t | -1 | f | 0
+  pg_read_server_files | f | f | f | f | f | f | t | -1 | f | 0
+  pg_signal_backend | f | f | f | f | f | f | t | -1 | f | 0
+  pg_stat_scan_tables | f | f | f | f | f | f | t | -1 | f | 0
+  pg_use_reserved_connections | f | f | f | f | f | f | t | -1 | f | 0
+  pg_write_all_data | f | f | f | f | f | f | t | -1 | f | 0
+  pg_write_server_files | f | f | f | f | f | f | t | -1 | f | 0
+  pgbouncer | t | f | f | f | f | f | t | -1 | f | 0
+  postgres | t | f | t | t | t | t | t | -1 | f | 1
+  service_role | f | f | f | f | t | f | t | -1 | f | 0
+  supabase_admin | t | t | t | t | t | t | t | -1 | f | 1
+  supabase_auth_admin | t | f | t | f | f | f | f | -1 | f | 1
+  supabase_etl_admin | t | f | f | f | t | t | t | -1 | f | 0
+  supabase_functions_admin | t | f | t | f | f | f | f | -1 | f | 1
+  supabase_privileged_role | f | f | f | f | f | f | t | -1 | f | 0
+  supabase_read_only_user | t | f | f | f | t | f | t | -1 | f | 1
+  supabase_realtime_admin | f | f | f | f | f | f | f | -1 | f | 0
+  supabase_replication_admin | t | f | f | f | f | t | t | -1 | f | 0
+  supabase_storage_admin | t | f | t | f | f | f | f | -1 | f | 1
+== auth_members: member | role | admin | inherit | set | grantor
+  authenticator | anon | f | f | t | supabase_admin
+  postgres | anon | t | t | t | supabase_admin
+  authenticator | authenticated | f | f | t | supabase_admin
+  postgres | authenticated | t | t | t | supabase_admin
+  postgres | authenticator | t | t | t | supabase_admin
+  supabase_storage_admin | authenticator | f | f | t | supabase_admin
+  postgres | os_engine | t | f | f | supabase_admin
+  postgres | os_executor | t | f | f | supabase_admin
+  postgres | os_intake | t | f | f | supabase_admin
+  postgres | os_owner | f | f | t | postgres
+  postgres | os_owner | t | f | f | supabase_admin
+  postgres | os_reader | t | f | f | supabase_admin
+  postgres | pg_create_subscription | t | t | t | supabase_admin
+  postgres | pg_monitor | t | t | t | supabase_admin
+  supabase_etl_admin | pg_monitor | f | t | t | supabase_admin
+  supabase_read_only_user | pg_monitor | f | t | t | supabase_admin
+  postgres | pg_read_all_data | t | t | t | supabase_admin
+  supabase_etl_admin | pg_read_all_data | f | t | t | supabase_admin
+  supabase_read_only_user | pg_read_all_data | f | t | t | supabase_admin
+  pg_monitor | pg_read_all_settings | f | t | t | supabase_admin
+  pg_monitor | pg_read_all_stats | f | t | t | supabase_admin
+  postgres | pg_signal_backend | t | t | t | supabase_admin
+  pg_monitor | pg_stat_scan_tables | f | t | t | supabase_admin
+  authenticator | service_role | f | f | t | supabase_admin
+  postgres | service_role | t | t | t | supabase_admin
+  postgres | supabase_functions_admin | f | t | t | supabase_admin
+  postgres | supabase_privileged_role | f | t | t | supabase_admin
+  supabase_etl_admin | supabase_privileged_role | f | t | t | supabase_admin
+  postgres | supabase_realtime_admin | f | t | t | supabase_admin
+== predefined: role | direct and indirect members (MEMBER)
+  pg_checkpoint | supabase_admin
+  pg_create_subscription | postgres,supabase_admin
+  pg_database_owner | postgres,supabase_admin
+  pg_execute_server_program | supabase_admin
+  pg_maintain | supabase_admin
+  pg_monitor | postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_all_data | postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_all_settings | pg_monitor,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_all_stats | pg_monitor,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_server_files | supabase_admin
+  pg_signal_backend | postgres,supabase_admin
+  pg_stat_scan_tables | pg_monitor,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_use_reserved_connections | supabase_admin
+  pg_write_all_data | supabase_admin
+  pg_write_server_files | supabase_admin
+== predefined: role | members with privileges (USAGE = inherit chain)
+  pg_checkpoint | supabase_admin
+  pg_create_subscription | postgres,supabase_admin
+  pg_database_owner | postgres,supabase_admin
+  pg_execute_server_program | supabase_admin
+  pg_maintain | supabase_admin
+  pg_monitor | postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_all_data | postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_all_settings | pg_monitor,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_all_stats | pg_monitor,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_read_server_files | supabase_admin
+  pg_signal_backend | postgres,supabase_admin
+  pg_stat_scan_tables | pg_monitor,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user
+  pg_use_reserved_connections | supabase_admin
+  pg_write_all_data | supabase_admin
+  pg_write_server_files | supabase_admin
+== db_role_setting: role | db | settings (masked)
+  anon | (all) | {statement_timeout=<…>}
+  authenticated | (all) | {statement_timeout=<…>}
+  postgres | (all) | {search_path=<…>}
+  supabase_admin | (all) | {search_path=<…>,log_statement=<…>}
+  supabase_auth_admin | (all) | {search_path=<…>,idle_in_transaction_session_timeout=<…>,log_statement=<…>}
+  supabase_storage_admin | (all) | {search_path=<…>,log_statement=<…>}
+  supabase_read_only_user | (all) | {default_transaction_read_only=<…>}
+  (all) | postgres | {app.settings.jwt_secret=<…>,app.settings.jwt_exp=<…>}
+  supabase_functions_admin | (all) | {search_path=<…>}
+  authenticator | (all) | {session_preload_libraries=<…>,statement_timeout=<…>,lock_timeout=<…>,pgrst.db_aggregates_enabled=<…>}
+== sessions
+  authenticator | PostgREST 14.14 | client backend | 1
+  postgres |  | client backend | 1
+  supabase_admin |  | logical replication launcher | 1
+  supabase_admin | cluster_node_realtime@127.0.0.1 | client backend | 2
+  supabase_admin | pg_cron scheduler | pg_cron launcher | 1
+  supabase_admin | pg_net 0.20.3 | pg_net 0.20.3 worker | 1
+  supabase_admin | supabase_mt_realtime | client backend | 5
+  ∅ |  | autovacuum launcher | 1
+  ∅ |  | background writer | 1
+  ∅ |  | checkpointer | 1
+  ∅ |  | walwriter | 1

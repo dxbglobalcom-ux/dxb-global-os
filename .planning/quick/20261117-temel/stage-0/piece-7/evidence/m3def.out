@@ -1,0 +1,24 @@
+== the 22 PUBLIC-executable definers in public: fn | returns | proconfig | prosrc (first 160)
+  fn_org_actor() | text | {search_path=public} |  DECLARE v_role text := nullif(current_setting('role', true), 'none'); BEGIN v_role := coalesce(v_role, session_user::text); RETURN CASE WHEN v_role IN ('authen
+  fn_setting_numeric(text,numeric) | numeric | {search_path=public} |  DECLARE v numeric; BEGIN BEGIN v := (resolve_setting(p_key))::text::numeric; EXCEPTION WHEN others THEN v := NULL; END; RETURN COALESCE(v, p_default); END 
+== of the 22: return trigger
+  20
+== the 23 old invoker functions (public, owner postgres, not extension members) PUBLIC may execute: list
+  reap_expired_leases(), guard_approval_transition(), enqueue_outbox_on_approve(), claim_next_task(text,text[],integer), enforce_model_fallback_acyclic(), enforce_task_dependency_acyclic(), enforce_persona_id_passed(), enforce_persona_gate_on_activation(), fn_org_manager_cycle_guard(), fn_routing_slots(), fn_routing_mechanical_slots(), fn_risk_rank(text), fn_default_company_id(), guard_locked_approval_rule(), fn_is_money_out(text,text), fn_tier_rank(text), fn_effective_tier(text,uuid), fn_chat_touch_session(), fn_revenue_capital_limit(), fn_plan_step_contract(), fn_halal_screen_hit(text), fn_gate_challengers_check(), fn_default_brain()
+== old invoker functions owned by postgres NOT executable by PUBLIC
+  3
+== public: extension (vector) functions executable by PUBLIC
+  118
+== net functions: name | definer | PUBLIC execute
+  net.check_worker_is_up() | f | t
+  net._await_response(bigint) | f | t
+  net._urlencode_string(character varying) | f | t
+  net._encode_url_with_params_array(text,text[]) | f | t
+  net.worker_restart() | f | t
+  net.wait_until_running() | f | t
+  net.wake() | f | t
+  net.http_get(text,jsonb,jsonb,integer) | t | f
+  net.http_post(text,jsonb,jsonb,jsonb,integer) | t | f
+  net.http_delete(text,jsonb,jsonb,integer,jsonb) | f | t
+  net._http_collect_response(bigint,boolean) | f | t
+  net.http_collect_response(bigint,boolean) | f | t

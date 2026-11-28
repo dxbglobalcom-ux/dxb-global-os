@@ -1,0 +1,24 @@
+M1:
+  roles=36
+M1-login:
+      8 LOGIN_OK       7 REFUSED 
+M2:
+  153 | 18 | 333 | 4 | 271
+M3:
+  3175 | 2070
+M4:
+63
+M4b:
+107
+M5cat:
+10
+M5:
+AS os_engine: targets=35 {"set role 42501":35,"set session authorization 42501":35}
+AS os_reader: targets=35 {"set role 42501":35,"set session authorization 42501":35}
+AS authenticator -> anon: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+M6:
+AS os_engine scope=old: permitted 'select current_user' ok; rels=153 seqs=18 fns=333 attempts=727 non42501=15 catalogue-mismatch=0 ms=172
+AS os_executor scope=old: permitted 'select current_user' ok; rels=153 seqs=18 fns=333 attempts=727 non42501=15 catalogue-mismatch=0 ms=167
+AS os_intake scope=old: permitted 'select current_user' ok; rels=153 seqs=18 fns=333 attempts=727 non42501=15 catalogue-mismatch=0 ms=174
+AS os_reader scope=old: permitted 'select current_user' ok; rels=153 seqs=18 fns=333 attempts=727 non42501=15 catalogue-mismatch=0 ms=170
+AS authenticator -> anon scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=16

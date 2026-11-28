@@ -1,0 +1,10 @@
+== old relations an os login may SELECT (schema USAGE too): rel | rls | forced | policies
+  net.http_request_queue | f | f | 0
+  net._http_response | f | f | 0
+== os/os_chain tables: rel | rls | forced
+  os_chain.ledger | f | f
+== bypassrls roles
+  postgres,service_role,supabase_admin,supabase_etl_admin,supabase_read_only_user
+== old tables with RLS on, count; and rows an os login could read under PUBLIC policies if it held SELECT (policies TO public)
+  79 | 116
+  0

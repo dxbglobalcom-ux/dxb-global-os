@@ -1,0 +1,138 @@
+## as os_engine
+== search_path
+  (ALTER )
+== statement_timeout
+  (ALTER )
+== row_security
+  (ALTER )
+== session_authorization
+  (ALTER )
+== role
+  (ALTER )
+== in database
+  (ALTER )
+== another login's setting
+  ERROR 42501 permission denied to alter role
+== all roles (not the crash form: as a login)
+  ERROR  Connection terminated unexpectedly
+## new os_engine connection
+/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:305
+        : new messages_1.DatabaseError(messageValue, LATEINIT_LENGTH, name);
+          ^
+
+error: the database system is in recovery mode
+    at parseErrorMessage (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:305:11)
+    at Parser.handlePacket (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:143:27)
+    at Parser.parse (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:37:38)
+    at Socket.<anonymous> (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/index.js:12:42)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23) {
+  length: 110,
+  severity: 'FATAL',
+  code: '57P03',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'backend_startup.c',
+  line: '297',
+  routine: 'BackendInitialize'
+}
+
+Node.js v22.23.3
+## installer
+/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:305
+        : new messages_1.DatabaseError(messageValue, LATEINIT_LENGTH, name);
+          ^
+
+error: the database system is in recovery mode
+    at parseErrorMessage (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:305:11)
+    at Parser.handlePacket (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:143:27)
+    at Parser.parse (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:37:38)
+    at Socket.<anonymous> (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/index.js:12:42)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23) {
+  length: 110,
+  severity: 'FATAL',
+  code: '57P03',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'backend_startup.c',
+  line: '297',
+  routine: 'BackendInitialize'
+}
+
+Node.js v22.23.3
+## new os_engine connection after reset
+/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:305
+        : new messages_1.DatabaseError(messageValue, LATEINIT_LENGTH, name);
+          ^
+
+error: the database system is in recovery mode
+    at parseErrorMessage (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:305:11)
+    at Parser.handlePacket (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:143:27)
+    at Parser.parse (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/parser.js:37:38)
+    at Socket.<anonymous> (/home/dxb/DxB Global OS/node_modules/.pnpm/pg-protocol@1.15.0/node_modules/pg-protocol/dist/index.js:12:42)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23) {
+  length: 110,
+  severity: 'FATAL',
+  code: '57P03',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'backend_startup.c',
+  line: '297',
+  routine: 'BackendInitialize'
+}
+
+Node.js v22.23.3
+## (server crashed at 15:15:34 UTC on 'alter role all set work_mem' as os_engine: signal 11, recovered 15:15:37)
+## new os_engine connection
+== new connection carries
+  os_engine | public, net | 7s | off | 5MB | none
+## installer
+== pg_db_role_setting rows for os_*
+  os_engine | (all) | {"search_path=public, net",statement_timeout=7s,row_security=off,session_authorization=os_reader,role=os_reader}
+  os_engine | postgres | {work_mem=5MB}
+== installer resets
+  (ALTER )
+== installer resets in database
+  (ALTER )
+== after
+## new os_engine connection after reset
+== new connection carries
+  os_engine | "$user", public | 0 | on | 4MB | none

@@ -1,0 +1,15 @@
+authenticator	LOGIN_OK	authenticator	from 172.21.0.1/32
+pgbouncer	LOGIN_OK	pgbouncer	from 172.21.0.1/32
+postgres	LOGIN_OK	postgres	from 172.21.0.1/32
+supabase_admin	LOGIN_OK	supabase_admin	from 172.21.0.1/32
+supabase_auth_admin	LOGIN_OK	supabase_auth_admin	from 172.21.0.1/32
+supabase_etl_admin	REFUSED	28P01	password authentication failed for user "supabase_etl_admin"
+supabase_functions_admin	REFUSED	28P01	password authentication failed for user "supabase_functions_admin"
+supabase_read_only_user	LOGIN_OK	supabase_read_only_user	from 172.21.0.1/32
+supabase_replication_admin	LOGIN_OK	supabase_replication_admin	from 172.21.0.1/32
+supabase_storage_admin	LOGIN_OK	supabase_storage_admin	from 172.21.0.1/32
+dashboard_user	REFUSED	28P01	password authentication failed for user "dashboard_user"
+anon	REFUSED	28P01	password authentication failed for user "anon"
+authenticated	REFUSED	28P01	password authentication failed for user "authenticated"
+service_role	REFUSED	28P01	password authentication failed for user "service_role"
+os_owner	REFUSED	28P01	password authentication failed for user "os_owner"

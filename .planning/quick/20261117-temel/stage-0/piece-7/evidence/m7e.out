@@ -1,0 +1,4 @@
+sender anon pid=4908; delivered=2
+  notification fields: length,processId,channel,payload,name channel=os_wake payload=x processId=4908 (matches sender pid: true)
+  notification fields: length,processId,channel,payload,name channel=os_wake payload=from-pg_notify processId=4908 (matches sender pid: true)
+  the listener (os_engine) looking the pid up in pg_stat_activity: {"usename":"authenticator","application_name":""}

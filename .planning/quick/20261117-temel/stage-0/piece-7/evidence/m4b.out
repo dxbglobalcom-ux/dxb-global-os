@@ -1,0 +1,108 @@
+== fixture in os: true cells for old roles and PUBLIC: role | kind | obj | priv | cause | schema usage
+  supabase_admin | function | os.fx_f(integer) | EXECUTE | via:os_owner | t
+  supabase_admin | function-definer | os.fx_d(integer) | EXECUTE | via:os_owner | t
+  supabase_admin | schema | os | CREATE | via:os_owner | t
+  postgres | schema | os | USAGE |  | t
+  supabase_admin | schema | os | USAGE | via:os_owner | t
+  supabase_etl_admin | schema | os | USAGE |  | t
+  supabase_read_only_user | schema | os | USAGE |  | t
+  postgres | sequence | os.fx_s | SELECT |  | t
+  supabase_admin | sequence | os.fx_s | SELECT | via:os_owner | t
+  supabase_etl_admin | sequence | os.fx_s | SELECT |  | t
+  supabase_read_only_user | sequence | os.fx_s | SELECT |  | t
+  supabase_admin | sequence | os.fx_s | UPDATE | via:os_owner | t
+  supabase_admin | sequence | os.fx_s | USAGE | via:os_owner | t
+  supabase_admin | table | os.fx_t | DELETE | via:os_owner | t
+  supabase_admin | table | os.fx_t | INSERT | via:os_owner | t
+  supabase_admin | table | os.fx_t | MAINTAIN | via:os_owner | t
+  supabase_admin | table | os.fx_t | REFERENCES | via:os_owner | t
+  postgres | table | os.fx_t | SELECT |  | t
+  supabase_admin | table | os.fx_t | SELECT | via:os_owner | t
+  supabase_etl_admin | table | os.fx_t | SELECT |  | t
+  supabase_read_only_user | table | os.fx_t | SELECT |  | t
+  supabase_admin | table | os.fx_t | TRIGGER | via:os_owner | t
+  supabase_admin | table | os.fx_t | TRUNCATE | via:os_owner | t
+  supabase_admin | table | os.fx_t | UPDATE | via:os_owner | t
+  supabase_admin | type | os.fx_dom | USAGE | via:os_owner | t
+  supabase_admin | type | os.fx_dom[] | USAGE | PUBLIC,via:os_owner | t
+  supabase_admin | type | os.fx_e | USAGE | via:os_owner | t
+  supabase_admin | type | os.fx_e[] | USAGE | PUBLIC,via:os_owner | t
+  anon | type | os.fx_t | USAGE | PUBLIC | f
+  authenticated | type | os.fx_t | USAGE | PUBLIC | f
+  authenticator | type | os.fx_t | USAGE | PUBLIC | f
+  dashboard_user | type | os.fx_t | USAGE | PUBLIC | f
+  pgbouncer | type | os.fx_t | USAGE | PUBLIC | f
+  postgres | type | os.fx_t | USAGE | PUBLIC | t
+  public | type | os.fx_t | USAGE | PUBLIC | f
+  service_role | type | os.fx_t | USAGE | PUBLIC | f
+  supabase_admin | type | os.fx_t | USAGE | PUBLIC,via:os_owner | t
+  supabase_auth_admin | type | os.fx_t | USAGE | PUBLIC | f
+  supabase_etl_admin | type | os.fx_t | USAGE | PUBLIC | t
+  supabase_functions_admin | type | os.fx_t | USAGE | PUBLIC | f
+  supabase_privileged_role | type | os.fx_t | USAGE | PUBLIC | f
+  supabase_read_only_user | type | os.fx_t | USAGE | PUBLIC | t
+  supabase_realtime_admin | type | os.fx_t | USAGE | PUBLIC | f
+  supabase_replication_admin | type | os.fx_t | USAGE | PUBLIC | f
+  supabase_storage_admin | type | os.fx_t | USAGE | PUBLIC | f
+  anon | type | os.fx_t[] | USAGE | PUBLIC | f
+  authenticated | type | os.fx_t[] | USAGE | PUBLIC | f
+  authenticator | type | os.fx_t[] | USAGE | PUBLIC | f
+  dashboard_user | type | os.fx_t[] | USAGE | PUBLIC | f
+  pgbouncer | type | os.fx_t[] | USAGE | PUBLIC | f
+  postgres | type | os.fx_t[] | USAGE | PUBLIC | t
+  public | type | os.fx_t[] | USAGE | PUBLIC | f
+  service_role | type | os.fx_t[] | USAGE | PUBLIC | f
+  supabase_admin | type | os.fx_t[] | USAGE | PUBLIC,via:os_owner | t
+  supabase_auth_admin | type | os.fx_t[] | USAGE | PUBLIC | f
+  supabase_etl_admin | type | os.fx_t[] | USAGE | PUBLIC | t
+  supabase_functions_admin | type | os.fx_t[] | USAGE | PUBLIC | f
+  supabase_privileged_role | type | os.fx_t[] | USAGE | PUBLIC | f
+  supabase_read_only_user | type | os.fx_t[] | USAGE | PUBLIC | t
+  supabase_realtime_admin | type | os.fx_t[] | USAGE | PUBLIC | f
+  supabase_replication_admin | type | os.fx_t[] | USAGE | PUBLIC | f
+  supabase_storage_admin | type | os.fx_t[] | USAGE | PUBLIC | f
+  anon | type | os.fx_v | USAGE | PUBLIC | f
+  authenticated | type | os.fx_v | USAGE | PUBLIC | f
+  authenticator | type | os.fx_v | USAGE | PUBLIC | f
+  dashboard_user | type | os.fx_v | USAGE | PUBLIC | f
+  pgbouncer | type | os.fx_v | USAGE | PUBLIC | f
+  postgres | type | os.fx_v | USAGE | PUBLIC | t
+  public | type | os.fx_v | USAGE | PUBLIC | f
+  service_role | type | os.fx_v | USAGE | PUBLIC | f
+  supabase_admin | type | os.fx_v | USAGE | PUBLIC,via:os_owner | t
+  supabase_auth_admin | type | os.fx_v | USAGE | PUBLIC | f
+  supabase_etl_admin | type | os.fx_v | USAGE | PUBLIC | t
+  supabase_functions_admin | type | os.fx_v | USAGE | PUBLIC | f
+  supabase_privileged_role | type | os.fx_v | USAGE | PUBLIC | f
+  supabase_read_only_user | type | os.fx_v | USAGE | PUBLIC | t
+  supabase_realtime_admin | type | os.fx_v | USAGE | PUBLIC | f
+  supabase_replication_admin | type | os.fx_v | USAGE | PUBLIC | f
+  supabase_storage_admin | type | os.fx_v | USAGE | PUBLIC | f
+  anon | type | os.fx_v[] | USAGE | PUBLIC | f
+  authenticated | type | os.fx_v[] | USAGE | PUBLIC | f
+  authenticator | type | os.fx_v[] | USAGE | PUBLIC | f
+  dashboard_user | type | os.fx_v[] | USAGE | PUBLIC | f
+  pgbouncer | type | os.fx_v[] | USAGE | PUBLIC | f
+  postgres | type | os.fx_v[] | USAGE | PUBLIC | t
+  public | type | os.fx_v[] | USAGE | PUBLIC | f
+  service_role | type | os.fx_v[] | USAGE | PUBLIC | f
+  supabase_admin | type | os.fx_v[] | USAGE | PUBLIC,via:os_owner | t
+  supabase_auth_admin | type | os.fx_v[] | USAGE | PUBLIC | f
+  supabase_etl_admin | type | os.fx_v[] | USAGE | PUBLIC | t
+  supabase_functions_admin | type | os.fx_v[] | USAGE | PUBLIC | f
+  supabase_privileged_role | type | os.fx_v[] | USAGE | PUBLIC | f
+  supabase_read_only_user | type | os.fx_v[] | USAGE | PUBLIC | t
+  supabase_realtime_admin | type | os.fx_v[] | USAGE | PUBLIC | f
+  supabase_replication_admin | type | os.fx_v[] | USAGE | PUBLIC | f
+  supabase_storage_admin | type | os.fx_v[] | USAGE | PUBLIC | f
+  supabase_admin | view | os.fx_v | DELETE | via:os_owner | t
+  supabase_admin | view | os.fx_v | INSERT | via:os_owner | t
+  supabase_admin | view | os.fx_v | MAINTAIN | via:os_owner | t
+  supabase_admin | view | os.fx_v | REFERENCES | via:os_owner | t
+  postgres | view | os.fx_v | SELECT |  | t
+  supabase_admin | view | os.fx_v | SELECT | via:os_owner | t
+  supabase_etl_admin | view | os.fx_v | SELECT |  | t
+  supabase_read_only_user | view | os.fx_v | SELECT |  | t
+  supabase_admin | view | os.fx_v | TRIGGER | via:os_owner | t
+  supabase_admin | view | os.fx_v | TRUNCATE | via:os_owner | t
+  supabase_admin | view | os.fx_v | UPDATE | via:os_owner | t

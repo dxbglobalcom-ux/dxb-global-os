@@ -1,0 +1,9 @@
+anon pg_cancel_backend os_engine: 42501 permission denied to cancel query
+anon pg_terminate_backend os_engine: 42501 permission denied to terminate process
+supabase_read_only_user pg_cancel_backend os_engine: 42501 permission denied to cancel query
+os_engine pg_cancel_backend anon: 42501 permission denied to cancel query
+os_engine pg_terminate_backend anon: 42501 permission denied to terminate process
+os_engine pg_cancel_backend os_reader: 42501 permission denied to cancel query
+os_engine pg_cancel_backend postgres: 42501 permission denied to cancel query
+postgres pg_cancel_backend os_engine: returned true
+postgres pg_terminate_backend os_reader: returned true

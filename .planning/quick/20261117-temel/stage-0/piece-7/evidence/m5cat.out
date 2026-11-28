@@ -1,0 +1,13 @@
+== pg_has_role TRUE where x or y is os_*: x | y | MEMBER | USAGE | SET
+  postgres | os_engine | t | f | f
+  postgres | os_executor | t | f | f
+  postgres | os_intake | t | f | f
+  postgres | os_owner | t | f | t
+  postgres | os_reader | t | f | f
+  supabase_admin | os_engine | t | t | t
+  supabase_admin | os_executor | t | t | t
+  supabase_admin | os_intake | t | t | t
+  supabase_admin | os_owner | t | t | t
+  supabase_admin | os_reader | t | t | t
+== pairs asked
+  330

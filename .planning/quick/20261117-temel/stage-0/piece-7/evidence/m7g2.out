@@ -1,0 +1,10 @@
+== in one rolled-back transaction: track_functions, then DDL in os as os_owner; which event-trigger functions ran
+  (BEGIN )
+  (SET )
+  (SET )
+  (CREATE )
+  (CREATE )
+  (DROP )
+  (RESET )
+  extensions | pgrst_ddl_watch | 3
+  extensions | pgrst_drop_watch | 1

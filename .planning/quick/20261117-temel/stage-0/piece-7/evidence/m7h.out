@@ -1,0 +1,20 @@
+## superuser: set role supabase_etl_admin; read os_chain.ledger
+supabase_etl_admin|3
+## superuser: set role supabase_read_only_user; read os_chain.ledger
+supabase_read_only_user|3
+## superuser: set role postgres; read os_chain.ledger
+postgres|3
+## superuser: set role dashboard_user; read os_chain.ledger
+ERROR:  permission denied for schema os_chain
+LINE 1: ...ashboard_user; select current_user, count(*) from os_chain.l...
+                                                             ^
+## superuser: set role supabase_storage_admin; read os_chain.ledger
+ERROR:  permission denied for schema os_chain
+LINE 1: ...storage_admin; select current_user, count(*) from os_chain.l...
+                                                             ^
+sro reads os.fx_h (RLS on, no policy)|supabase_read_only_user|2
+etl reads os.fx_h|supabase_etl_admin|2
+installer reads os.fx_h|postgres|2
+ERROR:  permission denied for schema os
+LINE 1: select 'anon', count(*) from os.fx_h;
+                                     ^

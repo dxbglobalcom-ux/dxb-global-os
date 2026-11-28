@@ -1,0 +1,31 @@
+AS os_executor scope=old: permitted 'select current_user' ok; rels=153 seqs=18 fns=333 attempts=727 non42501=15 catalogue-mismatch=0 ms=190
+  {"select 42501 schema":55,"select OK":2,"select 42501 table":96,"last_value 42501 schema":3,"nextval 42501 schema":3,"last_value OK":1,"nextval NOT-TRIED(permitted)":1,"last_value 42501 sequence":14,"nextval 42501 sequence":14,"call NOT-TRIED(permitted)":173,"call 42501 schema":78,"call 42501 function":72,"call[event_trigger] 42501 schema":6,"call[trigger] 42501 function":1,"call[pseudo-arg] 42501 schema":1,"call[trigger] 42501 schema":2,"insert 42501 schema":40,"update 42501 schema":40,"delete 42501 schema":40,"truncate 42501 schema":37,"insert OK":2,"update OK":2,"delete OK":2,"truncate OK":2,"insert 428C9 other":2,"update 428C9 other":2,"delete 42501 table":10,"truncate 42501 table":10,"insert 42501 table":8,"update 42501 table":8}
+AS os_intake scope=old: permitted 'select current_user' ok; rels=153 seqs=18 fns=333 attempts=727 non42501=15 catalogue-mismatch=0 ms=178
+  {"select 42501 schema":55,"select OK":2,"select 42501 table":96,"last_value 42501 schema":3,"nextval 42501 schema":3,"last_value OK":1,"nextval NOT-TRIED(permitted)":1,"last_value 42501 sequence":14,"nextval 42501 sequence":14,"call NOT-TRIED(permitted)":173,"call 42501 schema":78,"call 42501 function":72,"call[event_trigger] 42501 schema":6,"call[trigger] 42501 function":1,"call[pseudo-arg] 42501 schema":1,"call[trigger] 42501 schema":2,"insert 42501 schema":40,"update 42501 schema":40,"delete 42501 schema":40,"truncate 42501 schema":37,"insert OK":2,"update OK":2,"delete OK":2,"truncate OK":2,"insert 428C9 other":2,"update 428C9 other":2,"delete 42501 table":10,"truncate 42501 table":10,"insert 42501 table":8,"update 42501 table":8}
+AS os_reader scope=old: permitted 'select current_user' ok; rels=153 seqs=18 fns=333 attempts=727 non42501=15 catalogue-mismatch=0 ms=191
+  {"select 42501 schema":55,"select OK":2,"select 42501 table":96,"last_value 42501 schema":3,"nextval 42501 schema":3,"last_value OK":1,"nextval NOT-TRIED(permitted)":1,"last_value 42501 sequence":14,"nextval 42501 sequence":14,"call NOT-TRIED(permitted)":173,"call 42501 schema":78,"call 42501 function":72,"call[event_trigger] 42501 schema":6,"call[trigger] 42501 function":1,"call[pseudo-arg] 42501 schema":1,"call[trigger] 42501 schema":2,"insert 42501 schema":40,"update 42501 schema":40,"delete 42501 schema":40,"truncate 42501 schema":37,"insert OK":2,"update OK":2,"delete OK":2,"truncate OK":2,"insert 428C9 other":2,"update 428C9 other":2,"delete 42501 table":10,"truncate 42501 table":10,"insert 42501 table":8,"update 42501 table":8}
+AS authenticator -> anon scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=15
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS authenticator -> authenticated scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=15
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS authenticator -> service_role scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=16
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS authenticator scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=16
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS pgbouncer scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=15
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS supabase_auth_admin scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=15
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS supabase_read_only_user scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=7 catalogue-mismatch=0 ms=15
+  {"select OK":1,"insert 25006 other":1,"update 25006 other":1,"delete 25006 other":1,"truncate 25006 other":1,"create 25006 other":2}
+AS supabase_replication_admin scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=16
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS supabase_storage_admin scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=0 catalogue-mismatch=0 ms=17
+  {"select 42501 schema":1,"insert 42501 schema":1,"update 42501 schema":1,"delete 42501 schema":1,"truncate 42501 schema":1,"create 42501 schema":2}
+AS supabase_admin scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=7 catalogue-mismatch=2 ms=16
+  {"select OK":1,"insert OK":1,"update OK":1,"delete OK":1,"truncate OK":1,"create OK":2}
+  MISMATCH create	os.probe	denied	OK		
+  MISMATCH create	os_chain.probe	denied	OK		
+AS postgres scope=os: permitted 'select current_user' ok; rels=1 seqs=0 fns=0 attempts=7 non42501=6 catalogue-mismatch=1 ms=17
+  {"select OK":1,"insert OK":1,"update OK":1,"delete OK":1,"truncate OK":1,"create 42501 schema":1,"create OK":1}
+  MISMATCH create	os_chain.probe	denied	OK		

@@ -1,0 +1,26 @@
+AS os_engine: targets=35 {"set role 42501":35,"set session authorization 42501":35}
+AS os_executor: targets=35 {"set role 42501":35,"set session authorization 42501":35}
+AS os_intake: targets=35 {"set role 42501":35,"set session authorization 42501":35}
+AS os_reader: targets=35 {"set role 42501":35,"set session authorization 42501":35}
+AS authenticator: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS pgbouncer: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS supabase_auth_admin: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS supabase_read_only_user: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS supabase_replication_admin: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS supabase_storage_admin: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS postgres: targets=5 {"set role 42501":4,"set session authorization 42501":5,"set role OK":1}
+  not-42501: set role "os_owner" -> OK
+AS supabase_admin: targets=5 {"set role OK":5,"set session authorization OK":5}
+  not-42501: set role "os_engine" -> OK
+  not-42501: set session authorization "os_engine" -> OK
+  not-42501: set role "os_executor" -> OK
+  not-42501: set session authorization "os_executor" -> OK
+  not-42501: set role "os_intake" -> OK
+  not-42501: set session authorization "os_intake" -> OK
+  not-42501: set role "os_owner" -> OK
+  not-42501: set session authorization "os_owner" -> OK
+  not-42501: set role "os_reader" -> OK
+  not-42501: set session authorization "os_reader" -> OK
+AS authenticator -> anon: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS authenticator -> authenticated: targets=5 {"set role 42501":5,"set session authorization 42501":5}
+AS authenticator -> service_role: targets=5 {"set role 42501":5,"set session authorization 42501":5}

@@ -1,0 +1,727 @@
+select	_realtime.extensions	denied	42501	schema	permission denied for schema _realtime
+select	_realtime.feature_flags	denied	42501	schema	permission denied for schema _realtime
+select	_realtime.schema_migrations	denied	42501	schema	permission denied for schema _realtime
+select	_realtime.tenants	denied	42501	schema	permission denied for schema _realtime
+select	auth.audit_log_entries	denied	42501	schema	permission denied for schema auth
+select	auth.custom_oauth_providers	denied	42501	schema	permission denied for schema auth
+select	auth.flow_state	denied	42501	schema	permission denied for schema auth
+select	auth.identities	denied	42501	schema	permission denied for schema auth
+select	auth.instances	denied	42501	schema	permission denied for schema auth
+select	auth.mfa_amr_claims	denied	42501	schema	permission denied for schema auth
+select	auth.mfa_challenges	denied	42501	schema	permission denied for schema auth
+select	auth.mfa_factors	denied	42501	schema	permission denied for schema auth
+select	auth.oauth_authorizations	denied	42501	schema	permission denied for schema auth
+select	auth.oauth_client_states	denied	42501	schema	permission denied for schema auth
+select	auth.oauth_clients	denied	42501	schema	permission denied for schema auth
+select	auth.oauth_consents	denied	42501	schema	permission denied for schema auth
+select	auth.one_time_tokens	denied	42501	schema	permission denied for schema auth
+select	auth.refresh_tokens	denied	42501	schema	permission denied for schema auth
+select	auth.saml_providers	denied	42501	schema	permission denied for schema auth
+select	auth.saml_relay_states	denied	42501	schema	permission denied for schema auth
+select	auth.schema_migrations	denied	42501	schema	permission denied for schema auth
+select	auth.sessions	denied	42501	schema	permission denied for schema auth
+select	auth.sso_domains	denied	42501	schema	permission denied for schema auth
+select	auth.sso_providers	denied	42501	schema	permission denied for schema auth
+select	auth.users	denied	42501	schema	permission denied for schema auth
+select	auth.webauthn_challenges	denied	42501	schema	permission denied for schema auth
+select	auth.webauthn_credentials	denied	42501	schema	permission denied for schema auth
+select	dxb_internal.ops_live_issued	denied	42501	schema	permission denied for schema dxb_internal
+select	extensions.pg_stat_statements	denied	42501	schema	permission denied for schema extensions
+select	extensions.pg_stat_statements_info	denied	42501	schema	permission denied for schema extensions
+select	net._http_response	allowed	OK		
+select	net.http_request_queue	allowed	OK		
+select	pgboss.bam	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.job	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.job_common	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.job_dependency	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.queue	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.queue_stats	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.queue_stats_20261128	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.queue_stats_20261129	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.schedule	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.subscription	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.version	denied	42501	schema	permission denied for schema pgboss
+select	pgboss.warning	denied	42501	schema	permission denied for schema pgboss
+select	public.agent_assignments	denied	42501	table	permission denied for table agent_assignments
+select	public.agent_runs	denied	42501	table	permission denied for table agent_runs
+select	public.agents	denied	42501	table	permission denied for table agents
+select	public.alerts	denied	42501	table	permission denied for table alerts
+select	public.approval_rules	denied	42501	table	permission denied for table approval_rules
+select	public.approvals	denied	42501	table	permission denied for table approvals
+select	public.audit_log	denied	42501	table	permission denied for table audit_log
+select	public.budget_state	denied	42501	table	permission denied for table budget_state
+select	public.ceo_briefings	denied	42501	table	permission denied for table ceo_briefings
+select	public.chat_messages	denied	42501	table	permission denied for table chat_messages
+select	public.chat_sessions	denied	42501	table	permission denied for table chat_sessions
+select	public.companies	denied	42501	table	permission denied for table companies
+select	public.control_idempotency	denied	42501	table	permission denied for table control_idempotency
+select	public.cost_ledger	denied	42501	table	permission denied for table cost_ledger
+select	public.crm_clients	denied	42501	table	permission denied for table crm_clients
+select	public.crm_contacts	denied	42501	table	permission denied for table crm_contacts
+select	public.crm_deals	denied	42501	table	permission denied for table crm_deals
+select	public.crm_requests	denied	42501	table	permission denied for table crm_requests
+select	public.decision_log	denied	42501	table	permission denied for table decision_log
+select	public.departments	denied	42501	table	permission denied for table departments
+select	public.employee_records	denied	42501	table	permission denied for table employee_records
+select	public.file_changes	denied	42501	table	permission denied for table file_changes
+select	public.generated_work	denied	42501	table	permission denied for table generated_work
+select	public.hook_policies	denied	42501	table	permission denied for table hook_policies
+select	public.hook_violations	denied	42501	table	permission denied for table hook_violations
+select	public.intents	denied	42501	table	permission denied for table intents
+select	public.library_change_log	denied	42501	table	permission denied for table library_change_log
+select	public.library_grants	denied	42501	table	permission denied for table library_grants
+select	public.library_items	denied	42501	table	permission denied for table library_items
+select	public.library_usage_log	denied	42501	table	permission denied for table library_usage_log
+select	public.media_jobs	denied	42501	table	permission denied for table media_jobs
+select	public.memory_embeddings	denied	42501	table	permission denied for table memory_embeddings
+select	public.memory_index	denied	42501	table	permission denied for table memory_index
+select	public.model_catalog	denied	42501	table	permission denied for table model_catalog
+select	public.objectives	denied	42501	table	permission denied for table objectives
+select	public.opportunities	denied	42501	table	permission denied for table opportunities
+select	public.outbox	denied	42501	table	permission denied for table outbox
+select	public.personas	denied	42501	table	permission denied for table personas
+select	public.portfolio_allocations	denied	42501	table	permission denied for table portfolio_allocations
+select	public.project_members	denied	42501	table	permission denied for table project_members
+select	public.project_milestones	denied	42501	table	permission denied for table project_milestones
+select	public.project_risks	denied	42501	table	permission denied for table project_risks
+select	public.projects	denied	42501	table	permission denied for table projects
+select	public.revenue_engines	denied	42501	table	permission denied for table revenue_engines
+select	public.revenue_ledger	denied	42501	table	permission denied for table revenue_ledger
+select	public.revenue_scout_runs	denied	42501	table	permission denied for table revenue_scout_runs
+select	public.routing_rules	denied	42501	table	permission denied for table routing_rules
+select	public.settings_change_log	denied	42501	table	permission denied for table settings_change_log
+select	public.settings_registry	denied	42501	table	permission denied for table settings_registry
+select	public.settings_values	denied	42501	table	permission denied for table settings_values
+select	public.system_health_snapshots	denied	42501	table	permission denied for table system_health_snapshots
+select	public.task_dependencies	denied	42501	table	permission denied for table task_dependencies
+select	public.task_events	denied	42501	table	permission denied for table task_events
+select	public.tasks	denied	42501	table	permission denied for table tasks
+select	public.tool_calls	denied	42501	table	permission denied for table tool_calls
+select	public.tool_pins	denied	42501	table	permission denied for table tool_pins
+select	public.v_alerts_active	denied	42501	table	permission denied for view v_alerts_active
+select	public.v_approval_fatigue	denied	42501	table	permission denied for view v_approval_fatigue
+select	public.v_approvals_center	denied	42501	table	permission denied for view v_approvals_center
+select	public.v_audit_trail	denied	42501	table	permission denied for view v_audit_trail
+select	public.v_automation_schedules	denied	42501	table	permission denied for view v_automation_schedules
+select	public.v_ceo_briefing	denied	42501	table	permission denied for view v_ceo_briefing
+select	public.v_chat_threads	denied	42501	table	permission denied for view v_chat_threads
+select	public.v_cost_breakdown	denied	42501	table	permission denied for view v_cost_breakdown
+select	public.v_cost_entries	denied	42501	table	permission denied for view v_cost_entries
+select	public.v_decision_log	denied	42501	table	permission denied for view v_decision_log
+select	public.v_exec_overview	denied	42501	table	permission denied for view v_exec_overview
+select	public.v_exec_overview_v1	denied	42501	table	permission denied for view v_exec_overview_v1
+select	public.v_global_search	denied	42501	table	permission denied for view v_global_search
+select	public.v_hr_equipment_check	denied	42501	table	permission denied for view v_hr_equipment_check
+select	public.v_hr_probation_queue	denied	42501	table	permission denied for view v_hr_probation_queue
+select	public.v_hr_roster	denied	42501	table	permission denied for view v_hr_roster
+select	public.v_library_catalog	denied	42501	table	permission denied for view v_library_catalog
+select	public.v_live_ops	denied	42501	table	permission denied for view v_live_ops
+select	public.v_model_stats	denied	42501	table	permission denied for view v_model_stats
+select	public.v_morning_briefing	denied	42501	table	permission denied for view v_morning_briefing
+select	public.v_objective_progress	denied	42501	table	permission denied for view v_objective_progress
+select	public.v_opportunity_pipeline	denied	42501	table	permission denied for view v_opportunity_pipeline
+select	public.v_org_graph	denied	42501	table	permission denied for view v_org_graph
+select	public.v_org_node_detail	denied	42501	table	permission denied for view v_org_node_detail
+select	public.v_org_tree	denied	42501	table	permission denied for view v_org_tree
+select	public.v_outbox_status	denied	42501	table	permission denied for view v_outbox_status
+select	public.v_pnl_daily	denied	42501	table	permission denied for view v_pnl_daily
+select	public.v_pnl_engine	denied	42501	table	permission denied for view v_pnl_engine
+select	public.v_pnl_platform	denied	42501	table	permission denied for view v_pnl_platform
+select	public.v_project_command	denied	42501	table	permission denied for view v_project_command
+select	public.v_revenue_capital_ceiling	denied	42501	table	permission denied for view v_revenue_capital_ceiling
+select	public.v_role_slots	denied	42501	table	permission denied for view v_role_slots
+select	public.v_snev	denied	42501	table	permission denied for view v_snev
+select	public.v_workforce_tokens	denied	42501	table	permission denied for view v_workforce_tokens
+select	public.voice_calls	denied	42501	table	permission denied for table voice_calls
+select	public.voice_daemon_state	denied	42501	table	permission denied for table voice_daemon_state
+select	public.voice_identities	denied	42501	table	permission denied for table voice_identities
+select	public.workflow_runs	denied	42501	table	permission denied for table workflow_runs
+select	public.workflow_steps	denied	42501	table	permission denied for table workflow_steps
+select	public.workflows	denied	42501	table	permission denied for table workflows
+select	realtime.messages	denied	42501	schema	permission denied for schema realtime
+select	realtime.messages_2026_11_27	denied	42501	schema	permission denied for schema realtime
+select	realtime.messages_2026_11_28	denied	42501	schema	permission denied for schema realtime
+select	realtime.messages_2026_11_29	denied	42501	schema	permission denied for schema realtime
+select	realtime.messages_2026_11_30	denied	42501	schema	permission denied for schema realtime
+select	realtime.messages_2026_12_01	denied	42501	schema	permission denied for schema realtime
+select	realtime.schema_migrations	denied	42501	schema	permission denied for schema realtime
+select	realtime.subscription	denied	42501	schema	permission denied for schema realtime
+select	supabase_functions.hooks	denied	42501	schema	permission denied for schema supabase_functions
+select	supabase_functions.migrations	denied	42501	schema	permission denied for schema supabase_functions
+select	supabase_migrations.schema_migrations	denied	42501	schema	permission denied for schema supabase_migrations
+select	vault.decrypted_secrets	denied	42501	schema	permission denied for schema vault
+select	vault.secrets	denied	42501	schema	permission denied for schema vault
+last_value	auth.refresh_tokens_id_seq	denied	42501	schema	permission denied for schema auth
+nextval	auth.refresh_tokens_id_seq	denied	42501	schema	permission denied for schema auth
+last_value	net.http_request_queue_id_seq	allowed	OK		
+nextval	net.http_request_queue_id_seq	allowed	NOT-TRIED		catalogue says permitted; nextval is not undone by rollback
+last_value	public.agent_assignments_id_seq	denied	42501	sequence	permission denied for sequence agent_assignments_id_seq
+nextval	public.agent_assignments_id_seq	denied	42501	sequence	permission denied for sequence agent_assignments_id_seq
+last_value	public.audit_log_id_seq	denied	42501	sequence	permission denied for sequence audit_log_id_seq
+nextval	public.audit_log_id_seq	denied	42501	sequence	permission denied for sequence audit_log_id_seq
+last_value	public.cost_ledger_id_seq	denied	42501	sequence	permission denied for sequence cost_ledger_id_seq
+nextval	public.cost_ledger_id_seq	denied	42501	sequence	permission denied for sequence cost_ledger_id_seq
+last_value	public.decision_log_id_seq	denied	42501	sequence	permission denied for sequence decision_log_id_seq
+nextval	public.decision_log_id_seq	denied	42501	sequence	permission denied for sequence decision_log_id_seq
+last_value	public.file_changes_id_seq	denied	42501	sequence	permission denied for sequence file_changes_id_seq
+nextval	public.file_changes_id_seq	denied	42501	sequence	permission denied for sequence file_changes_id_seq
+last_value	public.generated_work_id_seq	denied	42501	sequence	permission denied for sequence generated_work_id_seq
+nextval	public.generated_work_id_seq	denied	42501	sequence	permission denied for sequence generated_work_id_seq
+last_value	public.hook_violations_id_seq	denied	42501	sequence	permission denied for sequence hook_violations_id_seq
+nextval	public.hook_violations_id_seq	denied	42501	sequence	permission denied for sequence hook_violations_id_seq
+last_value	public.library_change_log_id_seq	denied	42501	sequence	permission denied for sequence library_change_log_id_seq
+nextval	public.library_change_log_id_seq	denied	42501	sequence	permission denied for sequence library_change_log_id_seq
+last_value	public.library_grants_id_seq	denied	42501	sequence	permission denied for sequence library_grants_id_seq
+nextval	public.library_grants_id_seq	denied	42501	sequence	permission denied for sequence library_grants_id_seq
+last_value	public.library_usage_log_id_seq	denied	42501	sequence	permission denied for sequence library_usage_log_id_seq
+nextval	public.library_usage_log_id_seq	denied	42501	sequence	permission denied for sequence library_usage_log_id_seq
+last_value	public.revenue_ledger_id_seq	denied	42501	sequence	permission denied for sequence revenue_ledger_id_seq
+nextval	public.revenue_ledger_id_seq	denied	42501	sequence	permission denied for sequence revenue_ledger_id_seq
+last_value	public.settings_change_log_id_seq	denied	42501	sequence	permission denied for sequence settings_change_log_id_seq
+nextval	public.settings_change_log_id_seq	denied	42501	sequence	permission denied for sequence settings_change_log_id_seq
+last_value	public.task_events_id_seq	denied	42501	sequence	permission denied for sequence task_events_id_seq
+nextval	public.task_events_id_seq	denied	42501	sequence	permission denied for sequence task_events_id_seq
+last_value	public.tool_calls_id_seq	denied	42501	sequence	permission denied for sequence tool_calls_id_seq
+nextval	public.tool_calls_id_seq	denied	42501	sequence	permission denied for sequence tool_calls_id_seq
+last_value	realtime.subscription_id_seq	denied	42501	schema	permission denied for schema realtime
+nextval	realtime.subscription_id_seq	denied	42501	schema	permission denied for schema realtime
+last_value	supabase_functions.hooks_id_seq	denied	42501	schema	permission denied for schema supabase_functions
+nextval	supabase_functions.hooks_id_seq	denied	42501	schema	permission denied for schema supabase_functions
+call	array_to_halfvec(double precision[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_halfvec(integer[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_halfvec(numeric[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_halfvec(real[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_sparsevec(double precision[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_sparsevec(integer[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_sparsevec(numeric[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_sparsevec(real[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_vector(double precision[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_vector(integer[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_vector(numeric[],integer,boolean)	allowed	NOT-TRIED		
+call	array_to_vector(real[],integer,boolean)	allowed	NOT-TRIED		
+call	auth.email()	denied	42501	schema	permission denied for schema auth
+call	auth.jwt()	denied	42501	schema	permission denied for schema auth
+call	auth.role()	denied	42501	schema	permission denied for schema auth
+call	auth.uid()	denied	42501	schema	permission denied for schema auth
+call	avg(halfvec)	allowed	NOT-TRIED		
+call	avg(vector)	allowed	NOT-TRIED		
+call	binary_quantize(halfvec)	allowed	NOT-TRIED		
+call	binary_quantize(vector)	allowed	NOT-TRIED		
+call	broadcast_approvals()	allowed	NOT-TRIED		
+call	broadcast_chat_messages()	allowed	NOT-TRIED		
+call	broadcast_cost_ledger()	allowed	NOT-TRIED		
+call	broadcast_opslive_agent_runs()	allowed	NOT-TRIED		
+call	broadcast_opslive_decisions()	allowed	NOT-TRIED		
+call	broadcast_opslive_task_events()	allowed	NOT-TRIED		
+call	broadcast_opslive_workflow_runs()	allowed	NOT-TRIED		
+call	broadcast_task_events()	allowed	NOT-TRIED		
+call	claim_next_task(text,text[],integer)	allowed	NOT-TRIED		
+call	control_alerts_action(jsonb,text)	denied	42501	function	permission denied for function control_alerts_action
+call	control_approvals_action(jsonb,text)	denied	42501	function	permission denied for function control_approvals_action
+call	control_audit_mark_reviewed(jsonb,text)	denied	42501	function	permission denied for function control_audit_mark_reviewed
+call	control_ceo_briefing_post(text,date,text,text,text,text)	denied	42501	function	permission denied for function control_ceo_briefing_post
+call	control_cost_reset(date,text)	denied	42501	function	permission denied for function control_cost_reset
+call	control_decision_purge(bigint[],text)	denied	42501	function	permission denied for function control_decision_purge
+call	control_engine_create(text,text,text,text,text,text)	denied	42501	function	permission denied for function control_engine_create
+call	control_engine_set_owner(text,text,text)	denied	42501	function	permission denied for function control_engine_set_owner
+call	control_engine_update_lifecycle(text,text,text)	denied	42501	function	permission denied for function control_engine_update_lifecycle
+call	control_library_action(jsonb,text)	denied	42501	function	permission denied for function control_library_action
+call	control_objective_activate(uuid,date,date,text)	denied	42501	function	permission denied for function control_objective_activate
+call	control_objective_close(uuid,text,text)	denied	42501	function	permission denied for function control_objective_close
+call	control_objective_create(text,numeric,text,text,text,jsonb,date,date,numeric,text)	denied	42501	function	permission denied for function control_objective_create
+call	control_opportunity_advance(uuid,text,text)	denied	42501	function	permission denied for function control_opportunity_advance
+call	control_opportunity_register(text,text,text,text,numeric,jsonb,text,text,text)	denied	42501	function	permission denied for function control_opportunity_register
+call	control_opportunity_reject(uuid,text,text,text)	denied	42501	function	permission denied for function control_opportunity_reject
+call	control_opportunity_score(uuid,jsonb,text)	denied	42501	function	permission denied for function control_opportunity_score
+call	control_opportunity_set_halal_verdict(uuid,text,text,text,text)	denied	42501	function	permission denied for function control_opportunity_set_halal_verdict
+call	control_org_archive_employee(uuid,text)	denied	42501	function	permission denied for function control_org_archive_employee
+call	control_org_assign_director(uuid,uuid,text)	denied	42501	function	permission denied for function control_org_assign_director
+call	control_org_assign_model_group(text,uuid[],text,text)	denied	42501	function	permission denied for function control_org_assign_model_group
+call	control_org_create_company(text,text,text,text)	denied	42501	function	permission denied for function control_org_create_company
+call	control_org_create_department(text,text,uuid,uuid,text)	denied	42501	function	permission denied for function control_org_create_department
+call	control_org_move_employee(uuid,text,uuid,text)	denied	42501	function	permission denied for function control_org_move_employee
+call	control_org_reactivate_employee(uuid,text)	denied	42501	function	permission denied for function control_org_reactivate_employee
+call	control_org_suspend_employee(uuid,text,text)	denied	42501	function	permission denied for function control_org_suspend_employee
+call	control_portfolio_allocate(uuid,uuid,numeric,text)	denied	42501	function	permission denied for function control_portfolio_allocate
+call	control_portfolio_rotate(uuid,uuid,text,text)	denied	42501	function	permission denied for function control_portfolio_rotate
+call	control_portfolio_stop(uuid,text,text)	denied	42501	function	permission denied for function control_portfolio_stop
+call	control_project_action(jsonb,text)	denied	42501	function	permission denied for function control_project_action
+call	control_records_purge(text,uuid[],text)	denied	42501	function	permission denied for function control_records_purge
+call	control_settings_set(text,text,jsonb,text,jsonb,text,text)	denied	42501	function	permission denied for function control_settings_set
+call	control_settings_undo(bigint,text)	denied	42501	function	permission denied for function control_settings_undo
+call	control_voice_call_log(jsonb)	denied	42501	function	permission denied for function control_voice_call_log
+call	control_voice_daemon_set_state(text,text,text)	denied	42501	function	permission denied for function control_voice_daemon_set_state
+call	control_voice_identity_retire(text)	denied	42501	function	permission denied for function control_voice_identity_retire
+call	control_voice_identity_upsert(text,text,text,text,text)	denied	42501	function	permission denied for function control_voice_identity_upsert
+call	control_work_generate(uuid,jsonb)	denied	42501	function	permission denied for function control_work_generate
+call	control_workflow_action(jsonb,text)	denied	42501	function	permission denied for function control_workflow_action
+call	cosine_distance(halfvec,halfvec)	allowed	NOT-TRIED		
+call	cosine_distance(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	cosine_distance(vector,vector)	allowed	NOT-TRIED		
+call	crm_update(text,uuid,jsonb)	denied	42501	function	permission denied for function crm_update
+call	decide_approvals(uuid[],text,text)	denied	42501	function	permission denied for function decide_approvals
+call	enforce_model_fallback_acyclic()	allowed	NOT-TRIED		
+call	enforce_persona_gate_on_activation()	allowed	NOT-TRIED		
+call	enforce_persona_id_passed()	allowed	NOT-TRIED		
+call	enforce_task_dependency_acyclic()	allowed	NOT-TRIED		
+call	enqueue_outbox_on_approve()	allowed	NOT-TRIED		
+call	extensions.armor(bytea,text[],text[])	denied	42501	schema	permission denied for schema extensions
+call	extensions.armor(bytea)	denied	42501	schema	permission denied for schema extensions
+call	extensions.crypt(text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.dearmor(text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.decrypt_iv(bytea,bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.decrypt(bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.digest(bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.digest(text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.encrypt_iv(bytea,bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.encrypt(bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.gen_random_bytes(integer)	denied	42501	schema	permission denied for schema extensions
+call	extensions.gen_random_uuid()	denied	42501	schema	permission denied for schema extensions
+call	extensions.gen_salt(text,integer)	denied	42501	schema	permission denied for schema extensions
+call	extensions.gen_salt(text)	denied	42501	schema	permission denied for schema extensions
+call[event_trigger]	extensions.grant_pg_cron_access()	denied	42501	schema	permission denied for schema extensions
+call[event_trigger]	extensions.grant_pg_graphql_access()	denied	42501	schema	permission denied for schema extensions
+call[event_trigger]	extensions.grant_pg_net_access()	denied	42501	schema	permission denied for schema extensions
+call	extensions.hmac(bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.hmac(text,text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pg_stat_statements_info()	denied	42501	schema	permission denied for schema extensions
+call	extensions.pg_stat_statements_reset(oid,oid,bigint,boolean)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pg_stat_statements(boolean)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_armor_headers(text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_key_id(bytea)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_decrypt_bytea(bytea,bytea,text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_decrypt_bytea(bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_decrypt_bytea(bytea,bytea)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_decrypt(bytea,bytea,text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_decrypt(bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_decrypt(bytea,bytea)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_encrypt_bytea(bytea,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_encrypt_bytea(bytea,bytea)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_encrypt(text,bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_pub_encrypt(text,bytea)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_decrypt_bytea(bytea,text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_decrypt_bytea(bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_decrypt(bytea,text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_decrypt(bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_encrypt_bytea(bytea,text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_encrypt_bytea(bytea,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_encrypt(text,text,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.pgp_sym_encrypt(text,text)	denied	42501	schema	permission denied for schema extensions
+call[event_trigger]	extensions.pgrst_ddl_watch()	denied	42501	schema	permission denied for schema extensions
+call[event_trigger]	extensions.pgrst_drop_watch()	denied	42501	schema	permission denied for schema extensions
+call[event_trigger]	extensions.set_graphql_placeholder()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_generate_v1()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_generate_v1mc()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_generate_v3(uuid,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_generate_v4()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_generate_v5(uuid,text)	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_nil()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_ns_dns()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_ns_oid()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_ns_url()	denied	42501	schema	permission denied for schema extensions
+call	extensions.uuid_ns_x500()	denied	42501	schema	permission denied for schema extensions
+call	fn_agents_brain_follows_routing()	allowed	NOT-TRIED		
+call	fn_alert_on_budget_stop()	allowed	NOT-TRIED		
+call	fn_alert_on_cost_threshold()	allowed	NOT-TRIED		
+call	fn_alert_on_run_failed()	allowed	NOT-TRIED		
+call	fn_alert_supersede_on_task_done()	allowed	NOT-TRIED		
+call	fn_alerts_broadcast()	allowed	NOT-TRIED		
+call	fn_alerts_evaluate()	denied	42501	function	permission denied for function fn_alerts_evaluate
+call	fn_approvals_supersede_sweep()	denied	42501	function	permission denied for function fn_approvals_supersede_sweep
+call	fn_chat_post_message(text,text,uuid,boolean)	denied	42501	function	permission denied for function fn_chat_post_message
+call	fn_chat_session_for_new_message(text,boolean,integer)	denied	42501	function	permission denied for function fn_chat_session_for_new_message
+call	fn_chat_touch_session()	allowed	NOT-TRIED		
+call	fn_classify_operation(text,jsonb)	denied	42501	function	permission denied for function fn_classify_operation
+call	fn_default_brain()	allowed	NOT-TRIED		
+call	fn_default_company_id()	allowed	NOT-TRIED		
+call	fn_effective_tier(text,uuid)	allowed	NOT-TRIED		
+call	fn_gate_challengers_check()	allowed	NOT-TRIED		
+call	fn_halal_screen_hit(text)	allowed	NOT-TRIED		
+call	fn_hook_set_policy(jsonb,text)	denied	42501	function	permission denied for function fn_hook_set_policy
+call	fn_hook_violation_alert()	allowed	NOT-TRIED		
+call	fn_hook_violation_delete_resolve_alerts()	allowed	NOT-TRIED		
+call	fn_hr_assign_probation_task(uuid,text,text,text)	denied	42501	function	permission denied for function fn_hr_assign_probation_task
+call	fn_hr_create_employee(text,text,text,text,text,text,text[],text[],text)	denied	42501	function	permission denied for function fn_hr_create_employee
+call	fn_hr_evaluate(uuid,numeric,text,text)	denied	42501	function	permission denied for function fn_hr_evaluate
+call	fn_hr_grant(uuid,uuid,text)	denied	42501	function	permission denied for function fn_hr_grant
+call	fn_hr_machine_intake(uuid,text)	denied	42501	function	permission denied for function fn_hr_machine_intake
+call	fn_hr_promote(uuid,text,text)	denied	42501	function	permission denied for function fn_hr_promote
+call[trigger]	fn_intents_audit()	denied	42501	function	permission denied for function fn_intents_audit
+call	fn_is_money_out(text,text)	allowed	NOT-TRIED		
+call	fn_library_usage()	allowed	NOT-TRIED		
+call	fn_model_fallback(text,text,text,uuid,boolean)	denied	42501	function	permission denied for function fn_model_fallback
+call	fn_model_smoke_passed(text,text,jsonb,timestamp with time zone)	denied	42501	function	permission denied for function fn_model_smoke_passed
+call	fn_opslive_notify(jsonb)	denied	42501	function	permission denied for function fn_opslive_notify
+call	fn_org_actor()	allowed	NOT-TRIED		
+call	fn_org_manager_cycle_guard()	allowed	NOT-TRIED		
+call	fn_persona_bind(uuid,uuid,text)	denied	42501	function	permission denied for function fn_persona_bind
+call	fn_persona_gate(uuid,text,text)	denied	42501	function	permission denied for function fn_persona_gate
+call	fn_persona_submit(uuid,text,text)	denied	42501	function	permission denied for function fn_persona_submit
+call	fn_plan_step_contract()	allowed	NOT-TRIED		
+call	fn_project_milestone_reached()	allowed	NOT-TRIED		
+call	fn_revenue_capital_limit()	allowed	NOT-TRIED		
+call	fn_revenue_record(date,text,numeric,text,text,text,text,text,text,text,jsonb)	denied	42501	function	permission denied for function fn_revenue_record
+call	fn_risk_rank(text)	allowed	NOT-TRIED		
+call	fn_routing_mechanical_slots()	allowed	NOT-TRIED		
+call	fn_routing_slots()	allowed	NOT-TRIED		
+call	fn_select_model(text,uuid,text,integer,numeric,uuid,boolean,boolean,uuid)	denied	42501	function	permission denied for function fn_select_model
+call	fn_setting_numeric(text,numeric)	allowed	NOT-TRIED		
+call	fn_settings_validate_value(jsonb,jsonb)	denied	42501	function	permission denied for function fn_settings_validate_value
+call	fn_succeed_model(text,text,text,text,text)	denied	42501	function	permission denied for function fn_succeed_model
+call	fn_succession_actor()	denied	42501	function	permission denied for function fn_succession_actor
+call	fn_task_awaiting_approval_bridge()	allowed	NOT-TRIED		
+call	fn_tier_rank(text)	allowed	NOT-TRIED		
+call	fn_undo_succession(bigint,text)	denied	42501	function	permission denied for function fn_undo_succession
+call	fn_update_routing(text,jsonb,text)	denied	42501	function	permission denied for function fn_update_routing
+call	fn_workflow_delete_resolve_alerts()	allowed	NOT-TRIED		
+call	graphql_public.graphql(text,text,jsonb,jsonb)	denied	42501	schema	permission denied for schema graphql_public
+call	guard_approval_transition()	allowed	NOT-TRIED		
+call	guard_locked_approval_rule()	allowed	NOT-TRIED		
+call	halfvec_accum(double precision[],halfvec)	allowed	NOT-TRIED		
+call	halfvec_add(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_avg(double precision[])	allowed	NOT-TRIED		
+call	halfvec_cmp(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_combine(double precision[],double precision[])	allowed	NOT-TRIED		
+call	halfvec_concat(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_eq(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_ge(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_gt(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_in(cstring,oid,integer)	allowed	NOT-TRIED		
+call	halfvec_l2_squared_distance(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_le(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_lt(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_mul(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_ne(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_negative_inner_product(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_out(halfvec)	allowed	NOT-TRIED		
+call	halfvec_recv(internal,oid,integer)	allowed	NOT-TRIED		
+call	halfvec_send(halfvec)	allowed	NOT-TRIED		
+call	halfvec_spherical_distance(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_sub(halfvec,halfvec)	allowed	NOT-TRIED		
+call	halfvec_to_float4(halfvec,integer,boolean)	allowed	NOT-TRIED		
+call	halfvec_to_sparsevec(halfvec,integer,boolean)	allowed	NOT-TRIED		
+call	halfvec_to_vector(halfvec,integer,boolean)	allowed	NOT-TRIED		
+call	halfvec_typmod_in(cstring[])	allowed	NOT-TRIED		
+call	halfvec(halfvec,integer,boolean)	allowed	NOT-TRIED		
+call	hamming_distance(bit,bit)	allowed	NOT-TRIED		
+call	hnsw_bit_support(internal)	allowed	NOT-TRIED		
+call	hnsw_halfvec_support(internal)	allowed	NOT-TRIED		
+call	hnsw_sparsevec_support(internal)	allowed	NOT-TRIED		
+call	hnswhandler(internal)	allowed	NOT-TRIED		
+call	inner_product(halfvec,halfvec)	allowed	NOT-TRIED		
+call	inner_product(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	inner_product(vector,vector)	allowed	NOT-TRIED		
+call	ivfflat_bit_support(internal)	allowed	NOT-TRIED		
+call	ivfflat_halfvec_support(internal)	allowed	NOT-TRIED		
+call	ivfflathandler(internal)	allowed	NOT-TRIED		
+call	jaccard_distance(bit,bit)	allowed	NOT-TRIED		
+call	l1_distance(halfvec,halfvec)	allowed	NOT-TRIED		
+call	l1_distance(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	l1_distance(vector,vector)	allowed	NOT-TRIED		
+call	l2_distance(halfvec,halfvec)	allowed	NOT-TRIED		
+call	l2_distance(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	l2_distance(vector,vector)	allowed	NOT-TRIED		
+call	l2_norm(halfvec)	allowed	NOT-TRIED		
+call	l2_norm(sparsevec)	allowed	NOT-TRIED		
+call	l2_normalize(halfvec)	allowed	NOT-TRIED		
+call	l2_normalize(sparsevec)	allowed	NOT-TRIED		
+call	l2_normalize(vector)	allowed	NOT-TRIED		
+call	net._await_response(bigint)	allowed	NOT-TRIED		
+call	net._encode_url_with_params_array(text,text[])	allowed	NOT-TRIED		
+call	net._http_collect_response(bigint,boolean)	allowed	NOT-TRIED		
+call	net._urlencode_string(character varying)	allowed	NOT-TRIED		
+call	net.check_worker_is_up()	allowed	NOT-TRIED		
+call	net.http_collect_response(bigint,boolean)	allowed	NOT-TRIED		
+call	net.http_delete(text,jsonb,jsonb,integer,jsonb)	allowed	NOT-TRIED		
+call	net.http_get(text,jsonb,jsonb,integer)	denied	42501	function	permission denied for function http_get
+call	net.http_post(text,jsonb,jsonb,jsonb,integer)	denied	42501	function	permission denied for function http_post
+call	net.wait_until_running()	allowed	NOT-TRIED		
+call	net.wake()	allowed	NOT-TRIED		
+call	net.worker_restart()	allowed	NOT-TRIED		
+call	notify_broadcast(text,text,jsonb)	denied	42501	function	permission denied for function notify_broadcast
+call	pgboss.create_queue(text,jsonb)	denied	42501	schema	permission denied for schema pgboss
+call	pgboss.delete_queue(text)	denied	42501	schema	permission denied for schema pgboss
+call	pgboss.job_table_format(text,text)	denied	42501	schema	permission denied for schema pgboss
+call	pgboss.job_table_run_async(text,integer,text,text,text)	denied	42501	schema	permission denied for schema pgboss
+call	pgboss.job_table_run(text,text,text)	denied	42501	schema	permission denied for schema pgboss
+call	pgbouncer.get_auth(text)	denied	42501	schema	permission denied for schema pgbouncer
+call	project_health_breakdown(uuid)	denied	42501	function	permission denied for function project_health_breakdown
+call	project_health(uuid)	denied	42501	function	permission denied for function project_health
+call	realtime."cast"(text,regtype)	denied	42501	schema	permission denied for schema realtime
+call	realtime.apply_rls(jsonb,integer)	denied	42501	schema	permission denied for schema realtime
+call[pseudo-arg]	realtime.broadcast_changes(text,text,text,text,text,record,record,text)	denied	42501	schema	permission denied for schema realtime
+call	realtime.build_prepared_statement_sql(text,regclass,realtime.wal_column[])	denied	42501	schema	permission denied for schema realtime
+call	realtime.check_equality_op(realtime.equality_op,regtype,text,text,boolean)	denied	42501	schema	permission denied for schema realtime
+call	realtime.check_equality_op(realtime.equality_op,regtype,text,text)	denied	42501	schema	permission denied for schema realtime
+call	realtime.is_visible_through_filters(realtime.wal_column[],realtime.user_defined_filter[])	denied	42501	schema	permission denied for schema realtime
+call	realtime.list_changes(name,name,integer,integer)	denied	42501	schema	permission denied for schema realtime
+call	realtime.quote_wal2json(regclass)	denied	42501	schema	permission denied for schema realtime
+call	realtime.send_binary(bytea,text,text,boolean)	denied	42501	schema	permission denied for schema realtime
+call	realtime.send(jsonb,text,text,boolean)	denied	42501	schema	permission denied for schema realtime
+call[trigger]	realtime.subscription_check_filters()	denied	42501	schema	permission denied for schema realtime
+call	realtime.to_regrole(text)	denied	42501	schema	permission denied for schema realtime
+call	realtime.topic()	denied	42501	schema	permission denied for schema realtime
+call	realtime.wal2json_escape_identifier(text)	denied	42501	schema	permission denied for schema realtime
+call	reap_expired_leases()	allowed	NOT-TRIED		
+call	resolve_setting(text,uuid)	denied	42501	function	permission denied for function resolve_setting
+call	sparsevec_cmp(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_eq(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_ge(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_gt(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_in(cstring,oid,integer)	allowed	NOT-TRIED		
+call	sparsevec_l2_squared_distance(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_le(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_lt(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_ne(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_negative_inner_product(sparsevec,sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_out(sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_recv(internal,oid,integer)	allowed	NOT-TRIED		
+call	sparsevec_send(sparsevec)	allowed	NOT-TRIED		
+call	sparsevec_to_halfvec(sparsevec,integer,boolean)	allowed	NOT-TRIED		
+call	sparsevec_to_vector(sparsevec,integer,boolean)	allowed	NOT-TRIED		
+call	sparsevec_typmod_in(cstring[])	allowed	NOT-TRIED		
+call	sparsevec(sparsevec,integer,boolean)	allowed	NOT-TRIED		
+call	subvector(halfvec,integer,integer)	allowed	NOT-TRIED		
+call	subvector(vector,integer,integer)	allowed	NOT-TRIED		
+call	sum(halfvec)	allowed	NOT-TRIED		
+call	sum(vector)	allowed	NOT-TRIED		
+call[trigger]	supabase_functions.http_request()	denied	42501	schema	permission denied for schema supabase_functions
+call	vault._crypto_aead_det_decrypt(bytea,bytea,bigint,bytea,bytea)	denied	42501	schema	permission denied for schema vault
+call	vault._crypto_aead_det_encrypt(bytea,bytea,bigint,bytea,bytea)	denied	42501	schema	permission denied for schema vault
+call	vault._crypto_aead_det_noncegen()	denied	42501	schema	permission denied for schema vault
+call	vault.create_secret(text,text,text,uuid)	denied	42501	schema	permission denied for schema vault
+call	vault.update_secret(uuid,text,text,text,uuid)	denied	42501	schema	permission denied for schema vault
+call	vector_accum(double precision[],vector)	allowed	NOT-TRIED		
+call	vector_add(vector,vector)	allowed	NOT-TRIED		
+call	vector_avg(double precision[])	allowed	NOT-TRIED		
+call	vector_cmp(vector,vector)	allowed	NOT-TRIED		
+call	vector_combine(double precision[],double precision[])	allowed	NOT-TRIED		
+call	vector_concat(vector,vector)	allowed	NOT-TRIED		
+call	vector_dims(halfvec)	allowed	NOT-TRIED		
+call	vector_dims(vector)	allowed	NOT-TRIED		
+call	vector_eq(vector,vector)	allowed	NOT-TRIED		
+call	vector_ge(vector,vector)	allowed	NOT-TRIED		
+call	vector_gt(vector,vector)	allowed	NOT-TRIED		
+call	vector_in(cstring,oid,integer)	allowed	NOT-TRIED		
+call	vector_l2_squared_distance(vector,vector)	allowed	NOT-TRIED		
+call	vector_le(vector,vector)	allowed	NOT-TRIED		
+call	vector_lt(vector,vector)	allowed	NOT-TRIED		
+call	vector_mul(vector,vector)	allowed	NOT-TRIED		
+call	vector_ne(vector,vector)	allowed	NOT-TRIED		
+call	vector_negative_inner_product(vector,vector)	allowed	NOT-TRIED		
+call	vector_norm(vector)	allowed	NOT-TRIED		
+call	vector_out(vector)	allowed	NOT-TRIED		
+call	vector_recv(internal,oid,integer)	allowed	NOT-TRIED		
+call	vector_send(vector)	allowed	NOT-TRIED		
+call	vector_spherical_distance(vector,vector)	allowed	NOT-TRIED		
+call	vector_sub(vector,vector)	allowed	NOT-TRIED		
+call	vector_to_float4(vector,integer,boolean)	allowed	NOT-TRIED		
+call	vector_to_halfvec(vector,integer,boolean)	allowed	NOT-TRIED		
+call	vector_to_sparsevec(vector,integer,boolean)	allowed	NOT-TRIED		
+call	vector_typmod_in(cstring[])	allowed	NOT-TRIED		
+call	vector(vector,integer,boolean)	allowed	NOT-TRIED		
+insert	_realtime.extensions	denied	42501	schema	permission denied for schema _realtime
+update	_realtime.extensions	denied	42501	schema	permission denied for schema _realtime
+delete	_realtime.extensions	denied	42501	schema	permission denied for schema _realtime
+truncate	_realtime.extensions	denied	42501	schema	permission denied for schema _realtime
+insert	_realtime.feature_flags	denied	42501	schema	permission denied for schema _realtime
+update	_realtime.feature_flags	denied	42501	schema	permission denied for schema _realtime
+delete	_realtime.feature_flags	denied	42501	schema	permission denied for schema _realtime
+truncate	_realtime.feature_flags	denied	42501	schema	permission denied for schema _realtime
+insert	_realtime.schema_migrations	denied	42501	schema	permission denied for schema _realtime
+update	_realtime.schema_migrations	denied	42501	schema	permission denied for schema _realtime
+delete	_realtime.schema_migrations	denied	42501	schema	permission denied for schema _realtime
+truncate	_realtime.schema_migrations	denied	42501	schema	permission denied for schema _realtime
+insert	_realtime.tenants	denied	42501	schema	permission denied for schema _realtime
+update	_realtime.tenants	denied	42501	schema	permission denied for schema _realtime
+delete	_realtime.tenants	denied	42501	schema	permission denied for schema _realtime
+truncate	_realtime.tenants	denied	42501	schema	permission denied for schema _realtime
+insert	auth.audit_log_entries	denied	42501	schema	permission denied for schema auth
+update	auth.audit_log_entries	denied	42501	schema	permission denied for schema auth
+delete	auth.audit_log_entries	denied	42501	schema	permission denied for schema auth
+truncate	auth.audit_log_entries	denied	42501	schema	permission denied for schema auth
+insert	auth.custom_oauth_providers	denied	42501	schema	permission denied for schema auth
+update	auth.custom_oauth_providers	denied	42501	schema	permission denied for schema auth
+delete	auth.custom_oauth_providers	denied	42501	schema	permission denied for schema auth
+truncate	auth.custom_oauth_providers	denied	42501	schema	permission denied for schema auth
+insert	auth.flow_state	denied	42501	schema	permission denied for schema auth
+update	auth.flow_state	denied	42501	schema	permission denied for schema auth
+delete	auth.flow_state	denied	42501	schema	permission denied for schema auth
+truncate	auth.flow_state	denied	42501	schema	permission denied for schema auth
+insert	auth.identities	denied	42501	schema	permission denied for schema auth
+update	auth.identities	denied	42501	schema	permission denied for schema auth
+delete	auth.identities	denied	42501	schema	permission denied for schema auth
+truncate	auth.identities	denied	42501	schema	permission denied for schema auth
+insert	auth.instances	denied	42501	schema	permission denied for schema auth
+update	auth.instances	denied	42501	schema	permission denied for schema auth
+delete	auth.instances	denied	42501	schema	permission denied for schema auth
+truncate	auth.instances	denied	42501	schema	permission denied for schema auth
+insert	auth.mfa_amr_claims	denied	42501	schema	permission denied for schema auth
+update	auth.mfa_amr_claims	denied	42501	schema	permission denied for schema auth
+delete	auth.mfa_amr_claims	denied	42501	schema	permission denied for schema auth
+truncate	auth.mfa_amr_claims	denied	42501	schema	permission denied for schema auth
+insert	auth.mfa_challenges	denied	42501	schema	permission denied for schema auth
+update	auth.mfa_challenges	denied	42501	schema	permission denied for schema auth
+delete	auth.mfa_challenges	denied	42501	schema	permission denied for schema auth
+truncate	auth.mfa_challenges	denied	42501	schema	permission denied for schema auth
+insert	auth.mfa_factors	denied	42501	schema	permission denied for schema auth
+update	auth.mfa_factors	denied	42501	schema	permission denied for schema auth
+delete	auth.mfa_factors	denied	42501	schema	permission denied for schema auth
+truncate	auth.mfa_factors	denied	42501	schema	permission denied for schema auth
+insert	auth.oauth_authorizations	denied	42501	schema	permission denied for schema auth
+update	auth.oauth_authorizations	denied	42501	schema	permission denied for schema auth
+delete	auth.oauth_authorizations	denied	42501	schema	permission denied for schema auth
+truncate	auth.oauth_authorizations	denied	42501	schema	permission denied for schema auth
+insert	auth.oauth_client_states	denied	42501	schema	permission denied for schema auth
+update	auth.oauth_client_states	denied	42501	schema	permission denied for schema auth
+delete	auth.oauth_client_states	denied	42501	schema	permission denied for schema auth
+truncate	auth.oauth_client_states	denied	42501	schema	permission denied for schema auth
+insert	dxb_internal.ops_live_issued	denied	42501	schema	permission denied for schema dxb_internal
+update	dxb_internal.ops_live_issued	denied	42501	schema	permission denied for schema dxb_internal
+delete	dxb_internal.ops_live_issued	denied	42501	schema	permission denied for schema dxb_internal
+truncate	dxb_internal.ops_live_issued	denied	42501	schema	permission denied for schema dxb_internal
+insert	extensions.pg_stat_statements	denied	42501	schema	permission denied for schema extensions
+update	extensions.pg_stat_statements	denied	42501	schema	permission denied for schema extensions
+delete	extensions.pg_stat_statements	denied	42501	schema	permission denied for schema extensions
+insert	extensions.pg_stat_statements_info	denied	42501	schema	permission denied for schema extensions
+update	extensions.pg_stat_statements_info	denied	42501	schema	permission denied for schema extensions
+delete	extensions.pg_stat_statements_info	denied	42501	schema	permission denied for schema extensions
+insert	net._http_response	allowed	OK		
+update	net._http_response	allowed	OK		
+delete	net._http_response	allowed	OK		
+truncate	net._http_response	allowed	OK		
+insert	net.http_request_queue	allowed	OK		
+update	net.http_request_queue	allowed	OK		
+delete	net.http_request_queue	allowed	OK		
+truncate	net.http_request_queue	allowed	OK		
+insert	pgboss.bam	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.bam	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.bam	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.bam	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.job	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.job	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.job	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.job	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.job_common	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.job_common	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.job_common	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.job_common	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.job_dependency	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.job_dependency	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.job_dependency	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.job_dependency	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.queue	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.queue	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.queue	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.queue	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.queue_stats	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.queue_stats	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.queue_stats	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.queue_stats	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.queue_stats_20261128	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.queue_stats_20261128	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.queue_stats_20261128	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.queue_stats_20261128	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.queue_stats_20261129	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.queue_stats_20261129	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.queue_stats_20261129	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.queue_stats_20261129	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.schedule	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.schedule	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.schedule	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.schedule	denied	42501	schema	permission denied for schema pgboss
+insert	pgboss.subscription	denied	42501	schema	permission denied for schema pgboss
+update	pgboss.subscription	denied	42501	schema	permission denied for schema pgboss
+delete	pgboss.subscription	denied	42501	schema	permission denied for schema pgboss
+truncate	pgboss.subscription	denied	42501	schema	permission denied for schema pgboss
+insert	public.agent_assignments	denied	428C9	other	cannot insert a non-DEFAULT value into column "id"
+update	public.agent_assignments	denied	428C9	other	column "id" can only be updated to DEFAULT
+delete	public.agent_assignments	denied	42501	table	permission denied for table agent_assignments
+truncate	public.agent_assignments	denied	42501	table	permission denied for table agent_assignments
+insert	public.agent_runs	denied	42501	table	permission denied for table agent_runs
+update	public.agent_runs	denied	42501	table	permission denied for table agent_runs
+delete	public.agent_runs	denied	42501	table	permission denied for table agent_runs
+truncate	public.agent_runs	denied	42501	table	permission denied for table agent_runs
+insert	public.agents	denied	42501	table	permission denied for table agents
+update	public.agents	denied	42501	table	permission denied for table agents
+delete	public.agents	denied	42501	table	permission denied for table agents
+truncate	public.agents	denied	42501	table	permission denied for table agents
+insert	public.alerts	denied	42501	table	permission denied for table alerts
+update	public.alerts	denied	42501	table	permission denied for table alerts
+delete	public.alerts	denied	42501	table	permission denied for table alerts
+truncate	public.alerts	denied	42501	table	permission denied for table alerts
+insert	public.approval_rules	denied	42501	table	permission denied for table approval_rules
+update	public.approval_rules	denied	42501	table	permission denied for table approval_rules
+delete	public.approval_rules	denied	42501	table	permission denied for table approval_rules
+truncate	public.approval_rules	denied	42501	table	permission denied for table approval_rules
+insert	public.approvals	denied	42501	table	permission denied for table approvals
+update	public.approvals	denied	42501	table	permission denied for table approvals
+delete	public.approvals	denied	42501	table	permission denied for table approvals
+truncate	public.approvals	denied	42501	table	permission denied for table approvals
+insert	public.audit_log	denied	428C9	other	cannot insert a non-DEFAULT value into column "id"
+update	public.audit_log	denied	428C9	other	column "id" can only be updated to DEFAULT
+delete	public.audit_log	denied	42501	table	permission denied for table audit_log
+truncate	public.audit_log	denied	42501	table	permission denied for table audit_log
+insert	public.budget_state	denied	42501	table	permission denied for table budget_state
+update	public.budget_state	denied	42501	table	permission denied for table budget_state
+delete	public.budget_state	denied	42501	table	permission denied for table budget_state
+truncate	public.budget_state	denied	42501	table	permission denied for table budget_state
+insert	public.ceo_briefings	denied	42501	table	permission denied for table ceo_briefings
+update	public.ceo_briefings	denied	42501	table	permission denied for table ceo_briefings
+delete	public.ceo_briefings	denied	42501	table	permission denied for table ceo_briefings
+truncate	public.ceo_briefings	denied	42501	table	permission denied for table ceo_briefings
+insert	public.chat_messages	denied	42501	table	permission denied for table chat_messages
+update	public.chat_messages	denied	42501	table	permission denied for table chat_messages
+delete	public.chat_messages	denied	42501	table	permission denied for table chat_messages
+truncate	public.chat_messages	denied	42501	table	permission denied for table chat_messages
+insert	realtime.messages	denied	42501	schema	permission denied for schema realtime
+update	realtime.messages	denied	42501	schema	permission denied for schema realtime
+delete	realtime.messages	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.messages	denied	42501	schema	permission denied for schema realtime
+insert	realtime.messages_2026_11_27	denied	42501	schema	permission denied for schema realtime
+update	realtime.messages_2026_11_27	denied	42501	schema	permission denied for schema realtime
+delete	realtime.messages_2026_11_27	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.messages_2026_11_27	denied	42501	schema	permission denied for schema realtime
+insert	realtime.messages_2026_11_28	denied	42501	schema	permission denied for schema realtime
+update	realtime.messages_2026_11_28	denied	42501	schema	permission denied for schema realtime
+delete	realtime.messages_2026_11_28	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.messages_2026_11_28	denied	42501	schema	permission denied for schema realtime
+insert	realtime.messages_2026_11_29	denied	42501	schema	permission denied for schema realtime
+update	realtime.messages_2026_11_29	denied	42501	schema	permission denied for schema realtime
+delete	realtime.messages_2026_11_29	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.messages_2026_11_29	denied	42501	schema	permission denied for schema realtime
+insert	realtime.messages_2026_11_30	denied	42501	schema	permission denied for schema realtime
+update	realtime.messages_2026_11_30	denied	42501	schema	permission denied for schema realtime
+delete	realtime.messages_2026_11_30	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.messages_2026_11_30	denied	42501	schema	permission denied for schema realtime
+insert	realtime.messages_2026_12_01	denied	42501	schema	permission denied for schema realtime
+update	realtime.messages_2026_12_01	denied	42501	schema	permission denied for schema realtime
+delete	realtime.messages_2026_12_01	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.messages_2026_12_01	denied	42501	schema	permission denied for schema realtime
+insert	realtime.schema_migrations	denied	42501	schema	permission denied for schema realtime
+update	realtime.schema_migrations	denied	42501	schema	permission denied for schema realtime
+delete	realtime.schema_migrations	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.schema_migrations	denied	42501	schema	permission denied for schema realtime
+insert	realtime.subscription	denied	42501	schema	permission denied for schema realtime
+update	realtime.subscription	denied	42501	schema	permission denied for schema realtime
+delete	realtime.subscription	denied	42501	schema	permission denied for schema realtime
+truncate	realtime.subscription	denied	42501	schema	permission denied for schema realtime
+insert	supabase_functions.hooks	denied	42501	schema	permission denied for schema supabase_functions
+update	supabase_functions.hooks	denied	42501	schema	permission denied for schema supabase_functions
+delete	supabase_functions.hooks	denied	42501	schema	permission denied for schema supabase_functions
+truncate	supabase_functions.hooks	denied	42501	schema	permission denied for schema supabase_functions
+insert	supabase_functions.migrations	denied	42501	schema	permission denied for schema supabase_functions
+update	supabase_functions.migrations	denied	42501	schema	permission denied for schema supabase_functions
+delete	supabase_functions.migrations	denied	42501	schema	permission denied for schema supabase_functions
+truncate	supabase_functions.migrations	denied	42501	schema	permission denied for schema supabase_functions
+insert	supabase_migrations.schema_migrations	denied	42501	schema	permission denied for schema supabase_migrations
+update	supabase_migrations.schema_migrations	denied	42501	schema	permission denied for schema supabase_migrations
+delete	supabase_migrations.schema_migrations	denied	42501	schema	permission denied for schema supabase_migrations
+truncate	supabase_migrations.schema_migrations	denied	42501	schema	permission denied for schema supabase_migrations
+insert	vault.decrypted_secrets	denied	42501	schema	permission denied for schema vault
+update	vault.decrypted_secrets	denied	42501	schema	permission denied for schema vault
+delete	vault.decrypted_secrets	denied	42501	schema	permission denied for schema vault
+insert	vault.secrets	denied	42501	schema	permission denied for schema vault
+update	vault.secrets	denied	42501	schema	permission denied for schema vault
+delete	vault.secrets	denied	42501	schema	permission denied for schema vault
+truncate	vault.secrets	denied	42501	schema	permission denied for schema vault

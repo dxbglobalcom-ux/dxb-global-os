@@ -1,0 +1,51 @@
+M7a:
+6
+  os_engine | public, net | 7s | off | 5MB | none
+1
+  os_engine | "$user", public | 0 | on | 4MB | none
+M7b:
+  os_engine | m7-holder | ∅ | <insufficient privilege>
+M7c:
+HOLDER os_reader granted=true
+CHAIN_REFUSED busy
+HOLDER released
+CHAIN_GREEN applied=0 standing=2 functions=0 reference=0
+M7d:
+postgres pg_terminate_backend os_reader: returned true
+M7e:
+sender anon pid=5110; delivered=2
+M7f:
+login:os_engine -> _supabase: CONNECTED as os_engine to _supabase
+node:events:497
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: write EPIPE
+    at afterWriteDispatched (node:internal/stream_base_commons:159:15)
+    at writeGeneric (node:internal/stream_base_commons:150:3)
+    at Socket._writeGeneric (node:net:967:11)
+    at Socket._write (node:net:979:8)
+    at writeOrBuffer (node:internal/streams/writable:572:12)
+    at _write (node:internal/streams/writable:501:10)
+    at Writable.write (node:internal/streams/writable:510:10)
+    at console.value (node:internal/console/constructor:303:16)
+    at console.log (node:internal/console/constructor:405:26)
+    at file:///tmp/claude-1000/-home-dxb-DxB-Global-OS/191eb590-7b72-4c6a-b6c1-676c32c1ce7d/scratchpad/7-measure/m7f-db.mts:9:28
+Emitted 'error' event on Socket instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  errno: -32,
+  code: 'EPIPE',
+  syscall: 'write'
+}
+
+Node.js v22.23.3
+M7g:
+  extensions | pgrst_drop_watch | 1
+M7h:
+supabase_etl_admin|3
+M7i:
+  postgres,service_role,supabase_admin,supabase_etl_admin,supabase_read_only_user
+status:
+INSTANCE_STANDING sysid=7713239647203160103

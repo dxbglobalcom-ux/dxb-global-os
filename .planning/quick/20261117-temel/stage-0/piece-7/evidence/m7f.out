@@ -1,0 +1,93 @@
+#### os_engine
+  _supabase | t | t | t | f | ∅
+  postgres | t | t | t | f | {=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}
+  template0 | f | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+  template1 | t | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+== temp table (rolled back)
+  (BEGIN )
+  (CREATE )
+  (INSERT 1)
+  1
+  (ROLLBACK )
+== create schema
+  ERROR 42501 permission denied for database postgres
+== create in public
+  ERROR 42501 permission denied for schema public
+== create function in public
+  ERROR 42501 permission denied for schema public
+== create database
+  ERROR 42501 permission denied to create database
+#### os_executor
+  _supabase | t | t | t | f | ∅
+  postgres | t | t | t | f | {=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}
+  template0 | f | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+  template1 | t | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+== temp table (rolled back)
+  (BEGIN )
+  (CREATE )
+  (INSERT 1)
+  1
+  (ROLLBACK )
+== create schema
+  ERROR 42501 permission denied for database postgres
+== create in public
+  ERROR 42501 permission denied for schema public
+== create function in public
+  ERROR 42501 permission denied for schema public
+== create database
+  ERROR 42501 permission denied to create database
+#### os_intake
+  _supabase | t | t | t | f | ∅
+  postgres | t | t | t | f | {=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}
+  template0 | f | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+  template1 | t | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+== temp table (rolled back)
+  (BEGIN )
+  (CREATE )
+  (INSERT 1)
+  1
+  (ROLLBACK )
+== create schema
+  ERROR 42501 permission denied for database postgres
+== create in public
+  ERROR 42501 permission denied for schema public
+== create function in public
+  ERROR 42501 permission denied for schema public
+== create database
+  ERROR 42501 permission denied to create database
+#### os_reader
+  _supabase | t | t | t | f | ∅
+  postgres | t | t | t | f | {=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}
+  template0 | f | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+  template1 | t | t | f | f | {=c/supabase_admin,supabase_admin=CTc/supabase_admin}
+== temp table (rolled back)
+  (BEGIN )
+  (CREATE )
+  (INSERT 1)
+  1
+  (ROLLBACK )
+== create schema
+  ERROR 42501 permission denied for database postgres
+== create in public
+  ERROR 42501 permission denied for schema public
+== create function in public
+  ERROR 42501 permission denied for schema public
+== create database
+  ERROR 42501 permission denied to create database
+login:os_engine -> _supabase: CONNECTED as os_engine to _supabase
+login:os_engine -> template1: CONNECTED as os_engine to template1
+login:os_engine -> template0: 55000 database "template0" is not currently accepting connections
+login:os_executor -> _supabase: CONNECTED as os_executor to _supabase
+login:os_executor -> template1: CONNECTED as os_executor to template1
+login:os_executor -> template0: 55000 database "template0" is not currently accepting connections
+login:os_intake -> _supabase: CONNECTED as os_intake to _supabase
+login:os_intake -> template1: CONNECTED as os_intake to template1
+login:os_intake -> template0: 55000 database "template0" is not currently accepting connections
+login:os_reader -> _supabase: CONNECTED as os_reader to _supabase
+login:os_reader -> template1: CONNECTED as os_reader to template1
+login:os_reader -> template0: 55000 database "template0" is not currently accepting connections
+schemas (name, owner, USAGE, CREATE): [{"nspname":"_analytics","o":"postgres","u":false,"c":false},{"nspname":"_supavisor","o":"postgres","u":false,"c":false},{"nspname":"public","o":"pg_database_owner","u":true,"c":false}]
+relations per schema, of which SELECT-able: []
+functions EXECUTE-able with schema USAGE: []
+create in public: "42501 permission denied for schema public"
+temp table: undefined

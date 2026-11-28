@@ -1,0 +1,18 @@
+import { createRequire } from "node:module";
+const req = createRequire("/home/dxb/DxB Global OS/foundation/bench/");
+const { Client } = req("pg");
+const { urlFor } = await import("./q.mts");
+const l = new Client({ connectionString: urlFor("login:os_engine") }); await l.connect();
+const got: any[] = []; l.on("notification", (n: any) => got.push(n));
+await l.query("listen os_wake");
+const s = new Client({ connectionString: urlFor("pw:authenticator") }); await s.connect();
+await s.query("set role anon");
+const sp = (await s.query("select pg_backend_pid() p, current_user u")).rows[0];
+await s.query("notify os_wake, 'x'");
+await s.query("select pg_notify('os_wake', 'from-pg_notify')");
+await new Promise((r) => setTimeout(r, 500));
+console.log(`sender ${sp.u} pid=${sp.p}; delivered=${got.length}`);
+for (const n of got) console.log(`  notification fields: ${Object.keys(n).join(",")} channel=${n.channel} payload=${n.payload} processId=${n.processId} (matches sender pid: ${n.processId === sp.p})`);
+const who = (await l.query("select usename, application_name from pg_stat_activity where pid=$1", [sp.p])).rows[0];
+console.log(`  the listener (os_engine) looking the pid up in pg_stat_activity: ${JSON.stringify(who)}`);
+await s.end(); await l.end();
