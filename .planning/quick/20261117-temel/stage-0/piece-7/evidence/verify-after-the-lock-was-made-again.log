@@ -1,0 +1,92 @@
+## a13b6c7c657e520a605fb83364018be1563035f9 2026-11-28T16:55:31Z
+$ node foundation/lock/src/cli.ts verify piece-7 --rev HEAD
+JUDGE extracted lock=ab3bf643dc58f114c1d4001e3d978369cbd43a6a
+Scope: all 20 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +396
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 396, reused 396, downloaded 0, added 396, done
+[WARN] Failed to create bin at /home/dxb/.cache/dxb/foundation-verify/run-Ml1aLA/candidate/node_modules/.bin/dxb. ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-Ml1aLA/candidate/tools/dxb-cli/dist/index.js'
+[WARN] Failed to create bin at /home/dxb/.cache/dxb/foundation-verify/run-Ml1aLA/candidate/node_modules/.bin/video-learn. ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-Ml1aLA/candidate/tools/video-learn/dist/cli.js'
+
+dependencies:
++ @playwright/mcp 0.0.78
++ @upstash/context7-mcp 3.2.4
+
+devDependencies:
++ @dxb/cli 0.0.0 <- tools/dxb-cli
++ @dxb/video-learn 0.0.0 <- tools/video-learn
++ @modelcontextprotocol/sdk 1.29.0
++ @playwright/test 1.61.1
++ @testing-library/react 16.3.2
++ @types/node 22.20.0
++ jsdom 29.1.1
++ kysely 0.29.3
++ react 19.2.7
++ react-dom 19.2.7
++ supabase 2.109.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 798ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Ml1aLA/candidate/foundation/tests
+
+ ✓ separation/the-attempts-on-a-fresh-instance.test.ts (29 tests) 57417ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > fresh makes an instance: INSTANCE_UP, listed  51930ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  344ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time  334ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.2 the sweep, each login: every relation, sequence and function outside, each operation — no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it  874ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the sweep can go red: SELECT on public.agents granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.3 and C.4 each name it; taken back: all three clean, the table's ACL as it was  680ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal  461ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > down → INSTANCE_DOWN  1567ms
+ ✓ separation/the-text-on-a-fresh-instance.test.ts (16 tests) 57583ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > fresh makes an instance: INSTANCE_UP, listed  52107ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant select on a table of public to os_engine → that grant's line, to a chain role outside; revoked → equal  300ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner with no grant adds no line; one with select granted to authenticated adds that grant's line; both dropped → equal  423ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in os by the owner adds no line — the owner's default closes it to PUBLIC; granted to PUBLIC → that grant's line; dropped → equal  422ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal  394ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > down → INSTANCE_DOWN  1463ms
+ ✓ separation/without-the-bench.test.ts (76 tests) 1902ms
+
+ Test Files  3 passed (3)
+      Tests  121 passed (121)
+   Start at  17:55:33
+   Duration  117.63s (transform 251ms, setup 0ms, collect 415ms, tests 116.90s, environment 0ms, prepare 94ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:11
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:12
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:31
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:35
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:118
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:119
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:138
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:142
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:220
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:221
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:240
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:244
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:370
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:371
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:390
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:394
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:479
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:480
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:499
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:503
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:579
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:580
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:599
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:603
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:667
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:668
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:687
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:691
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:817
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:818
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:837
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-7/evidence/verify-at-the-code-commit.log:841
+LOCK_GREEN piece=piece-7 lock=ab3bf643dc58f114c1d4001e3d978369cbd43a6a candidate=c8f69ac3cc748c76fc67868bbefb5889db95394f cases=121
+piece-7 exit=0
