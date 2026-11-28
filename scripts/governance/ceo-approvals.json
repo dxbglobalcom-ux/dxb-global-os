@@ -3497,5 +3497,29 @@
     "conditions": "A yes given on trust, in his own words without looking: the soundness of the corrections stays the engineers' responsibility. It replaces the earlier answer of session 5af9a172 that no row is opened.",
     "session": "Fable 5.2 session 191eb590 — heard first-hand (dictated), 2026-11-28, about 15:50.",
     "where": "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md, the memory's row; .planning/quick/20261117-temel/PLAN.md"
+  },
+  "armoury-skill-effect-gallery-2026-11-28": {
+    "date": "2026-11-28",
+    "what": "Put on the to-do list: in the armoury, a place (he suggests a sub-tab) where pressing a skill shows what that skill produces — for the design skills, the same thing (for example the jobs area) rendered once per skill, so he sees each skill's effect side by side.",
+    "verbatim": "\"ben tasarımda tasarımların skill'lerine göre o şeyi farklı görsel olan her şeyi görmek istiyorum. Bak bu şu tasarım skill'ine göre yapıldı. Bu tasarım skill'ine göre yapıldı. Yani o hangi nasıl görünecek? Mesela işler falan filan. … cephaneliklerin alt sekmesi olarak mı acaba şey olur? … ona bastığımız zaman bir skill var. Nasıl bir şey oluşturduğunu yani nasıl bir etki yarattığını görmek için … Bunu yapılacaklar listesine şey yapabilir miyiz? Koyabilir miyiz?\"",
+    "conditions": "Where it sits (a sub-tab of the armoury) is his suggestion put as a question, not a ruling. Placed as a leg of B31, the row that already owns the armoury tab; no new row.",
+    "session": "Fable 5.2 session 9a34a08c — heard first-hand (dictated), 2026-11-28, about 18:10.",
+    "where": ".planning/board-rows/B31.md, Leg 2026-11-28"
+  },
+  "first-screen-drawing-g-rejected-and-his-notes-2026-11-28": {
+    "date": "2026-11-28",
+    "what": "The drawing of the command screen and the emblem made on 2026-11-28 (out/G) is not accepted; the emblem is rejected outright. He ordered his remarks on it kept as notes. The holding's name as he last said it in this talk: DxB Global Tech Holding.",
+    "verbatim": "\"Öncelikle amblemi hiç beğenmedim. Yani alakası yok. … artıları da var, eksileri de var. Gerçekten. Maalesef bunu kabul edemeyeceğim. … Benim istediğim gibi değil.\" · \"dashboard içinde dashboardlar olması lazım. Herkesin kendi dünyası olması lazım. Bunu da not al lütfen.\" · \"Bu arada isimde aslında DxB Global Technology DxB Global Tech Holding. Evet.\" · \"bu holding operating sistemi bizim aynı zamanda vitrinimiz\"",
+    "conditions": "A rejection and notes, not an acceptance of anything. Earlier in the same talk he also said 'DxB Global Group / DxB Global Holding'; the last form is recorded as his latest word, not as a registered legal name. Whether the design is drawn now or after the build was his open question when this was written.",
+    "session": "Fable 5.2 session 9a34a08c — heard first-hand (dictated), 2026-11-28, about 18:45–20:30.",
+    "where": ".planning/board-rows/B32.md, Leg 2026-11-28"
+  },
+  "screens-drawn-as-each-part-is-built-2026-11-29": {
+    "date": "2026-11-29",
+    "what": "The screens are drawn as each part of the holding is built, not at the start of the build: an office's own dashboard when that office is built; the home screen, the emblem, the loading animation and the entrance last, when the parts stand. It replaces 'stage 0 — the first drawing is the screen stage 1 will show' in the approved order of 2026-11-22.",
+    "verbatim": "\"her parça kurulurken çizilebilir. aynen.\"",
+    "conditions": "His answer to the lead's question 'ekranlar şimdi mi, her parça kurulurken mi çizilsin'. The method stays: the look is settled on pictures first, he sees a drawing before a working screen. The pictures of 2026-11-28/29 are a direction he has not yet judged.",
+    "session": "Fable 5.2 session 9a34a08c — typed by him, 2026-11-29, about 00:55.",
+    "where": ".planning/quick/20261117-temel/reorder/ORDER.md (B32's row, stage 0); HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md B32; .planning/board-rows/B32.md"
   }
 }
