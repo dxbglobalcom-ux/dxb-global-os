@@ -1,0 +1,18 @@
+== who
+  os_engine | os_engine
+== fn_org_actor as os login (read only txn)
+  (BEGIN )
+  ∅
+  (ROLLBACK )
+== fn_setting_numeric unknown key
+  (BEGIN )
+  7
+  (ROLLBACK )
+== resolve_setting directly
+  ERROR 42501 permission denied for function resolve_setting
+== an invoker fn that reads a table: fn_default_company_id
+  ERROR 42501 permission denied for table companies
+== a trigger definer called directly
+  ERROR 0A000 trigger functions can only be called as triggers
+== settings table direct
+  ERROR 42P01 relation "public.settings" does not exist
