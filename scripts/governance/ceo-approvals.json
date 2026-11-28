@@ -3484,10 +3484,18 @@
   },
   "week-writers-fable-medium-fable-high-opus-xhigh-2026-11-28": {
     "date": "2026-11-28",
-    "what": "This week's writers are Fable 5.2 at medium, Fable 5.2 at high and Opus 5.5 at xhigh; Opus 5.5 at high does not write. It corrects the writers named in week-arrangement-fable-high-opus-xhigh-write-2026-11-28; the rest of that arrangement stands.",
-    "verbatim": "\"Hayır ya, Fable Medium bile daha iyi. Opus High değil, Fable Medium, Fable High, ve Opus X High olsun yazarlar.\"",
+    "what": "This week's writers: Fable 5.2 at high writes most; Fable 5.2 at medium and Opus 5.5 at xhigh write too; Opus 5.5 at high may write, though he holds Fable at medium the better writer. At most two Fable high writing hands are open at once and they carry the writing on; the other hands may be Opus. It corrects the writers named in week-arrangement-fable-high-opus-xhigh-write-2026-11-28; the rest of that arrangement stands.",
+    "verbatim": "\"Hayır ya, Fable Medium bile daha iyi. Opus High değil, Fable Medium, Fable High, ve Opus X High olsun yazarlar.\" — then, a few minutes later: \"Opus High de olabilir ama Fable Medium'un yazması daha iyi. Opus High'in yazmasından diye düşünüyorum. Bana kalırsa en çok Fable High yazsın. Yani böyle ama 5-6 tane şey açılmasın yani. Ajan Fable High'da. En fazla 2 tane ajan açılsın. Onlar yazıma devam etsin. Diğerleri Opus olabilir vesaire.\"",
     "conditions": "Said after the lead proposed that an Opus hand write a correction of the records. Which piece goes to which writer stays the lead's judgement.",
     "session": "Fable 5.2 session 191eb590 — heard first-hand (dictated), 2026-11-28, about 15:40.",
     "where": ".planning/STATE.md, Next, item 000f"
+  },
+  "memory-records-corrected-and-a-row-opened-2026-11-28": {
+    "date": "2026-11-28",
+    "what": "The records on the holding's memory are corrected where they contradict each other or leave a gap (the seven points the lead listed to him on 2026-11-28), and a board row is opened for building the memory itself; its first work is the draft of the list of business questions.",
+    "verbatim": "\"Ayrıca senin yukarıda önerdiğin şeyleri de ben sana okudum falan filan. Önerdiklerini de kabul ediyorum. Sana güvenerek bakmadım hiç.\"",
+    "conditions": "A yes given on trust, in his own words without looking: the soundness of the corrections stays the engineers' responsibility. It replaces the earlier answer of session 5af9a172 that no row is opened.",
+    "session": "Fable 5.2 session 191eb590 — heard first-hand (dictated), 2026-11-28, about 15:50.",
+    "where": "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md, the memory's row; .planning/quick/20261117-temel/PLAN.md"
   }
 }
