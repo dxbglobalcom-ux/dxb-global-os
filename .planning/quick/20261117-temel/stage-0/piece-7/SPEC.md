@@ -140,7 +140,8 @@ line like any other.
 
 **What a line costs later.** A piece that gives anyone outside a privilege on the new side — the dashboard as
 `authenticated`, PLAN.md §2 A — adds that line to the real text in its own lock commit and says why in its contract.
-A table made in `os` with no grant outside adds no line.
+A table made in `os` with no grant outside adds no line — unless it is built on something outside: a column of a
+type of `public` (`vector`) is a `depends` line (measured by the code hand, §10.4).
 
 ## 5. The command and the library
 
@@ -330,7 +331,9 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
    definer functions and 34 views are `postgres`'s and run with its rights for whoever may call them — one of them
    pointed at a table of `os` would open it to the old runtime's roles with no grant on the new side. The `depends`
    line (§4) sees that for views, rules, triggers and parsed SQL bodies; a plpgsql body or dynamic SQL is seen by
-   nothing (limit 7). **For stage 5:** after the key turns nothing of any runtime logs in as the installer (PLAN.md
+   nothing (limit 7). The installer may also, with no privilege on the new side asked: add a table it does not own
+   to `supabase_realtime`, make a publication for all tables, and make an event trigger — each is a `publishes` or
+   an `event-trigger` line. **For stage 5:** after the key turns nothing of any runtime logs in as the installer (PLAN.md
    §8 item 3 measures the company's daemons), and the frozen archive's objects are owned by a role that holds no
    `power` line, or the runtime roles' EXECUTE and SELECT on them are taken back.
 2. **The schema `net` is a table both sides share, and an outward door beside the outward door.** Every login
@@ -365,7 +368,7 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
    live on the company's server is stage 5's question.
 4a. **The attribute REPLICATION reads every change** written to `os`, whatever the grants: `postgres`,
    `dashboard_user`, `supabase_etl_admin`, `supabase_replication_admin` and the superuser hold it (§10.1; whether
-   the bench's `wal_level` lets a slot be made was not tried). They are `power … reads-changes` lines.
+   the bench's `wal_level` is `logical`; making a slot was not tried). They are `power … reads-changes` lines.
 4b. **The cluster's other databases.** Every login may connect to `_supabase` and `template1` and make temporary
    tables in the first; the text reads the connected database only. Measured before the contract (`m7f.out`): in
    `_supabase` a login has USAGE on its `public` schema alone, with nothing in it. A case holds that (§10.1).
@@ -444,4 +447,53 @@ cut to prove — wider than ACLs — not proven.
   system's grants is a piece with its own contract, not a correction.
 - Its question 8 (the 23 invoker functions' bodies, unread by it) stays as §9.7 says: an invoker function gives its
   caller's rights and no more; the one tried was refused at the table (`lead-u2.out`).
+
+### 10.3 What the corrections' cases pinned
+
+The test hand's readings, accepted by the lead; 159 cases in the lock after them.
+
+1. **The real text is 395 lines:** five `power … reads-changes` lines and the platform's six event triggers —
+   `pgrst_ddl_watch` and `pgrst_drop_watch`, and four that act only when an extension is made or dropped (the line
+   does not carry the tags). No `depends` and no `publishes` line today: no dependency crosses, and
+   `supabase_realtime` is not for all tables and has no member.
+2. **`depends`:** one line a row of `pg_depend`, every dependency type, each end `<type> <identity>` of
+   `pg_identify_object`, the side decided by `placeOf`; a view that names columns gives a line a column. Left out
+   by "two ends on different sides" alone: a view's own rule, a row type, a table on its schema. An end with no
+   place gives no line. **[lead]** An internal trigger gives none — its name carries an oid — and the foreign key
+   that made it is seen by its constraint's own line; no case holds a foreign key across the line (for 7b's
+   lock).
+3. **The path of A1 writes two tables:** the row in `public.approvals`, and through that table's own broadcast
+   trigger a private message on `dxb:approvals` in `realtime.messages` carrying the objective. The case sees and
+   removes both. (The lead's first measurement removed the approvals row only; that instance was destroyed.)
+4. **§3 fact 6 corrected:** the installer's refused grant on a language is not without effect — it turns the
+   language's ACL from NULL to stored, and the text goes red on `default` → `stored`. No test runs it.
+5. `grant os_reader to authenticated with set true` gives four `becomes` lines (everyone who may become
+   `authenticated` may then become `os_reader`); `pg_write_all_data` given to `authenticated` gives the installer
+   the power too, by inheritance. An `owner schema` line on the new side can only be `os` or `os_chain` changing
+   hands. Refused to the installer and done by the bench's superuser in the cases: granting `pg_write_all_data`,
+   giving a table of `public` to `os_owner`, altering a reserved role.
+6. **One privilege at a time:** each of the eight states allows exactly its own form; no form needs a second
+   privilege. The bench's guard (`assertFoundationTarget`) passes on every connection that uses the platform's
+   local password, and is asked before the role is taken; in `_supabase` and `template1` the cluster is checked
+   and the database is not, since the list names database `postgres`. `template0` answers 55000; `_supabase`
+   gives USAGE on its `public` alone and nothing in it.
+
+### 10.4 What the corrections' code settled
+
+The code met the real text on its first reading (`SEPARATION_EQUAL lines=395`); no disagreement with a case.
+
+1. Equal `depends` lines repeat: one line a row of `pg_depend`, never folded. A sub-object stands where its object
+   does. An end that has a place and no identity fails the read rather than dropping the line.
+2. A foreign key from a table of `os` to `public.agents` gives two lines — the constraint on the referenced index
+   and on the referenced column; the two internal triggers the server puts on `public.agents` are the rows the
+   lead's rule leaves out (every `tgisinternal` trigger).
+3. `publishes` says a publication's own rows and is not expanded: a table carried by all-tables or by its schema
+   has no line of its own, and an all-tables publication is a line whether or not a table stands on the new side.
+   Column lists and row filters are not said.
+4. Which side a schema is on is asked in one place (`onTheNewSide`); nothing of the snapshot's code changed in the
+   corrections.
+
+The lock's verdicts: `evidence/verify-at-the-code-commit.log` (pieces 1–6 green, piece 7 red on a step with no
+assertion), `verify-after-the-lock-was-made-again.log` (piece 7 green, 121), and at the corrections' commit, every
+lock: `verify-at-the-corrections-commit.log`.
 

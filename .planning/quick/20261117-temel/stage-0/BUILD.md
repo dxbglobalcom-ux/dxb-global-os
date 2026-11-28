@@ -390,6 +390,60 @@ test: PUBLIC's USAGE on `public` and the 23 invoker functions (no table of the o
 `authenticated` and `auth.users`, by PLAN.md's own decision; the installer and the platform's administrators, who read
 everything and serve nothing at runtime; LISTEN/NOTIFY, which has no privileges and is separated by name only.
 
+*7 done 2026-11-28 (`piece-7/SPEC.md`, its audits `fable-audit.md` and `ASTRA.md` and evidence beside it) — and **the
+sentence it was cut to prove is not true on this bench; piece 7b closes what can be closed.** What stands: **the
+separation text** — `separationOf(target)`, `pnpm foundation:chain separation [--check <file>]` (`SEPARATION_EQUAL` or
+every differing line), read as the snapshot is: every role and membership of the cluster; every ACL item, owner and
+default privilege that crosses the line between the new side (the snapshot's own covered set) and everything else;
+who holds a wholesale power (reads all, writes all, signals, passes row security, reads changes) or may become a
+chain role; every catalogue dependency whose ends stand on different sides; every event trigger; what a publication
+carries of the new side. **The real text** (`foundation/tests/separation/expected/real.separation.txt`, 395 lines,
+written from the raw evidence before the code) is the one allow-list: the code met it on its first reading. **The
+attempts**, on real connections: as each of the four logins every relation, sequence and function outside — 504
+objects, 936 statements, 837 refused with 42501, 90 writes to views that take none (55000), 9 allowed on the two
+`net` tables, 179 named and untried, no mismatch with the catalogue — a denial counted only after the same form
+succeeded on the same connection, one privilege at a time; from the other side every identity of the old runtime
+and of the platform that can log in, refused everything on the new side. 159 cases in piece 7's lock. **Measured
+first, and what BUILD.md's own text above had wrong:** everything a new login holds outside it holds through
+PUBLIC — and that is more than "the 23 invoker functions": 22 definer functions of the old application and the
+schema `net`. **Through a definer trigger function bound to a temporary table of its own, `os_engine` put a pending
+approval into the old `public.approvals`** (found by both auditors apart, measured by the lead:
+`piece-7/evidence/lead-a1-*`); a case shows the path and undoes it. "No table of the old system is reachable through
+them" was false, and "the installer … serves nothing at runtime" is true of the new system only: the old runtime
+logs in as `postgres`. The audit: GPT-6.2 Sol's pass was stopped by its provider's content flag with no finding;
+the same brief went to GPT-6.2 Astra (REFUTED, 5 blocking, 8 to fix) and to Fable 5.2 in its walled box (REFUTED, 2
+blocking, 7 to fix) — both found the text sound as far as ACLs reach and the piece's sentence not proven; the
+corrections taken tests-first (SPEC §10.1), the rest named with reasons (§10.2). **For piece 7b:** SPEC §9.3. **For
+the piece that first makes a table in `os` (8):** a table with no grant outside adds no line to the real text — but
+a column of a type of `public` (`vector`) is a `depends` line, and the dashboard's grants to `authenticated` are
+lines, each accepted in that piece's lock commit. **For piece 9:** the installer may add a table it does not own
+to `supabase_realtime`; a member of the new side is a `publishes` line. **For piece 13:** the bench command runs
+`separation --check` on the real text beside the snapshot's check, and calls the chain's commands as the tests do
+(`node …/cli.ts`) — `pnpm` adds a line of its own to stdout on a refusal. **For stage 5, before a new login serves
+on the company's database** (SPEC §9, each with its measurement): nothing of any runtime logs in as the installer,
+and the frozen archive's objects do not run with a power; the platform's superuser takes PUBLIC's USAGE on `net`
+back; PUBLIC holds EXECUTE on no definer function of the old schemas (7b's file, read there); the signing setting
+the platform gives every role (`app.settings.jwt_secret`) is not readable by a new login; who holds REPLICATION;
+`alter role all set …`, which stops this server when any login says it, is tried on a disposable copy of the
+company's image — never on the company; the company's own real text is written, read with SELECT only. Costs: one
+lead session, contract to records (Fable's own week 4 % → about 18 %; the lead's context to about 52 %, past the
+45 % a piece is cut for — two audits' corrections were the part that did not fit); a measuring helper on Opus 5.5
+at medium and a gatherer on Sonnet 5.5; on Fable 5.2 at high three test hands and two code hands, about 1.5M
+tokens; Astra 0.2M; a `verify --all` about 18 minutes.*
+
+**7b — the old definer functions closed to PUBLIC, by the chain.** [lead, cut after piece 7's audits] The first file
+of the real chain that changes anything outside `os`: it takes PUBLIC's EXECUTE on every SECURITY DEFINER function
+of the old schemas back and hands it by name to each old role that held it through PUBLIC — read from the catalogue,
+never from a list of names, so that the same file holds on the company's database at stage 5. *Measured first:* that
+the old triggers still fire and the old roles still call what they called (a trigger's EXECUTE is asked when it is
+made, not when it fires); what the same statement meets on the old bench, where the 22 are already not PUBLIC's;
+whether an `in`/`out` line of piece 6c's outside text and the upgrade's proof (`from.txt`) take the file as their
+rules say (piece 6c's SPEC §7: the locked case that holds the real outside text empty changes in a lock commit, with
+a case that reads each accepted line's final state). *Shown:* piece 7's case of the path through a temporary table
+turns from "written" to "refused"; the 22 `grant function … to PUBLIC` lines leave the real separation text and the
+by-name lines enter the snapshot; a foreign key across the line gets its case (piece 7's SPEC §10.3 item 2). Not in
+7b: `net` (the installer cannot close it — stage 5, the platform's superuser), the signing setting, the old views.
+
 **8 — the liveness table (N.1), thin.** `os.liveness`: a stable identity, its kind from the vocabulary, when it was
 last observed (empty until it is), what was observed, the failure's text, readiness. Reference rows for the three
 processes that have a login; the voice daemon's row arrives with its login. One door, `liveness_beat()`: a process
@@ -437,7 +491,7 @@ DATA_MODEL's change discipline in place, PLAN.md §6 and §8, the board row, STA
 
 ## 7. Order
 
-`0a` → `0b` (what touches stage 0) → `1` → `2` → `3` → `4` → `5` → `6` → `7` → `8` → `9` → `10` → `13` → `14`;
+`0a` → `0b` (what touches stage 0) → `1` → `2` → `3` → `4` → `5` → `6` → `7` → `7b` → `8` → `9` → `10` → `13` → `14`;
 `11` and `12` beside, after `2`.
 
 ## 8. Risks
