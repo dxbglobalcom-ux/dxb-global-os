@@ -13,7 +13,7 @@ import type { TheRun } from "./the-build.ts";
 // (its value enters no digest), and a change made and undone inside one build (net effect only).
 
 /** A schema file the case writes into a root of its own: it makes a table and a role outside os and drops both. */
-const MADE_AND_UNDONE_FILE = "0007-made-and-undone.sql";
+const MADE_AND_UNDONE_FILE = "9007-made-and-undone.sql";
 const MADE_AND_UNDONE = [
   "-- Made and undone inside one build (piece 6c, SPEC §6 B.7): nothing of it stands when the build ends.",
   "create table public.made_and_undone (id integer primary key, note text);",
@@ -43,10 +43,10 @@ export function pinnedLimits(step: Step, run: TheRun): void {
     await expectOutsideEqual(run.fresh, EXPECTED_FURTHER);
   });
 
-  step("B.7 a change made and undone inside one build is not seen: chain up --root <B, 0006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one", 4 * COMMAND_MS, async () => {
+  step("B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one", 4 * COMMAND_MS, async () => {
     const root = rootFurther();
     writeFileSync(join(root, "schema", MADE_AND_UNDONE_FILE), MADE_AND_UNDONE);
-    expectChainSaid(await chainCommand(["up", "--root", root], COMMAND_MS), "CHAIN_GREEN applied=1 standing=7 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", root], COMMAND_MS), "CHAIN_GREEN applied=1 standing=8 functions=3 reference=1", 0);
     await expectOutsideEqual(run.built, run.nothing);
     await expectOutsideEqual(run.fresh, EXPECTED_FURTHER);
   });

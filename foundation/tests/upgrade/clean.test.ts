@@ -38,8 +38,8 @@ describe("piece 6b — B on a fresh instance: clean", () => {
     expect(readInstances()).toHaveLength(1);
   });
 
-  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=5 standing=5 functions=3 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=5 standing=5 functions=3 reference=1", 0);
+  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=6 standing=6 functions=3 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=6 standing=6 functions=3 reference=1", 0);
     await expectEqual(EXPECTED_B, linesOf(EXPECTED_B));
   });
 
@@ -49,10 +49,10 @@ describe("piece 6b — B on a fresh instance: clean", () => {
   });
 
   // Beyond §6 B, and at no instance's cost: SPEC §9 reads from the files' text that C's index is absent from a clean
-  // build. Run here on the clean B, whose os.parts holds no row: 0006 is green, writes its ledger row, and makes
+  // build. Run here on the clean B, whose os.parts holds no row: 9006 is green, writes its ledger row, and makes
   // nothing else the snapshot or the rows read.
-  step("C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 0006's ledger line alone — no index; rows as before", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=6 functions=3 reference=1", 0);
+  step("C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=7 functions=3 reference=1", 0);
     await expectRedBy(EXPECTED_B, { actualOnly: [C_LEDGER_LINE] });
     await expectRowsPrinted(CLEAN_B_ROWS);
   });

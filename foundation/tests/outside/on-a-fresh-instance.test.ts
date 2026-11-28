@@ -17,7 +17,7 @@ import { removeWhatWasKeptAside } from "./fixtures/the-outside.ts";
 // again before the next.
 
 const step = orderedSteps();
-const run: TheRun = { fresh: "", built: "", nothing: "" };
+const run: TheRun = { fresh: "", built: "", nothing: "", freshAcls: new Map() };
 
 describe("piece 6c — what a build changes outside os, on a fresh instance, in order", () => {
   afterAll(async () => {

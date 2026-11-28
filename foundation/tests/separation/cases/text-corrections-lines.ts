@@ -8,6 +8,7 @@ import { anAct, asked } from "./text-red-then-equal.ts";
 // `publishes`. Red, then equal again, as text-red-then-equal.ts has it. Every line is written down here by hand: a
 // `depends` end as `pg_identify_object(classid, objid, objsubid)` said it on the bench — `<type> <identity>` — for
 // the rows of `pg_depend` whose two ends stand in schemas on different sides, read before any code for it existed.
+// The foreign key across the line is the debt piece 7 left for piece 7b's lock (its SPEC §10.3 item 2; 7b's §5 T2.8).
 
 /** A trigger function of the old application that PUBLIC may execute and that runs as its caller. */
 const AN_OLD_TRIGGER_FUNCTION = "public.fn_chat_touch_session()";
@@ -61,6 +62,20 @@ export function theLinesTheAuditsAdded(step: Step): void {
     act: () => asTheOwner(`create trigger sep_text_calls before insert on os.sep_text_watched for each row execute function ${AN_OLD_TRIGGER_FUNCTION}`),
     undo: () => asTheOwner("drop table if exists os.sep_text_watched"),
     lines: [`depends trigger sep_text_calls on os.sep_text_watched on function ${AN_OLD_TRIGGER_FUNCTION}`],
+  });
+
+  // The owner holds no REFERENCES on public.agents and the installer does not own the table, so the superuser adds
+  // the key. A foreign key is two rows of pg_depend across the line: its constraint on the column it references and
+  // on the unique index that backs that column. The four triggers the server makes for it — two of them on
+  // public.agents — are internal and give no line: the two lines are the whole difference.
+  anAct(step, "T2.8 a table made in os by the owner adds no line; a foreign key from it to public.agents, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal", {
+    addingNoLine: () => asTheOwner("create table os.sep_text_refers (agent uuid)"),
+    act: () => asTheSuperuser("alter table os.sep_text_refers add constraint sep_text_refers_fk foreign key (agent) references public.agents (id)"),
+    undo: () => asTheOwner("drop table if exists os.sep_text_refers"),
+    lines: [
+      "depends table constraint sep_text_refers_fk on os.sep_text_refers on index public.agents_pkey",
+      "depends table constraint sep_text_refers_fk on os.sep_text_refers on table column public.agents.id",
+    ],
   });
 
   // The installer may make one on this bench. Its function is the installer's in public, closed to PUBLIC by the

@@ -41,18 +41,20 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
     "foundation/tests/outside/cases/after-the-audit.ts": "ced04b295d6cba9fd01cae96db3901c26a69cacf",
     "foundation/tests/outside/cases/outside-of.ts": "4f0690c910a3442a36e9d00181731904b7c97fa2",
-    "foundation/tests/outside/cases/pinned-limits.ts": "02eeb10640fdb3f58dbbd4486153a77090961160",
-    "foundation/tests/outside/cases/red-then-green.ts": "689b6a0753195cce9e771e3829853aa0183b5d17",
+    "foundation/tests/outside/cases/pinned-limits.ts": "f81008d55c8a2f456c6f1c949e040c78ea5ae723",
+    "foundation/tests/outside/cases/red-then-green.ts": "6a40ca1f43339f157f7b8e1a68b161c4adda6ce0",
     "foundation/tests/outside/cases/refusals.ts": "e6daab11254d6ac1fff8997bd5da14d842181e45",
-    "foundation/tests/outside/cases/the-build.ts": "0e74e11099b09d19f33471766b936d7f3ad83df6",
-    "foundation/tests/outside/cases/the-texts.ts": "87551845adc7f17bbb789c1e2370eee33c745879",
-    "foundation/tests/outside/expected/fixture.outside.txt": "9f68ffee841669cb405bdaef205dca43caae43e8",
-    "foundation/tests/outside/expected/further.outside.txt": "b0c7a1807ee1ad9547708c5050dbb0e6931b4084",
-    "foundation/tests/outside/expected/real.outside.txt": "358df9a0d57fdd5df031340e67fb4d913a228672",
-    "foundation/tests/outside/fixtures/chain-further/schema/0006-further-outside.sql": "7118b10e36b9e1e459c4ad58cd70ba74f4a395b9",
+    "foundation/tests/outside/cases/the-build.ts": "95a949b57ce9446bf220e9e8e721ca2af74d4624",
+    "foundation/tests/outside/cases/the-old-definer-functions.ts": "81c0428b72d4889b00c549e2e5782f5a8bc3e367",
+    "foundation/tests/outside/cases/the-texts.ts": "2ce47487a0e1091f94b05c838eed858ea943c1de",
+    "foundation/tests/outside/expected/fixture.outside.txt": "91beba11eac99e471a7855ad65ac3050c8eaa345",
+    "foundation/tests/outside/expected/further.outside.txt": "dfcb98908c92539d9b4a5b8dafa29d54732523fe",
+    "foundation/tests/outside/expected/real.outside.txt": "a72c6dbd3fa9db91df81a74537f032cc2bc0026e",
+    "foundation/tests/outside/fixtures/chain-further/schema/9006-further-outside.sql": "7118b10e36b9e1e459c4ad58cd70ba74f4a395b9",
+    "foundation/tests/outside/fixtures/the-old-definer-functions.ts": "9a358e3059993bf95d86aa7b75738c7af087135a",
     "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
-    "foundation/tests/outside/fixtures/the-outside.ts": "adfc41ff694dfbc5d38251d6a29e45a129595e1e",
-    "foundation/tests/outside/on-a-fresh-instance.test.ts": "be8b286104c1d290750d9593c8d3c91e91bf2272",
+    "foundation/tests/outside/fixtures/the-outside.ts": "0b08032e47958b5b45147dda4dd1663d666fb351",
+    "foundation/tests/outside/on-a-fresh-instance.test.ts": "6b99aa6a9ee7ae8c42b45f5ae046995fc064921b",
     "foundation/tests/outside/without-the-bench.test.ts": "903c1a493c4986d96c31c943ebc94bfce4737000",
     "foundation/tests/package.json": "bd4e193ba789b2552c5d2cc6d620ace556ae951e",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
@@ -61,58 +63,58 @@
     "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
-    "foundation/tests/snapshot/a-file-left-out.test.ts": "92f1a75d608427e5b4f6e7167d77fc1389cc5f55",
-    "foundation/tests/snapshot/cases/clean.ts": "a44feab17230e68822e2cd94fbf8e16c7d325f7c",
+    "foundation/tests/snapshot/a-file-left-out.test.ts": "e66c00289f70e205cabe098b7e1e2f14d9d56bc8",
+    "foundation/tests/snapshot/cases/clean.ts": "eb8f254d805725e55b0204fe6545a9e3fcfe8dff",
     "foundation/tests/snapshot/cases/owners-roles-structure.ts": "446b6412298c89e525cb7cb0d84c0f6b528292a2",
-    "foundation/tests/snapshot/cases/routines-policies-grants.ts": "364863f740fcd6f40a77904ee50a61125d2069a3",
+    "foundation/tests/snapshot/cases/routines-policies-grants.ts": "1b978fb5f2c3a84dacd5142e119a3f6eda695e2e",
     "foundation/tests/snapshot/cases/the-audit-grants-publication-large-object.ts": "1ed10fc1f8bc74102a2cb53b2f7b09f06c8096df",
     "foundation/tests/snapshot/cases/the-audit-reading.ts": "12966982ec88dde2747857cd9a217497c1c2e269",
     "foundation/tests/snapshot/cases/the-audit-triggers-indexes-policies.ts": "6646e6ee5edf546df631c2bedff6037fa68172d7",
-    "foundation/tests/snapshot/cases/the-fixture.ts": "d520bb07c9d5a47e3fd3b4f7ab39cac9d63000c1",
-    "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "c89d70239a54c2d40bd7daf2c33a11a790fdd0f4",
-    "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "b019cd923f92c199c9063bd5c050b16e5bfb1d80",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "adc8763ee9498289584e858402c6f4974c4361b0",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "e62f3cbf004879b7de8011b0fd5d4d37e4004777",
+    "foundation/tests/snapshot/cases/the-fixture.ts": "9545426ecfb94b4b3b08ea53108c680cc1ac646e",
+    "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "94d5f59fc06b11e7bb66ed6f9f2251306dff50a0",
+    "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "cf071e34515887484c5608a459d1000ed34fbea9",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "8c986aa398134fa571959ba76f4ea25c10ccd645",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "7d6183d818cc0cf8e8404ff476b9778c034c3432",
     "foundation/tests/snapshot/fixtures/chain/functions/count_parts.sql": "fb648190ea6bcdf74fedb5bd70edd876fe2447bf",
     "foundation/tests/snapshot/fixtures/chain/functions/next_ticket.sql": "35a4eac5478876fbe77e192432f8bd0873de80ed",
     "foundation/tests/snapshot/fixtures/chain/functions/parts_touch.sql": "ff79ed23a793a8bd5203f5721d77cafbccea6f7c",
     "foundation/tests/snapshot/fixtures/chain/reference/kinds.json": "67b188a2ce777f01c7c099508ab82050e3f56abc",
-    "foundation/tests/snapshot/fixtures/chain/schema/0003-inside.sql": "19a956824f866d52bb269668fbf2eec51a485e09",
-    "foundation/tests/snapshot/fixtures/chain/schema/0004-outside.sql": "2c7e59c3c5e7112469151c5d8b42a8612864d1e8",
+    "foundation/tests/snapshot/fixtures/chain/schema/9003-inside.sql": "19a956824f866d52bb269668fbf2eec51a485e09",
+    "foundation/tests/snapshot/fixtures/chain/schema/9004-outside.sql": "2c7e59c3c5e7112469151c5d8b42a8612864d1e8",
     "foundation/tests/snapshot/fixtures/changes.ts": "bc53052ae353100fe2adea472287749cb798bb02",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "4c775fe3349820be964a2cf880ddf0f901129cbf",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "2dc681b97c8aacf94ca310de6816a40d8cd5f7c3",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
     "foundation/tests/snapshot/on-a-fresh-instance.test.ts": "646bd3887306ce049772a9ff2cb370a200e3915f",
-    "foundation/tests/snapshot/without-the-bench.test.ts": "3aa217f25fee84ba3b929e0b644dc82ad60ecc0f",
+    "foundation/tests/snapshot/without-the-bench.test.ts": "d8a272ed6edf0eb7fbe1ed6b7a3b7c44e8a7dcf7",
     "foundation/tests/upgrade/cases/after-c5.ts": "957955cd75fc15b4328a7dd95ac9d0c6cc46dbd2",
     "foundation/tests/upgrade/cases/before-spelled.ts": "63870aa29e237c57816327bf38fde063865db148",
     "foundation/tests/upgrade/cases/kept-as-it-stands.ts": "af1b28dfe352bdffd0023e41bfbd103da8c6706c",
     "foundation/tests/upgrade/cases/kept.ts": "2924689c30c6bb119b0b863eb611ed4587765907",
     "foundation/tests/upgrade/cases/refusals.ts": "69d5e036bd310c540e15089eca7139adaa34bf8c",
-    "foundation/tests/upgrade/cases/the-texts.ts": "2ddbd0db817cb0fc2a0f7b2ece088c64ce911b87",
+    "foundation/tests/upgrade/cases/the-texts.ts": "54bac8c45fe944f10ab6bbcbf115af14613fdb19",
     "foundation/tests/upgrade/chain-at-bent.test.ts": "5353e634efae3c3771a17ed19ee50216e47f01d7",
     "foundation/tests/upgrade/chain-at.test.ts": "79f5d54c30b15af0ce3fdeeb08e4c85b30712e0e",
-    "foundation/tests/upgrade/clean.test.ts": "e58a68b9e4e89ae6d8623e7a4fac167140b05b5b",
+    "foundation/tests/upgrade/clean.test.ts": "23bc351c88c234dcd93e1d7ff5f16d0916678d1c",
     "foundation/tests/upgrade/expected/a.rows.txt": "20169ab29a802e1de03d0bd00b849c78a9a76d99",
     "foundation/tests/upgrade/expected/b.rows.txt": "d8aa7b78c5072c7c5920e8259fea80df7c0c238f",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "3530266f3ad27c282981548ba9740c482ba80e1a",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "4e8e56f3a5168332397dd5a7a5ad786e7eb22a14",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
     "foundation/tests/upgrade/fixtures/chain-b/functions/count_parts.sql": "7da048e3251b8d4f167188638bdeb59632613bc5",
     "foundation/tests/upgrade/fixtures/chain-b/functions/next_ticket.sql": "62d913cd560ef9dbc0f50e774aa59ad82b3d738a",
     "foundation/tests/upgrade/fixtures/chain-b/reference/kinds.json": "654359c983b931606fa65fb0e1e2d49e4902e9f2",
-    "foundation/tests/upgrade/fixtures/chain-b/schema/0005-grade-size-notes.sql": "9ff69e47cda315c737263eefd57799dc4e6e6a43",
+    "foundation/tests/upgrade/fixtures/chain-b/schema/9005-grade-size-notes.sql": "9ff69e47cda315c737263eefd57799dc4e6e6a43",
     "foundation/tests/upgrade/fixtures/rows.sql": "e2b9a8233bcdd50e16d9de50c5d9b441a2002a32",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "38f14e644d6f621b7043f077b516dc5b43114b2a",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "72592fdf11ac1e8d78bf6fca4d3bafcb935c5640",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
-    "foundation/tests/upgrade/fixtures/variants/0005-not-null-no-default.sql": "12ab80db649b491206a46a078689ce65d20e9069",
-    "foundation/tests/upgrade/fixtures/variants/0006-rows-decide.sql": "4d233b0b291e44c37f49441b219868a8dcc1653c",
+    "foundation/tests/upgrade/fixtures/variants/9005-not-null-no-default.sql": "12ab80db649b491206a46a078689ce65d20e9069",
+    "foundation/tests/upgrade/fixtures/variants/9006-rows-decide.sql": "4d233b0b291e44c37f49441b219868a8dcc1653c",
     "foundation/tests/upgrade/real/from.txt": "60a2f478d165c4c18197521b6c5ce473f6116a7f",
-    "foundation/tests/upgrade/upgraded.test.ts": "cf34530bcf4bbaab572e09b384bb83cab8233f6e",
+    "foundation/tests/upgrade/upgraded.test.ts": "e0a20f0ef489dd5d1a39de43c372075a97bdafb3",
     "foundation/tests/upgrade/without-the-bench.test.ts": "fff8c2e302b1a079f99ef4c6ef7d50839a758cf9",
     "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
     "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
@@ -141,7 +143,7 @@
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
       ],
-      "name": "B.2 chain up (the real chain) → CHAIN_GREEN; outside --before <fresh> prints the first line alone; --check expected/real.outside.txt → OUTSIDE_EQUAL lines=1; what the chain made is read, marked in",
+      "name": "B.1b (piece 7b) the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; outside --before <fresh> prints the first line alone; each of the 22 is PUBLIC's by its owner's default, no ACL stored",
       "count": 1
     },
     {
@@ -149,7 +151,39 @@
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
       ],
-      "name": "B.3 chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 0003 makes in os is read, marked in, and no line of the text",
+      "name": "B.1c (piece 7b §5 T1.8) the wrong role fails and changes nothing: the third file's text as os_owner, in a transaction rolled back → refused, naming public.fn_task_awaiting_approval_bridge(); outside still the first line alone, no routine's ACL moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.2 chain up (the real chain) → CHAIN_GREEN, its third file alone applied; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=353; what the chain made is read, marked in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.2b (piece 7b §5 T1.5) every line B.2 accepts, by a query of the test's own: each of the 22 stores an ACL of exactly the 16 roles — EXECUTE alone, no grant option, granted by postgres, no item of PUBLIC; the routines whose ACL differs from the fresh instance's are the 22 and no other",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.3 chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text",
       "count": 1
     },
     {
@@ -165,7 +199,7 @@
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
       ],
-      "name": "B.5 chain up --root <B with 0006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing",
+      "name": "B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing",
       "count": 1
     },
     {
@@ -237,7 +271,7 @@
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
       ],
-      "name": "B.7 a change made and undone inside one build is not seen: chain up --root <B, 0006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one",
+      "name": "B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one",
       "count": 1
     },
     {
@@ -1189,7 +1223,7 @@
       "suite": [
         "A the three expected texts obey the outside text's form"
       ],
-      "name": "expected/real.outside.txt is its first line alone: the real chain changes nothing outside",
+      "name": "expected/real.outside.txt holds no line for anything inside os or os_chain, or of a chain role",
       "count": 1
     },
     {
@@ -1197,7 +1231,7 @@
       "suite": [
         "A the three expected texts obey the outside text's form"
       ],
-      "name": "further.outside.txt is fixture.outside.txt and more: every line of the fixture's text stands in it — 0006 changes nothing 0004 made so that a line of it changes",
+      "name": "expected/real.outside.txt is the real chain's third file and no other line: for each of the 22, PUBLIC's EXECUTE removed and one of the 15's added — 22 and 330, each an =X by postgres",
       "count": 1
     },
     {
@@ -1205,7 +1239,39 @@
       "suite": [
         "A the three expected texts obey the outside text's form"
       ],
-      "name": "the further root, assembled, reads with no offence: revision B's five schema files, then 0006",
+      "name": "expected/real.outside.txt: the first line, sorted by bytes, no \\r, no empty line, a final newline, only §4.3's lines of their shapes, no digest, a key once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "fixture.outside.txt is real.outside.txt and more: every line of the real chain's text stands in it — the fixture chain is the real chain, then its own files",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "further.outside.txt is fixture.outside.txt and more: every line of the fixture's text stands in it — 9006 changes nothing 9004 made so that a line of it changes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "the further root, assembled, reads with no offence: revision B's six schema files, then 9006",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "the judge of two readings of the routines' ACLs is seen to work: a stored ACL for a default one of the same items, an item more, a routine in one reading alone — each named, sorted by bytes; equal readings, none",
       "count": 1
     },
     {
@@ -2173,7 +2239,7 @@
       "suite": [
         "A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7)"
       ],
-      "name": "fixture: the real two, then the fixture's own",
+      "name": "fixture: the real three, then the fixture's own",
       "count": 1
     },
     {
@@ -2597,7 +2663,7 @@
       "suite": [
         "piece 6b — B on a fresh instance: clean"
       ],
-      "name": "B from nothing: chain up --root <B> → CHAIN_GREEN applied=5 standing=5 functions=3 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL",
+      "name": "B from nothing: chain up --root <B> → CHAIN_GREEN applied=6 standing=6 functions=3 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL",
       "count": 1
     },
     {
@@ -2605,7 +2671,7 @@
       "suite": [
         "piece 6b — B on a fresh instance: clean"
       ],
-      "name": "C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 0006's ledger line alone — no index; rows as before",
+      "name": "C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before",
       "count": 1
     },
     {
@@ -2661,7 +2727,7 @@
       "suite": [
         "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
       ],
-      "name": "C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 0003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT",
+      "name": "C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT",
       "count": 1
     },
     {
@@ -2669,7 +2735,7 @@
       "suite": [
         "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
       ],
-      "name": "C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 0005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept",
+      "name": "C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept",
       "count": 1
     },
     {
@@ -2685,7 +2751,7 @@
       "suite": [
         "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
       ],
-      "name": "C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 0006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole",
+      "name": "C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole",
       "count": 1
     },
     {
@@ -3237,7 +3303,7 @@
       "suite": [
         "A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause"
       ],
-      "name": "B's root and C's, assembled, read with no offence: five and six schema files, A's three function files with B's two, B's reference file",
+      "name": "B's root and C's, assembled, read with no offence: six and seven schema files, A's three function files with B's two, B's reference file",
       "count": 1
     },
     {
@@ -3253,7 +3319,7 @@
       "suite": [
         "A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause"
       ],
-      "name": "its ledger carries each schema file's SHA-256, as the runner writes it: the real two, the fixture's two, then B's 0005",
+      "name": "its ledger carries each schema file's SHA-256, as the runner writes it: the real three, the fixture's two, then B's 9005",
       "count": 1
     },
     {

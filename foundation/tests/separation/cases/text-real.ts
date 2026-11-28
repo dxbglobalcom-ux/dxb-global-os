@@ -198,7 +198,7 @@ export function theRealTextCases(): void {
     });
   });
 
-  describe("B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4)", () => {
+  describe("B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)", () => {
     const outside = (): Grant[] => publicOutside(realText());
     const objectsOf = (kind: string, schema: string): string[] => [...new Set(outside().filter((grant) => countedAs(grant) === `${kind} ${schema}`).map((grant) => grant.object))];
 
@@ -222,14 +222,17 @@ export function theRealTextCases(): void {
       expect(said("schema")).toEqual(["net USAGE", "public USAGE"]);
     });
 
-    it("in public: EXECUTE on the 22 definer and the 23 invoker functions of the old application, named — the installer's — and on 118 more, the platform superuser's", () => {
+    it("in public: EXECUTE on the 23 invoker functions of the old application, named — the installer's — and on 118 more, the platform superuser's; on no definer function: none of the 22 the chain closed is named by any line", () => {
       const ofPublic = outside().filter((grant) => countedAs(grant) === "function public");
       expect(ofPublic.filter((grant) => grant.privilege !== "EXECUTE")).toEqual([]);
       const by = (grantor: string): string[] => ofPublic.filter((grant) => grant.grantor === grantor).map((grant) => grant.object);
-      expect(DEFINERS_OF_THE_OLD_APPLICATION.length + INVOKERS_OF_THE_OLD_APPLICATION.length).toBe(45);
-      expect(by("postgres")).toEqual([...DEFINERS_OF_THE_OLD_APPLICATION, ...INVOKERS_OF_THE_OLD_APPLICATION].sort());
+      expect(INVOKERS_OF_THE_OLD_APPLICATION.length).toBe(23);
+      expect(by("postgres")).toEqual([...INVOKERS_OF_THE_OLD_APPLICATION].sort());
       expect(by("supabase_admin").length).toBe(VECTOR_FUNCTIONS);
-      expect(ofPublic.length).toBe(45 + VECTOR_FUNCTIONS);
+      expect(ofPublic.length).toBe(23 + VECTOR_FUNCTIONS);
+      // Handed by name to the old system's roles, on objects outside: no item §4 makes a line of. So no line at all.
+      expect(DEFINERS_OF_THE_OLD_APPLICATION.length).toBe(22);
+      expect(bodyOf(realText()).filter((line) => DEFINERS_OF_THE_OLD_APPLICATION.some((closed) => line.includes(closed)))).toEqual([]);
     });
 
     it("in net: every privilege on http_request_queue and _http_response, three on the queue's sequence, EXECUTE on ten functions — http_delete and worker_restart among them, http_get and http_post not", () => {

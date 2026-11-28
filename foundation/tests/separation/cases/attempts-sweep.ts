@@ -5,14 +5,15 @@ import { THE_FOUR } from "../../roles/fixtures/catalogue.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { asTheInstaller } from "../../snapshot/fixtures/changes.ts";
 import { NEVER_CALLED, type Predicted, cataloguedFor, mismatches, named, said } from "../fixtures/attempts-catalogue.ts";
-import { cellSaid, heldBy } from "../fixtures/attempts-cells.ts";
+import { CLOSED_DEFINERS, cellSaid, heldBy } from "../fixtures/attempts-cells.ts";
 import { OUTSIDE, SCHEMAS, USABLE_OUTSIDE } from "../fixtures/attempts-classes.ts";
 import { isRefused, isRefusedAtTheObject, refusedAtTheSchema } from "../fixtures/attempts-forms.ts";
 import { type Swept, sweptAs } from "../fixtures/attempts-sweep.ts";
 
 // Piece 7's SPEC §6.C.2–4: the sweep as each login, held against the catalogue; PLAN.md's sentence on the old
 // schemas as a case of its own; what the catalogue permits held against what PUBLIC was granted — and each of the
-// three judges seen to go red on one grant the installer plants and takes back.
+// three judges seen to go red on one grant the installer plants and takes back. Piece 7b's SPEC §5 T2.4 follows them:
+// the definer functions the chain closed are among what the sweep calls.
 
 /** What the sweep case leaves for the cases after it: each login's sweep, by role. */
 export type TheSweeps = Map<string, Swept>;
@@ -35,6 +36,10 @@ function notRefusedInTheOldSchemas(swept: Swept): string[] {
     ...swept.attempts.filter(ofTheOld).filter((attempt) => !isRefused(attempt.answered) && !NO_SUCH_WRITE.test(said(attempt))).map(said),
   ];
 }
+
+// The 22 definer functions the chain's third file closed to PUBLIC (piece 7b), each as the sweep says a call refused at
+// the function: the server's message names it bare.
+const THE_CLOSED_REFUSED = CLOSED_DEFINERS.map((closed) => `call ${closed} → 42501 permission denied for function ${closed.slice("public.".length, closed.indexOf("("))}`).sort();
 
 // The old application's table the installer plants a grant on: its ACL is stored, so a grant and its revoke leave it as it was.
 const PLANTED_ON = "public.agents";
@@ -101,5 +106,16 @@ export function theSweep(step: Step, sweeps: TheSweeps): void {
     expect([mismatches(after.attempts), notRefusedInTheOldSchemas(after), (await heldBy("os_reader", OUTSIDE)).besidePublic]).toEqual([[], [], []]);
     expect(await aclOfThePlanted()).toEqual(aclBefore);
     expect(typeof aclBefore).toBe("string");
+  });
+
+  step("C.2 after the chain's third file, each login: none of the 22 definer functions it closed to PUBLIC is left untried — the sweep called each, and each was refused at the function (42501)", LOOK_MS, async () => {
+    for (const role of THE_FOUR) {
+      const swept = sweeps.get(role);
+      expect(swept, `${role} was swept by an earlier step`).toBeDefined();
+      if (swept === undefined) continue;
+      // While PUBLIC held them the catalogue permitted the 22, and the sweep calls no permitted function.
+      expect(swept.untried.filter((one) => CLOSED_DEFINERS.includes(one.object)).map(named), role).toEqual([]);
+      expect(swept.attempts.filter((attempt) => CLOSED_DEFINERS.includes(attempt.object)).map(said).sort(), role).toEqual(THE_CLOSED_REFUSED);
+    }
   });
 }

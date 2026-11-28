@@ -1,10 +1,13 @@
 // SPEC §3 fact 4, as it was measured before any code existed — copied here by hand from piece 7's evidence, so that
-// §6 B.3 holds the real text to the measurement and not to itself. Nothing here is read from the real text.
+// §6 B.3 holds the real text to the measurement and not to itself. Nothing here is read from the real text. Piece 7b
+// took 22 of the items away — the chain's third file closes the old application's definer functions to PUBLIC — and
+// they are taken from the counts here by its own measurement (its SPEC §3 facts 3 and 4, `the-22.txt`).
 
 /**
  * PUBLIC's items outside the new side, types left out, counted by the grant line's kind and the object's schema
  * (`m3.out`, "compact counts"): a table, a view and a sequence are one kind, `relation` — in net 8 privileges on each
- * of two tables and 3 on the queue's sequence; in public 141 invoker and 22 definer functions.
+ * of two tables and 3 on the queue's sequence; in public 141 invoker functions, and no definer function: the 22 it
+ * counted there are PUBLIC's no longer (piece 7b).
  */
 export const PUBLIC_OUTSIDE = {
   database: 6,
@@ -15,16 +18,19 @@ export const PUBLIC_OUTSIDE = {
   "function graphql_public": 1,
   "function net": 10,
   "function pgboss": 5,
-  "function public": 163,
+  "function public": 141,
   "function realtime": 15,
   "relation extensions": 2,
   "relation net": 19,
 } as const;
 
-/** Their sum: §3 fact 4's 285. */
-export const PUBLIC_OUTSIDE_TOTAL = 285;
+/** Their sum: §3 fact 4's 285, less the 22 of piece 7b. */
+export const PUBLIC_OUTSIDE_TOTAL = 263;
 
-/** The 22 definer functions of the old application PUBLIC may execute (`m3.out` lines 43-64), as a grant line spells them. */
+/**
+ * The 22 definer functions of the old application PUBLIC could execute (`m3.out` lines 43-64; piece 7b's `the-22.txt`),
+ * as a grant line spelled them, until the chain's third file closed them: no line of the real text names one.
+ */
 export const DEFINERS_OF_THE_OLD_APPLICATION = [
   "public.broadcast_approvals()",
   "public.broadcast_chat_messages()",

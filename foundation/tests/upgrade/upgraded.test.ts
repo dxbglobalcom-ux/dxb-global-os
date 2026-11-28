@@ -83,7 +83,7 @@ describe("piece 6b — built at A, given rows, upgraded: on a second fresh insta
   });
 
   step("C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootA()], COMMAND_MS), "CHAIN_GREEN applied=4 standing=4 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootA()], COMMAND_MS), "CHAIN_GREEN applied=5 standing=5 functions=3 reference=1", 0);
     await fixtureEqual();
     await giveTheRows();
     await fixtureEqual();
@@ -107,9 +107,9 @@ describe("piece 6b — built at A, given rows, upgraded: on a second fresh insta
     expect(await rowsOf({ connectionString: hostile })).toBe(textOf(EXPECTED_A_ROWS));
   });
 
-  step("C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 0003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT", 4 * COMMAND_MS, async () => {
+  step("C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT", 4 * COMMAND_MS, async () => {
     const said = await chainCommand(["up", "--root", rootEdited()], COMMAND_MS);
-    expect(said.lines, said.stderr.slice(-1_500)).toEqual(["OFFENCE changed 0003-inside.sql", "CHAIN_RED offences=1"]);
+    expect(said.lines, said.stderr.slice(-1_500)).toEqual(["OFFENCE changed 9003-inside.sql", "CHAIN_RED offences=1"]);
     expect(said.code).toBe(1);
     await fixtureEqual();
     // SPEC §10.1 row 9: ROWS_KEPT alone would pass a row added or a sequence drawn.
@@ -118,11 +118,11 @@ describe("piece 6b — built at A, given rows, upgraded: on a second fresh insta
   });
 
   // SPEC §10.1 row 9: the refused file writes a row and draws from os.ticket_seq before the statement the server
-  // refuses (fixtures/variants/0005-not-null-no-default.sql). The row is gone; the sequence stays drawn — its one line.
-  step("C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 0005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept", 4 * COMMAND_MS, async () => {
+  // refuses (fixtures/variants/9005-not-null-no-default.sql). The row is gone; the sequence stays drawn — its one line.
+  step("C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept", 4 * COMMAND_MS, async () => {
     const said = await chainCommand(["up", "--root", rootRefusedWhenPopulated()], COMMAND_MS);
     expect(said.lines, said.stderr.slice(-1_500)).toEqual([
-      'FAILED 0005-not-null-no-default.sql column "must" of relation "parts" contains null values',
+      'FAILED 9005-not-null-no-default.sql column "must" of relation "parts" contains null values',
       "CHAIN_RED file-failed applied=0",
     ]);
     expect(said.code).toBe(1);
@@ -134,15 +134,15 @@ describe("piece 6b — built at A, given rows, upgraded: on a second fresh insta
   // b.rows.txt is the committed text of a clean upgrade and is not changed: C.4 reads it but for the ticket line C.3
   // drew — nothing put back by hand between the refused upgrade and the one under proof.
   step("C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t); ROWS_KEPT against a.rows.txt and against what C.1 read", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=5 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=6 functions=3 reference=1", 0);
     await expectEqual(EXPECTED_B, linesOf(EXPECTED_B));
     await expectRowsPrinted(withTheTicketDrawn(EXPECTED_B_ROWS));
     await expectKept(EXPECTED_A_ROWS, 5, 2);
     await expectKept(keptAside, 5, 2);
   });
 
-  step("C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 0006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=6 functions=3 reference=1", 0);
+  step("C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=7 functions=3 reference=1", 0);
     await expectRedBy(EXPECTED_B, { actualOnly: [C_INDEX_LINE, C_LEDGER_LINE] });
     const said = await keptSaid(EXPECTED_B_ROWS);
     expect(said.lines, shown(said)).toEqual(C_LOST_AND_BACK);

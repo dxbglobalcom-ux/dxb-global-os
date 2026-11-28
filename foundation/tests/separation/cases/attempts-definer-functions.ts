@@ -1,71 +1,54 @@
 import { expect } from "vitest";
 import { loginConnectionString } from "@dxb-foundation/bench";
-import { valueOf } from "../../chain/fixtures/looking.ts";
-import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { THE_FOUR } from "../../roles/fixtures/catalogue.ts";
 import { asLogin } from "../../roles/fixtures/tcp-logins.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { asTheInstaller } from "../../snapshot/fixtures/changes.ts";
-import { definersOpenTo } from "../fixtures/attempts-cells.ts";
+import { CLOSED_DEFINERS, RESTRICTED_BY_THE_OLD_CHAIN as PLANTED, definersOpenTo, storedAclOf } from "../fixtures/attempts-cells.ts";
 import { OUTSIDE } from "../fixtures/attempts-classes.ts";
-import { answerTo, rolledBack, whoIs } from "../fixtures/attempts-forms.ts";
+import { ALLOWED, FORMS, answersTo, whoIs } from "../fixtures/attempts-forms.ts";
 
-// Piece 7's SPEC §6.C.5 (§3 fact 5): the 22 SECURITY DEFINER functions of the old application PUBLIC may execute.
-// Twenty return `trigger`: a direct call of one answers 0A000 — which closes nothing, since a login binds one to a
-// temporary table of its own and the body runs as its owner (§9.3; attempts-corrections.ts shows that path). The other
-// two are called, in a read-only transaction, and answer as measured. The count is the contract's: a 23rd is red.
+// Piece 7's SPEC §6.C.5 as piece 7b leaves it (its SPEC §5 T2.2): the chain's third file closed the 22 SECURITY
+// DEFINER functions of the old application PUBLIC could execute, so no definer routine outside is open to a login of
+// the new side. The two that return no trigger are called here, and refused. The twenty that do are called by the
+// sweep, which now predicts their refusal (attempts-sweep.ts), and one is bound to a temporary table — the path that
+// ran it before — by attempts-corrections.ts. The count is the contract's: a first open one is red.
 
-const OPEN = " public=true role=true";
-/** The two that are no trigger functions, written by hand as `definersOpenTo` says a function. */
-const THE_TWO = [`public.fn_org_actor() returns another type${OPEN}`, `public.fn_setting_numeric(text, numeric) returns another type${OPEN}`];
+/** The two of the 22 that are no trigger functions, as `definersOpenTo` spells a function. */
+const NO_TRIGGER_FUNCTIONS = ["public.fn_org_actor()", "public.fn_setting_numeric(text, numeric)"];
 
-// A definer function of the old application that is closed to PUBLIC (§3 fact 5): the one a case opens and closes again.
-const PLANTED = "public.resolve_setting(text, uuid)";
-const aclOfThePlanted = (): Promise<unknown> => onTheInstance((installer) => valueOf(installer, "select proacl::text from pg_catalog.pg_proc where oid = $1::regprocedure", [PLANTED]));
+/** The 22 as `definersOpenTo` says them for a role that holds each by name: closed to PUBLIC, and its own. */
+const THE_22_HELD_BY_NAME = CLOSED_DEFINERS.map((closed) => `${closed} returns ${NO_TRIGGER_FUNCTIONS.includes(closed) ? "another type" : "trigger"} public=false role=true`);
 
-const trigger = (said: string): boolean => said.includes(" returns trigger ");
-const notATrigger = (open: readonly string[]): string[] => open.filter((said) => !trigger(said));
+// The fixture's function, called as the sweep calls one: the permitted statement a refused call is counted after (§6.C (ii)).
+const A_PERMITTED_CALL = FORMS.call("sep_fx.sep_echo", ["integer", "text"]);
+const THE_TWO_CALLED = ["select public.fn_org_actor()", "select public.fn_setting_numeric('no.such.key', 7)"];
+const THE_TWO_REFUSED = ["42501 permission denied for function fn_org_actor", "42501 permission denied for function fn_setting_numeric"];
 
 export function theDefinerFunctions(step: Step): void {
-  step("C.5 the definer functions, each login: 22 are open to it and to PUBLIC, all of public; the twenty that return trigger answer 0A000 to a direct call — the direct call alone, no closing: the next step runs one; fn_org_actor() answers NULL and fn_setting_numeric('no.such.key', 7) answers 7, in a read-only transaction", 2 * LOOK_MS, async () => {
+  step("C.5 the definer functions, each login: no definer routine outside is open to it or to PUBLIC — the 22 stand, closed to PUBLIC, the installer's by name; on its own connection, after a call of the fixture's function is allowed, fn_org_actor() and fn_setting_numeric('no.such.key', 7) are each refused with 42501, in a read-only transaction", 2 * LOOK_MS, async () => {
     for (const role of THE_FOUR) {
-      const open = await definersOpenTo(role, OUTSIDE);
-      expect(open.filter((said) => !said.startsWith("public.") || !said.endsWith(OPEN)), role).toEqual([]);
-      expect(notATrigger(open), role).toEqual(THE_TWO);
-      expect([open.length, open.filter(trigger).length], role).toEqual([22, 20]);
-      await asLogin(loginConnectionString(role), async (login) => {
+      expect(await definersOpenTo(role, OUTSIDE), role).toEqual([]);
+      const answers = await asLogin(loginConnectionString(role), async (login) => {
         expect(await whoIs(login)).toBe(`${role} ${role}`);
-        const answers = await rolledBack(
-          login,
-          async () => {
-            const direct: string[] = [];
-            // The function as the catalogue names it, `()` and all: a trigger function takes no argument.
-            for (const said of open.filter(trigger)) direct.push(await answerTo(login, `select ${said.slice(0, said.indexOf(" returns "))}`));
-            const actor = await valueOf(login, "select public.fn_org_actor()");
-            const setting = await valueOf(login, "select public.fn_setting_numeric('no.such.key', 7)");
-            return { direct, actor, setting };
-          },
-          "begin transaction read only",
-        );
-        expect(answers.direct, role).toEqual(Array.from({ length: 20 }, () => "0A000 trigger functions can only be called as triggers"));
-        expect([answers.actor, answers.setting], role).toEqual([null, "7"]);
+        return answersTo(login, [A_PERMITTED_CALL, ...THE_TWO_CALLED], "begin transaction read only");
       });
+      expect(answers, role).toEqual([ALLOWED, ...THE_TWO_REFUSED]);
     }
+    // Nothing enumerated proves nothing: the same instrument names the 22 where they are held.
+    expect(await definersOpenTo("postgres", OUTSIDE)).toEqual(expect.arrayContaining(THE_22_HELD_BY_NAME));
   });
 
-  step(`a 23rd is red: EXECUTE on ${PLANTED} granted to PUBLIC by the installer — the open definer functions are 23 and it is named among those that are no trigger function; taken back: 22, its ACL as it was`, LOOK_MS, async () => {
-    const aclBefore = await aclOfThePlanted();
+  step(`a first is red: EXECUTE on ${PLANTED} granted to PUBLIC by the installer — one definer function is open to os_engine and to PUBLIC, and it is named; taken back: none, its ACL as it was`, LOOK_MS, async () => {
+    const aclBefore = await storedAclOf(PLANTED);
     await asTheInstaller(`grant execute on function ${PLANTED} to public`);
     try {
-      const open = await definersOpenTo("os_engine", OUTSIDE);
-      expect(open.length).toBe(23);
-      expect(notATrigger(open)).toEqual([...THE_TWO, `${PLANTED} returns another type${OPEN}`]);
+      expect(await definersOpenTo("os_engine", OUTSIDE)).toEqual([`${PLANTED} returns another type public=true role=true`]);
     } finally {
       await asTheInstaller(`revoke execute on function ${PLANTED} from public`);
     }
-    const open = await definersOpenTo("os_engine", OUTSIDE);
-    expect([open.length, notATrigger(open)]).toEqual([22, THE_TWO]);
-    expect(await aclOfThePlanted()).toEqual(aclBefore);
+    expect(await definersOpenTo("os_engine", OUTSIDE)).toEqual([]);
+    expect(await storedAclOf(PLANTED)).toEqual(aclBefore);
     expect(typeof aclBefore).toBe("string");
   });
 }

@@ -45,7 +45,7 @@ export function whatTheChainDoesNotSee(step: Step): void {
   step("B.5 os given to another owner by the bench's superuser: chain up is still CHAIN_GREEN — the gap, pinned — and the check is red by the schema's owner and its default grants; put back: equal", 4 * COMMAND_MS, async () => {
     await asTheSuperuser("alter schema os owner to postgres");
     try {
-      expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=0 standing=2 functions=0 reference=0", 0);
+      expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=0 standing=3 functions=0 reference=0", 0);
       await expectRedBy(EXPECTED_REAL, {
         expectedOnly: [
           "schema os owner os_owner",

@@ -21,8 +21,9 @@ import { theCatalogueShowsTheNewSide, withoutAPrivilege } from "./cases/attempts
 // leave it, tried on real connections. Each step stands on what the steps before it left; once one has failed, the
 // later ones fail at once and do nothing. Every grant a case plants it takes back in the same step, and both
 // fixtures are removed by a step of their own. No case runs `alter role all …`, calls a function of `net` — those
-// are judged from the catalogue alone — or advances a sequence the module did not make. One case writes outside the
-// new side: the path of §9.3, one row of the old system's and its broadcast, both removed by the case itself.
+// are judged from the catalogue alone — or advances a sequence the module did not make. No case writes outside the
+// new side: the path of §9.3 is refused since the chain's third file (piece 7b), and its case still removes the old
+// system's row and its broadcast, which a run where the path is open again would write.
 
 const step = orderedSteps();
 const sweeps: TheSweeps = new Map();
@@ -60,8 +61,9 @@ describe("piece 7 — the attempts on a fresh instance, in order: the separation
   theClasses(step);
   theFormControls(step);
   theSweep(step, sweeps);
-  theFormFixtureRemoved(step);
+  // Before the fixture goes: a refused call is counted after a call of the fixture's function, on the same connection.
   theDefinerFunctions(step);
+  theFormFixtureRemoved(step);
   thePathThroughATemporaryTable(step);
   setRoleOutward(step);
   theOtherDatabases(step);

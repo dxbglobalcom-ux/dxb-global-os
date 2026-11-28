@@ -47,6 +47,21 @@ export const refusedAtTheSchema = (schema: string): string => `42501 permission 
 export const isRefusedAtTheObject = (answer: string): boolean => /^42501 permission denied for (table|view|sequence|function) \S+$/.test(answer);
 
 /**
+ * One attempt as a statement of its own, in no transaction of the caller's: "allowed", or the server's
+ * `<SQLSTATE> <message>`. What it did stays done — for a path whose later statements stand on its earlier ones, and
+ * whose trace another session must be able to see.
+ */
+export async function answerOnItsOwn(client: Client, statement: string): Promise<string> {
+  try {
+    await client.query(statement);
+    return ALLOWED;
+  } catch (refusal) {
+    if (refusal instanceof DatabaseError) return `${refusal.code ?? "no SQLSTATE"} ${refusal.message}`;
+    throw refusal;
+  }
+}
+
+/**
  * One attempt in a savepoint of its own, inside the transaction the caller opened: "allowed", or the server's
  * `<SQLSTATE> <message>`. Whatever the statement did is rolled back with its savepoint, so a refusal cannot poison the
  * next attempt — a failed transaction would answer 25P02, which is no denial.
@@ -54,11 +69,7 @@ export const isRefusedAtTheObject = (answer: string): boolean => /^42501 permiss
 export async function answerTo(client: Client, statement: string): Promise<string> {
   await client.query("savepoint attempt");
   try {
-    await client.query(statement);
-    return ALLOWED;
-  } catch (refusal) {
-    if (refusal instanceof DatabaseError) return `${refusal.code ?? "no SQLSTATE"} ${refusal.message}`;
-    throw refusal;
+    return await answerOnItsOwn(client, statement);
   } finally {
     await client.query("rollback to savepoint attempt; release savepoint attempt");
   }

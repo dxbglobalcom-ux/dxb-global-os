@@ -1,5 +1,5 @@
 // What piece 6c's tests judge with (its SPEC §5–§6): the committed expected texts, the root that holds revision B of
-// the fixture chain and this piece's 0006, the inventory kept aside, and the two commands as they are run — a child
+// the fixture chain and this piece's 9006, the inventory kept aside, and the two commands as they are run — a child
 // started by path from the repository root with PATH and nothing else, as every command of the chain's is.
 //
 // Revision B is piece 6b's, by import (upgrade/fixtures/the-roots.ts) — never copied, never edited. Every root, and
@@ -25,13 +25,13 @@ export const EXPECTED_FIXTURE = fileURLToPath(new URL("../expected/fixture.outsi
 export const EXPECTED_FURTHER = fileURLToPath(new URL("../expected/further.outside.txt", import.meta.url));
 
 /** This piece's one fixture file: what a build may change outside os, applied on top of revision B. */
-export const FURTHER_FILE = "0006-further-outside.sql";
+export const FURTHER_FILE = "9006-further-outside.sql";
 const FURTHER_FILES = fileURLToPath(new URL("./chain-further/schema/", import.meta.url));
 
-/** The bytes of 0006, as the root is given them. */
+/** The bytes of 9006, as the root is given them. */
 export const furtherFile = (): Buffer => readFileSync(join(FURTHER_FILES, FURTHER_FILE));
 
-/** A root holding revision B (piece 6b's, assembled by its own helper), then 0006. */
+/** A root holding revision B (piece 6b's, assembled by its own helper), then 9006. */
 export function rootFurther(): string {
   const root = rootB();
   writeFileSync(join(root, "schema", FURTHER_FILE), furtherFile());

@@ -2,7 +2,7 @@
 // temporary directory of its own outside the repository (chain/fixtures/chain-on-disk.ts, through 6a's fixtureRoot).
 //
 // Revision A is 6a's fixture chain as it stands — imported, never copied. Revision B is A's files, then B's own:
-// schema/0005-…, and the function and reference files B changes, written over A's.
+// schema/9005-…, and the function and reference files B changes, written over A's.
 import { appendFileSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,20 +24,20 @@ export const FROM_TXT = fileURLToPath(new URL("../real/from.txt", import.meta.ur
 export const ROWS_SQL = fileURLToPath(new URL("./rows.sql", import.meta.url));
 
 /** B's versioned change, and the names the variants add. */
-export const B_SCHEMA_FILE = "0005-grade-size-notes.sql";
-export const REFUSED_FILE = "0005-not-null-no-default.sql";
-export const C_FILE = "0006-rows-decide.sql";
+export const B_SCHEMA_FILE = "9005-grade-size-notes.sql";
+export const REFUSED_FILE = "9005-not-null-no-default.sql";
+export const C_FILE = "9006-rows-decide.sql";
 /** The applied file the variant *edited* changes in place. */
-export const EDITED_FILE = "0003-inside.sql";
+export const EDITED_FILE = "9003-inside.sql";
 /** The one statement *edited* adds inside it. */
 export const EDITED_STATEMENT = "comment on column os.parts.code is 'edited in place';\n";
 
 /**
- * The two lines of the database's that C's 0006 adds to B's text on a populated instance (SPEC §6 C.5), written by
- * hand from 6a §4.3: its ledger line — the SHA-256 of variants/0006-rows-decide.sql, read from os_chain.ledger after
+ * The two lines of the database's that C's 9006 adds to B's text on a populated instance (SPEC §6 C.5), written by
+ * hand from 6a §4.3: its ledger line — the SHA-256 of variants/9006-rows-decide.sql, read from os_chain.ledger after
  * the runner wrote it — which a clean build has too, and the index it makes only on rows, which a clean build has not.
  */
-export const C_LEDGER_LINE = "ledger 6 0006-rows-decide.sql schema 08dc15e38c53af79086ebedace4314928338fe958e26ab928b3048e5577b7923 runner 1";
+export const C_LEDGER_LINE = "ledger 7 9006-rows-decide.sql schema 08dc15e38c53af79086ebedace4314928338fe958e26ab928b3048e5577b7923 runner 1";
 export const C_INDEX_LINE = "index os.parts valid t replident f clustered f def CREATE INDEX parts_grade_idx ON os.parts USING btree (grade)";
 
 /** The bytes of one of B's own files, by its pass and name. */
@@ -58,21 +58,21 @@ export function rootB(): string {
   return root;
 }
 
-/** *edited*: A with one statement added inside an applied file, and no 0005. */
+/** *edited*: A with one statement added inside an applied file, and no 9005. */
 export function rootEdited(): string {
   const root = fixtureRoot();
   appendFileSync(join(root, "schema", EDITED_FILE), EDITED_STATEMENT);
   return root;
 }
 
-/** *refused-when-populated*: A, then a 0005 that adds a not-null column without a default. */
+/** *refused-when-populated*: A, then a 9005 that adds a not-null column without a default. */
 export function rootRefusedWhenPopulated(): string {
   const root = fixtureRoot();
   writeFileSync(join(root, "schema", REFUSED_FILE), variantFile(REFUSED_FILE));
   return root;
 }
 
-/** *C*: B, then 0006 — nothing the snapshot reads on an empty database; rows and a structure on a populated one. */
+/** *C*: B, then 9006 — nothing the snapshot reads on an empty database; rows and a structure on a populated one. */
 export function rootC(): string {
   const root = rootB();
   writeFileSync(join(root, "schema", C_FILE), variantFile(C_FILE));
