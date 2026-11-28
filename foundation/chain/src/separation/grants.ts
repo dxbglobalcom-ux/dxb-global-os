@@ -23,9 +23,12 @@ const PLACED: Partial<Record<Holder["kind"], Placed>> = {
  * §4's "left out": whether the schema `namespace` is one of the three the catalogue itself stands in, shared by
  * nature. A temporary schema is left out by every holder's own `ofTheKind`.
  */
-const sharedByNature = (namespace: string): string => `(
+export const sharedByNature = (namespace: string): string => `(
   select shared_n.nspname in ('pg_catalog', 'information_schema', 'pg_toast')
     from pg_catalog.pg_namespace shared_n where shared_n.oid = ${namespace})`;
+
+/** §4's two sides, in the one place they are told apart: whether the schema `namespace` is the new side's (`k.schemas`). */
+export const onTheNewSide = (namespace: string): string => `(${namespace} = any (k.schemas))`;
 
 /**
  * §4's line between the two sides, in the one place it is asked: whether the role `who` — an item's grantee, or the
@@ -37,7 +40,7 @@ const sharedByNature = (namespace: string): string => `(
 function crossesTheLine(who: string, schema?: string): string {
   const fromOutside = `(${who} = 0 or ${who} = any (k.roles))`;
   if (schema === undefined) return fromOutside;
-  return `case when ${schema} = any (k.schemas) then ${who} <> all (k.roles) else ${fromOutside} and not ${sharedByNature(schema)} end`;
+  return `case when ${onTheNewSide(schema)} then ${who} <> all (k.roles) else ${fromOutside} and not ${sharedByNature(schema)} end`;
 }
 
 /** The `owner` lines of this kind: each object whose owner crosses the line, spelled as its `grant` lines spell it. */

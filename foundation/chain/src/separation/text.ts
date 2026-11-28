@@ -8,7 +8,7 @@ import { utf8Of } from "../snapshot/text.ts";
 export const SEPARATION_FIRST_LINE = "separation-format 1";
 
 // §4's table: a line is of a kind when it begins with the kind's word, a space, and something said after it.
-const OF_A_KIND = /^(?:role|member|grant|owner|default-acl|default-acl-none|power|becomes) \S/;
+const OF_A_KIND = /^(?:role|member|grant|owner|default-acl|default-acl-none|power|depends|event-trigger|publishes|becomes) \S/;
 
 /**
  * The separation text `bytes` hold, or nothing when they are not its spelling (§5): UTF-8, of the form under its first
