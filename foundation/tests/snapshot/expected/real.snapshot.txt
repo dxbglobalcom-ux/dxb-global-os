@@ -1,4 +1,11 @@
 snapshot-format 1
+column os.liveness 1 id type text not-null t identity - generated - collation - default -
+column os.liveness 2 kind type text not-null t identity - generated - collation - default -
+column os.liveness 3 login type text not-null f identity - generated - collation - default -
+column os.liveness 4 observed_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.liveness 5 observed type text not-null f identity - generated - collation - default -
+column os.liveness 6 failure type text not-null f identity - generated - collation - default -
+column os.liveness 7 readiness type text not-null f identity - generated - collation - default -
 column os_chain.ledger 1 "position" type integer not-null t identity - generated - collation - default -
 column os_chain.ledger 2 file type text not-null t identity - generated - collation - default -
 column os_chain.ledger 3 kind type text not-null t identity - generated - collation - default -
@@ -6,6 +13,16 @@ column os_chain.ledger 4 hash type text not-null t identity - generated - collat
 column os_chain.ledger 5 applied_at type timestamp with time zone not-null t identity - generated - collation - default -
 column os_chain.ledger 6 applied_by type text not-null t identity - generated - collation - default -
 column os_chain.ledger 7 runner_version type text not-null t identity - generated - collation - default -
+comment function os.liveness_beat() 00001|door: a resident process marks its own row observed, answering
+comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
+constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK (((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)))
+constraint os.liveness liveness_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['process'::text, 'lane'::text, 'channel_link'::text, 'connector'::text, 'tool_server'::text, 'model_door'::text])))
+constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK (((kind = 'process'::text) = (login IS NOT NULL)))
+constraint os.liveness liveness_login_key type u deferrable f deferred f validated t def UNIQUE (login)
+constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK (((observed_at IS NULL) = (observed IS NULL)))
+constraint os.liveness liveness_observed_check type c deferrable f deferred f validated t def CHECK ((observed = ANY (ARRAY['answers'::text, 'failed'::text, 'unknown'::text])))
+constraint os.liveness liveness_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.liveness liveness_readiness_check type c deferrable f deferred f validated t def CHECK ((readiness = ANY (ARRAY['free'::text, 'full'::text])))
 constraint os_chain.ledger ledger_file_key type u deferrable f deferred f validated t def UNIQUE (file)
 constraint os_chain.ledger ledger_hash_check type c deferrable f deferred f validated t def CHECK ((hash ~ '^[0-9a-f]{64}$'::text))
 constraint os_chain.ledger ledger_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['ledger'::text, 'schema'::text])))
@@ -14,6 +31,19 @@ constraint os_chain.ledger ledger_position_check type c deferrable f deferred f 
 database postgres owner postgres encoding UTF8 collate en_US.UTF-8 ctype en_US.UTF-8 connlimit -1
 default-acl for os_owner in * on T to os_owner USAGE option f
 default-acl for os_owner in * on f to os_owner EXECUTE option f
+function os.liveness_beat() kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function-body os.liveness_beat() 00001|
+function-body os.liveness_beat() 00002|begin
+function-body os.liveness_beat() 00003|  update os.liveness
+function-body os.liveness_beat() 00004|     set observed_at = pg_catalog.clock_timestamp(), observed = 'answers', failure = null
+function-body os.liveness_beat() 00005|   where login = session_user;
+function-body os.liveness_beat() 00006|  if not found then
+function-body os.liveness_beat() 00007|    raise exception 'liveness_beat: the login % has no row in os.liveness', session_user
+function-body os.liveness_beat() 00008|      using errcode = 'no_data_found';
+function-body os.liveness_beat() 00009|  end if;
+function-body os.liveness_beat() 00010|end
+function-body os.liveness_beat() 00011|
+function-setting os.liveness_beat() search_path=""
 grant database postgres to PUBLIC CONNECT option f by postgres stored
 grant database postgres to PUBLIC TEMPORARY option f by postgres stored
 grant database postgres to dashboard_user CONNECT option f by postgres stored
@@ -24,6 +54,18 @@ grant database postgres to postgres CREATE option f by postgres stored
 grant database postgres to postgres TEMPORARY option f by postgres stored
 grant database postgres to supabase_etl_admin CREATE option f by postgres stored
 grant database postgres to supabase_storage_admin CREATE option f by postgres stored
+grant function os.liveness_beat() to os_engine EXECUTE option f by os_owner stored
+grant function os.liveness_beat() to os_executor EXECUTE option f by os_owner stored
+grant function os.liveness_beat() to os_intake EXECUTE option f by os_owner stored
+grant function os.liveness_beat() to os_owner EXECUTE option f by os_owner stored
+grant relation os.liveness to os_owner DELETE option f by os_owner default
+grant relation os.liveness to os_owner INSERT option f by os_owner default
+grant relation os.liveness to os_owner MAINTAIN option f by os_owner default
+grant relation os.liveness to os_owner REFERENCES option f by os_owner default
+grant relation os.liveness to os_owner SELECT option f by os_owner default
+grant relation os.liveness to os_owner TRIGGER option f by os_owner default
+grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
+grant relation os.liveness to os_owner UPDATE option f by os_owner default
 grant relation os_chain.ledger to postgres DELETE option f by postgres default
 grant relation os_chain.ledger to postgres INSERT option f by postgres default
 grant relation os_chain.ledger to postgres MAINTAIN option f by postgres default
@@ -32,22 +74,29 @@ grant relation os_chain.ledger to postgres SELECT option f by postgres default
 grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
 grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
 grant relation os_chain.ledger to postgres UPDATE option f by postgres default
-grant schema os to os_owner CREATE option f by os_owner default
-grant schema os to os_owner USAGE option f by os_owner default
+grant schema os to os_engine USAGE option f by os_owner stored
+grant schema os to os_executor USAGE option f by os_owner stored
+grant schema os to os_intake USAGE option f by os_owner stored
+grant schema os to os_owner CREATE option f by os_owner stored
+grant schema os to os_owner USAGE option f by os_owner stored
 grant schema os_chain to postgres CREATE option f by postgres default
 grant schema os_chain to postgres USAGE option f by postgres default
+index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_login_key ON os.liveness USING btree (login)
+index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_pkey ON os.liveness USING btree (id)
 index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_file_key ON os_chain.ledger USING btree (file)
 index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_pkey ON os_chain.ledger USING btree ("position")
 ledger 0 (ledger) ledger 2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0debe74fced00 runner 1
 ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9 runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce runner 1
+ledger 4 0004-liveness.sql schema d84fbbe74e90b2cdf719f14afb75038802afcd0f9b00d761726fb2fdb6f8f3c8 runner 1
 member os_engine has postgres admin t inherit f set f by supabase_admin
 member os_executor has postgres admin t inherit f set f by supabase_admin
 member os_intake has postgres admin t inherit f set f by supabase_admin
 member os_owner has postgres admin f inherit f set t by postgres
 member os_owner has postgres admin t inherit f set f by supabase_admin
 member os_reader has postgres admin t inherit f set f by supabase_admin
+relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os_chain.ledger kind r owner postgres persistence p rowsecurity f force f replident d options -
 role os_engine super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role os_executor super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -

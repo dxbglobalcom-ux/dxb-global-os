@@ -1,4 +1,7 @@
 rows-format 1
+row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": "answers", "readiness": null, "observed_at": "2026-11-28T09:00:00+00:00"}
+row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": "the queue did not answer", "observed": "failed", "readiness": null, "observed_at": "2026-11-28T09:05:00+00:00"}
+row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}
 row os.notes {"note": "seeded by B"}
 row os.parts {"id": 10, "qty": 1, "code": "P-1", "kind": "bolt", "size": 10, "grade": 3, "amount": 0.3333, "ratio4": 0.1, "ratio8": 0.0000001}
 row os.parts {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 3, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}

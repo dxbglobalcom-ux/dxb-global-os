@@ -63,10 +63,10 @@
     "foundation/tests/separation/cases/old-system-still-works.ts": "492d5091d75c9e059b67b8fb643b304a37e0f7ec",
     "foundation/tests/separation/cases/text-born-closed.ts": "e1cc19b4c98168196473892e64207707dff8f35a",
     "foundation/tests/separation/cases/text-check-pure.ts": "fb420b0ca7254d989428151c3c8cab7616afca05",
-    "foundation/tests/separation/cases/text-clean.ts": "e6df869af63b40ba101e25947ce90994b5c1105f",
+    "foundation/tests/separation/cases/text-clean.ts": "aa73732a123caeca8256899f83c1557431b25844",
     "foundation/tests/separation/cases/text-corrections-kinds.ts": "a82b8ae62b3157731e7595c675ab9b92d483836f",
     "foundation/tests/separation/cases/text-corrections-lines.ts": "94643523be8e93e6bb103a5533f1b3974544e639",
-    "foundation/tests/separation/cases/text-definer.ts": "f55b014e8c1c39f0c17af50ff7d8e94789812c6a",
+    "foundation/tests/separation/cases/text-definer.ts": "d5aa16524e722c666fafd7c2895fa0ee861b73d4",
     "foundation/tests/separation/cases/text-real-public-outside.ts": "6c472c436cc363cd591cae8d0e4962abce400cce",
     "foundation/tests/separation/cases/text-real.ts": "36f0e8c2eec4289d1c2b122a2696bd36b1539ffa",
     "foundation/tests/separation/cases/text-red-then-equal.ts": "44c722a8badcaa96b37356cdf2236c290af964e6",
@@ -88,20 +88,20 @@
     "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts": "a417fa435f45b59d441a200022f16988f55ac56c",
     "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "68ebb04ad73958c9b3ffb0fd925b88bfaf708785",
     "foundation/tests/separation/without-the-bench.test.ts": "951b57a8a357796dd38bcb8cae700d422fc2fc1f",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "c9740af10e7e7e28b682001ebd4127fbad8102a1",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "c1b8ea97c69ed602c0026ada32ff9428023508ce",
-    "foundation/tests/snapshot/fixtures/changes.ts": "bc53052ae353100fe2adea472287749cb798bb02",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "6e7887a69bb66e2e78f5ede4bbd5857cee884608",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "f97faf38a779eead4b63adfb3d6b3b331bfb8615",
+    "foundation/tests/snapshot/fixtures/changes.ts": "5001802356d5b1558cbf713351100b8edc2b330e",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "2dc681b97c8aacf94ca310de6816a40d8cd5f7c3",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "f18353fcada3a6d85504743f704f51647fff41bf",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
-    "foundation/tests/upgrade/expected/a.rows.txt": "20169ab29a802e1de03d0bd00b849c78a9a76d99",
-    "foundation/tests/upgrade/expected/b.rows.txt": "d8aa7b78c5072c7c5920e8259fea80df7c0c238f",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "49f3af43fc55961fbf0aa42cb29ec0d57dec3bc2",
+    "foundation/tests/upgrade/expected/a.rows.txt": "cac43e8a47e860ac5d585438f9378b97836bd9f4",
+    "foundation/tests/upgrade/expected/b.rows.txt": "34ce10ee2c5dbebd881f2dd718b1ea29e5aae2dd",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "e01fbe7d0d0c60859c3f5467a3f884a56b8c3c70",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
-    "foundation/tests/upgrade/fixtures/rows.sql": "e2b9a8233bcdd50e16d9de50c5d9b441a2002a32",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "72592fdf11ac1e8d78bf6fca4d3bafcb935c5640",
+    "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "c7a745edbad9406b936b2b04220c2aa0846d0781",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -741,7 +741,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 96 SECURITY DEFINER routines of the database, none is named by one of the real text's 230 grant function lines — each of which names a routine this reading spells the same way",
+      "name": "C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 97 SECURITY DEFINER routines of the database — the real chain's door among them (piece 8) — none is named by one of the real text's 230 grant function lines — each of which names a routine this reading spells the same way",
       "count": 1
     },
     {
@@ -789,7 +789,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "chain up (the real chain, no --root) → CHAIN_GREEN applied=3 standing=3",
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN applied=4 standing=4",
       "count": 1
     },
     {

@@ -234,7 +234,7 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
     expect(ledgerLines(EXPECTED_REAL)).toEqual(expectedLedger(names));
   });
 
-  it("fixture: the real three, then the fixture's own", () => {
+  it("fixture: the real four, then the fixture's own", () => {
     expect(ledgerLines(EXPECTED_FIXTURE)).toEqual(expectedLedger([...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES]));
   });
 

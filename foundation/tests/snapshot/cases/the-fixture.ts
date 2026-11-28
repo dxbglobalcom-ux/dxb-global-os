@@ -6,7 +6,7 @@ import { chainCommand } from "../../chain/fixtures/command.ts";
 import { columnOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { expectChainSaid, fixtureEqual } from "../fixtures/changes.ts";
+import { dropTheRealChainsDoor, expectChainSaid, fixtureEqual } from "../fixtures/changes.ts";
 import { fixtureRoot } from "../fixtures/the-chains.ts";
 import { COMMAND_MS } from "../fixtures/the-check.ts";
 
@@ -58,8 +58,9 @@ function named(lines: readonly string[], start: string): boolean {
 }
 
 export function theFixture(step: Step): void {
-  step("B.6 the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=5 functions=3 reference=1", 0);
+  step("B.6 the real chain's door dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+    await dropTheRealChainsDoor();
+    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=6 functions=3 reference=1", 0);
     await fixtureEqual();
   });
 

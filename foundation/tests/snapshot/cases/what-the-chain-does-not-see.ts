@@ -1,8 +1,9 @@
+import { expect } from "vitest";
 import { loginConnectionString } from "@dxb-foundation/bench";
 import { chainCommand } from "../../chain/fixtures/command.ts";
 import { asLogin } from "../../roles/fixtures/tcp-logins.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { expectChainSaid, linesOf } from "../fixtures/changes.ts";
+import { linesOf } from "../fixtures/changes.ts";
 import { asTheSuperuser } from "../fixtures/superuser.ts";
 import { EXPECTED_REAL } from "../fixtures/the-chains.ts";
 import { COMMAND_MS, expectEqual, expectRedBy } from "../fixtures/the-check.ts";
@@ -42,20 +43,32 @@ export function whatTheChainDoesNotSee(step: Step): void {
     await expectEqual(EXPECTED_REAL, linesOf(EXPECTED_REAL));
   });
 
-  step("B.5 os given to another owner by the bench's superuser: chain up is still CHAIN_GREEN — the gap, pinned — and the check is red by the schema's owner and its default grants; put back: equal", 4 * COMMAND_MS, async () => {
+  // Piece 8: the real chain holds a function file since its fourth file. With os not os_owner's the runner does not
+  // become os_owner, and the installer may not replace a function os_owner owns — so the chain is red at the door's
+  // file, by the server's words, and still names no owner. The schema's ACL is stored since 0004 granted on it: the
+  // new owner takes the old one's place in every item, as grantee and as grantor.
+  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the door's file alone, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; put back: equal", 4 * COMMAND_MS, async () => {
     await asTheSuperuser("alter schema os owner to postgres");
     try {
-      expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=0 standing=3 functions=0 reference=0", 0);
+      const said = await chainCommand(["up"], COMMAND_MS);
+      expect(said.lines, said.stderr.slice(-1_500)).toEqual(["FAILED functions/liveness_beat.sql must be owner of function liveness_beat", "CHAIN_RED functions-failed applied=0"]);
+      expect(said.code).toBe(1);
       await expectRedBy(EXPECTED_REAL, {
         expectedOnly: [
           "schema os owner os_owner",
-          "grant schema os to os_owner CREATE option f by os_owner default",
-          "grant schema os to os_owner USAGE option f by os_owner default",
+          "grant schema os to os_engine USAGE option f by os_owner stored",
+          "grant schema os to os_executor USAGE option f by os_owner stored",
+          "grant schema os to os_intake USAGE option f by os_owner stored",
+          "grant schema os to os_owner CREATE option f by os_owner stored",
+          "grant schema os to os_owner USAGE option f by os_owner stored",
         ],
         actualOnly: [
           "schema os owner postgres",
-          "grant schema os to postgres CREATE option f by postgres default",
-          "grant schema os to postgres USAGE option f by postgres default",
+          "grant schema os to os_engine USAGE option f by postgres stored",
+          "grant schema os to os_executor USAGE option f by postgres stored",
+          "grant schema os to os_intake USAGE option f by postgres stored",
+          "grant schema os to postgres CREATE option f by postgres stored",
+          "grant schema os to postgres USAGE option f by postgres stored",
         ],
       });
     } finally {

@@ -3,9 +3,10 @@
 // passes the bench's guard first (chain/fixtures/throwaway-database.ts).
 import { readFileSync } from "node:fs";
 import { expect } from "vitest";
+import { valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { EXPECTED_FIXTURE } from "./the-chains.ts";
+import { EXPECTED_FIXTURE, THE_REAL_CHAINS_DOOR } from "./the-chains.ts";
 import { COMMAND_MS, expectEqual, expectRedBy } from "./the-check.ts";
 
 /** These statements as the installer, in one transaction. */
@@ -23,6 +24,15 @@ export const asTheInstaller = (...statements: string[]): Promise<void> =>
 
 /** These statements as the owner of os, in one transaction. */
 export const asTheOwner = (...statements: string[]): Promise<void> => asTheInstaller("set local role os_owner", ...statements);
+
+/**
+ * The real chain's door dropped by the owner — the drop is refused where it does not stand — and seen gone: done before
+ * the fixture chain runs on top of the real chain, whose functions pass would find it an orphan (fixtures/the-chains.ts).
+ */
+export async function dropTheRealChainsDoor(): Promise<void> {
+  await asTheOwner(`drop function ${THE_REAL_CHAINS_DOOR}`);
+  expect(await onTheInstance((installer) => valueOf(installer, "select pg_catalog.to_regprocedure($1) is null", [THE_REAL_CHAINS_DOOR]))).toBe(true);
+}
 
 /** How many lines a committed text holds, the first among them: what SNAPSHOT_EQUAL says. */
 export const linesOf = (file: string): number => readFileSync(file, "utf8").split("\n").length - 1;
