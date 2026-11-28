@@ -12,6 +12,7 @@ import { noLoginReachesTheTable } from "./cases/no-login-reaches-the-table.ts";
 import { theChainAgain } from "./cases/the-chain-again.ts";
 import { theTablesRules } from "./cases/the-tables-rules.ts";
 import { whoMayCall } from "./cases/who-may-call.ts";
+import { whoReadsWithoutAGrant } from "./cases/who-reads-without-a-grant.ts";
 import { CALLERS, ROW_OF } from "./fixtures/the-callers.ts";
 import { theRows } from "./fixtures/the-table.ts";
 
@@ -21,7 +22,7 @@ import { theRows } from "./fixtures/the-table.ts";
 // nothing. The cases are in order but are not steps of one another: each runs once the set-up stood, reads the table
 // itself before it acts, and puts back what it set up. So a case that fails stops no other, and without the chain's
 // fourth file each case is red by itself and says why — a case that stayed green there would show. No case runs
-// `alter role all …` or calls a function of `net`.
+// `alter role all …` or calls a function of `net`. A case named by a paragraph of §10 is one the blind audit asked for.
 
 const step = orderedSteps();
 let theSetUpStood = false;
@@ -69,6 +70,7 @@ describe("piece 8 — the liveness table and the first door on a fresh instance:
   aProcessBeats(aCase);
   namesNothingBorrowsNoOne(aCase);
   noLoginReachesTheTable(aCase);
+  whoReadsWithoutAGrant(aCase);
   whoMayCall(aCase);
   theChainAgain(aCase);
   theTablesRules(aCase);

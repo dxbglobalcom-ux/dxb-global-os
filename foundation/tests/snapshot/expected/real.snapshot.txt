@@ -15,11 +15,12 @@ column os_chain.ledger 6 applied_by type text not-null t identity - generated - 
 column os_chain.ledger 7 runner_version type text not-null t identity - generated - collation - default -
 comment function os.liveness_beat() 00001|door: a resident process marks its own row observed, answering
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
-constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK (((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)))
+constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))
+constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))
 constraint os.liveness liveness_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['process'::text, 'lane'::text, 'channel_link'::text, 'connector'::text, 'tool_server'::text, 'model_door'::text])))
-constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK (((kind = 'process'::text) = (login IS NOT NULL)))
+constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK ((((kind = 'process'::text) = (login IS NOT NULL)) AND (login <> ''::text)))
 constraint os.liveness liveness_login_key type u deferrable f deferred f validated t def UNIQUE (login)
-constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK (((observed_at IS NULL) = (observed IS NULL)))
+constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK ((((observed_at IS NULL) = (observed IS NULL)) AND isfinite(observed_at)))
 constraint os.liveness liveness_observed_check type c deferrable f deferred f validated t def CHECK ((observed = ANY (ARRAY['answers'::text, 'failed'::text, 'unknown'::text])))
 constraint os.liveness liveness_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.liveness liveness_readiness_check type c deferrable f deferred f validated t def CHECK ((readiness = ANY (ARRAY['free'::text, 'full'::text])))
@@ -89,7 +90,7 @@ ledger 0 (ledger) ledger 2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0deb
 ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9 runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce runner 1
-ledger 4 0004-liveness.sql schema d84fbbe74e90b2cdf719f14afb75038802afcd0f9b00d761726fb2fdb6f8f3c8 runner 1
+ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
 member os_engine has postgres admin t inherit f set f by supabase_admin
 member os_executor has postgres admin t inherit f set f by supabase_admin
 member os_intake has postgres admin t inherit f set f by supabase_admin

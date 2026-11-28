@@ -43,6 +43,32 @@ const THE_RULES: readonly (readonly [what: string, statement: string, answer: st
   ["the readiness full", row("id, kind, readiness", "'liv', 'lane', 'full'"), ALLOWED],
 ];
 
+type Rule = readonly [what: string, statement: string, answer: string];
+
+/** SPEC §10.2.1: what means nothing — each row taken by the fourth file as it stood before the audit, and refused by the file corrected. */
+const WHAT_MEANS_NOTHING: readonly Rule[] = [
+  ["an empty id", row("id, kind", "'', 'lane'"), refusedByTheCheckOn("id")],
+  ["an empty login on a process", row("id, kind, login", "'liv', 'process', ''"), refusedByTheCheckOn("login")],
+  ["an empty text on a failed row", row("id, kind, observed_at, observed, failure", "'liv', 'lane', now(), 'failed', ''"), refusedByTheCheckOn("failure")],
+  ["an observation at infinity", row("id, kind, observed_at, observed", "'liv', 'lane', 'infinity', 'answers'"), refusedByTheCheckOn("observed_at")],
+  ["an observation at -infinity", row("id, kind, observed_at, observed", "'liv', 'lane', '-infinity', 'unknown'"), refusedByTheCheckOn("observed_at")],
+];
+
+/** SPEC §10.2.2: the rules T1.9 did not try — said by the columns themselves, not by a CHECK. */
+const THE_COLUMNS_OWN_RULES: readonly Rule[] = [
+  ["a kind left empty", row("id, kind", "'liv', null"), '23502 null value in column "kind" of relation "liveness" violates not-null constraint'],
+  ["a second row of one id", row("id, kind", "'engine', 'lane'"), '23505 duplicate key value violates unique constraint "liveness_pkey"'],
+  ["two rows without a login, together", "insert into os.liveness (id, kind) values ('liv', 'lane'), ('liv_other', 'connector')", ALLOWED],
+];
+
+/** Each row tried by the owner as T1.9 tries them — a savepoint each, in one transaction rolled back — is answered as written, and the rows stand as they stood. */
+async function expectAnsweredAsWritten(rules: readonly Rule[]): Promise<void> {
+  const before = await theRows();
+  const answers = await inTheOwnersSession((owner) => answersTo(owner, rules.map(([, statement]) => statement)));
+  expect(rules.map(([what], at) => `${what}: ${answers[at]}`)).toEqual(rules.map(([what, , answer]) => `${what}: ${answer}`));
+  expect(await theRows()).toEqual(before);
+}
+
 export function theTablesRules(aCase: Step): void {
   aCase("T1.9 the table's rules, as the owner: each of the six kinds is taken, unknown with a time and failed with a text are taken; a kind outside the six, a process without a login, another kind with one, a second row of one login, observed without its time and the reverse, observed outside its three words, failed without a text, a text without failed, a readiness outside its two words — each is refused by the constraint that says it, by name; nothing of the set-up stays", LOOK_MS, async () => {
     const before = await theRows();
@@ -52,5 +78,13 @@ export function theTablesRules(aCase: Step): void {
     });
     expect(THE_RULES.map(([what], at) => `${what}: ${answers[at]}`)).toEqual(THE_RULES.map(([what, , answer]) => `${what}: ${answer}`));
     expect(await theRows()).toEqual(before);
+  });
+
+  aCase("§10.2.1 the table refuses what means nothing, as the owner: an empty id, an empty login on a process, an empty text on a failed row, an observation at infinity and one at -infinity — each is refused by the constraint that says it, by name; nothing of the set-up stays", LOOK_MS, async () => {
+    await expectAnsweredAsWritten(WHAT_MEANS_NOTHING);
+  });
+
+  aCase("§10.2.2 the columns' own rules, as the owner: a kind left empty is refused (23502), a second row of one id is refused by liveness_pkey (23505), and two rows without a login are taken together; nothing of the set-up stays", LOOK_MS, async () => {
+    await expectAnsweredAsWritten(THE_COLUMNS_OWN_RULES);
   });
 }

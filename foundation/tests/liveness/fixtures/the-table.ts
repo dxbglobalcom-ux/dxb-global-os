@@ -54,3 +54,17 @@ export const aReading = (): Promise<Reading> =>
 /** One statement of the owner's, committed: what a case sets up, and what puts it back. */
 export const theOwnerSays = (statement: string, values: unknown[] = []): Promise<void> =>
   inTheOwnersSession(async (owner) => void (await owner.query(statement, values)));
+
+/** The row of this id whole, as the server spells it: what a case keeps before it changes or removes the row. */
+export const theRowKept = (id: string): Promise<unknown> =>
+  inTheOwnersSession((owner) => valueOf(owner, "select pg_catalog.to_jsonb(l)::text from os.liveness l where l.id = $1", [id]));
+
+const EVERY_COLUMN_BUT_THE_KEY = ["kind", "login", "observed_at", "observed", "failure", "readiness"];
+
+/** A row kept, put back by the owner as it stood in every column: made again where it was removed, written over where it stands. */
+export const putBack = (kept: unknown): Promise<void> =>
+  theOwnerSays(
+    `insert into os.liveness select (pg_catalog.jsonb_populate_record(null::os.liveness, $1::jsonb)).*
+       on conflict (id) do update set ${EVERY_COLUMN_BUT_THE_KEY.map((column) => `${column} = excluded.${column}`).join(", ")}`,
+    [kept],
+  );

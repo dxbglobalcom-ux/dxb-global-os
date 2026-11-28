@@ -4,7 +4,7 @@ import { LOGIN as INSTALLER, onTheInstance } from "../../chain/fixtures/throwawa
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { answerOnItsOwn, refusedAtTheSchema, whoIs } from "../../separation/fixtures/attempts-forms.ts";
 import { BEAT, asItself, beatBy, expectOwnRowAlone } from "../fixtures/the-callers.ts";
-import { inTheOwnersSession, theOwnerSays, theRows } from "../fixtures/the-table.ts";
+import { putBack, theOwnerSays, theRowKept, theRows } from "../fixtures/the-table.ts";
 
 // Piece 8's SPEC §5 T1.6 and T1.7: who is refused the door, and the login that may call it and has no row.
 
@@ -36,8 +36,7 @@ const attemptsOfTheInstaller = (): Promise<string[]> =>
     return answers;
   });
 
-const THE_INTAKES_ROW_REMOVED = "delete from os.liveness l where l.id = 'intake' returning pg_catalog.to_jsonb(l)::text";
-const THE_ROW_PUT_BACK = "insert into os.liveness select (pg_catalog.jsonb_populate_record(null::os.liveness, $1::jsonb)).*";
+const THE_INTAKES_ROW_REMOVED = "delete from os.liveness where id = 'intake'";
 
 export function whoMayCall(aCase: Step): void {
   aCase("T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved", LOOK_MS, async () => {
@@ -67,17 +66,18 @@ export function whoMayCall(aCase: Step): void {
 
   aCase("T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again", LOOK_MS, async () => {
     const before = await theRows();
-    const removed = await inTheOwnersSession((owner) => valueOf(owner, THE_INTAKES_ROW_REMOVED));
-    // The row whole, as the server gave it when it went: what is put back whatever happens below.
-    expect(removed).toEqual(expect.any(String));
+    // The row whole, before it goes: what is put back whatever happens below — the removal included (§10.2.2).
+    const kept = await theRowKept("intake");
+    expect(kept).toEqual(expect.any(String));
     try {
+      await theOwnerSays(THE_INTAKES_ROW_REMOVED);
       const without = await theRows();
       expect(without).toEqual(before.filter((row) => row.id !== "intake"));
       expect(without).toHaveLength(2);
       expect(await asItself("os_intake", (intake) => answerOnItsOwn(intake, BEAT))).toBe("P0002 liveness_beat: the login os_intake has no row in os.liveness");
       expect(await theRows()).toEqual(without);
     } finally {
-      await theOwnerSays(THE_ROW_PUT_BACK, [removed]);
+      await putBack(kept);
     }
     // As it was in every column; the transaction that wrote it is the owner's new one.
     expect(await theRows()).toEqual(before.map((row) => (row.id === "intake" ? { ...row, written_by: expect.any(String) } : row)));
