@@ -7,10 +7,12 @@
 -- covers: os, the ledger's schema and every schema os_owner owns. Read from the catalogue, so the same file holds
 -- wherever the chain is applied; where nothing is open it changes nothing. It runs as the installer, which owns the
 -- old routines; what it could not close fails the file by name, so that it never passes having closed less than it says.
+-- A function and a procedure may share a name and their input arguments: each is spelled as its own kind.
 do $closing$
 declare
   open_now constant text := $open$
     select p.oid, pg_catalog.pg_has_role(p.proowner, 'usage') as ours,
+           case when p.prokind = 'p' then 'procedure' else 'function' end as kind,
            pg_catalog.format('%I.%I(%s)', n.nspname, p.proname, pg_catalog.pg_get_function_identity_arguments(p.oid)) as spelled
       from pg_catalog.pg_proc p
       join pg_catalog.pg_namespace n on n.oid = p.pronamespace
@@ -20,7 +22,7 @@ declare
        and n.nspowner is distinct from pg_catalog.to_regrole('os_owner')
        and exists (select from pg_catalog.aclexplode(coalesce(p.proacl, pg_catalog.acldefault('f', p.proowner))) item
                     where item.grantee = 0 and item.privilege_type = 'EXECUTE')
-     order by 3
+     order by 4
   $open$;
   routine record;
   holder record;
@@ -36,9 +38,9 @@ begin
          and pg_catalog.has_function_privilege(r.oid, routine.oid, 'execute')
        order by 1
     loop
-      execute pg_catalog.format('grant execute on routine %s to %I', routine.spelled, holder.rolname);
+      execute pg_catalog.format('grant execute on %s %s to %I', routine.kind, routine.spelled, holder.rolname);
     end loop;
-    execute pg_catalog.format('revoke execute on routine %s from public', routine.spelled);
+    execute pg_catalog.format('revoke execute on %s %s from public', routine.kind, routine.spelled);
   end loop;
   execute 'select pg_catalog.string_agg(still.spelled, '', '' order by still.spelled) from (' || open_now || ') still' into left_open;
   if left_open is not null then

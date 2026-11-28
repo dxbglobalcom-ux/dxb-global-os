@@ -151,15 +151,21 @@ const ITEM = `' to ' || ${role("a.grantee")} || ' ' || a.privilege_type || ' opt
 const NAMES_A_CHAIN_ROLE = "(a.grantee = any (k.roles) or a.grantor = any (k.roles))";
 
 /**
- * The `grant` lines of this kind: each item `a` of an object `o` of which `isALine` holds, asked beside the covered
- * sets `k`. A NULL ACL is the owner's default (SPEC §3 fact 3): its items are `acldefault`'s, marked `default`; a
- * stored ACL's are marked `stored`. Piece 7's separation text takes its own items so (its SPEC §4).
+ * The rows a `grant` line of this kind is made of, as a statement's FROM and WHERE: each item `a` of an object `o` of
+ * which `isALine` holds, asked beside the covered sets `k`. A NULL ACL is the owner's default (SPEC §3 fact 3): its
+ * items are `acldefault`'s. Piece 7b's `definer` line asks its routines of the same rows (its SPEC §9.1 C3).
  */
-export const grantsWhere = ({ kind, object, catalogue, ofTheKind, acl, defaults }: Holder, isALine: string): string => `${THE_COVERED_SETS}
-select 'grant ${kind} ' || ${object} || ${ITEM} || case when ${acl} is null then ' default' else ' stored' end as line
+export const itemsWhere = ({ catalogue, ofTheKind, acl, defaults }: Holder, isALine: string): string => `
   from k, ${catalogue} o
  cross join lateral pg_catalog.aclexplode(${defaults === null ? acl : `coalesce(${acl}, ${defaults})`}) a
  where ${ofTheKind} and (${isALine})`;
+
+/**
+ * The `grant` lines of this kind: one for each of `itemsWhere`'s rows. The items of a NULL ACL are marked `default`;
+ * a stored ACL's are marked `stored`. Piece 7's separation text takes its own items so (its SPEC §4).
+ */
+export const grantsWhere = (holder: Holder, isALine: string): string => `${THE_COVERED_SETS}
+select 'grant ${holder.kind} ' || ${holder.object} || ${ITEM} || case when ${holder.acl} is null then ' default' else ' stored' end as line${itemsWhere(holder, isALine)}`;
 
 /**
  * Every item of a covered object of this kind, and of any other object of it each item that names a chain role — so
