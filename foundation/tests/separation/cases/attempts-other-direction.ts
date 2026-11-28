@@ -50,7 +50,11 @@ async function triedOnTheNewSide(client: Client, role: string, opening?: string)
 }
 
 export function theOtherDirection(step: Step): void {
-  step("the new side's fixture is made by the owner in os: a table with row security on, no policy and two rows, a sequence, a view, an invoker and a definer function", LOOK_MS, makeTheNewSidesFixture);
+  step("the new side's fixture is made by the owner in os: a table with row security on, no policy and two rows, a sequence, a view, an invoker and a definer function", LOOK_MS, async () => {
+    await makeTheNewSidesFixture();
+    // Seen standing, by the installer who reads the new side whole: the steps after it try what is there.
+    expect(await onTheInstance((installer) => valueOf(installer, READ_BOTH_ROWS))).toBe(BOTH_ROWS);
+  });
 
   step("every role outside the new side that may log in is accounted for: eight identities refused everything, three that read it whole, the superuser — and the two the bench's password does not let in (28P01)", LOOK_MS, async () => {
     const mayLogIn = await onTheInstance((installer) =>

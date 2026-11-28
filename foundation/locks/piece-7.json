@@ -52,7 +52,7 @@
     "foundation/tests/separation/cases/attempts-classes.ts": "f72b2af2b2774f4e0af1b0c0206645f27ccd1bd6",
     "foundation/tests/separation/cases/attempts-definer-functions.ts": "6394802cc7dbc28e5872bb284dd9d0b7b66b906c",
     "foundation/tests/separation/cases/attempts-form-controls.ts": "a4f38b8faa3bf0d4938af39d13132f0c206e0eac",
-    "foundation/tests/separation/cases/attempts-other-direction.ts": "1ab89580449f391d834fdfcfdd6c2bf1c9cebcf5",
+    "foundation/tests/separation/cases/attempts-other-direction.ts": "94d25aca44f276d859a20c03664b65eedab53455",
     "foundation/tests/separation/cases/attempts-set-role.ts": "64fb1c7a4a15be95223d27fee110ef61de1e4cc6",
     "foundation/tests/separation/cases/attempts-sweep.ts": "83bc567e913adf06c56fd0be9a2f6b1bc17ebbb8",
     "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "2f344b0b11d8935aaa62bbca74ed694c3bf9b876",
