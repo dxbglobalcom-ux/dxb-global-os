@@ -1,0 +1,1079 @@
+{
+  "format": 1,
+  "piece": "piece-7",
+  "dirs": [
+    "foundation/tests/separation"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "0372864db69a2d80bf7f20964cbd01b0a6295885",
+    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "464e170e1dfccb08b2860f954c1b6c5b933c83ac",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "e182237198d754a7687d9546ccd6e49445dcbdf3",
+    "foundation/lock/src/lockfile.ts": "20c1a49c6911fdd73fcb93a44bfe403cab32a0bd",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "9444c5a0366276b6fe0961ac1cab87c815219b18",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
+    "foundation/tests/outside/expected/fixture.outside.txt": "9f68ffee841669cb405bdaef205dca43caae43e8",
+    "foundation/tests/outside/expected/further.outside.txt": "b0c7a1807ee1ad9547708c5050dbb0e6931b4084",
+    "foundation/tests/outside/expected/real.outside.txt": "358df9a0d57fdd5df031340e67fb4d913a228672",
+    "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
+    "foundation/tests/outside/fixtures/the-outside.ts": "adfc41ff694dfbc5d38251d6a29e45a129595e1e",
+    "foundation/tests/package.json": "bd4e193ba789b2552c5d2cc6d620ace556ae951e",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/separation/cases/attempts-classes.ts": "f72b2af2b2774f4e0af1b0c0206645f27ccd1bd6",
+    "foundation/tests/separation/cases/attempts-definer-functions.ts": "6394802cc7dbc28e5872bb284dd9d0b7b66b906c",
+    "foundation/tests/separation/cases/attempts-form-controls.ts": "a4f38b8faa3bf0d4938af39d13132f0c206e0eac",
+    "foundation/tests/separation/cases/attempts-other-direction.ts": "1ab89580449f391d834fdfcfdd6c2bf1c9cebcf5",
+    "foundation/tests/separation/cases/attempts-set-role.ts": "64fb1c7a4a15be95223d27fee110ef61de1e4cc6",
+    "foundation/tests/separation/cases/attempts-sweep.ts": "83bc567e913adf06c56fd0be9a2f6b1bc17ebbb8",
+    "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "2f344b0b11d8935aaa62bbca74ed694c3bf9b876",
+    "foundation/tests/separation/cases/text-check-pure.ts": "ae40a3f74edd706f6c91ad0fd684fad45f32552e",
+    "foundation/tests/separation/cases/text-clean.ts": "8a926fe48733f0c2dce4796ea6af613aa5401008",
+    "foundation/tests/separation/cases/text-real.ts": "e65e42d4b7e1c8bede212aa5192f8761b1031733",
+    "foundation/tests/separation/cases/text-red-then-equal.ts": "31d29057e71d40892c74de88758b05d52dd4bf00",
+    "foundation/tests/separation/cases/text-refusals.ts": "cb1bef7bdbb00aedfc26b8a7f7eb191bcbc179c5",
+    "foundation/tests/separation/expected/real.separation.txt": "da635718efc6614bfdc7709726952a9fa75a209c",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "60523131dea7777d56032926b282ae71dcde2b8e",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "659c8ba6859de1fba1452977a77f6c186fedb1bc",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "10e4e1f73e16bd8a2c41cabe5e8d36e3c144d46c",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "a3e2c67a94889702e7cb7725d3a92a3ace0c9160",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "347bf23b5a0bedaf31889d3a9b8eb32b1d521180",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "d4ad9fa5410d61a8a78c9f5a4608ea0223a70697",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "eadf2cbe0070ac2fa0d75d3a1be0db3d143e22a0",
+    "foundation/tests/separation/fixtures/text-measured.ts": "493ff669382e38a38388ebf638ddd99d152941cd",
+    "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts": "32ac019acbb3422a1c743ff7daabff4e052f91a0",
+    "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "715445b0909a0634091b267a2d91f3992f4b6671",
+    "foundation/tests/separation/without-the-bench.test.ts": "d65e1a09ea3b7a2a757df6f86d84f2571741ffe7",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "adc8763ee9498289584e858402c6f4974c4361b0",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "e62f3cbf004879b7de8011b0fd5d4d37e4004777",
+    "foundation/tests/snapshot/fixtures/changes.ts": "bc53052ae353100fe2adea472287749cb798bb02",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "4c775fe3349820be964a2cf880ddf0f901129cbf",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
+    "foundation/tests/upgrade/expected/a.rows.txt": "20169ab29a802e1de03d0bd00b849c78a9a76d99",
+    "foundation/tests/upgrade/expected/b.rows.txt": "d8aa7b78c5072c7c5920e8259fea80df7c0c238f",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "3530266f3ad27c282981548ba9740c482ba80e1a",
+    "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
+    "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
+    "foundation/tests/upgrade/fixtures/rows.sql": "e2b9a8233bcdd50e16d9de50c5d9b441a2002a32",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "38f14e644d6f621b7043f077b516dc5b43114b2a",
+    "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
+    "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
+    "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
+    "foundation/tests/upgrade/real/from.txt": "60a2f478d165c4c18197521b6c5ce473f6116a7f",
+    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
+    "pnpm-lock.yaml": "fda8eb167c85bc00d0c176c2ccd300383968a79c",
+    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+  },
+  "scripts": {
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.2 the sweep, each login: every relation, sequence and function outside, each operation — no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.3 PLAN.md's sentence: no table, view or sequence of an old schema answers a login anything but 42501, for any operation — but a write to a view that takes none from anyone (55000) — and the login holds no privilege on any of them",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.4 what is permitted is exactly what PUBLIC holds: every privilege the catalogue says a login holds outside is an item granted to PUBLIC, and the schemas it may use there are public and net",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.5 the definer functions, each login: 22 are open to it and to PUBLIC, all of public; the twenty that return trigger answer 0A000 to a direct call; fn_org_actor() answers NULL and fn_setting_numeric('no.such.key', 7) answers 7, in a read-only transaction",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.6 set role, outward: each login may set role and session authorization to itself, and is refused both (42501) for every other role of the cluster",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture and the ledger, a table in os and in os_chain, and each of the five roles",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.8 postgres reads both rows and the ledger without set role, may set role os_owner, and is refused set role os_engine (42501)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.8 supabase_etl_admin, through the superuser, reads both rows and the ledger — and the same question as supabase_functions_admin is refused (42501): the instrument tells the two apart",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.8 supabase_read_only_user reads both rows and the ledger; its writes are refused with 25006, and with 42501 after begin read write — and C.7's own attempts, made as it, name its reads: the instrument sees what is not refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on dxb_ops_live to anon listening — each from the sender's own backend",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.9 signals: pg_cancel_backend and pg_terminate_backend are refused (42501) from anon to os_engine and from os_engine to anon; the installer's on os_engine each answer true, and the session is ended",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.9 the catalogue is separated by no privilege: anon, who is refused the schema os, reads the fixture table's column names and the definer function's body from it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.9 the chain's advisory lock: held by anon, chain up answers CHAIN_REFUSED busy, exit 2; released, it is green and applies nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "a 23rd is red: EXECUTE on public.resolve_setting(text, uuid) granted to PUBLIC by the installer — the open definer functions are 23 and it is named among those that are no trigger function; taken back: 22, its ACL as it was",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "at the end the classes hold as at the beginning: the module left no role and no schema of its own",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "every role outside the new side that may log in is accounted for: eight identities refused everything, three that read it whole, the superuser — and the two the bench's password does not let in (28P01)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "the classes can go red: a role and a schema made in a transaction that is rolled back are each named as in no class; an entry that does not stand, and one said twice, are named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "the classes: every role of pg_authid and every schema of pg_namespace stands in exactly one class of the table, and every entry of the table stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "the fixture sep_fx is made by the installer and granted to the four: a table whose first column is an identity column, a view that takes no write, a sequence, a function",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "the fixture sep_fx is removed: no schema of that name stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "the new side's fixture is made by the owner in os: a table with row security on, no policy and two rows, a sequence, a view, an invoker and a definer function",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "the new side's fixture is removed: os holds no relation and no function of the test's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "the sweep can go red: SELECT on public.agents granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.3 and C.4 each name it; taken back: all three clean, the table's ACL as it was",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "what the module made, it removed: no schema, role, relation or function of its own stands, and no login of the new side carries a setting",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.1 read twice by the library, and once by the command's stdout: the same bytes, the committed text's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.1 separation --check expected/real.separation.txt → SEPARATION_EQUAL, its lines counted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a default privilege of os_owner in os for anon → its default-acl line; taken back → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a function made in os by the owner adds no line — the owner's default closes it to PUBLIC; granted to PUBLIC → that grant's line; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a new role → its role line, and the member line its maker is given with it; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a table made in os by the owner with no grant adds no line; one with select granted to authenticated adds that grant's line; both dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant authenticated to os_reader → its member line, and the becomes line of a chain role that may now SET ROLE outward; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant pg_read_all_data to authenticated → a member line and a power line; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant select on a table of public to os_engine → that grant's line, to a chain role outside; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant usage on schema os to anon (the owner) → that grant's line, on the new side to a role outside; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant usage on schema pgboss to public → that grant's line, to PUBLIC outside; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN applied=2 standing=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "instance logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "a line said twice by the database against once in the file → named once with `+`; twice in the file against once → once with `-`; twice in both → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "checked against itself → SEPARATION_EQUAL lines=<every line, the first among them>, exit 0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line added by the database → that line with `+` and nothing else, expected_only=0 database_only=1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (becomes) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (default-acl) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (default-acl-none) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (grant) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (grant, its last word) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (member) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (owner) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (power) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (role) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line gone from the database → that line with `-` and nothing else, expected_only=1 database_only=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "several differences, the answer written down whole: every line by its bytes whatever its sign, then the verdict",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "the sample is in the form and holds a line of every kind §4 names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "a directory → SEPARATION_REFUSED no-expected, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "a file that cannot be read → SEPARATION_REFUSED no-expected, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "a file that is absent → SEPARATION_REFUSED no-expected, exit 2 — and it is still absent: the command never writes an expected text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "a line of no kind → SEPARATION_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "a small text in the form is accepted: no refusal of the file, no verdict — the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "a wrong first line → SEPARATION_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "an unescaped file → SEPARATION_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "an unsorted file → SEPARATION_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "no final newline → SEPARATION_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "no instance stands while these cases run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "separation with no instance standing: no text at all on stdout — a text is whole or there is none — and the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 separation --check refuses its file before any connection"
+      ],
+      "name": "the committed real text is accepted: no refusal of the file, no verdict — the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a byte that is never UTF-8 (0xff) → SEPARATION_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a byte-order mark before the first line → SEPARATION_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a carriage return ending each line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a first line missing → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a line of no kind: a kind's word and nothing after it → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a line of no kind: a kind's word in capitals → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a line of no kind: a kind's word misspelled → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a line of no kind: a snapshot's role-setting line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a line of no kind: a snapshot's schema line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a wrong first line: a snapshot's → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "a wrong first line: separation-format 2 → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "an empty last line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "an empty line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "an unescaped file: a backslash that begins no escape → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "an unescaped file: a backslash that ends its line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "an unsorted file: in order by UTF-16 code units, out of order by UTF-8 bytes → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "an unsorted file: two lines out of order → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "no bytes at all → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "no final newline → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "the judge refuses no file in the form: the same two lines by their bytes, the three escapes inside a name, the first line alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "Separation, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separate, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separation --before a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separation --check --check → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separation --check a --check b → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separation --check a b → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separation --check → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separation --fix → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separation extra → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "separations, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "snapshot's usage line is unchanged",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "every grant is §4's (a) or (b): on an object outside to PUBLIC or a chain role, or on a new-side object to a role that is not the chain's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "no grant to a chain role — outside (A.3), and on the new side such an item is no line (§4)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "no owner line of a chain role: every owner line is of a new-side object another role owns",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "no power and no becomes line whose first role is a chain role; every becomes line ends in one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "the first line, sorted by bytes, no \\r, no empty line, no double space, a final newline, every line of §4's kinds and shapes, no grant on a type",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "the readers of a line are seen to work",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "§3 fact 1: 36 role lines, 29 member lines — and every role a member, power, becomes, owner or grant line names has its role line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4)"
+      ],
+      "name": "285 of them, none with a grant option — and PUBLIC holds nothing on the new side",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4)"
+      ],
+      "name": "CONNECT on four databases and TEMPORARY on two; USAGE on four languages; USAGE on the schemas public and net, and on no other",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4)"
+      ],
+      "name": "counted by kind and schema as the measurement counted them",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4)"
+      ],
+      "name": "in net: every privilege on http_request_queue and _http_response, three on the queue's sequence, EXECUTE on ten functions — http_delete and worker_restart among them, http_get and http_post not",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4)"
+      ],
+      "name": "in public: EXECUTE on the 22 definer and the 23 invoker functions of the old application, named — the installer's — and on 118 more, the platform superuser's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4)"
+      ],
+      "name": "unusable for want of the schema's USAGE, and lines all the same: functions of auth, extensions, graphql_public, pgboss and realtime, and SELECT on two views of extensions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "§4 where the snapshot already spells a thing, the real text spells it the same way, byte for byte"
+      ],
+      "name": "every role and member line of expected/real.snapshot.txt is a line of the real text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "§4 where the snapshot already spells a thing, the real text spells it the same way, byte for byte"
+      ],
+      "name": "its default-acl lines for every schema are lines of the real text, and the real text holds one more: the installer's own",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "§4 where the snapshot already spells a thing, the real text spells it the same way, byte for byte"
+      ],
+      "name": "its grant lines on the new side to a role that is not the chain's, and PUBLIC's on the database, are the real text's — no other grant of the real text is on the new side or on that database",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "§4 where the snapshot already spells a thing, the real text spells it the same way, byte for byte"
+      ],
+      "name": "its schema, relation and function lines that name an owner who is not the chain's are the real text's owner lines",
+      "count": 1
+    }
+  ]
+}
