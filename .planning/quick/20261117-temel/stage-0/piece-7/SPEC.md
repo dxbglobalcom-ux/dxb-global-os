@@ -125,6 +125,8 @@ by bytes, one `\n` a line. First line: `separation-format 1`.
 | `owner` | every schema, relation, sequence and function of the new side owned by a role that is not the chain's, and every one outside owned by a chain role | `owner <kind> <object> <role>` — kinds and objects spelled as in `grant` lines |
 | `default-acl`, `default-acl-none` | every row of `pg_default_acl` that is global (no schema) or stands in a new-side schema, whoever's it is | the snapshot's line |
 | `power` | for every role but the predefined role itself: `reads-all` (superuser, or holds `pg_read_all_data` by inheritance), `writes-all` (`pg_write_all_data`), `signals` (`pg_signal_backend`), `passes-row-security` (superuser or BYPASSRLS) | `power <role> <power> by <superuser\|the predefined role\|attribute>` |
+| `power` (§10.1) | `reads-changes`: a superuser, or the attribute REPLICATION — logical decoding asks no table privilege | `power <role> reads-changes by <superuser\|attribute>` |
+| `depends` (§10.1) | every row of `pg_depend` whose two ends stand in schemas on different sides — a view, a rule, a trigger, a constraint, a default, a policy, a function with a parsed SQL body: one side's object built on the other's. Neither end in a left-out schema; an end that stands in no schema gives no line | `depends <dependent's identity> on <referenced identity>`, each as `pg_identify_object` says it (type and identity), no oid |
 | `becomes` | every pair where a role outside may `SET ROLE` to a chain role, or a chain role to any other role (`pg_has_role(…, 'SET')`, the role itself left out) | `becomes <role> <role it may become>` |
 
 **Left out, each said in §9:** `pg_catalog`, `information_schema` and `pg_toast` and temporary schemas (the
@@ -319,20 +321,51 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
 ## 9. Known limits, and what is carried **[lead]**
 
 1. **Privileges separate the new logins from the old system — not the old system's own code from the new side.**
-   The old runtime and its scripts log in as `postgres`, the installer's class: it reads `os` whole and may become
-   `os_owner`. BUILD.md's "the installer … serves nothing at runtime" is true of the new system only. **For stage
-   5:** after the key turns nothing of any runtime logs in as the installer (PLAN.md §8 item 3 measures the
-   company's daemons).
-2. **The outward reach through `net`.** Every login may queue an outward request (`net.http_delete`, the queue
-   table) — beside PLAN.md §2 M's "no outward call outside the outward door". The installer cannot close it (§3
-   fact 6). It is not exercised here; the real text names its lines. **For stage 5:** the platform's superuser
-   takes PUBLIC's rights on `net` back, or `pg_net` leaves, before a new login serves on the company's database.
-3. **The 22 definer functions** of the old application PUBLIC may execute on this bench; one reads a setting.
-   **For stage 5:** when the old schema is frozen as the archive, PUBLIC's EXECUTE on its functions is taken back
-   in the move's own statements; the company's state is read first.
+   The old runtime and its scripts log in as `postgres`, the installer's class: it reads `os` whole, may become
+   `os_owner`, and holds ADMIN on all five chain roles — it is one grant to itself away from becoming any of them
+   (that grant would be a `member` line, so it is seen). BUILD.md's "the installer … serves nothing at runtime" is
+   true of the new system only. And closing the login does not close the owner's rights: the old system's 90
+   definer functions and 34 views are `postgres`'s and run with its rights for whoever may call them — one of them
+   pointed at a table of `os` would open it to the old runtime's roles with no grant on the new side. The `depends`
+   line (§4) sees that for views, rules, triggers and parsed SQL bodies; a plpgsql body or dynamic SQL is seen by
+   nothing (limit 7). **For stage 5:** after the key turns nothing of any runtime logs in as the installer (PLAN.md
+   §8 item 3 measures the company's daemons), and the frozen archive's objects are owned by a role that holds no
+   `power` line, or the runtime roles' EXECUTE and SELECT on them are taken back.
+2. **The schema `net` is a table both sides share, and an outward door beside the outward door.** Every login
+   may queue an outward request — by `net.http_delete`, or by an INSERT into `net.http_request_queue`, which also
+   goes round the EXECUTE that closes `http_get` and `http_post` — and may read, change and delete the requests and
+   the answers of anyone else (addresses, headers, bodies). It stands beside PLAN.md §2 M's "no outward call
+   outside the outward door", and it is the one place where "the two systems' tables do not meet" is false. The
+   old chain does not use `net` (no file of `db/migrations` names it), so no traffic of the old system passes
+   there today. The installer cannot close it (§3 fact 6). It is not exercised here; the real text names its 30
+   lines. **For stage 5, the one statement that closes it for the new logins alone:** the platform's superuser
+   runs `revoke usage on schema net from public` — the schema's ACL already names each of the old roles
+   (`lead-u1.out`), so they keep theirs — before a new login serves on the company's database.
+3. **The 22 definer functions of the old application PUBLIC may execute — through them a new login WRITES the
+   old system's tables on this bench.** The twenty that return `trigger` refuse a direct call, but a login binds
+   one to a temporary table of its own and the body runs as `postgres`: measured after the audit, `os_engine` put a
+   `pending`, `high` row into `public.approvals` through `fn_task_awaiting_approval_bridge`
+   (`evidence/lead-a1-*`); others write `alerts` and send on the `dxb:` topics. **PLAN.md's "a service role of the
+   new one cannot reach the old tables" is therefore not true on this bench**, and BUILD.md's "no table of the old
+   system is reachable through them" was wrong. A case shows the path (§10.1), so nobody reads the sweep's 42501s
+   as the whole truth. The installer can close it — it owns the functions (§3 fact 6). **Cut as piece 7b, before
+   piece 8** [lead]: the chain takes PUBLIC's EXECUTE on the old schemas' definer functions back and hands it by
+   name to the old roles that held it through PUBLIC, read from the catalogue and not from a list of names, so that
+   it holds on the company's database too; 7b turns this piece's case from "written" to "refused" in its own lock
+   commit. It was not done inside this audit round because it is the first chain file that changes anything
+   outside `os` (piece 6c's rule: the locked outside text, the upgrade's proof). On the old bench the 22 are
+   already not PUBLIC's (BUILD.md §3).
 4. **Three roles read the new side whole and pass row security** (`postgres`, `supabase_etl_admin`,
    `supabase_read_only_user`) and the superuser does everything. None serves at runtime; where their passwords
    live on the company's server is stage 5's question.
+4a. **The attribute REPLICATION reads every change** written to `os`, whatever the grants: `postgres`,
+   `dashboard_user`, `supabase_etl_admin`, `supabase_replication_admin` and the superuser hold it (§10.1; whether
+   the bench's `wal_level` lets a slot be made was not tried). They are `power … reads-changes` lines.
+4b. **The cluster's other databases.** Every login may connect to `_supabase` and `template1` and make temporary
+   tables in the first; the text reads the connected database only. Measured before the contract (`m7f.out`): in
+   `_supabase` a login has USAGE on its `public` schema alone, with nothing in it. A case holds that (§10.1).
+4c. **PUBLIC's items in the left-out schemas** (`pg_catalog`, `information_schema`) and default-privilege rows in
+   schemas outside that name PUBLIC are in no text; only a superuser or those schemas' owners can make them.
 5. **`alter role all set …` by any login stops the server** for seconds (§3 fact 11). No test can hold it. **For
    stage 5:** read on the company's image version before a login is given to a process that parses what strangers
    send.
@@ -345,3 +378,32 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
 8. **Types** are left out (§4); the row type of a table of `os` carries PUBLIC USAGE.
 9. **This is the bench's real text.** The company's roles and platform differ; its expected text is decided at
    stage 5, read with SELECT only.
+
+## 10. The blind audit
+
+**Who audited, said plainly.** GPT-6.2 Sol's pass ended with no finding: its provider flagged the content
+("possible cybersecurity risk") and stopped the run (`SOL-flagged.raw`, on the disk). The same brief was then given
+to GPT-6.2 Astra and, from the same brief with its hand described as read-only, to Fable 5.2 in its walled box
+(`fable-audit.md`): **REFUTED — 2 blocking, 7 to fix now.** Astra's result is recorded below when it stands.
+
+### 10.1 Taken, tests first
+
+| # | Finding | Correction |
+|---|---|---|
+| A1 | The twenty definer trigger functions are not "uncallable": bound to a login's own temporary table they run as `postgres` and write the old tables. Measured by the lead: true (`evidence/lead-a1-*`). | §3 fact 5 and §9.3 corrected; a case that shows the path, observed by the installer and undone; the closing is piece 7b (§9.3). |
+| A2 | An object outside, owned by a role with a power, built on a new-side object, opens the new side to the old runtime's roles with no line. | The `depends` line (§4), both directions, with cases; §9.1's sentence for stage 5 widened; §9.7 says what no line can see. |
+| B1 | REPLICATION is a power with no line. | `power … reads-changes` (§4), five lines in the real text; §9.4a. |
+| B2 | §9.2 said `net` lighter than it is. | Rewritten: the shared tables, the INSERT round the closed functions, the one closing statement. |
+| B3 | The installer holds ADMIN on the five chain roles. | Said in §9.1. |
+| B4 | The cluster's other databases are in no text and no case. | §9.4b; a case as a login in `_supabase`. |
+| B5 | B.2 held no case for `grant column` (both ways), `owner schema`, `owner function`, an object outside owned by a chain role, `default-acl-none`, a `becomes` from outside, the powers `writes-all`, `signals`, `passes-row-security`, an item for a chain role on a database and a language. | Cases added. |
+| B6 | PUBLIC in the left-out schemas and in default-privilege rows outside. | Said in §9.4c. |
+| B7 | After the lock was made again, pieces 1–6 had no verdict at that revision. | `verify --all` at the corrections' commit (§8). |
+
+### 10.2 Not taken, with reasons
+
+- The audit's wish to close A1 inside this piece: taken as piece 7b (§9.3) — a chain file that changes the old
+  system's grants is a piece with its own contract, not a correction.
+- Its question 8 (the 23 invoker functions' bodies, unread by it) stays as §9.7 says: an invoker function gives its
+  caller's rights and no more; the one tried was refused at the table (`lead-u2.out`).
+

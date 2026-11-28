@@ -1,0 +1,11 @@
+== who
+  os_engine | os_engine
+== direct insert into approvals (the control: refused)
+  ERROR 42501 permission denied for table approvals
+== temp table of the login's own, the old definer trigger function bound to it
+  (CREATE )
+  (CREATE )
+  (INSERT 1)
+  (UPDATE 1)
+== drop temp
+  (DROP )
