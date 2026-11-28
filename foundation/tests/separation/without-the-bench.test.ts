@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterAll } from "vitest";
 import { theCheckCases } from "./cases/text-check-pure.ts";
 import { theRealTextCases } from "./cases/text-real.ts";
+import { theRealTextsPublicLinesOutside } from "./cases/text-real-public-outside.ts";
 import { UNREADABLE, refusalCases } from "./cases/text-refusals.ts";
 
 // Piece 7's SPEC §6 A, and §6 B.3 — which reads a file and no bench: the check as a pure function on texts written
@@ -24,3 +25,4 @@ afterAll(() => {
 theCheckCases();
 refusalCases(() => scratch);
 theRealTextCases();
+theRealTextsPublicLinesOutside();

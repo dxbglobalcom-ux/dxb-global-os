@@ -11,7 +11,8 @@ import { type Outside, asOutside, roleOf } from "../fixtures/attempts-outside.ts
 // roles come in as they really do — through authenticator, over TCP — and are answered by the two definer functions
 // that are no trigger functions exactly as before the file; and a write of service_role's still fires the definer
 // trigger functions the file closed to PUBLIC. What that write leaves in the old system's tables, and the broadcast in
-// the platform's, the case removes and sees gone.
+// the platform's, the case removes and sees gone. The row is given an id of the test's own over its identity, so the
+// identity's sequence — the old system's, not the test's — draws nothing: it is read before and after (SPEC §9.1 C4).
 
 const SERVICE_ROLE: Outside = { login: "authenticator", as: "service_role" };
 const THE_OLD_RUNTIME: readonly Outside[] = [{ login: "authenticator", as: "anon" }, { login: "authenticator", as: "authenticated" }, SERVICE_ROLE];
@@ -44,13 +45,22 @@ export function theTwoAnswerTheOldRuntime(step: Step, when: string): void {
   });
 }
 
-// The write `m6a.mts` measured: a violation of a policy the old chain seeds, at the gate that needs no run.
-const A_VIOLATION = "insert into public.hook_violations (policy_id, gate, detail, action_taken) values ('const.halal_screen', 'pre', $1, 'escalated')";
+/** The id the test gives its row: no number the identity of public.hook_violations will reach on a bench. */
+const ITS_ID = "7007007007007";
+
+// The write `m6a.mts` measured: a violation of a policy the old chain seeds, at the gate that needs no run — here with
+// its id given, which a column that is always generated takes only when the statement says so.
+const A_VIOLATION = `insert into public.hook_violations (id, policy_id, gate, detail, action_taken) overriding system value values (${ITS_ID}, 'const.halal_screen', 'pre', $1, 'escalated')`;
+
+const ROWS_OF_ITS_ID = `select pg_catalog.count(*)::text from public.hook_violations where id = ${ITS_ID}`;
+
+/** Where the identity's sequence stands: the value it last gave, and whether it has given one. */
+const THE_IDENTITYS_SEQUENCE = "select last_value::text || ' ' || is_called::text from public.hook_violations_id_seq";
 
 // What the write leaves, by the detail the test gave it: its own row; the alert fn_hook_violation_alert() made of it,
 // whose probable cause is the detail; and the broadcast fn_alerts_broadcast() sent of that alert, which carries the
 // alert's id and nothing of the detail — so it is asked for by the ids read while the alert stood.
-const ITS_ROW = "select gate || ' ' || action_taken from public.hook_violations where detail = $1";
+const ITS_ROW = "select id::text || ' ' || gate || ' ' || action_taken from public.hook_violations where detail = $1";
 const ITS_ALERT = "select level || ' ' || source from public.alerts where probable_cause = $1";
 const ITS_ALERTS_IDS = "select id::text from public.alerts where probable_cause = $1";
 const THEIR_BROADCASTS = "select topic || ' ' || event from realtime.messages where payload->'entity'->>'id' = any($1::text[])";
@@ -72,18 +82,23 @@ async function removeWhatWasLeft(installer: Client, detail: string): Promise<voi
 }
 
 export function aWriteStillFiresTheClosedTriggers(step: Step): void {
-  step("T2.6 as service_role, through authenticator: an INSERT into public.hook_violations leaves its row, its alert — high, from the hook — and the alert's broadcast on dxb:alerts, by two definer trigger functions the chain closed to PUBLIC; the installer removes the three and sees them gone", 2 * LOOK_MS, async () => {
+  step("T2.6 as service_role, through authenticator: an INSERT into public.hook_violations — its id the test's own, seen unused first and given over the identity — leaves its row, its alert — high, from the hook — and the alert's broadcast on dxb:alerts, by two definer trigger functions the chain closed to PUBLIC; the installer removes the three and sees them gone; the identity's sequence stands where it stood, last_value and is_called", 2 * LOOK_MS, async () => {
     const detail = `sep 7b ${randomBytes(8).toString("hex")}`;
     let alertIds: string[] = [];
+    expect(await onTheInstance((installer) => valueOf(installer, ROWS_OF_ITS_ID))).toBe("0");
+    const sequenceBefore = await onTheInstance((installer) => valueOf(installer, THE_IDENTITYS_SEQUENCE));
+    expect(sequenceBefore).toMatch(/^\d+ (true|false)$/);
     try {
       await asOutside(SERVICE_ROLE, async (service) => {
         await service.query(A_VIOLATION, [detail]);
       });
       alertIds = await onTheInstance((installer) => columnOf(installer, ITS_ALERTS_IDS, [detail]));
-      expect(await onTheInstance((installer) => leftBy(installer, detail, alertIds))).toEqual([["pre escalated"], ["high hook"], ["dxb:alerts alert.raised"]]);
+      expect(await onTheInstance((installer) => leftBy(installer, detail, alertIds))).toEqual([[`${ITS_ID} pre escalated`], ["high hook"], ["dxb:alerts alert.raised"]]);
     } finally {
       await onTheInstance((installer) => removeWhatWasLeft(installer, detail));
     }
     expect(await onTheInstance((installer) => leftBy(installer, detail, alertIds))).toEqual([[], [], []]);
+    expect(await onTheInstance((installer) => valueOf(installer, ROWS_OF_ITS_ID))).toBe("0");
+    expect(await onTheInstance((installer) => valueOf(installer, THE_IDENTITYS_SEQUENCE))).toBe(sequenceBefore);
   });
 }

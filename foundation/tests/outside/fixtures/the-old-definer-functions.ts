@@ -3,6 +3,8 @@
 // the piece's measurements, never read from the database — the file's own text, the real chain as it stood before
 // the file, and the ACL of every routine outside the new side read by a query of the test's own (piece 6c §7: a line
 // of real.outside.txt is accepted with a case that reads the thing's final state itself, not the product's lines).
+// For the audits' corrections (SPEC §9.1 C1, C2) the same query reads every routine of the database, with its oid,
+// its owner and how it runs.
 import { chainRoot } from "../../chain/fixtures/chain-on-disk.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { schemaFileOfTheFixture } from "../../snapshot/fixtures/the-chains.ts";
@@ -88,47 +90,88 @@ export const OPEN_TO_PUBLIC: RoutineAcl = { stored: false, items: ["PUBLIC EXECU
 /** One of the 22 after it: a stored ACL of exactly the 16, each EXECUTE alone, no grant option, granted by postgres — no item of PUBLIC. */
 export const HANDED_TO_THE_16: RoutineAcl = { stored: true, items: THE_16.map((role) => `${role} EXECUTE option f by postgres`) };
 
-// Every routine whose schema is neither os, os_chain nor one os_owner owns — the snapshot's own reading of the new
-// side — one row an item; a routine whose stored ACL holds no item answers one row with no item.
-const ROUTINE_ACLS = `
+/**
+ * A routine as the corrections' cases read it (SPEC §9.1 C1): its ACL, the oid a closing must not move, and
+ * `<definer|invoker> <function|procedure|aggregate|window function> of <owner>`.
+ */
+export type RoutineRead = RoutineAcl & { oid: string; what: string };
+
+/** By the identity pg_identify_object gives each routine. */
+export type RoutinesRead = Map<string, RoutineRead>;
+
+// One row an item of each routine's ACL — the stored one, or the owner's default where none is stored; a routine whose
+// stored ACL holds no item answers one row with no item.
+const ROUTINES = `
   select (pg_catalog.pg_identify_object('pg_catalog.pg_proc'::pg_catalog.regclass, p.oid, 0)).identity,
          p.proacl is not null,
          case when item.grantee = 0 then 'PUBLIC' else pg_catalog.pg_get_userbyid(item.grantee)::text end
            || ' ' || item.privilege_type || ' option ' || (case when item.is_grantable then 't' else 'f' end)
-           || ' by ' || pg_catalog.pg_get_userbyid(item.grantor)::text
+           || ' by ' || pg_catalog.pg_get_userbyid(item.grantor)::text,
+         p.oid::text,
+         (case when p.prosecdef then 'definer ' else 'invoker ' end)
+           || (case p.prokind when 'f' then 'function' when 'p' then 'procedure' when 'a' then 'aggregate' else 'window function' end)
+           || ' of ' || pg_catalog.pg_get_userbyid(p.proowner)::text
     from pg_catalog.pg_proc p
     join pg_catalog.pg_namespace n on n.oid = p.pronamespace
-    left join lateral pg_catalog.aclexplode(coalesce(p.proacl, pg_catalog.acldefault('f', p.proowner))) item on true
-   where n.nspname not in ('os', 'os_chain') and n.nspowner is distinct from pg_catalog.to_regrole('os_owner')`;
+    left join lateral pg_catalog.aclexplode(coalesce(p.proacl, pg_catalog.acldefault('f', p.proowner))) item on true`;
+
+// Every routine whose schema is neither os, os_chain nor one os_owner owns — the snapshot's own reading of the new side.
+const OUTSIDE_THE_NEW_SIDE = "where n.nspname not in ('os', 'os_chain') and n.nspowner is distinct from pg_catalog.to_regrole('os_owner')";
+
+/** The routines `where` keeps — every one of the database when it says nothing — as the installer reads them from pg_proc now. */
+async function routinesRead(where = ""): Promise<RoutinesRead> {
+  const rows = await onTheInstance(async (client) => (await client.query({ text: `${ROUTINES} ${where}`, rowMode: "array" })).rows as [string, boolean, string | null, string, string][]);
+  const routines: RoutinesRead = new Map();
+  for (const [routine, stored, item, oid, what] of rows) {
+    const read = routines.get(routine) ?? { stored, items: [], oid, what };
+    if (item !== null) read.items.push(item);
+    routines.set(routine, read);
+  }
+  for (const read of routines.values()) read.items = sortedByBytes(read.items);
+  return routines;
+}
 
 /** The ACL of every routine outside the new side, as the installer reads it from pg_proc now. */
 export async function routineAclsOutside(): Promise<RoutineAcls> {
-  const rows = await onTheInstance(async (client) => (await client.query({ text: ROUTINE_ACLS, rowMode: "array" })).rows as [string, boolean, string | null][]);
   const acls: RoutineAcls = new Map();
-  for (const [routine, stored, item] of rows) {
-    const acl = acls.get(routine) ?? { stored, items: [] };
-    if (item !== null) acl.items.push(item);
-    acls.set(routine, acl);
-  }
-  for (const acl of acls.values()) acl.items = sortedByBytes(acl.items);
+  for (const [routine, { stored, items }] of await routinesRead(OUTSIDE_THE_NEW_SIDE)) acls.set(routine, { stored, items });
   return acls;
 }
 
-const spelled = (acl: RoutineAcl | undefined): string => (acl === undefined ? "no such routine" : `${acl.stored ? "stored" : "default"} ${acl.items.join(", ")}`);
+/** Every routine of the database, on both sides of the line, with its oid, its owner and how it runs. */
+export const everyRoutine = (): Promise<RoutinesRead> => routinesRead();
 
-/** The routines whose ACL is not the same in the two readings — stored or not, and item for item — or that stand in one alone; sorted by bytes. */
-export const differing = (before: RoutineAcls, after: RoutineAcls): string[] =>
+/** A routine read, without its oid: what a case writes down by hand. */
+export type RoutineSaid = Omit<RoutineRead, "oid">;
+
+export function saidOf(routine: RoutineRead | undefined): RoutineSaid | undefined {
+  if (routine === undefined) return undefined;
+  const { oid: _oid, ...said } = routine;
+  return said;
+}
+
+const spelled = (routine: RoutineAcl | RoutineRead | undefined): string => {
+  if (routine === undefined) return "no such routine";
+  const itself = "oid" in routine ? `${routine.oid} ${routine.what}: ` : "";
+  return `${itself}${routine.stored ? "stored" : "default"} ${routine.items.join(", ")}`;
+};
+
+/**
+ * The routines that are not the same in the two readings — the ACL stored or not and item for item, and the oid, the
+ * owner and how it runs where the readings carry them — or that stand in one alone; sorted by bytes.
+ */
+export const differing = (before: ReadonlyMap<string, RoutineAcl>, after: ReadonlyMap<string, RoutineAcl>): string[] =>
   sortedByBytes([...new Set([...before.keys(), ...after.keys()])].filter((routine) => spelled(before.get(routine)) !== spelled(after.get(routine))));
 
 /**
- * This text said as the owner of os, in a transaction that is rolled back however it ends: the message the server
- * refused it with, or "not refused".
+ * This text said by the installer — as `role`, when one is named — in a transaction that is rolled back however it
+ * ends: the message the server refused it with, or "not refused".
  */
-export const refusalToTheOwner = (sql: string): Promise<string> =>
+const refusalTo = (role: string | undefined, sql: string): Promise<string> =>
   onTheInstance(async (client) => {
     await client.query("begin");
     try {
-      await client.query("set local role os_owner");
+      if (role !== undefined) await client.query(`set local role ${role}`);
       await client.query(sql);
       return "not refused";
     } catch (failure) {
@@ -137,3 +180,9 @@ export const refusalToTheOwner = (sql: string): Promise<string> =>
       await client.query("rollback");
     }
   });
+
+/** As the owner of os. */
+export const refusalToTheOwner = (sql: string): Promise<string> => refusalTo("os_owner", sql);
+
+/** As the installer itself: what the chain's own run of the text would meet, with nothing of it left. */
+export const refusalToTheInstaller = (sql: string): Promise<string> => refusalTo(undefined, sql);

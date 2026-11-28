@@ -41,6 +41,8 @@ export const SHAPES: Readonly<Record<string, RegExp>> = {
   depends: /^depends \S.* on \S.*$/,
   "event-trigger": new RegExp(`^event-trigger ${NAME} on [a-z_]+ enabled [ODRA] executes \\S.*\\) owner ${NAME}$`),
   publishes: new RegExp(`^publishes ${NAME} (all-tables|schema ${NAME}|relation \\S.*)$`),
+  // Piece 7b's SPEC §9.1 C3. The routine as its `grant function` line spells it: a regprocedure, which ends in `)`.
+  definer: new RegExp(`^definer (function|procedure) \\S.*\\) owner ${NAME}$`),
 };
 
 /** The kinds §4 names — the line's first word. */
@@ -122,3 +124,6 @@ export function schemaOf(kind: string, object: string): string | undefined {
  * further schema `os_owner` came to own would be new too (§4) — the real text holds none.
  */
 export const isOnTheNewSide = (kind: string, object: string): boolean => ["os", "os_chain"].includes(schemaOf(kind, object) ?? "");
+
+/** Every `grant` line of a text, read: a line the reader cannot read gives none. */
+export const grantsOf = (text: string): Grant[] => linesOfKind(text, "grant").flatMap((line) => grantOf(line) ?? []);

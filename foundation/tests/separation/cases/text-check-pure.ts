@@ -11,6 +11,8 @@ const ROLE = "role os_owner super f inherit f createrole f createdb f login f re
 const MEMBER = "member os_owner has postgres admin f inherit f set t by postgres";
 const BECOMES = "becomes postgres os_owner";
 const OWNER = "owner relation os.planted supabase_admin";
+const DEFINER = "definer function public.fn_risk_rank(text) owner postgres";
+const DEFINER_PROCEDURE = "definer procedure os.closes(double precision) owner os_owner";
 const DEPENDS = 'depends rule "_RETURN" on public.window on table column os.parts.id';
 const EVENT_TRIGGER = "event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin";
 const PUBLISHES = "publishes supabase_realtime relation os.parts";
@@ -20,6 +22,8 @@ const SAMPLE: readonly string[] = [
   BECOMES,
   "default-acl for os_owner in * on f to os_owner EXECUTE option f",
   "default-acl-none for os_owner in os on T",
+  DEFINER,
+  DEFINER_PROCEDURE,
   DEPENDS,
   EVENT_TRIGGER,
   "grant column public.agents.name to os_reader SELECT option f by postgres stored",
@@ -58,6 +62,7 @@ const CHANGED: [string, string, string][] = [
   ["default-acl-none", "default-acl-none for os_owner in os on T", "default-acl-none for os_owner in os on f"],
   ["power", "power postgres reads-all by pg_read_all_data", "power postgres reads-all by superuser"],
   ["becomes", BECOMES, "becomes postgres os_engine"],
+  ["definer", DEFINER, "definer function public.fn_risk_rank(text) owner supabase_admin"],
   ["depends", DEPENDS, 'depends rule "_RETURN" on public.window on table os.parts'],
   ["event-trigger", EVENT_TRIGGER, EVENT_TRIGGER.replace(" enabled O ", " enabled D ")],
   ["publishes", PUBLISHES, "publishes supabase_realtime relation os.ledger"],
@@ -121,6 +126,7 @@ export function theCheckCases(): void {
       ["a line of no kind: a kind's word misspelled", textOf([...SAMPLE, "grants schema os to anon USAGE option f by os_owner stored"])],
       ["a line of no kind: a kind's word in capitals", textOf([...SAMPLE, ROLE.replace("role ", "Role ")])],
       ["a line of no kind: a kind's word and nothing after it", textOf([...SAMPLE, "becomes"])],
+      ["a line of no kind: the word definer and nothing after it", textOf([...SAMPLE, "definer"])],
       ["an unescaped file: a backslash that begins no escape", textOf([...SAMPLE, 'becomes postgres "os_a\\b"'])],
       ["an unescaped file: a backslash that ends its line", textOf([...SAMPLE, "becomes postgres os_owner\\"])],
       ["a carriage return ending each line", WHOLE.replaceAll("\n", "\r\n")],
@@ -144,6 +150,11 @@ export function theCheckCases(): void {
     it.each([DEPENDS, EVENT_TRIGGER, PUBLISHES])("the judge knows the kinds the audits added (§10.1): the first line and `%s` → SEPARATION_EQUAL lines=2", (line) => {
       const text = `${FIRST_LINE}\n${line}\n`;
       expect(checked(text, text)).toEqual({ lines: [equalVerdict(2)], code: 0 });
+    });
+
+    it("the judge knows the kind piece 7b added (its SPEC §9.1 C3): the first line and a definer line of each form → SEPARATION_EQUAL lines=3", () => {
+      const text = `${FIRST_LINE}\n${DEFINER}\n${DEFINER_PROCEDURE}\n`;
+      expect(checked(text, text)).toEqual({ lines: [equalVerdict(3)], code: 0 });
     });
 
     it("the judge refuses no file in the form: the same two lines by their bytes, the three escapes inside a name, the first line alone", () => {

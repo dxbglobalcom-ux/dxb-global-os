@@ -3,23 +3,12 @@ import { describe, expect, it } from "vitest";
 import { EXPECTED_REAL as THE_REAL_SNAPSHOT } from "../../snapshot/fixtures/the-chains.ts";
 import { sortedByBytes } from "../../snapshot/fixtures/the-check.ts";
 import { checked, equalVerdict, realText } from "../fixtures/text-check.ts";
-import { EVERY_TABLE_PRIVILEGE, FIRST_LINE, bodyOf, grantOf, isAChainRole, isOnTheNewSide, linesOfKind, offencesOf, ownerOf, schemaOf, wordsOf, type Grant } from "../fixtures/text-form.ts";
-import {
-  DEFINERS_OF_THE_OLD_APPLICATION, EVENT_TRIGGERS, HOLD_REPLICATION, INVOKERS_OF_THE_OLD_APPLICATION, MEMBERSHIPS, NET_FUNCTIONS, PUBLIC_OUTSIDE,
-  PUBLIC_OUTSIDE_TOTAL, ROLES, THE_SUPERUSER, VECTOR_FUNCTIONS,
-} from "../fixtures/text-measured.ts";
+import { FIRST_LINE, bodyOf, grantOf, grantsOf, isAChainRole, isOnTheNewSide, linesOfKind, offencesOf, ownerOf, schemaOf, wordsOf, type Grant } from "../fixtures/text-form.ts";
+import { EVENT_TRIGGERS, HOLD_REPLICATION, MEMBERSHIPS, ROLES, THE_SUPERUSER } from "../fixtures/text-measured.ts";
 
-// SPEC §6 A.3 and B.3, and §4's "where the snapshot already spells a thing, this text spells it the same way":
+// SPEC §6 A.3 (B.3 stands in text-real-public-outside.ts), and §4's "where the snapshot already spells a thing, this text spells it the same way":
 // what is true of expected/real.separation.txt as a file — green before the code: it judges the hand that wrote it,
 // against §4's form, against the measurement of §3 and against the committed snapshot text. No case reads the bench.
-
-const grantsOf = (text: string): Grant[] => linesOfKind(text, "grant").flatMap((line) => grantOf(line) ?? []);
-
-/** PUBLIC's items on objects outside the new side: §3 fact 4's subject. */
-const publicOutside = (text: string): Grant[] => grantsOf(text).filter((grant) => grant.grantee === "PUBLIC" && !isOnTheNewSide(grant.kind, grant.object));
-
-/** A grant counted as §3 fact 4 counts: by its kind, and by its object's schema where the kind stands in one. */
-const countedAs = ({ kind, object }: Grant): string => (kind === "schema" || schemaOf(kind, object) === undefined ? kind : `${kind} ${schemaOf(kind, object)}`);
 
 export function theRealTextCases(): void {
   describe("A.3 expected/real.separation.txt is canonical and says only what §4 lets it say", () => {
@@ -38,6 +27,8 @@ export function theRealTextCases(): void {
         [`${FIRST_LINE}\ndepends on table os.parts\n`, "line 2 is not of its kind's shape: depends on table os.parts"],
         [`${FIRST_LINE}\nevent-trigger watch on sql_drop enabled Q executes public.watch() owner postgres\n`, "line 2 is not of its kind's shape: event-trigger watch on sql_drop enabled Q executes public.watch() owner postgres"],
         [`${FIRST_LINE}\npublishes supabase_realtime everything\n`, "line 2 is not of its kind's shape: publishes supabase_realtime everything"],
+        [`${FIRST_LINE}\ndefiner trigger public.f() owner postgres\n`, "line 2 is not of its kind's shape: definer trigger public.f() owner postgres"],
+        [`${FIRST_LINE}\ndefiner function public.f() postgres\n`, "line 2 is not of its kind's shape: definer function public.f() postgres"],
         [`${FIRST_LINE}\nbecomes my role os_owner\n`, "line 2 is not of its kind's shape: becomes my role os_owner"],
         [`${FIRST_LINE}\ngrant type os_chain.ledger to PUBLIC USAGE option f by postgres default\n`, "line 2 is a grant on a type, which §4 leaves out"],
         [`${FIRST_LINE}\nbecomes postgres  os_owner\n`, "line 2 has a double space"],
@@ -131,6 +122,12 @@ export function theRealTextCases(): void {
       expect(linesOfKind(realText(), "publishes")).toEqual([]);
     });
 
+    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 373 lines it was", () => {
+      expect(offencesOf(`${FIRST_LINE}\ndefiner function public.fn_risk_rank(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
+      expect(linesOfKind(realText(), "definer")).toEqual([]);
+      expect(realText().split("\n").length - 1).toBe(373);
+    });
+
     it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {
       expect(EVENT_TRIGGERS.length).toBe(6);
       expect(linesOfKind(realText(), "event-trigger")).toEqual([...EVENT_TRIGGERS]);
@@ -195,65 +192,6 @@ export function theRealTextCases(): void {
       });
       expect(theirs).toContain("owner schema os_chain postgres");
       expect(linesOfKind(realText(), "owner")).toEqual(sortedByBytes(theirs));
-    });
-  });
-
-  describe("B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)", () => {
-    const outside = (): Grant[] => publicOutside(realText());
-    const objectsOf = (kind: string, schema: string): string[] => [...new Set(outside().filter((grant) => countedAs(grant) === `${kind} ${schema}`).map((grant) => grant.object))];
-
-    it(`${PUBLIC_OUTSIDE_TOTAL} of them, none with a grant option — and PUBLIC holds nothing on the new side`, () => {
-      expect(Object.values(PUBLIC_OUTSIDE).reduce((sum, count) => sum + count, 0)).toBe(PUBLIC_OUTSIDE_TOTAL);
-      expect(outside().length).toBe(PUBLIC_OUTSIDE_TOTAL);
-      expect(outside().filter((grant) => grant.option !== "f")).toEqual([]);
-      expect(grantsOf(realText()).filter((grant) => grant.grantee === "PUBLIC").length).toBe(PUBLIC_OUTSIDE_TOTAL);
-    });
-
-    it("counted by kind and schema as the measurement counted them", () => {
-      const counted: Record<string, number> = {};
-      for (const grant of outside()) counted[countedAs(grant)] = (counted[countedAs(grant)] ?? 0) + 1;
-      expect(counted).toEqual(PUBLIC_OUTSIDE);
-    });
-
-    it("CONNECT on four databases and TEMPORARY on two; USAGE on four languages; USAGE on the schemas public and net, and on no other", () => {
-      const said = (kind: string): string[] => outside().filter((grant) => grant.kind === kind).map((grant) => `${grant.object} ${grant.privilege}`);
-      expect(said("database")).toEqual(["_supabase CONNECT", "_supabase TEMPORARY", "postgres CONNECT", "postgres TEMPORARY", "template0 CONNECT", "template1 CONNECT"]);
-      expect(said("language")).toEqual(["c USAGE", "internal USAGE", "plpgsql USAGE", "sql USAGE"]);
-      expect(said("schema")).toEqual(["net USAGE", "public USAGE"]);
-    });
-
-    it("in public: EXECUTE on the 23 invoker functions of the old application, named — the installer's — and on 118 more, the platform superuser's; on no definer function: none of the 22 the chain closed is named by any line", () => {
-      const ofPublic = outside().filter((grant) => countedAs(grant) === "function public");
-      expect(ofPublic.filter((grant) => grant.privilege !== "EXECUTE")).toEqual([]);
-      const by = (grantor: string): string[] => ofPublic.filter((grant) => grant.grantor === grantor).map((grant) => grant.object);
-      expect(INVOKERS_OF_THE_OLD_APPLICATION.length).toBe(23);
-      expect(by("postgres")).toEqual([...INVOKERS_OF_THE_OLD_APPLICATION].sort());
-      expect(by("supabase_admin").length).toBe(VECTOR_FUNCTIONS);
-      expect(ofPublic.length).toBe(23 + VECTOR_FUNCTIONS);
-      // Handed by name to the old system's roles, on objects outside: no item §4 makes a line of. So no line at all.
-      expect(DEFINERS_OF_THE_OLD_APPLICATION.length).toBe(22);
-      expect(bodyOf(realText()).filter((line) => DEFINERS_OF_THE_OLD_APPLICATION.some((closed) => line.includes(closed)))).toEqual([]);
-    });
-
-    it("in net: every privilege on http_request_queue and _http_response, three on the queue's sequence, EXECUTE on ten functions — http_delete and worker_restart among them, http_get and http_post not", () => {
-      const privilegesOn = (object: string): string[] => outside().filter((grant) => grant.kind === "relation" && grant.object === object).map((grant) => grant.privilege);
-      expect(privilegesOn("net.http_request_queue")).toEqual([...EVERY_TABLE_PRIVILEGE]);
-      expect(privilegesOn("net._http_response")).toEqual([...EVERY_TABLE_PRIVILEGE]);
-      expect(privilegesOn("net.http_request_queue_id_seq")).toEqual(["SELECT", "UPDATE", "USAGE"]);
-      expect(objectsOf("function", "net")).toEqual([...NET_FUNCTIONS]);
-      expect(outside().filter((grant) => /^net\.http_(get|post)\(/.test(grant.object))).toEqual([]);
-    });
-
-    it("unusable for want of the schema's USAGE, and lines all the same: functions of auth, extensions, graphql_public, pgboss and realtime, and SELECT on two views of extensions", () => {
-      expect(objectsOf("function", "auth")).toEqual(["auth.email()", "auth.jwt()", "auth.role()", "auth.uid()"]);
-      expect(objectsOf("function", "graphql_public")).toEqual(["graphql_public.graphql(text,text,jsonb,jsonb)"]);
-      expect(objectsOf("function", "pgboss").length).toBe(5);
-      expect(objectsOf("function", "extensions").length).toBe(54);
-      expect(objectsOf("function", "realtime").length).toBe(15);
-      expect(outside().filter((grant) => countedAs(grant) === "relation extensions").map((grant) => `${grant.object} ${grant.privilege}`)).toEqual([
-        "extensions.pg_stat_statements SELECT",
-        "extensions.pg_stat_statements_info SELECT",
-      ]);
     });
   });
 }

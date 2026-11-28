@@ -13,8 +13,8 @@ import { aWriteStillFiresTheClosedTriggers, theTwoAnswerTheOldRuntime } from "./
 // third file, as its roles and its own runtime find it. Each step stands on what the steps before it left; once one
 // has failed, the later ones fail at once and do nothing. The one grant a case plants it takes back in the same step.
 // No case runs `alter role all …` or calls a function of `net`. One case writes the old system's tables — a row of
-// service_role's, the alert and the broadcast its triggers make of it — and removes the three itself; that row draws
-// one number from the identity of public.hook_violations, a sequence the module did not make.
+// service_role's, the alert and the broadcast its triggers make of it — and removes the three itself; the row carries
+// an id of the test's own, and the identity's sequence of public.hook_violations is seen to stand where it stood.
 
 const step = orderedSteps();
 const matrices: TheMatrices = {};

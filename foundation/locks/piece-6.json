@@ -47,14 +47,17 @@
     "foundation/tests/outside/cases/the-build.ts": "95a949b57ce9446bf220e9e8e721ca2af74d4624",
     "foundation/tests/outside/cases/the-old-definer-functions.ts": "81c0428b72d4889b00c549e2e5782f5a8bc3e367",
     "foundation/tests/outside/cases/the-texts.ts": "2ce47487a0e1091f94b05c838eed858ea943c1de",
+    "foundation/tests/outside/cases/the-third-file-on-shapes.ts": "83fac8532ce099c0a1740f0a373a6c4ed8eeb0de",
     "foundation/tests/outside/expected/fixture.outside.txt": "91beba11eac99e471a7855ad65ac3050c8eaa345",
     "foundation/tests/outside/expected/further.outside.txt": "dfcb98908c92539d9b4a5b8dafa29d54732523fe",
     "foundation/tests/outside/expected/real.outside.txt": "a72c6dbd3fa9db91df81a74537f032cc2bc0026e",
     "foundation/tests/outside/fixtures/chain-further/schema/9006-further-outside.sql": "7118b10e36b9e1e459c4ad58cd70ba74f4a395b9",
-    "foundation/tests/outside/fixtures/the-old-definer-functions.ts": "9a358e3059993bf95d86aa7b75738c7af087135a",
+    "foundation/tests/outside/fixtures/the-old-definer-functions.ts": "1929e9084ea06a8df7c6ef5b1bcb7dcf7385dbcd",
     "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
     "foundation/tests/outside/fixtures/the-outside.ts": "0b08032e47958b5b45147dda4dd1663d666fb351",
+    "foundation/tests/outside/fixtures/the-shapes.ts": "891b22a211ed923a265ebf7344f2c97f8ac08136",
     "foundation/tests/outside/on-a-fresh-instance.test.ts": "6b99aa6a9ee7ae8c42b45f5ae046995fc064921b",
+    "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts": "95276872f5ca86b56d737e7bead46448bf10ef0d",
     "foundation/tests/outside/without-the-bench.test.ts": "903c1a493c4986d96c31c943ebc94bfce4737000",
     "foundation/tests/package.json": "bd4e193ba789b2552c5d2cc6d620ace556ae951e",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
@@ -73,8 +76,8 @@
     "foundation/tests/snapshot/cases/the-fixture.ts": "9545426ecfb94b4b3b08ea53108c680cc1ac646e",
     "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "94d5f59fc06b11e7bb66ed6f9f2251306dff50a0",
     "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "cf071e34515887484c5608a459d1000ed34fbea9",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "8c986aa398134fa571959ba76f4ea25c10ccd645",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "7d6183d818cc0cf8e8404ff476b9778c034c3432",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "c9740af10e7e7e28b682001ebd4127fbad8102a1",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "c1b8ea97c69ed602c0026ada32ff9428023508ce",
     "foundation/tests/snapshot/fixtures/chain/functions/count_parts.sql": "fb648190ea6bcdf74fedb5bd70edd876fe2447bf",
     "foundation/tests/snapshot/fixtures/chain/functions/next_ticket.sql": "35a4eac5478876fbe77e192432f8bd0873de80ed",
     "foundation/tests/snapshot/fixtures/chain/functions/parts_touch.sql": "ff79ed23a793a8bd5203f5721d77cafbccea6f7c",
@@ -99,7 +102,7 @@
     "foundation/tests/upgrade/clean.test.ts": "23bc351c88c234dcd93e1d7ff5f16d0916678d1c",
     "foundation/tests/upgrade/expected/a.rows.txt": "20169ab29a802e1de03d0bd00b849c78a9a76d99",
     "foundation/tests/upgrade/expected/b.rows.txt": "d8aa7b78c5072c7c5920e8259fea80df7c0c238f",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "4e8e56f3a5168332397dd5a7a5ad786e7eb22a14",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "49f3af43fc55961fbf0aa42cb29ec0d57dec3bc2",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
     "foundation/tests/upgrade/fixtures/chain-b/functions/count_parts.sql": "7da048e3251b8d4f167188638bdeb59632613bc5",
@@ -294,6 +297,70 @@
       "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C1 a function and a procedure of one name that do stand, both open — f(integer, integer) and a procedure f(integer, OUT integer): planted beside C1's shapes and left standing for the chain's third file; each read as written down by hand, the procedure by its input argument alone; no other routine moved, the ledger at the first two files",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C1 chain up (the real chain) → CHAIN_GREEN, its third file alone applied; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28 and no other, each keeping its oid",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C1 the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; the shapes planted — a quoted schema, a definer procedure with a quoted name, a quoted INOUT and a VARIADIC argument, a procedure with an OUT argument alone, one name with an open form and a form restricted to authenticated, an open function that carries another role's grant option, a quoted role, an open invoker function, an open definer function in os_chain and one in a schema os_owner owns — each read as written down by hand, the 22 beside them; a new session of the installer searches a schema of the test's own alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-old-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — the 22 and C1's still open; dropped and seen gone, the file's text is not refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-old-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C2 a function and a procedure of one name, as the audit named them — f(integer) and a procedure f(integer, OUT integer) — cannot stand together: the server refuses the second, function \"one_name\" already exists with same argument types; nothing of the try is left",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1
