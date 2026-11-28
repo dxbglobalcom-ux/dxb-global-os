@@ -1,0 +1,11 @@
+== who
+  postgres | postgres | 21
+== definer routines PUBLIC may execute: schema | spelled | prokind | rettype | owner | proacl_null | exec_grantees(grantee<-grantor) | postgres_may_act_as_owner | os_owner_may_act_as_owner | candidate_selects | why_not
+== count by schema: schema | total | selected | not selected
+  TOTAL | 0 | 0 | 0
+== all definer routines outside pg_catalog/information_schema (any ACL), by schema: schema | definer total | PUBLIC-executable
+  net | 2 | 0
+  pgbouncer | 1 | 0
+  public | 90 | 0
+  supabase_functions | 1 | 0
+  vault | 2 | 0

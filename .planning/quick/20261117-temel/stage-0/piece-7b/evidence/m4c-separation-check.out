@@ -1,0 +1,23 @@
+- grant function public.broadcast_approvals() to PUBLIC EXECUTE option f by postgres default
+- grant function public.broadcast_chat_messages() to PUBLIC EXECUTE option f by postgres default
+- grant function public.broadcast_cost_ledger() to PUBLIC EXECUTE option f by postgres default
+- grant function public.broadcast_opslive_agent_runs() to PUBLIC EXECUTE option f by postgres default
+- grant function public.broadcast_opslive_decisions() to PUBLIC EXECUTE option f by postgres default
+- grant function public.broadcast_opslive_task_events() to PUBLIC EXECUTE option f by postgres default
+- grant function public.broadcast_opslive_workflow_runs() to PUBLIC EXECUTE option f by postgres default
+- grant function public.broadcast_task_events() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_agents_brain_follows_routing() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_alert_on_budget_stop() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_alert_on_cost_threshold() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_alert_on_run_failed() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_alert_supersede_on_task_done() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_alerts_broadcast() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_hook_violation_alert() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_hook_violation_delete_resolve_alerts() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_library_usage() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_org_actor() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_project_milestone_reached() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_setting_numeric(text,numeric) to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_task_awaiting_approval_bridge() to PUBLIC EXECUTE option f by postgres default
+- grant function public.fn_workflow_delete_resolve_alerts() to PUBLIC EXECUTE option f by postgres default
+SEPARATION_RED expected_only=22 database_only=0

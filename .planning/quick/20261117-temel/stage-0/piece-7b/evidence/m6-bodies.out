@@ -1,0 +1,84 @@
+== bodies
+  broadcast_approvals | 
+BEGIN
+  PERFORM realtime.broadcast_changes(
+    'dxb:approvals', TG_OP, TG_OP, TG_TABLE_NAME, TG_TABLE_SCHEMA, NEW, OLD);
+  RETURN NEW;
+END  | ∅
+  broadcast_chat_messages | 
+begin
+  perform realtime.broadcast_changes(
+    'dxb:chat', TG_OP, TG_OP, TG_TABLE_NAME, TG_TABLE_SCHEMA, NEW, OLD);
+  return new;
+end  | ∅
+  fn_library_usage | 
+DECLARE
+  v_item_id uuid;
+  v_used_by uuid;
+BEGIN
+  BEGIN
+    SELECT id INTO v_item_id FROM library_items
+     WHERE kind = 'tool'
+       AND (name = 'dxb-mcp.' || NEW.tool OR name = NEW.tool)
+     LIMIT 1;
+    IF v_item_id IS NOT NULL THEN
+      IF NEW.run_id IS NOT NULL THEN
+        SELECT employee_id INTO v_used_by FROM agent_runs WHERE id = NEW.run_id;
+      END IF;
+      INSERT INTO library_usage_log (item_id, used_by, run_id, used_at)
+      VALUES (v_item_id, v_used_by, NEW.run_id, NEW.created_at);
+      UPDATE library_items SET last_used_at = NEW.created_at WHERE id = v_item_id;
+    END IF;
+  EXCEPTION WHEN OTHERS THEN
+    -- §14: usage_log is a counter, never an audit surface — a lost row must
+    -- never fail the observed tool call's write path.
+    RAISE WARNING 'library usage counter swallowed: %', SQLERRM;
+  END;
+  RETURN NEW;
+END  | {search_path=public}
+  fn_org_actor | 
+DECLARE
+  v_role text := nullif(current_setting('role', true), 'none');
+BEGIN
+  v_role := coalesce(v_role, session_user::text);
+  RETURN CASE
+    WHEN v_role IN ('authenticated', 'service_role', 'postgres') AND auth.uid() IS NOT NULL THEN 'ceo'
+    WHEN v_role IN ('service_role', 'postgres') THEN 'system'
+  END;
+END  | {search_path=public}
+  fn_setting_numeric | 
+DECLARE v numeric;
+BEGIN
+  BEGIN
+    v := (resolve_setting(p_key))::text::numeric;
+  EXCEPTION WHEN others THEN
+    v := NULL;
+  END;
+  RETURN COALESCE(v, p_default);
+END  | {search_path=public}
+== chat_messages columns: name | type | notnull | default
+  id | uuid | t | gen_random_uuid()
+  role | text | t | ∅
+  content | text | t | ∅
+  mode | text | t | 'normal'::text
+  status | text | t | 'pending'::text
+  error | text | f | ∅
+  intent_id | uuid | f | ∅
+  created_at | timestamp with time zone | t | now()
+  source | text | t | 'chat'::text
+  session_id | uuid | t | ∅
+  content_tr | text | f | ∅
+== chat_messages: rls | relacl | other triggers
+  t | f | {postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=rDxtm/postgres,service_role=Dxtm/postgres} | trg_broadcast_chat_messages:broadcast_chat_messages, trg_chat_touch_session:fn_chat_touch_session
+== chat_messages policies
+  chat_ceo_read | r | {authenticated} | true | ∅
+== chat_messages and realtime.messages row counts
+  0 | 23
+== fk of chat_messages
+  chat_messages_intent_id_fkey | FOREIGN KEY (intent_id) REFERENCES intents(id) ON DELETE SET NULL
+  chat_messages_mode_check | CHECK ((mode = ANY (ARRAY['normal'::text, 'plan'::text])))
+  chat_messages_pkey | PRIMARY KEY (id)
+  chat_messages_role_check | CHECK ((role = ANY (ARRAY['ceo'::text, 'hamza'::text])))
+  chat_messages_session_id_fkey | FOREIGN KEY (session_id) REFERENCES chat_sessions(id) ON DELETE CASCADE
+  chat_messages_source_check | CHECK ((source = ANY (ARRAY['chat'::text, 'voice'::text, 'briefing'::text])))
+  chat_messages_status_check | CHECK ((status = ANY (ARRAY['pending'::text, 'answered'::text, 'failed'::text])))

@@ -1,0 +1,33 @@
+== resolve_setting
+  resolve_setting(text,uuid) | t | s | 
+DECLARE
+  v_val jsonb;
+  v_dept text;
+BEGIN
+  IF p_agent IS NOT NULL THEN
+    SELECT value INTO v_val FROM settings_values
+     WHERE key = p_key AND scope = 'employee:' || p_agent::text;
+    IF FOUND THEN RETURN v_val; END IF;
+
+    SELECT department INTO v_dept FROM agents WHERE id = p_agent;
+    IF v_dept IS NOT NULL THEN
+      SELECT value INTO v_val FROM settings_values
+       WHERE key = p_key AND scope = 'department:' || v_dept;
+      IF FOUND THEN RETURN v_val; END IF;
+    END IF;
+  END IF;
+
+  SELECT value INTO v_val FROM settings_values
+   WHERE key = p_key AND scope = 'global';
+  IF FOUND THEN RETURN v_val; END IF;
+
+  RETURN (SELECT value_schema -> 'default' FROM settings_registry WHERE key = p_key);
+END 
+== auth.uid body
+  
+  select 
+  coalesce(
+    nullif(current_setting('request.jwt.claim.sub', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
+  )::uuid
+ | f

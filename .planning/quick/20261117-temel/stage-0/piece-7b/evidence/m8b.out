@@ -1,0 +1,7 @@
+== supabase_functions_admin / pgbouncer f default rows (any schema)
+  pgbouncer | 0
+  supabase_functions_admin | 0
+== the 22: pg_describe_object of dependency on schema creation order — oid range of the 22 vs the oid of the postgres global default row
+  18472 | 19991 | 20015 | 16452
+== public definer functions: proacl NULL vs stored
+  f | 90

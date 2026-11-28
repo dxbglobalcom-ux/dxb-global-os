@@ -1,0 +1,4 @@
+== ledger
+  0 | (ledger) | ledger | 2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0debe74fced00 | 2026-11-28 18:35:58.348621+00 | postgres | 1
+  1 | 0001-roles.sql | schema | 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9 | 2026-11-28 18:35:58.367025+00 | postgres | 1
+  2 | 0002-os.sql | schema | 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f | 2026-11-28 18:35:58.375532+00 | postgres | 1

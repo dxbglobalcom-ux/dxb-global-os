@@ -1,0 +1,21 @@
+== trigger tables: table | trigger fn | tgtype | service_role I/U/D | authenticated I/U/D | rls | rows | policies for authenticated
+  agent_runs | broadcast_opslive_agent_runs | 21 | 000 | 000 | t | -1 | agent_runs_ceo_read:r
+  agent_runs | fn_alert_on_run_failed | 17 | 000 | 000 | t | -1 | agent_runs_ceo_read:r
+  alerts | fn_alerts_broadcast | 21 | 100 | 000 | t | -1 | alerts_ceo_read:r
+  approvals | broadcast_approvals | 21 | 000 | 000 | t | -1 | approvals_ceo_read:r
+  budget_state | fn_alert_on_budget_stop | 17 | 000 | 000 | t | -1 | budget_state_ceo_read:r
+  chat_messages | broadcast_chat_messages | 21 | 000 | 000 | t | -1 | chat_ceo_read:r
+  cost_ledger | broadcast_cost_ledger | 5 | 000 | 000 | t | -1 | cost_ledger_ceo_read:r
+  cost_ledger | fn_alert_on_cost_threshold | 5 | 000 | 000 | t | -1 | cost_ledger_ceo_read:r
+  decision_log | broadcast_opslive_decisions | 5 | 000 | 000 | t | -1 | decision_log_ceo_read:r
+  hook_violations | fn_hook_violation_alert | 5 | 100 | 000 | t | -1 | hook_violations_read:r
+  hook_violations | fn_hook_violation_delete_resolve_alerts | 9 | 100 | 000 | t | -1 | hook_violations_read:r
+  routing_rules | fn_agents_brain_follows_routing | 21 | 000 | 000 | t | 19 | routing_rules_ceo_read:r
+  task_events | broadcast_opslive_task_events | 5 | 000 | 000 | t | -1 | task_events_ceo_read:r
+  task_events | broadcast_task_events | 5 | 000 | 000 | t | -1 | task_events_ceo_read:r
+  tasks | fn_alert_supersede_on_task_done | 17 | 000 | 000 | t | -1 | tasks_ceo_read:r
+  tasks | fn_project_milestone_reached | 21 | 000 | 000 | t | -1 | tasks_ceo_read:r
+  tasks | fn_task_awaiting_approval_bridge | 17 | 000 | 000 | t | -1 | tasks_ceo_read:r
+  tool_calls | fn_library_usage | 5 | 000 | 000 | t | -1 | tool_calls_ceo_read:r
+  workflow_runs | broadcast_opslive_workflow_runs | 21 | 000 | 000 | t | -1 | workflow_runs_ceo_read:r
+  workflows | fn_workflow_delete_resolve_alerts | 9 | 000 | 000 | t | -1 | workflows_ceo_read:r

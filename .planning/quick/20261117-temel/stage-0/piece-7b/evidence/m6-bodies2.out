@@ -1,0 +1,104 @@
+== bodies
+  fn_alerts_broadcast | 
+DECLARE
+  v_type  text;
+  v_actor text;
+  v_corr  record;
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    v_type := 'alert.raised';
+  ELSIF NEW.resolved_at IS NOT NULL AND OLD.resolved_at IS NULL THEN
+    v_type := 'alert.resolved';
+  ELSIF NEW.acknowledged_at IS NOT NULL AND OLD.acknowledged_at IS NULL THEN
+    v_type := 'alert.acknowledged';
+  ELSIF NEW.escalated_at IS NOT NULL AND OLD.escalated_at IS DISTINCT FROM NEW.escalated_at THEN
+    v_type := 'alert.escalated';
+  ELSE
+    RETURN NEW;  -- assign/mute etc: state change without a channel event
+  END IF;
+
+  v_actor := CASE WHEN auth.uid() IS NOT NULL THEN 'ceo' ELSE 'system' END;
+  SELECT COALESCE(NEW.task_id, r.task_id) AS task_id,
+         r.workflow_run_id, t.project_id
+    INTO v_corr
+    FROM (SELECT NEW.run_id AS rid) x
+    LEFT JOIN agent_runs r ON r.id = x.rid
+    LEFT JOIN tasks t      ON t.id = COALESCE(NEW.task_id, r.task_id);
+
+  -- §15 (E8.3 precedent): broadcast failure never blocks the source write.
+  BEGIN
+    PERFORM public.notify_broadcast('alerts', v_type, jsonb_build_object(
+      'actor', v_actor,
+      'entity', jsonb_build_object('kind', 'alert', 'id', NEW.id::text),
+      'corr', jsonb_build_object(
+        'task_id', v_corr.task_id, 'run_id', NEW.run_id,
+        'workflow_run_id', v_corr.workflow_run_id,
+        'project_id', v_corr.project_id),
+      'payload', jsonb_build_object(
+        'alert_id', NEW.id, 'level', NEW.level,
+        'title', NEW.title, 'source', NEW.source)));
+  EXCEPTION WHEN OTHERS THEN
+    RAISE WARNING 'fn_alerts_broadcast: % (alert % kept)', SQLERRM, NEW.id;
+  END;
+  RETURN NEW;
+END  | {search_path=public}
+  fn_hook_violation_alert | 
+DECLARE
+  v_level text;
+  v_title text;
+BEGIN
+  -- A post/runtime gate fires INSIDE a run's scope; without a run there was no
+  -- company work behind it, only a direct engine call. Audit row above stays,
+  -- CEO projection stops here. The pre-gate is exempt: it legitimately runs
+  -- before the run is born, so NULL there is the production shape.
+  IF NEW.run_id IS NULL AND NEW.gate IN ('post', 'runtime') THEN
+    RETURN NEW;
+  END IF;
+
+  BEGIN
+    v_level := CASE NEW.action_taken
+      WHEN 'escalated' THEN 'high'          -- §7: escalation reaches the CEO wall
+      WHEN 'rejected'  THEN 'attention'
+      ELSE 'informational'                  -- revised / warned
+    END;
+    SELECT title_en INTO v_title FROM hook_policies WHERE id = NEW.policy_id;
+    INSERT INTO alerts (level, source, title, affected_area, probable_cause,
+                        suggested_action, run_id, dedup_key, source_ref)
+    VALUES (v_level, 'hook',
+            'Hook violation: ' || COALESCE(v_title, NEW.policy_id),
+            NEW.gate || '-gate',
+            left(NEW.detail, 300),
+            'Review the violation on /gov/violations; repeated violations feed the HR error record',
+            NEW.run_id,
+            -- action in the key: an early 'revised' (informational) must never
+            -- mask the later 'escalated' (high) for the same policy+run.
+            'hook:' || NEW.policy_id || ':' || NEW.action_taken || ':'
+              || COALESCE(NEW.run_id::text, 'no-run'),
+            jsonb_build_object('table', 'hook_violations', 'id', NEW.id))
+    ON CONFLICT (dedup_key) WHERE resolved_at IS NULL AND dedup_key IS NOT NULL
+    DO NOTHING;
+  EXCEPTION WHEN OTHERS THEN
+    -- The alert is a projection; losing it must never fail the violation record.
+    RAISE WARNING 'hook violation alert swallowed: %', SQLERRM;
+  END;
+  RETURN NEW;
+END  | {search_path=public}
+== hook_violations columns
+  id | bigint | t | ∅
+  run_id | uuid | f | ∅
+  policy_id | text | t | ∅
+  gate | text | t | ∅
+  detail | text | t | ∅
+  action_taken | text | t | ∅
+  created_at | timestamp with time zone | t | now()
+== hook_violations constraints + triggers
+  hook_violations_action_taken_check | CHECK ((action_taken = ANY (ARRAY['rejected'::text, 'revised'::text, 'escalated'::text, 'warned'::text])))
+  hook_violations_pkey | PRIMARY KEY (id)
+  hook_violations_policy_id_fkey | FOREIGN KEY (policy_id) REFERENCES hook_policies(id)
+  hook_violations_run_id_fkey | FOREIGN KEY (run_id) REFERENCES agent_runs(id)
+  trg_hook_violation_alert | fn_hook_violation_alert | 5
+  trg_hook_violation_delete_resolve_alerts | fn_hook_violation_delete_resolve_alerts | 9
+== alerts triggers
+  trg_alerts_broadcast | fn_alerts_broadcast | 21
+== counts
+  0 | 0 | 23

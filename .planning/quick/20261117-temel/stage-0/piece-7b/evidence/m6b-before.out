@@ -1,0 +1,10 @@
+HFP public.fn_org_actor(): anon=true authenticated=true service_role=true authenticator=true os_engine=true os_executor=true os_intake=true os_reader=true
+HFP public.fn_setting_numeric(text,numeric): anon=true authenticated=true service_role=true authenticator=true os_engine=true os_executor=true os_intake=true os_reader=true
+CALL as anon (set role from postgres) fn_org_actor -> null
+CALL as anon (set role from postgres) fn_setting_numeric -> 42
+CALL as authenticated (set role from postgres) fn_org_actor -> null
+CALL as authenticated (set role from postgres) fn_setting_numeric -> 42
+CALL as service_role (set role from postgres) fn_org_actor -> system
+CALL as service_role (set role from postgres) fn_setting_numeric -> 42
+CALL as login authenticator: select public.fn_org_actor() v -> null
+CALL as login authenticator: select public.fn_setting_numeric('no.such.key.m7b', 42) v -> 42

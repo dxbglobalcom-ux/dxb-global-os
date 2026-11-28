@@ -1,0 +1,224 @@
+# B85 — stage 0, piece 7b: the old definer functions closed to PUBLIC, by the chain
+
+The contract of the piece BUILD.md §6 cut after piece 7's audits. Written by the lead (session 30d46df7, Fable 5.2)
+on 2026-11-28, after its own weighing of the cut and after the measurements of §3. Marks: **[lead]** a choice of
+the lead's; **[adaptation]** where an earlier sentence of the stage's records changes.
+
+## 1. What the piece leaves standing
+
+1. **One file of the real chain, `db/schema/0003-old-definer-functions-closed.sql`** — the first that changes
+   anything outside `os`. After it, on any database the chain is applied to: PUBLIC may execute no SECURITY
+   DEFINER routine outside the new side, or the file has failed and named what it could not close.
+2. **Nobody of the old system loses a call, nobody gains one:** for every role that is neither a predefined role
+   (`pg_…`) nor the chain's (`os_…`), `has_function_privilege` on every definer routine outside the new side is
+   the same before the file and after it. For the chain's four logins it is false on all of them.
+3. **Piece 7's path is refused:** `os_engine` makes its temporary table and is refused the trigger (42501).
+4. **The texts say it:** the 22 `grant function … to PUBLIC` lines leave the real separation text; the real
+   outside text is the file's 352 lines and no other; the real snapshot gains the file's ledger line.
+5. **The fixture chains' own files leave the real chain's numbers for good** (§5 T1.1) [lead].
+
+## 2. The carry list (PLAN.md §2 K) — read once
+
+The old part this file does again for the new system is one block of the old system's one-way window
+(`scripts/b36/company-one-way-window.sql` lines 300-343) and its proof (`scripts/b36/prove-window-preserves.mjs`,
+`tests/b36/company-is-read-only.test.ts` case 1).
+
+| Old contract | Here | Why |
+|---|---|---|
+| EXECUTE on every definer function is taken from PUBLIC and handed by name to every role that held it — measured per function, never "every role" | **kept**, as the file's rule | on 2026-08-24 the blanket hand-back gave `anon` the right to call `control_records_purge` and `decide_approvals` on the company; the old system's own correction is the rule |
+| Installing changes nothing for any role but the one walled off (`prove-window-preserves`), on a mixed shape — some functions open, some restricted | **rewritten** as §5 T2.5: the whole privilege matrix before and after, on the bench's own mixed shape (22 open, 68 restricted in `public`) | the bench is the mixed shape; no fixture has to overwrite real grants |
+| The proof first re-runs the old broken rule and requires it to be caught | **rewritten** as §5 T2.5's red half: a blanket grant planted by the test turns the matrix case red | a guard never seen catching is no guard |
+| The static test that greps the SQL for the per-object capture | **dropped** | the matrix proves the behaviour; a grep proves a spelling |
+| The window also takes TEMPORARY on the database, USAGE on every schema but two, the large-object family and named catalogue functions from PUBLIC | **not carried** | they wall a read-only window; a service login makes temporary tables, and what a new login reaches is the separation text's to say (piece 7 §9) |
+| Default privileges rewritten to name every role | **not carried** | a function the installer makes later is born closed on this bench (§3 fact 7); the separation text is the standing guard (§8.2) |
+
+## 3. Measured facts (2026-11-28) — not to be re-litigated
+
+Raw outputs: `evidence/` (the helper's `m1…m9`, on two fresh instances; the lead's `company.*`, `old-bench.*`,
+`lead-final-*`).
+
+1. **The opening is this bench's alone.** On the company's database, read with SELECT only as `dxb_gateway`: 96
+   definer routines outside the system schemas, PUBLIC may execute **0**; PUBLIC holds neither TEMPORARY on the
+   database nor USAGE on `net` (`company.out`). On the old bench, as `sol_reader`: the same three answers
+   (`old-bench.out`). Both carry the old system's one-way window; the foundation's bench carries the old chain
+   without it. **On the company this file changes nothing.**
+2. **What the company holds for the same 22 functions:** EXECUTE by name for the same 16 roles the file hands it to
+   on the bench — `anon`, `authenticated`, `authenticator`, `dashboard_user`, `pgbouncer`, `postgres`,
+   `service_role`, `supabase_admin`, `supabase_auth_admin`, `supabase_etl_admin`, `supabase_functions_admin`,
+   `supabase_privileged_role`, `supabase_read_only_user`, `supabase_realtime_admin`,
+   `supabase_replication_admin`, `supabase_storage_admin` (`m4b-setdiff.txt`: no difference). Grantors and grant
+   options on the company were not compared.
+3. **Before the file, on a fresh instance with the real chain's two files:** 22 definer routines PUBLIC may
+   execute, all in `public`, all owned by `postgres`, all with a NULL ACL; 20 return `trigger`, and
+   `fn_org_actor()` and `fn_setting_numeric(text, numeric)`. The six definer routines of `net`, `pgbouncer`,
+   `supabase_functions` and `vault` are not PUBLIC's (`m1-before.out`). The 22 by name: `the-22.txt`.
+4. **The file through the chain's own runner:** `CHAIN_GREEN applied=1 standing=3`; each file runs in a session
+   of its own as `postgres` (0002's `set role os_owner` does not reach it). After it: 0 open; each of the 22 has a
+   stored ACL of exactly the 16 roles of fact 2, each `=X/postgres`. `snapshot --check` on the real text:
+   `SNAPSHOT_RED expected_only=0 database_only=1`, the one line the file's ledger row. `separation --check`:
+   `SEPARATION_RED expected_only=22 database_only=0`, each `grant function public.<name> to PUBLIC EXECUTE option
+   f by postgres default`. `outside --before <the inventory before it>`: 353 lines — the first, 22 `removed acl
+   pg_proc function <identity> has =X/postgres`, 330 `added acl pg_proc function <identity> has <role>=X/postgres`
+   (15 roles: the 16 without `postgres`, whose item stood); no `row`, `owner` or `held` line
+   (`lead-final-outside.txt`, byte for byte the helper's `m4c-outside.txt` and its second instance's).
+5. **Run again it changes nothing** (`outside` answers its first line alone). **Run as `os_owner` it fails**:
+   `PUBLIC may still execute a SECURITY DEFINER routine outside the new side: public.broadcast_approvals(), …`
+   (`lead-final-try.out`) — as `os_owner` it may act as the owner of none of them.
+6. **The old system after it:** an INSERT into `public.hook_violations`, as the installer and as `service_role`,
+   fires `fn_hook_violation_alert` (a row in `alerts`) and through it `fn_alerts_broadcast` (a row in
+   `realtime.messages`, topic `dxb:alerts`); `fn_org_actor()` and `fn_setting_numeric('no.such.key', 42)` answer
+   `anon`, `authenticated`, `service_role` and the login `authenticator` as before (`m6a.out`, `m6b-*.out`).
+   **A trigger fires without EXECUTE** — PostgreSQL asks it when the trigger is made (`m6a.out`, mode
+   `revoked-rollback`): the hand-back of the twenty keeps who may *bind* one, not who may fire one.
+7. **Born closed:** a definer function the installer makes in `public` or in a new schema is born
+   `{postgres=X/postgres}` — the old chain's `20261014030000` gave `postgres` a global default row (`m8.out`).
+   `supabase_admin`, `pgbouncer` and `supabase_functions_admin` have none: a function one of them makes in
+   `net`, `vault`, `pgbouncer` or `supabase_functions` would be born open (read from `pg_default_acl`, not made).
+8. **The company's old chain is behind the repository's:** `public.actor_effective_role()` does not stand there
+   and `postgres` has no global default row (`company.out`) — the b64 files are not applied. There an old function
+   made after this file would be born open to PUBLIC.
+9. `as os_engine`: `create temporary table` succeeds; `create trigger … execute function
+   public.fn_task_awaiting_approval_bridge()` → `42501 permission denied for function
+   public.fn_task_awaiting_approval_bridge`; `select public.fn_org_actor()` → 42501. For the four logins,
+   `has_function_privilege` on the 96 definer routines outside the new side: 22 true before, 0 after (`m7-*`).
+10. Roles of the cluster not beginning `pg_`: 21, five of them the chain's. `fresh` takes about 53 s; the file
+    0.15 s.
+
+## 4. The file **[lead]**
+
+`db/schema/0003-old-definer-functions-closed.sql`, 3 kB, one `do` block; written by the lead before the tests
+because the real snapshot's ledger line carries its hash:
+**sha256 `32b32b875a217131066cbcab125a5e8f87bb1767d71ce5a31c66cb29763e6ce7`**. While the tests are written it
+stands outside the repository; it is committed after the lock commit, byte for byte.
+
+- **Which routines:** `prosecdef`, in a schema that is not the system's (`pg_…`, `information_schema`) and not the
+  new side's — `os`, `os_chain`, a schema `os_owner` owns: the snapshot's own `coveredBy` — and whose effective
+  ACL (stored, or the owner's default when NULL) gives PUBLIC EXECUTE. Functions, procedures and aggregates alike
+  (`grant … on routine`).
+- **To whom:** each role that holds EXECUTE on that routine at that moment (`has_function_privilege`), unless its
+  name begins `pg_` or `os_`. Then EXECUTE is taken from PUBLIC. Where PUBLIC held it every role held it, so the
+  measured set is every such role — and it is still measured, per routine: the rule stays exact on a database
+  where the reading of "open" and the holders ever part.
+- **What it cannot close fails it:** after the loop the same selection is read again; a routine still open — one
+  the installer may not act as the owner of — raises, by name. The file never passes having closed less than its
+  sentence says, and run by the wrong role it closes nothing and fails.
+- **Not a list of names.** It holds on the company's database, where it meets nothing to close (§3 fact 1).
+
+**The alternatives not taken [lead].** *Making the bench like the company by installing the old window on it:*
+the new system's separation would then rest on a script of the system it replaces, and BUILD.md §1 keeps that
+installer off the foundation's bench for a measured reason. *Closing at stage 5 only:* stages 1-4 would be built
+on a bench where PLAN.md's sentence is false. *Handing back to the three API roles only, or to nobody for the
+twenty trigger functions:* it would change who may call or bind an old function — the old system's behaviour is
+not this piece's to change, and the measured set is what the company already holds.
+
+## 5. The tests, written before the code is committed
+
+Two hands, each a lock's directories; neither writes the file. Every run goes through
+`evidence/bench-run.sh <red|green> <command…>`, which holds the bench for one hand at a time and puts the file
+into `db/schema/` for `green` and takes it out again — so a hand sees its cases red without the file and green
+with it. Every case and step carries an assertion (`--expect.requireAssertions`).
+
+### T1 — piece 6's lock: `foundation/tests/snapshot`, `upgrade`, `outside`
+
+1. **The fixture chains' files move to 9003-9006** [lead] — `9003-inside.sql`, `9004-outside.sql`,
+   `9005-grade-size-notes.sql`, `9005-not-null-no-default.sql`, `9006-rows-decide.sql`,
+   `9006-further-outside.sql` — in file names, in every case, fixture and expected text that names them; their
+   bytes do not change, so their hashes do not. The real chain then grows without meeting them again; only the
+   ledger positions move when it does.
+2. `REAL_SCHEMA_FILES` is the three files; every count of what the real chain applies follows (`applied=3
+   standing=3`, the fixture chain's `standing`, …).
+3. `expected/real.snapshot.txt` gains exactly `ledger 3 0003-old-definer-functions-closed.sql schema
+   32b32b87…6ce7 runner 1`. The fixture's, `a`'s and `b`'s expected snapshots: that line, and their own files'
+   new names and positions; no other line changes.
+4. `expected/real.outside.txt` is the 353 lines of §3 fact 4, written from `evidence/the-22.txt` and the 15 roles
+   — and equal, byte for byte, to `evidence/lead-final-outside.txt`. The locked case that held it to its first
+   line alone now holds: every line after the first is a `removed acl … has =X/postgres` or an `added acl … has
+   <role>=X/postgres` of one of the 22, for one of the 15; 22 and 330. B.2 answers `OUTSIDE_EQUAL lines=353`.
+5. **Piece 6c §7's debt, for every accepted line:** a case that reads the final state by a query of its own —
+   the stored ACL of each of the 22 from `pg_proc`: exactly the 16 roles, each EXECUTE alone, granted by
+   `postgres`, no grant option, no item of PUBLIC — and that no other routine's ACL differs from the fresh
+   instance's.
+6. The fixture's and the further outside texts gain the same 352 lines and nothing else.
+7. **Again, nothing:** the file's text run a second time by the installer; `outside` against the inventory taken
+   just before answers its first line alone.
+8. **The wrong role fails and changes nothing:** the file's text run as `os_owner` (in a transaction rolled back)
+   raises `PUBLIC may still execute a SECURITY DEFINER routine outside the new side: ` and names
+   `public.fn_task_awaiting_approval_bridge()` — on an instance that holds the first two files only.
+9. `upgrade/real/from.txt` does not move: the file is new, no applied file is edited.
+
+### T2 — piece 7's lock: `foundation/tests/separation`
+
+1. `expected/real.separation.txt` loses exactly the 22 lines of §3 fact 4 (373 lines); nothing enters.
+   `text-measured.ts` and the real text's own cases follow: in `public` the 23 invoker functions of the old
+   application, no definer function.
+2. C.5: for each of the four logins no definer routine outside is open to it or to PUBLIC; on its own
+   connection, after a permitted statement, `select public.fn_org_actor()` and
+   `select public.fn_setting_numeric('no.such.key', 7)` are refused with 42501. **A first is red:** EXECUTE on a
+   closed definer function granted to PUBLIC by the installer is one open function, named; taken back, none, its
+   ACL as it was.
+3. **The path, refused:** `os_engine`, refused a direct INSERT into `public.approvals`, makes its temporary
+   table (allowed) and is refused the trigger — `42501 permission denied for function
+   public.fn_task_awaiting_approval_bridge`; the installer sees no row with the test's objective in
+   `public.approvals` and none in `realtime.messages`.
+4. The sweep's counts and every case that named a definer function as *held* follow (the other databases' control
+   takes an invoker function of the old application).
+5. **The carried contract (§2) — nobody loses, nobody gains.** On an instance that holds the first two files:
+   the matrix of `has_function_privilege` for every role of the cluster and PUBLIC × every definer routine
+   outside the new side. After the real chain: for a role that begins neither `pg_` nor `os_` the row is the
+   same, cell for cell; for PUBLIC and for the four logins every cell is false; a `pg_…` role holds none of the
+   22. **Its red half:** `grant execute on function public.resolve_setting(text, uuid) to anon` planted by the
+   test — a function the old chain restricts — makes the comparison name that cell; taken back, equal.
+6. **The old system still works:** as `service_role`, an INSERT into `public.hook_violations` leaves its alert
+   and the alert's broadcast (§3 fact 6), removed again and seen gone; `fn_org_actor()` and
+   `fn_setting_numeric` answer `anon`, `authenticated` and `service_role` as before.
+7. **Born closed, and red when not:** a definer function the installer makes in `public` after the chain gives
+   PUBLIC nothing and adds no line to the separation text; made open, it is a `grant function … to PUBLIC` line
+   and `SEPARATION_RED`.
+8. **Piece 7's debt (its SPEC §10.3 item 2):** a foreign key from a table of `os` to `public.agents` is two
+   `depends` lines — the constraint on the referenced index and on the referenced column — and no line for the
+   two internal triggers.
+
+## 6. The lock and the order of commits **[lead]**
+
+1. One lock commit: T1's and T2's tests and expected texts, with piece 6's lock made again over its three
+   directories and piece 7's over its one — nothing else. No new lock name; `foundation/locks/inventory.json`
+   has no row for 7b and gets none: the piece is held by the two locks its cases live in.
+2. The code commit: the file alone.
+3. `pnpm foundation:verify --all --rev HEAD` — every lock, since the real chain every suite builds on has grown.
+4. The real chain's upgrade (6b §7, 6c §7), by the lead's hand: an instance built at `from.txt`, `chain up`,
+   then `snapshot --check`, `outside --check` and `separation --check` on the three real texts.
+
+## 7. Done when
+
+The tests are committed with the two locks alone and were seen red without the file for the right reason; the
+file is committed apart with the hash of §4; `pnpm -s foundation:typecheck` is 0; `verify --all` says
+`LOCK_GREEN` for pieces 1-7; §6.4's proof is kept in `evidence/`; one blind audit pass (GPT-6.2 and Fable 5.2
+beside it) is weighed and its corrections taken tests-first; BUILD.md carries the Done note.
+
+## 8. Known limits, and what is carried
+
+1. **[adaptation] BUILD.md §1 and piece 6c.** "No old file, test or installer is edited" stands. "A build of
+   the real chain changes nothing outside `os`" (piece 6c) no longer does, on purpose: on the foundation's bench
+   the chain now changes the ACL of 22 functions of the old system — 352 lines, each accepted in the lock commit
+   with its case. On the company's database it changes nothing (§3 fact 1).
+2. **Applied once.** A definer routine made open after the file is closed by nothing: the standing guard is the
+   separation text, where it is a `grant function … to PUBLIC` line (T2.7). On this bench the installer's are
+   born closed; the platform's own roles' are not (§3 fact 7).
+3. **A role made later** holds none of the 22 until it is granted one. The old chain is frozen; a new role of
+   the old system is not expected.
+4. **A predefined role** (`pg_monitor`, `pg_read_all_data`, …) loses the EXECUTE it had through PUBLIC; nothing
+   logs in as one, and its members hold their own item. As on the company.
+5. **`anon` keeps the 22** — as it held them, and as the company holds them. Whether the browser that has not
+   signed in should hold any is the old system's question (B73), not changed here.
+6. **Not closed here:** `net` on this bench (the installer cannot; on the company PUBLIC holds no USAGE on it —
+   §3 fact 1), the signing setting, the 34 old views, what the old system's own code may do to the new side
+   (piece 7 §9.1).
+7. **The bench is more open than the company** in what the old window closes and this file does not: PUBLIC's
+   TEMPORARY on the database, USAGE on `net` and on other schemas. Piece 7's real text is the bench's; the
+   company's own is written at stage 5.
+8. **For stage 5:** piece 7's "PUBLIC holds EXECUTE on no definer function of the old schemas" and "the
+   platform's superuser takes PUBLIC's USAGE on `net` back" are both already true on the company (measured
+   2026-11-28, SELECT only) and are **measured again there, not done**; they hold while the old window stands.
+   The company's old chain lacks the b64 files (§3 fact 8): an old function made there after this file is born
+   open and is seen by the company's separation text only. The old window's re-seal names every existing role in
+   two default-privilege rows (BUILD.md §1) — read before the chain's roles are made there.

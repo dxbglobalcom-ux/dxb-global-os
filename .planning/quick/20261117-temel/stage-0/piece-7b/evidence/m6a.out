@@ -1,0 +1,38 @@
+AS installer MODE rollback before: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  writing as {"current_user":"postgres","session_user":"postgres"}
+  inserted hook_violations id 1
+  inside the transaction: {"hv":1,"al":1,"rm":1,"rm_all":24}
+  alert row: [{"id":"5734f858-fd0d-4eee-b9d9-a971e3678fcb","level":"high","source":"hook","title":"Hook violation: Halal boundaries are absolute — haram scope fail-closes"}]
+  realtime.messages row: [{"topic":"dxb:alerts","extension":"broadcast","event":"alert.raised","t":"alert.raised","private":true}]
+  rolled back
+  after: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  notices: []
+AS service_role MODE rollback before: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  writing as {"current_user":"service_role","session_user":"postgres"}
+  inserted hook_violations id 2
+  inside the transaction: {"hv":1,"al":1,"rm":1,"rm_all":24}
+  alert row: [{"id":"a5d1686e-0b4f-4c1f-ac0d-4d5e0f7614d0","level":"high","source":"hook","title":"Hook violation: Halal boundaries are absolute — haram scope fail-closes"}]
+  realtime.messages row: [{"topic":"dxb:alerts","extension":"broadcast","event":"alert.raised","t":"alert.raised","private":true}]
+  rolled back
+  after: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  notices: []
+AS service_role MODE commit-and-delete before: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  writing as {"current_user":"service_role","session_user":"postgres"}
+  inserted hook_violations id 3
+  inside the transaction: {"hv":1,"al":1,"rm":1,"rm_all":24}
+  alert row: [{"id":"86f96115-5457-4898-aa16-fd58cbb13ff9","level":"high","source":"hook","title":"Hook violation: Halal boundaries are absolute — haram scope fail-closes"}]
+  realtime.messages row: [{"topic":"dxb:alerts","extension":"broadcast","event":"alert.raised","t":"alert.raised","private":true}]
+  committed: {"hv":1,"al":1,"rm":1,"rm_all":24}
+  deleted realtime.messages=1 alerts=1 hook_violations=1
+  after: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  notices: []
+AS service_role MODE revoked-rollback before: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  revoked in txn; service_role may execute fn_hook_violation_alert: false  fn_alerts_broadcast: false
+  writing as {"current_user":"service_role","session_user":"postgres"}
+  inserted hook_violations id 4
+  inside the transaction: {"hv":1,"al":1,"rm":1,"rm_all":24}
+  alert row: [{"id":"ca2dd764-1ad5-43d9-91d5-fb9ecb35433c","level":"high","source":"hook","title":"Hook violation: Halal boundaries are absolute — haram scope fail-closes"}]
+  realtime.messages row: [{"topic":"dxb:alerts","extension":"broadcast","event":"alert.raised","t":"alert.raised","private":true}]
+  rolled back
+  after: {"hv":0,"al":0,"rm":0,"rm_all":23}
+  notices: []

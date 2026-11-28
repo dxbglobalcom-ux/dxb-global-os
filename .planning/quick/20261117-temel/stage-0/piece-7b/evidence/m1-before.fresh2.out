@@ -1,0 +1,34 @@
+== who
+  postgres | postgres | 21
+== definer routines PUBLIC may execute: schema | spelled | prokind | rettype | owner | proacl_null | exec_grantees(grantee<-grantor) | postgres_may_act_as_owner | os_owner_may_act_as_owner | candidate_selects | why_not
+  public | broadcast_approvals() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | broadcast_chat_messages() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | broadcast_cost_ledger() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | broadcast_opslive_agent_runs() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | broadcast_opslive_decisions() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | broadcast_opslive_task_events() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | broadcast_opslive_workflow_runs() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | broadcast_task_events() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_agents_brain_follows_routing() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_alert_on_budget_stop() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_alert_on_cost_threshold() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_alert_on_run_failed() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_alert_supersede_on_task_done() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_alerts_broadcast() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_hook_violation_alert() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_hook_violation_delete_resolve_alerts() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_library_usage() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_org_actor() | f | text | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_project_milestone_reached() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_setting_numeric(p_key text, p_default numeric) | f | numeric | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_task_awaiting_approval_bridge() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+  public | fn_workflow_delete_resolve_alerts() | f | trigger | postgres | t | PUBLIC<-postgres,postgres<-postgres | t | f | t | 
+== count by schema: schema | total | selected | not selected
+  TOTAL | 22 | 22 | 0
+  public | 22 | 22 | 0
+== all definer routines outside pg_catalog/information_schema (any ACL), by schema: schema | definer total | PUBLIC-executable
+  net | 2 | 0
+  pgbouncer | 1 | 0
+  public | 90 | 22
+  supabase_functions | 1 | 0
+  vault | 2 | 0

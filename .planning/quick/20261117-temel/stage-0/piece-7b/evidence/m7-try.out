@@ -1,0 +1,10 @@
+== who
+  os_engine | os_engine | t
+== permitted: temp table of the login's own
+  (CREATE )
+== the old path: bind the old definer trigger function to it
+  ERROR 42501 permission denied for function public.fn_task_awaiting_approval_bridge
+== the other non-trigger closed function, called
+  ERROR 42501 permission denied for function fn_org_actor
+== drop temp
+  (DROP )

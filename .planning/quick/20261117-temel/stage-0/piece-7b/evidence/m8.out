@@ -1,0 +1,42 @@
+== who
+  postgres | postgres
+== create in public and in a scratch schema
+  (CREATE )
+  (CREATE )
+  (CREATE )
+== born ACL: fn | proacl | effective ACL | PUBLIC may execute
+  m7b_born_public() | {postgres=X/postgres} | {postgres=X/postgres} | f | f
+  m7b_scratch.m7b_born_scratch() | {postgres=X/postgres} | {postgres=X/postgres} | f | f
+== after rollback: the two gone?
+  0
+  0
+== pg_default_acl rows of type f: role | schema (- = global) | acl
+  os_owner | - | {os_owner=X/os_owner}
+  postgres | - | {postgres=X/postgres}
+  postgres | public | {postgres=X/postgres}
+  postgres | storage | {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+  supabase_admin | extensions | {postgres=X*/supabase_admin}
+  supabase_admin | graphql | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+  supabase_admin | graphql_public | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+  supabase_admin | public | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+  supabase_admin | realtime | {postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+  supabase_admin | supabase_functions | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+  supabase_auth_admin | auth | {postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}
+== schemas holding old definer functions: schema | schema owner | function owners | definer count
+  net | supabase_admin | supabase_admin | 2
+  pgbouncer | pgbouncer | supabase_admin | 1
+  public | pg_database_owner | postgres | 90
+  supabase_functions | supabase_admin | supabase_functions_admin | 1
+  vault | supabase_admin | supabase_admin | 2
+== per owner role: global f default present? | PUBLIC kept by global default? | schema-level f rows
+  os_owner | t | f | ∅
+  pg_database_owner | f | t | ∅
+  pgbouncer | f | t | ∅
+  postgres | t | f | storage={postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres} ; public={postgres=X/postgres}
+  supabase_admin | f | t | public={postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin} ; realtime={postgres=X/supabase_admin,dashboard_user=X/supabase_admin} ; graphql_public={postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin} ; extensions={postgres=X*/supabase_admin} ; graphql={postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin} ; supabase_functions={postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+== CREATE on those schemas: schema | roles with CREATE (not pg_)
+  net | supabase_admin
+  pgbouncer | pgbouncer,supabase_admin
+  public | postgres,supabase_admin
+  supabase_functions | postgres,supabase_admin,supabase_functions_admin
+  vault | supabase_admin

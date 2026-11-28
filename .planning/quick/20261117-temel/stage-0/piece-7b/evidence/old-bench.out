@@ -1,0 +1,7 @@
+engine | sol_reader | 5432 | 219
+definer outside system schemas | 96 | 0
+PUBLIC temp | f | PUBLIC usage net | f
+default acl f | postgres | * | {postgres=X/postgres}
+default acl f | postgres | pgboss | {supabase_admin=X/postgres,postgres=X/postgres,pgbouncer=X/postgres,supabase_replication_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_read_only_user=
+default acl f | postgres | public | {supabase_admin=X/postgres,postgres=X/postgres,pgbouncer=X/postgres,supabase_replication_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_read_only_user=
+default acl f | postgres | storage | {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}

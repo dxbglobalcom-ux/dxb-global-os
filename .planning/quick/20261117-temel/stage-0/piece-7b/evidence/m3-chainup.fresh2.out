@@ -1,0 +1,11 @@
+[chain] disk: 3 files
+[chain] ledger: 2 files
+[chain] pending: 1 files
+[chain] 0003-old-definer-functions-closed.sql …
+[chain] 0003-old-definer-functions-closed.sql — 0.0 s
+[chain] functions …
+[chain] functions: 0 files
+[chain] reference …
+[chain] reference: 0 files
+CHAIN_GREEN applied=1 standing=3 functions=0 reference=0
+exit=0 wall=.147893235

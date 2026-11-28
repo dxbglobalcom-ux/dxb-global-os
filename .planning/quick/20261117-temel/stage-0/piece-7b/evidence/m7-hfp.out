@@ -1,0 +1,7 @@
+== per login: definer routines outside os/os_chain/pg_catalog/information_schema | may execute (true count) | names of true
+  os_engine | 96 | 0 | -
+  os_executor | 96 | 0 | -
+  os_intake | 96 | 0 | -
+  os_reader | 96 | 0 | -
+== the same incl. pg_catalog/information_schema definer routines
+== definer routines in os/os_chain

@@ -1,0 +1,27 @@
+## fresh
+INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=52.9
+## chain up (real, two files)
+CHAIN_GREEN applied=2 standing=2 functions=0 reference=0
+## inventory before: 48453 lines
+## the file as os_owner, rolled back
+BEGIN
+SET
+ERROR:  PUBLIC may still execute a SECURITY DEFINER routine outside the new side: public.broadcast_approvals(), public.broadcast_chat_messages(), public.broadcast_cost_ledger(), public.broadcast_opslive_agent_runs(), public.broadcast_opslive_decisions(), public.broadcast_opslive_task_events(), public.broadcast_opslive_workflow_r
+CONTEXT:  PL/pgSQL function inline_code_block line 36 at RAISE
+ROLLBACK
+## chain up --root (three files)
+CHAIN_GREEN applied=1 standing=3 functions=0 reference=0
+## outside: 353 lines; against the helper's: SAME
+## the file a second time, as the installer
+DO
+outside-format 1
+## separation --check
+SEPARATION_RED expected_only=22 database_only=0
+## snapshot --check
++ ledger 3 0003-old-definer-functions-closed.sql schema 32b32b875a217131066cbcab125a5e8f87bb1767d71ce5a31c66cb29763e6ce7 runner 1
+SNAPSHOT_RED expected_only=0 database_only=1
+## PUBLIC-open definer routines now
+0
+## down
+INSTANCE_DOWN
+32b32b875a217131066cbcab125a5e8f87bb1767d71ce5a31c66cb29763e6ce7

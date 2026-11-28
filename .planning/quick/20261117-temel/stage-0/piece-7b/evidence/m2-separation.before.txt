@@ -1,0 +1,395 @@
+separation-format 1
+becomes postgres os_owner
+becomes supabase_admin os_engine
+becomes supabase_admin os_executor
+becomes supabase_admin os_intake
+becomes supabase_admin os_owner
+becomes supabase_admin os_reader
+default-acl for os_owner in * on T to os_owner USAGE option f
+default-acl for os_owner in * on f to os_owner EXECUTE option f
+default-acl for postgres in * on f to postgres EXECUTE option f
+event-trigger issue_graphql_placeholder on sql_drop enabled O executes extensions.set_graphql_placeholder() owner supabase_admin
+event-trigger issue_pg_cron_access on ddl_command_end enabled O executes extensions.grant_pg_cron_access() owner supabase_admin
+event-trigger issue_pg_graphql_access on ddl_command_end enabled O executes extensions.grant_pg_graphql_access() owner supabase_admin
+event-trigger issue_pg_net_access on ddl_command_end enabled O executes extensions.grant_pg_net_access() owner supabase_admin
+event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin
+event-trigger pgrst_drop_watch on sql_drop enabled O executes extensions.pgrst_drop_watch() owner supabase_admin
+grant database _supabase to PUBLIC CONNECT option f by postgres default
+grant database _supabase to PUBLIC TEMPORARY option f by postgres default
+grant database postgres to PUBLIC CONNECT option f by postgres stored
+grant database postgres to PUBLIC TEMPORARY option f by postgres stored
+grant database template0 to PUBLIC CONNECT option f by supabase_admin stored
+grant database template1 to PUBLIC CONNECT option f by supabase_admin stored
+grant function auth.email() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function auth.jwt() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function auth.role() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function auth.uid() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function extensions.armor(bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.armor(bytea,text[],text[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.crypt(text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.dearmor(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.decrypt(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.decrypt_iv(bytea,bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.digest(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.digest(text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.encrypt(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.encrypt_iv(bytea,bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_random_bytes(integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_random_uuid() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_salt(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_salt(text,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.grant_pg_cron_access() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.grant_pg_graphql_access() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.grant_pg_net_access() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.hmac(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.hmac(text,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pg_stat_statements(boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pg_stat_statements_info() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_armor_headers(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_key_id(bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt(bytea,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt(bytea,bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt_bytea(bytea,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt_bytea(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt_bytea(bytea,bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt(text,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt(text,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt_bytea(bytea,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt_bytea(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt(bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt_bytea(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt_bytea(bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt(text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt(text,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt_bytea(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt_bytea(bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgrst_ddl_watch() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgrst_drop_watch() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.set_graphql_placeholder() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v1() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v1mc() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v3(uuid,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v4() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v5(uuid,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_nil() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_dns() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_oid() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_url() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_x500() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function graphql_public.graphql(text,text,jsonb,jsonb) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function net._await_response(bigint) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net._encode_url_with_params_array(text,text[]) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net._http_collect_response(bigint,boolean) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net._urlencode_string(character varying) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.check_worker_is_up() to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.http_collect_response(bigint,boolean) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.http_delete(text,jsonb,jsonb,integer,jsonb) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.wait_until_running() to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.wake() to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.worker_restart() to PUBLIC EXECUTE option f by supabase_admin default
+grant function pgboss.create_queue(text,jsonb) to PUBLIC EXECUTE option f by postgres default
+grant function pgboss.delete_queue(text) to PUBLIC EXECUTE option f by postgres default
+grant function pgboss.job_table_format(text,text) to PUBLIC EXECUTE option f by postgres default
+grant function pgboss.job_table_run(text,text,text) to PUBLIC EXECUTE option f by postgres default
+grant function pgboss.job_table_run_async(text,integer,text,text,text) to PUBLIC EXECUTE option f by postgres default
+grant function public.array_to_halfvec(double precision[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_halfvec(integer[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_halfvec(numeric[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_halfvec(real[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_sparsevec(double precision[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_sparsevec(integer[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_sparsevec(numeric[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_sparsevec(real[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_vector(double precision[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_vector(integer[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_vector(numeric[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.array_to_vector(real[],integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.avg(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.avg(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.binary_quantize(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.binary_quantize(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.broadcast_approvals() to PUBLIC EXECUTE option f by postgres default
+grant function public.broadcast_chat_messages() to PUBLIC EXECUTE option f by postgres default
+grant function public.broadcast_cost_ledger() to PUBLIC EXECUTE option f by postgres default
+grant function public.broadcast_opslive_agent_runs() to PUBLIC EXECUTE option f by postgres default
+grant function public.broadcast_opslive_decisions() to PUBLIC EXECUTE option f by postgres default
+grant function public.broadcast_opslive_task_events() to PUBLIC EXECUTE option f by postgres default
+grant function public.broadcast_opslive_workflow_runs() to PUBLIC EXECUTE option f by postgres default
+grant function public.broadcast_task_events() to PUBLIC EXECUTE option f by postgres default
+grant function public.claim_next_task(text,text[],integer) to PUBLIC EXECUTE option f by postgres default
+grant function public.cosine_distance(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.cosine_distance(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.cosine_distance(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.enforce_model_fallback_acyclic() to PUBLIC EXECUTE option f by postgres default
+grant function public.enforce_persona_gate_on_activation() to PUBLIC EXECUTE option f by postgres default
+grant function public.enforce_persona_id_passed() to PUBLIC EXECUTE option f by postgres default
+grant function public.enforce_task_dependency_acyclic() to PUBLIC EXECUTE option f by postgres default
+grant function public.enqueue_outbox_on_approve() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_agents_brain_follows_routing() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_alert_on_budget_stop() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_alert_on_cost_threshold() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_alert_on_run_failed() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_alert_supersede_on_task_done() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_alerts_broadcast() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_chat_touch_session() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_default_brain() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_default_company_id() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_effective_tier(text,uuid) to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_gate_challengers_check() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_halal_screen_hit(text) to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_hook_violation_alert() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_hook_violation_delete_resolve_alerts() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_is_money_out(text,text) to PUBLIC EXECUTE option f by postgres stored
+grant function public.fn_library_usage() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_org_actor() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_org_manager_cycle_guard() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_plan_step_contract() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_project_milestone_reached() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_revenue_capital_limit() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_risk_rank(text) to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_routing_mechanical_slots() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_routing_slots() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_setting_numeric(text,numeric) to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_task_awaiting_approval_bridge() to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_tier_rank(text) to PUBLIC EXECUTE option f by postgres default
+grant function public.fn_workflow_delete_resolve_alerts() to PUBLIC EXECUTE option f by postgres default
+grant function public.guard_approval_transition() to PUBLIC EXECUTE option f by postgres default
+grant function public.guard_locked_approval_rule() to PUBLIC EXECUTE option f by postgres default
+grant function public.halfvec(public.halfvec,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_accum(double precision[],public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_add(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_avg(double precision[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_cmp(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_combine(double precision[],double precision[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_concat(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_eq(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_ge(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_gt(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_in(cstring,oid,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_l2_squared_distance(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_le(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_lt(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_mul(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_ne(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_negative_inner_product(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_out(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_recv(internal,oid,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_send(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_spherical_distance(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_sub(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_to_float4(public.halfvec,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_to_sparsevec(public.halfvec,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_to_vector(public.halfvec,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.halfvec_typmod_in(cstring[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.hamming_distance(bit,bit) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.hnsw_bit_support(internal) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.hnsw_halfvec_support(internal) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.hnsw_sparsevec_support(internal) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.hnswhandler(internal) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.inner_product(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.inner_product(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.inner_product(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.ivfflat_bit_support(internal) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.ivfflat_halfvec_support(internal) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.ivfflathandler(internal) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.jaccard_distance(bit,bit) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l1_distance(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l1_distance(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l1_distance(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_distance(public.halfvec,public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_distance(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_distance(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_norm(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_norm(public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_normalize(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_normalize(public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.l2_normalize(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.reap_expired_leases() to PUBLIC EXECUTE option f by postgres default
+grant function public.sparsevec(public.sparsevec,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_cmp(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_eq(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_ge(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_gt(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_in(cstring,oid,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_l2_squared_distance(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_le(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_lt(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_ne(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_negative_inner_product(public.sparsevec,public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_out(public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_recv(internal,oid,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_send(public.sparsevec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_to_halfvec(public.sparsevec,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_to_vector(public.sparsevec,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sparsevec_typmod_in(cstring[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.subvector(public.halfvec,integer,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.subvector(public.vector,integer,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sum(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.sum(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector(public.vector,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_accum(double precision[],public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_add(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_avg(double precision[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_cmp(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_combine(double precision[],double precision[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_concat(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_dims(public.halfvec) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_dims(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_eq(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_ge(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_gt(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_in(cstring,oid,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_l2_squared_distance(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_le(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_lt(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_mul(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_ne(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_negative_inner_product(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_norm(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_out(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_recv(internal,oid,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_send(public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_spherical_distance(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_sub(public.vector,public.vector) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_to_float4(public.vector,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_to_halfvec(public.vector,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_to_sparsevec(public.vector,integer,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function public.vector_typmod_in(cstring[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime."cast"(text,regtype) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.apply_rls(jsonb,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.broadcast_changes(text,text,text,text,text,record,record,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.build_prepared_statement_sql(text,regclass,realtime.wal_column[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.check_equality_op(realtime.equality_op,regtype,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.check_equality_op(realtime.equality_op,regtype,text,text,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.is_visible_through_filters(realtime.wal_column[],realtime.user_defined_filter[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.list_changes(name,name,integer,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.quote_wal2json(regclass) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.send(jsonb,text,text,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.send_binary(bytea,text,text,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.subscription_check_filters() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.to_regrole(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.topic() to PUBLIC EXECUTE option f by supabase_realtime_admin stored
+grant function realtime.wal2json_escape_identifier(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant language c to PUBLIC USAGE option f by supabase_admin default
+grant language internal to PUBLIC USAGE option f by supabase_admin default
+grant language plpgsql to PUBLIC USAGE option f by supabase_admin default
+grant language sql to PUBLIC USAGE option f by supabase_admin default
+grant relation extensions.pg_stat_statements to PUBLIC SELECT option f by supabase_admin stored
+grant relation extensions.pg_stat_statements_info to PUBLIC SELECT option f by supabase_admin stored
+grant relation net._http_response to PUBLIC DELETE option f by supabase_admin stored
+grant relation net._http_response to PUBLIC INSERT option f by supabase_admin stored
+grant relation net._http_response to PUBLIC MAINTAIN option f by supabase_admin stored
+grant relation net._http_response to PUBLIC REFERENCES option f by supabase_admin stored
+grant relation net._http_response to PUBLIC SELECT option f by supabase_admin stored
+grant relation net._http_response to PUBLIC TRIGGER option f by supabase_admin stored
+grant relation net._http_response to PUBLIC TRUNCATE option f by supabase_admin stored
+grant relation net._http_response to PUBLIC UPDATE option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC DELETE option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC INSERT option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC MAINTAIN option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC REFERENCES option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC SELECT option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC TRIGGER option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC TRUNCATE option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC UPDATE option f by supabase_admin stored
+grant relation net.http_request_queue_id_seq to PUBLIC SELECT option f by supabase_admin stored
+grant relation net.http_request_queue_id_seq to PUBLIC UPDATE option f by supabase_admin stored
+grant relation net.http_request_queue_id_seq to PUBLIC USAGE option f by supabase_admin stored
+grant relation os_chain.ledger to postgres DELETE option f by postgres default
+grant relation os_chain.ledger to postgres INSERT option f by postgres default
+grant relation os_chain.ledger to postgres MAINTAIN option f by postgres default
+grant relation os_chain.ledger to postgres REFERENCES option f by postgres default
+grant relation os_chain.ledger to postgres SELECT option f by postgres default
+grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
+grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+grant schema net to PUBLIC USAGE option f by supabase_admin stored
+grant schema os_chain to postgres CREATE option f by postgres default
+grant schema os_chain to postgres USAGE option f by postgres default
+grant schema public to PUBLIC USAGE option f by pg_database_owner stored
+member anon has authenticator admin f inherit f set t by supabase_admin
+member anon has postgres admin t inherit t set t by supabase_admin
+member authenticated has authenticator admin f inherit f set t by supabase_admin
+member authenticated has postgres admin t inherit t set t by supabase_admin
+member authenticator has postgres admin t inherit t set t by supabase_admin
+member authenticator has supabase_storage_admin admin f inherit f set t by supabase_admin
+member os_engine has postgres admin t inherit f set f by supabase_admin
+member os_executor has postgres admin t inherit f set f by supabase_admin
+member os_intake has postgres admin t inherit f set f by supabase_admin
+member os_owner has postgres admin f inherit f set t by postgres
+member os_owner has postgres admin t inherit f set f by supabase_admin
+member os_reader has postgres admin t inherit f set f by supabase_admin
+member pg_create_subscription has postgres admin t inherit t set t by supabase_admin
+member pg_monitor has postgres admin t inherit t set t by supabase_admin
+member pg_monitor has supabase_etl_admin admin f inherit t set t by supabase_admin
+member pg_monitor has supabase_read_only_user admin f inherit t set t by supabase_admin
+member pg_read_all_data has postgres admin t inherit t set t by supabase_admin
+member pg_read_all_data has supabase_etl_admin admin f inherit t set t by supabase_admin
+member pg_read_all_data has supabase_read_only_user admin f inherit t set t by supabase_admin
+member pg_read_all_settings has pg_monitor admin f inherit t set t by supabase_admin
+member pg_read_all_stats has pg_monitor admin f inherit t set t by supabase_admin
+member pg_signal_backend has postgres admin t inherit t set t by supabase_admin
+member pg_stat_scan_tables has pg_monitor admin f inherit t set t by supabase_admin
+member service_role has authenticator admin f inherit f set t by supabase_admin
+member service_role has postgres admin t inherit t set t by supabase_admin
+member supabase_functions_admin has postgres admin f inherit t set t by supabase_admin
+member supabase_privileged_role has postgres admin f inherit t set t by supabase_admin
+member supabase_privileged_role has supabase_etl_admin admin f inherit t set t by supabase_admin
+member supabase_realtime_admin has postgres admin f inherit t set t by supabase_admin
+owner relation os_chain.ledger postgres
+owner schema os_chain postgres
+power dashboard_user reads-changes by attribute
+power postgres passes-row-security by attribute
+power postgres reads-all by pg_read_all_data
+power postgres reads-changes by attribute
+power postgres signals by pg_signal_backend
+power service_role passes-row-security by attribute
+power supabase_admin passes-row-security by superuser
+power supabase_admin reads-all by superuser
+power supabase_admin reads-changes by superuser
+power supabase_admin signals by superuser
+power supabase_admin writes-all by superuser
+power supabase_etl_admin passes-row-security by attribute
+power supabase_etl_admin reads-all by pg_read_all_data
+power supabase_etl_admin reads-changes by attribute
+power supabase_read_only_user passes-row-security by attribute
+power supabase_read_only_user reads-all by pg_read_all_data
+power supabase_replication_admin reads-changes by attribute
+role anon super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role authenticated super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role authenticator super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role dashboard_user super f inherit t createrole t createdb t login f replication t bypassrls f connlimit -1 validuntil -
+role os_engine super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_executor super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_intake super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_owner super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role os_reader super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role pg_checkpoint super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_create_subscription super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_database_owner super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_execute_server_program super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_maintain super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_monitor super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_all_data super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_all_settings super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_all_stats super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_server_files super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_signal_backend super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_stat_scan_tables super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_use_reserved_connections super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_write_all_data super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_write_server_files super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pgbouncer super f inherit t createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role postgres super f inherit t createrole t createdb t login t replication t bypassrls t connlimit -1 validuntil -
+role service_role super f inherit t createrole f createdb f login f replication f bypassrls t connlimit -1 validuntil -
+role supabase_admin super t inherit t createrole t createdb t login t replication t bypassrls t connlimit -1 validuntil -
+role supabase_auth_admin super f inherit f createrole t createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role supabase_etl_admin super f inherit t createrole f createdb f login t replication t bypassrls t connlimit -1 validuntil -
+role supabase_functions_admin super f inherit f createrole t createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role supabase_privileged_role super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role supabase_read_only_user super f inherit t createrole f createdb f login t replication f bypassrls t connlimit -1 validuntil -
+role supabase_realtime_admin super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role supabase_replication_admin super f inherit t createrole f createdb f login t replication t bypassrls f connlimit -1 validuntil -
+role supabase_storage_admin super f inherit f createrole t createdb f login t replication f bypassrls f connlimit -1 validuntil -
