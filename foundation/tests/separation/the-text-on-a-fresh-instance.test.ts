@@ -4,6 +4,8 @@ import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
 import { command, tail } from "../bench/fixtures/real-bench.ts";
 import { DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { clean } from "./cases/text-clean.ts";
+import { theKindsThatHadNoCase } from "./cases/text-corrections-kinds.ts";
+import { theLinesTheAuditsAdded } from "./cases/text-corrections-lines.ts";
 import { redThenEqual } from "./cases/text-red-then-equal.ts";
 
 // Piece 7's SPEC §6 B: one module, in order, on an instance made for it — it begins with `fresh` and ends with
@@ -27,6 +29,8 @@ describe("piece 7 — the separation text on a fresh instance, in order: equal, 
 
   clean(step);
   redThenEqual(step);
+  theKindsThatHadNoCase(step);
+  theLinesTheAuditsAdded(step);
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);

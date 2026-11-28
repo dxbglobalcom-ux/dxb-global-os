@@ -50,30 +50,34 @@
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
     "foundation/tests/separation/cases/attempts-classes.ts": "f72b2af2b2774f4e0af1b0c0206645f27ccd1bd6",
-    "foundation/tests/separation/cases/attempts-definer-functions.ts": "6394802cc7dbc28e5872bb284dd9d0b7b66b906c",
-    "foundation/tests/separation/cases/attempts-form-controls.ts": "a4f38b8faa3bf0d4938af39d13132f0c206e0eac",
+    "foundation/tests/separation/cases/attempts-corrections.ts": "304c32ae33637dd56feb18e575865307000671a9",
+    "foundation/tests/separation/cases/attempts-definer-functions.ts": "76f6540eb390f72b88f54420936a13aeccc86478",
+    "foundation/tests/separation/cases/attempts-form-controls.ts": "739e7a0b041a0d8c0d8417d1aead81e45d2f0ea3",
     "foundation/tests/separation/cases/attempts-other-direction.ts": "94d25aca44f276d859a20c03664b65eedab53455",
     "foundation/tests/separation/cases/attempts-set-role.ts": "64fb1c7a4a15be95223d27fee110ef61de1e4cc6",
     "foundation/tests/separation/cases/attempts-sweep.ts": "83bc567e913adf06c56fd0be9a2f6b1bc17ebbb8",
-    "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "2f344b0b11d8935aaa62bbca74ed694c3bf9b876",
-    "foundation/tests/separation/cases/text-check-pure.ts": "ae40a3f74edd706f6c91ad0fd684fad45f32552e",
+    "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "c5d96932652f1324acd0783e0934c77d421c4a8c",
+    "foundation/tests/separation/cases/text-check-pure.ts": "670e285c02eac1780e373a55fc4ac5f065b9ef7b",
     "foundation/tests/separation/cases/text-clean.ts": "8a926fe48733f0c2dce4796ea6af613aa5401008",
-    "foundation/tests/separation/cases/text-real.ts": "e65e42d4b7e1c8bede212aa5192f8761b1031733",
-    "foundation/tests/separation/cases/text-red-then-equal.ts": "31d29057e71d40892c74de88758b05d52dd4bf00",
+    "foundation/tests/separation/cases/text-corrections-kinds.ts": "a82b8ae62b3157731e7595c675ab9b92d483836f",
+    "foundation/tests/separation/cases/text-corrections-lines.ts": "09469ff119abaab389872c12e5b595799f6e77ca",
+    "foundation/tests/separation/cases/text-real.ts": "d761227cf508b38a7c18458f264092461b219b34",
+    "foundation/tests/separation/cases/text-red-then-equal.ts": "44c722a8badcaa96b37356cdf2236c290af964e6",
     "foundation/tests/separation/cases/text-refusals.ts": "cb1bef7bdbb00aedfc26b8a7f7eb191bcbc179c5",
-    "foundation/tests/separation/expected/real.separation.txt": "da635718efc6614bfdc7709726952a9fa75a209c",
+    "foundation/tests/separation/expected/real.separation.txt": "47071a7e701c2ab99bf8df5b8e7316955872eb45",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "60523131dea7777d56032926b282ae71dcde2b8e",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "659c8ba6859de1fba1452977a77f6c186fedb1bc",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "10e4e1f73e16bd8a2c41cabe5e8d36e3c144d46c",
-    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "a3e2c67a94889702e7cb7725d3a92a3ace0c9160",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "93e3851618600db0288fee65109cd0d483517b5d",
     "foundation/tests/separation/fixtures/attempts-forms.ts": "347bf23b5a0bedaf31889d3a9b8eb32b1d521180",
-    "foundation/tests/separation/fixtures/attempts-outside.ts": "d4ad9fa5410d61a8a78c9f5a4608ea0223a70697",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "b95c220d451c2258fea89eb975ff5bbce7f191e9",
     "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
     "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
-    "foundation/tests/separation/fixtures/text-form.ts": "eadf2cbe0070ac2fa0d75d3a1be0db3d143e22a0",
-    "foundation/tests/separation/fixtures/text-measured.ts": "493ff669382e38a38388ebf638ddd99d152941cd",
-    "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts": "32ac019acbb3422a1c743ff7daabff4e052f91a0",
-    "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "715445b0909a0634091b267a2d91f3992f4b6671",
+    "foundation/tests/separation/fixtures/text-form.ts": "33896c6fbcaf7697f808a1059765339922e6f813",
+    "foundation/tests/separation/fixtures/text-measured.ts": "24c1d9744391e470208134596a81cab0c3f94dfc",
+    "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts": "07d5f53e8f9f700d6de269f9c335e40bedf82a0e",
+    "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "c1504bc47a399ba8535a6d937b35f1e4238771d4",
     "foundation/tests/separation/without-the-bench.test.ts": "d65e1a09ea3b7a2a757df6f86d84f2571741ffe7",
     "foundation/tests/snapshot/expected/fixture.snapshot.txt": "adc8763ee9498289584e858402c6f4974c4361b0",
     "foundation/tests/snapshot/expected/real.snapshot.txt": "e62f3cbf004879b7de8011b0fd5d4d37e4004777",
@@ -112,6 +116,14 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
+      "name": "C.1 one privilege at a time, each login: SELECT, INSERT, UPDATE, DELETE or TRUNCATE alone on the table allows its own form and no other — the update names one column and reads none, the insert asks nothing of the identity's sequence; on the sequence SELECT alone allows the read, USAGE alone nextval, UPDATE alone nextval and setval; everything given again: allowed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
       "name": "C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time",
       "count": 1
     },
@@ -144,7 +156,15 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.5 the definer functions, each login: 22 are open to it and to PUBLIC, all of public; the twenty that return trigger answer 0A000 to a direct call; fn_org_actor() answers NULL and fn_setting_numeric('no.such.key', 7) answers 7, in a read-only transaction",
+      "name": "C.5 OPEN on this bench — piece 7b turns it to \"refused\": os_engine, refused a direct INSERT into public.approvals (42501), binds public.fn_task_awaiting_approval_bridge() to a temporary table of its own as a BEFORE UPDATE trigger, inserts one row and updates it; the installer then sees one pending, high row in public.approvals with the objective the test wrote, and its broadcast on dxb:approvals; it deletes both and sees none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.5 the definer functions, each login: 22 are open to it and to PUBLIC, all of public; the twenty that return trigger answer 0A000 to a direct call — the direct call alone, no closing: the next step runs one; fn_org_actor() answers NULL and fn_setting_numeric('no.such.key', 7) answers 7, in a read-only transaction",
       "count": 1
     },
     {
@@ -193,6 +213,14 @@
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
       "name": "C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on dxb_ops_live to anon listening — each from the sender's own backend",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.9 OPEN on this bench — stage 5 measures the company's: the platform hands its signing setting to every role, the new logins among them — os_engine's session holds a non-empty app.settings.jwt_secret",
       "count": 1
     },
     {
@@ -296,6 +324,14 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
+      "name": "the cluster's other databases, each login: in _supabase it may use the schema public alone — not _analytics, not _supavisor — may create in none, and holds no privilege on any relation or function; template1 gives no more; template0 takes no connection (55000) — and the same question in the bench's own database names what PUBLIC holds there",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
       "name": "the fixture sep_fx is made by the installer and granted to the four: a table whose first column is an identity column, a view that takes no write, a sequence, a function",
       "count": 1
     },
@@ -376,7 +412,71 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
+      "name": "B.2 a function made in public by the installer adds no line; an event trigger made on it by the installer → its event-trigger line; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a function put into os by the superuser → an owner function line, and its owner's default items: EXECUTE to PUBLIC and to itself; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
       "name": "B.2 a new role → its role line, and the member line its maker is given with it; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a publication of all tables and one of the schema os, made by the installer → publishes … all-tables and publishes … schema os; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a role made with BYPASSRLS by the superuser → its role line and a power passes-row-security line, by attribute; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a schema made outside for os_engine, by the superuser → an owner schema line of a chain role outside, and its owner's two default items; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a table made in os by the owner adds no line; a trigger on it that executes public.fn_chat_touch_session() → its depends line; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a table made in os by the owner adds no line; added to supabase_realtime by the installer → its publishes line; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a table made in os by the owner adds no line; two views made over it in public by the installer → a depends line for each column the first names and one for the table the second counts; dropped → equal",
       "count": 1
     },
     {
@@ -392,7 +492,39 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
+      "name": "B.2 a table made in public and given to os_owner, by the superuser → an owner line of a chain role outside, and its eight items; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
       "name": "B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a trusted language made by the superuser and granted to os_reader → that grant's line, a chain role's item on a language, and PUBLIC's item on it; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a view made in os by the owner over a column of public.agents, with no grant → its depends line, the new side built on the old; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 authenticated given REPLICATION by the superuser → its role line changed, and a power reads-changes line, by attribute; taken back → equal",
       "count": 1
     },
     {
@@ -408,6 +540,38 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
+      "name": "B.2 grant connect on database postgres to os_reader → that grant's line, a chain role's item on a database; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant os_reader to authenticated with set true (the installer holds ADMIN) → its member line, and a becomes line for authenticated and for each role that may become it; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant os_reader to os_engine with set true → its member line and becomes os_engine os_reader, from one chain role to another; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant pg_read_all_data to authenticated with inherit false, set true → its member line and no power line: SET alone gives no power to a role outside; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
       "name": "B.2 grant pg_read_all_data to authenticated → a member line and a power line; revoked → equal",
       "count": 1
     },
@@ -416,7 +580,47 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
+      "name": "B.2 grant pg_signal_backend to authenticated (the installer holds ADMIN) → a member line and a power signals line; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant pg_signal_backend to os_engine with inherit false, set true → its member line, no power line, and becomes os_engine pg_signal_backend; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant pg_write_all_data to authenticated, by the superuser → a member line, and a power writes-all line for authenticated and for the installer who inherits from it; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
       "name": "B.2 grant select on a table of public to os_engine → that grant's line, to a chain role outside; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant select on one column of os_chain.ledger to anon (the installer owns the ledger) → its grant column line, on the new side to a role outside; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 grant select on one column of public.agents to os_reader → its grant column line, to a chain role outside; revoked → equal",
       "count": 1
     },
     {
@@ -433,6 +637,22 @@
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
       "name": "B.2 grant usage on schema pgboss to public → that grant's line, to PUBLIC outside; revoked → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 os_owner's global default privileges on sequences emptied (it revokes its own) → a default-acl-none line; granted back → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 the schema os_chain given to the superuser, by the superuser → its owner line and its owner's two default items change hands; given back → equal",
       "count": 1
     },
     {
@@ -520,6 +740,22 @@
       "suite": [
         "A.1 a text of every line kind, checked against itself and against one line's difference"
       ],
+      "name": "one line changed (depends) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (event-trigger) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
       "name": "one line changed (grant) → the file's line named with `-`, the database's with `+`, exit 1",
       "count": 1
     },
@@ -553,6 +789,14 @@
         "A.1 a text of every line kind, checked against itself and against one line's difference"
       ],
       "name": "one line changed (power) → the file's line named with `-`, the database's with `+`, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.1 a text of every line kind, checked against itself and against one line's difference"
+      ],
+      "name": "one line changed (publishes) → the file's line named with `-`, the database's with `+`, exit 1",
       "count": 1
     },
     {
@@ -744,6 +988,14 @@
       "suite": [
         "A.2 the expected file is judged before it is compared"
       ],
+      "name": "a line of no kind: a snapshot's publication line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
       "name": "a line of no kind: a snapshot's role-setting line → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
       "count": 1
     },
@@ -833,6 +1085,30 @@
         "A.2 the expected file is judged before it is compared"
       ],
       "name": "no final newline → SEPARATION_REFUSED expected-malformed, exit 2 — against a good text, and against its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "the judge knows the kinds the audits added (§10.1): the first line and `depends rule \"_RETURN\" on public.window on table column os.parts.id` → SEPARATION_EQUAL lines=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "the judge knows the kinds the audits added (§10.1): the first line and `event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin` → SEPARATION_EQUAL lines=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the expected file is judged before it is compared"
+      ],
+      "name": "the judge knows the kinds the audits added (§10.1): the first line and `publishes supabase_realtime relation os.parts` → SEPARATION_EQUAL lines=2",
       "count": 1
     },
     {
@@ -936,7 +1212,23 @@
       "suite": [
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
+      "name": "a name the server quoted — spaces inside it, a double quote said twice — is read whole by the judge and by the readers, as the check itself accepts it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
       "name": "every grant is §4's (a) or (b): on an object outside to PUBLIC or a chain role, or on a new-side object to a role that is not the chain's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "no depends line: nothing of one side is built on the other's today — and no publishes line: the bench's one publication carries no table and no schema",
       "count": 1
     },
     {
@@ -968,6 +1260,14 @@
       "suite": [
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
+      "name": "the event-trigger lines are the six measured, the platform superuser's, each enabled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
       "name": "the first line, sorted by bytes, no \\r, no empty line, no double space, a final newline, every line of §4's kinds and shapes, no grant on a type",
       "count": 1
     },
@@ -977,6 +1277,14 @@
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
       "name": "the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/without-the-bench.test.ts",
+      "suite": [
+        "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
+      ],
+      "name": "the power reads-changes lines are the five measured: every role whose own role line says replication t — the superuser by superuser, the others by attribute",
       "count": 1
     },
     {

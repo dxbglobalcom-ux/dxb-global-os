@@ -2,9 +2,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EXPECTED_REAL as THE_REAL_SNAPSHOT } from "../../snapshot/fixtures/the-chains.ts";
 import { sortedByBytes } from "../../snapshot/fixtures/the-check.ts";
-import { realText } from "../fixtures/text-check.ts";
+import { checked, equalVerdict, realText } from "../fixtures/text-check.ts";
 import { EVERY_TABLE_PRIVILEGE, FIRST_LINE, bodyOf, grantOf, isAChainRole, isOnTheNewSide, linesOfKind, offencesOf, ownerOf, schemaOf, wordsOf, type Grant } from "../fixtures/text-form.ts";
-import { DEFINERS_OF_THE_OLD_APPLICATION, INVOKERS_OF_THE_OLD_APPLICATION, MEMBERSHIPS, NET_FUNCTIONS, PUBLIC_OUTSIDE, PUBLIC_OUTSIDE_TOTAL, ROLES, VECTOR_FUNCTIONS } from "../fixtures/text-measured.ts";
+import {
+  DEFINERS_OF_THE_OLD_APPLICATION, EVENT_TRIGGERS, HOLD_REPLICATION, INVOKERS_OF_THE_OLD_APPLICATION, MEMBERSHIPS, NET_FUNCTIONS, PUBLIC_OUTSIDE,
+  PUBLIC_OUTSIDE_TOTAL, ROLES, THE_SUPERUSER, VECTOR_FUNCTIONS,
+} from "../fixtures/text-measured.ts";
 
 // SPEC §6 A.3 and B.3, and §4's "where the snapshot already spells a thing, this text spells it the same way":
 // what is true of expected/real.separation.txt as a file — green before the code: it judges the hand that wrote it,
@@ -32,6 +35,10 @@ export function theRealTextCases(): void {
         [`${FIRST_LINE}\nschema os owner os_owner\n`, "line 2 is of no kind §4 names: schema"],
         [`${FIRST_LINE}\npower postgres flies by attribute\n`, "line 2 is not of its kind's shape: power postgres flies by attribute"],
         [`${FIRST_LINE}\nowner index os_chain.ledger_pkey postgres\n`, "line 2 is not of its kind's shape: owner index os_chain.ledger_pkey postgres"],
+        [`${FIRST_LINE}\ndepends on table os.parts\n`, "line 2 is not of its kind's shape: depends on table os.parts"],
+        [`${FIRST_LINE}\nevent-trigger watch on sql_drop enabled Q executes public.watch() owner postgres\n`, "line 2 is not of its kind's shape: event-trigger watch on sql_drop enabled Q executes public.watch() owner postgres"],
+        [`${FIRST_LINE}\npublishes supabase_realtime everything\n`, "line 2 is not of its kind's shape: publishes supabase_realtime everything"],
+        [`${FIRST_LINE}\nbecomes my role os_owner\n`, "line 2 is not of its kind's shape: becomes my role os_owner"],
         [`${FIRST_LINE}\ngrant type os_chain.ledger to PUBLIC USAGE option f by postgres default\n`, "line 2 is a grant on a type, which §4 leaves out"],
         [`${FIRST_LINE}\nbecomes postgres  os_owner\n`, "line 2 has a double space"],
         [`${FIRST_LINE}\nbecomes postgres "os_a\\b"\n`, "line 2 holds a backslash that begins no escape"],
@@ -56,6 +63,31 @@ export function theRealTextCases(): void {
       expect([isOnTheNewSide("schema", "os_elsewhere"), isOnTheNewSide("relation", "public.os"), isOnTheNewSide("database", "os")]).toEqual([false, false, false]);
     });
 
+    it("a name the server quoted — spaces inside it, a double quote said twice — is read whole by the judge and by the readers, as the check itself accepts it", () => {
+      const QUOTED = '"my  role"';
+      const OTHER = '"an ""other"""';
+      const becomes = `becomes ${QUOTED} os_owner`;
+      const granted = `grant schema os to ${QUOTED} USAGE option f by ${OTHER} stored`;
+      const member = `member os_owner has ${QUOTED} admin f inherit f set t by ${OTHER}`;
+      const owned = `owner function os.f(double precision) ${QUOTED}`;
+      const lines = [
+        becomes,
+        `default-acl for ${QUOTED} in "my schema" on r to ${OTHER} SELECT option f`,
+        granted,
+        member,
+        owned,
+        `power ${QUOTED} signals by pg_signal_backend`,
+        `role ${QUOTED} super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -`,
+      ];
+      const text = [FIRST_LINE, ...lines].map((line) => `${line}\n`).join("");
+      expect(checked(text, text)).toEqual({ lines: [equalVerdict(lines.length + 1)], code: 0 });
+      expect(offencesOf(text)).toEqual([]);
+      expect(grantOf(granted)).toMatchObject({ object: "os", grantee: QUOTED, grantor: OTHER });
+      expect(ownerOf(owned)).toEqual({ kind: "function", object: "os.f(double precision)", role: QUOTED });
+      expect([wordsOf(becomes), wordsOf(member).at(-1)]).toEqual([[QUOTED, "os_owner"], OTHER]);
+      expect(['"os_my role"', '"my os_role"'].map(isAChainRole)).toEqual([true, false]);
+    });
+
     it("no grant to a chain role — outside (A.3), and on the new side such an item is no line (§4)", () => {
       expect(grantsOf(realText()).filter((grant) => isAChainRole(grant.grantee))).toEqual([]);
     });
@@ -78,6 +110,30 @@ export function theRealTextCases(): void {
       expect(first("power").filter(isAChainRole)).toEqual([]);
       expect(first("becomes").filter(isAChainRole)).toEqual([]);
       expect(linesOfKind(realText(), "becomes").filter((line) => !isAChainRole(wordsOf(line)[1] ?? ""))).toEqual([]);
+    });
+
+    it("the power reads-changes lines are the five measured: every role whose own role line says replication t — the superuser by superuser, the others by attribute", () => {
+      const text = realText();
+      const rolesSaying = (flag: string): string[] => linesOfKind(text, "role").filter((line) => line.includes(` ${flag} `)).map((line) => wordsOf(line)[0] ?? "");
+      expect(rolesSaying("super t")).toEqual([THE_SUPERUSER]);
+      expect(rolesSaying("replication t")).toEqual([...HOLD_REPLICATION]);
+      expect(linesOfKind(text, "power").filter((line) => wordsOf(line)[1] === "reads-changes")).toEqual([
+        "power dashboard_user reads-changes by attribute",
+        "power postgres reads-changes by attribute",
+        "power supabase_admin reads-changes by superuser",
+        "power supabase_etl_admin reads-changes by attribute",
+        "power supabase_replication_admin reads-changes by attribute",
+      ]);
+    });
+
+    it("no depends line: nothing of one side is built on the other's today — and no publishes line: the bench's one publication carries no table and no schema", () => {
+      expect(linesOfKind(realText(), "depends")).toEqual([]);
+      expect(linesOfKind(realText(), "publishes")).toEqual([]);
+    });
+
+    it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {
+      expect(EVENT_TRIGGERS.length).toBe(6);
+      expect(linesOfKind(realText(), "event-trigger")).toEqual([...EVENT_TRIGGERS]);
     });
 
     it(`§3 fact 1: ${ROLES} role lines, ${MEMBERSHIPS} member lines — and every role a member, power, becomes, owner or grant line names has its role line`, () => {

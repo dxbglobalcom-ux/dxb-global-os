@@ -1,31 +1,46 @@
 // SPEC §4's form and lines, as a test hand reads them — what A.3 holds the real text to. Each kind's shape is its
 // row of §4's table written as a pattern; nothing here produces a line, it only judges one and reads one.
-import { SHAPES as THE_SNAPSHOTS } from "../../snapshot/fixtures/the-form.ts";
 import { byBytes, kindOf } from "../../snapshot/fixtures/the-check.ts";
 
 /** The text's first line, alone of its kind (§4). */
 export const FIRST_LINE = "separation-format 1";
 
-/** §4's four powers. */
-const POWERS = ["reads-all", "writes-all", "signals", "passes-row-security"] as const;
+/** §4's five powers. */
+const POWERS = ["reads-all", "reads-changes", "writes-all", "signals", "passes-row-security"] as const;
+
+/** A name between double quotes, as the server's `quote_ident` spells one that needs them: it may hold spaces, and says a double quote twice. */
+const QUOTED = String.raw`"(?:[^"]|"")*"`;
+
+/** A role's or a schema's name as `quote_ident` spells it: quoted, or bare. */
+const NAME = String.raw`(?:${QUOTED}|[^\s"]+)`;
+
+const B = "[tf]";
 
 /** Every privilege a table's ACL can hold, as a `grant relation` line spells it, in the text's order. */
 export const EVERY_TABLE_PRIVILEGE = ["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"] as const;
 
 /**
- * §4's table, kind by kind: the shape of a whole line. The five the snapshot spells are the snapshot's own shapes —
- * where it already spells a thing, this text spells it the same way.
+ * §4's table, kind by kind: the shape of a whole line. The five the snapshot spells are spelled here as the snapshot
+ * spells them (snapshot/fixtures/the-form.ts), but for a name: there it is `\S+`, here it is read as the server quotes
+ * one — the product accepts a quoted name that holds a space, and so must its judge.
  */
 export const SHAPES: Readonly<Record<string, RegExp>> = {
-  role: THE_SNAPSHOTS.role,
-  member: THE_SNAPSHOTS.member,
-  grant: THE_SNAPSHOTS.grant,
-  "default-acl": THE_SNAPSHOTS["default-acl"],
-  "default-acl-none": THE_SNAPSHOTS["default-acl-none"],
+  role: new RegExp(`^role ${NAME} super ${B} inherit ${B} createrole ${B} createdb ${B} login ${B} replication ${B} bypassrls ${B} connlimit -?\\d+ validuntil .+$`),
+  member: new RegExp(`^member ${NAME} has ${NAME} admin ${B} inherit ${B} set ${B} by ${NAME}$`),
+  // A parameter's privilege may be the server's two words `ALTER SYSTEM`.
+  grant: new RegExp(
+    `^grant (database|schema|relation|column|function|type|language|fdw|server|tablespace|parameter) .+ to ${NAME} [A-Z]+(?: [A-Z]+)? option ${B} by ${NAME} (stored|default)$`,
+  ),
+  "default-acl": new RegExp(`^default-acl for ${NAME} in ${NAME} on [rSfTn] to ${NAME} [A-Z]+ option ${B}$`),
+  "default-acl-none": new RegExp(`^default-acl-none for ${NAME} in ${NAME} on [rSfTn]$`),
   // A routine's regprocedure may hold a space (`double precision`): the object ends where the owner's name begins.
-  owner: /^owner (schema|relation|function) \S.* \S+$/,
-  power: new RegExp(`^power \\S+ (${POWERS.join("|")}) by \\S+$`),
-  becomes: /^becomes \S+ \S+$/,
+  owner: new RegExp(`^owner (schema|relation|function) \\S.* ${NAME}$`),
+  power: new RegExp(`^power ${NAME} (${POWERS.join("|")}) by ${NAME}$`),
+  becomes: new RegExp(`^becomes ${NAME} ${NAME}$`),
+  // Each end as `pg_identify_object` says it — its type, then its identity, either of which may hold spaces.
+  depends: /^depends \S.* on \S.*$/,
+  "event-trigger": new RegExp(`^event-trigger ${NAME} on [a-z_]+ enabled [ODRA] executes \\S.*\\) owner ${NAME}$`),
+  publishes: new RegExp(`^publishes ${NAME} (all-tables|schema ${NAME}|relation \\S.*)$`),
 };
 
 /** The kinds §4 names — the line's first word. */
@@ -53,19 +68,20 @@ export function offencesOf(text: string): string[] {
     if (shape === undefined) said.push(`line ${number} is of no kind §4 names: ${kind}`);
     else if (!shape.test(line)) said.push(`line ${number} is not of its kind's shape: ${line}`);
     if (line.startsWith("grant type ")) said.push(`line ${number} is a grant on a type, which §4 leaves out`);
-    if (line.includes("  ")) said.push(`line ${number} has a double space`);
+    // Inside a quoted name every space is the name's own.
+    if (line.replaceAll(new RegExp(QUOTED, "g"), '""').includes("  ")) said.push(`line ${number} has a double space`);
     // Read pair by pair from the left, as the text's escapes are: what is left of a backslash begins none of the three.
     if (line.replaceAll(/\\[\\nr]/g, "").includes("\\")) said.push(`line ${number} holds a backslash that begins no escape`);
   });
   return said;
 }
 
-/** The chain's roles, by the chain's own rule (piece 6a's SPEC §4.1): every role whose name begins `os_`. */
-export const isAChainRole = (role: string): boolean => role.startsWith("os_");
+/** The chain's roles, by the chain's own rule (piece 6a's SPEC §4.1): every role whose name begins `os_` — quoted or bare. */
+export const isAChainRole = (role: string): boolean => role.replace(/^"/, "").startsWith("os_");
 
 export type Grant = { kind: string; object: string; grantee: string; privilege: string; option: string; grantor: string; how: string };
 
-const GRANT = /^grant (\S+) (.+) to (\S+) ([A-Z]+(?: [A-Z]+)?) option ([tf]) by (\S+) (stored|default)$/;
+const GRANT = new RegExp(`^grant (\\S+) (.+) to (${NAME}) ([A-Z]+(?: [A-Z]+)?) option ([tf]) by (${NAME}) (stored|default)$`);
 
 /** A `grant` line read into its fields; nothing for a line that is none. */
 export function grantOf(line: string): Grant | undefined {
@@ -79,14 +95,17 @@ type Owner = { kind: string; object: string; role: string };
 
 /** An `owner` line read into its fields; nothing for a line that is none. */
 export function ownerOf(line: string): Owner | undefined {
-  const read = /^owner (\S+) (.+) (\S+)$/.exec(line);
+  const read = new RegExp(`^owner (\\S+) (.+) (${NAME})$`).exec(line);
   if (read === null) return undefined;
   const [, kind = "", object = "", role = ""] = read;
   return { kind, object, role };
 }
 
-/** The words of a line after its kind — the roles of a `power`, a `becomes` or a `member` line stand among them. */
-export const wordsOf = (line: string): string[] => line.split(" ").slice(1);
+/**
+ * The words of a line after its kind — the roles of a `power`, a `becomes` or a `member` line stand among them. A
+ * quoted name is one word, the spaces inside it its own.
+ */
+export const wordsOf = (line: string): string[] => (line.match(new RegExp(String.raw`(?:${QUOTED}|[^\s"])+`, "g")) ?? []).slice(1);
 
 /**
  * The schema an object of a `grant` or `owner` line stands in — itself, when it is a schema; nothing for a kind that

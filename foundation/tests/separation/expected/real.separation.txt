@@ -8,6 +8,12 @@ becomes supabase_admin os_reader
 default-acl for os_owner in * on T to os_owner USAGE option f
 default-acl for os_owner in * on f to os_owner EXECUTE option f
 default-acl for postgres in * on f to postgres EXECUTE option f
+event-trigger issue_graphql_placeholder on sql_drop enabled O executes extensions.set_graphql_placeholder() owner supabase_admin
+event-trigger issue_pg_cron_access on ddl_command_end enabled O executes extensions.grant_pg_cron_access() owner supabase_admin
+event-trigger issue_pg_graphql_access on ddl_command_end enabled O executes extensions.grant_pg_graphql_access() owner supabase_admin
+event-trigger issue_pg_net_access on ddl_command_end enabled O executes extensions.grant_pg_net_access() owner supabase_admin
+event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin
+event-trigger pgrst_drop_watch on sql_drop enabled O executes extensions.pgrst_drop_watch() owner supabase_admin
 grant database _supabase to PUBLIC CONNECT option f by postgres default
 grant database _supabase to PUBLIC TEMPORARY option f by postgres default
 grant database postgres to PUBLIC CONNECT option f by postgres stored
@@ -334,18 +340,23 @@ member supabase_privileged_role has supabase_etl_admin admin f inherit t set t b
 member supabase_realtime_admin has postgres admin f inherit t set t by supabase_admin
 owner relation os_chain.ledger postgres
 owner schema os_chain postgres
+power dashboard_user reads-changes by attribute
 power postgres passes-row-security by attribute
 power postgres reads-all by pg_read_all_data
+power postgres reads-changes by attribute
 power postgres signals by pg_signal_backend
 power service_role passes-row-security by attribute
 power supabase_admin passes-row-security by superuser
 power supabase_admin reads-all by superuser
+power supabase_admin reads-changes by superuser
 power supabase_admin signals by superuser
 power supabase_admin writes-all by superuser
 power supabase_etl_admin passes-row-security by attribute
 power supabase_etl_admin reads-all by pg_read_all_data
+power supabase_etl_admin reads-changes by attribute
 power supabase_read_only_user passes-row-security by attribute
 power supabase_read_only_user reads-all by pg_read_all_data
+power supabase_replication_admin reads-changes by attribute
 role anon super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
 role authenticated super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
 role authenticator super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -

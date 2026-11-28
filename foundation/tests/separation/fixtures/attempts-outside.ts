@@ -4,7 +4,7 @@
 // in as over TCP is asked through the bench's superuser.
 import type { Client } from "pg";
 import { expect } from "vitest";
-import { connectionString } from "@dxb-foundation/bench";
+import { assertFoundationTarget, connectionString } from "@dxb-foundation/bench";
 import { asLogin } from "../../roles/fixtures/tcp-logins.ts";
 import { asTheSuperuser } from "../../snapshot/fixtures/superuser.ts";
 import { whoIs } from "./attempts-forms.ts";
@@ -20,9 +20,15 @@ export const nameOf = (who: Outside): string => (who.as === undefined ? who.logi
 /** What a login outside is tried with on the bench: its role, and the local password. */
 export const withTheLocalPassword = (user: string): { user: string; password: string } => ({ user, password: decodeURIComponent(new URL(connectionString()).password) });
 
-/** `work` on one session of an outside identity, after the identity control on that session: it is who it must be. */
+/**
+ * `work` on one session of an outside identity, after the bench's guard and the identity control on that session. The
+ * local password is the platform CLI's fixed, public one, so it says nothing of where the session landed: the guard
+ * says, of this session, that it is the foundation's instance — before the role is taken and before anything else is
+ * sent — and then the session is who it must be.
+ */
 export const asOutside = <T>(who: Outside, work: (client: Client) => Promise<T>): Promise<T> =>
   asLogin(withTheLocalPassword(who.login), async (client) => {
+    await assertFoundationTarget(client);
     if (who.as !== undefined) await client.query(`set role "${who.as}"`);
     expect(await whoIs(client)).toBe(`${roleOf(who)} ${who.login}`);
     return work(client);

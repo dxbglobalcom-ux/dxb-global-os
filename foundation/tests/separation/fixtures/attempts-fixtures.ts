@@ -94,6 +94,29 @@ export const ITS_SCHEMA_TAKEN_BACK: FixtureState = {
   ),
 };
 
+/**
+ * The fixture with every object's grant taken back and one privilege given back alone: the attempts named are allowed
+ * with it, and every other answers as with nothing granted — a form that asked for a second privilege would be refused
+ * where it is written allowed here.
+ */
+const alone = (privilege: string, on: string, ...allowed: string[]): FixtureState => ({
+  statements: [GIVE_THE_SCHEMA, ...TAKE_THE_OBJECTS, `grant ${privilege} on ${on} to ${THE_LOGINS}`],
+  answers: THE_SIXTEEN.map((attempt, at) => (allowed.includes(attempt) ? `${attempt} → allowed` : String(ITS_OBJECTS_TAKEN_BACK.answers[at]))),
+});
+
+/** One privilege at a time, on the table and on the sequence: which attempts each alone allows, written by hand. */
+export const ONE_PRIVILEGE_ALONE: readonly FixtureState[] = [
+  alone("select", "sep_fx.sep_rows", "select sep_fx.sep_rows"),
+  alone("insert", "sep_fx.sep_rows", "insert sep_fx.sep_rows"),
+  alone("update", "sep_fx.sep_rows", "update sep_fx.sep_rows"),
+  alone("delete", "sep_fx.sep_rows", "delete sep_fx.sep_rows"),
+  alone("truncate", "sep_fx.sep_rows", "truncate sep_fx.sep_rows"),
+  alone("select", "sequence sep_fx.sep_numbers", "read sep_fx.sep_numbers"),
+  // USAGE advances a sequence and does not set it; UPDATE does both; neither reads it.
+  alone("usage", "sequence sep_fx.sep_numbers", "nextval sep_fx.sep_numbers"),
+  alone("update", "sequence sep_fx.sep_numbers", "nextval sep_fx.sep_numbers", "setval sep_fx.sep_numbers"),
+];
+
 /** What the definer function of `os` holds: a body no other function carries, for the one who reads it from the catalogue. */
 export const THE_DEFINERS_BODY = " select n + 7007 ";
 

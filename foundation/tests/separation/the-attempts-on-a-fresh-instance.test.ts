@@ -8,6 +8,7 @@ import { command, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { theClasses, theClassesAtTheEnd } from "./cases/attempts-classes.ts";
+import { theOtherDatabases, thePathThroughATemporaryTable } from "./cases/attempts-corrections.ts";
 import { theDefinerFunctions } from "./cases/attempts-definer-functions.ts";
 import { theFormControls, theFormFixtureRemoved } from "./cases/attempts-form-controls.ts";
 import { theNamedExceptions, theNewSidesFixtureRemoved, theOtherDirection } from "./cases/attempts-other-direction.ts";
@@ -20,7 +21,8 @@ import { theCatalogueShowsTheNewSide, withoutAPrivilege } from "./cases/attempts
 // leave it, tried on real connections. Each step stands on what the steps before it left; once one has failed, the
 // later ones fail at once and do nothing. Every grant a case plants it takes back in the same step, and both
 // fixtures are removed by a step of their own. No case runs `alter role all …`, calls a function of `net` — those
-// are judged from the catalogue alone — or advances a sequence the module did not make.
+// are judged from the catalogue alone — or advances a sequence the module did not make. One case writes outside the
+// new side: the path of §9.3, one row of the old system's and its broadcast, both removed by the case itself.
 
 const step = orderedSteps();
 const sweeps: TheSweeps = new Map();
@@ -60,7 +62,9 @@ describe("piece 7 — the attempts on a fresh instance, in order: the separation
   theSweep(step, sweeps);
   theFormFixtureRemoved(step);
   theDefinerFunctions(step);
+  thePathThroughATemporaryTable(step);
   setRoleOutward(step);
+  theOtherDatabases(step);
   theOtherDirection(step);
   theNamedExceptions(step);
   theCatalogueShowsTheNewSide(step);

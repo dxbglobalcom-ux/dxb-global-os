@@ -11,12 +11,17 @@ const ROLE = "role os_owner super f inherit f createrole f createdb f login f re
 const MEMBER = "member os_owner has postgres admin f inherit f set t by postgres";
 const BECOMES = "becomes postgres os_owner";
 const OWNER = "owner relation os.planted supabase_admin";
+const DEPENDS = 'depends rule "_RETURN" on public.window on table column os.parts.id';
+const EVENT_TRIGGER = "event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin";
+const PUBLISHES = "publishes supabase_realtime relation os.parts";
 
 /** One line of every kind §4 names, and of each form a kind has. */
 const SAMPLE: readonly string[] = [
   BECOMES,
   "default-acl for os_owner in * on f to os_owner EXECUTE option f",
   "default-acl-none for os_owner in os on T",
+  DEPENDS,
+  EVENT_TRIGGER,
   "grant column public.agents.name to os_reader SELECT option f by postgres stored",
   "grant database postgres to PUBLIC CONNECT option f by postgres stored",
   "grant function net.http_delete(text,jsonb,jsonb,integer,jsonb) to PUBLIC EXECUTE option f by supabase_admin default",
@@ -26,10 +31,14 @@ const SAMPLE: readonly string[] = [
   "owner function os.f(double precision) supabase_admin",
   OWNER,
   "owner schema os_chain postgres",
+  "power dashboard_user reads-changes by attribute",
   "power postgres reads-all by pg_read_all_data",
   "power service_role passes-row-security by attribute",
   "power supabase_admin signals by superuser",
   "power supabase_admin writes-all by superuser",
+  "publishes supabase_realtime all-tables",
+  PUBLISHES,
+  "publishes supabase_realtime schema os",
   ROLE,
 ];
 
@@ -49,6 +58,9 @@ const CHANGED: [string, string, string][] = [
   ["default-acl-none", "default-acl-none for os_owner in os on T", "default-acl-none for os_owner in os on f"],
   ["power", "power postgres reads-all by pg_read_all_data", "power postgres reads-all by superuser"],
   ["becomes", BECOMES, "becomes postgres os_engine"],
+  ["depends", DEPENDS, 'depends rule "_RETURN" on public.window on table os.parts'],
+  ["event-trigger", EVENT_TRIGGER, EVENT_TRIGGER.replace(" enabled O ", " enabled D ")],
+  ["publishes", PUBLISHES, "publishes supabase_realtime relation os.ledger"],
 ];
 
 export function theCheckCases(): void {
@@ -104,6 +116,7 @@ export function theCheckCases(): void {
       ["an unsorted file: two lines out of order", `${FIRST_LINE}\n${ROLE}\n${MEMBER}\n`],
       ["an unsorted file: in order by UTF-16 code units, out of order by UTF-8 bytes", `${FIRST_LINE}\n${UTF16_FIRST}\n${BYTES_FIRST}\n`],
       ["a line of no kind: a snapshot's schema line", textOf([...SAMPLE, "schema os owner os_owner"])],
+      ["a line of no kind: a snapshot's publication line", textOf([...SAMPLE, "publication supabase_realtime has os.parts columns * where -"])],
       ["a line of no kind: a snapshot's role-setting line", textOf([...SAMPLE, "role-setting * in postgres app.settings.jwt_exp=<hidden>"])],
       ["a line of no kind: a kind's word misspelled", textOf([...SAMPLE, "grants schema os to anon USAGE option f by os_owner stored"])],
       ["a line of no kind: a kind's word in capitals", textOf([...SAMPLE, ROLE.replace("role ", "Role ")])],
@@ -126,6 +139,11 @@ export function theCheckCases(): void {
     ];
     it.each(notUtf8)("%s → SEPARATION_REFUSED expected-malformed, exit 2", (_what, bytes) => {
       expect(checked(bytes, WHOLE)).toEqual({ lines: [MALFORMED], code: 2 });
+    });
+
+    it.each([DEPENDS, EVENT_TRIGGER, PUBLISHES])("the judge knows the kinds the audits added (§10.1): the first line and `%s` → SEPARATION_EQUAL lines=2", (line) => {
+      const text = `${FIRST_LINE}\n${line}\n`;
+      expect(checked(text, text)).toEqual({ lines: [equalVerdict(2)], code: 0 });
     });
 
     it("the judge refuses no file in the form: the same two lines by their bytes, the three escapes inside a name, the first line alone", () => {

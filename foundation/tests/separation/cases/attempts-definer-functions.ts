@@ -11,8 +11,9 @@ import { OUTSIDE } from "../fixtures/attempts-classes.ts";
 import { answerTo, rolledBack, whoIs } from "../fixtures/attempts-forms.ts";
 
 // Piece 7's SPEC §6.C.5 (§3 fact 5): the 22 SECURITY DEFINER functions of the old application PUBLIC may execute.
-// Twenty return `trigger`, and the server refuses a direct call of one before its body runs; the other two are
-// called, in a read-only transaction, and answer as measured. The count is the contract's: a 23rd is red.
+// Twenty return `trigger`: a direct call of one answers 0A000 — which closes nothing, since a login binds one to a
+// temporary table of its own and the body runs as its owner (§9.3; attempts-corrections.ts shows that path). The other
+// two are called, in a read-only transaction, and answer as measured. The count is the contract's: a 23rd is red.
 
 const OPEN = " public=true role=true";
 /** The two that are no trigger functions, written by hand as `definersOpenTo` says a function. */
@@ -26,7 +27,7 @@ const trigger = (said: string): boolean => said.includes(" returns trigger ");
 const notATrigger = (open: readonly string[]): string[] => open.filter((said) => !trigger(said));
 
 export function theDefinerFunctions(step: Step): void {
-  step("C.5 the definer functions, each login: 22 are open to it and to PUBLIC, all of public; the twenty that return trigger answer 0A000 to a direct call; fn_org_actor() answers NULL and fn_setting_numeric('no.such.key', 7) answers 7, in a read-only transaction", 2 * LOOK_MS, async () => {
+  step("C.5 the definer functions, each login: 22 are open to it and to PUBLIC, all of public; the twenty that return trigger answer 0A000 to a direct call — the direct call alone, no closing: the next step runs one; fn_org_actor() answers NULL and fn_setting_numeric('no.such.key', 7) answers 7, in a read-only transaction", 2 * LOOK_MS, async () => {
     for (const role of THE_FOUR) {
       const open = await definersOpenTo(role, OUTSIDE);
       expect(open.filter((said) => !said.startsWith("public.") || !said.endsWith(OPEN)), role).toEqual([]);

@@ -15,9 +15,9 @@ import { EVERY_TABLE_PRIVILEGE } from "../fixtures/text-form.ts";
 // Every object a case makes is named `sep_text_…`; none is a chain role's name, and nothing of `net` is touched.
 
 /** One value the installer reads. */
-const asked = (sql: string): Promise<unknown> => onTheInstance((client) => valueOf(client, sql));
+export const asked = (sql: string): Promise<unknown> => onTheInstance((client) => valueOf(client, sql));
 
-type Act = {
+export type Act = {
   /** What must hold before the act, for its lines to be the ones written down. */
   given?: () => Promise<void>;
   /** What is done first and must add no line: the check is still equal after it. */
@@ -27,9 +27,11 @@ type Act = {
   undo: () => Promise<void>;
   /** The whole difference: the lines only the database holds. */
   lines: readonly string[];
+  /** And, where the act changes a line that stood, the lines only the real text holds. */
+  gone?: readonly string[];
 };
 
-function anAct(step: Step, name: string, { given, addingNoLine, act, undo, lines }: Act): void {
+export function anAct(step: Step, name: string, { given, addingNoLine, act, undo, lines, gone }: Act): void {
   step(name, CASE_MS, async () => {
     await given?.();
     try {
@@ -38,7 +40,7 @@ function anAct(step: Step, name: string, { given, addingNoLine, act, undo, lines
         await expectEqual();
       }
       await act();
-      await expectRedBy({ actualOnly: lines });
+      await expectRedBy({ actualOnly: lines, expectedOnly: gone });
     } finally {
       await undo();
     }

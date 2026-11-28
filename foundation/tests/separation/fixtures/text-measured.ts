@@ -97,3 +97,20 @@ export const NET_FUNCTIONS = [
 /** §3 fact 1, counted in `m1.out`: the roles of the cluster and the rows of `pg_auth_members`. */
 export const ROLES = 36;
 export const MEMBERSHIPS = 29;
+
+/** The roles `m1.out` shows with the attribute REPLICATION (its column `repl`): the one superuser, and four more. */
+export const THE_SUPERUSER = "supabase_admin";
+export const HOLD_REPLICATION = ["dashboard_user", "postgres", "supabase_admin", "supabase_etl_admin", "supabase_replication_admin"] as const;
+
+/**
+ * The six event triggers of the bench (`m7g.out`: name, event, function, owner, each enabled `O`), as an
+ * `event-trigger` line spells them — every function stands in the schema `extensions` (`m7g2.out`).
+ */
+export const EVENT_TRIGGERS = [
+  "event-trigger issue_graphql_placeholder on sql_drop enabled O executes extensions.set_graphql_placeholder() owner supabase_admin",
+  "event-trigger issue_pg_cron_access on ddl_command_end enabled O executes extensions.grant_pg_cron_access() owner supabase_admin",
+  "event-trigger issue_pg_graphql_access on ddl_command_end enabled O executes extensions.grant_pg_graphql_access() owner supabase_admin",
+  "event-trigger issue_pg_net_access on ddl_command_end enabled O executes extensions.grant_pg_net_access() owner supabase_admin",
+  "event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin",
+  "event-trigger pgrst_drop_watch on sql_drop enabled O executes extensions.pgrst_drop_watch() owner supabase_admin",
+] as const;

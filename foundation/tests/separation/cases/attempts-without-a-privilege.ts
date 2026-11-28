@@ -15,7 +15,8 @@ import { answersTo } from "../fixtures/attempts-forms.ts";
 import { type Outside, asOutside } from "../fixtures/attempts-outside.ts";
 
 // Piece 7's SPEC §6.C.9 (§3 fact 10): what no privilege separates, each pinned so that a change is seen — the
-// catalogue's visibility, NOTIFY, the chain's advisory lock, signals, a login's own setting.
+// catalogue's visibility, NOTIFY, the chain's advisory lock, signals, a login's own setting — and the setting the
+// platform gives every role, the new logins among them.
 
 const ANON: Outside = { login: "authenticator", as: "anon" };
 const asTheEngine = <T>(work: (engine: Client) => Promise<T>): Promise<T> => asLogin(loginConnectionString("os_engine"), work);
@@ -73,7 +74,14 @@ export function theCatalogueShowsTheNewSide(step: Step): void {
   });
 }
 
+// Only this boolean ever leaves the server: the setting's value is never selected, and so can stand in no message.
+const HOLDS_THE_SIGNING_SETTING = "select current_setting('app.settings.jwt_secret', true) is not null and length(current_setting('app.settings.jwt_secret', true)) > 0";
+
 export function withoutAPrivilege(step: Step): void {
+  step("C.9 OPEN on this bench — stage 5 measures the company's: the platform hands its signing setting to every role, the new logins among them — os_engine's session holds a non-empty app.settings.jwt_secret", LOOK_MS, async () => {
+    expect(await asTheEngine((engine) => valueOf(engine, HOLDS_THE_SIGNING_SETTING))).toBe(true);
+  });
+
   step("C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on dxb_ops_live to anon listening — each from the sender's own backend", LOOK_MS + 2 * DELIVERY_MS, async () => {
     await asTheEngine((engine) =>
       asOutside(ANON, async (anon) => {
