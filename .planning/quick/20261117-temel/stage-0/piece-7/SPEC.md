@@ -272,10 +272,39 @@ real text and its sources line by line: `evidence/t1-*`).
 8. **A breach, said plainly:** while it was being written the sweep called `net.http_get` and `net.http_post` with
    NULL arguments as os logins, 32 times on instances since destroyed. Both are closed to PUBLIC and each call was
    refused with 42501 before it ran (0 mismatches in those sweeps); the queue table was not read afterwards.
+9. **The lock's first verdict was red on one step** (`evidence/verify-at-the-code-commit.log`): the step that
+   makes the new side's fixture made no assertion, and the lock's runner asks every case for one. The lead added
+   the assertion (the installer reads both rows) and made the lock again in a commit that holds nothing else.
 
 ### 6b. What the code settled
 
-Written by the lead when the code hand reports.
+The code hand's settlements, accepted by the lead. The text met the bench on its first reading: `SEPARATION_EQUAL
+lines=384` — the hand-derived real text and the code agree line for line.
+
+1. Roles are read from `pg_roles`, never `pg_authid`: the snapshot's rule, no password column is read.
+2. A database stands in no schema, so it is outside: PUBLIC's and chain roles' items on **every** database of the
+   cluster are lines.
+3. `grant` kinds are the snapshot's holders but `type`, and columns: database, schema, relation, function,
+   language, fdw, server, tablespace, parameter. The last four give no line on the bench and no case holds one.
+4. The left-out schemas are `pg_catalog`, `information_schema`, `pg_toast` by name, for `grant`, `grant column`
+   and `owner` alike. So a privilege on a `pg_catalog` object granted to a chain role is no line here; the
+   snapshot's own rule (every item that names a chain role) holds it.
+5. `owner` lines: relations of kind `r p v m S f` and every routine; no index, no composite type.
+6. "By inheritance" is `pg_has_role(role, predefined, 'USAGE')`: a membership with `inherit f` gives its `member`
+   line and no `power` line — and a `becomes` line when the member is a chain role. One line a (role, power); a
+   superuser is always `by superuser`. The predefined role itself has no line.
+7. `becomes`: every ordered pair with a chain role on either side where `pg_has_role(…, 'SET')` holds.
+8. `default-acl`: a row is a line only when global or in a new-side schema (§4's letter); a chain role's row in a
+   schema outside is the snapshot's.
+9. The judge of the expected file asks only that a line begin with a kind's word, a space and a character; a
+   mis-shaped line of a known kind is not refused — it comes out red as a `- ` line.
+10. Shown by the hand on the bench, held by no case: a column's grant in either direction is a line; a table
+    outside owned by a chain role is an `owner` line with its items; `grant pg_signal_backend to os_engine` gives
+    `member` and `becomes`, and with `inherit true` the `power` line too. Not shown: `default-acl-none`,
+    chain-to-chain `becomes`.
+11. The snapshot's spellers were exported and its statements composed from them (`ROLE_LINE`, `MEMBER_LINE`,
+    `grantsWhere`, `columnGrantsWhere`, `defaultAclsWhere`, `HOLDERS`), each with the snapshot's own predicate
+    passed back unchanged; the locked suites of pieces 3–6 stayed green.
 
 ## 7. The lock **[lead]**
 
