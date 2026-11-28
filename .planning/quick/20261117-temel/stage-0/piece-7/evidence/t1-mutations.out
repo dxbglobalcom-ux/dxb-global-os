@@ -1,0 +1,36 @@
+
+a PUBLIC line of a definer function removed: 3 more red
+   B.3 the real text's grant … to PUBLIC li > 285 of them, none with a grant option — and PUBLIC holds nothing on the new side
+   B.3 the real text's grant … to PUBLIC li > counted by kind and schema as the measurement counted them
+   B.3 the real text's grant … to PUBLIC li > in public: EXECUTE on the 22 definer and the 23 invoker functions of the old application, 
+
+a grant to a chain role outside added: 1 more red
+   A.3 expected/real.separation.txt is cano > no grant to a chain role — outside (A.3), and on the new side such an item is no line (§4)
+
+the snapshot's os_owner role line changed (login t): 1 more red
+   §4 where the snapshot already spells a t > every role and member line of expected/real.snapshot.txt is a line of the real text
+
+two lines swapped: 1 more red
+   A.3 expected/real.separation.txt is cano > the first line, sorted by bytes, no \r, no empty line, no double space, a final newline, e
+
+a becomes line of a chain role added: 1 more red
+   A.3 expected/real.separation.txt is cano > no power and no becomes line whose first role is a chain role; every becomes line ends in 
+
+an owner line of a chain role outside added: 2 more red
+   A.3 expected/real.separation.txt is cano > no owner line of a chain role: every owner line is of a new-side object another role owns
+   §4 where the snapshot already spells a t > its schema, relation and function lines that name an owner who is not the chain's are the 
+
+a power line of a chain role added: 1 more red
+   A.3 expected/real.separation.txt is cano > no power and no becomes line whose first role is a chain role; every becomes line ends in 
+
+a member line of a role with no role line added: 1 more red
+   A.3 expected/real.separation.txt is cano > §3 fact 1: 36 role lines, 29 member lines — and every role a member, power, becomes, owner
+
+a stored PUBLIC grant on a type added: 3 more red
+   A.3 expected/real.separation.txt is cano > the first line, sorted by bytes, no \r, no empty line, no double space, a final newline, e
+   B.3 the real text's grant … to PUBLIC li > 285 of them, none with a grant option — and PUBLIC holds nothing on the new side
+   B.3 the real text's grant … to PUBLIC li > counted by kind and schema as the measurement counted them
+
+the ledger's owner line removed: 2 more red
+   A.2 separation --check refuses its file  > no instance stands while these cases run
+   §4 where the snapshot already spells a t > its schema, relation and function lines that name an owner who is not the chain's are the 

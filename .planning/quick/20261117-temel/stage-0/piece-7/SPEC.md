@@ -49,7 +49,7 @@ chain (2 files).
 
 1. **36 roles** (`m1.out`): the chain's five; `anon`, `authenticated`, `service_role` (no login, taken through
    `authenticator`) and `authenticator`; nine `supabase_…` roles, `dashboard_user`, `pgbouncer`; `postgres`, the
-   installer; fourteen predefined `pg_…` roles. `supabase_admin` is the one superuser. BYPASSRLS: `postgres`,
+   installer; fifteen predefined `pg_…` roles. `supabase_admin` is the one superuser. BYPASSRLS: `postgres`,
    `service_role`, `supabase_admin`, `supabase_etl_admin`, `supabase_read_only_user`. 29 membership rows; no chain
    role is a member of anything; `postgres` is a member of each chain role (`set` only on `os_owner`).
 2. **Who comes in over TCP with the bench's local password** (`m1-login.out`): `authenticator`, `pgbouncer`,
@@ -147,7 +147,7 @@ answers as `snapshot` does (piece 6a's SPEC §5), with its own words:
 |---|---|---|
 | `separation` | the text, nothing else | 0 |
 | `separation --check <file>`, equal | `SEPARATION_EQUAL lines=<n>` | 0 |
-| differing | each differing line, `- ` (the file's only) and `+ ` (the bench's only), in the snapshot's signed order; last line `SEPARATION_RED expected-only=<a> actual-only=<b>` | 1 |
+| differing | each differing line, `- ` (the file's only) and `+ ` (the bench's only), in the snapshot's signed order; last line `SEPARATION_RED expected_only=<a> database_only=<b>` | 1 |
 | a file that is missing, not regular, not canonical, or holds a line of no kind | as `snapshot --check` refuses its file, the offence named | 2 |
 
 The code lives in `foundation/chain/src/separation/`; it reuses the snapshot's spellers and text functions rather
@@ -192,7 +192,7 @@ lead decides which is right (§6a).
 **The classes — one table in the fixtures, checked against `pg_authid` and `pg_namespace`: a role or a schema in
 no class is red, and so is a class entry that does not exist.** Roles: *new* (the five); *old runtime* (`anon`,
 `authenticated`, `service_role`, `authenticator`); *platform* (the nine `supabase_…`, `dashboard_user`,
-`pgbouncer`); *installer* (`postgres`); *predefined* (the fourteen). Schemas: *new* (`os`, `os_chain`); *old*
+`pgbouncer`); *installer* (`postgres`); *predefined* (the fifteen). Schemas: *new* (`os`, `os_chain`); *old*
 (`public`, `pgboss`, `dxb_internal`, `supabase_migrations`); *platform* (the eleven of §3 fact 3); *system*.
 
 **When a denial counts [lead].** The four logins hold nothing but their connection, so "a permitted operation
@@ -211,7 +211,9 @@ a denial is SQLSTATE 42501 and nothing else, each attempt in its own savepoint �
    mismatch**. Where the catalogue permits, only forms that touch no row and advance nothing are tried (428C9: no
    identity column is named), and no permitted function is called.
 3. **PLAN.md's sentence, as a case of its own:** no table, view or sequence of an *old* schema answers anything
-   but 42501 to any of the four logins, for any operation.
+   but 42501 to any of the four logins, for any operation — but a write to a view that takes a write from no one,
+   which the rewriter refuses with 55000 before a privilege is looked at (§6a.2) — and the catalogue says the login
+   holds no privilege on any table, column or sequence there.
 4. **What is permitted is exactly what PUBLIC holds:** every (login, object, privilege) the catalogue permits
    outside is an item granted to PUBLIC, and lies in `public` or `net`.
 5. **The definer functions:** the twenty that return `trigger` answer 0A000 to a direct call; `fn_org_actor()`
@@ -234,9 +236,46 @@ a denial is SQLSTATE 42501 and nothing else, each attempt in its own savepoint �
    installer's reset it is equal; `anon` reads the fixture table's column names and the definer function's body
    from the catalogue.
 
-### 6a. What the tests pinned beyond §6 · 6b. What the code settled
+### 6a. What the tests pinned beyond §6
 
-Written by the lead when each hand reports.
+The two hands' readings, accepted by the lead (their reports in full: the session's record; T1's derivation of the
+real text and its sources line by line: `evidence/t1-*`).
+
+1. **A pure export under the command:** `separationCheckOf(expected: Uint8Array, actual: string): { stdout, exit }`
+   — what `separation --check` prints and exits with. Usage line `usage: cli.ts separation [--check <file>]`;
+   refusals `SEPARATION_REFUSED no-expected` (absent, a directory, unreadable) and `SEPARATION_REFUSED
+   expected-malformed` (not canonical, or a line of no kind); the red verdict in the house's own spelling,
+   `SEPARATION_RED expected_only=<a> database_only=<b>` (the lead's correction of §5's first wording);
+   `SEPARATION_EQUAL lines=<n>` counts the first line too. `SEPARATION_REFUSED target-<reason>` is held by no case.
+2. **The bench corrected §6.C.3:** 30 of the 34 views of `public` take no write from anyone, and such a write
+   answers 55000 with the privilege held and without it — 90 attempts a login. The measurement before the contract
+   (`m6`) had written to the first ten relations of a schema only. The sweep now meets every one: 504 objects in 13
+   schemas, 1,115 operations predicted, 936 tried, 837 refused with 42501, 90 answered 55000, 9 allowed (the two
+   `net` tables and their sequence's read), 179 left untried and named, 0 mismatches — the same for the four logins.
+3. **Fifteen predefined roles**, not fourteen (§3 fact 1 corrected; the total of 36 stood).
+4. **The text's spellings:** a superuser has four `power` lines, each `by superuser`; BYPASSRLS is `by attribute`;
+   otherwise `by <the predefined role>`. `owner` kinds are `schema`, `relation` (a sequence too) and `function`.
+   PUBLIC's items under a NULL ACL are lines marked `default`. The installer's own global default-privilege row is
+   a line. The superuser has one `becomes` line for each chain role.
+5. **The real text's sources:** that each of the 285 items exists is this piece's measurement; the grantor and
+   `stored`/`default` of 249 of them come from piece 6's inventory of another instance of the same recipe
+   (2026-11-23), which agrees item for item (285, none only in one); the bench judges them when the code reads.
+6. **The attempts' forms**, one per operation, each asking one privilege and naming no identity column (`select
+   from X limit 0`, `insert into X select where false`, `update X set <first column> = default where false`, …);
+   an answer is the whole `<SQLSTATE> <message>`, the schema's refusal before the object's; one savepoint an
+   attempt, the sweep in one transaction rolled back. Left untried where permitted, and named: truncate, `nextval`,
+   `setval`, every function. **No function of `net` is called, refused or not** — a case holds that.
+7. The twenty trigger functions are called directly, in a read-only transaction: the server refuses before it runs
+   one (0A000). `set session authorization` is tried beside `set role`, both ways. A NOTIFY is awaited as the
+   driver's event with a random payload and a deadline that fails. Every role outside with LOGIN must be one the
+   attempts account for: a new platform login is red.
+8. **A breach, said plainly:** while it was being written the sweep called `net.http_get` and `net.http_post` with
+   NULL arguments as os logins, 32 times on instances since destroyed. Both are closed to PUBLIC and each call was
+   refused with 42501 before it ran (0 mismatches in those sweeps); the queue table was not read afterwards.
+
+### 6b. What the code settled
+
+Written by the lead when the code hand reports.
 
 ## 7. The lock **[lead]**
 

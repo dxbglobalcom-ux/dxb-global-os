@@ -1,0 +1,24 @@
+m3-true.tsv: 285 cells without types for os_engine, each caused by PUBLIC; the other four logins hold the same 285 — OK
+PUBLIC's items outside: 285 lines written; where piece 7's own ACL and the piece-6 inventory both hold the object they agree — OK
+piece-6 inventory, read whole: 285 PUBLIC items outside (database, language, schema, relation, function)
+  only in the inventory: 0
+  only in piece 7's measurement: 0
+piece-6 inventory: PUBLIC or chain-role items on a column outside the catalogue's schemas, a tablespace, an fdw, a server, a parameter: 0
+committed snapshot: its 2 PUBLIC lines of the database are among the lines written — OK
+lines written: 384 with the first — role 36, member 29, grant 295, owner 2, default-acl 3, default-acl-none 0, power 12, becomes 6; of the grants 285 to PUBLIC
+lines by source:
+  36	m1.out roles
+  29	m1.out auth_members
+  2	m7f.out (NULL ACL: default) · grantor = the database's owner, NOT in this bench's evidence — BENCH-FACTS.md §2 says `_supabase (owner postgres)` of the old bench, 2026-11-22
+  4	m7f.out datacl
+  249	piece-6 inventory (grantor, stored|default) · m3-true.tsv (the item exists)
+  10	lead-u1.out acl (NULL ACL, its owner)
+  20	lead-u1.out acl
+  10	real.snapshot.txt (a new-side object, a grantee that is not the chain's)
+  1	real.snapshot.txt relation line
+  1	real.snapshot.txt schema line
+  3	m4.out pg_default_acl
+  4	m1.out roles (super)
+  4	m1.out predefined (USAGE = the inherit chain)
+  4	m1.out roles (bypassrls)
+  6	m5cat.out (SET)
