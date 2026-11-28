@@ -149,7 +149,7 @@ the stage that gives it its ground (a reading of B64's plan against PLAN §6; ne
 | 5. Work from outside | the intake (N.5), the sorting through the model door, a routine reply through the outward path, the Reception screen drawn for him first, the Customers view | 2, with its screen | B05's Gmail send |
 | 6. What reaches him and his word | the rule table, relay and override, A9 at the outward door; a client's later message to the open job's desk | 2–3 | signing, payment and sending are B05's own; N.10's links are read at stage 4 |
 | 7. Lines, machine, money and context | lines, the clock's catch-up, capacity per lane, stop and cancel (stage 2); budgets, money records, context measurement and handover (stage 3) | 3 | B51 move 2, C59 |
-| 8. The one dream | memory's door; the V2 memory (board §2d — it has no row) | 3 | then C39 |
+| 8. The one dream | memory's door; the V2 memory (board §2d — B87) | 3 | then C39 |
 | 9. Hermes | the server — money out, his | after the key | B09, B11 |
 
 The stages do not force the steps out of their order: all eight can be delivered 1 → 8 from stage 3 on, one at a

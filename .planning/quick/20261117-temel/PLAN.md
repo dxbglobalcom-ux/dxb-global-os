@@ -601,11 +601,13 @@ at three points and nowhere else. (1) **At a job's birth memory is read once:** 
 and the company are written on the desk as the client's card, so every seat receives them in its slice and no seat
 runs its own recall. (2) **While the job runs, seats work from the desk;** memory is opened one entry at a time when
 a seat needs it. (3) **At the job's close what lasts is proposed into memory** — what was learned of the client into
-memory, a lesson of the craft into the book's notes — accepted by its owner the existing way; the desk goes to the
-archive. The assembler is the one place that decides what enters a context, with a budget for each source: the
+memory, a lesson of the craft into the book's notes; the desk goes to the archive. Who accepts (the lead's rule,
+2026-11-28): what a job learned of a client is proposed by the job's master and accepted by Hamza, as a department's
+is; what touches the holding as a whole or his rules comes to the CEO; nothing is accepted by the seat that proposed
+it. The assembler is the one place that decides what enters a context, with a budget for each source: the
 book's short part, the slice, a few matched memory entries; nothing is poured in whole. Memory keeps the same rule as
 the desk — written whole, read in slices, each entry knowing its company and client. How well memory recalls is not
-this job's: it is measured when the V2 memory is built, by its list of business questions (today the company holds 5
+this job's: it is measured when the V2 memory (B87) is built, by its list of business questions (today the company holds 5
 memory rows).
 
 **Not measured, and said so.** The slice's budget, the length limit of a result and the handover threshold are
@@ -750,8 +752,8 @@ Each stage ends with something that runs.
   clients; a client's mail arrives at one; the right master is given the job; three designs are produced (a stubbed
   model first, then live); the CEO picks; the merged version is checked and delivered once. Built for it, each at its
   thinnest: principals and door authority, the holding's shape, the birth door, jobs, parts, artifacts, desk, runs,
-  events, the engine and a seat runner with its identity and the gates that may not be skipped, the model door, the
-  request–decision–outbox path with a test handler. Tried inside that one job: a lease passing to a successor while the
+  events, the engine and a seat runner with its identity and the gates that may not be skipped, the model door,
+  memory's door, the request–decision–outbox path with a test handler. Tried inside that one job: a lease passing to a successor while the
   first worker returns late; two events committing in reverse order; a crash after the outward act; the same mail
   twice; a wrong-company client; a seat asking for another client's desk and memory; a service login writing a table
   directly; a decision from someone who is not the CEO, with a real sign-in; a desk grown very large, from which a new
@@ -764,8 +766,8 @@ Each stage ends with something that runs.
   executor's retry and park; the router and attempts; capacity per lane; stop and cancel; patterns, value tiers and
   checks as parts; the clock's catch-up; the views' verdicts.
 - **Stage 3 — the seams:** the tool door's full set, the hook's gates, the assembler with book and desk read, context
-  measurement and handover with §3's measurement, memory's door, conversations and Hamza's turns as runs, money
-  records.
+  measurement and handover with §3's measurement, memory's door to its full contract, conversations and Hamza's turns
+  as runs, money records.
 - **Stage 4 — the ports:** HR and revenue jobs, the voice seams, the tool gateway.
 - **Stage 5 — the move and the key turn.**
   - Every record family gets its line: moved, kept as a read-only archive, or left with its reason — tasks, runs,
@@ -796,6 +798,13 @@ beside it in one database; the old battery keeps running on the old bench, which
 The scan of the board's open rows is checked at the source (`stage-0/scan/WEIGHED.md`, 2026-11-22): of 66 findings,
 twelve are needs this plan did not carry. Eleven entered it as sentences marked **[0b]** under the sections that own
 them — the lead's additions under stage 0's own text above, not yet seen by him; the twelfth, the halal screen's reach (§2 H), had his yes the same night. No finding changes a decision of §1 or §10.
+
+**Registered adaptation — the lead's, 2026-11-28.** Two of stage 1's trials — a seat asking for another client's desk
+and memory; a second job for the same client starting with what the first one learned — need memory's door, which the
+order above built at stage 3 only. Stage 1 builds memory's door at its thinnest — the read at a job's birth into the
+client's card, the proposal at the close, the company-and-client boundary — as it builds every other part thin;
+stage 3 brings it to its full contract (redaction, quarantine, the note file produced from the row, the measured
+recall).
 
 **Added by §2 M and N:**
 
@@ -906,6 +915,6 @@ B22's synthesis and his yes to the re-ordered board; the synthesis is written an
 
 ## 11. Not in this job
 
-Hamza's hands (B64, B41), the V2 memory, the voice line's speed (B12), the studios' records (B43, B84), revenue cycles
+Hamza's hands (B64, B41), the V2 memory (B87), the voice line's speed (B12), the studios' records (B43, B84), revenue cycles
 (B83), Hermes (B09–B11), the backup's repair (B72), the dashboard (B32, B81), the rival synthesis (B22). B69 stays its
 own row. Each stands on what this job builds.

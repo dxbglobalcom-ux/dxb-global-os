@@ -1,7 +1,7 @@
 # MEMORY_ARCHITECTURE — DXB GLOBAL AI-NATIVE HOLDING OS
 
 > Dalga 4 · Yazar: Fable 5 bizzat · Üst: [[SYSTEM_ARCHITECTURE]] · Kardeşler: [[DATA_MODEL]] (memory_index/embeddings), [[HOLDING_LIBRARY_SPEC]] (envanter köprüsü), [[HOLDING_OS_PRODUCT_SPEC]] §4 alan 15-16 (devir buraya)
-> Zemin: Phase 6 canlı kod — `packages/memory-router` (06-02 spike verdict: kompozisyon CONFIRMED 20/20). Bu spec mevcut motoru HOLDING katmanına bağlar; motoru yeniden tasarlamaz.
+> Zemin: CEO'nun 2026-08-01 hükmü (tahta §2d, "V2 memory") <!-- CEO-OK: v2-memory-brain-2026-08-01 -->: tek hafıza, üç yetenek, biz yazarız; Graphify şirketin hafızasından çıkar. Yapımı tahta satırı B87 alındığında tasarlanır <!-- CEO-OK: memory-records-corrected-and-a-row-opened-2026-11-28 -->; bu spec o tasarımı yapmaz. Phase 6 kodu `packages/memory-router`, 06-02 spike'ında o günkü kompozisyonla 20/20 ölçüldü.
 
 ## 1. Amaç
 
@@ -9,17 +9,17 @@ Holdingin kalıcı hafızasının tek haritası: hangi bilgi türü nerede yaşa
 
 ## 2. Gereksinimler
 
-- G1. Kompozisyon KİLİTLİ (kod: `KIND_STORE`, write-policy.ts): `fact→pgvector · relation→graphify · artifact→obsidian · procedure→notebook`. Router tahminle store SEÇMEZ; kind verilir, eşleme sabittir.
+- G1. TEK hafıza, üç yetenek, bizim yazdığımız (hüküm 2026-08-01, tahta §2d): (1) hatırlanan her şeyi düz, okunur dosya olarak tutar; (2) ŞİRKETİN canlı haritasını çizer; (3) canlı kalır, anlam ve bağlantı üzerinden soruları yanıtlar. Üç ayrı sistem değildir; Graphify şirketin hafızasında yer almaz. Yapımı B87 alındığında tasarlanır. Yazım kapısında router tahminle yer SEÇMEZ; kind verilir, eşleme sabittir (`KIND_STORE`, write-policy.ts).
 - G2. Yazım politikalıdır: her kayıt sınıflandırılır, redaksiyondan geçer (`redact.ts` — secret sızıntısı store'a inmez), indekslenir.
 - G3. Her memory kaydı drill-down'a açıktır: CEO Memory sayfası → kayıt → kaynağı (hangi ajan, hangi koşu, hangi görev).
 - G4. Madde 4: yeni erişim bürokrasisi yok; mevcut MCP profil sınırları erişimi belirler.
 
-## 3. Mimari (4-store kompozisyon — KALIR)
+## 3. Mimari (tek hafıza, üç yetenek — yapımı B87'de tasarlanır)
 
 | Store | Kind | Fiziksel yer | İçerik |
 |-------|------|--------------|--------|
 | pgvector | `fact` | `memory_index` + `memory_embeddings` (PG15, KALIR) | atomik olgular, semantik arama |
-| graphify | `relation` | `memory-store/relation/*.md` + graph çıktısı | varlıklar-arası ilişki bilgisi |
+| — (Graphify şirketin hafızasından çıktı; yeri B87'de tasarlanır) | `relation` | `memory-store/relation/*.md` | varlıklar-arası ilişki bilgisi |
 | obsidian | `artifact` | `memory-store/artifact/*.md` (repo vault) | üretilmiş iş çıktıları, notlar, wiki-link'li |
 | notebook | `procedure` | `memory-store/procedure/*.md` (open-notebook hattı) | nasıl-yapılır, SOP-öncesi prosedür bilgisi |
 
@@ -34,7 +34,7 @@ Erişim yolu: ajan → dxb-mcp `memory` grubu (8 MCP grubundan biri, KALIR) → 
 ## 5. Component yapısı / 6. Backend yapısı
 
 - `packages/memory-router` KALIR: `write-policy.ts` (sınıflandır+redakte+yaz), `classify-read.ts` (oku), `KIND_STORE` sabiti.
-- YENİ (küçük): router'a `scope` parametresi — `holding` (varsayılan, herkes okur) | `dept:<id>` (departman-içi). Fiziksel karşılık: `memory_index.scope text NOT NULL DEFAULT 'holding'` (kayıtlı ek, DATA_MODEL'e işlenir); dosya-store'larda ön-ek dizin (`memory-store/<kind>/dept-<id>/...`). Gateway, ajanın profilindeki departmanla `dept:` scope'unu eşler — profil dışı scope okuması boş döner (hata değil; bilgi sızıntısı sinyali vermez).
+- Sınır (B85 planı §2 I ve §3, 2026-11-22): her kayıt şirketini ve varsa müşterisini taşır; kapı bu sınırı uygular. Departmanın dolabı zanaatin yeridir (kitaplar, kontrol listeleri, dersler); hafızanın sınırı değildir.
 - Retrieval bütçesi: okuma yanıtı kompakt (başlık+özet+kaynak ref); tam gövde ayrı çağrı — token disiplini (CLAUDE.md hükmü) motor seviyesinde.
 
 ## 7. Frontend yapısı
@@ -62,12 +62,12 @@ Kayıtlı ekler: `memory_index.run_id uuid` + `memory_index.scope text DEFAULT '
 ## 13. Yetkilendirme
 
 - Yazım: yalnız memory-router üzerinden (ajan profillerinde store'lara doğrudan yazım yolu yok; dosya-store dizinleri MCP dosya araçlarının profil kapsamı dışında).
-- Okuma: `holding` scope herkese, `dept:` scope profil eşleşmesine; CEO tümünü görür.
-- Editing and archiving: the CEO through the control seam; HR processes only propose (an employee's archive yields a clean-up proposal for its scope, never a deletion). The one dream (A1) only proposes too; an accepted proposal is written through the router like any write (B64 decision 18). <!-- CEO-OK: b64-decision18-one-dream-holding-wide-2026-10-14 --> Who accepts a dream proposal: one on a department's own memory (`dept:<id>`) is accepted by Hamza; one on holding-wide memory (`holding`) or touching his rules comes to him through the same control seam (B64 v2, decision 3) <!-- CEO-OK: b64-v2-plan-and-six-decisions-his-yes-2026-10-26 --> <!-- CEO-OK: b64-v2-heads-and-dept-budgets-go-owner-by-job-2026-10-26 -->.
+- Okuma: kapı kaydın şirket ve müşteri sınırını uygular (§5); CEO tümünü görür.
+- Editing and archiving: the CEO through the control seam; HR processes only propose (an employee's archive yields a clean-up proposal for its scope, never a deletion). The one dream (A1) only proposes too; an accepted proposal is written through the router like any write (B64 decision 18). <!-- CEO-OK: b64-decision18-one-dream-holding-wide-2026-10-14 --> Who accepts a dream proposal: one on a department's own memory (`dept:<id>`) is accepted by Hamza; one on holding-wide memory (`holding`) or touching his rules comes to him through the same control seam (B64 v2, decision 3) <!-- CEO-OK: b64-v2-plan-and-six-decisions-his-yes-2026-10-26 --> <!-- CEO-OK: b64-v2-heads-and-dept-budgets-go-owner-by-job-2026-10-26 -->. Who accepts a fact about a client (the lead's rule, 2026-11-28): what a job learned of a client is proposed by the job's master and accepted by Hamza, as a department's is; what touches the holding as a whole or his rules comes to the CEO; nothing is accepted by the seat that proposed it.
 
 ## 14. Logging / 15. Audit
 
-Her yazım `memory_index` satırı = kendi kaydı (append; düzeltme yeni sürüm). CEO düzenleme/arşiv aksiyonları audit_log'a. Okumalar loglanmaz (hacim + değeri düşük) — bilinçli karar; istisna: boş-dönen `dept:` scope okumaları System Health sayacına (yanlış profil sinyali).
+Her yazım `memory_index` satırı = kendi kaydı (append; düzeltme yeni sürüm). CEO düzenleme/arşiv aksiyonları audit_log'a. Okumalar loglanmaz (hacim + değeri düşük) — bilinçli karar; istisna: şirket ve müşteri sınırının geri çevirdiği okumalar System Health sayacına (yanlış sınır sinyali).
 
 ## 16. Security
 
@@ -81,8 +81,8 @@ Her yazım `memory_index` satırı = kendi kaydı (append; düzeltme yeni sürü
 
 ## 20. Test planı / 21. Acceptance criteria
 
-- Mevcut testler KALIR (memory-router birim + 06-02 spike senaryoları); yeni: scope izolasyon testi (dept-A ajanı dept-B kaydını okuyamaz — boş döner), run_id köprü testi (yazım → memory_index.run_id → agent_runs join).
-- Kabul: 4 store'un dördü de canlı adaptörle yanıt verir; CEO Memory sayfası 4 kart + drill-down; redaksiyon testi (canary secret yazımı → store'da maskeli).
+- Mevcut testler KALIR (memory-router birim + 06-02 spike senaryoları); yeni: sınır testi (bir müşterinin işindeki koltuk başka müşterinin kaydını okuyamaz), run_id köprü testi (yazım → memory_index.run_id → agent_runs join).
+- Kabul: hafızanın yapımı, onun onayladığı gerçek iş soruları listesinin tamamı yanıtlandığında biter (hüküm 2026-08-01; B87); CEO Memory sayfası kartlar + drill-down; redaksiyon testi (canary secret yazımı → store'da maskeli).
 
 ## 22. Migration planı / 23. Rollback planı
 
@@ -104,8 +104,8 @@ psql "$DB" -c "SELECT count(*) FROM library_items WHERE kind='memory_source';"  
 
 ## Registered adaptations (B64, 2026-10-14 — CEO-visible; no silent deviation)
 
-Design: `.planning/quick/20261012-b64-is-akisi/is-akisi.html` (decisions 15 and 18). The composition, the redaction gate
-and `KIND_STORE` are untouched (⛔ above); both items ride the router as it stands.
+Design: `.planning/quick/20261012-b64-is-akisi/is-akisi.html` (decisions 15 and 18). The redaction gate
+is untouched; both items are written through memory's write door.
 
 - **A1 The one dream (decision 18)** <!-- CEO-OK: b64-decision18-one-dream-holding-wide-2026-10-14 --> <!-- OPEN: B64 -->
   — his words: *"Bu rüya olayı aşırı önemli"*.
@@ -131,7 +131,9 @@ and `KIND_STORE` are untouched (⛔ above); both items ride the router as it sta
   — brain and memory stay in the holding: one brain, never two. Hermes keeps its working memory on the holding's
   server as part of the holding's memory: registered as a `memory_source` in the library bridge (§4), written through
   this router and its redaction gate (§16). The holding's memory is the source; an accepted dream change is written into
-  both (A1.3). Schema at build.
+  both (A1.3). Until Hermes stands, an accepted change is written into the holding's memory alone, and Hermes's copy is
+  made when Hermes is built (written 2026-11-28; the dream is stage 3, Hermes after the key — `reorder/ORDER.md` §2b).
+  Schema at build.
 - **A3 Hamza's conversation summary, and what a handover needs from memory (B64 v2)** <!-- CEO-OK: b64-v2-plan-and-six-decisions-his-yes-2026-10-26 --> <!-- OPEN: B64 -->
   — the day's conversation runs in one append-only session and its compaction summary keeps every decision he gave
   (written to miss nothing first, to be short second), the next day starting from the previous day's (AGENT_ORCHESTRATION A29 (11), steps from A29 (6)); the summary serves
@@ -140,8 +142,8 @@ and `KIND_STORE` are untouched (⛔ above); both items ride the router as it sta
 
 ## Opus-devralma notu
 
-Motor canlı ve test-korumalı; Opus'un işi yalnız köprü ekleri (2 kolon + 4 seed satırı + control_memory_* fn'leri) — kompozisyonu, redaksiyonu, KIND_STORE'u DEĞİŞTİRMEZ (⛔ kompozisyon değişikliği = en güçlü model + CEO onayı; 06-02 spike kanıtı geçersizleşir).
+Hafızanın yapımı tahta satırı B87'dir (temelin 3. aşaması; temelin hafıza kapısı üzerine): tek hafıza, üç yetenek, biz yazarız; Graphify şirketin hafızasında yer almaz. Tasarımı satır alındığında yapılır. Redaksiyon geçidi (§16) yazım kapısında tek geçit olarak kalır.
 
 ## Done definition (bu spec)
 
-27 başlık ✓ · 4-store kompozisyon (kod-kanıtlı, kilitli) ✓ · scope + run_id köprüleri (kayıtlı ekler) ✓ · CEO görünürlük/kontrol yüzeyi ✓ · redaksiyon güvenlik geçidi ✓ · doğrulama komutları ✓ · Opus-devralma + ⛔ ✓ · the one dream and Hermes's memory inside the holding registered (A1, A2 — B64, not built)
+27 başlık ✓ · tek hafıza, üç yetenek (hüküm 2026-08-01; yapımı B87 — kurulmadı) · scope + run_id köprüleri (kayıtlı ekler) ✓ · CEO görünürlük/kontrol yüzeyi ✓ · redaksiyon güvenlik geçidi ✓ · doğrulama komutları ✓ · Opus-devralma ✓ · the one dream and Hermes's memory inside the holding registered (A1, A2 — B64, not built)
