@@ -178,6 +178,40 @@ with it. Every case and step carries an assertion (`--expect.requireAssertions`)
    `depends` lines — the constraint on the referenced index and on the referenced column — and no line for the
    two internal triggers.
 
+### 5a. What the tests pinned beyond §5
+
+The two hands' own readings, read and accepted by the lead. 435 cases in piece 6's lock (8 new), 170 in piece 7's
+(11 new).
+
+1. **T1.** A file a case writes after the fixture chain is `9007-…` (a 0007 after a ledgered 9006 would be
+   `before-applied`). In the outside suite the real chain is built in two steps — `--root <0001, 0002>`
+   (`applied=2 standing=2`; a root of `schema/` alone counts no other pass), then `chain up` (`applied=1
+   standing=3`) — so that the wrong role's failure is tried on the state before the file; `applied=3 standing=3`
+   is pinned in the snapshot's B.1. "No other routine's ACL differs" reads every routine outside the new side,
+   `pg_catalog` included, stored-or-default and item for item. The wrong role's case holds the message's first
+   words and `public.fn_task_awaiting_approval_bridge()`, not all 22 names.
+2. **T2.** The matrix changes in exactly 462 cells: the 22, lost by PUBLIC, by the chain's five (`os_owner`
+   too) and by the 15 predefined roles; the 16 of the old system keep every cell. The 96 definer routines
+   outside are pinned by schema (net 2, pgbouncer 1, public 90, supabase_functions 1, vault 2). The planted
+   cell is `anon` × `public.resolve_setting(text, uuid)`, false before and after. T2.5 and T2.6 stand in a
+   module of their own with its own instance; its real-chain step matches any count, so that its red is the
+   matrix's. The path's statements run outside a transaction — an open path really writes — after a control
+   that binds an invoker trigger function (`public.fn_chat_touch_session()`, allowed). The other databases'
+   control is `public.fn_risk_rank(text)`. No line of any kind in the real text names one of the 22.
+3. **T2.6 draws one number from the identity of `public.hook_violations`** — against piece 7 §6's "advances no
+   sequence it did not make", said in the module's header: the old trigger cannot be seen firing without a row.
+4. **T2.8:** `depends table constraint sep_text_refers_fk on os.sep_text_refers on index public.agents_pkey` and
+   `… on table column public.agents.id`; the key is added by the bench's superuser (the owner of `os` holds no
+   REFERENCES on the old table; the installer's own refusal was not tried).
+5. **Red, as it was seen.** The ordered steps of a module stop at the first red, so "the rest green" cannot be
+   shown inside one run without the file: each hand saw its changed cases red one by one in a run of its own
+   with the stop taken out, then put back. T2.6, T2.7 and T2.8 are not red by the file's absence — they guard
+   against a wrong file, not a missing one; the pure text cases were seen red against the old texts.
+6. **Left as it is:** the comments inside the renamed fixture files still say the old numbers (`9003-inside.sql`
+   "0001 and 0002 stand before it", …) — a changed byte would change their hashes in four expected texts. Piece
+   7's SPEC §6a.2 says the sweep's counts in prose (936 statements, 837 refused); they moved by the 22 and no
+   case pins the totals.
+
 ## 6. The lock and the order of commits **[lead]**
 
 1. One lock commit: T1's and T2's tests and expected texts, with piece 6's lock made again over its three
@@ -187,6 +221,23 @@ with it. Every case and step carries an assertion (`--expect.requireAssertions`)
 3. `pnpm foundation:verify --all --rev HEAD` — every lock, since the real chain every suite builds on has grown.
 4. The real chain's upgrade (6b §7, 6c §7), by the lead's hand: an instance built at `from.txt`, `chain up`,
    then `snapshot --check`, `outside --check` and `separation --check` on the three real texts.
+
+### 6a. What the lead ran at the file's commit (`4a745c77`)
+
+- `pnpm -s foundation:typecheck` 0; `verify --all --rev HEAD`: `LOCK_GREEN` for pieces 1-7 (piece 6: 435 cases,
+  piece 7: 170), `LOCKS_RED pieces=7 red=0 owed=5` — the five owed are the pieces not built yet
+  (`evidence/verify-at-the-code-commit.log`).
+- **The real chain's upgrade** from `from.txt` (`evidence/real-upgrade-and-shapes.out`): the chain at `from`
+  leaves the outside text at its first line; `chain up` applies the third file alone; `SNAPSHOT_EQUAL lines=60`,
+  `ROWS_KEPT`, `OUTSIDE_EQUAL lines=353`, `SEPARATION_EQUAL lines=373`.
+- **Shapes the bench does not hold**, planted on an instance at the first two files (the same output): a definer
+  *procedure* with a quoted name, a quoted INOUT argument and a VARIADIC one, in a schema with a space in its
+  name; a function overloaded twice, one form open with an argument of a type of `public`, the other restricted
+  to `authenticated`; a definer function owned by the bench's superuser. With the last standing the file fails —
+  `PUBLIC may still execute a SECURITY DEFINER routine outside the new side: public.sep7b_not_ours()`, that one
+  alone — and nothing it did stays (25 open before and after). With it dropped: both open forms closed and
+  handed to the old roles, the restricted form still `authenticated`'s alone, the procedure still callable as
+  `authenticated`. **No locked case holds these shapes yet** — taken with the audit's corrections (§9).
 
 ## 7. Done when
 
