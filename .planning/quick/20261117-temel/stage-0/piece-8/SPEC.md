@@ -181,6 +181,50 @@ Red without the files for the right reason: the chain is three files, `os.livene
 BUILD.md's 7b note ("the fixture's expected texts change by the ledger's positions alone") was true of a file
 that makes nothing in `os`; this one makes a table, so item 3.
 
+### 5a. What the tests pinned beyond §5 (read and accepted by the lead) — and where the contract was silent
+
+**T1** (`foundation/tests/liveness`, 19 cases — 16 of them red without the files; a Fable 5.2 hand at high):
+
+1. The set-up's `chain up` said exactly `CHAIN_GREEN applied=4 standing=4 functions=1 reference=0`.
+2. A beat leaves `readiness` alone (§4), as a case of its own: the owner says `full`, the engine beats, it is `full`.
+3. The executor's first beat is made inside a transaction opened before the first reading of the clock, and its
+   time is later than that transaction's `now()` — §4's `clock_timestamp()`.
+4. "As it stood" includes the transaction that wrote the row (`xmin`): a row rewritten to the same values is red.
+5. The refusals' own words: `42501 permission denied to set role "X"` · `… to set session authorization "X"` ·
+   `… for table liveness` (the three) · `… for schema os` (the reader, and both `create`s) · `23514 … violates
+   check constraint "liveness_<column>_check"` · `23505 … "liveness_login_key"`.
+6. T1.4's temporary table is shown to be where a bare name is looked for: the door's own statement said without
+   the schema does write it.
+7. T1.6: `os_reader`, `anon`, `authenticated` and `service_role` are refused **at the schema** — an attempt cannot
+   show their missing EXECUTE, `has_function_privilege` does (true for the three callers, false for the other
+   six names, PUBLIC first seen to answer true on `pg_catalog.clock_timestamp()`). **The installer is refused at
+   the function**: it holds USAGE on `os` though the schema's ACL does not name it — where from is not measured
+   (§8.7).
+8. The cases are not steps of one another (unlike the roles and separation suites): each runs once the set-up
+   stood, so without the files each is red by itself and says why. The price: a case that fails may leave a row
+   that turns a later one red too.
+9. The hand bent the door three ways on a throwaway instance and saw the cases go red: writing another's row;
+   keeping a failure; `now()`, readiness emptied, no refusal, EXECUTE to PUBLIC and SELECT to a login together.
+   Not bent: a door that names the table without its schema, one that reads `current_user`.
+10. Not tried: `set_config('role' | 'session_authorization', …)` (measured by the helper, fact 1).
+
+**T2** (26 files of the four directories; an Opus 5.5 hand at xhigh). `real.snapshot.txt` was written by hand and
+is byte-equal to the lead's measured text. The fixture texts gain the table's 27 lines, one USAGE line
+(`os_executor` — 9003 already grants the other two), the ledger's line 4 and its moved positions. The definer
+routines of the database are 97, the door among them, none named by a crossing grant line.
+
+- **E1 — a fixture chain run on top of an instance the real chain built** (snapshot B.6, outside B.3) finds the
+  door an orphan, as it must: `OFFENCE orphan liveness_beat()` / `CHAIN_RED manifest offences=1 applied=2`. Those
+  two steps now drop the door first, as the owner, and see it gone (`dropTheRealChainsDoor`). Accepted **[lead]**:
+  the order is the suites' own economy, no path of the chain; the refusal is piece 4's rule working.
+- **E2 — snapshot B.5 changed its meaning.** With `os` handed to another owner, `chain up` used to answer
+  `CHAIN_GREEN` — a gap the case pinned. Now the functions pass cannot replace `os_owner`'s function and the run
+  is red: `FAILED functions/liveness_beat.sql must be owner of function liveness_beat` / `CHAIN_RED
+  functions-failed applied=0`. Accepted **[lead]**: louder than before; the chain still does not say whose `os`
+  it found.
+- Seen red only as part of a module that stops at its first red step, not one by one: B.5, the drop in B.6, the
+  97, the third file's door, `C6_TEXT`, `CLEAN_B_ROWS`. Their hand-written values held at the first green run.
+
 ## 6. The lock and the order of commits **[lead]**
 
 1. One lock commit: T1's tests with `foundation/locks/piece-8.json` (`pnpm foundation:lock piece-8
@@ -220,6 +264,8 @@ green once more; after it, from the new one with `ROWS_KEPT`. Both outputs go to
 5. **Row security is off** on a table nobody but the owner reaches; the first grant to a reading role decides it.
 6. The owner, and the installer acting as the owner, read and write the table: set-up authority, which serves
    nothing at runtime on the new side (piece 7).
+7. **The installer holds USAGE on `os` without being named in its ACL** (T1.6, §5a.7) — not measured where from
+   (a predefined role of the platform is the lead's guess). It is refused the door. For the stage's audit.
 
 ## 9. Done when
 
