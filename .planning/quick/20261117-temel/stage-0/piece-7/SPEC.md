@@ -143,6 +143,9 @@ line like any other.
 A table made in `os` with no grant outside adds no line — unless it is built on something outside: a column of a
 type of `public` (`vector`) is a `depends` line (measured by the code hand, §10.4).
 
+**Added by piece 7b (its SPEC §9.1 C3):** `definer <function|procedure> <identity> owner <role>` — one line for each
+SECURITY DEFINER routine a `grant` line of this text names. None stands in the real text.
+
 ## 5. The command and the library
 
 `separationOf(target: Target): Promise<string>`, exported from the chain's index beside `snapshotOf`. The command

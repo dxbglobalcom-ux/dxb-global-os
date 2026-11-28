@@ -1,6 +1,6 @@
-== HEAD 4a745c77ff2e23cd423cd8abc6f4f6d950949cc1; from 46115fd119f23b07baef3d462e448c0cdba76f0e
+== HEAD 2e5007ffab15e5a1a117818c0a2822a2241ec537; from 46115fd119f23b07baef3d462e448c0cdba76f0e
 chainAt {"commit":"46115fd119f23b07baef3d462e448c0cdba76f0e","files":4}
-== instance fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=53.5
+== instance fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=51.7
 inventory lines=48386
 == chain up --root <from>
 CHAIN_GREEN applied=2 standing=2 functions=0 reference=0
@@ -17,32 +17,31 @@ OUTSIDE_EQUAL lines=353
 == separation --check real
 SEPARATION_EQUAL lines=373
 
-#### the shapes — a second fresh instance: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=55.2
+#### the shapes — a second fresh instance: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=52.7
 == chain up --root <the first two>
 CHAIN_GREEN applied=2 standing=2
 planted as the installer: exit=0
 planted as the superuser (its owner): exit=0
 -- before
-ERROR:  operator is not unique: text || "char"
-LINE 1: select p.oid::regprocedure || ' ' || p.prokind || ' ' || coa...
-                                          ^
-HINT:  Could not choose a best candidate operator. You might need to add explicit type casts.
+"Sep 7b"."odd proc"(integer,text[]) p {postgres=X/postgres,=X/postgres}
+"Sep 7b"."two forms"(text) f {postgres=X/postgres,authenticated=X/postgres}
+"Sep 7b"."two forms"(vector) f {postgres=X/postgres,=X/postgres}
+sep7b_not_ours() f {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
 == the file, with a routine the installer does not own standing open (expected: it fails, naming that one alone, and nothing changed)
-psql:/home/dxb/DxB Global OS/db/schema/0003-old-definer-functions-closed.sql:47: ERROR:  PUBLIC may still execute a SECURITY DEFINER routine outside the new side: public.sep7b_not_ours()
-CONTEXT:  PL/pgSQL function inline_code_block line 36 at RAISE
+psql:/home/dxb/DxB Global OS/db/schema/0003-old-definer-functions-closed.sql:49: ERROR:  PUBLIC may still execute a SECURITY DEFINER routine outside the new side: public.sep7b_not_ours()
+CONTEXT:  PL/pgSQL function inline_code_block line 37 at RAISE
 -- after the failure
-ERROR:  operator is not unique: text || "char"
-LINE 1: select p.oid::regprocedure || ' ' || p.prokind || ' ' || coa...
-                                          ^
-HINT:  Could not choose a best candidate operator. You might need to add explicit type casts.
+"Sep 7b"."odd proc"(integer,text[]) p {postgres=X/postgres,=X/postgres}
+"Sep 7b"."two forms"(text) f {postgres=X/postgres,authenticated=X/postgres}
+"Sep 7b"."two forms"(vector) f {postgres=X/postgres,=X/postgres}
+sep7b_not_ours() f {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
 open definer routines now: 25
 == that routine dropped; chain up (the real chain)
 CHAIN_GREEN applied=1 standing=3 functions=0 reference=0
 -- after the file
-ERROR:  operator is not unique: text || "char"
-LINE 1: select p.oid::regprocedure || ' ' || p.prokind || ' ' || coa...
-                                          ^
-HINT:  Could not choose a best candidate operator. You might need to add explicit type casts.
+"Sep 7b"."odd proc"(integer,text[]) p {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,authenticator=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,service_role=X/postgres,supabase_admin=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_realtime_admin=X/postgres,supabase_replication_admin=X/postgres,supabase_storage_admin=X/postgres}
+"Sep 7b"."two forms"(text) f {postgres=X/postgres,authenticated=X/postgres}
+"Sep 7b"."two forms"(vector) f {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,authenticator=X/postgres,dashboard_user=X/postgres,pgbouncer=X/postgres,service_role=X/postgres,supabase_admin=X/postgres,supabase_auth_admin=X/postgres,supabase_etl_admin=X/postgres,supabase_functions_admin=X/postgres,supabase_privileged_role=X/postgres,supabase_read_only_user=X/postgres,supabase_realtime_admin=X/postgres,supabase_replication_admin=X/postgres,supabase_storage_admin=X/postgres}
 -- who may execute: PUBLIC, os_engine, anon, authenticated, service_role, pg_monitor
 "Sep 7b"."odd proc"(integer,text[]) public=false os_engine=false anon=true authenticated=true service_role=true pg_monitor=false
 "Sep 7b"."two forms"(vector) public=false os_engine=false anon=true authenticated=true service_role=true pg_monitor=false

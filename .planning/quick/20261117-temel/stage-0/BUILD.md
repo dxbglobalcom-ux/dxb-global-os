@@ -441,8 +441,50 @@ whether an `in`/`out` line of piece 6c's outside text and the upgrade's proof (`
 rules say (piece 6c's SPEC §7: the locked case that holds the real outside text empty changes in a lock commit, with
 a case that reads each accepted line's final state). *Shown:* piece 7's case of the path through a temporary table
 turns from "written" to "refused"; the 22 `grant function … to PUBLIC` lines leave the real separation text and the
-by-name lines enter the snapshot; a foreign key across the line gets its case (piece 7's SPEC §10.3 item 2). Not in
+by-name lines enter the real outside text; a foreign key across the line gets its case (piece 7's SPEC §10.3 item 2). Not in
 7b: `net` (the installer cannot close it — stage 5, the platform's superuser), the signing setting, the old views.
+
+*7b done 2026-11-28 (`piece-7b/SPEC.md`, its audits `SOL.md` and `fable-audit.md` and evidence beside it). **Measured
+before the contract, and what the cut above did not know: the opening is this bench's alone.** Read with SELECT
+only, the company's database and the old bench give PUBLIC no definer routine (0 of 96) — the old system's one-way
+window closed them there, and the foundation's bench carries the old chain without it. The file is still the
+chain's: the new system's separation does not rest on a script of the system it replaces. What stands:
+**`db/schema/0003-old-definer-functions-closed.sql`** — EXECUTE on every SECURITY DEFINER routine outside the new
+side that PUBLIC may execute is handed by name to every role that holds it at that moment, measured per routine (the
+old window's own rule, and the mistake it made on 2026-08-24 kept out by a matrix of every role against every
+definer routine before and after), a predefined role and a role of the chain excepted, and taken from PUBLIC; what
+the installer cannot close fails the file by name and leaves nothing behind. On the bench: the 22 closed and handed
+to the 16 roles the company holds for the same functions; `os_engine` makes its temporary table and is refused the
+trigger (42501); the old triggers fire and the old roles call as before; a second run changes nothing. **The
+texts:** the real separation text is 373 lines (the 22 gone); the real outside text is the file's 352 lines, each
+accepted with a case that reads the function's stored ACL itself — piece 6c's "the real chain changes nothing
+outside `os`" ends here, on purpose; the real snapshot gains the file's ledger line. **Also in this piece:** the
+fixture chains' own files moved to 9003-9006, so the real chain grows without meeting them (only the ledger's
+positions move); the separation text gained a line, `definer <function|procedure> <identity> owner <role>`, for
+each definer routine one of its grant lines names — an invoker function PUBLIC may execute, altered to SECURITY
+DEFINER later, was no line (Fable's finding, seen on the bench). The audit: GPT-6.2 Astra's run ended on the Codex
+usage limit; after the account's included reset the same brief went to GPT-6.2 Sol at xhigh (2 blocking for stage
+5, 4 to fix) and to Fable 5.2 in its walled box (none blocking, 6 to fix) — neither found a way the file leaves a
+routine open or changes a call of the old system; the corrections taken tests-first (SPEC §9.1: the file on
+shapes the bench does not hold, fourteen wrong files each caught by a named step, a function and a procedure of
+one name — for which the file itself was corrected in place, `on procedure` or `on function` by kind), the rest
+named with reasons (§9.3). 443 cases in piece 6's lock, 178 in piece 7's. **For every later piece that adds a
+file to the real chain:** it writes the file first — the real snapshot's ledger line carries its hash — keeps it
+out of the tree while the tests are seen red, and commits it after the lock commit; the fixture's expected texts
+change by the ledger's positions alone. **For the pieces that use them (9 the broadcast, 10 the clock, 11 the
+queue):** on the company PUBLIC holds no EXECUTE on the 21 advisory-lock functions nor on `pg_notify()`, no
+TEMPORARY on the database and USAGE on `public` alone — what a new login needs of these the chain grants it by
+name, and it is tried on this bench with PUBLIC's taken away first. **For stage 5** (SPEC §9.4, each measured on
+the company on 2026-11-28 and measured again there, never assumed): the file's own selection is run before the
+chain's first file (`piece-7b/evidence/stage-5-premeasure.sql`; 0 rows today) — if it is not 0 the chain is not
+started; the old window is not installed or re-sealed with its present SQL once the chain's roles stand (it would
+name the four logins and `dxb_gateway` in the old schemas' default privileges); afterwards EXECUTE on every old
+routine is read for the four logins and `dxb_gateway`, direct, inherited and through SET ROLE; "PUBLIC holds
+EXECUTE on no definer function of the old schemas" and "PUBLIC's USAGE on `net` taken back" (piece 7's list) are
+already true there. Costs: one lead session, contract to records (Fable's own week 17 % → about 23 %; the lead's
+context to about 52 %); a measuring helper on Opus 5.5 at high (123k tokens); on Fable 5.2 at high four test hands
+and one code hand, about 1.3M tokens; Sol 0.19M, about 12 minutes; a Sonnet for the Codex reset; two `verify
+--all`, about 20 minutes each.*
 
 **8 — the liveness table (N.1), thin.** `os.liveness`: a stable identity, its kind from the vocabulary, when it was
 last observed (empty until it is), what was observed, the failure's text, readiness. Reference rows for the three

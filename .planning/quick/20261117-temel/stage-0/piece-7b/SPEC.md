@@ -90,11 +90,15 @@ Raw outputs: `evidence/` (the helper's `m1…m9`, on two fresh instances; the le
 because the real snapshot's ledger line carries its hash:
 **sha256 `32b32b875a217131066cbcab125a5e8f87bb1767d71ce5a31c66cb29763e6ce7`**. While the tests are written it
 stands outside the repository; it is committed after the lock commit, byte for byte.
+**After the audits** (§9.1) it says `on procedure` or `on function` by the routine's kind where it said `on
+routine`: sha256 `1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce`, committed `2e5007ff`. It
+stands in no database that is kept, so it was corrected in place and `from.txt` did not move (6b §7 forbids
+editing a file the chain at `from.txt` holds; this one it does not hold).
 
 - **Which routines:** `prosecdef`, in a schema that is not the system's (`pg_…`, `information_schema`) and not the
   new side's — `os`, `os_chain`, a schema `os_owner` owns: the snapshot's own `coveredBy` — and whose effective
-  ACL (stored, or the owner's default when NULL) gives PUBLIC EXECUTE. Functions, procedures and aggregates alike
-  (`grant … on routine`).
+  ACL (stored, or the owner's default when NULL) gives PUBLIC EXECUTE. Functions and procedures alike, each
+  spelled as its own kind.
 - **To whom:** each role that holds EXECUTE on that routine at that moment (`has_function_privilege`), unless its
   name begins `pg_` or `os_`. Then EXECUTE is taken from PUBLIC. Where PUBLIC held it every role held it, so the
   measured set is every such role — and it is still measured, per routine: the rule stays exact on a database
@@ -346,3 +350,40 @@ Measured on the company's database on 2026-11-28, SELECT only (`evidence/company
    company's own separation text and snapshot.
 5. On the company `postgres` has no global default row for functions and `public.actor_effective_role()` does
    not stand — the effects of the b64 files are absent: an old function made there is born open to PUBLIC.
+
+### 9.5 What the corrections' cases pinned, and what the code settled
+
+Read and accepted by the lead. 443 cases in piece 6's lock, 178 in piece 7's.
+
+1. **C1 changes 28 routines and no other:** the 22, four planted shapes and the pair of one name, each keeping
+   its oid; on that instance each is handed to 17 roles, the quoted role among them. The stored ACL keeps the
+   other role's item with its grant option; the restricted form of the overloaded name, the invoker function,
+   the function in `os_chain` and the one in a schema `os_owner` owns are untouched. `os` itself cannot hold a
+   planted routine — the chain's functions pass would name it an orphan. The installer's `search_path` is set by
+   `alter role postgres set search_path` (never the ALL form).
+2. **Fourteen wrong files, each caught by a named step** (the table in `cases/the-third-file-on-shapes.ts`; each
+   was run once by a probe that is not kept): reading `public` alone, `on function` for a procedure, skipping
+   procedures, `%s` for `%I`, reading only a NULL ACL, handing to `pg_…`/`os_…`, handing back where PUBLIC did
+   not hold, rewriting an ACL instead of granting, touching an invoker function, dropping `os_chain` or the
+   `os_owner` clause from the new side, a name without its schema, a last check that skips what it does not
+   own or reads only the owner's item to PUBLIC — and, since the correction, `on routine`.
+3. **C2:** with a definer function the bench's superuser owns, or PUBLIC's item granted by a role holding a
+   grant option, `chain up` answers `FAILED 0003-old-definer-functions-closed.sql PUBLIC may still execute a
+   SECURITY DEFINER routine outside the new side: <that one>` and `CHAIN_RED file-failed applied=0`; the ledger
+   holds the first two files, no ACL moved.
+4. **A function and a procedure of one name** — `f(integer)` beside a procedure `f(integer, OUT integer)`
+   cannot stand (the server refuses it); `f(integer, integer)` beside it can, and the file as first committed
+   failed there by the server's words (`routine name … is not unique`). Corrected (§4): both are closed.
+5. **C3, the code** (`separation/grants.ts`, `text.ts`; `snapshot/grants.ts` lends its FROM and WHERE as
+   `itemsWhere`, the snapshot's twenty statements byte for byte what they were): a `definer` line is asked of
+   the grant lines' own rows with the one predicate that makes a grant line (`isAGrantLine`), once a routine.
+   A routine named only by an `owner` line gets none. The judge refuses a bare `definer`; a mis-shaped one is
+   a difference, like its neighbours (piece 7 §6b.9). On the bench the flip of `public.fn_risk_rank(text)` was
+   `SEPARATION_EQUAL` before the code — the audit's finding, seen.
+6. **C4:** the row's id is 7007007007007, shown unused first; the identity's `last_value` and `is_called` are
+   the same before and after.
+7. `text-real.ts` passed the repository's size limit: its B.3 block moved word for word into
+   `text-real-public-outside.ts`, `grantsOf` into the fixture both read. **[lead]** — the one change to tests
+   made by the lead's hand: no case, name or expectation changed (91 pure cases before and after).
+8. Every lock at the corrections' commit, and the upgrade and the shapes run again:
+   `evidence/verify-at-the-corrections-commit.log`, `evidence/real-upgrade-and-shapes.out`.

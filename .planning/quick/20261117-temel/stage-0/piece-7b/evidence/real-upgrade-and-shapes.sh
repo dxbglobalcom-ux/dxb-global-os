@@ -38,7 +38,7 @@ revoke execute on function "Sep 7b"."two forms"(text) from public;
 grant execute on function "Sep 7b"."two forms"(text) to authenticated;
 SQL
 echo "planted as the installer: exit=$?"
-Q="select p.oid::regprocedure || ' ' || p.prokind || ' ' || coalesce(p.proacl::text, 'NULL') from pg_proc p where p.pronamespace = '\"Sep 7b\"'::regnamespace or p.proname = 'sep7b_not_ours' order by 1"
+Q="select p.oid::regprocedure::text || ' ' || p.prokind::text || ' ' || coalesce(p.proacl::text, 'NULL') from pg_proc p where p.pronamespace = '\"Sep 7b\"'::regnamespace or p.proname = 'sep7b_not_ours' order by 1"
 psql "$A" -v ON_ERROR_STOP=1 -q -c "create function public.sep7b_not_ours() returns integer language sql security definer as 'select 3'"; echo "planted as the superuser (its owner): exit=$?"
 echo "-- before"; psql "$B" -At -c "$Q"
 echo "== the file, with a routine the installer does not own standing open (expected: it fails, naming that one alone, and nothing changed)"
