@@ -1,0 +1,2 @@
+Ignoring 16 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/dxb/work"].hasTrustDialogAccepted: true in /home/dxb/.claude.json.
+Warning: this sign-in ends between 2026-11-30 and 2026-12-03 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.

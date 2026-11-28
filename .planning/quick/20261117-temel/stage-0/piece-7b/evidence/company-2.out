@@ -1,0 +1,31 @@
+engine | dxb_gateway | 213
+definer routines in pg_catalog and information_schema | 0 | PUBLIC may execute | 0
+pg_catalog: PUBLIC may execute | lo_create(oid) | f
+pg_catalog: PUBLIC may execute | lo_import(text) | f
+pg_catalog: PUBLIC may execute | lo_import(text,oid) | f
+pg_catalog: PUBLIC may execute | pg_terminate_backend(integer,bigint) | f
+pg_catalog: PUBLIC may execute | pg_cancel_backend(integer) | f
+pg_catalog: PUBLIC may execute | pg_advisory_lock(bigint) | f
+pg_catalog: PUBLIC may execute | pg_advisory_lock_shared(bigint) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_lock(bigint) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_lock_shared(bigint) | f
+pg_catalog: PUBLIC may execute | pg_advisory_unlock(bigint) | f
+pg_catalog: PUBLIC may execute | pg_advisory_unlock_shared(bigint) | f
+pg_catalog: PUBLIC may execute | pg_advisory_lock(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_advisory_lock_shared(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_lock(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_lock_shared(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_advisory_unlock(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_advisory_unlock_shared(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_advisory_unlock_all() | f
+pg_catalog: PUBLIC may execute | pg_notify(text,text) | f
+pg_catalog: PUBLIC may execute | pg_advisory_xact_lock(bigint) | f
+pg_catalog: PUBLIC may execute | pg_advisory_xact_lock_shared(bigint) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_xact_lock(bigint) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_xact_lock_shared(bigint) | f
+pg_catalog: PUBLIC may execute | pg_advisory_xact_lock(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_advisory_xact_lock_shared(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_xact_lock(integer,integer) | f
+pg_catalog: PUBLIC may execute | pg_try_advisory_xact_lock_shared(integer,integer) | f
+pg_catalog functions PUBLIC may not execute | 109
+schemas PUBLIC may use | information_schema,pg_catalog,public

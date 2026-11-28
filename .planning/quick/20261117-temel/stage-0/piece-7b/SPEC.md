@@ -273,3 +273,76 @@ beside it) is weighed and its corrections taken tests-first; BUILD.md carries th
    The company's old chain lacks the b64 files (§3 fact 8): an old function made there after this file is born
    open and is seen by the company's separation text only. The old window's re-seal names every existing role in
    two default-privilege rows (BUILD.md §1) — read before the chain's roles are made there.
+
+## 9. The blind audit
+
+**Who audited, said plainly.** GPT-6.2 Astra's run ended on the Codex usage limit with no finding
+(`ASTRA-quota.raw`, on the disk); after the account's included reset the same brief went to **GPT-6.2 Sol** at
+xhigh (`SOL.md`): the bench does what was asked, no locked case of an earlier piece weakened; **2 blocking for
+stage 5, 4 to fix now**. **Fable 5.2** in its walled box, from the same brief (`fable-audit.md`): **no blocking
+finding, 6 to fix now**. Neither found a way the file leaves a routine open or changes a call of the old system
+on the bench.
+
+### 9.1 Taken — tests first, then the code
+
+| # | Finding | Correction |
+|---|---|---|
+| Fable B2 · Sol B1 | The file's generality rests on 22 plain functions of `public` with a NULL ACL: a file that read `public` alone, skipped a procedure, misquoted a name, read only NULL ACLs, or whose last check saw only the owner's item would stay green. | **C1 — a module of its own on an instance at the first two files** (`foundation/tests/outside`): planted by the test, then the file — a schema with a quoted name; a definer procedure with a quoted name, a quoted INOUT and a VARIADIC argument; a procedure with an OUT argument alone; one name with an open form (an argument of a type of `public`) and a form restricted to `authenticated`; an open function whose ACL is stored and carries another role's item with its grant option; a role whose name needs quotes; an open *invoker* function and an open definer function in a schema `os_owner` owns (both untouched); the installer's `search_path` set against it. Read before and after by the test's own query — oid, owner, each item with grantor and grant option. |
+| Sol A1 · Sol §4 | What the installer cannot close: a routine another role owns, and PUBLIC's item granted by a role that holds a grant option. | **C2**, same module: with either standing, `chain up` answers `CHAIN_RED file-failed` naming that routine alone; the ledger holds two rows and no ACL moved — the routines it could have closed among them; with it gone, `CHAIN_GREEN`. |
+| Fable B3 | "The separation text is the standing guard" (§8.2) did not hold for one road: an invoker function PUBLIC may execute, altered to SECURITY DEFINER later, adds no line — a `grant function` line does not say how the routine runs. | **C3 — a line of the separation text [lead]:** `definer <function\|procedure> <identity> owner <role>`, one for each SECURITY DEFINER routine that a `grant` line of the text names. None stands today (373 lines, unchanged). Cases: `alter function public.fn_risk_rank(text) security definer` → `SEPARATION_RED` by exactly that line, back → equal; a definer function of `os` granted to a role outside → its line; a definer routine no `grant` line names → none. Then the code (`foundation/chain/src/separation`). |
+| Sol B3 | T2.6 draws a number from the old system's `hook_violations` identity. | **C4:** the row is given an id of the test's own (`overriding system value`); the sequence's state is read before and after and is the same. §5a.3 goes. |
+| Fable's unverified | A function and a procedure of one name. | Planted in C1; what the server answers is pinned — closed, or the file failing by name. |
+
+### 9.2 Taken — the records
+
+- **Stage 5 (Sol A1, A2; Fable B4)** — §8.8 is rewritten below as §9.4: the measurement comes *before the
+  chain's first file* (a failure of 0003 leaves 0001 and 0002 committed); the old window is not re-sealed with
+  its present SQL once the chain's roles stand; `dxb_gateway`; what the old window closes that the new logins
+  will need.
+- **Sol B2:** the company's comparison is redone on the 22 exact signatures (`evidence/company-22.*`); "the b64
+  files are not applied" becomes "their effects are absent" — the gateway cannot read the old ledger.
+- **Fable B5:** BUILD.md's "the by-name lines enter the snapshot" was wrong — they are the outside text's; the
+  Done note says so. **Fable B6:** the helper's `m3`-`m7` ran the candidate (`0003-candidate.sql`, no last
+  check; its hash is in `m4c-snapshot.diff`); the final file's own runs are `lead-final-*`,
+  `real-upgrade-and-shapes.*` and the locked cases. **Sol B4:** the shapes run's broken ACL query is corrected
+  and run again.
+- **§8.3, as Sol asks:** a role made later holds no *item* of its own on the 22; it may still call one as a
+  superuser or through a membership in a role that does.
+
+### 9.3 Not taken, with reasons
+
+- **Sol A1 and A2 as blocking for this piece.** Both are true of stage 5 and neither is a defect of the file: it
+  fails by name where it cannot keep its sentence, by design, and the old window's re-seal is the old system's
+  installer (BUILD.md §1 already keeps it off this bench and carries it). They are conditions of the move,
+  written in §9.4 and into BUILD.md's stage-5 list; the default privilege of an old schema that names a chain
+  role is a line of the snapshot (piece 7 §10.2), which is checked beside the separation text.
+- **The PostgREST half of T2.6 (Sol, unverified):** no HTTP call is made; the piece says what the SQL roles
+  hold. The first screen's stage tries the API.
+- **`anon` still walks piece 7's path by direct SQL (Fable C1), holds 36 definer functions on the company
+  (C2):** the old system's own, older than this work — B73's subject.
+- **An old role named `os_…` would be handed nothing (Sol §3):** none stands on the bench or the company; piece
+  6c already carries "a role named `os_…` that stood before the chain is read as the chain's" to stage 5.
+
+### 9.4 For stage 5 — replaces §8.8
+
+Measured on the company's database on 2026-11-28, SELECT only (`evidence/company.out`, `company-2.out`,
+`company-22.out`), and **measured again there before the chain's first file, never assumed**:
+
+1. **The file's own selection, with who may close each routine** (`evidence/stage-5-premeasure.sql`): today 0
+   rows, and no definer routine in `pg_catalog` or `information_schema`. If it is not 0 the chain is not
+   started: 0003 would fail after 0001 and 0002 are committed, or — where the installer may close it — hand the
+   routine to `dxb_gateway` by name, which the old window never does.
+2. **PUBLIC there holds less than on this bench, and the new logins will hold exactly that:** no TEMPORARY on
+   the database, USAGE on `public` alone (not `net`, `pgboss`, `auth`, `realtime`), and no EXECUTE on 109
+   functions of `pg_catalog` — **all 21 advisory-lock functions and `pg_notify()` among them**. Whatever the
+   new system's logins need of these is granted to them by name by the chain, and tried on this bench with
+   PUBLIC's taken away first — a matter for the pieces that use them (the clock, the broadcast, the queue).
+3. **The old window is not installed or re-sealed with its present SQL after the chain's roles stand:** it
+   names every existing role but `anon` and its own windows in the default privileges of `postgres` and
+   `supabase_admin` for `public` and `pgboss` — the four logins and `dxb_gateway` among them (its window list
+   knows `dxb_reader` only) — and makes a new `dxb_reader`. An old routine made afterwards would be born theirs.
+4. **After the move:** for the four logins and `dxb_gateway`, EXECUTE held directly, by inheritance and through
+   SET ROLE on every routine outside the new side; the default-privilege rows of the old schemas; the
+   company's own separation text and snapshot.
+5. On the company `postgres` has no global default row for functions and `public.actor_effective_role()` does
+   not stand — the effects of the b64 files are absent: an old function made there is born open to PUBLIC.
