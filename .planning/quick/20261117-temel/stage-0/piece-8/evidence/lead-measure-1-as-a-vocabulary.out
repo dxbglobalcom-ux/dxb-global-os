@@ -1,0 +1,184 @@
+
+=== up
+INSTANCE_UP sysid=7713347031906738215 db=127.0.0.1:54522 seconds=52.4
+inventory lines 48386
+
+=== chain up
+CHAIN_GREEN applied=4 standing=4 functions=1 reference=1
+exit 0
+[chain] functions: 1 files
+[chain] reference …
+[chain] reference: 1 files
+
+=== logins
+LOGINS_SET logins=4 sysid=7713347031906738215
+
+=== rows at first
+[installer] set role os_owner
+    OK (SET )
+[installer] select xmin::text, id, kind, login, observed_at, observed, failure, readiness, observed_at <= pg_catalog.clock_timestamp() and observed_at > pg_catalog.clock_timestamp() - interval '10 minutes' as recent from os.liveness order by id
+    OK [{"xmin":"2427","id":"engine","kind":"process","login":"os_engine","observed_at":null,"observed":null,"failure":null,"readiness":null,"recent":null},{"xmin":"2427","id":"executor","kind":"process","login":"os_executor","observed_at":null,"observed":null,"failure":null,"readiness":null,"recent":null},{"xmin":"2427","id":"intake","kind":"process","login":"os_intake","observed_at":null,"observed":null,"failure":null,"readiness":null,"recent":null}]
+
+=== executor beats
+[os_executor] select os.liveness_beat()
+    OK [{"liveness_beat":""}]
+[installer] set role os_owner
+    OK (SET )
+[installer] select xmin::text, id, kind, login, observed_at, observed, failure, readiness, observed_at <= pg_catalog.clock_timestamp() and observed_at > pg_catalog.clock_timestamp() - interval '10 minutes' as recent from os.liveness order by id
+    OK [{"xmin":"2427","id":"engine","kind":"process","login":"os_engine","observed_at":null,"observed":null,"failure":null,"readiness":null,"recent":null},{"xmin":"2433","id":"executor","kind":"process","login":"os_executor","observed_at":"2026-11-28T22:06:47.740Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2427","id":"intake","kind":"process","login":"os_intake","observed_at":null,"observed":null,"failure":null,"readiness":null,"recent":null}]
+
+=== engine and intake beat
+[os_engine] select os.liveness_beat()
+    OK [{"liveness_beat":""}]
+[os_intake] select os.liveness_beat()
+    OK [{"liveness_beat":""}]
+[installer] set role os_owner
+    OK (SET )
+[installer] select xmin::text, id, kind, login, observed_at, observed, failure, readiness, observed_at <= pg_catalog.clock_timestamp() and observed_at > pg_catalog.clock_timestamp() - interval '10 minutes' as recent from os.liveness order by id
+    OK [{"xmin":"2434","id":"engine","kind":"process","login":"os_engine","observed_at":"2026-11-28T22:06:47.888Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2433","id":"executor","kind":"process","login":"os_executor","observed_at":"2026-11-28T22:06:47.740Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2435","id":"intake","kind":"process","login":"os_intake","observed_at":"2026-11-28T22:06:47.968Z","observed":"answers","failure":null,"readiness":null,"recent":true}]
+
+=== reader beats
+[os_reader] select os.liveness_beat()
+    ERROR 42501 permission denied for schema os
+
+=== direct as os_engine
+[os_engine] select * from os.liveness
+    ERROR 42501 permission denied for table liveness
+[os_engine] insert into os.liveness (id, kind, login) values ('x', 'process', 'os_reader')
+    ERROR 42501 permission denied for table liveness
+[os_engine] update os.liveness set observed_at = now(), observed = 'answers'
+    ERROR 42501 permission denied for table liveness
+[os_engine] delete from os.liveness
+    ERROR 42501 permission denied for table liveness
+[os_engine] truncate os.liveness
+    ERROR 42501 permission denied for table liveness
+[os_engine] select os.liveness_beat('engine')
+    ERROR 42883 function os.liveness_beat(unknown) does not exist
+[os_engine] set role os_owner
+    ERROR 42501 permission denied to set role "os_owner"
+[os_engine] create temp table liveness (id text, login text, observed_at timestamptz, observed text, failure text)
+    OK (CREATE )
+[os_engine] insert into liveness (id, login) values ('trap', session_user)
+    OK (INSERT 1)
+[os_engine] set search_path = pg_temp
+    OK (SET )
+[os_engine] select os.liveness_beat()
+    OK [{"liveness_beat":""}]
+[os_engine] select * from liveness
+    OK [{"id":"trap","login":"os_engine","observed_at":null,"observed":null,"failure":null}]
+
+=== direct as os_reader
+[os_reader] select * from os.liveness
+    ERROR 42501 permission denied for schema os
+[os_reader] insert into os.liveness (id, kind, login) values ('x', 'process', 'os_reader')
+    ERROR 42501 permission denied for schema os
+[os_reader] update os.liveness set observed_at = now(), observed = 'answers'
+    ERROR 42501 permission denied for schema os
+[os_reader] delete from os.liveness
+    ERROR 42501 permission denied for schema os
+[os_reader] truncate os.liveness
+    ERROR 42501 permission denied for schema os
+[os_reader] select os.liveness_beat('engine')
+    ERROR 42501 permission denied for schema os
+[os_reader] set role os_owner
+    ERROR 42501 permission denied to set role "os_owner"
+[os_reader] create temp table liveness (id text, login text, observed_at timestamptz, observed text, failure text)
+    OK (CREATE )
+[os_reader] insert into liveness (id, login) values ('trap', session_user)
+    OK (INSERT 1)
+[os_reader] set search_path = pg_temp
+    OK (SET )
+[os_reader] select os.liveness_beat()
+    ERROR 42501 permission denied for schema os
+[os_reader] select * from liveness
+    OK [{"id":"trap","login":"os_reader","observed_at":null,"observed":null,"failure":null}]
+
+=== rows after the attempts
+[installer] set role os_owner
+    OK (SET )
+[installer] select xmin::text, id, kind, login, observed_at, observed, failure, readiness, observed_at <= pg_catalog.clock_timestamp() and observed_at > pg_catalog.clock_timestamp() - interval '10 minutes' as recent from os.liveness order by id
+    OK [{"xmin":"2438","id":"engine","kind":"process","login":"os_engine","observed_at":"2026-11-28T22:06:48.192Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2433","id":"executor","kind":"process","login":"os_executor","observed_at":"2026-11-28T22:06:47.740Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2435","id":"intake","kind":"process","login":"os_intake","observed_at":"2026-11-28T22:06:47.968Z","observed":"answers","failure":null,"readiness":null,"recent":true}]
+
+=== chain up again
+CHAIN_GREEN applied=0 standing=4 functions=1 reference=1
+[installer] set role os_owner
+    OK (SET )
+[installer] select xmin::text, id, kind, login, observed_at, observed, failure, readiness, observed_at <= pg_catalog.clock_timestamp() and observed_at > pg_catalog.clock_timestamp() - interval '10 minutes' as recent from os.liveness order by id
+    OK [{"xmin":"2438","id":"engine","kind":"process","login":"os_engine","observed_at":"2026-11-28T22:06:48.192Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2433","id":"executor","kind":"process","login":"os_executor","observed_at":"2026-11-28T22:06:47.740Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2435","id":"intake","kind":"process","login":"os_intake","observed_at":"2026-11-28T22:06:47.968Z","observed":"answers","failure":null,"readiness":null,"recent":true}]
+
+=== owner removes intake and plants a stray
+[installer] set role os_owner
+    OK (SET )
+[installer] delete from os.liveness where id = 'intake'
+    OK (DELETE 1)
+[installer] insert into os.liveness (id, kind) values ('stray', 'lane')
+    OK (INSERT 1)
+[os_intake] select os.liveness_beat()
+    ERROR P0002 liveness_beat: the login os_intake has no row in os.liveness
+[installer] set role os_owner
+    OK (SET )
+[installer] select xmin::text, id, kind, login, observed_at, observed, failure, readiness, observed_at <= pg_catalog.clock_timestamp() and observed_at > pg_catalog.clock_timestamp() - interval '10 minutes' as recent from os.liveness order by id
+    OK [{"xmin":"2438","id":"engine","kind":"process","login":"os_engine","observed_at":"2026-11-28T22:06:48.192Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2433","id":"executor","kind":"process","login":"os_executor","observed_at":"2026-11-28T22:06:47.740Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2445","id":"stray","kind":"lane","login":null,"observed_at":null,"observed":null,"failure":null,"readiness":null,"recent":null}]
+
+=== chain up puts it right
+CHAIN_GREEN applied=0 standing=4 functions=1 reference=1
+[installer] set role os_owner
+    OK (SET )
+[installer] select xmin::text, id, kind, login, observed_at, observed, failure, readiness, observed_at <= pg_catalog.clock_timestamp() and observed_at > pg_catalog.clock_timestamp() - interval '10 minutes' as recent from os.liveness order by id
+    OK [{"xmin":"2438","id":"engine","kind":"process","login":"os_engine","observed_at":"2026-11-28T22:06:48.192Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2433","id":"executor","kind":"process","login":"os_executor","observed_at":"2026-11-28T22:06:47.740Z","observed":"answers","failure":null,"readiness":null,"recent":true},{"xmin":"2447","id":"intake","kind":"process","login":"os_intake","observed_at":null,"observed":null,"failure":null,"readiness":null,"recent":null}]
+
+=== the table rules as the owner
+[installer] set role os_owner
+    OK (SET )
+[installer] begin
+    OK (BEGIN )
+[installer] insert into os.liveness (id, kind) values ('a','lane'),('b','channel_link'),('c','connector'),('d','tool_server'),('e','model_door')
+    OK (INSERT 5)
+[installer] insert into os.liveness (id, kind, login) values ('f','process','some_login')
+    OK (INSERT 1)
+[installer] update os.liveness set observed_at = now(), observed = 'unknown' where id = 'a'
+    OK (UPDATE 1)
+[installer] update os.liveness set observed_at = now(), observed = 'failed', failure = 'the link is down', readiness = 'full' where id = 'b'
+    OK (UPDATE 1)
+[installer] rollback
+    OK (ROLLBACK )
+[installer] insert into os.liveness (id, kind) values ('g','daemon')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_kind_check"
+[installer] insert into os.liveness (id, kind) values ('g','process')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_login_check"
+[installer] insert into os.liveness (id, kind, login) values ('g','lane','os_reader')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_login_check"
+[installer] insert into os.liveness (id, kind, login) values ('g','process','os_engine')
+    ERROR 23505 duplicate key value violates unique constraint "liveness_login_key"
+[installer] insert into os.liveness (id, kind, observed) values ('g','lane','answers')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_observed_at_check"
+[installer] insert into os.liveness (id, kind, observed_at) values ('g','lane',now())
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_observed_at_check"
+[installer] insert into os.liveness (id, kind, observed_at, observed) values ('g','lane',now(),'failed')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_failure_check"
+[installer] insert into os.liveness (id, kind, observed_at, observed, failure) values ('g','lane',now(),'answers','x')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_failure_check"
+[installer] insert into os.liveness (id, kind, observed_at, observed) values ('g','lane',now(),'alive')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_observed_check"
+[installer] insert into os.liveness (id, kind, readiness) values ('g','lane','busy')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_readiness_check"
+[installer] insert into os.liveness (id, kind, failure) values ('g','lane','x')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_failure_check"
+[installer] select count(*) from os.liveness
+    OK [{"count":"3"}]
+[installer] select has_function_privilege(r, 'os.liveness_beat()', 'execute') as x, r from unnest(array['os_engine','os_executor','os_intake','os_reader','anon','authenticated','service_role','authenticator','postgres']) r
+    OK [{"x":true,"r":"os_engine"},{"x":true,"r":"os_executor"},{"x":true,"r":"os_intake"},{"x":false,"r":"os_reader"},{"x":false,"r":"anon"},{"x":false,"r":"authenticated"},{"x":false,"r":"service_role"},{"x":false,"r":"authenticator"},{"x":false,"r":"postgres"}]
+[installer] select has_function_privilege('public', 'os.liveness_beat()', 'execute') as public_may
+    OK [{"public_may":false}]
+
+=== texts
+snapshot exit 0 lines 112
+outside exit 0 lines 353
+separation exit 0 lines 373
+rows exit 0 lines 1
+OUTSIDE_SAME
+SEPARATION_SAME
+
+=== down
+INSTANCE_DOWN
+INSTANCE_ABSENT
