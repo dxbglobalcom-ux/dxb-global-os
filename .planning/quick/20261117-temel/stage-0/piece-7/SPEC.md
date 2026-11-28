@@ -127,6 +127,8 @@ by bytes, one `\n` a line. First line: `separation-format 1`.
 | `power` | for every role but the predefined role itself: `reads-all` (superuser, or holds `pg_read_all_data` by inheritance), `writes-all` (`pg_write_all_data`), `signals` (`pg_signal_backend`), `passes-row-security` (superuser or BYPASSRLS) | `power <role> <power> by <superuser\|the predefined role\|attribute>` |
 | `power` (§10.1) | `reads-changes`: a superuser, or the attribute REPLICATION — logical decoding asks no table privilege | `power <role> reads-changes by <superuser\|attribute>` |
 | `depends` (§10.1) | every row of `pg_depend` whose two ends stand in schemas on different sides — a view, a rule, a trigger, a constraint, a default, a policy, a function with a parsed SQL body: one side's object built on the other's. Neither end in a left-out schema; an end that stands in no schema gives no line | `depends <dependent's identity> on <referenced identity>`, each as `pg_identify_object` says it (type and identity), no oid |
+| `event-trigger` (§10.1) | every row of `pg_event_trigger` — they fire on the new side's DDL too | `event-trigger <name> on <event> enabled <letter> executes <function> owner <role>` |
+| `publishes` (§10.1) | what a publication carries of the new side: one with all tables; a new-side schema; a new-side relation | `publishes <publication> all-tables` · `… schema <schema>` · `… relation <relation>` |
 | `becomes` | every pair where a role outside may `SET ROLE` to a chain role, or a chain role to any other role (`pg_has_role(…, 'SET')`, the role itself left out) | `becomes <role> <role it may become>` |
 
 **Left out, each said in §9:** `pg_catalog`, `information_schema` and `pg_toast` and temporary schemas (the
@@ -322,7 +324,7 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
 
 1. **Privileges separate the new logins from the old system — not the old system's own code from the new side.**
    The old runtime and its scripts log in as `postgres`, the installer's class: it reads `os` whole, may become
-   `os_owner`, and holds ADMIN on all five chain roles — it is one grant to itself away from becoming any of them
+   `os_owner`, owns `os_chain` and its ledger (it may change and delete the chain's own record), and holds ADMIN on all five chain roles — it is one grant to itself away from becoming any of them
    (that grant would be a `member` line, so it is seen). BUILD.md's "the installer … serves nothing at runtime" is
    true of the new system only. And closing the login does not close the owner's rights: the old system's 90
    definer functions and 34 views are `postgres`'s and run with its rights for whoever may call them — one of them
@@ -340,7 +342,10 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
    there today. The installer cannot close it (§3 fact 6). It is not exercised here; the real text names its 30
    lines. **For stage 5, the one statement that closes it for the new logins alone:** the platform's superuser
    runs `revoke usage on schema net from public` — the schema's ACL already names each of the old roles
-   (`lead-u1.out`), so they keep theirs — before a new login serves on the company's database.
+   (`lead-u1.out`), so they keep theirs — before a new login serves on the company's database. PostgreSQL has no
+   way to deny four roles what PUBLIC holds; and a closing by removing the extension does not last, because any
+   login may make a privileged extension again (piece 5 §8 B.10) — stage 5 checks the schema's, the tables', the
+   sequence's and the functions' rights and who may re-install, together.
 3. **The 22 definer functions of the old application PUBLIC may execute — through them a new login WRITES the
    old system's tables on this bench.** The twenty that return `trigger` refuse a direct call, but a login binds
    one to a temporary table of its own and the body runs as `postgres`: measured after the audit, `os_engine` put a
@@ -366,15 +371,24 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
    `_supabase` a login has USAGE on its `public` schema alone, with nothing in it. A case holds that (§10.1).
 4c. **PUBLIC's items in the left-out schemas** (`pg_catalog`, `information_schema`) and default-privilege rows in
    schemas outside that name PUBLIC are in no text; only a superuser or those schemas' owners can make them.
+4d. **The platform hands its signing setting to every role.** `app.settings.jwt_secret` and `jwt_exp` are set for
+   all roles in database `postgres` (`m1.out`), so a new login's session reads them. On the bench it is the local
+   stack's default; a case holds that it is present, never its value (§10.1). **For stage 5:** measured on the
+   company's database before a new login serves there — a login that reads the real one can sign itself in as any
+   of the old runtime's roles.
 5. **`alter role all set …` by any login stops the server** for seconds (§3 fact 11). No test can hold it. **For
-   stage 5:** read on the company's image version before a login is given to a process that parses what strangers
-   send.
+   stage 5:** not the version number alone — the corrected image's own patch evidence, or the statement tried on a
+   disposable copy of the company's image — before a login is given to a process that parses what strangers send.
 6. **Not separated by any privilege:** NOTIFY (a wake carries no authority — the engine reads the state, PLAN.md
    §2 E); advisory locks (an install can be stopped, loudly); a login's own settings (the snapshot sees them); the
    catalogue (**no secret in a function's body, a comment or a default**); temporary tables, large objects and the
    platform's privileged extensions (piece 5 §8 B.10).
-7. **The text reads ACLs, not consequences:** what a permitted function does when called is not followed. The 173
-   functions the catalogue permits were not called but the two of §3 fact 5.
+7. **The text reads ACLs and catalogue dependencies, not consequences:** what a permitted function does when it
+   runs is not followed, and a plpgsql body or dynamic SQL that names the other side is seen by no line. Of the
+   173 functions the catalogue permits, a statement was sent for the two of §3 fact 5 (their bodies ran) and for
+   the twenty trigger functions (refused before the body, 0A000); one body ran through a temporary table (§9.3).
+   Large objects have owners and ACLs and are not read here; a type's USAGE gives no row, and what a domain's
+   check, a cast or a type's support function does is the function's — its EXECUTE is a line.
 8. **Types** are left out (§4); the row type of a table of `os` carries PUBLIC USAGE.
 9. **This is the bench's real text.** The company's roles and platform differ; its expected text is decided at
    stage 5, read with SELECT only.
@@ -384,7 +398,10 @@ blind audit pass and its corrections taken tests-first; BUILD.md's Done note and
 **Who audited, said plainly.** GPT-6.2 Sol's pass ended with no finding: its provider flagged the content
 ("possible cybersecurity risk") and stopped the run (`SOL-flagged.raw`, on the disk). The same brief was then given
 to GPT-6.2 Astra and, from the same brief with its hand described as read-only, to Fable 5.2 in its walled box
-(`fable-audit.md`): **REFUTED — 2 blocking, 7 to fix now.** Astra's result is recorded below when it stands.
+(`fable-audit.md`): **REFUTED — 2 blocking, 7 to fix now.** Astra (`ASTRA.md`): **REFUTED — 5 blocking, 8 to fix
+now**; its A1 and A2 are Fable's, found apart. Both found the text sound as far as ACLs reach, the real text
+equal to its evidence, the snapshot's statements byte for byte what they were, and the sentence the piece was
+cut to prove — wider than ACLs — not proven.
 
 ### 10.1 Taken, tests first
 
@@ -400,7 +417,28 @@ to GPT-6.2 Astra and, from the same brief with its hand described as read-only, 
 | B6 | PUBLIC in the left-out schemas and in default-privilege rows outside. | Said in §9.4c. |
 | B7 | After the lock was made again, pieces 1–6 had no verdict at that revision. | `verify --all` at the corrections' commit (§8). |
 
+| Astra A3 | Event triggers and publications cross the line with no ACL changed. | The `event-trigger` and `publishes` lines (§4), with cases. Subscriptions and foreign servers: none stands on the bench; their ACL items are `grant` lines (fdw, server). |
+| Astra A4 | §9.2's closing does not last where any login may make the extension again. | Said in §9.2. |
+| Astra A5 | The signing setting is given to every role. | §9.4d and a case that never reads the value. |
+| Astra B2 | The installer owns the ledger. | Said in §9.1. |
+| Astra B3 | The form controls grant every privilege at once. | A state with one privilege at a time. |
+| Astra B5 | Connections with the platform's common password were not asked which cluster they reached. | The bench's guard on those connections. |
+| Astra B7 | No case for a SET-only membership or chain to chain; the tests' own reader refuses a quoted name with a space. | Cases; the reader honours a quoted identifier. |
+| Astra B8 | §9.5 and §9.7's wording. | Rewritten. |
+
 ### 10.2 Not taken, with reasons
+
+- **Astra B1** (a default privilege in a schema outside that names a chain role): the snapshot's line, by its
+  own rule (§6b.8); said twice is not needed. Its "an existing schema whose owner becomes `os_owner`" is seen: the
+  schema's lines move in both texts.
+- **Astra B4** (a form by `prokind`): no refused routine stands in a usable schema that the one form cannot call,
+  and one that came would redden the sweep by name (§6a.6). The untried set is named in the sweep's own answer and
+  bounded to `public` and `net`; a second hand-kept list of 179 names would be the catalogue copied.
+- **Astra B6** (`pnpm` adds its own line to stdout on a non-zero exit; a link to a regular file is read): true of
+  every command of the chain since piece 3, not this piece's. **For piece 13:** the bench command calls the
+  commands as the tests do (`node …/cli.ts`), or `pnpm --silent`.
+- **Astra B5's second half** (a failed module's later clean-up steps do not run): the house pattern since piece
+  1 — `afterAll` takes the instance down whatever happened, and a disposable instance is the clean-up.
 
 - The audit's wish to close A1 inside this piece: taken as piece 7b (§9.3) — a chain file that changes the old
   system's grants is a piece with its own contract, not a correction.
