@@ -3,20 +3,32 @@ import type { Client } from "pg";
 import { flag, linesOf, role, settingSaid } from "./sql.ts";
 import type { Covered } from "./sql.ts";
 
-// Each chain role's attributes, from `pg_roles` — never `pg_authid`: the password column is not read, nor whether one
-// is set. A time a role is valid until is a setting, not an act; read under the transaction's UTC and ISO.
-const ROLES = `
-select 'role ' || pg_catalog.quote_ident(r.rolname) || ' super ' || ${flag("r.rolsuper")} || ' inherit ' || ${flag("r.rolinherit")}
+/**
+ * The `role` line of a row `r` of `pg_roles` — never `pg_authid`: the password column is not read, nor whether one is
+ * set. A time a role is valid until is a setting, not an act; read under the transaction's UTC and ISO. Piece 7's
+ * separation text spells every role of the cluster so (its SPEC §4).
+ */
+export const ROLE_LINE = `'role ' || pg_catalog.quote_ident(r.rolname) || ' super ' || ${flag("r.rolsuper")} || ' inherit ' || ${flag("r.rolinherit")}
        || ' createrole ' || ${flag("r.rolcreaterole")} || ' createdb ' || ${flag("r.rolcreatedb")} || ' login ' || ${flag("r.rolcanlogin")}
        || ' replication ' || ${flag("r.rolreplication")} || ' bypassrls ' || ${flag("r.rolbypassrls")}
-       || ' connlimit ' || r.rolconnlimit::pg_catalog.text || ' validuntil ' || coalesce(r.rolvaliduntil::pg_catalog.text, '-') as line
+       || ' connlimit ' || r.rolconnlimit::pg_catalog.text || ' validuntil ' || coalesce(r.rolvaliduntil::pg_catalog.text, '-')`;
+
+// Each chain role's attributes.
+const ROLES = `
+select ${ROLE_LINE} as line
   from pg_catalog.pg_roles r
  where r.oid = any ($1::pg_catalog.oid[])`;
 
-// Each membership with a chain role on either side: one row of `pg_auth_members` is one grant, by one grantor.
+/**
+ * The `member` line of a row `m` of `pg_auth_members`: one row is one grant, by one grantor. Piece 7's separation text
+ * spells every membership so (its SPEC §4).
+ */
+export const MEMBER_LINE = `'member ' || ${role("m.roleid")} || ' has ' || ${role("m.member")} || ' admin ' || ${flag("m.admin_option")}
+       || ' inherit ' || ${flag("m.inherit_option")} || ' set ' || ${flag("m.set_option")} || ' by ' || ${role("m.grantor")}`;
+
+// Each membership with a chain role on either side.
 const MEMBERS = `
-select 'member ' || ${role("m.roleid")} || ' has ' || ${role("m.member")} || ' admin ' || ${flag("m.admin_option")}
-       || ' inherit ' || ${flag("m.inherit_option")} || ' set ' || ${flag("m.set_option")} || ' by ' || ${role("m.grantor")} as line
+select ${MEMBER_LINE} as line
   from pg_catalog.pg_auth_members m
  where m.roleid = any ($1::pg_catalog.oid[]) or m.member = any ($1::pg_catalog.oid[])`;
 

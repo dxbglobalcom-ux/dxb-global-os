@@ -54,7 +54,7 @@ const OUTSIDE_LINES = [
 ];
 
 /** The lines after the first of a text of the form under `first`, each as it was before its escapes; nothing when the text is not of the form. */
-function rawLinesOf(first: string, text: string): string[] | undefined {
+export function rawLinesOf(first: string, text: string): string[] | undefined {
   if (!isFormedUnder(first, text)) return undefined;
   const raw: string[] = [];
   for (const line of text.slice(0, -1).split("\n").slice(1)) {

@@ -15,9 +15,10 @@ const USAGE = printedLines(["usage: cli.ts snapshot [--check <file>]"], 2);
 
 /**
  * The words after `snapshot`, when they are its one call spelled as its usage line says: none, or `--check` and a
- * file — a word that begins with `--` is no file, as it is no value of `up`'s options. Nothing otherwise.
+ * file — a word that begins with `--` is no file, as it is no value of `up`'s options. Nothing otherwise. The words
+ * after `separation` are read so too (piece 7's SPEC §5).
  */
-function callOf(words: readonly string[]): { check?: string } | undefined {
+export function callOf(words: readonly string[]): { check?: string } | undefined {
   if (words.length === 0) return {};
   const [option, file] = words;
   if (words.length !== 2 || option !== "--check" || !file || file.startsWith("--")) return undefined;

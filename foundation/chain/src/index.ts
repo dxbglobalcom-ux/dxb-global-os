@@ -31,3 +31,6 @@ export { RevisionRefused, chainAt } from "./revision.ts";
 
 export { inventoryOf } from "./outside/read.ts";
 export { outsideOf } from "./outside/text.ts";
+
+export { separationOf } from "./separation/read.ts";
+export { separationCheckOf } from "./separation/command.ts";

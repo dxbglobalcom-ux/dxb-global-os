@@ -13,10 +13,10 @@ select 'database ' || pg_catalog.quote_ident(d.datname) || ' owner ' || ${role("
  where d.datname = pg_catalog.current_database()`;
 
 // The covered sets, `$1` and `$2`, named once at the head of each statement: a holder may ask only one of them.
-const THE_COVERED_SETS = "with k as (select $1::pg_catalog.oid[] as schemas, $2::pg_catalog.oid[] as roles)";
+export const THE_COVERED_SETS = "with k as (select $1::pg_catalog.oid[] as schemas, $2::pg_catalog.oid[] as roles)";
 
 /** One kind of object that holds an ACL, as a `grant` line names it (SPEC §4.3). `o` is the object's row. */
-type Holder = {
+export type Holder = {
   kind: "database" | "schema" | "relation" | "function" | "type" | "language" | "fdw" | "server" | "tablespace" | "parameter";
   /** The object's name, spelled by the server. */
   object: string;
@@ -34,7 +34,7 @@ type Holder = {
   defaults: string | null;
 };
 
-const HOLDERS: readonly Holder[] = [
+export const HOLDERS: readonly Holder[] = [
   {
     kind: "database",
     object: "pg_catalog.quote_ident(o.datname)",
@@ -151,30 +151,43 @@ const ITEM = `' to ' || ${role("a.grantee")} || ' ' || a.privilege_type || ' opt
 const NAMES_A_CHAIN_ROLE = "(a.grantee = any (k.roles) or a.grantor = any (k.roles))";
 
 /**
- * Every item of a covered object of this kind, and of any other object of it each item that names a chain role. A
- * NULL ACL is the owner's default (SPEC §3 fact 3): its items are `acldefault`'s, marked `default` — so an object a
- * chain role owns outside the covered schemas is read as one inside (§6a.4); a stored ACL's are marked `stored`.
+ * The `grant` lines of this kind: each item `a` of an object `o` of which `isALine` holds, asked beside the covered
+ * sets `k`. A NULL ACL is the owner's default (SPEC §3 fact 3): its items are `acldefault`'s, marked `default`; a
+ * stored ACL's are marked `stored`. Piece 7's separation text takes its own items so (its SPEC §4).
  */
-const grantsOn = ({ kind, object, catalogue, ofTheKind, covered, acl, defaults }: Holder): string => `${THE_COVERED_SETS}
+export const grantsWhere = ({ kind, object, catalogue, ofTheKind, acl, defaults }: Holder, isALine: string): string => `${THE_COVERED_SETS}
 select 'grant ${kind} ' || ${object} || ${ITEM} || case when ${acl} is null then ' default' else ' stored' end as line
   from k, ${catalogue} o
  cross join lateral pg_catalog.aclexplode(${defaults === null ? acl : `coalesce(${acl}, ${defaults})`}) a
- where ${ofTheKind} and (${covered} or ${NAMES_A_CHAIN_ROLE})`;
+ where ${ofTheKind} and (${isALine})`;
 
-// A column has stored items only: a NULL column ACL means it has none of its own.
-const COLUMN_GRANTS = `${THE_COVERED_SETS}
+/**
+ * Every item of a covered object of this kind, and of any other object of it each item that names a chain role — so
+ * an object a chain role owns outside the covered schemas is read as one inside (§6a.4).
+ */
+const grantsOn = (holder: Holder): string => grantsWhere(holder, `${holder.covered} or ${NAMES_A_CHAIN_ROLE}`);
+
+/**
+ * The `grant column` lines: each item `a` of a column of a relation `o` of which `isALine` holds. A column has stored
+ * items only: a NULL column ACL means it has none of its own.
+ */
+export const columnGrantsWhere = (isALine: string): string => `${THE_COVERED_SETS}
 select 'grant column ' || o.oid::pg_catalog.regclass::pg_catalog.text || '.' || pg_catalog.quote_ident(c.attname) || ${ITEM} || ' stored' as line
   from k, pg_catalog.pg_class o
   join pg_catalog.pg_attribute c on c.attrelid = o.oid and c.attnum > 0 and not c.attisdropped and c.attacl is not null
  cross join lateral pg_catalog.aclexplode(c.attacl) a
  where o.relkind in ('r', 'p', 'v', 'm', 'f') and not ${inATemporarySchema("o.relnamespace")}
-   and (o.relnamespace = any (k.schemas) or ${NAMES_A_CHAIN_ROLE})`;
+   and (${isALine})`;
 
-// Each row whose role is a chain role, whose schema is covered, or that grants a chain role anything — none in a
-// temporary schema. Schema 0 is every schema, `*` (SPEC §2: the global rows are read, never joined away). Every item
-// of a row is a `default-acl` line; a row whose ACL is empty — its role took back even the built-in default — is one
-// `default-acl-none` line (§11.1 row 4), which aclexplode alone would leave unsaid.
-const DEFAULT_ACLS = `${THE_COVERED_SETS}
+const COLUMN_GRANTS = columnGrantsWhere(`o.relnamespace = any (k.schemas) or ${NAMES_A_CHAIN_ROLE}`);
+
+/**
+ * The lines of each row `d` of `pg_default_acl` of which `isALine` holds — none in a temporary schema. Schema 0 is
+ * every schema, `*` (SPEC §2: the global rows are read, never joined away). Every item of a row is a `default-acl`
+ * line; a row whose ACL is empty — its role took back even the built-in default — is one `default-acl-none` line
+ * (§11.1 row 4), which aclexplode alone would leave unsaid.
+ */
+export const defaultAclsWhere = (isALine: string): string => `${THE_COVERED_SETS}
 select case when pg_catalog.cardinality(d.defaclacl) = 0 then 'default-acl-none' else 'default-acl' end
        || ' for ' || ${role("d.defaclrole")} || ' in ' || case when d.defaclnamespace = 0 then '*' else pg_catalog.quote_ident(n.nspname) end
        || ' on ' || d.defaclobjtype::pg_catalog.text
@@ -183,9 +196,12 @@ select case when pg_catalog.cardinality(d.defaclacl) = 0 then 'default-acl-none'
   from k, pg_catalog.pg_default_acl d
   left join pg_catalog.pg_namespace n on n.oid = d.defaclnamespace
   left join lateral pg_catalog.aclexplode(d.defaclacl) a on true
- where (d.defaclrole = any (k.roles) or d.defaclnamespace = any (k.schemas)
-        or exists (select 1 from pg_catalog.aclexplode(d.defaclacl) x where x.grantee = any (k.roles)))
+ where (${isALine})
    and not ${inATemporarySchema("d.defaclnamespace")}`;
+
+// Each row whose role is a chain role, whose schema is covered, or that grants a chain role anything.
+const DEFAULT_ACLS = defaultAclsWhere(`d.defaclrole = any (k.roles) or d.defaclnamespace = any (k.schemas)
+        or exists (select 1 from pg_catalog.aclexplode(d.defaclacl) x where x.grantee = any (k.roles))`);
 
 /** The database's line, and every `grant`, `default-acl` and `default-acl-none` line. */
 export async function grantLines(conn: Client, { schemas, roles }: Covered): Promise<string[]> {
