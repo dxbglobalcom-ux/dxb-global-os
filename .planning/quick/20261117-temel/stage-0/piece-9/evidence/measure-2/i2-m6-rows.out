@@ -1,0 +1,11 @@
+         mark         |        inserted_at         |           tableoid           
+----------------------+----------------------------+------------------------------
+ client1-0-b3b3818b   | 2026-11-29 01:09:21.094723 | realtime.messages_2026_11_29
+ client1-250-ed4a5a39 | 2026-11-29 01:09:21.34416  | realtime.messages_2026_11_29
+(2 rows)
+
+                  slot_name                   | has_flush | has_restart 
+----------------------------------------------+-----------+-------------
+ supabase_realtime_messages_replication_slot_ | t         | t
+(1 row)
+

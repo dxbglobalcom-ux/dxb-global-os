@@ -1,0 +1,57 @@
+######## B6d as supabase_admin in a rolled-back tx: PUBLIC loses pg_notify and advisory locks; then the send as os_owner and notify as os_engine
+BEGIN
+REVOKE
+REVOKE
+REVOKE
+                  oid                   |              proacl               
+----------------------------------------+-----------------------------------
+ pg_advisory_lock(bigint)               | {supabase_admin=X/supabase_admin}
+ pg_advisory_lock(integer,integer)      | 
+ pg_notify(text,text)                   | {supabase_admin=X/supabase_admin}
+ pg_advisory_xact_lock(bigint)          | {supabase_admin=X/supabase_admin}
+ pg_advisory_xact_lock(integer,integer) | 
+(5 rows)
+
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT ROLE
+CREATE POLICY
+SET
+ current_user | os_engine_may_notify 
+--------------+----------------------
+ os_engine    | f
+(1 row)
+
+ probe_send 
+------------
+ 
+(1 row)
+
+RESET
+ landed 
+--------
+      1
+(1 row)
+
+SAVEPOINT
+SET
+-- pg_notify as os_engine with PUBLIC revoked
+ERROR:  permission denied for function pg_notify
+ROLLBACK
+SET
+-- NOTIFY statement as os_engine with PUBLIC revoked
+NOTIFY
+RESET
+-- grant pg_notify to os_engine by name, then pg_notify as os_engine
+GRANT
+SET
+ pg_notify 
+-----------
+ 
+(1 row)
+
+RESET
+ROLLBACK

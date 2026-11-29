@@ -1,0 +1,18 @@
+331a332,348
+> added owner pg_publication publication supabase_realtime_messages_publication is supabase_admin
+> added row pg_depend policy os_broadcast_read on realtime.messages -> function realtime.topic() n
+> added row pg_depend policy os_broadcast_read on realtime.messages -> table column realtime.messages.extension n
+> added row pg_depend policy os_broadcast_read on realtime.messages -> table realtime.messages a
+> added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.extension n
+> added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n
+> added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n
+> added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a
+> added row pg_depend publication relation realtime.messages in publication supabase_realtime_messages_publication -> publication supabase_realtime_messages_publication a
+> added row pg_depend publication relation realtime.messages in publication supabase_realtime_messages_publication -> table realtime.messages a
+> added row pg_policy policy os_broadcast_read on realtime.messages
+> added row pg_policy policy os_broadcast_send on realtime.messages
+> added row pg_publication publication supabase_realtime_messages_publication
+> added row pg_publication_rel publication relation realtime.messages in publication supabase_realtime_messages_publication
+> changed held position auth.refresh_tokens_id_seq
+> changed held rows auth.audit_log_entries
+> changed held rows realtime.messages_2026_11_29

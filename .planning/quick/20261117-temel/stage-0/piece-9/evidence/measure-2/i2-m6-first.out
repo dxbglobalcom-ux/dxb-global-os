@@ -1,0 +1,27 @@
+instance sysid ok; before any client (t=200 ms): pubs=[supabase_realtime] pubrels=[] slots=[] partitions=5; poll so far {"pub":null,"pubrel":null,"slot":null,"slotActive":null}
+
+== client1: join called at t=345 ms; first status SUBSCRIBED after 18 ms (t=364)
+  mark at +0 ms (sent at +0 ms after SUBSCRIBED, t=365): LOST
+  mark at +250 ms (sent at +250 ms after SUBSCRIBED, t=614): ARRIVED in 4.6 ms
+  mark at +500 ms (sent at +500 ms after SUBSCRIBED, t=865): ARRIVED in 4.1 ms
+  mark at +1000 ms (sent at +1000 ms after SUBSCRIBED, t=1365): ARRIVED in 2.0 ms
+  mark at +2000 ms (sent at +2000 ms after SUBSCRIBED, t=2365): ARRIVED in 2.1 ms
+  mark at +4000 ms (sent at +4000 ms after SUBSCRIBED, t=4365): ARRIVED in 2.4 ms
+  publication/slot first seen at t (ms): {"pub":387,"pubrel":387,"slot":413,"slotActive":413}
+  rt after client1: pubs=[supabase_realtime,supabase_realtime_messages_publication] pubrels=[supabase_realtime_messages_publication->realtime.messages] slots=[supabase_realtime_messages_replication_slot_:pgoutput:logical:active=true:temp=true] partitions=5
+  rt after client1 left (1 s): pubs=[supabase_realtime,supabase_realtime_messages_publication] pubrels=[supabase_realtime_messages_publication->realtime.messages] slots=[supabase_realtime_messages_replication_slot_:pgoutput:logical:active=true:temp=true] partitions=5
+
+== client2: join called at t=8746 ms; first status SUBSCRIBED after 5 ms (t=8751)
+  mark at +0 ms (sent at +0 ms after SUBSCRIBED, t=8751): ARRIVED in 1.9 ms
+  mark at +250 ms (sent at +250 ms after SUBSCRIBED, t=9001): ARRIVED in 1.9 ms
+  mark at +1000 ms (sent at +999 ms after SUBSCRIBED, t=9750): ARRIVED in 5.0 ms
+  publication/slot first seen at t (ms): {"pub":387,"pubrel":387,"slot":413,"slotActive":413}
+
+== client3: join called at t=12823 ms; first status SUBSCRIBED after 4 ms (t=12827)
+  mark at +0 ms (sent at +0 ms after SUBSCRIBED, t=12827): ARRIVED in 2.7 ms
+  mark at +250 ms (sent at +250 ms after SUBSCRIBED, t=13078): ARRIVED in 3.6 ms
+  mark at +1000 ms (sent at +1000 ms after SUBSCRIBED, t=13828): ARRIVED in 5.5 ms
+  publication/slot first seen at t (ms): {"pub":387,"pubrel":387,"slot":413,"slotActive":413}
+  client2 (still subscribed) got client3's marks: ["0","250","1000"]
+
+rt at the end: pubs=[supabase_realtime,supabase_realtime_messages_publication] pubrels=[supabase_realtime_messages_publication->realtime.messages] slots=[supabase_realtime_messages_replication_slot_:pgoutput:logical:active=true:temp=true] partitions=5

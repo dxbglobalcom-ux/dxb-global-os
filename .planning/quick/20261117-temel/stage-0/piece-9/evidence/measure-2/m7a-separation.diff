@@ -1,0 +1,11 @@
+1a2
+> becomes postgres os_broadcaster
+2a4
+> becomes supabase_admin os_broadcaster
+290a293
+> member anon has os_broadcaster admin f inherit t set f by postgres
+295a299,300
+> member os_broadcaster has postgres admin f inherit f set t by postgres
+> member os_broadcaster has postgres admin t inherit f set f by supabase_admin
+341a347
+> role os_broadcaster super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -

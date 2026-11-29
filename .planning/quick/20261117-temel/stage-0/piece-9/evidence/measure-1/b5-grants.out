@@ -1,0 +1,86 @@
+######## E0 grants as postgres: what is accepted
+BEGIN
+-- grant usage on schema realtime to os_owner
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:5: WARNING:  no privileges were granted for "realtime"
+GRANT
+                                                                                          nspacl                                                                                           
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_realtime_admin=UC/supabase_admin}
+(1 row)
+
+-- grant insert on realtime.messages to os_owner
+GRANT
+-- grant execute on realtime.send to os_owner
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:10: WARNING:  no privileges were granted for "send"
+GRANT
+                                                                                                                                                   relacl                                                                                                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin,anon=arw/supabase_realtime_admin,authenticated=arw/supabase_realtime_admin,service_role=arw/supabase_realtime_admin,os_owner=a/supabase_realtime_admin}
+(1 row)
+
+                                                    proacl                                                     
+---------------------------------------------------------------------------------------------------------------
+ {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+(1 row)
+
+ROLLBACK
+BEGIN
+-- same three after set role supabase_realtime_admin
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:17: WARNING:  no privileges were granted for "realtime"
+GRANT
+GRANT
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:19: WARNING:  no privileges were granted for "send"
+GRANT
+RESET
+                                                                                          nspacl                                                                                           
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_realtime_admin=UC/supabase_admin}
+(1 row)
+
+                                                                                                                                                   relacl                                                                                                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin,anon=arw/supabase_realtime_admin,authenticated=arw/supabase_realtime_admin,service_role=arw/supabase_realtime_admin,os_owner=a/supabase_realtime_admin}
+(1 row)
+
+                                                    proacl                                                     
+---------------------------------------------------------------------------------------------------------------
+ {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+(1 row)
+
+ROLLBACK
+######## E1 no grants at all
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+ before 
+--------
+     23
+(1 row)
+
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:36: ERROR:  permission denied for function probe_send
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:37: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+######## E2 INSERT only (no USAGE)
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:50: ERROR:  permission denied for function probe_send
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5.sql:51: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+######## E3 membership in authenticated for os_owner (postgres holds admin option)
+BEGIN
+GRANT ROLE
+    rolname    | inherit_option | set_option | pg_get_userbyid 
+---------------+----------------+------------+-----------------
+ authenticated | f              | t          | postgres
+(1 row)
+
+ROLLBACK

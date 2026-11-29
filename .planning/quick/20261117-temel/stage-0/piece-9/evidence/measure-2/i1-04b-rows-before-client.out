@@ -1,0 +1,8 @@
+    topic     |         event         | extension | private | count |            min             |            max             
+--------------+-----------------------+-----------+---------+-------+----------------------------+----------------------------
+ dxb:org      | employee.created      | broadcast | t       |    14 | 2026-11-29 01:02:05.266043 | 2026-11-29 01:02:05.266043
+ dxb:settings | library_grant.changed | broadcast | t       |     3 | 2026-11-29 01:02:05.383552 | 2026-11-29 01:02:05.94434
+ dxb:settings | library_item.changed  | broadcast | t       |     1 | 2026-11-29 01:02:05.383552 | 2026-11-29 01:02:05.383552
+ dxb:settings | routing.changed       | broadcast | t       |     5 | 2026-11-29 01:02:07.23142  | 2026-11-29 01:02:07.584763
+(4 rows)
+

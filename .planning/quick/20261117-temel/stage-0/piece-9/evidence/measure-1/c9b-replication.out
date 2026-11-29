@@ -1,0 +1,33 @@
+                pubname                 | pg_get_userbyid 
+----------------------------------------+-----------------
+ supabase_realtime                      | postgres
+ supabase_realtime_messages_publication | supabase_admin
+(2 rows)
+
+                pubname                 | count 
+----------------------------------------+-------
+ supabase_realtime_messages_publication |     5
+(1 row)
+
+                  slot_name                   |  plugin  | slot_type | active 
+----------------------------------------------+----------+-----------+--------
+ supabase_realtime_messages_replication_slot_ | pgoutput | logical   | t
+(1 row)
+
+    usename     |        application_name         |     backend_type     | state  
+----------------+---------------------------------+----------------------+--------
+ authenticator  | PostgREST 14.14                 | client backend       | idle
+ postgres       | psql                            | client backend       | active
+ supabase_admin | cluster_node_realtime@127.0.0.1 | client backend       | idle
+ supabase_admin | cluster_node_realtime@127.0.0.1 | client backend       | idle
+ supabase_admin | pg_cron scheduler               | pg_cron launcher     | 
+ supabase_admin | pg_net 0.20.3                   | pg_net 0.20.3 worker | idle
+ supabase_admin | realtime_connect                | client backend       | idle
+ supabase_admin | realtime_replication_connection | walsender            | active
+ supabase_admin | supabase_mt_realtime            | client backend       | idle
+ supabase_admin | supabase_mt_realtime            | client backend       | idle
+ supabase_admin | supabase_mt_realtime            | client backend       | idle
+ supabase_admin | supabase_mt_realtime            | client backend       | idle
+ supabase_admin | supabase_mt_realtime            | client backend       | idle
+(13 rows)
+

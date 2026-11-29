@@ -1,0 +1,39 @@
+sysid ok; t=0 rt before any client: pubs=[supabase_realtime] pubrels=[] slots=[] partitions=5
+user made
+
+== M5 readiness on this instance (no client had connected before): client A1, private os:probe; a bridge mark every 250 ms until one arrives (bounded 20 s)
+A1 join: first=SUBSCRIBED after 17 ms; t=166; rt: pubs=[supabase_realtime] pubrels=[] slots=[] partitions=5
+  mark sent at +1 ms after SUBSCRIBED: lost
+  mark sent at +255 ms after SUBSCRIBED: ARRIVED in 2 ms
+  rt after first arrival: pubs=[supabase_realtime,supabase_realtime_messages_publication] pubrels=[supabase_realtime_messages_publication->realtime.messages] slots=[supabase_realtime_messages_replication_slot_:pgoutput:logical:active=true:temp=true] partitions=5
+
+== M5 three signed-in clients on private os:probe, 5 bridge sends (os.trial_send by real os_engine)
+A2 join: SUBSCRIBED 4 ms; A3 join: SUBSCRIBED 4 ms
+  send 1: A1=2.6ms A2=2.9ms A3=2.8ms
+  send 2: A1=3.8ms A2=3.9ms A3=4.0ms
+  send 3: A1=1.9ms A2=2.0ms A3=2.0ms
+  send 4: A1=2.0ms A2=2.0ms A3=2.1ms
+  send 5: A1=3.9ms A2=4.0ms A3=4.0ms
+
+== M5 anonymous client, private os:probe
+  first=CHANNEL_ERROR after 5005 ms err=Unauthorized: You do not have permissions to read from this Channel topic: os:probe; statuses (3 s more)=["CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @5005ms"]
+  bridge send: anon got=false control A1 got=true; anon messages total=0
+
+== M5 signed-in client B on private dxb:probe (old dxb: policy) vs control on os:probe
+  B join: SUBSCRIBED 4 ms ["SUBSCRIBED @4ms"]
+  B warm-up: 1 marks sent until the first arrived=true
+  bridge os:probe send: B (dxb:probe) got=false; control A1 (os:probe) got=true in 4.7 ms
+  postgres realtime.send dxb:probe: B got=true in 4.8 ms; A1/A2/A3 (os:probe) got=false/false/false
+
+== M5 os:probe as a PUBLIC channel: a signed-in client P and an anonymous client Q
+  P join: SUBSCRIBED 3 ms; Q join: SUBSCRIBED 2 ms
+  bridge send 1: P(public, signed-in) got=false Q(public, anon) got=false control A1(private) got=true
+  bridge send 2: P(public, signed-in) got=false Q(public, anon) got=false control A1(private) got=true
+  bridge send 3: P(public, signed-in) got=false Q(public, anon) got=false control A1(private) got=true
+  control: postgres realtime.send private=false: P got=true Q got=true A1(private) got=false
+
+== totals of messages received per client: {"A1":11,"A2":10,"A3":10,"N":0,"B":2,"P":1,"Q":1}
+events seen by B: ["look"]
+final statuses: {"a1":["SUBSCRIBED @17ms"],"n":["CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @5005ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @11008ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @18011ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @28015ms"],"b":["SUBSCRIBED @4ms"],"p":["SUBSCRIBED @3ms"],"q":["SUBSCRIBED @2ms"]}
+notices on db sessions: []
+rt at the end: pubs=[supabase_realtime,supabase_realtime_messages_publication] pubrels=[supabase_realtime_messages_publication->realtime.messages] slots=[supabase_realtime_messages_replication_slot_:pgoutput:logical:active=true:temp=true] partitions=5

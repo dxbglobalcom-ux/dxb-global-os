@@ -1,0 +1,164 @@
+== A1 table
+ relname  |          owner          | relkind | rls | forced |                                                                                                                                  relacl                                                                                                                                  
+----------+-------------------------+---------+-----+--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ messages | supabase_realtime_admin | p       | t   | f      | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin,anon=arw/supabase_realtime_admin,authenticated=arw/supabase_realtime_admin,service_role=arw/supabase_realtime_admin}
+(1 row)
+
+== partitions count and owners
+          owner          | count | rls_all 
+-------------------------+-------+---------
+ supabase_realtime_admin |     5 | f
+(1 row)
+
+== policies
+       policyname       |  cmd   |      roles      | permissive |                                   qual                                    | with_check 
+------------------------+--------+-----------------+------------+---------------------------------------------------------------------------+------------
+ dxb_ceo_broadcast_read | SELECT | {authenticated} | PERMISSIVE | ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) | 
+(1 row)
+
+== policies on partitions
+ tablename | count 
+-----------+-------
+(0 rows)
+
+== schema realtime acl
+ nspname  | pg_get_userbyid |                                                                                          nspacl                                                                                           
+----------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ realtime | supabase_admin  | {supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_realtime_admin=UC/supabase_admin}
+(1 row)
+
+== columns
+  column_name   |          data_type          | is_nullable |  column_default   
+----------------+-----------------------------+-------------+-------------------
+ topic          | text                        | NO          | 
+ extension      | text                        | NO          | 
+ payload        | jsonb                       | YES         | 
+ event          | text                        | YES         | 
+ private        | boolean                     | YES         | false
+ updated_at     | timestamp without time zone | NO          | now()
+ inserted_at    | timestamp without time zone | NO          | now()
+ id             | uuid                        | NO          | gen_random_uuid()
+ binary_payload | bytea                       | YES         | 
+(9 rows)
+
+== A2 functions
+                                   sig                                   | result |          owner          | secdef | proconfig |                                                                           proacl                                                                           | provolatile 
+-------------------------------------------------------------------------+--------+-------------------------+--------+-----------+------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------
+ realtime.topic()                                                        | text   | supabase_realtime_admin | f      |           | {=X/supabase_realtime_admin,supabase_realtime_admin=X/supabase_realtime_admin,postgres=X/supabase_realtime_admin,dashboard_user=X/supabase_realtime_admin} | s
+ realtime.send(jsonb,text,text,boolean)                                  | void   | supabase_admin          | f      |           | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}                                              | v
+ realtime.broadcast_changes(text,text,text,text,text,record,record,text) | void   | supabase_admin          | f      |           | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}                                              | v
+(3 rows)
+
+== all realtime functions
+                                            oid                                            |     pg_get_userbyid     | prosecdef |                                                                                                                  proacl                                                                                                                   
+-------------------------------------------------------------------------------------------+-------------------------+-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ realtime.subscription_check_filters()                                                     | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime.quote_wal2json(regclass)                                                         | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime.check_equality_op(realtime.equality_op,regtype,text,text)                        | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime."cast"(text,regtype)                                                             | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime.to_regrole(text)                                                                 | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime.apply_rls(jsonb,integer)                                                         | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime.is_visible_through_filters(realtime.wal_column[],realtime.user_defined_filter[]) | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime.build_prepared_statement_sql(text,regclass,realtime.wal_column[])                | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin,supabase_realtime_admin=X/supabase_admin}
+ realtime.topic()                                                                          | supabase_realtime_admin | f         | {=X/supabase_realtime_admin,supabase_realtime_admin=X/supabase_realtime_admin,postgres=X/supabase_realtime_admin,dashboard_user=X/supabase_realtime_admin}
+ realtime.send(jsonb,text,text,boolean)                                                    | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+ realtime.broadcast_changes(text,text,text,text,text,record,record,text)                   | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+ realtime.wal2json_escape_identifier(text)                                                 | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+ realtime.list_changes(name,name,integer,integer)                                          | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+ realtime.send_binary(bytea,text,text,boolean)                                             | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+ realtime.check_equality_op(realtime.equality_op,regtype,text,text,boolean)                | supabase_admin          | f         | {=X/supabase_admin,supabase_admin=X/supabase_admin,postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+(15 rows)
+
+== send body
+                                              pg_get_functiondef                                               
+---------------------------------------------------------------------------------------------------------------
+ CREATE OR REPLACE FUNCTION realtime.send(payload jsonb, event text, topic text, private boolean DEFAULT true)+
+  RETURNS void                                                                                                +
+  LANGUAGE plpgsql                                                                                            +
+ AS $function$                                                                                                +
+ DECLARE                                                                                                      +
+   generated_id uuid;                                                                                         +
+   final_payload jsonb;                                                                                       +
+ BEGIN                                                                                                        +
+   BEGIN                                                                                                      +
+     generated_id := gen_random_uuid();                                                                       +
+                                                                                                              +
+     -- Check if payload has an 'id' key, if not, add the generated UUID                                      +
+     IF payload ? 'id' THEN                                                                                   +
+       final_payload := payload;                                                                              +
+     ELSE                                                                                                     +
+       final_payload := jsonb_set(payload, '{id}', to_jsonb(generated_id));                                   +
+     END IF;                                                                                                  +
+                                                                                                              +
+     -- Set the topic configuration                                                                           +
+     EXECUTE format('SET LOCAL realtime.topic TO %L', topic);                                                 +
+                                                                                                              +
+     INSERT INTO realtime.messages (id, payload, event, topic, private, extension)                            +
+     VALUES (generated_id, final_payload, event, topic, private, 'broadcast');                                +
+   EXCEPTION                                                                                                  +
+     WHEN OTHERS THEN                                                                                         +
+       RAISE WARNING 'WarnSendingBroadcastMessage: %', SQLERRM;                                               +
+   END;                                                                                                       +
+ END;                                                                                                         +
+ $function$                                                                                                   +
+ 
+(1 row)
+
+== broadcast_changes body
+                                                                                         pg_get_functiondef                                                                                          
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ CREATE OR REPLACE FUNCTION realtime.broadcast_changes(topic_name text, event_name text, operation text, table_name text, table_schema text, new record, old record, level text DEFAULT 'ROW'::text)+
+  RETURNS void                                                                                                                                                                                      +
+  LANGUAGE plpgsql                                                                                                                                                                                  +
+ AS $function$                                                                                                                                                                                      +
+ DECLARE                                                                                                                                                                                            +
+     -- Declare a variable to hold the JSONB representation of the row                                                                                                                              +
+     row_data jsonb := '{}'::jsonb;                                                                                                                                                                 +
+ BEGIN                                                                                                                                                                                              +
+     IF level = 'STATEMENT' THEN                                                                                                                                                                    +
+         RAISE EXCEPTION 'function can only be triggered for each row, not for each statement';                                                                                                     +
+     END IF;                                                                                                                                                                                        +
+     -- Check the operation type and handle accordingly                                                                                                                                             +
+     IF operation = 'INSERT' OR operation = 'UPDATE' OR operation = 'DELETE' THEN                                                                                                                   +
+         row_data := jsonb_build_object('old_record', OLD, 'record', NEW, 'operation', operation, 'table', table_name, 'schema', table_schema);                                                     +
+         PERFORM realtime.send (row_data, event_name, topic_name);                                                                                                                                  +
+     ELSE                                                                                                                                                                                           +
+         RAISE EXCEPTION 'Unexpected operation type: %', operation;                                                                                                                                 +
+     END IF;                                                                                                                                                                                        +
+ EXCEPTION                                                                                                                                                                                          +
+     WHEN OTHERS THEN                                                                                                                                                                               +
+         RAISE EXCEPTION 'Failed to process the row: %', SQLERRM;                                                                                                                                   +
+ END;                                                                                                                                                                                               +
+                                                                                                                                                                                                    +
+ $function$                                                                                                                                                                                         +
+ 
+(1 row)
+
+== topic body
+                        pg_get_functiondef                         
+-------------------------------------------------------------------
+ CREATE OR REPLACE FUNCTION realtime.topic()                      +
+  RETURNS text                                                    +
+  LANGUAGE sql                                                    +
+  STABLE                                                          +
+ AS $function$                                                    +
+ select nullif(current_setting('realtime.topic', true), '')::text;+
+ $function$                                                       +
+ 
+(1 row)
+
+== triggers on messages
+ tgname | tgrelid | tgfoid | tgenabled 
+--------+---------+--------+-----------
+(0 rows)
+
+== publications
+      pubname      | pg_get_userbyid 
+-------------------+-----------------
+ supabase_realtime | postgres
+(1 row)
+
+ pubname | schemaname | tablename 
+---------+------------+-----------
+(0 rows)
+

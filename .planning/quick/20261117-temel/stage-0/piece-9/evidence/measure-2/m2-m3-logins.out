@@ -1,0 +1,54 @@
+login os_engine: session_user=os_engine current_user=os_engine sysid_ok=true
+login os_executor: session_user=os_executor current_user=os_executor sysid_ok=true
+login os_intake: session_user=os_intake current_user=os_intake sysid_ok=true
+login os_reader: session_user=os_reader current_user=os_reader sysid_ok=true
+
+== M2 os_engine (real session) calls os.trial_look()
+  returned; notices=[]
+  rows with mark m2-bridge: 1
+  ROW {"id":"fefdf3c7-5fc1-4c3c-ae17-1ac19822cf29","topic":"os:probe","extension":"broadcast","payload":{"id":"fefdf3c7-5fc1-4c3c-ae17-1ac19822cf29","mark":"m2-bridge"},"event":"look","private":true,"updated_at":"2026-11-29T00:03:58.445Z","inserted_at":"2026-11-29T00:03:58.445Z"}
+
+== M2 postgres calls realtime.send('{"mark":"m2-platform"}', 'look', 'os:probe', true)
+  returned; notices=[]
+  rows with mark m2-platform: 1
+  ROW {"id":"dc802590-9a14-4da5-9c58-7a859d8ac4cf","topic":"os:probe","extension":"broadcast","payload":{"id":"dc802590-9a14-4da5-9c58-7a859d8ac4cf","mark":"m2-platform"},"event":"look","private":true,"updated_at":"2026-11-29T00:03:58.451Z","inserted_at":"2026-11-29T00:03:58.451Z"}
+
+== M2 column by column (bridge vs platform)
+  topic (text, notnull=true, default=null): bridge="os:probe" platform="os:probe" same=true
+  extension (text, notnull=true, default=null): bridge="broadcast" platform="broadcast" same=true
+  payload (jsonb, notnull=false, default=null): bridge={"id":"fefdf3c7-5fc1-4c3c-ae17-1ac19822cf29","mark":"m2-bridge"} platform={"id":"dc802590-9a14-4da5-9c58-7a859d8ac4cf","mark":"m2-platform"} same=false
+  event (text, notnull=false, default=null): bridge="look" platform="look" same=true
+  private (boolean, notnull=false, default=false): bridge=true platform=true same=true
+  updated_at (timestamp without time zone, notnull=true, default=now()): bridge="2026-11-29T00:03:58.445Z" platform="2026-11-29T00:03:58.451Z" same=false
+  inserted_at (timestamp without time zone, notnull=true, default=now()): bridge="2026-11-29T00:03:58.445Z" platform="2026-11-29T00:03:58.451Z" same=false
+  id (uuid, notnull=true, default=gen_random_uuid()): bridge="fefdf3c7-5fc1-4c3c-ae17-1ac19822cf29" platform="dc802590-9a14-4da5-9c58-7a859d8ac4cf" same=false
+  binary_payload (bytea, notnull=false, default=null): bridge=undefined platform=undefined same=true
+  payload keys bridge=["id","mark"] platform=["id","mark"]; payload id == row id: bridge=true platform=true; payload minus id and mark same=true
+  partition: bridge=realtime.messages_2026_11_29 platform=realtime.messages_2026_11_29
+
+== M2b payload that carries its own id: kept as given?
+  [{"id":"b4b61f85-7e4c-44c2-9541-48bc604912d4","payload":{"id":"given-by-caller","mark":"m2-own-id"}}]
+
+== M3 the bridge's own refusals, through os.trial_send called by os_engine (real session)
+  topic dxb:probe: SQLSTATE 22023 | os_broadcast.send: the topic 'dxb:probe' is not a topic of os
+  topic os: alone: SQLSTATE 22023 | os_broadcast.send: the topic 'os:' is not a topic of os
+  topic NULL: SQLSTATE 22023 | os_broadcast.send: the topic NULL is not a topic of os
+  event empty: SQLSTATE 22023 | os_broadcast.send: a message names its event
+  event NULL: SQLSTATE 22023 | os_broadcast.send: a message names its event
+  payload array: SQLSTATE 22023 | os_broadcast.send: the payload is an object
+  payload scalar: SQLSTATE 22023 | os_broadcast.send: the payload is an object
+  payload NULL: SQLSTATE 22023 | os_broadcast.send: the payload is an object
+  topic OS:probe (upper case): SQLSTATE 22023 | os_broadcast.send: the topic 'OS:probe' is not a topic of os
+  rows with any m3- mark: 0
+
+== M3 select os_broadcast.send(...) by each real login session
+  os_engine: SQLSTATE 42501 | permission denied for schema os_broadcast
+  os_executor: SQLSTATE 42501 | permission denied for schema os_broadcast
+  os_intake: SQLSTATE 42501 | permission denied for schema os_broadcast
+  os_reader: SQLSTATE 42501 | permission denied for schema os_broadcast
+
+== M3 os_engine (real session): set role os_broadcaster
+  SQLSTATE 42501 | permission denied to set role "os_broadcaster"
+== M3 os_engine (real session): set role os_owner / anon (for comparison)
+  set role os_owner: SQLSTATE 42501 | permission denied to set role "os_owner"
+  set role anon: SQLSTATE 42501 | permission denied to set role "anon"

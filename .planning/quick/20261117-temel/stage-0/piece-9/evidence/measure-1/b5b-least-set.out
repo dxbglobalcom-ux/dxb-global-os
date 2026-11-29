@@ -1,0 +1,158 @@
+######## E1 no grants at all (called as os_owner; inside the definer current_user is os_owner either way)
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:13: ERROR:  permission denied for schema realtime
+LINE 1: SELECT realtime.send(pg_catalog.jsonb_build_object('mark', m...
+               ^
+QUERY:  SELECT realtime.send(pg_catalog.jsonb_build_object('mark', mark), 'probe', 'os:probe', true)
+CONTEXT:  PL/pgSQL function os.probe_send(text) line 3 at PERFORM
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:13: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:14: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+######## E2 INSERT on messages only (no USAGE on realtime)
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:28: ERROR:  permission denied for schema realtime
+LINE 1: SELECT realtime.send(pg_catalog.jsonb_build_object('mark', m...
+               ^
+QUERY:  SELECT realtime.send(pg_catalog.jsonb_build_object('mark', mark), 'probe', 'os:probe', true)
+CONTEXT:  PL/pgSQL function os.probe_send(text) line 3 at PERFORM
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:28: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+######## E3 grant authenticated to os_owner with inherit true (postgres holds admin option on authenticated)
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT ROLE
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:42: WARNING:  WarnSendingBroadcastMessage: new row violates row-level security policy for table "messages"
+ probe_send 
+------------
+ 
+(1 row)
+
+RESET
+ landed_no_insert_policy 
+-------------------------
+                       0
+(1 row)
+
+ROLLBACK
+######## E4 authenticated membership + insert policy for os:% to authenticated
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT ROLE
+CREATE POLICY
+SET
+ probe_send 
+------------
+ 
+(1 row)
+
+RESET
+ landed 
+--------
+      1
+(1 row)
+
+ROLLBACK
+######## E5 authenticated membership + insert policy to os_owner (policy names os_owner)
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT ROLE
+CREATE POLICY
+SET
+ probe_send 
+------------
+ 
+(1 row)
+
+RESET
+ landed 
+--------
+      1
+(1 row)
+
+ROLLBACK
+######## E6 grant supabase_realtime_admin to os_owner
+BEGIN
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:79: ERROR:  "supabase_realtime_admin" role memberships are reserved, only superusers can grant them
+ROLLBACK
+######## E7 grant service_role to os_owner (bypassrls attr is not inherited)
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT ROLE
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:93: WARNING:  WarnSendingBroadcastMessage: new row violates row-level security policy for table "messages"
+ probe_send 
+------------
+ 
+(1 row)
+
+RESET
+ landed 
+--------
+      0
+(1 row)
+
+ROLLBACK
+######## E8 grant anon to os_owner with inherit true + insert policy to os_owner
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT ROLE
+CREATE POLICY
+SET
+ probe_send 
+------------
+ 
+(1 row)
+
+RESET
+ landed 
+--------
+      1
+(1 row)
+
+ROLLBACK
+######## E9 alter function realtime.send / alter schema realtime as postgres
+BEGIN
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:114: ERROR:  must be owner of function realtime.send
+ROLLBACK
+BEGIN
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5b.sql:117: WARNING:  no privileges were granted for "realtime"
+GRANT
+ROLLBACK
+BEGIN
+-- may postgres disable RLS on realtime.messages (inherits the owner)?
+ALTER TABLE
+ROLLBACK

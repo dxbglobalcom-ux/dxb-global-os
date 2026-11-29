@@ -1,0 +1,26 @@
+######## E10 grant postgres to os_owner
+BEGIN
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5c.sql:2: ERROR:  permission denied to grant role "postgres"
+DETAIL:  Only roles with the ADMIN option on role "postgres" may grant this role.
+ROLLBACK
+######## E11 grant authenticator to os_owner, then USAGE?
+BEGIN
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5c.sql:4: ERROR:  "authenticator" role memberships are reserved, only superusers can grant them
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b5c.sql:4: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+######## E12 anon membership: what os_owner then inherits — counts of objects anon holds privileges on
+                              what                               | count 
+-----------------------------------------------------------------+-------
+ tables/views anon any priv in public                            |     0
+ tables/views authenticated any priv in public                   |    91
+ functions anon EXECUTE by explicit grant (not PUBLIC) in public |   140
+ functions authenticated EXECUTE by explicit grant in public     |   189
+ schemas anon USAGE                                              |    11
+ schemas authenticated USAGE                                     |    11
+(6 rows)
+
+                                                      anon_usage_schemas                                                       
+-------------------------------------------------------------------------------------------------------------------------------
+ auth, extensions, graphql, graphql_public, information_schema, net, pg_catalog, public, realtime, storage, supabase_functions
+(1 row)
+

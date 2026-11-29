@@ -1,0 +1,58 @@
+== owner of pg_notify and advisory functions
+                  oid                   | pg_get_userbyid 
+----------------------------------------+-----------------
+ pg_notify(text,text)                   | supabase_admin
+ pg_advisory_xact_lock(bigint)          | supabase_admin
+ pg_advisory_xact_lock(integer,integer) | supabase_admin
+(3 rows)
+
+== functions realtime.send body names (no advisory lock in body; see a1-catalogue.out)
+ uses_advisory | uses_notify 
+---------------+-------------
+ f             | f
+(1 row)
+
+######## B6 revoke pg_notify / advisory lock EXECUTE from PUBLIC as postgres
+BEGIN
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b6.sql:7: WARNING:  no privileges could be revoked for "pg_notify"
+REVOKE
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b6.sql:8: WARNING:  no privileges could be revoked for "pg_advisory_xact_lock"
+REVOKE
+                  oid                   |                       proacl                        
+----------------------------------------+-----------------------------------------------------
+ pg_notify(text,text)                   | {=X/supabase_admin,supabase_admin=X/supabase_admin}
+ pg_advisory_xact_lock(integer,integer) | 
+ pg_advisory_xact_lock(bigint)          | {=X/supabase_admin,supabase_admin=X/supabase_admin}
+(3 rows)
+
+ROLLBACK
+######## B6b same via set role supabase_realtime_admin
+BEGIN
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b6.sql:12: WARNING:  no privileges could be revoked for "pg_notify"
+REVOKE
+ROLLBACK
+######## B6c the send with os_owner on the anon path, after the attempted revokes (in one tx)
+BEGIN
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b6.sql:15: WARNING:  no privileges could be revoked for "pg_notify"
+REVOKE
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+GRANT ROLE
+CREATE POLICY
+SET
+ probe_send 
+------------
+ 
+(1 row)
+
+RESET
+ landed 
+--------
+      1
+(1 row)
+
+ROLLBACK

@@ -1,0 +1,48 @@
+              at              
+------------------------------
+ 2026-11-29 01:07:14.55562+00
+(1 row)
+
+                pubname                 | puballtables | pubinsert 
+----------------------------------------+--------------+-----------
+ supabase_realtime                      | f            | t
+ supabase_realtime_messages_publication | f            | t
+(2 rows)
+
+                pubname                 |      prrelid      
+----------------------------------------+-------------------
+ supabase_realtime_messages_publication | realtime.messages
+(1 row)
+
+                  slot_name                   |  plugin  | slot_type | active | temporary 
+----------------------------------------------+----------+-----------+--------+-----------
+ supabase_realtime_messages_replication_slot_ | pgoutput | logical   | t      | t
+(1 row)
+
+       relname       
+---------------------
+ messages_2026_11_28
+ messages_2026_11_29
+ messages_2026_11_30
+ messages_2026_12_01
+ messages_2026_12_02
+(5 rows)
+
+ messages_rows 
+---------------
+            45
+(1 row)
+
+        application_name         |    usename     | state  
+---------------------------------+----------------+--------
+ cluster_node_realtime@127.0.0.1 | supabase_admin | idle
+ cluster_node_realtime@127.0.0.1 | supabase_admin | idle
+ realtime_connect                | supabase_admin | idle
+ realtime_replication_connection | supabase_admin | active
+ supabase_mt_realtime            | supabase_admin | idle
+ supabase_mt_realtime            | supabase_admin | idle
+ supabase_mt_realtime            | supabase_admin | idle
+ supabase_mt_realtime            | supabase_admin | idle
+ supabase_mt_realtime            | supabase_admin | idle
+(9 rows)
+

@@ -1,0 +1,27 @@
+login os_engine: session_user=os_engine current_user=os_engine
+login os_executor: session_user=os_executor current_user=os_executor
+login os_intake: session_user=os_intake current_user=os_intake
+login os_reader: session_user=os_reader current_user=os_reader
+
+== B5 real login: os_engine calls os.probe_send (committed function; os_owner is a member of anon with inherit, insert policy to os_owner)
+  os:probe: call returned without error
+  os:probe: rows with mark before=0 after=1; notices=[]
+  dxb:probe: call returned without error
+  dxb:probe: rows with mark before=0 after=0; notices=["WARNING WarnSendingBroadcastMessage: new row violates row-level security policy for table \"messages\""]
+
+== os_engine calls realtime.send directly
+  ERROR 42501 permission denied for schema realtime
+== os_engine inserts into realtime.messages directly
+  ERROR 42501 permission denied for schema realtime
+
+== B7 LISTEN/NOTIFY with four logins: os_executor LISTEN os_wake; os_intake LISTEN dxb_ops_live; os_reader LISTEN both
+  os_executor LISTEN os_wake: accepted
+  os_intake LISTEN dxb_ops_live: accepted
+  os_reader LISTEN os_wake: accepted
+  os_reader LISTEN dxb_ops_live: accepted
+  os_engine pg_notify os_wake: accepted
+  os_engine NOTIFY dxb_ops_live: accepted
+  postgres pg_notify dxb_ops_live: accepted
+  received by os_executor: ["os_wake:wake-oacfnn"]
+  received by os_intake: ["dxb_ops_live:engine-into-old-oacfnn","dxb_ops_live:old-oacfnn"]
+  received by os_reader: ["os_wake:wake-oacfnn","dxb_ops_live:engine-into-old-oacfnn","dxb_ops_live:old-oacfnn"]

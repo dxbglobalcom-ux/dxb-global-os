@@ -1,0 +1,22 @@
+    rolname     | rolsuper | rolinherit | rolcreaterole | rolcreatedb | rolcanlogin | rolreplication | rolbypassrls | rolconnlimit | rolvaliduntil | rolconfig 
+----------------+----------+------------+---------------+-------------+-------------+----------------+--------------+--------------+---------------+-----------
+ os_broadcaster | f        | f          | f             | f           | f           | f              | f            |           -1 |               | 
+(1 row)
+
+    grantor     |    grantee     | privilege_type | is_grantable 
+----------------+----------------+----------------+--------------
+ os_broadcaster | os_broadcaster | EXECUTE        | f
+ os_broadcaster | os_owner       | EXECUTE        | f
+(2 rows)
+
+ grantor  | grantee  | privilege_type 
+----------+----------+----------------
+ os_owner | os_owner | USAGE
+ os_owner | os_owner | CREATE
+(2 rows)
+
+ bc_usage | bc_create | bc_rt_usage | owner_rt_usage 
+----------+-----------+-------------+----------------
+ f        | f         | t           | f
+(1 row)
+

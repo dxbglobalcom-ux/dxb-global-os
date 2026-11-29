@@ -1,0 +1,71 @@
+== M4b public tables: per privilege, how many tables each role holds beyond os_reader
+       r        |     p      | count 
+----------------+------------+-------
+ anon           | REFERENCES |    79
+ anon           | TRIGGER    |    79
+ anon           | TRUNCATE   |    60
+ authenticated  | REFERENCES |    90
+ authenticated  | SELECT     |    91
+ authenticated  | TRIGGER    |    90
+ authenticated  | TRUNCATE   |    70
+ os_broadcaster | REFERENCES |    79
+ os_broadcaster | TRIGGER    |    79
+ os_broadcaster | TRUNCATE   |    60
+ service_role   | INSERT     |     3
+ service_role   | REFERENCES |    94
+ service_role   | SELECT     |    16
+ service_role   | TRIGGER    |    94
+ service_role   | TRUNCATE   |    77
+(15 rows)
+
+== M4b column-level privileges anon holds (pg_attribute.attacl) by schema
+ nspname | count 
+---------+-------
+(0 rows)
+
+== M4b routine names (outside public) anon/os_broadcaster execute beyond os_reader
+                                               f                                                
+------------------------------------------------------------------------------------------------
+ net.http_get(url text, params jsonb, headers jsonb, timeout_milliseconds integer)
+ net.http_post(url text, body jsonb, params jsonb, headers jsonb, timeout_milliseconds integer)
+ os_broadcast.send(topic text, event text, payload jsonb)
+ supabase_functions.http_request()
+(4 rows)
+
+== M4b realtime tables os_broadcaster holds
+              oid              | s | i | u | d | relrowsecurity 
+-------------------------------+---+---+---+---+----------------
+ supabase_functions.migrations | t | t | t | t | f
+ supabase_functions.hooks      | t | t | t | t | f
+ realtime.schema_migrations    | t | f | f | f | f
+ realtime.subscription         | t | f | f | f | f
+ realtime.messages             | t | t | t | f | t
+(5 rows)
+
+== M4b public routines anon executes beyond os_reader: names
+                 proname                 
+-----------------------------------------
+ broadcast_approvals
+ broadcast_chat_messages
+ broadcast_cost_ledger
+ broadcast_opslive_agent_runs
+ broadcast_opslive_decisions
+ broadcast_opslive_task_events
+ broadcast_opslive_workflow_runs
+ broadcast_task_events
+ fn_agents_brain_follows_routing
+ fn_alert_on_budget_stop
+ fn_alert_on_cost_threshold
+ fn_alert_on_run_failed
+ fn_alert_supersede_on_task_done
+ fn_alerts_broadcast
+ fn_hook_violation_alert
+ fn_hook_violation_delete_resolve_alerts
+ fn_library_usage
+ fn_org_actor
+ fn_project_milestone_reached
+ fn_setting_numeric
+ fn_task_awaiting_approval_bridge
+ fn_workflow_delete_resolve_alerts
+(22 rows)
+

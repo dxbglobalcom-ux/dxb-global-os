@@ -1,0 +1,55 @@
+BEGIN
+== 4a create policy as postgres directly
+ current_user | session_user 
+--------------+--------------
+ postgres     | postgres
+(1 row)
+
+CREATE POLICY
+        polname         | polcmd |    polroles     |                                         pg_get_expr                                         
+------------------------+--------+-----------------+---------------------------------------------------------------------------------------------
+ dxb_ceo_broadcast_read | r      | {authenticated} | ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text))
+ os_probe_read          | r      | {authenticated} | ((( SELECT realtime.topic() AS topic) ~~ 'os:%'::text) AND (extension = 'broadcast'::text))
+(2 rows)
+
+== 4b drop it as postgres
+DROP POLICY
+== 4c create via set role supabase_realtime_admin
+SET
+      current_user       
+-------------------------
+ supabase_realtime_admin
+(1 row)
+
+CREATE POLICY
+RESET
+== 4d drop the set-role one as postgres
+DROP POLICY
+== 4e as os_owner (set role) create policy
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure/b4.sql:18: ERROR:  42501: permission denied for schema realtime
+LOCATION:  aclcheck_error, aclchk.c:2843
+ROLLBACK
+== 4f alter existing old policy as postgres (rolled back)
+BEGIN
+ALTER POLICY
+ROLLBACK
+== 4g policies after rollback
+        polname         
+------------------------
+ dxb_ceo_broadcast_read
+(1 row)
+
+== 4h does postgres own any policy concept: pg_policy columns
+    attname    
+---------------
+ oid
+ polname
+ polrelid
+ polcmd
+ polpermissive
+ polroles
+ polqual
+ polwithcheck
+(8 rows)
+

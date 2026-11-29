@@ -1,0 +1,4 @@
+select rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil, rolconfig from pg_roles where rolname='os_broadcaster';
+select a.grantor::regrole grantor, case a.grantee when 0 then 'PUBLIC' else a.grantee::regrole::text end grantee, a.privilege_type, a.is_grantable from pg_proc p, lateral aclexplode(p.proacl) a where p.pronamespace='os_broadcast'::regnamespace;
+select a.grantor::regrole grantor, case a.grantee when 0 then 'PUBLIC' else a.grantee::regrole::text end grantee, a.privilege_type from pg_namespace n, lateral aclexplode(n.nspacl) a where n.nspname='os_broadcast';
+select has_schema_privilege('os_broadcaster','os_broadcast','usage') bc_usage, has_schema_privilege('os_broadcaster','os_broadcast','create') bc_create, has_schema_privilege('os_broadcaster','realtime','usage') bc_rt_usage, has_schema_privilege('os_owner','realtime','usage') owner_rt_usage;

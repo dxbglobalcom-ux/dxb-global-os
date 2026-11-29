@@ -1,0 +1,66 @@
+== M1 role attributes
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m1.sql:2: ERROR:  column "rolconfig" does not exist
+LINE 1: ...iduntil, rolpassword is not null as has_password, rolconfig ...
+                                                             ^
+== M1 every membership row naming os_broadcaster
+      role      |     member     | admin_option | inherit_option | set_option |    grantor     
+----------------+----------------+--------------+----------------+------------+----------------
+ anon           | os_broadcaster | f            | t              | f          | postgres
+ os_broadcaster | postgres       | t            | f              | f          | supabase_admin
+ os_broadcaster | postgres       | f            | f              | t          | postgres
+(3 rows)
+
+== M1 schema os_broadcast
+   nspname    |  owner   |         nspacl         
+--------------+----------+------------------------
+ os_broadcast | os_owner | {os_owner=UC/os_owner}
+(1 row)
+
+                                 obj_description                                 
+---------------------------------------------------------------------------------
+ the bridge to the platform's broadcast: one function, called by the doors of os
+(1 row)
+
+== M1 function
+                oid                 |     owner      | prosecdef |      proconfig       |                           proacl                            | provolatile | proisstrict 
+------------------------------------+----------------+-----------+----------------------+-------------------------------------------------------------+-------------+-------------
+ os_broadcast.send(text,text,jsonb) | os_broadcaster | t         | {"search_path=\"\""} | {os_broadcaster=X/os_broadcaster,os_owner=X/os_broadcaster} | v           | f
+(1 row)
+
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m1.sql:10: ERROR:  set-returning functions are not allowed in CASE
+LINE 1: ...lode(proacl)).grantee when 0 then 'PUBLIC' else ((aclexplode...
+                                                             ^
+HINT:  You might be able to move the set-returning function into a LATERAL FROM item.
+      role      | has_function_privilege 
+----------------+------------------------
+ os_owner       | t
+ os_broadcaster | t
+ os_engine      | f
+ os_executor    | f
+ os_intake      | f
+ os_reader      | f
+ anon           | f
+ authenticated  | f
+ service_role   | f
+ postgres       | f
+(10 rows)
+
+== M1 policies (pg_policies) on realtime.messages
+       policyname       | permissive |      roles       |  cmd   |                                   qual                                    |                                with_check                                 
+------------------------+------------+------------------+--------+---------------------------------------------------------------------------+---------------------------------------------------------------------------
+ dxb_ceo_broadcast_read | PERMISSIVE | {authenticated}  | SELECT | ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) | 
+ os_broadcast_read      | PERMISSIVE | {authenticated}  | SELECT | ((realtime.topic() ~~ 'os:%'::text) AND (extension = 'broadcast'::text))  | 
+ os_broadcast_send      | PERMISSIVE | {os_broadcaster} | INSERT |                                                                           | ((topic ~~ 'os:%'::text) AND (extension = 'broadcast'::text) AND private)
+(3 rows)
+
+== M1 everything in schema os_broadcast
+ relname | relkind 
+---------+---------
+(0 rows)
+
+== owner of realtime.messages and rls
+ relname  |     pg_get_userbyid     | relrowsecurity | relforcerowsecurity |                                                                                                                                  relacl                                                                                                                                  
+----------+-------------------------+----------------+---------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ messages | supabase_realtime_admin | t              | f                   | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin,anon=arw/supabase_realtime_admin,authenticated=arw/supabase_realtime_admin,service_role=arw/supabase_realtime_admin}
+(1 row)
+

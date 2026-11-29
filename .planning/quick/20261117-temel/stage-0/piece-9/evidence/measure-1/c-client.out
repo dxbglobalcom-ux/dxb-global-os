@@ -1,0 +1,45 @@
+user created: ok id=7192887f-0b26-4091-8319-e6111c3a63fa
+
+== C9 signed-in client, private os:probe, 5 sends through os.probe_send as os_engine
+join: first=SUBSCRIBED after 18 ms; statuses=["SUBSCRIBED @18ms"]
+send 1: mark=0754af9d0d received=false (10 s) other_messages=0 rows=1
+send 2: mark=7c4aa9bbd7 received=true 3 ms other_messages=0 rows=1
+send 3: mark=bf90eb230f received=true 2 ms other_messages=0 rows=1
+send 4: mark=fae01420ad received=true 2 ms other_messages=0 rows=1
+send 5: mark=0f934fc577 received=true 3 ms other_messages=0 rows=1
+latencies ms: [3,2,2,3]; max=3
+
+== C10a anonymous client (anon key, no sign-in) on private os:probe
+first=CHANNEL_ERROR after 5005 ms; err=Unauthorized: You do not have permissions to read from this Channel topic: os:probe; all statuses after 3 s more=["CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @5005ms"]
+anon got the os mark? false (signed-in control got it: true) messages to anon total=0
+
+== C10b signed-in client on private dxb:probe (old policy dxb:%), cross sends
+dxb join: first=SUBSCRIBED after 4 ms; statuses=["SUBSCRIBED @4ms"]
+os send 2fa73f9adb: dxb subscriber got it=false; os subscriber got it=true
+dxb send (postgres, realtime.send) 58d9290e29: dxb subscriber got it=true in 6 ms; os subscriber got it=false
+
+== C10c signed-in client on os:probe as PUBLIC channel while sends are private
+public join: first=SUBSCRIBED after 3 ms; statuses=["SUBSCRIBED @3ms"]
+private send 36dbe89689: public subscriber got it=false; private subscriber got it=true
+PUBLIC send (private=false) f5804a45ef: public subscriber got it=true in 2 ms; private subscriber got it=false
+anonymous client on os:probe as PUBLIC channel:
+anon public join: first=SUBSCRIBED after 3 ms
+PUBLIC send 81d368cf1f: anonymous public subscriber got it=true
+
+== C10d signed-in client on a topic with no policy (zz:probe, private)
+zz join: first=CHANNEL_ERROR after 5005 ms; err=Unauthorized: You do not have permissions to read from this Channel topic: zz:probe; statuses=["CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: zz:probe @5005ms"]
+
+== C11 sends that return without error and are not delivered (private os:probe subscriber standing)
+postgres: realtime.send with a scalar payload '"x"': error=none; notices=["WARNING WarnSendingBroadcastMessage: cannot set path in scalar"]; rows=0; delivered os=0 dxb=0 zz=0
+postgres: realtime.send with a JSON array payload: error=none; notices=["WARNING WarnSendingBroadcastMessage: path element at position 1 is not an integer: \"id\""]; rows=0; delivered os=0 dxb=0 zz=0
+os_engine: os.probe_send to dxb:probe (insert policy refuses): error=none; notices=["WARNING WarnSendingBroadcastMessage: new row violates row-level security policy for table \"messages\""]; rows=0; delivered os=0 dxb=0 zz=0
+postgres: realtime.send to zz:probe (no select policy; row lands, no subscriber may join): error=none; notices=[]; rows=1; delivered os=0 dxb=0 zz=0
+os_engine: os.probe_send to os:nobody (no subscriber): error=none; notices=[]; rows=1; delivered os=0 dxb=0 zz=0
+
+== final statuses
+a: ["SUBSCRIBED @18ms"] messages=7
+n: ["CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @5005ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @11008ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @18011ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @28015ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @43018ms"] messages=0
+b: ["SUBSCRIBED @4ms"] messages=1
+c: ["SUBSCRIBED @3ms"] messages=2
+n2: ["SUBSCRIBED @3ms"] messages=1
+d: ["CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: zz:probe @5005ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: zz:probe @11008ms","CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: zz:probe @18009ms"] messages=0

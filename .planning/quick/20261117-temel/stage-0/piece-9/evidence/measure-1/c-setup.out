@@ -1,0 +1,23 @@
+== committed setup for B5 real-login call, B7 and C (instance is destroyed at the end)
+BEGIN
+GRANT ROLE
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+CREATE POLICY
+CREATE POLICY
+COMMIT
+        polname         | polcmd |    polroles     |                                     q                                     |                              wc                               
+------------------------+--------+-----------------+---------------------------------------------------------------------------+---------------------------------------------------------------
+ dxb_ceo_broadcast_read | r      | {authenticated} | ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) | 
+ os_probe_read          | r      | {authenticated} | ((realtime.topic() ~~ 'os:%'::text) AND (extension = 'broadcast'::text))  | 
+ os_probe_send          | a      | {os_owner}      |                                                                           | ((topic ~~ 'os:%'::text) AND (extension = 'broadcast'::text))
+(3 rows)
+
+               oid                | pg_get_userbyid | prosecdef |      proconfig       |                   proacl                   
+----------------------------------+-----------------+-----------+----------------------+--------------------------------------------
+ os.probe_send(text,text,boolean) | os_owner        | t         | {"search_path=\"\""} | {os_owner=X/os_owner,os_engine=X/os_owner}
+(1 row)
+

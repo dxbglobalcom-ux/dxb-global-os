@@ -1,0 +1,23 @@
+     name     | external_id  | suspend | private_only | notify_private_alpha | broadcast_adapter | max_events_per_second | max_payload_size_in_kb | presence_enabled | migrations_ran | has_jwks 
+--------------+--------------+---------+--------------+----------------------+-------------------+-----------------------+------------------------+------------------+----------------+----------
+ realtime-dev | realtime-dev | f       | f            | f                    | gen_rpc           |                   100 |                   3000 | f                |             78 | t
+(1 row)
+
+ tenant_external_id |       type       | has_settings 
+--------------------+------------------+--------------
+ realtime-dev       | postgres_cdc_rls | t
+(1 row)
+
+ id | name | enabled | inserted_at | updated_at 
+----+------+---------+-------------+------------
+(0 rows)
+
+ANON_KEY (present, not printed)
+API_URL http://127.0.0.1:54521
+DB_URL (present, not printed)
+GRAPHQL_URL http://127.0.0.1:54521/graphql/v1
+JWT_SECRET (present, not printed)
+PUBLISHABLE_KEY (present, not printed)
+REST_URL http://127.0.0.1:54521/rest/v1
+SECRET_KEY (present, not printed)
+SERVICE_ROLE_KEY (present, not printed)

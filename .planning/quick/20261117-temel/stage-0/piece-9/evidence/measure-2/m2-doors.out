@@ -1,0 +1,23 @@
+== trial doors, made by the installer as a real door of os is made (set role os_owner, then the text)
+                                   version                                    
+------------------------------------------------------------------------------
+ PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit
+(1 row)
+
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+COMMIT
+              oid               | pg_get_userbyid | prosecdef |      proconfig       |                                         proacl                                         
+--------------------------------+-----------------+-----------+----------------------+----------------------------------------------------------------------------------------
+ os.liveness_beat()             | os_owner        | t         | {"search_path=\"\""} | {os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}
+ os.trial_look()                | os_owner        | t         | {"search_path=\"\""} | {os_owner=X/os_owner,os_engine=X/os_owner}
+ os.trial_send(text,text,jsonb) | os_owner        | t         | {"search_path=\"\""} | {os_owner=X/os_owner,os_engine=X/os_owner}
+(3 rows)
+

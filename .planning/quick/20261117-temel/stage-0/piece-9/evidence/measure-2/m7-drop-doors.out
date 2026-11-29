@@ -1,0 +1,11 @@
+BEGIN
+SET
+DROP FUNCTION
+DROP FUNCTION
+RESET
+COMMIT
+        oid         
+--------------------
+ os.liveness_beat()
+(1 row)
+

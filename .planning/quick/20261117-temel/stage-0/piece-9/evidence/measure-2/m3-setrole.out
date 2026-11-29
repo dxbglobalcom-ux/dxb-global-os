@@ -1,0 +1,137 @@
+== binary_payload of the two M2 rows
+    mark     | binary_payload_null 
+-------------+---------------------
+ m2-bridge   | t
+ m2-platform | t
+(2 rows)
+
+== as os_owner (set role by the installer): the bridge with bad arguments, then good
+SET
+ current_user 
+--------------
+ os_owner
+(1 row)
+
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:7: ERROR:  22023: os_broadcast.send: the topic 'dxb:probe' is not a topic of os
+CONTEXT:  PL/pgSQL function os_broadcast.send(text,text,jsonb) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:8: ERROR:  22023: os_broadcast.send: the topic 'os:' is not a topic of os
+CONTEXT:  PL/pgSQL function os_broadcast.send(text,text,jsonb) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:9: ERROR:  22023: os_broadcast.send: the topic NULL is not a topic of os
+CONTEXT:  PL/pgSQL function os_broadcast.send(text,text,jsonb) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:10: ERROR:  22023: os_broadcast.send: a message names its event
+CONTEXT:  PL/pgSQL function os_broadcast.send(text,text,jsonb) line 10 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:11: ERROR:  22023: os_broadcast.send: the payload is an object
+CONTEXT:  PL/pgSQL function os_broadcast.send(text,text,jsonb) line 13 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:12: ERROR:  22023: os_broadcast.send: the payload is an object
+CONTEXT:  PL/pgSQL function os_broadcast.send(text,text,jsonb) line 13 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+ send 
+------
+ 
+(1 row)
+
+== as os_owner: insert into realtime.messages directly
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:15: ERROR:  42501: permission denied for schema realtime
+LINE 1: insert into realtime.messages (topic, extension, private, ev...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+== as os_owner: realtime.send directly
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:17: ERROR:  42501: permission denied for schema realtime
+LINE 1: select realtime.send('{"mark":"m3o-rtsend"}'::jsonb,'look','...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+RESET
+== as os_broadcaster (set role by the installer)
+SET
+  current_user  | session_user 
+----------------+--------------
+ os_broadcaster | postgres
+(1 row)
+
+-- direct insert, dxb: topic
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:23: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+-- direct insert, os: topic, private = false
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:25: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+-- direct insert, os: topic, private NULL (column default is false; explicit null)
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:27: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+-- direct insert, os: topic, private omitted (default false)
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:29: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+-- direct insert, os: topic, extension presence
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:31: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+-- direct insert, the one shape the policy allows (control): os: topic, broadcast, private
+INSERT 0 1
+-- direct insert, os: alone (the policy allows what the function refuses?)
+INSERT 0 1
+-- select / update / delete
+ rows_seen 
+-----------
+         0
+(1 row)
+
+UPDATE 0
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:39: ERROR:  42501: permission denied for table messages
+LOCATION:  aclcheck_error, aclchk.c:2843
+-- update of its own os: row only
+UPDATE 0
+-- create in its schema
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:43: ERROR:  42501: permission denied for schema os_broadcast
+LINE 1: create table os_broadcast.x();
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:44: ERROR:  42501: permission denied for schema os_broadcast
+LOCATION:  aclcheck_error, aclchk.c:2843
+-- realtime.send as os_broadcaster
+ send 
+------
+ 
+(1 row)
+
+-- become someone else
+SET
+RESET
+== anon and authenticated (set role by the installer) call the bridge
+SET
+ current_user 
+--------------
+ anon
+(1 row)
+
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:53: ERROR:  42501: permission denied for schema os_broadcast
+LINE 1: select os_broadcast.send('os:probe','look','{"mark":"m3-anon...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+RESET
+SET
+ current_user  
+---------------
+ authenticated
+(1 row)
+
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:57: ERROR:  42501: permission denied for schema os_broadcast
+LINE 1: select os_broadcast.send('os:probe','look','{"mark":"m3-auth...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+RESET
+== the four logins by set role, for completeness (installer may not be able to)
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-2/m3-setrole.sql:60: ERROR:  42501: permission denied to set role "os_engine"
+LOCATION:  call_string_check_hook, guc.c:6938
+RESET
+== rows that landed with any m3 mark
+    mark     |  topic   | extension | private 
+-------------+----------+-----------+---------
+ m3b-allowed | os:probe | broadcast | t
+ m3b-bare    | os:      | broadcast | t
+ m3b-rtsend  | os:probe | broadcast | t
+ m3o-good    | os:probe | broadcast | t
+(4 rows)
+

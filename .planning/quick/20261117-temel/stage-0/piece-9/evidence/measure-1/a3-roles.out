@@ -1,0 +1,89 @@
+== postgres attributes
+         rolname         | rolsuper | rolinherit | rolcreaterole | rolcreatedb | rolcanlogin | rolreplication | rolbypassrls 
+-------------------------+----------+------------+---------------+-------------+-------------+----------------+--------------
+ anon                    | f        | t          | f             | f           | f           | f              | f
+ authenticated           | f        | t          | f             | f           | f           | f              | f
+ os_engine               | f        | f          | f             | f           | t           | f              | f
+ os_owner                | f        | f          | f             | f           | f           | f              | f
+ postgres                | f        | t          | t             | t           | t           | t              | t
+ service_role            | f        | t          | f             | f           | f           | f              | t
+ supabase_admin          | t        | t          | t             | t           | t           | t              | t
+ supabase_realtime_admin | f        | f          | f             | f           | f           | f              | f
+(8 rows)
+
+== memberships of postgres (role granted -> postgres)
+       granted_role       | admin_option | inherit_option | set_option |    grantor     
+--------------------------+--------------+----------------+------------+----------------
+ anon                     | t            | t              | t          | supabase_admin
+ authenticated            | t            | t              | t          | supabase_admin
+ authenticator            | t            | t              | t          | supabase_admin
+ os_engine                | t            | f              | f          | supabase_admin
+ os_executor              | t            | f              | f          | supabase_admin
+ os_intake                | t            | f              | f          | supabase_admin
+ os_owner                 | f            | f              | t          | postgres
+ os_owner                 | t            | f              | f          | supabase_admin
+ os_reader                | t            | f              | f          | supabase_admin
+ pg_create_subscription   | t            | t              | t          | supabase_admin
+ pg_monitor               | t            | t              | t          | supabase_admin
+ pg_read_all_data         | t            | t              | t          | supabase_admin
+ pg_signal_backend        | t            | t              | t          | supabase_admin
+ service_role             | t            | t              | t          | supabase_admin
+ supabase_functions_admin | f            | t              | t          | supabase_admin
+ supabase_privileged_role | f            | t              | t          | supabase_admin
+ supabase_realtime_admin  | f            | t              | t          | supabase_admin
+(17 rows)
+
+== who is member of supabase_realtime_admin / os_owner
+          role           |  member  | inherit_option | set_option | admin_option 
+-------------------------+----------+----------------+------------+--------------
+ os_owner                | postgres | f              | t          | f
+ os_owner                | postgres | f              | f          | t
+ supabase_realtime_admin | postgres | t              | t          | f
+(3 rows)
+
+== memberships of os_owner and os_engine (what they are members of)
+ member | of_role 
+--------+---------
+(0 rows)
+
+== pg_has_role checks
+ set_rt | usage_rt | mem_rt | set_sa | mem_sa | set_oo | usage_oo 
+--------+----------+--------+--------+--------+--------+----------
+ t      | t        | t      | f      | f      | t      | f
+(1 row)
+
+== privilege matrix
+     role      | rt_usage | rt_create | msg_select | msg_insert | send_exec | topic_exec | notify_exec | uuid_exec 
+---------------+----------+-----------+------------+------------+-----------+------------+-------------+-----------
+ postgres      | t        | t         | t          | t          | t         | t          | t           | t
+ os_owner      | f        | f         | f          | f          | t         | t          | t           | t
+ os_engine     | f        | f         | f          | f          | t         | t          | t           | t
+ authenticated | t        | f         | t          | t          | t         | t          | t           | t
+ anon          | t        | f         | t          | t          | t         | t          | t           | t
+ service_role  | t        | f         | t          | t          | t         | t          | t           | t
+(6 rows)
+
+== pg_notify acl and advisory lock acls
+                    oid                     | proacl 
+--------------------------------------------+--------
+ pg_advisory_lock(bigint)                   | 
+ pg_advisory_lock(integer,integer)          | 
+ pg_notify(text,text)                       | 
+ pg_advisory_xact_lock(bigint)              | 
+ pg_try_advisory_xact_lock(bigint)          | 
+ pg_advisory_xact_lock(integer,integer)     | 
+ pg_try_advisory_xact_lock(integer,integer) | 
+(7 rows)
+
+== ownership of the policy table and the relation for policies
+        polname         |     polrelid      |       table_owner       
+------------------------+-------------------+-------------------------
+ dxb_ceo_broadcast_read | realtime.messages | supabase_realtime_admin
+(1 row)
+
+== database PUBLIC grants
+ datname  |                                                              datacl                                                              
+----------+----------------------------------------------------------------------------------------------------------------------------------
+ postgres | {=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}
+(1 row)
+

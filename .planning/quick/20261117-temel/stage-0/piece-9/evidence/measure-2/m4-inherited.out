@@ -1,0 +1,137 @@
+== baseline: ACL entries anywhere that name os_reader (a role that is a member of nothing), and its memberships
+ reader_memberships 
+--------------------
+                  0
+(1 row)
+
+     k     | count 
+-----------+-------
+ class     |     0
+ proc      |     0
+ namespace |     0
+(3 rows)
+
+== memberships of anon, authenticated, service_role (what each inherits in turn)
+ member | role | inherit_option 
+--------+------+----------------
+(0 rows)
+
+    rolname     | rolbypassrls | rolinherit 
+----------------+--------------+------------
+ os_broadcaster | f            | f
+ authenticated  | f            | t
+ anon           | f            | t
+ service_role   | t            | t
+(4 rows)
+
+== schemas present (outside pg_catalog/information_schema/pg_toast/pg_temp)
+       nspname       |  pg_get_userbyid  
+---------------------+-------------------
+ _realtime           | postgres
+ auth                | supabase_admin
+ dxb_internal        | postgres
+ extensions          | postgres
+ graphql             | supabase_admin
+ graphql_public      | supabase_admin
+ net                 | supabase_admin
+ os                  | os_owner
+ os_broadcast        | os_owner
+ os_chain            | postgres
+ pgboss              | postgres
+ pgbouncer           | pgbouncer
+ public              | pg_database_owner
+ realtime            | supabase_admin
+ storage             | supabase_admin
+ supabase_functions  | supabase_admin
+ supabase_migrations | postgres
+ vault               | supabase_admin
+(18 rows)
+
+CREATE TABLE
+INSERT 0 5
+SELECT 4079
+DELETE 3551
+SELECT 2640
+SELECT 659
+== M4 totals: objects on which the role holds some privilege that a role of no membership (os_reader) does not
+       r        | tables | sequences | routines | schemas | total 
+----------------+--------+-----------+----------+---------+-------
+ os_broadcaster |     84 |        16 |       26 |       7 |   133
+ anon           |     84 |        16 |       25 |       7 |   132
+ authenticated  |    101 |        16 |       73 |       7 |   197
+ service_role   |    101 |        16 |       72 |       8 |   197
+(4 rows)
+
+== M4 by schema
+        sch         |       r        | tables | sequences | routines | schemas 
+--------------------+----------------+--------+-----------+----------+---------
+ auth               | os_broadcaster |      0 |         0 |        0 |       1
+ auth               | anon           |      0 |         0 |        0 |       1
+ auth               | authenticated  |      0 |         0 |        0 |       1
+ auth               | service_role   |      0 |         0 |        0 |       1
+ extensions         | os_broadcaster |      0 |         0 |        0 |       1
+ extensions         | anon           |      0 |         0 |        0 |       1
+ extensions         | authenticated  |      0 |         0 |        0 |       1
+ extensions         | service_role   |      0 |         0 |        0 |       1
+ graphql            | os_broadcaster |      0 |         0 |        0 |       1
+ graphql            | anon           |      0 |         0 |        0 |       1
+ graphql            | authenticated  |      0 |         0 |        0 |       1
+ graphql            | service_role   |      0 |         0 |        0 |       1
+ graphql_public     | os_broadcaster |      0 |         0 |        0 |       1
+ graphql_public     | anon           |      0 |         0 |        0 |       1
+ graphql_public     | authenticated  |      0 |         0 |        0 |       1
+ graphql_public     | service_role   |      0 |         0 |        0 |       1
+ net                | os_broadcaster |      0 |         0 |        2 |       0
+ net                | anon           |      0 |         0 |        2 |       0
+ net                | authenticated  |      0 |         0 |        2 |       0
+ net                | service_role   |      0 |         0 |        2 |       0
+ os_broadcast       | os_broadcaster |      0 |         0 |        1 |       0
+ public             | os_broadcaster |     79 |        14 |       22 |       0
+ public             | anon           |     79 |        14 |       22 |       0
+ public             | authenticated  |     96 |        14 |       70 |       0
+ public             | service_role   |     94 |        14 |       66 |       0
+ realtime           | os_broadcaster |      3 |         1 |        0 |       1
+ realtime           | anon           |      3 |         1 |        0 |       1
+ realtime           | authenticated  |      3 |         1 |        0 |       1
+ realtime           | service_role   |      3 |         1 |        0 |       1
+ storage            | os_broadcaster |      0 |         0 |        0 |       1
+ storage            | anon           |      0 |         0 |        0 |       1
+ storage            | authenticated  |      0 |         0 |        0 |       1
+ storage            | service_role   |      0 |         0 |        0 |       1
+ supabase_functions | os_broadcaster |      2 |         1 |        1 |       1
+ supabase_functions | anon           |      2 |         1 |        1 |       1
+ supabase_functions | authenticated  |      2 |         1 |        1 |       1
+ supabase_functions | service_role   |      2 |         1 |        1 |       1
+ vault              | service_role   |      2 |         0 |        3 |       1
+(38 rows)
+
+== M4 tables with S/I/U/D, by schema (extra over os_reader per privilege)
+       r        |        sch         | sel | ins | upd | del 
+----------------+--------------------+-----+-----+-----+-----
+ authenticated  | public             |  91 |   0 |   0 |   0
+ service_role   | public             |  16 |   3 |   0 |   0
+ anon           | realtime           |   3 |   1 |   1 |   0
+ authenticated  | realtime           |   3 |   1 |   1 |   0
+ os_broadcaster | realtime           |   3 |   1 |   1 |   0
+ service_role   | realtime           |   3 |   1 |   1 |   0
+ anon           | supabase_functions |   2 |   2 |   2 |   2
+ authenticated  | supabase_functions |   2 |   2 |   2 |   2
+ os_broadcaster | supabase_functions |   2 |   2 |   2 |   2
+ service_role   | supabase_functions |   2 |   2 |   2 |   2
+ service_role   | vault              |   2 |   0 |   0 |   2
+(11 rows)
+
+== M4 check: os_broadcaster as itself (set role) counts tables with SELECT in public, versus the computed one
+SET
+ tables_select_public_as_itself 
+--------------------------------
+                              0
+(1 row)
+
+RESET
+== M4 RLS: of public tables os_broadcaster can SELECT, how many have row security enabled
+ total | rls_on 
+-------+--------
+     0 |      0
+(1 row)
+
