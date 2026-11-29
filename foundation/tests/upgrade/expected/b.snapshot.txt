@@ -24,6 +24,12 @@ column os.parts_id_seq 2 log_cnt type bigint not-null t identity - generated - c
 column os.parts_id_seq 3 is_called type boolean not-null t identity - generated - collation - default -
 column os.parts_view 1 id type bigint not-null f identity - generated - collation - default -
 column os.parts_view 2 twice type double precision not-null f identity - generated - collation - default -
+column os.realtime_messages 1 id type uuid not-null f identity - generated - collation - default -
+column os.realtime_messages 2 payload type jsonb not-null f identity - generated - collation - default -
+column os.realtime_messages 3 event type text not-null f identity - generated - collation - default -
+column os.realtime_messages 4 topic type text not-null f identity - generated - collation - default -
+column os.realtime_messages 5 private type boolean not-null f identity - generated - collation - default -
+column os.realtime_messages 6 extension type text not-null f identity - generated - collation - default -
 column os.ticket_seq 1 last_value type bigint not-null t identity - generated - collation - default -
 column os.ticket_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
 column os.ticket_seq 3 is_called type boolean not-null t identity - generated - collation - default -
@@ -34,12 +40,11 @@ column os_chain.ledger 4 hash type text not-null t identity - generated - collat
 column os_chain.ledger 5 applied_at type timestamp with time zone not-null t identity - generated - collation - default -
 column os_chain.ledger 6 applied_by type text not-null t identity - generated - collation - default -
 column os_chain.ledger 7 runner_version type text not-null t identity - generated - collation - default -
-comment function os_broadcast.send(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) 00001|bridge: writes one private broadcast on an os: topic
-comment schema os_broadcast 00001|the bridge to the platform's broadcast: one function, called by the doors of os
 comment table os.kinds 00001|vocabulary: kinds of parts
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
 comment table os.parts 00001|parts of the fixture,
 comment table os.parts 00002|in two lines
+comment view os.realtime_messages 00001|the platform's realtime.messages under a name of os: the owner inserts through it and reads nothing
 constraint os.kinds kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name)
 constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))
 constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))
@@ -70,10 +75,8 @@ enum-label os.mood 2 'busy'
 function os.count_parts(integer) kind f owner os_owner language sql returns bigint definer t volatility s strict t parallel u leakproof f cost 100 rows 0
 function os.next_ticket(text) kind f owner os_owner language sql returns text definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.parts_touch() kind f owner os_owner language plpgsql returns trigger definer f volatility v strict f parallel u leakproof f cost 100 rows 0
-function os_broadcast.send(text,text,jsonb) kind f owner os_broadcaster language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function-arguments os.count_parts(integer) min_qty integer
 function-arguments os.next_ticket(text) prefix text DEFAULT 'T-'::text
-function-arguments os_broadcast.send(text,text,jsonb) topic text, event text, payload jsonb
 function-body os.count_parts(integer) 00001|select count(*) from os.parts where qty > min_qty
 function-body os.next_ticket(text) 00001|select prefix || nextval('os.ticket_seq')::text
 function-body os.parts_touch() 00001|
@@ -82,29 +85,8 @@ function-body os.parts_touch() 00003|  new.qty := coalesce(new.qty, 1);
 function-body os.parts_touch() 00004|  return new;
 function-body os.parts_touch() 00005|end;
 function-body os.parts_touch() 00006|
-function-body os_broadcast.send(text,text,jsonb) 00001|
-function-body os_broadcast.send(text,text,jsonb) 00002|declare
-function-body os_broadcast.send(text,text,jsonb) 00003|  made_id uuid := pg_catalog.gen_random_uuid();
-function-body os_broadcast.send(text,text,jsonb) 00004|begin
-function-body os_broadcast.send(text,text,jsonb) 00005|  if topic is null or pg_catalog.left(topic, 3) <> 'os:' or pg_catalog.length(topic) < 4 then
-function-body os_broadcast.send(text,text,jsonb) 00006|    raise exception 'os_broadcast.send: the topic % is not a topic of os', pg_catalog.quote_nullable(topic)
-function-body os_broadcast.send(text,text,jsonb) 00007|      using errcode = 'invalid_parameter_value';
-function-body os_broadcast.send(text,text,jsonb) 00008|  end if;
-function-body os_broadcast.send(text,text,jsonb) 00009|  if event is null or event = '' then
-function-body os_broadcast.send(text,text,jsonb) 00010|    raise exception 'os_broadcast.send: a message names its event' using errcode = 'invalid_parameter_value';
-function-body os_broadcast.send(text,text,jsonb) 00011|  end if;
-function-body os_broadcast.send(text,text,jsonb) 00012|  if payload is null or pg_catalog.jsonb_typeof(payload) <> 'object' then
-function-body os_broadcast.send(text,text,jsonb) 00013|    raise exception 'os_broadcast.send: the payload is an object' using errcode = 'invalid_parameter_value';
-function-body os_broadcast.send(text,text,jsonb) 00014|  end if;
-function-body os_broadcast.send(text,text,jsonb) 00015|  insert into realtime.messages (id, payload, event, topic, private, extension)
-function-body os_broadcast.send(text,text,jsonb) 00016|  values (made_id,
-function-body os_broadcast.send(text,text,jsonb) 00017|          case when payload ? 'id' then payload else pg_catalog.jsonb_set(payload, '{id}', pg_catalog.to_jsonb(made_id)) end,
-function-body os_broadcast.send(text,text,jsonb) 00018|          event, topic, true, 'broadcast');
-function-body os_broadcast.send(text,text,jsonb) 00019|end
-function-body os_broadcast.send(text,text,jsonb) 00020|
 function-setting os.count_parts(integer) search_path=""
 function-setting os.count_parts(integer) work_mem=8MB
-function-setting os_broadcast.send(text,text,jsonb) search_path=""
 grant column os.parts.qty to os_intake UPDATE option f by os_owner stored
 grant database postgres to PUBLIC CONNECT option f by postgres stored
 grant database postgres to PUBLIC TEMPORARY option f by postgres stored
@@ -120,8 +102,6 @@ grant function os.count_parts(integer) to os_owner EXECUTE option f by os_owner 
 grant function os.count_parts(integer) to os_reader EXECUTE option f by os_owner stored
 grant function os.next_ticket(text) to os_owner EXECUTE option f by os_owner stored
 grant function os.parts_touch() to os_owner EXECUTE option f by os_owner stored
-grant function os_broadcast.send(text,text,jsonb) to os_broadcaster EXECUTE option f by os_broadcaster stored
-grant function os_broadcast.send(text,text,jsonb) to os_owner EXECUTE option f by os_broadcaster stored
 grant relation os.kinds to os_owner DELETE option f by os_owner default
 grant relation os.kinds to os_owner INSERT option f by os_owner default
 grant relation os.kinds to os_owner MAINTAIN option f by os_owner default
@@ -168,6 +148,14 @@ grant relation os.parts_view to os_owner SELECT option f by os_owner default
 grant relation os.parts_view to os_owner TRIGGER option f by os_owner default
 grant relation os.parts_view to os_owner TRUNCATE option f by os_owner default
 grant relation os.parts_view to os_owner UPDATE option f by os_owner default
+grant relation os.realtime_messages to os_owner DELETE option f by os_owner default
+grant relation os.realtime_messages to os_owner INSERT option f by os_owner default
+grant relation os.realtime_messages to os_owner MAINTAIN option f by os_owner default
+grant relation os.realtime_messages to os_owner REFERENCES option f by os_owner default
+grant relation os.realtime_messages to os_owner SELECT option f by os_owner default
+grant relation os.realtime_messages to os_owner TRIGGER option f by os_owner default
+grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner default
+grant relation os.realtime_messages to os_owner UPDATE option f by os_owner default
 grant relation os.ticket_seq to os_engine USAGE option f by os_owner stored
 grant relation os.ticket_seq to os_owner SELECT option f by os_owner stored
 grant relation os.ticket_seq to os_owner UPDATE option f by os_owner stored
@@ -181,6 +169,7 @@ grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
 grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
 grant relation os_chain.ledger to postgres UPDATE option f by postgres default
 grant relation public.snap_probe to os_reader SELECT option f by postgres stored
+grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
 grant relation snap_elsewhere.owned to os_owner DELETE option f by os_owner default
 grant relation snap_elsewhere.owned to os_owner INSERT option f by os_owner default
 grant relation snap_elsewhere.owned to os_owner MAINTAIN option f by os_owner default
@@ -195,8 +184,6 @@ grant schema os to os_intake USAGE option f by os_owner stored
 grant schema os to os_owner CREATE option f by os_owner stored
 grant schema os to os_owner USAGE option f by os_owner stored
 grant schema os to os_reader USAGE option f by os_owner stored
-grant schema os_broadcast to os_owner CREATE option f by os_owner stored
-grant schema os_broadcast to os_owner USAGE option f by os_owner stored
 grant schema os_chain to postgres CREATE option f by postgres default
 grant schema os_chain to postgres USAGE option f by postgres default
 grant schema snap_elsewhere to os_owner CREATE option f by postgres stored
@@ -217,13 +204,10 @@ ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
-ledger 5 0005-broadcast.sql schema b29b56bd7b6d646bc93191716f6e3253d143cef35e079e8017efd94af16faaed runner 1
+ledger 5 0005-broadcast.sql schema f4391a4da4af1f65d8fa7fd45d299b08968e5426c4fb87274f2e904f37edada8 runner 1
 ledger 6 9003-inside.sql schema a4035d4978c6f4aac58fef4399cdf885688c96982d0cde00cd5a88ba26802eca runner 1
 ledger 7 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
 ledger 8 9005-grade-size-notes.sql schema 84045c55951c232b139cd8a61ce7840d4d8051e0cf32b430fb055ec0dd56a20d runner 1
-member anon has os_broadcaster admin f inherit t set f by postgres
-member os_broadcaster has postgres admin f inherit f set t by postgres
-member os_broadcaster has postgres admin t inherit f set f by supabase_admin
 member os_engine has postgres admin t inherit f set f by supabase_admin
 member os_executor has postgres admin t inherit f set f by supabase_admin
 member os_intake has postgres admin t inherit f set f by supabase_admin
@@ -232,16 +216,20 @@ member os_owner has postgres admin t inherit f set f by supabase_admin
 member os_reader has postgres admin t inherit f set f by supabase_admin
 object collation os.bytes owner os_owner
 outside granted os_owner schema snap_elsewhere
+outside granted os_owner table realtime.messages
 outside granted os_reader table public.snap_probe
-outside in-policy os_broadcaster policy os_broadcast_send on realtime.messages
+outside in-policy os_owner policy os_broadcast_send on realtime.messages
+outside in-policy os_owner policy os_broadcast_send_only on realtime.messages
 outside in-policy os_reader policy snap_probe_reader on public.snap_probe
 outside owns os_owner table snap_elsewhere.owned
 policy os.parts parts_read cmd r permissive to os_reader
 policy os.parts parts_write cmd a restrictive to os_engine
 policy public.snap_probe snap_probe_reader cmd r permissive to os_reader
-policy realtime.messages os_broadcast_send cmd a permissive to os_broadcaster
+policy realtime.messages os_broadcast_send cmd a permissive to os_owner
+policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
 policy-check os.parts parts_write (code <> ''::text)
 policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
+policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
 policy-using os.parts parts_read (qty > 0)
 policy-using public.snap_probe snap_probe_reader true
 reference os.kinds {"name": "bolt", "label": "Bolt, steel", "weight": 0.1}
@@ -253,9 +241,9 @@ relation os.notes kind r owner os_owner persistence p rowsecurity f force f repl
 relation os.parts kind r owner os_owner persistence p rowsecurity t force t replident d options autovacuum_enabled=false,fillfactor=90
 relation os.parts_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.parts_view kind v owner os_owner persistence p rowsecurity f force f replident n options -
+relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.ticket_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os_chain.ledger kind r owner postgres persistence p rowsecurity f force f replident d options -
-role os_broadcaster super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
 role os_engine super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role os_executor super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role os_intake super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
@@ -264,7 +252,6 @@ role os_reader super f inherit f createrole f createdb f login t replication f b
 role-setting * in postgres app.settings.jwt_exp=<hidden>
 role-setting * in postgres app.settings.jwt_secret=<hidden>
 schema os owner os_owner
-schema os_broadcast owner os_owner
 schema os_chain owner postgres
 sequence os.parts_id_seq type bigint start 10 increment 10 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.parts.id
 sequence os.ticket_seq type bigint start 100 increment 5 min 1 max 9223372036854775807 cache 1 cycle f owned-by -
@@ -275,3 +262,10 @@ view os.parts_view 00001| SELECT id,
 view os.parts_view 00002|    (ratio8 * (2)::double precision) AS twice
 view os.parts_view 00003|   FROM os.parts
 view os.parts_view 00004|  WHERE (qty > 0);
+view os.realtime_messages 00001| SELECT id,
+view os.realtime_messages 00002|    payload,
+view os.realtime_messages 00003|    event,
+view os.realtime_messages 00004|    topic,
+view os.realtime_messages 00005|    private,
+view os.realtime_messages 00006|    extension
+view os.realtime_messages 00007|   FROM realtime.messages;

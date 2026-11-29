@@ -1,4 +1,5 @@
 outside-format 1
+added acl pg_class table realtime.messages has os_owner=a/supabase_realtime_admin
 added acl pg_proc function public.broadcast_approvals() has anon=X/postgres
 added acl pg_proc function public.broadcast_approvals() has authenticated=X/postgres
 added acl pg_proc function public.broadcast_approvals() has authenticator=X/postgres
@@ -336,8 +337,13 @@ added row pg_depend policy os_broadcast_send on realtime.messages -> table colum
 added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n
 added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n
 added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.private n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.topic n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table realtime.messages a
 added row pg_policy policy os_broadcast_read on realtime.messages
 added row pg_policy policy os_broadcast_send on realtime.messages
+added row pg_policy policy os_broadcast_send_only on realtime.messages
 removed acl pg_proc function public.broadcast_approvals() has =X/postgres
 removed acl pg_proc function public.broadcast_chat_messages() has =X/postgres
 removed acl pg_proc function public.broadcast_cost_ledger() has =X/postgres

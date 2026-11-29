@@ -31,13 +31,19 @@ export const mismatches = (attempts: readonly Attempt[]): string[] =>
   attempts.filter((attempt) => attempt.answered !== attempt.says).map((attempt) => `${said(attempt)}, where the catalogue says ${attempt.says}`);
 
 type Held = { object: string; schema: string; bare: string; usage: boolean };
-type Relation = Held & { kind: string; column: string; fires: boolean; select: boolean; truncate: boolean } & Record<Write | `takes_${Write}`, boolean>;
+type Relation = Held & { kind: string; column: string; fires: boolean; select: boolean; truncate: boolean } & Record<Write | `takes_${Write}`, boolean> &
+  Record<`owner_${"select" | Write}`, string | null>;
 type Sequence = Held & { select: boolean; advance: boolean; update: boolean };
 type Routine = Held & { arguments: string[]; execute: boolean };
 
 // A view's writes are operations only where the server says the view takes them (bits 8, 4, 16 of
 // pg_relation_is_updatable, INSTEAD OF triggers counted): where it does not, the rewriter refuses with 55000 before
 // any privilege is looked at. `fires`: a trigger or a rule of the relation's own would run on a statement of no rows.
+// A view that is not security_invoker has a second half: its owner must hold the same privilege on every relation its
+// `_RETURN` rule rests on (pg_depend), membership counted as the server counts it. `owner_<operation>` names the first
+// of those, by name, the owner lacks it on — `<table|view> <name>`, as the server's refusal says it — or is NULL.
+const OWNER_LACKS = (privilege: string): string =>
+  `min(case when not pg_catalog.has_table_privilege(c.relowner, b.oid, '${privilege}') then b.said end)`;
 const RELATIONS = `
 select pg_catalog.format('%I.%I', n.nspname, c.relname) as object, n.nspname::text as schema, c.relname::text as bare, c.relkind::text as kind,
        pg_catalog.has_schema_privilege($1::name, n.oid, 'USAGE') as usage,
@@ -51,11 +57,22 @@ select pg_catalog.format('%I.%I', n.nspname, c.relname) as object, n.nspname::te
        c.relkind <> 'v' or (pg_catalog.pg_relation_is_updatable(c.oid::pg_catalog.regclass, true) & 4) <> 0 as takes_update,
        c.relkind <> 'v' or (pg_catalog.pg_relation_is_updatable(c.oid::pg_catalog.regclass, true) & 16) <> 0 as takes_delete,
        exists (select 1 from pg_catalog.pg_trigger t where t.tgrelid = c.oid and not t.tgisinternal)
-         or exists (select 1 from pg_catalog.pg_rewrite w where w.ev_class = c.oid and w.rulename <> '_RETURN') as fires
+         or exists (select 1 from pg_catalog.pg_rewrite w where w.ev_class = c.oid and w.rulename <> '_RETURN') as fires,
+       ofTheOwner.owner_select, ofTheOwner.owner_insert, ofTheOwner.owner_update, ofTheOwner.owner_delete
   from pg_catalog.pg_class c
   join pg_catalog.pg_namespace n on n.oid = c.relnamespace
   left join lateral (select a.attnum, a.attname from pg_catalog.pg_attribute a
                       where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped order by a.attnum limit 1) first on true
+  cross join lateral (
+    select ${OWNER_LACKS("SELECT")} as owner_select, ${OWNER_LACKS("INSERT")} as owner_insert,
+           ${OWNER_LACKS("UPDATE")} as owner_update, ${OWNER_LACKS("DELETE")} as owner_delete
+      from (select distinct base.oid, case when base.relkind = 'v' then 'view ' else 'table ' end || base.relname::text as said
+              from pg_catalog.pg_rewrite w
+              join pg_catalog.pg_depend d on d.classid = 'pg_catalog.pg_rewrite'::pg_catalog.regclass and d.objid = w.oid
+                                         and d.refclassid = 'pg_catalog.pg_class'::pg_catalog.regclass and d.refobjid <> c.oid
+              join pg_catalog.pg_class base on base.oid = d.refobjid
+             where c.relkind = 'v' and w.ev_class = c.oid and w.rulename = '_RETURN'
+               and not exists (select 1 from unnest(c.reloptions) o where o ~* '^security_invoker=(true|on|yes|1)$')) b) ofTheOwner
  where n.nspname = any($2::text[]) and c.relkind in ('r', 'p', 'v', 'm', 'f')
  order by 1`;
 
@@ -97,15 +114,20 @@ function ofARelation(relation: Relation): Predicted[] {
   const word = WORD[relation.kind];
   if (word === undefined) throw new Error(`${relation.object} is a relation of kind "${relation.kind}": no statement form is proven for it`);
   const { object, schema } = relation;
+  // The caller's half first; where it allows, the view owner's half on what the view rests on.
+  const withTheOwner = (operation: "select" | Write, callers: string): string => {
+    const lacking = relation[`owner_${operation}`];
+    return callers === ALLOWED && lacking !== null ? `42501 permission denied for ${lacking}` : callers;
+  };
   const written = (operation: Write, statement: string): Predicted => {
     const noSuchWrite = relation.usage && !relation[`takes_${operation}`];
-    const says = noSuchWrite ? `55000 cannot ${NO_SUCH_WRITE[operation]} view "${relation.bare}"` : saying(relation, relation[operation], word);
+    const says = noSuchWrite ? `55000 cannot ${NO_SUCH_WRITE[operation]} view "${relation.bare}"` : withTheOwner(operation, saying(relation, relation[operation], word));
     const untried = says === ALLOWED && relation.fires ? "permitted, and a trigger or a rule of the relation would fire" : undefined;
     return { operation, object, schema, statement, says, untried };
   };
   const truncated = saying(relation, relation.truncate, word);
   return [
-    { operation: "select", object, schema, statement: FORMS.select(object), says: saying(relation, relation.select, word) },
+    { operation: "select", object, schema, statement: FORMS.select(object), says: withTheOwner("select", saying(relation, relation.select, word)) },
     written("insert", FORMS.insert(object)),
     written("update", FORMS.update(object, relation.column)),
     written("delete", FORMS.delete(object)),

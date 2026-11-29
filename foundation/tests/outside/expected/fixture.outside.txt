@@ -4,6 +4,7 @@ added acl pg_class table public.snap_probe has authenticated=Dxtm/postgres
 added acl pg_class table public.snap_probe has os_reader=r/postgres
 added acl pg_class table public.snap_probe has postgres=arwdDxtm/postgres
 added acl pg_class table public.snap_probe has service_role=Dxtm/postgres
+added acl pg_class table realtime.messages has os_owner=a/supabase_realtime_admin
 added acl pg_class table snap_elsewhere.owned has os_owner=arwdDxtm/os_owner
 added acl pg_namespace schema snap_elsewhere has os_owner=UC/postgres
 added acl pg_namespace schema snap_elsewhere has postgres=UC/postgres
@@ -376,6 +377,10 @@ added row pg_depend policy os_broadcast_send on realtime.messages -> table colum
 added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n
 added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n
 added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.private n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.topic n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table realtime.messages a
 added row pg_depend policy snap_probe_reader on public.snap_probe -> table public.snap_probe a
 added row pg_depend table constraint snap_probe_pkey on public.snap_probe -> table column public.snap_probe.id a
 added row pg_depend table public.snap_probe -> schema public n
@@ -390,6 +395,7 @@ added row pg_index index public.snap_probe_pkey
 added row pg_namespace schema snap_elsewhere
 added row pg_policy policy os_broadcast_read on realtime.messages
 added row pg_policy policy os_broadcast_send on realtime.messages
+added row pg_policy policy os_broadcast_send_only on realtime.messages
 added row pg_policy policy snap_probe_reader on public.snap_probe
 added row pg_trigger trigger owned_touch on snap_elsewhere.owned
 added row pg_type type public.snap_probe

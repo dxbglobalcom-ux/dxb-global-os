@@ -8,10 +8,10 @@ import { expectAliveAndWithout, ready } from "../fixtures/delivery-subscriber.ts
 // Piece 9's SPEC §5 T2 item 5: why delivery is never read off a send. The platform's realtime.send answers without
 // error for a payload it cannot write (§3 fact 4): nothing is written and nobody is told. Here nobody can be the
 // control — no one receives it — so the silence is held by the count of rows, read in SQL, and by the subscriber's
-// own message arriving afterwards. The bridge, given the same topic, event and payload, fails.
+// own message arriving afterwards. os.broadcast, given the same topic, event and payload through the door, fails.
 
-/** The bridge's refusal of a payload that is no object, word for word (SPEC §4.2: SQLSTATE 22023). */
-const THE_BRIDGE_REFUSES = "22023 os_broadcast.send: the payload is an object";
+/** os.broadcast's refusal of a payload that is no object, word for word (SPEC §4.2: SQLSTATE 22023). */
+const OS_BROADCAST_REFUSES = "22023 os.broadcast: the payload is an object";
 
 export function deliveryIsNotASendThatReturned(aCase: Step): void {
   aCase("T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either", LOOK_MS, () =>
@@ -29,7 +29,7 @@ export function deliveryIsNotASendThatReturned(aCase: Step): void {
       expect(await scene.rowsOn(topic), "rows on the topic, the reader's own message one more").toBe(marks.length + 1);
 
       const refused = aScalarMessage(topic, "look");
-      expect(await scene.throughTheDoor(refused)).toBe(THE_BRIDGE_REFUSES);
+      expect(await scene.throughTheDoor(refused)).toBe(OS_BROADCAST_REFUSES);
       expect(await scene.rowsOn(topic), "rows on the topic after the door failed").toBe(marks.length + 1);
       await expectAliveAndWithout(reader, scene.throughTheDoor, [swallowed.mark, refused.mark]);
     }),

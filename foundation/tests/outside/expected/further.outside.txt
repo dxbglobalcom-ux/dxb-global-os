@@ -5,6 +5,7 @@ added acl pg_class table public.snap_probe has authenticated=Dxtm/postgres
 added acl pg_class table public.snap_probe has os_reader=r/postgres
 added acl pg_class table public.snap_probe has postgres=arwdDxtm/postgres
 added acl pg_class table public.snap_probe has service_role=Dxtm/postgres
+added acl pg_class table realtime.messages has os_owner=a/supabase_realtime_admin
 added acl pg_class table snap_elsewhere.linked has postgres=arwdDxtm/postgres
 added acl pg_class table snap_elsewhere.owned has os_owner=arwdDxtm/os_owner
 added acl pg_namespace schema extensions has =U/postgres
@@ -407,6 +408,10 @@ added row pg_depend policy os_broadcast_send on realtime.messages -> table colum
 added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n
 added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n
 added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.private n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.topic n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table realtime.messages a
 added row pg_depend policy snap_probe_reader on public.snap_probe -> table public.snap_probe a
 added row pg_depend publication relation snap_elsewhere.linked in publication supabase_realtime -> publication supabase_realtime a
 added row pg_depend publication relation snap_elsewhere.linked in publication supabase_realtime -> table snap_elsewhere.linked a
@@ -431,6 +436,7 @@ added row pg_namespace schema snap_elsewhere
 added row pg_policy policy linked_read on snap_elsewhere.linked
 added row pg_policy policy os_broadcast_read on realtime.messages
 added row pg_policy policy os_broadcast_send on realtime.messages
+added row pg_policy policy os_broadcast_send_only on realtime.messages
 added row pg_policy policy snap_probe_reader on public.snap_probe
 added row pg_proc function snap_elsewhere.further_event()
 added row pg_publication publication further_pub

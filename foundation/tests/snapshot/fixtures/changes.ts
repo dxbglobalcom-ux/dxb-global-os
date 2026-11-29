@@ -6,7 +6,7 @@ import { expect } from "vitest";
 import { valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { EXPECTED_FIXTURE, THE_REAL_CHAINS_DOOR } from "./the-chains.ts";
+import { EXPECTED_FIXTURE, THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR } from "./the-chains.ts";
 import { COMMAND_MS, expectEqual, expectRedBy } from "./the-check.ts";
 
 /** These statements as the installer, in one transaction. */
@@ -26,12 +26,14 @@ export const asTheInstaller = (...statements: string[]): Promise<void> =>
 export const asTheOwner = (...statements: string[]): Promise<void> => asTheInstaller("set local role os_owner", ...statements);
 
 /**
- * The real chain's door dropped by the owner — the drop is refused where it does not stand — and seen gone: done before
- * the fixture chain runs on top of the real chain, whose functions pass would find it an orphan (fixtures/the-chains.ts).
+ * The real chain's two doors dropped by the owner — a drop is refused where its door does not stand — and seen gone:
+ * done before the fixture chain runs on top of the real chain, whose functions pass would find each an orphan
+ * (fixtures/the-chains.ts).
  */
-export async function dropTheRealChainsDoor(): Promise<void> {
-  await asTheOwner(`drop function ${THE_REAL_CHAINS_DOOR}`);
-  expect(await onTheInstance((installer) => valueOf(installer, "select pg_catalog.to_regprocedure($1) is null", [THE_REAL_CHAINS_DOOR]))).toBe(true);
+export async function dropTheRealChainsDoors(): Promise<void> {
+  const doors = [THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR];
+  await asTheOwner(...doors.map((door) => `drop function ${door}`));
+  for (const door of doors) expect(await onTheInstance((installer) => valueOf(installer, "select pg_catalog.to_regprocedure($1) is null", [door])), door).toBe(true);
 }
 
 /** How many lines a committed text holds, the first among them: what SNAPSHOT_EQUAL says. */

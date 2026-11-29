@@ -6,6 +6,7 @@ import { command, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { deliveryIsNotASendThatReturned } from "./cases/delivery-is-not-a-send-that-returned.ts";
+import { deliveryNotByAClientsOwnSend } from "./cases/delivery-not-by-a-clients-own-send.ts";
 import { deliveryNotOnAPublicChannel } from "./cases/delivery-not-on-a-public-channel.ts";
 import { deliveryOsAndDxbApart } from "./cases/delivery-os-and-dxb-apart.ts";
 import { deliveryRefusedToAnAnonymousClient } from "./cases/delivery-refused-to-an-anonymous-client.ts";
@@ -21,9 +22,9 @@ import { clientsOpen, everyClientIsClosed, theInstanceIsRead, theTestUserIsMade 
 // and keys read from the bench, the user, the trial door — is ordered steps: once one has failed, the later ones fail
 // at once and do nothing. The cases are in order but are not steps of one another: each runs once the set-up stood,
 // on topics, marks and clients of its own, and closes what it opened. So a case that fails stops no other, and
-// without the chain's fifth file each case that rests on it is red by itself and says why: no policy lets its
-// signed-in client read an os: topic. The cases of the old dxb: half and of NOTIFY rest on nothing of that file and
-// are green without it. No case runs `alter role all …` or calls a function of `net`.
+// without os.broadcast each case that rests on it is red by itself and says why: the trial door's call fails, no such
+// function. The cases of the old dxb: half and of NOTIFY rest on nothing of the chain's broadcast and are green
+// without it. No case runs `alter role all …` or calls a function of `net`.
 
 const step = orderedSteps();
 let theSetUpStood = false;
@@ -36,7 +37,7 @@ const aCase: Step = (name, timeoutMs, body) => {
   });
 };
 
-describe("piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other", () => {
+describe("piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no client open, no trial door and no instance standing.
     await everyClientIsClosed().catch(() => undefined);
@@ -73,6 +74,7 @@ describe("piece 9 — delivery on a fresh instance: what a door of os sends thro
   deliveryOsAndDxbApart(aCase);
   deliveryNotOnAPublicChannel(aCase);
   deliveryIsNotASendThatReturned(aCase);
+  deliveryNotByAClientsOwnSend(aCase);
   deliveryWakeAndOpsLive(aCase);
 
   // Not one of §5's six: the figures the bounds of fixtures/delivery-subscriber.ts are weighed against, said by the

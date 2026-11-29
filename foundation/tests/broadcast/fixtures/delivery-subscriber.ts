@@ -5,10 +5,12 @@
 //   Delivered is said of the mark, the event and the payload's content.
 //   Not delivered is never a bare silence: the case first sees the same message arrive at a ready control, and then
 //     the silent subscriber receives a message of its own — sent after it, so it was alive throughout.
+//   A client's own broadcast (`channel.send`) is answered by the library, not by the service: its "ok" is never
+//     taken for delivery either — a witness joined the same channel receives it, or nobody is said to.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expect } from "vitest";
 import { ALLOWED } from "../../separation/fixtures/attempts-forms.ts";
-import { aMessage, whenSent, type Channel, type Message, type Send } from "./delivery-senders.ts";
+import { aMessage, startsNow, whenSent, type Channel, type Message, type Send } from "./delivery-senders.ts";
 import { aWatch } from "./delivery-watch.ts";
 
 // The three bounds below are the lead's figures, given with this piece's test brief; beside each, what was measured
@@ -39,6 +41,8 @@ export type Subscriber = {
   status(wanted: (status: Status) => boolean, withinMs: number): Promise<Status | undefined>;
   /** The first message that carries one of these marks, when one comes within `withinMs` of now. */
   arrival(marks: readonly string[], withinMs: number): Promise<Received | undefined>;
+  /** The client's own broadcast of the message on its channel — `channel.send`, as any page's script may say it: what the library answered. */
+  says(message: Message): Promise<string>;
 };
 
 /** A mark is random hex: a message carries it when its payload, as JSON, holds that text — as a member or as the scalar itself. */
@@ -49,10 +53,10 @@ export function subscribe(client: SupabaseClient, who: string, topic: string, as
   const statuses = aWatch<Status>();
   const received = aWatch<Received>();
   const subscribedAt = performance.now();
-  client
+  const channel = client
     .channel(topic, { config: { private: as === "private" } })
-    .on("broadcast", { event: "*" }, (message) => received.note({ event: message.event, payload: message.payload, at: performance.now() }))
-    .subscribe((status, error) => statuses.note({ status, reason: error?.message, afterMs: Math.round(performance.now() - subscribedAt) }));
+    .on("broadcast", { event: "*" }, (message) => received.note({ event: message.event, payload: message.payload, at: performance.now() }));
+  channel.subscribe((status, error) => statuses.note({ status, reason: error?.message, afterMs: Math.round(performance.now() - subscribedAt) }));
   return {
     name: `${who} on the ${as} channel ${topic}`,
     topic,
@@ -60,6 +64,10 @@ export function subscribe(client: SupabaseClient, who: string, topic: string, as
     received: received.seen,
     status: (wanted, withinMs) => statuses.first(wanted, subscribedAt + withinMs - performance.now()),
     arrival: (marks, withinMs) => received.first((message) => marks.some((mark) => carries(message, mark)), withinMs),
+    says: (message) => {
+      startsNow(message);
+      return channel.send({ type: "broadcast", event: message.event, payload: message.payload });
+    },
   };
 }
 
@@ -115,4 +123,16 @@ export async function expectAliveAndWithout(subscriber: Subscriber, itsOwn: Send
   await expectDelivered(subscriber, own);
   const mustNotHold = subscriber.received.filter((message) => marks.some((mark) => carries(message, mark)));
   expect(mustNotHold, `${subscriber.name} received what was not for it`).toEqual([]);
+}
+
+/**
+ * A client's own broadcast that IS delivered, where it may be: `sender` says a message on its public channel, the
+ * library answers "ok", and it arrives at `witness` — another client joined to that channel the same way. Answers the
+ * message's mark: what a subscriber of the private topic of that name must not hold.
+ */
+export async function saidAndWitnessed(sender: Subscriber, witness: Subscriber, content: Record<string, unknown>): Promise<string> {
+  const said = aMessage(sender.topic, "said", content);
+  expect(await sender.says(said), `${sender.name}: its own broadcast was not answered "ok"`).toBe("ok");
+  await expectDelivered(witness, said);
+  return said.mark;
 }

@@ -22,19 +22,20 @@ export const FIXTURE_FILES = fileURLToPath(new URL("./chain/", import.meta.url))
 export const REAL_SCHEMA_FILES = ["0001-roles.sql", "0002-os.sql", "0003-old-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql"] as const;
 
 /**
- * The real chain's one function, which its functions/ holds and the fixture's does not (piece 8's SPEC §5 T2.3): on an
- * instance the real chain built, the fixture chain's functions pass would name it an orphan (piece 4 §6) — so a case
- * that runs the fixture chain on top of the real one drops it first.
+ * The real chain's first function, which its functions/ holds and the fixture's does not (piece 8's SPEC §5 T2.3): on
+ * an instance the real chain built, the fixture chain's functions pass would name it an orphan (piece 4 §6) — so a
+ * case that runs the fixture chain on top of the real one drops it first, and the second below with it.
  */
 export const THE_REAL_CHAINS_DOOR = "os.liveness_beat()";
 
 /**
- * The real chain's bridge to the platform's broadcast, which its fifth file makes in os_broadcast (piece 9): as its
- * regprocedure under an empty search_path spells it — a `function` and a `grant function` line — and as
- * pg_identify_object does, every argument's type qualified — a `comment function` line, an inventory's identity.
+ * The real chain's second function, the door of doors to the platform's broadcast (piece 9), which its functions/
+ * holds and the fixture's does not either: as its regprocedure under an empty search_path spells it — a `function`
+ * and a `grant function` line — and as pg_identify_object does, every argument's type qualified — a `comment
+ * function` line, an inventory's identity.
  */
-export const THE_BRIDGE = "os_broadcast.send(text,text,jsonb)";
-export const THE_BRIDGE_IDENTIFIED = "os_broadcast.send(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb)";
+export const THE_BROADCAST_DOOR = "os.broadcast(text,text,jsonb)";
+export const THE_BROADCAST_DOOR_IDENTIFIED = "os.broadcast(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb)";
 
 /** The fixture's own schema files, in the chain's order; the last is the one SPEC §6 C.1 leaves out. */
 export const FIXTURE_SCHEMA_FILES = ["9003-inside.sql", "9004-outside.sql"] as const;

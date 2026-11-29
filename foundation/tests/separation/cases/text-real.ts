@@ -79,8 +79,10 @@ export function theRealTextCases(): void {
       expect(['"os_my role"', '"my os_role"'].map(isAChainRole)).toEqual([true, false]);
     });
 
-    it("no grant to a chain role — outside (A.3), and on the new side such an item is no line (§4)", () => {
-      expect(grantsOf(realText()).filter((grant) => isAChainRole(grant.grantee))).toEqual([]);
+    it("one grant to a chain role, outside: the chain's fifth file's INSERT on realtime.messages to os_owner, by the table's owner (piece 9) — and on the new side such an item is no line (§4)", () => {
+      expect(grantsOf(realText()).filter((grant) => isAChainRole(grant.grantee))).toEqual([
+        { kind: "relation", object: "realtime.messages", grantee: "os_owner", privilege: "INSERT", option: "f", grantor: "supabase_realtime_admin", how: "stored" },
+      ]);
     });
 
     it("every grant is §4's (a) or (b): on an object outside to PUBLIC or a chain role, or on a new-side object to a role that is not the chain's", () => {
@@ -117,15 +119,17 @@ export function theRealTextCases(): void {
       ]);
     });
 
-    it("no depends line: nothing of one side is built on the other's today — and no publishes line: the bench's one publication carries no table and no schema", () => {
-      expect(linesOfKind(realText(), "depends")).toEqual([]);
+    it("the depends lines are the chain's fifth file's view, os.realtime_messages, on the six columns of realtime.messages it names (piece 9), and no other — and no publishes line: the bench's one publication carries no table and no schema", () => {
+      expect(linesOfKind(realText(), "depends")).toEqual(
+        ["event", "extension", "id", "payload", "private", "topic"].map((column) => `depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.${column}`),
+      );
       expect(linesOfKind(realText(), "publishes")).toEqual([]);
     });
 
-    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 379 lines it is since the chain's fifth file (piece 9)", () => {
+    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 380 lines it is since the chain's fifth file (piece 9)", () => {
       expect(offencesOf(`${FIRST_LINE}\ndefiner function public.fn_risk_rank(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
       expect(linesOfKind(realText(), "definer")).toEqual([]);
-      expect(realText().split("\n").length - 1).toBe(379);
+      expect(realText().split("\n").length - 1).toBe(380);
     });
 
     it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {
@@ -157,7 +161,7 @@ export function theRealTextCases(): void {
 
     it("every role and member line of expected/real.snapshot.txt is a line of the real text", () => {
       const theirs = snapshot.filter((line) => line.startsWith("role ") || line.startsWith("member "));
-      expect(theirs.length).toBe(15);
+      expect(theirs.length).toBe(11);
       expect(theirs.filter((line) => !real().includes(line))).toEqual([]);
     });
 

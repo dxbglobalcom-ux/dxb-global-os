@@ -12,7 +12,8 @@ import { THE_FIFTH_FILES_LINES } from "./the-fifth-file.ts";
 // of a chain role — a grant to a chain role on an object outside, and an owner outside that is one, are lines.
 // The real chain's text is held to its lines one by one (piece 7b's SPEC §5 T1.4): what its third file does to the
 // ACL of the 22 old definer functions, written in fixtures/the-old-definer-functions.ts by hand, and what its fifth
-// adds — two policies on realtime.messages (piece 9), written in cases/the-fifth-file.ts by hand — and no other line.
+// adds — three policies on realtime.messages and the owner of os's item in its ACL (piece 9), written in
+// cases/the-fifth-file.ts by hand — and no other line.
 
 const D = "d".repeat(64);
 const bodyOf = (path: string): string[] => readFileSync(path, "utf8").split("\n").slice(1, -1);
@@ -64,11 +65,11 @@ export function theTextsCases(): void {
       expect(inventoryOffencesOf("inventory-format 1\nread pg_class 0\nread pg_class 0\n")).toEqual(["read pg_class said twice"]);
     });
 
-    it("expected/real.outside.txt is the real chain's third file and its fifth, and no other line: for each of the 22, PUBLIC's EXECUTE removed and one of the 15's added — 22 and 330, each an =X by postgres; the fifth file's two policies on realtime.messages and the seven rows they depend by — 9", () => {
+    it("expected/real.outside.txt is the real chain's third file and its fifth, and no other line: for each of the 22, PUBLIC's EXECUTE removed and one of the 15's added — 22 and 330, each an =X by postgres; the fifth file's three policies on realtime.messages, the eleven rows they depend by and os_owner's INSERT on the table — 15", () => {
       expect([THE_22.length, new Set(THE_22).size, THE_15.length, new Set(THE_15).size]).toEqual([22, 22, 15, 15]);
       const removed = THE_22.map((routine) => `removed acl pg_proc function ${routine} has =X/postgres`);
       const added = THE_22.flatMap((routine) => THE_15.map((role) => `added acl pg_proc function ${routine} has ${role}=X/postgres`));
-      expect([removed.length, added.length, THE_FIFTH_FILES_LINES.length]).toEqual([22, 330, 9]);
+      expect([removed.length, added.length, THE_FIFTH_FILES_LINES.length]).toEqual([22, 330, 15]);
       expect(bodyOf(EXPECTED_REAL)).toEqual(sortedByBytes([...added, ...removed, ...THE_FIFTH_FILES_LINES]));
     });
 

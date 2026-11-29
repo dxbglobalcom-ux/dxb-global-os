@@ -44,14 +44,14 @@
     "foundation/tests/outside/cases/pinned-limits.ts": "2a04ec73d57d4a73bc9b8f4fbecc1849a47923ae",
     "foundation/tests/outside/cases/red-then-green.ts": "6a40ca1f43339f157f7b8e1a68b161c4adda6ce0",
     "foundation/tests/outside/cases/refusals.ts": "e6daab11254d6ac1fff8997bd5da14d842181e45",
-    "foundation/tests/outside/cases/the-build.ts": "305f9304cf192e66b81f3924eb98b2ed9ad7de84",
-    "foundation/tests/outside/cases/the-fifth-file.ts": "d6cffd478edf1aeeed20bacb3652b53fd40e9af1",
+    "foundation/tests/outside/cases/the-build.ts": "2f9e89cec558c87b5bf46e95e8df17e4d70e65ec",
+    "foundation/tests/outside/cases/the-fifth-file.ts": "a5aa80db25ed7790212960459428584f8280faa2",
     "foundation/tests/outside/cases/the-old-definer-functions.ts": "81c0428b72d4889b00c549e2e5782f5a8bc3e367",
-    "foundation/tests/outside/cases/the-texts.ts": "7d6a97ef4afe57e1c3e085814aab149b3c16e1d2",
-    "foundation/tests/outside/cases/the-third-file-on-shapes.ts": "eaedc60caf2d4a59b5ab0bc3bc4a364e7d2b1a04",
-    "foundation/tests/outside/expected/fixture.outside.txt": "776e84fa8266085c8851184b16e75caa90cec0e7",
-    "foundation/tests/outside/expected/further.outside.txt": "8a797fb61e8d43068c92d189cf294340b5c193cb",
-    "foundation/tests/outside/expected/real.outside.txt": "e31315024638ffcbef342e87ba8e2808557c0785",
+    "foundation/tests/outside/cases/the-texts.ts": "c7fd6972d1dffad1c3e57cd30236c58847c4b43f",
+    "foundation/tests/outside/cases/the-third-file-on-shapes.ts": "a7eeb7e5d5cd60f8c331e46aec59ba4025c5152a",
+    "foundation/tests/outside/expected/fixture.outside.txt": "68e870980c2aa6a6941a58939f96f43e780befdd",
+    "foundation/tests/outside/expected/further.outside.txt": "b5cf25a4b76a3e667d1a5afd9baf5b4aa9baba6a",
+    "foundation/tests/outside/expected/real.outside.txt": "2c5ad89d64f8ec388911a3f646cc06a599648721",
     "foundation/tests/outside/fixtures/chain-further/schema/9006-further-outside.sql": "7118b10e36b9e1e459c4ad58cd70ba74f4a395b9",
     "foundation/tests/outside/fixtures/the-old-definer-functions.ts": "1929e9084ea06a8df7c6ef5b1bcb7dcf7385dbcd",
     "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
@@ -68,26 +68,26 @@
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
     "foundation/tests/snapshot/a-file-left-out.test.ts": "9d4de985385702af952a0b72e14796d45d407b62",
-    "foundation/tests/snapshot/cases/clean.ts": "e0ea0939c939c2e71ca48668799e64077ea59bd4",
+    "foundation/tests/snapshot/cases/clean.ts": "72f4b92095c5fbb5b39b848a07286a3fc4c47626",
     "foundation/tests/snapshot/cases/owners-roles-structure.ts": "446b6412298c89e525cb7cb0d84c0f6b528292a2",
     "foundation/tests/snapshot/cases/routines-policies-grants.ts": "3586657ab521be62d9273bb5adb3a708b940fa64",
     "foundation/tests/snapshot/cases/the-audit-grants-publication-large-object.ts": "1ed10fc1f8bc74102a2cb53b2f7b09f06c8096df",
     "foundation/tests/snapshot/cases/the-audit-reading.ts": "12966982ec88dde2747857cd9a217497c1c2e269",
     "foundation/tests/snapshot/cases/the-audit-triggers-indexes-policies.ts": "6646e6ee5edf546df631c2bedff6037fa68172d7",
-    "foundation/tests/snapshot/cases/the-fixture.ts": "491ed9419e514348e04980efb53814b7ef0a136b",
+    "foundation/tests/snapshot/cases/the-fixture.ts": "8a0d2a39d23d8c8000cda5a2dc0cc619d5a52f0e",
     "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "343f576236f75fb11f8dd1c138df2f6aba1cc17c",
-    "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "b61d85f9ab7dbe5c4b2098730e3df6ebca71cb7c",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "609a5d1ce9e0eb6f770abe3fee87fbe957d34ade",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "a3ff2e0efff3d1f0b81b6a773a48889fdf4fced7",
+    "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "2554748e01e2ad426059534425e27721dea22f0c",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "dd01aa0bf9e591bfd83ad01d306d77e9ee4dbaa2",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "2b2edc6332bf4ba1a88ca5a7d65f61addeb92f97",
     "foundation/tests/snapshot/fixtures/chain/functions/count_parts.sql": "fb648190ea6bcdf74fedb5bd70edd876fe2447bf",
     "foundation/tests/snapshot/fixtures/chain/functions/next_ticket.sql": "35a4eac5478876fbe77e192432f8bd0873de80ed",
     "foundation/tests/snapshot/fixtures/chain/functions/parts_touch.sql": "ff79ed23a793a8bd5203f5721d77cafbccea6f7c",
     "foundation/tests/snapshot/fixtures/chain/reference/kinds.json": "67b188a2ce777f01c7c099508ab82050e3f56abc",
     "foundation/tests/snapshot/fixtures/chain/schema/9003-inside.sql": "19a956824f866d52bb269668fbf2eec51a485e09",
     "foundation/tests/snapshot/fixtures/chain/schema/9004-outside.sql": "2c7e59c3c5e7112469151c5d8b42a8612864d1e8",
-    "foundation/tests/snapshot/fixtures/changes.ts": "5001802356d5b1558cbf713351100b8edc2b330e",
+    "foundation/tests/snapshot/fixtures/changes.ts": "7b2679c139f069ec06acc390a3851a16ea1bdf75",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "c1fd37b00fa0000ec3b4cb270d5ed92892be39e4",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "c399d5fc451248be0f4ed66c608ef7f239b66ee1",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
     "foundation/tests/snapshot/on-a-fresh-instance.test.ts": "646bd3887306ce049772a9ff2cb370a200e3915f",
@@ -103,7 +103,7 @@
     "foundation/tests/upgrade/clean.test.ts": "a0af574fcd4fd57aeeba55677eb7b581e701df55",
     "foundation/tests/upgrade/expected/a.rows.txt": "cac43e8a47e860ac5d585438f9378b97836bd9f4",
     "foundation/tests/upgrade/expected/b.rows.txt": "34ce10ee2c5dbebd881f2dd718b1ea29e5aae2dd",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "8c0a832f032d14bcbd5bfc1087c21b30fe6f4384",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "50e7aefa9b394ebc2725cc33dc38ea46e52a85f4",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
     "foundation/tests/upgrade/fixtures/chain-b/functions/count_parts.sql": "7da048e3251b8d4f167188638bdeb59632613bc5",
@@ -164,7 +164,7 @@
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
       ],
-      "name": "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in",
+      "name": "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its two doors made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=368; what the chain made is read, marked in",
       "count": 1
     },
     {
@@ -188,7 +188,7 @@
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
       ],
-      "name": "B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the two policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast, os_broadcast_send lets os_broadcaster insert a private os: broadcast and nothing else, each permissive, each its one predicate — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table; the send policy on the columns extension, private and topic and the table",
+      "name": "B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the three policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast; os_broadcast_send lets os_owner insert a private os: broadcast, and os_broadcast_send_only, restrictive, lets it insert nothing else, each its one predicate — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table; each send policy on the columns extension, private and topic and the table; and the owner of os's one item on the table, INSERT by its owner supabase_realtime_admin, not to be handed on, and none on a column: of the table's privileges it may INSERT and nothing else",
       "count": 1
     },
     {
@@ -196,7 +196,7 @@
       "suite": [
         "piece 6c — what a build changes outside os, on a fresh instance, in order"
       ],
-      "name": "B.3 the real chain's door dropped by the owner, which the fixture chain holds no file of; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text",
+      "name": "B.3 the real chain's two doors dropped by the owner, which the fixture chain holds no file of; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text",
       "count": 1
     },
     {
@@ -324,7 +324,7 @@
       "suite": [
         "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
       ],
-      "name": "C1 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28, the door, new in os, and the bridge, new in os_broadcast, and no other, each of the 28 keeping its oid",
+      "name": "C1 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its two doors made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28 and the two doors, new in os, and no other, each of the 28 keeping its oid",
       "count": 1
     },
     {
@@ -1308,7 +1308,7 @@
       "suite": [
         "A the three expected texts obey the outside text's form"
       ],
-      "name": "expected/real.outside.txt is the real chain's third file and its fifth, and no other line: for each of the 22, PUBLIC's EXECUTE removed and one of the 15's added — 22 and 330, each an =X by postgres; the fifth file's two policies on realtime.messages and the seven rows they depend by — 9",
+      "name": "expected/real.outside.txt is the real chain's third file and its fifth, and no other line: for each of the 22, PUBLIC's EXECUTE removed and one of the 15's added — 22 and 330, each an =X by postgres; the fifth file's three policies on realtime.messages, the eleven rows they depend by and os_owner's INSERT on the table — 15",
       "count": 1
     },
     {
@@ -1644,7 +1644,7 @@
       "suite": [
         "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
       ],
-      "name": "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the door's file alone, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; put back: equal",
+      "name": "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; put back: equal",
       "count": 1
     },
     {
@@ -1652,7 +1652,7 @@
       "suite": [
         "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
       ],
-      "name": "B.6 the real chain's door dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL",
+      "name": "B.6 the real chain's two doors dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL",
       "count": 1
     },
     {

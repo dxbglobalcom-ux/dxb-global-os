@@ -43,15 +43,15 @@ export function whatTheChainDoesNotSee(step: Step): void {
     await expectEqual(EXPECTED_REAL, linesOf(EXPECTED_REAL));
   });
 
-  // Piece 8: the real chain holds a function file since its fourth file. With os not os_owner's the runner does not
-  // become os_owner, and the installer may not replace a function os_owner owns — so the chain is red at the door's
-  // file, by the server's words, and still names no owner. The schema's ACL is stored since 0004 granted on it: the
+  // Piece 8: the real chain holds a function file since its fourth file, and two since its fifth (piece 9). With os not
+  // os_owner's the runner does not become os_owner, and the installer may not replace a function os_owner owns — so the
+  // chain is red at the first door's file by name, broadcast.sql, by the server's words, and still names no owner. The schema's ACL is stored since 0004 granted on it: the
   // new owner takes the old one's place in every item, as grantee and as grantor.
-  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the door's file alone, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; put back: equal", 4 * COMMAND_MS, async () => {
+  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; put back: equal", 4 * COMMAND_MS, async () => {
     await asTheSuperuser("alter schema os owner to postgres");
     try {
       const said = await chainCommand(["up"], COMMAND_MS);
-      expect(said.lines, said.stderr.slice(-1_500)).toEqual(["FAILED functions/liveness_beat.sql must be owner of function liveness_beat", "CHAIN_RED functions-failed applied=0"]);
+      expect(said.lines, said.stderr.slice(-1_500)).toEqual(["FAILED functions/broadcast.sql must be owner of function broadcast", "CHAIN_RED functions-failed applied=0"]);
       expect(said.code).toBe(1);
       await expectRedBy(EXPECTED_REAL, {
         expectedOnly: [

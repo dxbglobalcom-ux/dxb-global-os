@@ -80,16 +80,67 @@ const read = <T>(work: (installer: Client) => Promise<T>): Promise<T> =>
     ),
   );
 
+/** `heldBy`'s reading on a session the caller holds, inside the transaction the caller opened. */
+async function heldOn(installer: Client, role: string, schemas: readonly string[]): Promise<{ held: Cell[]; besidePublic: string[] }> {
+  const held = (await installer.query<Cell>(HELD, [[...schemas], role])).rows;
+  const ofPublic = new Set((await installer.query<Cell>(OF_PUBLIC, [[...schemas]])).rows.map(cellSaid));
+  return { held, besidePublic: held.map(cellSaid).filter((cell) => !ofPublic.has(cell)) };
+}
+
 /**
  * In `schemas`: every privilege `role` holds on a schema, relation, column, sequence or function, and beside them
  * those among them that are no item granted to PUBLIC — none, for a role that holds nothing of its own there.
  */
 export const heldBy = (role: string, schemas: readonly string[]): Promise<{ held: Cell[]; besidePublic: string[] }> =>
-  read(async (installer) => {
-    const held = (await installer.query<Cell>(HELD, [[...schemas], role])).rows;
-    const ofPublic = new Set((await installer.query<Cell>(OF_PUBLIC, [[...schemas]])).rows.map(cellSaid));
-    return { held, besidePublic: held.map(cellSaid).filter((cell) => !ofPublic.has(cell)) };
-  });
+  read((installer) => heldOn(installer, role, schemas));
+
+// Every stored ACL item whose grantee is one of $2, with who granted it and whether it may be granted on: said
+// `<kind> <object> <privilege> to <grantee> by <grantor> grantable=<true|false>`. An object with no stored ACL names
+// its owner and PUBLIC alone, and has no item here.
+const ITEMS_NAMING = `
+select s.object || ' ' || i.privilege_type || ' to ' || i.grantee::pg_catalog.regrole::text || ' by ' || i.grantor::pg_catalog.regrole::text || ' grantable=' || i.is_grantable::text
+  from (select 'schema ' || pg_catalog.quote_ident(n.nspname) as object, n.nspacl as acl from pg_catalog.pg_namespace n where ${IN_THE_SCHEMAS}
+        union all
+        select case when c.relkind = 'S' then 'sequence ' else 'table ' end || ${RELATION}, c.relacl from ${CLASSES} where ${IN_THE_SCHEMAS}
+        union all
+        select 'column ' || ${COLUMN}, a.attacl from ${COLUMNS} where ${IN_THE_SCHEMAS}
+        union all
+        select 'function ' || ${ROUTINE}, p.proacl from ${ROUTINES} where ${IN_THE_SCHEMAS}) s
+ cross join lateral pg_catalog.aclexplode(s.acl) i
+ where i.grantee <> 0 and i.grantee::pg_catalog.regrole::text = any($2::text[])`;
+
+// Every policy of a relation of the schemas that names one of $2 among its roles: said
+// `<policy> on <relation> <permissive|restrictive> <command> to <its roles, sorted>`.
+const POLICIES_NAMING = `
+select p.polname::text || ' on ' || ${RELATION} || ' ' || case when p.polpermissive then 'permissive' else 'restrictive' end || ' '
+       || case p.polcmd when 'r' then 'SELECT' when 'a' then 'INSERT' when 'w' then 'UPDATE' when 'd' then 'DELETE' else 'ALL' end || ' to '
+       || pg_catalog.array_to_string(array(select case when r = 0 then 'PUBLIC' else r::pg_catalog.regrole::text end from unnest(p.polroles) r order by 1), ',')
+  from ${CLASSES} join pg_catalog.pg_policy p on p.polrelid = c.oid
+ where ${IN_THE_SCHEMAS} and exists (select 1 from unnest(p.polroles) r where r <> 0 and r::pg_catalog.regrole::text = any($2::text[]))`;
+
+/** What a set of roles reaches in some schemas, read three ways; each list sorted by code unit. */
+export type Reach = {
+  /** `<role> <kind> <object> <privilege>`: what has_*_privilege says the role holds that is no item granted to PUBLIC. */
+  besidePublic: string[];
+  /** The stored ACL items that name one of the roles, with grantor and grant option. */
+  items: string[];
+  /** The policies that name one of the roles. */
+  policies: string[];
+};
+
+/** `reachOf`'s reading on a session the caller holds, inside the transaction the caller opened. */
+export async function reachOn(installer: Client, roles: readonly string[], schemas: readonly string[]): Promise<Reach> {
+  const besidePublic: string[] = [];
+  for (const role of roles) besidePublic.push(...(await heldOn(installer, role, schemas)).besidePublic.map((cell) => `${role} ${cell}`));
+  return {
+    besidePublic: besidePublic.sort(),
+    items: (await columnOf(installer, ITEMS_NAMING, [[...schemas], [...roles]])).sort(),
+    policies: (await columnOf(installer, POLICIES_NAMING, [[...schemas], [...roles]])).sort(),
+  };
+}
+
+/** In `schemas`: what `roles` hold there of their own, the ACL items naming them and the policies naming them — read in one snapshot. */
+export const reachOf = (roles: readonly string[], schemas: readonly string[]): Promise<Reach> => read((installer) => reachOn(installer, roles, schemas));
 
 // A definer function is open when its schema gives USAGE and it gives EXECUTE — to PUBLIC by the ACL items, to the
 // role by has_*_privilege. Said `<function> returns <trigger|another type> public=<true|false> role=<true|false>`.

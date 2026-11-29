@@ -23,17 +23,17 @@ export function deliveryOsAndDxbApart(aCase: Step): void {
     }),
   );
 
-  aCase("T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, and holds nothing of the dxb: one", LOOK_MS, () =>
+  aCase("T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, and holds nothing sent on the dxb: topic — the message, and every mark of the dxb: reader's readiness", LOOK_MS, () =>
     inAScene(async (scene) => {
       const name = aTopicName();
       const os = await scene.signedIn(`os:${name}`, "private");
       await ready(os, scene.throughTheDoor);
       const dxb = await scene.signedIn(`dxb:${name}`, "private");
-      await ready(dxb, scene.byThePlatform("private"));
+      const marks = await ready(dxb, scene.byThePlatform("private"));
       const message = aMessage(dxb.topic, "look", { of: "the old system" });
       expect(await scene.byThePlatform("private")(message)).toBe(ALLOWED);
       await expectDelivered(dxb, message);
-      await expectAliveAndWithout(os, scene.throughTheDoor, [message.mark]);
+      await expectAliveAndWithout(os, scene.throughTheDoor, [...marks, message.mark]);
     }),
   );
 

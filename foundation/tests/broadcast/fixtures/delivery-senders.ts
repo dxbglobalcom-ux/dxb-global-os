@@ -2,7 +2,7 @@
 // value made for it — and a subscriber is asked about marks only. Two ways lead into realtime.messages: the trial
 // door — a door of os as every door of os is made, called by os_engine on a session it logged in on itself — and the
 // platform's own realtime.send said by the installer: the old system's way, for the dxb: half and for a public row,
-// which the bridge cannot write. A send answers what the server said of the statement. That is a fact of SQL, as a
+// which os.broadcast never writes. A send answers what the server said of the statement. That is a fact of SQL, as a
 // count of rows is: neither is ever taken for delivery.
 import { randomBytes } from "node:crypto";
 import { DatabaseError, type Client } from "pg";
@@ -27,7 +27,7 @@ export function aMessage(topic: string, event: string, content: Record<string, u
   return { topic, event, mark, payload: { mark, ...content } };
 }
 
-/** A message whose payload is the mark alone, a JSON string: what realtime.send swallows and the bridge refuses. */
+/** A message whose payload is the mark alone, a JSON string: what realtime.send swallows and os.broadcast refuses. */
 export function aScalarMessage(topic: string, event: string): Message {
   const mark = aMark();
   return { topic, event, mark, payload: mark };
@@ -39,6 +39,8 @@ export type Send = (message: Message) => Promise<string>;
 // When each message's statement was started, by its mark: what an arrival's time is measured from.
 const startedAt = new Map<string, number>();
 export const whenSent = (message: Message): number | undefined => startedAt.get(message.mark);
+/** The message's sending starts now: said by every way of sending, the statements below and a client's own broadcast. */
+export const startsNow = (message: Message): void => void startedAt.set(message.mark, performance.now());
 
 /** One statement with its values: "allowed", or the server's refusal as `answerOnItsOwn` says one for a statement without values. */
 async function answerWith(client: Client, statement: string, values: unknown[]): Promise<string> {
@@ -53,7 +55,7 @@ async function answerWith(client: Client, statement: string, values: unknown[]):
 
 /** The message as one statement on `client`: its topic, event and payload are $1, $2, $3, and `more` follows them. */
 function sent(message: Message, client: Client, statement: string, more: unknown[] = []): Promise<string> {
-  startedAt.set(message.mark, performance.now());
+  startsNow(message);
   return answerWith(client, statement, [message.topic, message.event, JSON.stringify(message.payload), ...more]);
 }
 
@@ -68,19 +70,20 @@ export const byThePlatform = (installer: Client, as: Channel): Send => (message)
 export const rowsOn = async (installer: Client, topic: string): Promise<number> =>
   Number(await valueOf(installer, "select count(*)::int from realtime.messages where topic = $1", [topic]));
 
-const THE_DOOR = "os.delivery_trial_send(text, text, jsonb)";
+const THE_DOOR = "os.delivery_trial_send(pg_catalog.text, pg_catalog.text, pg_catalog.jsonb)";
 
-// SPEC §4.3: owned by os_owner, definer, an empty search path, the bridge named with its schema — and EXECUTE for the
-// one login that calls it. plpgsql looks the bridge up when the door is called, so the door can be made before the
-// chain's fifth file stands: without that file a call fails at the bridge's schema, and says so.
+// SPEC §4.3 and §9's rule for every door: made by the installer as os_owner, definer, the temporary schema searched
+// last, every relation and every type named with its schema — and EXECUTE for the one login that calls it. It calls
+// os.broadcast, the owner's and granted to no one. plpgsql looks os.broadcast up when the door is called, so the door
+// can be made before the chain's file of that function stands: without it a call fails — no such function — and says so.
 const THE_DOOR_MADE = `
 begin;
 set local role os_owner;
-create function os.delivery_trial_send(topic text, event text, payload jsonb) returns void
-  language plpgsql security definer set search_path = ''
+create function os.delivery_trial_send(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns pg_catalog.void
+  language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 begin
-  perform os_broadcast.send(topic, event, payload);
+  perform os.broadcast(topic, event, payload);
 end
 $door$;
 revoke all on function ${THE_DOOR} from public;

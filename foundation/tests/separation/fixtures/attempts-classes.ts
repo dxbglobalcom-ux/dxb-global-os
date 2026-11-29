@@ -1,7 +1,6 @@
 // The classes of piece 7's SPEC §6.C: every role and every schema of the bench stands in exactly one. Written here by
 // hand from §3 facts 1 and 3 — the test's own table, never read from the code or from the catalogue — and held against
-// pg_authid and pg_namespace by a case: a name in no class is red, and so is an entry that does not stand. The chain's
-// fifth file (piece 9's SPEC §1, §4.1) added one role, in a class of its own, and one schema to the new side.
+// pg_authid and pg_namespace by a case: a name in no class is red, and so is an entry that does not stand.
 import type { Client } from "pg";
 import { columnOf } from "../../chain/fixtures/looking.ts";
 
@@ -9,9 +8,6 @@ export type Classes = Readonly<Record<string, readonly string[]>>;
 
 export const ROLES = {
   new: ["os_engine", "os_executor", "os_intake", "os_owner", "os_reader"],
-  // Of the chain and not one of the five, who hold nothing outside: the owner of the one function that writes
-  // realtime.messages, never a login, a member of anon — whose reach outside it carries by that membership.
-  bridge: ["os_broadcaster"],
   "old runtime": ["anon", "authenticated", "authenticator", "service_role"],
   platform: [
     "dashboard_user", "pgbouncer", "supabase_admin", "supabase_auth_admin", "supabase_etl_admin", "supabase_functions_admin",
@@ -26,7 +22,7 @@ export const ROLES = {
 } as const satisfies Classes;
 
 export const SCHEMAS = {
-  new: ["os", "os_broadcast", "os_chain"],
+  new: ["os", "os_chain"],
   old: ["dxb_internal", "pgboss", "public", "supabase_migrations"],
   platform: ["_realtime", "auth", "extensions", "graphql", "graphql_public", "net", "pgbouncer", "realtime", "storage", "supabase_functions", "vault"],
   system: ["information_schema", "pg_catalog", "pg_toast"],
