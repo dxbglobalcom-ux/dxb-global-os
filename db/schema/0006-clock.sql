@@ -418,6 +418,13 @@ CREATE INDEX IF NOT EXISTS job_dep_parent_idx ON os_clock.job_dependency (parent
   ;
 INSERT INTO os_clock.version(version) VALUES ('36');
 -- <<< pg-boss construction text
+-- Ours, on the library's table. The engine's login writes rows of queue, and the library puts two of a row's values
+-- into SQL text that a later, more privileged session would run — table_name unquoted, name between single quotes
+-- (piece 10 SPEC §9). So a row can only name the one shared job table, and a queue's name can only be what the
+-- library's own rule allows (attorney.js: letters, digits, underscore, period, hyphen, slash). The foundation's clock
+-- has no partitioned queue.
+alter table os_clock.queue add constraint queue_in_job_common check (not partition and table_name = 'job_common');
+alter table os_clock.queue add constraint queue_name_plain check (name ~ '^[A-Za-z0-9_./-]+$');
 -- The library makes two partitions of queue_stats named by the day of the install. They are dropped, so that the
 -- schema is the same on every day; the statistics they would hold are never switched on.
 do $os$
