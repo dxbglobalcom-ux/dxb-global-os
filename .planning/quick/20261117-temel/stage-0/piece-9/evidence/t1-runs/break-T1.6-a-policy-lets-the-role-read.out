@@ -1,0 +1,56 @@
+THE BREAK (committed by the bench's superuser on an instance made for this run): a second policy lets os_broadcaster read every row
+  applied: create policy t1_break_read on realtime.messages for select to os_broadcaster using (true)
+  undone:  drop policy t1_break_read on realtime.messages
+
+UNDER THE BREAK — 3 of 20 cases red:
+  green  T1.1 the role os_broadcaster: no superuser, no inherit, no createrole, no createdb, no login, no replication, 
+  green  T1.1 the schema os_broadcast is os_owner's, USAGE and CREATE held by its owner alone, and holds one thing: the
+  RED    T1.1 nothing else in the database rests on os_broadcaster: it owns the bridge and nothing more, the policy os_broadcast_send is for it, and no ACL and no default ACL names it
+      expected [ …(3) ] to deeply equal [ …(2) ]
+            expected: ["is the role of policy os_broadcast_send on table realtime.messages","owns function os_broadcast.send(text,text,jsonb)"]
+            received: ["is the role of policy os_broadcast_send on table realtime.messages","is the role of policy t1_break_read on table realtime.messages","owns function os_broadcast.send(text,text,jsonb)"]
+  RED    T1.1 realtime.messages has exactly three policies: the old system's dxb_ceo_broadcast_read as its migration wrote it; os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — INSERT, to os_broadcaster, a private broadcast whose topic is like 'os:_%'
+      expected [ …(4) ] to deeply equal [ …(3) ]
+            expected: ["dxb_ceo_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) with check -","os_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) with check -","os_broadcast_send PERMISSIVE INSERT to os_broadcaster using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)"]
+            received: ["dxb_ceo_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) with check -","os_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) with check -","os_broadcast_send PERMISSIVE INSERT to os_broadcaster using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)","t1_break_read PERMISSIVE SELECT to os_broadcaster using true with check -"]
+  green  T1.2 os_broadcaster holds nothing of its own: every privilege it has on a table, a column, a sequence, a routi
+  green  T1.3 the owner of os may call the bridge: as os_owner, os_broadcast.send lands one row — a private broadcast o
+  green  T1.3 nobody else may call the bridge: each of the four logins on its own session, and anon, authenticated and 
+  green  T1.3 no login becomes os_broadcaster: for each of the four logins on its own session, set role and set session
+  green  T1.4 through a door of os_owner called by os_engine on its own session the row lands, whole: one row on the to
+  green  T1.4 the bridge's row is the platform's row: beside the row realtime.send wrote for the same topic, event and 
+  green  T1.4 a caller's id is kept: a payload that carries an id of its own is written as given, and the row's id is a
+  green  T1.5 the bridge refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 
+  green  T1.5 the bridge refuses a message without its event: an empty event and no event — each 22023, and no row writ
+  green  T1.5 the bridge refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and n
+  green  T1.5 the least the bridge takes: the topic os:x — os: and one character — with an empty object lands one row, 
+  green  T1.6 behind the bridge the policy holds, as os_broadcaster itself: an insert of a dxb: topic, of os: with noth
+  RED    T1.6 os_broadcaster inserts and no more: of a table that holds its own row it sees no row, its UPDATE changes none, its DELETE is 42501 at the table, and create table and create function in os_broadcast are each 42501 at the schema
+      expected 96 to be +0 // Object.is equality
+            expected: 0
+            received: 96
+  green  T1.7 os_owner cannot write realtime.messages nor call realtime.send: each is 42501 at the schema realtime; by 
+  green  T1.8 the bridge is loud where the platform is silent: while os_broadcast_send stands the door and realtime.sen
+  green  T1.9 a table messages and a function send of the caller's own in its temporary schema, with pg_temp first on i
+
+AFTER THE BREAK WAS UNDONE — 0 of 20 cases red; the bridge's definition is as it stood before the first break
+  green  T1.1 the role os_broadcaster: no superuser, no inherit, no createrole, no createdb, no login, no replication, 
+  green  T1.1 the schema os_broadcast is os_owner's, USAGE and CREATE held by its owner alone, and holds one thing: the
+  green  T1.1 nothing else in the database rests on os_broadcaster: it owns the bridge and nothing more, the policy os_
+  green  T1.1 realtime.messages has exactly three policies: the old system's dxb_ceo_broadcast_read as its migration wr
+  green  T1.2 os_broadcaster holds nothing of its own: every privilege it has on a table, a column, a sequence, a routi
+  green  T1.3 the owner of os may call the bridge: as os_owner, os_broadcast.send lands one row — a private broadcast o
+  green  T1.3 nobody else may call the bridge: each of the four logins on its own session, and anon, authenticated and 
+  green  T1.3 no login becomes os_broadcaster: for each of the four logins on its own session, set role and set session
+  green  T1.4 through a door of os_owner called by os_engine on its own session the row lands, whole: one row on the to
+  green  T1.4 the bridge's row is the platform's row: beside the row realtime.send wrote for the same topic, event and 
+  green  T1.4 a caller's id is kept: a payload that carries an id of its own is written as given, and the row's id is a
+  green  T1.5 the bridge refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 
+  green  T1.5 the bridge refuses a message without its event: an empty event and no event — each 22023, and no row writ
+  green  T1.5 the bridge refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and n
+  green  T1.5 the least the bridge takes: the topic os:x — os: and one character — with an empty object lands one row, 
+  green  T1.6 behind the bridge the policy holds, as os_broadcaster itself: an insert of a dxb: topic, of os: with noth
+  green  T1.6 os_broadcaster inserts and no more: of a table that holds its own row it sees no row, its UPDATE changes 
+  green  T1.7 os_owner cannot write realtime.messages nor call realtime.send: each is 42501 at the schema realtime; by 
+  green  T1.8 the bridge is loud where the platform is silent: while os_broadcast_send stands the door and realtime.sen
+  green  T1.9 a table messages and a function send of the caller's own in its temporary schema, with pg_temp first on i

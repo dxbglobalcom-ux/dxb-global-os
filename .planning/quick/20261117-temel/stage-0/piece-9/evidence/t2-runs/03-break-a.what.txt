@@ -1,0 +1,17 @@
+BREAK A — a break of the SYSTEM, on the standing instance of that run; output: 03-break-a.out.
+Added to delivery-on-a-fresh-instance.test.ts for that one run, as an ordered step right after the set-up, and taken out again
+(the file's sha256 before and after is in 05-after-the-breaks.sha256):
+
+  step("BREAK A — deliberate, never committed: the read policy widened to anon; every private os: row written again as a public row and on the dxb: topic of the same name", COMMAND_MS, async () => {
+    const { asTheSuperuser } = await import("../snapshot/fixtures/superuser.ts");
+    await asTheSuperuser("alter policy os_broadcast_read on realtime.messages to authenticated, anon");
+    await asTheSuperuser("create function public.delivery_break_leak() returns trigger language plpgsql security definer set search_path = '' as $f$ begin if new.private and new.topic like 'os:%' then insert into realtime.messages (payload, event, topic, private, extension) values (new.payload, new.event, new.topic, false, 'broadcast'), (new.payload, new.event, 'dxb:' || pg_catalog.substr(new.topic, 4), true, 'broadcast'); end if; return new; end $f$; create trigger delivery_break_leak after insert on realtime.messages for each row execute function public.delivery_break_leak()");
+  });
+
+Red, each for the break's own reason:
+  T2.2  the anonymous client saw SUBSCRIBED @3ms (expected CHANNEL_ERROR)            — the policy widened to anon
+  T2.3  os: → not the dxb: one: the dxb: reader "received what was not for it"       — the row written again on the dxb: topic
+  T2.4  the public subscriber "received what was not for it"                         — the row written again as a public row
+  T2.1 (first case) and T2.5: the count of rows on the topic (4 for 2, 2 for 1)      — the send wrote two rows on the topic, not one
+Green: T2.1 (five sends), T2.3 the old half, T2.3 dxb: → not the os: one, both T2.6, the times, the door's removal.
+The instance was destroyed by the run's own `down`.

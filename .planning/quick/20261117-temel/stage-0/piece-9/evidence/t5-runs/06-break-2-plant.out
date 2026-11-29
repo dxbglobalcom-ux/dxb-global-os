@@ -1,0 +1,5 @@
+$ as supabase_admin: create schema b4_break; grant create on schema b4_break to public
+CREATE SCHEMA
+GRANT
+b4_break supabase_admin {supabase_admin=UC/supabase_admin,=C/supabase_admin}
+exit=0

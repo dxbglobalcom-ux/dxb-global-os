@@ -1,0 +1,116 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ snapshot/without-the-bench.test.ts (44 tests | 3 failed) 2704ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > equal texts: nothing on either side 1ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > one changed line: the old line on the expected side, the new on the actual side 0ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > a line twice against once: the one it holds more of, once — and the other way round 0ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > each list is sorted by UTF-8 bytes, whatever order the lines came in — U+FF01 before U+1F600, which UTF-16 order puts after it 0ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > a final newline missing is not equal: the difference is not empty, on either side 0ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no instance stands while these cases run 0ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a file that is absent → SNAPSHOT_REFUSED no-expected, exit 2 84ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a directory → SNAPSHOT_REFUSED no-expected, exit 2 85ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a file that cannot be read → SNAPSHOT_REFUSED no-expected, exit 2 86ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > the absent file is still absent after the refusal: the command never writes an expected text 88ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no bytes at all → SNAPSHOT_REFUSED expected-malformed, exit 2 94ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a first line that is not snapshot-format 1 → SNAPSHOT_REFUSED expected-malformed, exit 2 85ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a first line missing → SNAPSHOT_REFUSED expected-malformed, exit 2 90ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a line out of order → SNAPSHOT_REFUSED expected-malformed, exit 2 85ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a carriage return → SNAPSHOT_REFUSED expected-malformed, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a carriage return inside a line → SNAPSHOT_REFUSED expected-malformed, exit 2 84ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no final newline → SNAPSHOT_REFUSED expected-malformed, exit 2 88ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > an empty line → SNAPSHOT_REFUSED expected-malformed, exit 2 84ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > an empty last line → SNAPSHOT_REFUSED expected-malformed, exit 2 86ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot extra → its own usage line, exit 2 84ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --check → its own usage line, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --check a b → its own usage line, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --check a --check b → its own usage line, exit 2 88ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --root a → its own usage line, exit 2 84ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --fix → its own usage line, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no word, neither up nor snapshot → piece 3's usage line unchanged, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > down, neither up nor snapshot → piece 3's usage line unchanged, exit 2 86ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshots, neither up nor snapshot → piece 3's usage line unchanged, exit 2 86ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > Snapshot, neither up nor snapshot → piece 3's usage line unchanged, exit 2 86ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > check, neither up nor snapshot → piece 3's usage line unchanged, exit 2 87ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > no instance stands while these cases run 0ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a byte-order mark before the first line → SNAPSHOT_REFUSED expected-malformed, exit 2 85ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a byte that is never UTF-8 (0xff) → SNAPSHOT_REFUSED expected-malformed, exit 2 88ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a continuation byte with nothing before it (0x80) → SNAPSHOT_REFUSED expected-malformed, exit 2 86ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a character cut short (0xe2 0x82, then a newline) → SNAPSHOT_REFUSED expected-malformed, exit 2 86ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > an overlong spelling of '/' (0xc0 0xaf) → SNAPSHOT_REFUSED expected-malformed, exit 2 90ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a line held twice, side by side, is no malformation: answered as the file holding it once is, by the refused connection, never expected-malformed 180ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > differenceOf splits at \n and nothing else: a text holding \r\n keeps the carriage return on its line 0ms
+   ✓ A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name > the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form 1ms
+   ✓ A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name > expected/real.snapshot.txt: the first line, sorted by bytes, no \r, no empty line, no double space outside a last field, a final newline, every line of §4.3's kinds and shapes 1ms
+   ✓ A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name > expected/fixture.snapshot.txt: the first line, sorted by bytes, no \r, no empty line, no double space outside a last field, a final newline, every line of §4.3's kinds and shapes 1ms
+   × A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the files of db/schema, by position 6ms
+     → expected [ '0001-roles.sql', …(3) ] to deeply equal [ '0001-roles.sql', …(4) ]
+   × A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > fixture: the real five, then the fixture's own 1ms
+     → ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+   × A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > the fixture chain, assembled, reads with no offence: its schema files, its function files and its reference file 0ms
+     → ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the files of db/schema, by position
+AssertionError: expected [ '0001-roles.sql', …(3) ] to deeply equal [ '0001-roles.sql', …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "0001-roles.sql",[22m
+[2m    "0002-os.sql",[22m
+[2m    "0003-old-definer-functions-closed.sql",[22m
+[2m    "0004-liveness.sql",[22m
+[32m-   "0005-broadcast.sql",[39m
+[2m  ][22m
+
+ ❯ snapshot/without-the-bench.test.ts:233:19
+    231|   it("real: the files of db/schema, by position", () => {
+    232|     const names = readChain(REAL_ROOT).files.map((file) => file.name);
+    233|     expect(names).toEqual([...REAL_SCHEMA_FILES]);
+       |                   ^
+    234|     expect(ledgerLines(EXPECTED_REAL)).toEqual(expectedLedger(names));
+    235|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > fixture: the real five, then the fixture's own
+Error: ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:49:43
+     47| export const LEFT_OUT_REFERENCE = "kinds.json";
+     48| 
+     49| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+     50| 
+     51| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:54:10
+ ❯ snapshot/without-the-bench.test.ts:229:71
+ ❯ expectedLedger snapshot/without-the-bench.test.ts:229:11
+ ❯ snapshot/without-the-bench.test.ts:238:51
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > the fixture chain, assembled, reads with no offence: its schema files, its function files and its reference file
+Error: ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:49:43
+     47| export const LEFT_OUT_REFERENCE = "kinds.json";
+     48| 
+     49| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+     50| 
+     51| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:54:10
+ ❯ snapshot/fixtures/the-chains.ts:68:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:68:52
+ ❯ snapshot/without-the-bench.test.ts:242:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 41 passed (44)
+   Start at  03:00:53
+   Duration  3.04s (transform 162ms, setup 0ms, collect 224ms, tests 2.70s, environment 0ms, prepare 34ms)
+

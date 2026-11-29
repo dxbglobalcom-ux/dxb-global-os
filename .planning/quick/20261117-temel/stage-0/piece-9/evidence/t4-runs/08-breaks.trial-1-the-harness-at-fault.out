@@ -1,0 +1,154 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > an instance; the chain's first two files and the matrix before; the logins are set once the real chain stands 53448ms
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > without a break every case is green: the real chain on top (the first case runs it), the logins, the new side's fixture 1096ms
+   → expected [ Array(1) ] to deeply equal []
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > EXECUTE on public.resolve_setting(text, uuid) — a definer routine anon does not hold — granted to os_broadcaster → red: T2.5 the real chain on top 1335ms
+   → the case is red by what the break did, and by nothing else: expected [ Array(1) ] to deeply equal [ Array(1) ]
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster's membership in anon set to inherit false: its row is empty, the 22 not in it → red: T2.5 the real chain on top 1251ms
+   → the case is red by what the break did, and by nothing else: expected [ Array(1) ] to deeply equal [ 'nothing ← os_broadcaster' ]
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the login os_engine, with set → red: C.6 set role, outward 1186ms
+   → expected [ Array(1) ] to deeply equal []
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the outside login pgbouncer, with set → red: C.7 the other direction 5ms
+   → "pgbouncer" is a reserved role, only superusers can modify it
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os_broadcast granted to the outside login pgbouncer: its call of the bridge is refused at the function, no longer at the schema → red: C.7 the other direction 1206ms
+   → expected [ Array(1) ] to deeply equal []
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > CREATE on os_broadcast granted to the outside login pgbouncer → red: C.7 the other direction 1180ms
+   → expected [ Array(1) ] to deeply equal []
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the installer's SET on os_broadcaster revoked — given back exactly as the file gave it: with set true, inherit false → red: C.8 postgres reads 1241ms
+   → expected [ Array(1) ] to deeply equal []
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os and SELECT on the fixture's table granted to os_broadcaster → red: C.8 postgres reads 1259ms
+   → expected [ Array(1) ] to deeply equal []
+ × .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the new side's fixture removed; down → INSTANCE_DOWN 21ms
+   → expected [ …(6) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > without a break every case is green: the real chain on top (the first case runs it), the logins, the new side's fixture
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; one role came, os_broadcaster, and no routine; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed among those who stood before are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; os_broadcaster's row is anon's row, cell for cell, the 22 in it — it gained what anon holds and nothing else; PUBLIC and the chain's five hold no definer routine outside",[39m
+[31m+ ][39m
+
+ ❯ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts:193:28
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > EXECUTE on public.resolve_setting(text, uuid) — a definer routine anon does not hold — granted to os_broadcaster → red: T2.5 the real chain on top
+AssertionError: the case is red by what the break did, and by nothing else: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "nothing ← os_broadcaster alone: public.resolve_setting(text, uuid)",[39m
+[31m+   "{} ← \"CHAIN_RED manifest offences=2 applied=0\"",[39m
+[2m  ][22m
+
+ ❯ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts:231:96
+    229|       const theRed = under.filter((result) => result.red !== undefined…
+    230|       expect(theRed.map((result) => result.name), broken.mustBeRed).to…
+    231|       expect(theRed[0]?.differs, "the case is red by what the break di…
+       |                                                                                                ^
+    232|       expect(touchedUnder).not.toEqual(asItStood);
+    233|       expect(redOf(after)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster's membership in anon set to inherit false: its row is empty, the 22 not in it → red: T2.5 the real chain on top
+AssertionError: the case is red by what the break did, and by nothing else: expected [ Array(1) ] to deeply equal [ 'nothing ← os_broadcaster' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "nothing ← os_broadcaster",[39m
+[31m+   "{} ← \"CHAIN_RED manifest offences=2 applied=0\"",[39m
+[2m  ][22m
+
+ ❯ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts:231:96
+    229|       const theRed = under.filter((result) => result.red !== undefined…
+    230|       expect(theRed.map((result) => result.name), broken.mustBeRed).to…
+    231|       expect(theRed[0]?.differs, "the case is red by what the break di…
+       |                                                                                                ^
+    232|       expect(touchedUnder).not.toEqual(asItStood);
+    233|       expect(redOf(after)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the login os_engine, with set → red: C.6 set role, outward
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os_broadcast granted to the outside login pgbouncer: its call of the bridge is refused at the function, no longer at the schema → red: C.7 the other direction
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > CREATE on os_broadcast granted to the outside login pgbouncer → red: C.7 the other direction
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the installer's SET on os_broadcaster revoked — given back exactly as the file gave it: with set true, inherit false → red: C.8 postgres reads
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os and SELECT on the fixture's table granted to os_broadcaster → red: C.8 postgres reads
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; one role came, os_broadcaster, and no routine; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed among those who stood before are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; os_broadcaster's row is anon's row, cell for cell, the 22 in it — it gained what anon holds and nothing else; PUBLIC and the chain's five hold no definer routine outside",[39m
+[31m+ ][39m
+
+ ❯ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts:233:28
+    231|       expect(theRed[0]?.differs, "the case is red by what the break di…
+    232|       expect(touchedUnder).not.toEqual(asItStood);
+    233|       expect(redOf(after)).toEqual([]);
+       |                            ^
+    234|       expect(touchedAfter).toEqual(asItStood);
+    235|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the outside login pgbouncer, with set → red: C.7 the other direction
+error: "pgbouncer" is a reserved role, only superusers can modify it
+ ❯ node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ foundation/tests/snapshot/fixtures/changes.ts:17:43
+     15|     await client.query("begin");
+     16|     try {
+     17|       for (const statement of statements) await client.query(statement…
+       |                                           ^
+     18|       await client.query("commit");
+     19|     } catch (failure) {
+ ❯ connected foundation/tests/chain/fixtures/throwaway-database.ts:38:12
+ ❯ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts:201:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 123, severity: 'ERROR', code: '42501', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'supautils.c', routine: 'supautils_hook' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the new side's fixture removed; down → INSTANCE_DOWN
+AssertionError: expected [ …(6) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "acl of function public.resolve_setting(text, uuid): {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",[39m
+[31m+   "acl of schema os: {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner}",[39m
+[31m+   "acl of schema os_broadcast: {os_owner=UC/os_owner}",[39m
+[31m+   "member: anon has the member os_broadcaster admin=false inherit=true set=false by postgres",[39m
+[31m+   "member: os_broadcaster has the member postgres admin=false inherit=false set=true by postgres",[39m
+[31m+   "member: os_broadcaster has the member postgres admin=true inherit=false set=false by supabase_admin",[39m
+[31m+ ][39m
+
+ ❯ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts:243:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 1 passed (11)
+   Start at  03:26:35
+   Duration  65.05s (transform 116ms, setup 0ms, collect 160ms, tests 64.78s, environment 0ms, prepare 31ms)
+

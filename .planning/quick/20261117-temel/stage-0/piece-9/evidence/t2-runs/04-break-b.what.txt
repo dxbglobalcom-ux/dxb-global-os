@@ -1,0 +1,17 @@
+BREAK B — a break of the CASES' own control, to see that "not delivered" cannot pass on a silence; output: 04-break-b.out.
+Three lines changed for that one run and put back (sha256 before: 04-before-break-b.sha256; after: 05-after-the-breaks.sha256):
+
+  cases/delivery-refused-to-an-anonymous-client.ts
+    -      const control = await scene.signedIn(topic, "private");
+    +      const control = await scene.signedIn(`${topic}-elsewhere`, "private"); // BREAK B — deliberate, never committed
+  cases/delivery-not-on-a-public-channel.ts
+    -      const control = await scene.signedIn(topic, "private");
+    +      const control = await scene.signedIn(`${topic}-elsewhere`, "private"); // BREAK B — deliberate, never committed
+  cases/delivery-os-and-dxb-apart.ts   (the case "a dxb: message reaches its subscriber and not the os: one")
+    -      const dxb = await scene.signedIn(`dxb:${name}`, "private");
+    +      const dxb = await scene.signedIn(`dxb:${name}-elsewhere`, "private"); // BREAK B — deliberate, never committed
+    -      const message = aMessage(dxb.topic, "look", { of: "the old system" });
+    +      const message = aMessage(`dxb:${name}`, "look", { of: "the old system" });
+
+In each, the control is ready — on a topic the message is not sent on — and the subscriber that must stay silent is silent, as
+in the unbroken case. A case that took the silence for the fact would stay green.

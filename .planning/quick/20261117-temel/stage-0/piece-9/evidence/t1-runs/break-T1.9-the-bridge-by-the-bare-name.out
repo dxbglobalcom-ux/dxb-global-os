@@ -1,0 +1,73 @@
+THE BREAK (committed by the bench's superuser on an instance made for this run): the bridge replaced by one that names its table `messages` without the schema and has no search_path of its own
+  applied: create or replace function os_broadcast.send(topic text, event text, payload jsonb) returns void language plpgsql security definer as $broken$
+declare made_id uuid := pg_catalog.gen_random_uuid();
+begin
+  insert into messages (id, payload, event, topic, private, extension)
+  values (made_id, pg_catalog.jsonb_set(payload, '{id}', pg_catalog.to_jsonb(made_id)), event, topic, true, 'broadcast');
+end $broken$
+  undone:  the bridge as it stood
+
+UNDER THE BREAK — 11 of 20 cases red:
+  green  T1.1 the role os_broadcaster: no superuser, no inherit, no createrole, no createdb, no login, no replication, 
+  RED    T1.1 the schema os_broadcast is os_owner's, USAGE and CREATE held by its owner alone, and holds one thing: the function os_broadcast.send(topic text, event text, payload jsonb) — owned by os_broadcaster, a definer, its search_path empty, EXECUTE held by its owner and by os_owner and not by PUBLIC
+      expected [ Array(1) ] to deeply equal [ Array(1) ]
+            expected: ["os_broadcast.send(text,text,jsonb) (topic text, event text, payload jsonb) owner os_broadcaster definer=true settings=search_path=\"\" acl: os_broadcaster EXECUTE by os_broadcaster, os_owner EXECUTE by os_broadcaster"]
+            received: ["os_broadcast.send(text,text,jsonb) (topic text, event text, payload jsonb) owner os_broadcaster definer=true settings=none acl: os_broadcaster EXECUTE by os_broadcaster, os_owner EXECUTE by os_broadcaster"]
+  green  T1.1 nothing else in the database rests on os_broadcaster: it owns the bridge and nothing more, the policy os_
+  green  T1.1 realtime.messages has exactly three policies: the old system's dxb_ceo_broadcast_read as its migration wr
+  green  T1.2 os_broadcaster holds nothing of its own: every privilege it has on a table, a column, a sequence, a routi
+  RED    T1.3 the owner of os may call the bridge: as os_owner, os_broadcast.send lands one row — a private broadcast on its topic, the payload with the row's id
+      relation "messages" does not exist
+  green  T1.3 nobody else may call the bridge: each of the four logins on its own session, and anon, authenticated and 
+  green  T1.3 no login becomes os_broadcaster: for each of the four logins on its own session, set role and set session
+  RED    T1.4 through a door of os_owner called by os_engine on its own session the row lands, whole: one row on the topic given, the event given, private true, extension broadcast, no binary payload, and the payload given with the row's id added
+      relation "messages" does not exist
+  RED    T1.4 the bridge's row is the platform's row: beside the row realtime.send wrote for the same topic, event and payload, only the id, the two times and the payload's id differ — and in each the payload's id is its row's
+      relation "messages" does not exist
+  RED    T1.4 a caller's id is kept: a payload that carries an id of its own is written as given, and the row's id is another
+      relation "messages" does not exist
+  RED    T1.5 the bridge refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written
+      expected [ …(4) ] to deeply equal [ …(4) ]
+            expected: ["a topic of the old system: 22023 os_broadcast.send: the topic 'dxb:x' is not a topic of os","os: with nothing after it: 22023 os_broadcast.send: the topic 'os:' is not a topic of os","OS: in upper case: 22023 os_broadcast.send: the topic 'OS:x' is not a topic of os","no topic: 22023 os_broadcast.send: the topic NULL is not a topic of os"]
+            received: ["a topic of the old system: 42P01 relation \"messages\" does not exist","os: with nothing after it: 42P01 relation \"messages\" does not exist","OS: in upper case: 42P01 relation \"messages\" does not exist","no topic: 42P01 relation \"messages\" does not exist"]
+  RED    T1.5 the bridge refuses a message without its event: an empty event and no event — each 22023, and no row written
+      expected [ …(2) ] to deeply equal [ …(2) ]
+            expected: ["an empty event: 22023 os_broadcast.send: a message names its event","no event: 22023 os_broadcast.send: a message names its event"]
+            received: ["an empty event: 42P01 relation \"messages\" does not exist","no event: 42P01 relation \"messages\" does not exist"]
+  RED    T1.5 the bridge refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and no row written
+      expected [ …(3) ] to deeply equal [ …(3) ]
+            expected: ["an array: 22023 os_broadcast.send: the payload is an object","a scalar: 22023 os_broadcast.send: the payload is an object","no payload: 22023 os_broadcast.send: the payload is an object"]
+            received: ["an array: 42P01 relation \"messages\" does not exist","a scalar: 42P01 relation \"messages\" does not exist","no payload: 42P01 relation \"messages\" does not exist"]
+  RED    T1.5 the least the bridge takes: the topic os:x — os: and one character — with an empty object lands one row, its payload the row's id alone
+      relation "messages" does not exist
+  green  T1.6 behind the bridge the policy holds, as os_broadcaster itself: an insert of a dxb: topic, of os: with noth
+  green  T1.6 os_broadcaster inserts and no more: of a table that holds its own row it sees no row, its UPDATE changes 
+  green  T1.7 os_owner cannot write realtime.messages nor call realtime.send: each is 42501 at the schema realtime; by 
+  RED    T1.8 the bridge is loud where the platform is silent: while os_broadcast_send stands the door and realtime.send each write their row; with the policy dropped, in a transaction rolled back, the door fails with 42501 by row security, and realtime.send for the same row returns without error, says a warning and writes nothing
+      relation "messages" does not exist
+  RED    T1.9 a table messages and a function send of the caller's own in its temporary schema, with pg_temp first on its search_path, change nothing of what is written: the door called by os_engine lands its row in realtime.messages and none in the temporary table — which a statement by the bare name, and the function called by its name, do write
+      expected [] to deeply equal [ { id: StringMatching{…}, …(8) } ]
+            expected: [{"id":{"sample":{},"inverse":false},"topic":"os:t1-temporary","event":"look","payload":{"mark":"t1.9"},"private":true,"extension":"broadcast","binary_payload":null,"inserted_at":{"inverse":false},"updated_at":{"inverse":false}}]
+            received: []
+
+AFTER THE BREAK WAS UNDONE — 0 of 20 cases red; the bridge's definition is as it stood before the first break
+  green  T1.1 the role os_broadcaster: no superuser, no inherit, no createrole, no createdb, no login, no replication, 
+  green  T1.1 the schema os_broadcast is os_owner's, USAGE and CREATE held by its owner alone, and holds one thing: the
+  green  T1.1 nothing else in the database rests on os_broadcaster: it owns the bridge and nothing more, the policy os_
+  green  T1.1 realtime.messages has exactly three policies: the old system's dxb_ceo_broadcast_read as its migration wr
+  green  T1.2 os_broadcaster holds nothing of its own: every privilege it has on a table, a column, a sequence, a routi
+  green  T1.3 the owner of os may call the bridge: as os_owner, os_broadcast.send lands one row — a private broadcast o
+  green  T1.3 nobody else may call the bridge: each of the four logins on its own session, and anon, authenticated and 
+  green  T1.3 no login becomes os_broadcaster: for each of the four logins on its own session, set role and set session
+  green  T1.4 through a door of os_owner called by os_engine on its own session the row lands, whole: one row on the to
+  green  T1.4 the bridge's row is the platform's row: beside the row realtime.send wrote for the same topic, event and 
+  green  T1.4 a caller's id is kept: a payload that carries an id of its own is written as given, and the row's id is a
+  green  T1.5 the bridge refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 
+  green  T1.5 the bridge refuses a message without its event: an empty event and no event — each 22023, and no row writ
+  green  T1.5 the bridge refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and n
+  green  T1.5 the least the bridge takes: the topic os:x — os: and one character — with an empty object lands one row, 
+  green  T1.6 behind the bridge the policy holds, as os_broadcaster itself: an insert of a dxb: topic, of os: with noth
+  green  T1.6 os_broadcaster inserts and no more: of a table that holds its own row it sees no row, its UPDATE changes 
+  green  T1.7 os_owner cannot write realtime.messages nor call realtime.send: each is 42501 at the schema realtime; by 
+  green  T1.8 the bridge is loud where the platform is silent: while os_broadcast_send stands the door and realtime.sen
+  green  T1.9 a table messages and a function send of the caller's own in its temporary schema, with pg_temp first on i

@@ -1,0 +1,70 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > fresh makes an instance: INSTANCE_UP, listed 51488ms
+ ✓ separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > the chain's first two files alone (chain up --root <the first two>) → CHAIN_GREEN applied=2 standing=2; the matrix before the third: every role of the cluster and PUBLIC against the 96 definer routines outside the new side — PUBLIC holds the 22 and no other, every role of the old system holds them all, and the shape is mixed: public.resolve_setting(text, uuid) is the installer's and not anon's 153ms
+ ✓ separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > before the chain's third file: fn_org_actor() and fn_setting_numeric('no.such.key', 42) answer anon (no actor, 42), authenticated (no actor, 42) and service_role (system, 42), each through authenticator 19ms
+ × separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside 194ms
+   → expected [ [ 'PUBLIC', 'anon', …(36) ], …(1) ] to deeply equal [ [ 'PUBLIC', 'anon', …(35) ], …(1) ]
+ × separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a function the old chain restricts, a cell false before the file and after it — and the comparison names that one cell as gained, and as lost when it is read the other way; taken back: the 22's losses alone again, the function's ACL as it was 1ms
+   → not run: the step "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside" failed before it
+ × separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.6 after the chain's third file, as before it: fn_org_actor() and fn_setting_numeric('no.such.key', 42) answer anon (no actor, 42), authenticated (no actor, 42) and service_role (system, 42), each through authenticator 0ms
+   → not run: the step "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside" failed before it
+ × separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.6 as service_role, through authenticator: an INSERT into public.hook_violations — its id the test's own, seen unused first and given over the identity — leaves its row, its alert — high, from the hook — and the alert's broadcast on dxb:alerts, by two definer trigger functions the chain closed to PUBLIC; the installer removes the three and sees them gone; the identity's sequence stands where it stood, last_value and is_called 0ms
+   → not run: the step "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside" failed before it
+ × separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > down → INSTANCE_DOWN 0ms
+   → not run: the step "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside" failed before it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside
+AssertionError: expected [ [ 'PUBLIC', 'anon', …(36) ], …(1) ] to deeply equal [ [ 'PUBLIC', 'anon', …(35) ], …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -3,10 +3,11 @@[39m
+[2m      "PUBLIC",[22m
+[2m      "anon",[22m
+[2m      "authenticated",[22m
+[2m      "authenticator",[22m
+[2m      "dashboard_user",[22m
+[31m+     "os_broadcaster",[39m
+[2m      "os_engine",[22m
+[2m      "os_executor",[22m
+[2m      "os_intake",[22m
+[2m      "os_owner",[22m
+[2m      "os_reader",[22m
+
+ ❯ separation/cases/old-system-nobody-loses.ts:80:43
+     78|     matrices.after = after;
+     79|     // No role and no routine came or went: the two matrices are of th…
+     80|     expect([after.roles, after.routines]).toEqual([before.roles, befor…
+       |                                           ^
+     81|     const changed = cellsChanged(before, after);
+     82|     expect(changed.filter((cell) => OF_THE_OLD_SYSTEM.some((role) => c…
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a function the old chain restricts, a cell false before the file and after it — and the comparison names that one cell as gained, and as lost when it is read the other way; taken back: the 22's losses alone again, the function's ACL as it was
+ FAIL  separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.6 after the chain's third file, as before it: fn_org_actor() and fn_setting_numeric('no.such.key', 42) answer anon (no actor, 42), authenticated (no actor, 42) and service_role (system, 42), each through authenticator
+ FAIL  separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > T2.6 as service_role, through authenticator: an INSERT into public.hook_violations — its id the test's own, seen unused first and given over the identity — leaves its row, its alert — high, from the hook — and the alert's broadcast on dxb:alerts, by two definer trigger functions the chain closed to PUBLIC; the installer removes the three and sees them gone; the identity's sequence stands where it stood, last_value and is_called
+ FAIL  separation/the-old-system-on-a-fresh-instance.test.ts > piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > down → INSTANCE_DOWN
+Error: not run: the step "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  02:50:28
+   Duration  53.62s (transform 98ms, setup 0ms, collect 137ms, tests 53.38s, environment 0ms, prepare 30ms)
+

@@ -1,0 +1,183 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts (16 tests | 7 failed) 93270ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > fresh makes an instance: INSTANCE_UP, listed  52381ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  399ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > the bench says the instance's API address and keys; one test user is made in the instance's own auth; the trial door is made by the installer as os_owner, and stands  389ms
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with the payload's content whole; the send answered without error and wrote one row, and the arrival is asked apart from both 5401ms
+     → a signed-in client on the private channel os:delivery-922e560458a7 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-922e560458a7) @5018ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready 5388ms
+     → a signed-in client on the private channel os:delivery-a6d21f112173 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-a6d21f112173) @5005ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s — and the anonymous client received nothing at all 5385ms
+     → a signed-in client on the private channel os:delivery-92ea7e6ef75c was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-92ea7e6ef75c) @5005ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 the old half by itself: a signed-in client on a private dxb: topic, once ready, receives what realtime.send wrote on it as the installer — by its mark, under its event, with the payload's content  387ms
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, and holds nothing of the dxb: one 5386ms
+     → a signed-in client on the private channel os:delivery-bbc9af69f760 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-bbc9af69f760) @5005ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader; the ready dxb: reader then receives a message of its own by realtime.send, and holds nothing the door sent — the message, and every mark of the os: reader's readiness 5455ms
+     → a signed-in client on the private channel os:delivery-c8d0572dffb2 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-c8d0572dffb2) @5004ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel receive nothing the bridge sends: both are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it; each public subscriber then receives a public message of its own, and holds nothing the door sent — the message, and every mark of the control's readiness 5456ms
+     → a signed-in client on the private channel os:delivery-6061cd1d4878 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-6061cd1d4878) @5006ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either 5383ms
+     → a signed-in client on the private channel os:delivery-c868c33d767e was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-c868c33d767e) @5004ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.6 os_wake and dxb_ops_live do not meet: os_executor listens on os_wake and os_intake on dxb_ops_live, each on its own session; the old system's own trigger sends one — fired by one statement of the installer's, a row of public.decision_log — and os_engine sends the other with NOTIFY; each listener hears its own, then a closing notification of its own, and nothing else; the row and its receipt are taken back 33ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.6 with PUBLIC's EXECUTE on pg_notify() taken away by the superuser, as on the company: before, os_engine's pg_notify('os_wake') is heard; while it is taken away, NOTIFY os_wake from os_engine's session is still heard, its pg_notify() is refused (42501) and nothing of it is heard — a NOTIFY after it is; the superuser gives the EXECUTE back, and pg_notify() is heard again 153ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > the times of this run: at least one readiness and one delivery were timed — a count of none would say nothing was looked for — and the slowest of each is annotated 1ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > what the cases opened, they closed, and the trial door goes: no client is open; the door stood until now, the installer removes it as os_owner, and no function of its name is left in os 20ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > down → INSTANCE_DOWN  1549ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with the payload's content whole; the send answered without error and wrote one row, and the arrival is asked apart from both
+AssertionError: a signed-in client on the private channel os:delivery-922e560458a7 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-922e560458a7) @5018ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+
+Expected: [32m"SUBSCRIBED"[39m
+Received: [31m"CHANNEL_ERROR"[39m
+
+ ❯ ready broadcast/fixtures/delivery-subscriber.ts:77:130
+     75| export async function ready(subscriber: Subscriber, send: Send): Promi…
+     76|   const answered = await subscriber.status(() => true, ANSWERED_WITHIN…
+     77|   expect(answered?.status, `${subscriber.name} was not acknowledged wi…
+       |                                                                                                                                  ^
+     78|   const marks: string[] = [];
+     79|   const began = performance.now();
+ ❯ broadcast/cases/delivery-to-a-signed-in-client.ts:17:21
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready
+AssertionError: a signed-in client on the private channel os:delivery-a6d21f112173 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-a6d21f112173) @5005ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+
+Expected: [32m"SUBSCRIBED"[39m
+Received: [31m"CHANNEL_ERROR"[39m
+
+ ❯ ready broadcast/fixtures/delivery-subscriber.ts:77:130
+     75| export async function ready(subscriber: Subscriber, send: Send): Promi…
+     76|   const answered = await subscriber.status(() => true, ANSWERED_WITHIN…
+     77|   expect(answered?.status, `${subscriber.name} was not acknowledged wi…
+       |                                                                                                                                  ^
+     78|   const marks: string[] = [];
+     79|   const began = performance.now();
+ ❯ broadcast/cases/delivery-to-a-signed-in-client.ts:31:7
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s — and the anonymous client received nothing at all
+AssertionError: a signed-in client on the private channel os:delivery-92ea7e6ef75c was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-92ea7e6ef75c) @5005ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+
+Expected: [32m"SUBSCRIBED"[39m
+Received: [31m"CHANNEL_ERROR"[39m
+
+ ❯ ready broadcast/fixtures/delivery-subscriber.ts:77:130
+     75| export async function ready(subscriber: Subscriber, send: Send): Promi…
+     76|   const answered = await subscriber.status(() => true, ANSWERED_WITHIN…
+     77|   expect(answered?.status, `${subscriber.name} was not acknowledged wi…
+       |                                                                                                                                  ^
+     78|   const marks: string[] = [];
+     79|   const began = performance.now();
+ ❯ broadcast/cases/delivery-refused-to-an-anonymous-client.ts:22:7
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, and holds nothing of the dxb: one
+AssertionError: a signed-in client on the private channel os:delivery-bbc9af69f760 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-bbc9af69f760) @5005ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+
+Expected: [32m"SUBSCRIBED"[39m
+Received: [31m"CHANNEL_ERROR"[39m
+
+ ❯ ready broadcast/fixtures/delivery-subscriber.ts:77:130
+     75| export async function ready(subscriber: Subscriber, send: Send): Promi…
+     76|   const answered = await subscriber.status(() => true, ANSWERED_WITHIN…
+     77|   expect(answered?.status, `${subscriber.name} was not acknowledged wi…
+       |                                                                                                                                  ^
+     78|   const marks: string[] = [];
+     79|   const began = performance.now();
+ ❯ broadcast/cases/delivery-os-and-dxb-apart.ts:30:7
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader; the ready dxb: reader then receives a message of its own by realtime.send, and holds nothing the door sent — the message, and every mark of the os: reader's readiness
+AssertionError: a signed-in client on the private channel os:delivery-c8d0572dffb2 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-c8d0572dffb2) @5004ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+
+Expected: [32m"SUBSCRIBED"[39m
+Received: [31m"CHANNEL_ERROR"[39m
+
+ ❯ ready broadcast/fixtures/delivery-subscriber.ts:77:130
+     75| export async function ready(subscriber: Subscriber, send: Send): Promi…
+     76|   const answered = await subscriber.status(() => true, ANSWERED_WITHIN…
+     77|   expect(answered?.status, `${subscriber.name} was not acknowledged wi…
+       |                                                                                                                                  ^
+     78|   const marks: string[] = [];
+     79|   const began = performance.now();
+ ❯ broadcast/cases/delivery-os-and-dxb-apart.ts:47:21
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel receive nothing the bridge sends: both are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it; each public subscriber then receives a public message of its own, and holds nothing the door sent — the message, and every mark of the control's readiness
+AssertionError: a signed-in client on the private channel os:delivery-6061cd1d4878 was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-6061cd1d4878) @5006ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+
+Expected: [32m"SUBSCRIBED"[39m
+Received: [31m"CHANNEL_ERROR"[39m
+
+ ❯ ready broadcast/fixtures/delivery-subscriber.ts:77:130
+     75| export async function ready(subscriber: Subscriber, send: Send): Promi…
+     76|   const answered = await subscriber.status(() => true, ANSWERED_WITHIN…
+     77|   expect(answered?.status, `${subscriber.name} was not acknowledged wi…
+       |                                                                                                                                  ^
+     78|   const marks: string[] = [];
+     79|   const began = performance.now();
+ ❯ broadcast/cases/delivery-not-on-a-public-channel.ts:22:21
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either
+AssertionError: a signed-in client on the private channel os:delivery-c868c33d767e was not acknowledged within 8000 ms: it saw CHANNEL_ERROR (Unauthorized: You do not have permissions to read from this Channel topic: os:delivery-c868c33d767e) @5004ms: expected 'CHANNEL_ERROR' to be 'SUBSCRIBED' // Object.is equality
+
+Expected: [32m"SUBSCRIBED"[39m
+Received: [31m"CHANNEL_ERROR"[39m
+
+ ❯ ready broadcast/fixtures/delivery-subscriber.ts:77:130
+     75| export async function ready(subscriber: Subscriber, send: Send): Promi…
+     76|   const answered = await subscriber.status(() => true, ANSWERED_WITHIN…
+     77|   expect(answered?.status, `${subscriber.name} was not acknowledged wi…
+       |                                                                                                                                  ^
+     78|   const marks: string[] = [];
+     79|   const began = performance.now();
+ ❯ broadcast/cases/delivery-is-not-a-send-that-returned.ts:21:21
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 9 passed (16)
+   Start at  02:36:53
+   Duration  93.57s (transform 112ms, setup 0ms, collect 168ms, tests 93.27s, environment 0ms, prepare 35ms)
+

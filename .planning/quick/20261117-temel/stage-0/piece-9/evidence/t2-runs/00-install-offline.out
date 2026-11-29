@@ -1,0 +1,10 @@
+Scope: all 20 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5d ago)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+apps/dashboard                           | [WARN] deprecated eslint@9.39.4
+Progress: resolved 95, reused 72, downloaded 0, added 0
+Progress: resolved 512, reused 397, downloaded 0, added 0
+Already up to date
+Progress: resolved 512, reused 397, downloaded 0, added 0, done
+
+Done in 2.5s using pnpm v11.10.0

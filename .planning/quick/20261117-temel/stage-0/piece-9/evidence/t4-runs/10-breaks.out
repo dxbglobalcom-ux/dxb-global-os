@@ -1,0 +1,22 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > an instance; the chain's first two files, and the matrix before the third read there 65065ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > without a break the old system's cases are green — the first runs the real chain on top; three membership rows name os_broadcaster 301ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > EXECUTE on public.resolve_setting(text, uuid) — a definer routine anon does not hold — granted to os_broadcaster → red: T2.5 the real chain on top 456ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster's membership in anon set to inherit false: its row is empty, the 22 not in it → red: T2.5 the real chain on top 447ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the logins, the new side's fixture; without a break the attempts' cases are green 637ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the login os_engine, with set → red: C.6 set role, outward 798ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the outside login pgbouncer, with set → red: C.7 the other direction 881ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os_broadcast granted to the outside login pgbouncer: its call of the bridge is refused at the function, no longer at the schema → red: C.7 the other direction 753ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > CREATE on os_broadcast granted to the outside login pgbouncer → red: C.7 the other direction 760ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the bridge renamed: no call of os_broadcast.send(text, text, jsonb) is among what an outside identity tried → red: C.7 the other direction 782ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the installer's SET on os_broadcaster revoked — given back exactly as the file gave it: with set true, inherit false → red: C.8 postgres reads 827ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os and SELECT on the fixture's table granted to os_broadcaster → red: C.8 postgres reads 791ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the new side's fixture removed; what the breaks touched stands as before the first; down → INSTANCE_DOWN 1587ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  03:31:14
+   Duration  74.47s (transform 120ms, setup 0ms, collect 167ms, tests 74.19s, environment 0ms, prepare 30ms)
+

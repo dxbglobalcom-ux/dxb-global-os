@@ -1,0 +1,436 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > fresh makes an instance: INSTANCE_UP, listed 51939ms
+ ✓ broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4 401ms
+ ✓ broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > the trial door is made as a door of os is made: os.trial_send(topic, event, payload) — owned by os_owner, a definer, its search_path empty, EXECUTE held by os_owner and os_engine and not by PUBLIC 18ms
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 the role os_broadcaster: no superuser, no inherit, no createrole, no createdb, no login, no replication, no bypassrls, no password and no setting; exactly three membership rows name it — it is a member of anon, inheriting and with no set; the installer is its one member, with set and no inherit, and holds the admin option a role's maker is given 10ms
+   → expected [] to deeply equal [ Array(1) ]
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 the schema os_broadcast is os_owner's, USAGE and CREATE held by its owner alone, and holds one thing: the function os_broadcast.send(topic text, event text, payload jsonb) — owned by os_broadcaster, a definer, its search_path empty, EXECUTE held by its owner and by os_owner and not by PUBLIC 8ms
+   → expected [] to deeply equal [ Array(1) ]
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 nothing else in the database rests on os_broadcaster: it owns the bridge and nothing more, the policy os_broadcast_send is for it, and no ACL and no default ACL names it 7ms
+   → expected [] to deeply equal [ …(2) ]
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 realtime.messages has exactly three policies: the old system's dxb_ceo_broadcast_read as its migration wrote it; os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — INSERT, to os_broadcaster, a private broadcast whose topic is like 'os:_%' 7ms
+   → expected [ Array(1) ] to deeply equal [ …(3) ]
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.2 os_broadcaster holds nothing of its own: every privilege it has on a table, a column, a sequence, a routine and a schema — computed over the whole catalogue for both roles — anon has too, EXECUTE on the bridge alone excepted; and of each kind there is something both hold 9ms
+   → role "os_broadcaster" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.3 the owner of os may call the bridge: as os_owner, os_broadcast.send lands one row — a private broadcast on its topic, the payload with the row's id 13ms
+   → schema "os_broadcast" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.3 nobody else may call the bridge: each of the four logins on its own session, and anon, authenticated and service_role each on the installer's session set to it, is 42501 at the schema; the installer as itself, which reaches every schema, is 42501 at the function; by the catalogue none of them, nor PUBLIC, holds EXECUTE on the bridge, and none but the installer USAGE on os_broadcast — os_owner holds both, os_broadcaster EXECUTE alone; no row was written 13ms
+   → os_engine: expected '3F000 schema "os_broadcast" does not …' to be '42501 permission denied for schema os…' // Object.is equality
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.3 no login becomes os_broadcaster: for each of the four logins on its own session, set role and set session authorization to it are each 42501, and the session is still the login's 6ms
+   → os_engine: set role "os_broadcaster": expected '22023 role "os_broadcaster" does not …' to be '42501 permission denied to set role "…' // Object.is equality
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.4 through a door of os_owner called by os_engine on its own session the row lands, whole: one row on the topic given, the event given, private true, extension broadcast, no binary payload, and the payload given with the row's id added 11ms
+   → schema "os_broadcast" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.4 the bridge's row is the platform's row: beside the row realtime.send wrote for the same topic, event and payload, only the id, the two times and the payload's id differ — and in each the payload's id is its row's 10ms
+   → schema "os_broadcast" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.4 a caller's id is kept: a payload that carries an id of its own is written as given, and the row's id is another 10ms
+   → schema "os_broadcast" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the bridge refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written 13ms
+   → expected [ …(4) ] to deeply equal [ …(4) ]
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the bridge refuses a message without its event: an empty event and no event — each 22023, and no row written 10ms
+   → expected [ …(2) ] to deeply equal [ …(2) ]
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the bridge refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and no row written 14ms
+   → expected [ …(3) ] to deeply equal [ …(3) ]
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the least the bridge takes: the topic os:x — os: and one character — with an empty object lands one row, its payload the row's id alone 13ms
+   → schema "os_broadcast" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.6 behind the bridge the policy holds, as os_broadcaster itself: an insert of a dxb: topic, of os: with nothing after it, of private false, NULL and left out, and of another extension is each 42501 by row security; a private broadcast on os:x is taken; nothing of it stays 12ms
+   → role "os_broadcaster" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.6 os_broadcaster inserts and no more: of a table that holds its own row it sees no row, its UPDATE changes none, its DELETE is 42501 at the table, and create table and create function in os_broadcast are each 42501 at the schema 13ms
+   → role "os_broadcaster" does not exist
+ ✓ broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.7 os_owner cannot write realtime.messages nor call realtime.send: each is 42501 at the schema realtime; by the catalogue it holds no USAGE there and is a member of none of anon, authenticated and service_role; no row was written 23ms
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.8 the bridge is loud where the platform is silent: while os_broadcast_send stands the door and realtime.send each write their row; with the policy dropped, in a transaction rolled back, the door fails with 42501 by row security, and realtime.send for the same row returns without error, says a warning and writes nothing 10ms
+   → schema "os_broadcast" does not exist
+ × broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.9 a table messages and a function send of the caller's own in its temporary schema, with pg_temp first on its search_path, change nothing of what is written: the door called by os_engine lands its row in realtime.messages and none in the temporary table — which a statement by the bare name, and the function called by its name, do write 18ms
+   → schema "os_broadcast" does not exist
+ ✓ broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > the trial door is removed: os holds no function of its name 13ms
+ ✓ broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > down → INSTANCE_DOWN 1684ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 the role os_broadcaster: no superuser, no inherit, no createrole, no createdb, no login, no replication, no bypassrls, no password and no setting; exactly three membership rows name it — it is a member of anon, inheriting and with no set; the installer is its one member, with set and no inherit, and holds the admin option a role's maker is given
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "os_broadcaster super=false inherit=false createrole=false createdb=false login=false replication=false bypassrls=false connlimit=-1 validuntil=never password=none settings=0",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ broadcast/cases/bridge-final-state.ts:57:51
+
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/bridge-final-state.ts:56:5
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 the schema os_broadcast is os_owner's, USAGE and CREATE held by its owner alone, and holds one thing: the function os_broadcast.send(topic text, event text, payload jsonb) — owned by os_broadcaster, a definer, its search_path empty, EXECUTE held by its owner and by os_owner and not by PUBLIC
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "os_broadcast owner os_owner acl: os_owner CREATE by os_owner, os_owner USAGE by os_owner",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ broadcast/cases/bridge-final-state.ts:70:49
+
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/bridge-final-state.ts:69:5
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 nothing else in the database rests on os_broadcaster: it owns the bridge and nothing more, the policy os_broadcast_send is for it, and no ACL and no default ACL names it
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "is the role of policy os_broadcast_send on table realtime.messages",[39m
+[32m-   "owns function os_broadcast.send(text,text,jsonb)",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ broadcast/cases/bridge-final-state.ts:79:104
+
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.1 realtime.messages has exactly three policies: the old system's dxb_ceo_broadcast_read as its migration wrote it; os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — INSERT, to os_broadcaster, a private broadcast whose topic is like 'os:_%'
+AssertionError: expected [ Array(1) ] to deeply equal [ …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "dxb_ceo_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) with check -",[22m
+[32m-   "os_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) with check -",[39m
+[32m-   "os_broadcast_send PERMISSIVE INSERT to os_broadcaster using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)",[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/bridge-final-state.ts:86:99
+
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.2 os_broadcaster holds nothing of its own: every privilege it has on a table, a column, a sequence, a routine and a schema — computed over the whole catalogue for both roles — anon has too, EXECUTE on the bridge alone excepted; and of each kind there is something both hold
+error: role "os_broadcaster" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ columnOf chain/fixtures/looking.ts:16:18
+     14| /** One column: the first of every row, as text, in the order the serv…
+     15| export async function columnOf(client: Client, sql: string, values: un…
+     16|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+     17|   return (answer.rows as unknown[][]).map(([first]) => String(first));
+     18| }
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/bridge-holds-nothing-of-its-own.ts:47:18
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 91, severity: 'ERROR', code: '42704', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'acl.c', routine: 'get_role_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.3 the owner of os may call the bridge: as os_owner, os_broadcast.send lands one row — a private broadcast on its topic, the payload with the row's id
+error: schema "os_broadcast" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+     36|   await client.connect();
+     37|   try {
+     38|     return await work(client);
+       |            ^
+     39|   } finally {
+     40|     await client.end();
+ ❯ writtenBy broadcast/fixtures/the-bridge.ts:110:3
+ ❯ broadcast/cases/bridge-who-may-call.ts:46:21
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 105, severity: 'ERROR', code: '3F000', detail: undefined, hint: undefined, position: '8', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'namespace.c', routine: 'get_namespace_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.3 nobody else may call the bridge: each of the four logins on its own session, and anon, authenticated and service_role each on the installer's session set to it, is 42501 at the schema; the installer as itself, which reaches every schema, is 42501 at the function; by the catalogue none of them, nor PUBLIC, holds EXECUTE on the bridge, and none but the installer USAGE on os_broadcast — os_owner holds both, os_broadcaster EXECUTE alone; no row was written
+AssertionError: os_engine: expected '3F000 schema "os_broadcast" does not …' to be '42501 permission denied for schema os…' // Object.is equality
+
+Expected: [32m"[7m42501 permission denied for[27m schema os_broadcast"[39m
+Received: [31m"[7m3F000[27m schema [7m"[27mos_broadcast[7m" does not exist[27m"[39m
+
+ ❯ broadcast/cases/bridge-who-may-call.ts:53:96
+     51|     const before = await theMessages();
+     52|     for (const login of THE_FOUR) {
+     53|       expect(await asItself(login, (client) => answerOnItsOwn(client, …
+       |                                                                                                ^
+     54|     }
+     55|     expect(await attemptsOfTheInstaller()).toEqual([
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.3 no login becomes os_broadcaster: for each of the four logins on its own session, set role and set session authorization to it are each 42501, and the session is still the login's
+AssertionError: os_engine: set role "os_broadcaster": expected '22023 role "os_broadcaster" does not …' to be '42501 permission denied to set role "…' // Object.is equality
+
+Expected: [32m"[7m42501 permission denied to set[27m role "os_broadcaster""[39m
+Received: [31m"[7m22023[27m role "os_broadcaster"[7m does not exist[27m"[39m
+
+ ❯ broadcast/cases/bridge-who-may-call.ts:81:85
+     79|       await asItself(login, async (client) => {
+     80|         for (const [form, statement] of becoming("os_broadcaster").ent…
+     81|           expect(await answerOnItsOwn(client, statement), `${login}: $…
+       |                                                                                     ^
+     82|         }
+     83|         expect(await whoIs(client)).toBe(`${login} ${login}`);
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/cases/bridge-who-may-call.ts:79:7
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.4 through a door of os_owner called by os_engine on its own session the row lands, whole: one row on the topic given, the event given, private true, extension broadcast, no binary payload, and the payload given with the row's id added
+error: schema "os_broadcast" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+     43|   try {
+     44|     await client.connect();
+     45|     return await work(client);
+       |            ^
+     46|   } finally {
+     47|     await client.end().catch(() => undefined);
+ ❯ writtenBy broadcast/fixtures/the-bridge.ts:110:3
+ ❯ broadcast/cases/bridge-the-row-lands.ts:23:21
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 222, severity: 'ERROR', code: '3F000', detail: undefined, hint: undefined, position: undefined, internalPosition: '8', internalQuery: 'SELECT os_broadcast.send(topic, event, payload)', where: 'PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'namespace.c', routine: 'get_namespace_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.4 the bridge's row is the platform's row: beside the row realtime.send wrote for the same topic, event and payload, only the id, the two times and the payload's id differ — and in each the payload's id is its row's
+error: schema "os_broadcast" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+     43|   try {
+     44|     await client.connect();
+     45|     return await work(client);
+       |            ^
+     46|   } finally {
+     47|     await client.end().catch(() => undefined);
+ ❯ writtenBy broadcast/fixtures/the-bridge.ts:110:3
+ ❯ broadcast/cases/bridge-the-row-lands.ts:29:25
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 222, severity: 'ERROR', code: '3F000', detail: undefined, hint: undefined, position: undefined, internalPosition: '8', internalQuery: 'SELECT os_broadcast.send(topic, event, payload)', where: 'PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'namespace.c', routine: 'get_namespace_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.4 a caller's id is kept: a payload that carries an id of its own is written as given, and the row's id is another
+error: schema "os_broadcast" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+     43|   try {
+     44|     await client.connect();
+     45|     return await work(client);
+       |            ^
+     46|   } finally {
+     47|     await client.end().catch(() => undefined);
+ ❯ writtenBy broadcast/fixtures/the-bridge.ts:110:3
+ ❯ broadcast/cases/bridge-the-row-lands.ts:42:21
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 222, severity: 'ERROR', code: '3F000', detail: undefined, hint: undefined, position: undefined, internalPosition: '8', internalQuery: 'SELECT os_broadcast.send(topic, event, payload)', where: 'PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'namespace.c', routine: 'get_namespace_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the bridge refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "a topic of the old system: 22023 os_broadcast.send: the topic 'dxb:x' is not a topic of os",[39m
+[32m-   "os: with nothing after it: 22023 os_broadcast.send: the topic 'os:' is not a topic of os",[39m
+[32m-   "OS: in upper case: 22023 os_broadcast.send: the topic 'OS:x' is not a topic of os",[39m
+[32m-   "no topic: 22023 os_broadcast.send: the topic NULL is not a topic of os",[39m
+[31m+   "a topic of the old system: 3F000 schema \"os_broadcast\" does not exist",[39m
+[31m+   "os: with nothing after it: 3F000 schema \"os_broadcast\" does not exist",[39m
+[31m+   "OS: in upper case: 3F000 schema \"os_broadcast\" does not exist",[39m
+[31m+   "no topic: 3F000 schema \"os_broadcast\" does not exist",[39m
+[2m  ][22m
+
+ ❯ expectAnsweredAsWritten broadcast/fixtures/the-bridge.ts:119:67
+    117| /** Each answer beside what was tried, against the answer written for …
+    118| export function expectAnsweredAsWritten(attempts: readonly Attempt[], …
+    119|   expect(attempts.map(([what], at) => `${what}: ${answers[at]}`)).toEq…
+       |                                                                   ^
+    120| }
+    121| 
+ ❯ expectRefusedAsWritten broadcast/cases/bridge-refusals.ts:44:3
+ ❯ broadcast/cases/bridge-refusals.ts:50:5
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the bridge refuses a message without its event: an empty event and no event — each 22023, and no row written
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "an empty event: 22023 os_broadcast.send: a message names its event",[39m
+[32m-   "no event: 22023 os_broadcast.send: a message names its event",[39m
+[31m+   "an empty event: 3F000 schema \"os_broadcast\" does not exist",[39m
+[31m+   "no event: 3F000 schema \"os_broadcast\" does not exist",[39m
+[2m  ][22m
+
+ ❯ expectAnsweredAsWritten broadcast/fixtures/the-bridge.ts:119:67
+    117| /** Each answer beside what was tried, against the answer written for …
+    118| export function expectAnsweredAsWritten(attempts: readonly Attempt[], …
+    119|   expect(attempts.map(([what], at) => `${what}: ${answers[at]}`)).toEq…
+       |                                                                   ^
+    120| }
+    121| 
+ ❯ expectRefusedAsWritten broadcast/cases/bridge-refusals.ts:44:3
+ ❯ broadcast/cases/bridge-refusals.ts:54:5
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the bridge refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and no row written
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "an array: 22023 os_broadcast.send: the payload is an object",[39m
+[32m-   "a scalar: 22023 os_broadcast.send: the payload is an object",[39m
+[32m-   "no payload: 22023 os_broadcast.send: the payload is an object",[39m
+[31m+   "an array: 3F000 schema \"os_broadcast\" does not exist",[39m
+[31m+   "a scalar: 3F000 schema \"os_broadcast\" does not exist",[39m
+[31m+   "no payload: 3F000 schema \"os_broadcast\" does not exist",[39m
+[2m  ][22m
+
+ ❯ expectAnsweredAsWritten broadcast/fixtures/the-bridge.ts:119:67
+    117| /** Each answer beside what was tried, against the answer written for …
+    118| export function expectAnsweredAsWritten(attempts: readonly Attempt[], …
+    119|   expect(attempts.map(([what], at) => `${what}: ${answers[at]}`)).toEq…
+       |                                                                   ^
+    120| }
+    121| 
+ ❯ expectRefusedAsWritten broadcast/cases/bridge-refusals.ts:44:3
+ ❯ broadcast/cases/bridge-refusals.ts:58:5
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.5 the least the bridge takes: the topic os:x — os: and one character — with an empty object lands one row, its payload the row's id alone
+error: schema "os_broadcast" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+     43|   try {
+     44|     await client.connect();
+     45|     return await work(client);
+       |            ^
+     46|   } finally {
+     47|     await client.end().catch(() => undefined);
+ ❯ writtenBy broadcast/fixtures/the-bridge.ts:110:3
+ ❯ broadcast/cases/bridge-refusals.ts:63:21
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 222, severity: 'ERROR', code: '3F000', detail: undefined, hint: undefined, position: undefined, internalPosition: '8', internalQuery: 'SELECT os_broadcast.send(topic, event, payload)', where: 'PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'namespace.c', routine: 'get_namespace_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.6 behind the bridge the policy holds, as os_broadcaster itself: an insert of a dxb: topic, of os: with nothing after it, of private false, NULL and left out, and of another extension is each 42501 by row security; a private broadcast on os:x is taken; nothing of it stays
+error: role "os_broadcaster" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ become broadcast/fixtures/the-bridge.ts:81:3
+     79| /** The session set to `role`, seen to be so before anything is asked …
+     80| export async function become(installer: Client, role: string): Promise…
+     81|   await installer.query(`set role ${role}`);
+       |   ^
+     82|   expect(await whoIs(installer)).toBe(`${role} ${INSTALLER}`);
+     83| }
+ ❯ broadcast/cases/bridge-the-policys-wall.ts:43:7
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:82:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/bridge-the-policys-wall.ts:54:20
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 101, severity: 'ERROR', code: '22023', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'guc.c', routine: 'call_string_check_hook' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.6 os_broadcaster inserts and no more: of a table that holds its own row it sees no row, its UPDATE changes none, its DELETE is 42501 at the table, and create table and create function in os_broadcast are each 42501 at the schema
+error: role "os_broadcaster" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ become broadcast/fixtures/the-bridge.ts:81:3
+     79| /** The session set to `role`, seen to be so before anything is asked …
+     80| export async function become(installer: Client, role: string): Promise…
+     81|   await installer.query(`set role ${role}`);
+       |   ^
+     82|   expect(await whoIs(installer)).toBe(`${role} ${INSTALLER}`);
+     83| }
+ ❯ broadcast/cases/bridge-the-policys-wall.ts:43:7
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:82:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/bridge-the-policys-wall.ts:65:20
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 101, severity: 'ERROR', code: '22023', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'guc.c', routine: 'call_string_check_hook' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.8 the bridge is loud where the platform is silent: while os_broadcast_send stands the door and realtime.send each write their row; with the policy dropped, in a transaction rolled back, the door fails with 42501 by row security, and realtime.send for the same row returns without error, says a warning and writes nothing
+error: schema "os_broadcast" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/bridge-loud-where-the-platform-is-silent.ts:26:9
+     24|         // The control: with the policy standing neither of the two is…
+     25|         await become(installer, "os_owner");
+     26|         await installer.query(sending(DOOR, TOPIC, EVENT, PAYLOAD));
+       |         ^
+     27|         await become(installer, "os_broadcaster");
+     28|         await installer.query(sendingByThePlatform(TOPIC, EVENT, PAYLO…
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:82:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/bridge-loud-where-the-platform-is-silent.ts:20:5
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 222, severity: 'ERROR', code: '3F000', detail: undefined, hint: undefined, position: undefined, internalPosition: '8', internalQuery: 'SELECT os_broadcast.send(topic, event, payload)', where: 'PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'namespace.c', routine: 'get_namespace_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
+
+ FAIL  broadcast/the-bridge-on-a-fresh-instance.test.ts > piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there > T1.9 a table messages and a function send of the caller's own in its temporary schema, with pg_temp first on its search_path, change nothing of what is written: the door called by os_engine lands its row in realtime.messages and none in the temporary table — which a statement by the bare name, and the function called by its name, do write
+error: schema "os_broadcast" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ writtenBy broadcast/fixtures/the-bridge.ts:110:3
+    108| export async function writtenBy(act: () => Promise<unknown>): Promise<…
+    109|   const before = await theMessages();
+    110|   await act();
+       |   ^
+    111|   return writtenBetween(before, await theMessages());
+    112| }
+ ❯ broadcast/cases/bridge-temporary-names.ts:30:23
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/cases/bridge-temporary-names.ts:28:5
+ ❯ broadcast/the-bridge-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 222, severity: 'ERROR', code: '3F000', detail: undefined, hint: undefined, position: undefined, internalPosition: '8', internalQuery: 'SELECT os_broadcast.send(topic, event, payload)', where: 'PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'namespace.c', routine: 'get_namespace_oid' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  19 failed | 6 passed (25)
+   Start at  02:45:34
+   Duration  54.66s (transform 105ms, setup 0ms, collect 149ms, tests 54.39s, environment 0ms, prepare 35ms)
+

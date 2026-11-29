@@ -1,0 +1,21 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > an instance, the real chain with its fifth file, the logins, the trial door 52015ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > without a break every case is green 465ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > USAGE on os_broadcast and EXECUTE on the bridge granted to the login os_engine → red: T1.3 nobody else may call the bridge 978ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the login os_engine → red: T1.3 no login becomes os_broadcaster · T1.1 the role os_broadcaster 999ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > the bridge replaced by one without its check of the event → red: T1.5 the bridge refuses a message without its event 1027ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > os_broadcast_send widened to the draft's 'os:%' — the topic os: alone is let in → red: T1.6 behind the bridge the policy holds · T1.1 realtime.messages has exactly three policies 1021ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > a second policy lets os_broadcaster read every row → red: T1.6 os_broadcaster inserts and no more · T1.1 realtime.messages has exactly three policies 1033ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > the bridge replaced by one that turns every failure into a warning and returns, as realtime.send does → red: T1.8 the bridge is loud where the platform is silent 977ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > a grant of its own given to os_broadcaster: USAGE on os and SELECT on os.liveness → red: T1.2 os_broadcaster holds nothing of its own · T1.1 nothing else in the database rests on os_broadcaster 1004ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > os_owner made a member of anon, inheriting — the first way SPEC §4.1 refuses → red: T1.7 os_owner cannot write realtime.messages 1047ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > the bridge replaced by one that names its table `messages` without the schema and has no search_path of its own → red: T1.9 a table messages and a function send of the caller's own 951ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t1-runs/breaks.test.ts > piece 9 T1 — every case seen red by a deliberate break, and green again once the break is undone > down → INSTANCE_DOWN 1598ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  02:42:31
+   Duration  63.49s (transform 112ms, setup 0ms, collect 156ms, tests 63.22s, environment 0ms, prepare 31ms)
+

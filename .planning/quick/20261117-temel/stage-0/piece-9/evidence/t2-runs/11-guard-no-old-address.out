@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench/no-old-address.test.ts (28 tests) 73ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  03:01:04
+   Duration  271ms (transform 64ms, setup 0ms, collect 88ms, tests 73ms, environment 0ms, prepare 31ms)
+

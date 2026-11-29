@@ -1,0 +1,21 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > an instance; the chain's first two files, and the matrix before the third read there 54091ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > without a break the old system's cases are green — the first runs the real chain on top; three membership rows name os_broadcaster 299ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > EXECUTE on public.resolve_setting(text, uuid) — a definer routine anon does not hold — granted to os_broadcaster → red: T2.5 the real chain on top 440ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster's membership in anon set to inherit false: its row is empty, the 22 not in it → red: T2.5 the real chain on top 447ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the logins, the new side's fixture; without a break the attempts' cases are green 661ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the login os_engine, with set → red: C.6 set role, outward 787ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > os_broadcaster granted to the outside login pgbouncer, with set → red: C.7 the other direction 906ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os_broadcast granted to the outside login pgbouncer: its call of the bridge is refused at the function, no longer at the schema → red: C.7 the other direction 794ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > CREATE on os_broadcast granted to the outside login pgbouncer → red: C.7 the other direction 769ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the installer's SET on os_broadcaster revoked — given back exactly as the file gave it: with set true, inherit false → red: C.8 postgres reads 800ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > USAGE on os and SELECT on the fixture's table granted to os_broadcaster → red: C.8 postgres reads 847ms
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/t4-runs/breaks.test.ts > piece 9 T4 — the separation proof's new assertions seen red by a deliberate break, and green again once the break is undone > the new side's fixture removed; what the breaks touched stands as before the first; down → INSTANCE_DOWN 1697ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  03:28:46
+   Duration  62.92s (transform 120ms, setup 0ms, collect 166ms, tests 62.64s, environment 0ms, prepare 31ms)
+

@@ -1,0 +1,26 @@
+diff --git a/foundation/tests/package.json b/foundation/tests/package.json
+index bd4e193b..2db2a319 100644
+--- a/foundation/tests/package.json
++++ b/foundation/tests/package.json
+@@ -7,6 +7,7 @@
+     "@dxb-foundation/bench": "workspace:*",
+     "@dxb-foundation/chain": "workspace:*",
+     "@dxb-foundation/lock": "workspace:*",
++    "@supabase/supabase-js": "catalog:",
+     "pg": "catalog:"
+   },
+   "devDependencies": {
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index fda8eb16..5246aeab 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -216,6 +216,9 @@ importers:
+       '@dxb-foundation/lock':
+         specifier: workspace:*
+         version: link:../lock
++      '@supabase/supabase-js':
++        specifier: 'catalog:'
++        version: 2.110.0
+       pg:
+         specifier: 'catalog:'
+         version: 8.22.0

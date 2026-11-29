@@ -1,0 +1,58 @@
+INSTANCE_UP sysid=7713397746795757607 db=127.0.0.1:54522 seconds=52.8
+CHAIN_GREEN applied=5 standing=5 functions=1 reference=0
+LOGINS_SET logins=4 sysid=7713397746795757607
+status keys (names only, with env PATH alone): ANON_KEY API_URL DB_URL GRAPHQL_URL JWT_SECRET PUBLISHABLE_KEY REST_URL SECRET_KEY SERVICE_ROLE_KEY
+API_URL: http://127.0.0.1:54521
+
+== decision_log: columns that must be given, triggers, rows
+[{"column_name":"decided_by","data_type":"text"},{"column_name":"decision","data_type":"text"},{"column_name":"rationale","data_type":"text"}]
+[{"tgname":"trg_broadcast_opslive_decisions","tgenabled":"O","d":"CREATE TRIGGER trg_broadcast_opslive_decisions AFTER INSERT ON public.decision_log FOR EACH ROW EXECUTE FUNCTION broadcast_opslive_decisions()"}]
+rows: [{"decisions":6,"receipts":5}]
+insert: ok id 7
+heard by os_intake: [{"channel":"dxb_ops_live","payload":"{\"ts\": \"2026-11-29T01:23:34.891592+00:00\", \"corr\": {\"run_id\": null, \"task_id\": null, \"project_id\": null, \"workflow_run_id\": null}, \"type\": \"decision.logged\", \"actor\": \"x1-5a92c9f9\", \"entity\": {\"id\": \"7\", \"kind\": \"decision\"}, \"payload\": {\"kind\": \"look\", \"actor\": \"x1-5a92c9f9\", \"decision_id\": 7}, \"event_id\": \"9667b4c4-243c-4813-bf8b-93b8d063dff1\"}"}] notices: []
+delete row: 1
+delete receipt: 1
+rows after: [{"decisions":6,"receipts":5}]
+
+== pg_notify: acl and PUBLIC, before / revoked / given back
+before: [{"acl":null,"pub":true,"engine":true}]
+revoked: [{"acl":"{supabase_admin=X/supabase_admin}","pub":false,"engine":false}]
+engine pg_notify: 42501 permission denied for function pg_notify
+engine NOTIFY: allowed
+given back: [{"acl":"{supabase_admin=X/supabase_admin,=X/supabase_admin}","pub":true,"engine":true}]
+
+== clients
+user: made
+A (signed-in, private) statuses: [{"status":"SUBSCRIBED","ms":19}]
+  door: allowed
+A ready after 1 marks, 14 ms; first message whole: {"type":"broadcast","event":"ready","payload":{"id":"56e434cb-c69e-4afd-9e2e-b5c5d64a2956","mark":"r1"},"meta":{"id":"56e434cb-c69e-4afd-9e2e-b5c5d64a2956"}}
+  m1: 1.7 ms {"type":"broadcast","event":"look","payload":{"n":7,"id":"b94a86eb-0836-41ee-ba40-4e3904d3a0a8","mark":"m1","nested":{"a":[1,2]}},"meta":{"id":"b94a86eb-0836-41ee-ba40-4e3904d3a0a8"}}
+Z (signed-in, private zz:) statuses: [{"status":"CHANNEL_ERROR","reason":"Unauthorized: You do not have permissions to read from this Channel topic: zz:x1","ms":5006}]
+N (anonymous, private os:) statuses: [{"status":"CHANNEL_ERROR","reason":"Unauthorized: You do not have permissions to read from this Channel topic: os:x1-d8e853","ms":5006}]
+realtime.send scalar: returned; notices: ["WARNING WarnSendingBroadcastMessage: cannot set path in scalar"]
+door with a scalar: 22023 os_broadcast.send: the payload is an object
+rows on the topic holding the scalar: [{"n":0}]
+
+== the breaks, tried: (1) the read policy widened to anon
+  anonymous now: [{"status":"SUBSCRIBED","ms":5}]
+  anonymous received b1 at once: true
+  anonymous received b1b: true
+== (2) a trigger that writes every private os: row again as a public row and on the dxb: topic of the same name
+  P (public) / D (dxb:) statuses: [{"status":"SUBSCRIBED","ms":5}] [{"status":"SUBSCRIBED","ms":4}]
+  door: allowed
+  b2: P=true D=true A=1
+  door: allowed
+  b2b: P=true D=true A=1
+
+== leaving: every channel removed, every socket closed, the door and the user removed
+  removeAllChannels: ["ok"]
+  removeAllChannels: ["ok"]
+  removeAllChannels: ["ok"]
+  removeAllChannels: ["ok"]
+  removeAllChannels: ["ok"]
+  removeAllChannels: ["ok"]
+  deleteUser: ok
+active handles after leaving: ["Socket"]
+STILL ALIVE 5 s after leaving: the process would not have ended by itself
+reading ended 4
+INSTANCE_DOWN

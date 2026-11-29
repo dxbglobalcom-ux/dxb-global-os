@@ -1,0 +1,13 @@
+WITHOUT A BREAK — 0 of 3 cases red:
+  green  T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; one role came, os_broadcaster, and no routine; nobody lo
+  green  T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a funct
+  green  T2.5 the bridge's row can go red: EXECUTE on public.resolve_setting(text, uuid) granted to os_broadcaster by the install
+
+WHAT THE BREAKS TOUCH, AS IT STANDS:
+  acl of function public.resolve_setting(text, uuid): {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+  acl of schema os: {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner}
+  acl of schema os_broadcast: {os_owner=UC/os_owner}
+  in os_broadcast: os_broadcast.send(text,text,jsonb) of os_broadcaster acl {os_broadcaster=X/os_broadcaster,os_owner=X/os_broadcaster} definition md5 3d73d9a4b57b7a58db6add6f2c46fb75
+  member: anon has the member os_broadcaster admin=false inherit=true set=false by postgres
+  member: os_broadcaster has the member postgres admin=false inherit=false set=true by postgres
+  member: os_broadcaster has the member postgres admin=true inherit=false set=false by supabase_admin

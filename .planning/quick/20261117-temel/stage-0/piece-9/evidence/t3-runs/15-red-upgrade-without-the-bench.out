@@ -1,0 +1,149 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ upgrade/without-the-bench.test.ts (102 tests | 2 failed) 5330ms
+   ✓ A.1 keptOf — rows > equal texts: nothing lost, nothing back, the counts of before 2ms
+   ✓ A.1 keptOf — rows > the first line alone against the first line alone: zero rows, zero sequences 0ms
+   ✓ A.1 keptOf — rows > a column added costs nothing: every key of before is held, with its value 0ms
+   ✓ A.1 keptOf — rows > a row added, and a table added, cost nothing 0ms
+   ✓ A.1 keptOf — rows > a value changed: one `-` for the row before, one `+` for what it became; the rows that answered are not named 1ms
+   ✓ A.1 keptOf — rows > a value inside a nested JSON value that gained a key is a changed value: only a row's own keys may be added 0ms
+   ✓ A.1 keptOf — rows > a row deleted: its `-` alone — every row left in its table answered for one 0ms
+   ✓ A.1 keptOf — rows > a table gone — or emptied, or renamed — loses every row of it; the rows of another table are not named 0ms
+   ✓ A.1 keptOf — rows > a column gone loses every row of its table, each beside the row of after that answered for none 0ms
+   ✓ A.1 keptOf — rows > a column retyped — its value's JSON changed — loses the rows whose value changed 0ms
+   ✓ A.1 keptOf — rows > rows are a multiset: two equal rows against one lose one; two against two lose none 0ms
+   ✓ A.1 keptOf — rows > one row of after answers for one row of before at most: two rows of before that it would each match lose one 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a number's text changed with its value unchanged — 12.5000 to 12.5, 1.0 to 1, 1e-7 to 0.0000001 — loses the row, `-` and `+` printed 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > two rows that differ only in a digit a double cannot hold, unchanged while a column is added: both kept 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > after holds the …0001 row twice and no …0002: one row lost — a value rounded through a double would have kept it 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a row's keys are a set: the same keys in another order are kept, with a key added too 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a string holding \", \\ and \n escapes and an é is equal to itself 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a string that differs only inside an escape — \n becomes \t — loses its row 0ms
+   ✓ A.1 keptOf — sequences > further on is kept: ascending higher, descending lower, and `called` from f to t at the same value 0ms
+   ✓ A.1 keptOf — sequences > behind, ascending: its line of before and its line of after 0ms
+   ✓ A.1 keptOf — sequences > behind, descending: a higher last_value 0ms
+   ✓ A.1 keptOf — sequences > `called` gone back from t to f at the same value; sorted by the line after its sign, so the `+` comes first 0ms
+   ✓ A.1 keptOf — sequences > a sequence gone: its line of before alone 0ms
+   ✓ A.1 keptOf — the lists' order and the counts > lost across tables and back apart, each sorted by the line after its sign — `x": 0` before `x": 2`, `os.p 6` before `os.p 7` before `os.q`; the rows of a table that lost none are not named; the counts are the lines of before 1ms
+   ✓ A.1 keptOf — the lists' order and the counts > sorted by UTF-8 bytes, not by UTF-16 code units: U+FF01 before U+1F600 0ms
+   ✓ A.2 rows --kept refuses before any connection > no instance stands while these cases run 0ms
+   ✓ A.2 rows --kept refuses before any connection > a file that is absent → ROWS_REFUSED no-before, exit 2 93ms
+   ✓ A.2 rows --kept refuses before any connection > a directory → ROWS_REFUSED no-before, exit 2 87ms
+   ✓ A.2 rows --kept refuses before any connection > a file that cannot be read → ROWS_REFUSED no-before, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > the absent file is still absent after the refusal: the command never writes a file 83ms
+   ✓ A.2 rows --kept refuses before any connection > no bytes at all → ROWS_REFUSED before-malformed, exit 2 86ms
+   ✓ A.2 rows --kept refuses before any connection > a first line that is not rows-format 1 → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > a snapshot's text, not a rows' text → ROWS_REFUSED before-malformed, exit 2 87ms
+   ✓ A.2 rows --kept refuses before any connection > a first line missing → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > a line out of order → ROWS_REFUSED before-malformed, exit 2 85ms
+   ✓ A.2 rows --kept refuses before any connection > out of order by UTF-8 bytes, though in order by UTF-16 code units → ROWS_REFUSED before-malformed, exit 2 85ms
+   ✓ A.2 rows --kept refuses before any connection > a carriage return ending each line → ROWS_REFUSED before-malformed, exit 2 90ms
+   ✓ A.2 rows --kept refuses before any connection > a carriage return inside a line → ROWS_REFUSED before-malformed, exit 2 85ms
+   ✓ A.2 rows --kept refuses before any connection > no final newline → ROWS_REFUSED before-malformed, exit 2 86ms
+   ✓ A.2 rows --kept refuses before any connection > an empty line → ROWS_REFUSED before-malformed, exit 2 84ms
+   ✓ A.2 rows --kept refuses before any connection > an empty last line → ROWS_REFUSED before-malformed, exit 2 87ms
+   ✓ A.2 rows --kept refuses before any connection > a byte-order mark before the first line → ROWS_REFUSED before-malformed, exit 2 88ms
+   ✓ A.2 rows --kept refuses before any connection > a byte that is never UTF-8 (0xff) → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ A.2 rows --kept refuses before any connection > a continuation byte with nothing before it (0x80) → ROWS_REFUSED before-malformed, exit 2 84ms
+   ✓ A.2 rows --kept refuses before any connection > a character cut short (0xe2 0x82) → ROWS_REFUSED before-malformed, exit 2 84ms
+   ✓ A.2 rows --kept refuses before any connection > an overlong spelling of '/' (0xc0 0xaf) → ROWS_REFUSED before-malformed, exit 2 85ms
+   ✓ A.2 rows --kept refuses before any connection > a row held twice, side by side, is no malformation: answered as the file holding it once is, by the refused connection 180ms
+   ✓ A.2 rows --kept refuses before any connection > the first line alone is a rows' text (a database with no covered schema): no refusal, the refused connection 90ms
+   ✓ A.2 the usage lines > rows extra → its own usage line, exit 2 86ms
+   ✓ A.2 the usage lines > rows --kept → its own usage line, exit 2 85ms
+   ✓ A.2 the usage lines > rows --kept a b → its own usage line, exit 2 87ms
+   ✓ A.2 the usage lines > rows --kept a --kept b → its own usage line, exit 2 84ms
+   ✓ A.2 the usage lines > rows --check a → its own usage line, exit 2 88ms
+   ✓ A.2 the usage lines > rows --root a → its own usage line, exit 2 84ms
+   ✓ A.2 the usage lines > rows --kept --kept → its own usage line, exit 2 84ms
+   ✓ A.2 the usage lines > snapshot extra → snapshot's usage line, unchanged, exit 2 85ms
+   ✓ A.2 the usage lines > snapshot --kept a → snapshot's usage line, unchanged, exit 2 85ms
+   ✓ A.2 the usage lines > no word, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 85ms
+   ✓ A.2 the usage lines > row, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 86ms
+   ✓ A.2 the usage lines > Rows, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 87ms
+   ✓ A.2 the usage lines > kept, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 89ms
+   ✓ A.2 the usage lines > --kept a, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 87ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form 1ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > expected/a.rows.txt: the first line, sorted by bytes, no \r, no empty line, a final newline, only row and sequence-position lines of their shapes 0ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > expected/b.rows.txt: the first line, sorted by bytes, no \r, no empty line, a final newline, only row and sequence-position lines of their shapes 0ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > a.rows.txt holds the three rows of os.liveness, the five rows given and the two sequences; b.rows.txt the same three and five, the seeded row and the same two 0ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > an upgrade keeps what was observed: b.rows.txt holds a.rows.txt's three rows of os.liveness, byte for byte — the engine's answering, the executor's failed with its text, the intake's never observed 0ms
+   ✓ A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > the first line, sorted by bytes, no \r, no empty line, no double space outside a last field, a final newline, every line of 6a §4.3's kinds and shapes 1ms
+   ✓ A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > against 6a's committed fixture text: out the lines A's next_ticket, count_parts body and two vocabulary rows made; in the lines B's files make 0ms
+   × A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > its ledger carries each schema file's SHA-256, as the runner writes it: the real five, the fixture's two, then B's 9005 2ms
+     → ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+   × A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > B's root and C's, assembled, read with no offence: eight and nine schema files, A's three function files with B's two, B's reference file 1ms
+     → ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+   ✓ A.3 real/from.txt (SPEC §7) > is forty lower-case hex digits and one newline 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > ascending to descending, last_value and called the same — 110 called t both — the audit's case: back holds the - line of before and the + line of after 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > descending to ascending, last_value and called the same: back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > ascending to descending with a last_value further on by the old direction (110 to 120): still back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > descending to ascending with a last_value further on by the old direction (-10 to -20): still back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > called gone from f to t with the direction changed — further on by every other measure: still back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > the direction the same, further on: kept — the rule bites only on a turn 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > two rows that differ only in a nested object's key order: lost, `-` and `+` printed 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > two rows that differ only in white space inside a nested object: lost 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > two rows that differ only in white space inside a nested array: lost 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > "é" against "\u00e9" under a row's own key: lost — another text 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > "é" against "\u00e9" inside a nested value: lost 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > the same nested text, the row's own keys in another order and one added: kept — a row's own keys are still a set 0ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table in before and none in after: lost holds 150,000 lines, the first and the last as written; under ten seconds  321ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table, all kept; under ten seconds  455ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > no instance stands while these cases run 0ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value with leading zeros: 000110 → ROWS_REFUSED before-malformed, exit 2 86ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value of minus zero: -0 → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value of minus zero with leading zeros: -0010 → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted name part holds a tab → ROWS_REFUSED before-malformed, exit 2 85ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted table part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2 86ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted schema part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2 86ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted name part holds a $ → ROWS_REFUSED before-malformed, exit 2 87ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted name part begins with a digit → ROWS_REFUSED before-malformed, exit 2 86ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a sequence whose unquoted name part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding a tab → no refusal of the file: the refused connection 89ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding upper-case letters → no refusal of the file: the refused connection 92ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding a $ → no refusal of the file: the refused connection 88ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding a space and a doubled quote → no refusal of the file: the refused connection 90ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > an unquoted name with an underscore and digits: _a1.b_2 → no refusal of the file: the refused connection 90ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value of 0, and a negative one → no refusal of the file: the refused connection 90ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > its ledger carries each schema file's SHA-256, as the runner writes it: the real five, the fixture's two, then B's 9005
+Error: ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:49:43
+     47| export const LEFT_OUT_REFERENCE = "kinds.json";
+     48| 
+     49| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+     50| 
+     51| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:54:10
+ ❯ upgrade/cases/the-texts.ts:96:125
+ ❯ upgrade/cases/the-texts.ts:96:65
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > B's root and C's, assembled, read with no offence: eight and nine schema files, A's three function files with B's two, B's reference file
+Error: ENOENT: no such file or directory, open '/home/dxb/DxB Global OS/db/schema/0005-broadcast.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:49:43
+     47| export const LEFT_OUT_REFERENCE = "kinds.json";
+     48| 
+     49| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+     50| 
+     51| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:54:10
+ ❯ snapshot/fixtures/the-chains.ts:68:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:68:52
+ ❯ rootB upgrade/fixtures/the-roots.ts:54:16
+ ❯ upgrade/cases/the-texts.ts:102:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 100 passed (102)
+   Start at  03:01:07
+   Duration  5.71s (transform 179ms, setup 0ms, collect 248ms, tests 5.33s, environment 0ms, prepare 32ms)
+

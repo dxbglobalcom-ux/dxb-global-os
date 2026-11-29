@@ -1,0 +1,41 @@
+THE BREAK (committed by the owner of os on an instance made for this run): USAGE on os and SELECT on the fixture's table granted to os_broadcaster
+  applied: grant usage on schema os to os_broadcaster
+  applied: grant select on os.sep_rows to os_broadcaster
+  undone:  revoke select on os.sep_rows from os_broadcaster
+  undone:  revoke usage on schema os from os_broadcaster
+
+WHAT THE BREAKS TOUCH, UNDER THE BREAK:
+  acl of function public.resolve_setting(text, uuid): {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+  acl of schema os: {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner,os_broadcaster=U/os_owner}
+  acl of schema os_broadcast: {os_owner=UC/os_owner}
+  in os_broadcast: os_broadcast.send(text,text,jsonb) of os_broadcaster acl {os_broadcaster=X/os_broadcaster,os_owner=X/os_broadcaster} definition md5 3d73d9a4b57b7a58db6add6f2c46fb75
+  member: anon has the member os_broadcaster admin=false inherit=true set=false by postgres
+  member: os_broadcaster has the member postgres admin=false inherit=false set=true by postgres
+  member: os_broadcaster has the member postgres admin=true inherit=false set=false by supabase_admin
+
+UNDER THE BREAK — 1 of 6 cases red:
+  green  C.6 set role, outward: each login may set role and session authorization to itself, and is refused both (42501) for ever
+  green  every role outside the new side that may log in is accounted for: eight identities refused everything, three that read i
+  green  C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform
+  green  C.8 supabase_read_only_user reads both rows and the ledger; its writes are refused with 25006, and with 42501 after begi
+  green  C.8 supabase_etl_admin, through the superuser, reads both rows and the ledger — and the same question as supabase_functi
+  RED    C.8 postgres reads both rows and the ledger without set role, may set role os_owner and os_broadcaster — and as os_broadcaster, which is not the owner, is refused at the schema os (42501) the read it was allowed as itself — and is refused set role os_engine (42501)
+      expected [ 'allowed', …(2) ] to deeply equal [ 'allowed', …(2) ]
+            expected: ["allowed","os_broadcaster postgres","42501 permission denied for schema os"]
+            received: ["allowed","os_broadcaster postgres","allowed"]
+      differs (expected ← received): ["42501 permission denied for schema os ← allowed"]
+
+AFTER THE BREAK WAS UNDONE — 0 of 6 cases red; what the breaks touch stands as before the first break:
+  green  C.6 set role, outward: each login may set role and session authorization to itself, and is refused both (42501) for ever
+  green  every role outside the new side that may log in is accounted for: eight identities refused everything, three that read i
+  green  C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform
+  green  C.8 supabase_read_only_user reads both rows and the ledger; its writes are refused with 25006, and with 42501 after begi
+  green  C.8 supabase_etl_admin, through the superuser, reads both rows and the ledger — and the same question as supabase_functi
+  green  C.8 postgres reads both rows and the ledger without set role, may set role os_owner and os_broadcaster — and as os_broad
+  acl of function public.resolve_setting(text, uuid): {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+  acl of schema os: {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner}
+  acl of schema os_broadcast: {os_owner=UC/os_owner}
+  in os_broadcast: os_broadcast.send(text,text,jsonb) of os_broadcaster acl {os_broadcaster=X/os_broadcaster,os_owner=X/os_broadcaster} definition md5 3d73d9a4b57b7a58db6add6f2c46fb75
+  member: anon has the member os_broadcaster admin=false inherit=true set=false by postgres
+  member: os_broadcaster has the member postgres admin=false inherit=false set=true by postgres
+  member: os_broadcaster has the member postgres admin=true inherit=false set=false by supabase_admin

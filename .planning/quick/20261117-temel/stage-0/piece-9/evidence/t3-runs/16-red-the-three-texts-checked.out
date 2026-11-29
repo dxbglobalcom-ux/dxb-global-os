@@ -1,0 +1,80 @@
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 29.9 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] the old chain …
+[bench] the old chain — 21.7 s
+INSTANCE_UP sysid=7713408080937807911 db=127.0.0.1:54522 seconds=51.8
+inventory exit=0
+CHAIN_GREEN applied=4 standing=4 functions=1 reference=0
+== snapshot --check real.snapshot.txt
+- comment function os_broadcast.send(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) 00001|bridge: writes one private broadcast on an os: topic
+- comment schema os_broadcast 00001|the bridge to the platform's broadcast: one function, called by the doors of os
+- function os_broadcast.send(text,text,jsonb) kind f owner os_broadcaster language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+- function-arguments os_broadcast.send(text,text,jsonb) topic text, event text, payload jsonb
+- function-body os_broadcast.send(text,text,jsonb) 00001|
+- function-body os_broadcast.send(text,text,jsonb) 00002|declare
+- function-body os_broadcast.send(text,text,jsonb) 00003|  made_id uuid := pg_catalog.gen_random_uuid();
+- function-body os_broadcast.send(text,text,jsonb) 00004|begin
+- function-body os_broadcast.send(text,text,jsonb) 00005|  if topic is null or pg_catalog.left(topic, 3) <> 'os:' or pg_catalog.length(topic) < 4 then
+- function-body os_broadcast.send(text,text,jsonb) 00006|    raise exception 'os_broadcast.send: the topic % is not a topic of os', pg_catalog.quote_nullable(topic)
+- function-body os_broadcast.send(text,text,jsonb) 00007|      using errcode = 'invalid_parameter_value';
+- function-body os_broadcast.send(text,text,jsonb) 00008|  end if;
+- function-body os_broadcast.send(text,text,jsonb) 00009|  if event is null or event = '' then
+- function-body os_broadcast.send(text,text,jsonb) 00010|    raise exception 'os_broadcast.send: a message names its event' using errcode = 'invalid_parameter_value';
+- function-body os_broadcast.send(text,text,jsonb) 00011|  end if;
+- function-body os_broadcast.send(text,text,jsonb) 00012|  if payload is null or pg_catalog.jsonb_typeof(payload) <> 'object' then
+- function-body os_broadcast.send(text,text,jsonb) 00013|    raise exception 'os_broadcast.send: the payload is an object' using errcode = 'invalid_parameter_value';
+- function-body os_broadcast.send(text,text,jsonb) 00014|  end if;
+- function-body os_broadcast.send(text,text,jsonb) 00015|  insert into realtime.messages (id, payload, event, topic, private, extension)
+- function-body os_broadcast.send(text,text,jsonb) 00016|  values (made_id,
+- function-body os_broadcast.send(text,text,jsonb) 00017|          case when payload ? 'id' then payload else pg_catalog.jsonb_set(payload, '{id}', pg_catalog.to_jsonb(made_id)) end,
+- function-body os_broadcast.send(text,text,jsonb) 00018|          event, topic, true, 'broadcast');
+- function-body os_broadcast.send(text,text,jsonb) 00019|end
+- function-body os_broadcast.send(text,text,jsonb) 00020|
+- function-setting os_broadcast.send(text,text,jsonb) search_path=""
+- grant function os_broadcast.send(text,text,jsonb) to os_broadcaster EXECUTE option f by os_broadcaster stored
+- grant function os_broadcast.send(text,text,jsonb) to os_owner EXECUTE option f by os_broadcaster stored
+- grant schema os_broadcast to os_owner CREATE option f by os_owner stored
+- grant schema os_broadcast to os_owner USAGE option f by os_owner stored
+- ledger 5 0005-broadcast.sql schema b29b56bd7b6d646bc93191716f6e3253d143cef35e079e8017efd94af16faaed runner 1
+- member anon has os_broadcaster admin f inherit t set f by postgres
+- member os_broadcaster has postgres admin f inherit f set t by postgres
+- member os_broadcaster has postgres admin t inherit f set f by supabase_admin
+- outside in-policy os_broadcaster policy os_broadcast_send on realtime.messages
+- policy realtime.messages os_broadcast_send cmd a permissive to os_broadcaster
+- policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
+- role os_broadcaster super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+- schema os_broadcast owner os_owner
+SNAPSHOT_RED expected_only=38 database_only=0
+exit=1
+== outside --check real.outside.txt
+- added row pg_depend policy os_broadcast_read on realtime.messages -> function realtime.topic() n
+- added row pg_depend policy os_broadcast_read on realtime.messages -> table column realtime.messages.extension n
+- added row pg_depend policy os_broadcast_read on realtime.messages -> table realtime.messages a
+- added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.extension n
+- added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n
+- added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n
+- added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a
+- added row pg_policy policy os_broadcast_read on realtime.messages
+- added row pg_policy policy os_broadcast_send on realtime.messages
+OUTSIDE_RED expected_only=9 database_only=0
+exit=1
+== separation --check real.separation.txt
+- becomes postgres os_broadcaster
+- becomes supabase_admin os_broadcaster
+- member anon has os_broadcaster admin f inherit t set f by postgres
+- member os_broadcaster has postgres admin f inherit f set t by postgres
+- member os_broadcaster has postgres admin t inherit f set f by supabase_admin
+- role os_broadcaster super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+SEPARATION_RED expected_only=6 database_only=0
+exit=1
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+INSTANCE_DOWN

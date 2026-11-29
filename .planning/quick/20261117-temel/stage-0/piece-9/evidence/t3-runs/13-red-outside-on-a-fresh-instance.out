@@ -1,0 +1,123 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ outside/on-a-fresh-instance.test.ts (22 tests | 18 failed) 62484ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  51839ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1 an inventory obeys its form; its read and left-out lines name every relation of kind r in pg_catalog; five read lines are the test's own counts; nothing is in before the chain; read twice, and by the library, the same bytes — kept aside  5018ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1b (piece 7b) the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; outside --before <fresh> prints the first line alone; each of the 22 is PUBLIC's by its owner's default, no ACL stored  2026ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1c (piece 7b §5 T1.8) the wrong role fails and changes nothing: the third file's text as os_owner, in a transaction rolled back → refused, naming public.fn_task_awaiting_approval_bridge(); outside still the first line alone, no routine's ACL moved  1849ms
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in 179ms
+     → CHAIN_GREEN applied=2 standing=4 functions=1 reference=0
+[chain] disk: 4 files
+[chain] ledger: 2 files
+[chain] pending: 2 files
+[chain] 0003-old-definer-functions-closed.sql …
+[chain] 0003-old-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] functions …
+[chain] functions: 1 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=2 standing=4 func…' to be 'CHAIN_GREEN applied=3 standing=5 func…' // Object.is equality
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2b (piece 7b §5 T1.5) every line B.2 accepts, by a query of the test's own: each of the 22 stores an ACL of exactly the 16 roles — EXECUTE alone, no grant option, granted by postgres, no item of PUBLIC; the routines whose ACL differs from the fresh instance's are the 22 and no other 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the two policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast, os_broadcast_send lets os_broadcaster insert a private os: broadcast and nothing else, each permissive, each its one predicate — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table; the send policy on the columns extension, private and topic and the table 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.3 the real chain's door dropped by the owner, which the fixture chain holds no file of; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in
+AssertionError: CHAIN_GREEN applied=2 standing=4 functions=1 reference=0
+[chain] disk: 4 files
+[chain] ledger: 2 files
+[chain] pending: 2 files
+[chain] 0003-old-definer-functions-closed.sql …
+[chain] 0003-old-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] functions …
+[chain] functions: 1 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=2 standing=4 func…' to be 'CHAIN_GREEN applied=3 standing=5 func…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m3[27m standing=[7m5[27m functions=1 reference=0"[39m
+Received: [31m"CHAIN_GREEN applied=[7m2[27m standing=[7m4[27m functions=1 reference=0"[39m
+
+ ❯ expectChainSaid snapshot/fixtures/changes.ts:77:87
+     75| /** The answer of a chain run that is green: `CHAIN_GREEN …` exactly, …
+     76| export function expectChainSaid(said: { code: number; lines: string[];…
+     77|   expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.s…
+       |                                                                                       ^
+     78|   expect(said.code).toBe(code);
+     79| }
+ ❯ outside/cases/the-build.ts:103:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2b (piece 7b §5 T1.5) every line B.2 accepts, by a query of the test's own: each of the 22 stores an ACL of exactly the 16 roles — EXECUTE alone, no grant option, granted by postgres, no item of PUBLIC; the routines whose ACL differs from the fresh instance's are the 22 and no other
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the two policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast, os_broadcast_send lets os_broadcaster insert a private os: broadcast and nothing else, each permissive, each its one predicate — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table; the send policy on the columns extension, private and topic and the table
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.3 the real chain's door dropped by the owner, which the fixture chain holds no file of; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=362; what the chain made is read, marked in" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  18 failed | 4 passed (22)
+   Start at  02:56:39
+   Duration  62.86s (transform 184ms, setup 0ms, collect 256ms, tests 62.48s, environment 0ms, prepare 31ms)
+

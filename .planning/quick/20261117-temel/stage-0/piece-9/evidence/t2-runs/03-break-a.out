@@ -1,0 +1,185 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts (17 tests | 5 failed) 58219ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > fresh makes an instance: INSTANCE_UP, listed  51694ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  417ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > the bench says the instance's API address and keys; one test user is made in the instance's own auth; the trial door is made by the installer as os_owner, and stands  405ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > BREAK A — deliberate, never committed: the read policy widened to anon; every private os: row written again as a public row and on the dxb: topic of the same name 130ms
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with the payload's content whole; the send answered without error and wrote one row, and the arrival is asked apart from both 667ms
+     → expected 4 to be 2 // Object.is equality
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready  472ms
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s — and the anonymous client received nothing at all 393ms
+     → an anonymous client on the private channel os:delivery-ff4cc596922c saw SUBSCRIBED @3ms: expected 'SUBSCRIBED' to be 'CHANNEL_ERROR' // Object.is equality
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 the old half by itself: a signed-in client on a private dxb: topic, once ready, receives what realtime.send wrote on it as the installer — by its mark, under its event, with the payload's content  388ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, and holds nothing of the dxb: one  462ms
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader; the ready dxb: reader then receives a message of its own by realtime.send, and holds nothing the door sent — the message, and every mark of the os: reader's readiness 470ms
+     → a signed-in client on the private channel dxb:delivery-97f439aa7a62 received what was not for it: expected [ { event: 'ready', …(2) }, …(1) ] to deeply equal []
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel receive nothing the bridge sends: both are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it; each public subscriber then receives a public message of its own, and holds nothing the door sent — the message, and every mark of the control's readiness 468ms
+     → a signed-in client on the public channel os:delivery-0a98e85e3fcd received what was not for it: expected [ { event: 'ready', …(2) }, …(1) ] to deeply equal []
+   × piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either 388ms
+     → expected 2 to be 1 // Object.is equality
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.6 os_wake and dxb_ops_live do not meet: os_executor listens on os_wake and os_intake on dxb_ops_live, each on its own session; the old system's own trigger sends one — fired by one statement of the installer's, a row of public.decision_log — and os_engine sends the other with NOTIFY; each listener hears its own, then a closing notification of its own, and nothing else; the row and its receipt are taken back 30ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.6 with PUBLIC's EXECUTE on pg_notify() taken away by the superuser, as on the company: before, os_engine's pg_notify('os_wake') is heard; while it is taken away, NOTIFY os_wake from os_engine's session is still heard, its pg_notify() is refused (42501) and nothing of it is heard — a NOTIFY after it is; the superuser gives the EXECUTE back, and pg_notify() is heard again 150ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > the times of this run: at least one readiness and one delivery were timed — a count of none would say nothing was looked for — and the slowest of each is annotated 2ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > what the cases opened, they closed, and the trial door goes: no client is open; the door stood until now, the installer removes it as os_owner, and no function of its name is left in os 22ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > down → INSTANCE_DOWN  1560ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with the payload's content whole; the send answered without error and wrote one row, and the arrival is asked apart from both
+AssertionError: expected 4 to be 2 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 4[39m
+
+ ❯ broadcast/cases/delivery-to-a-signed-in-client.ts:19:41
+     17|       const marks = await ready(reader, scene.throughTheDoor);
+     18|       // The instrument is seen to count: every mark of the readiness …
+     19|       expect(await scene.rowsOn(topic)).toBe(marks.length);
+       |                                         ^
+     20|       const message = aMessage(topic, "look", { row: "engine", observe…
+     21|       expect(await scene.throughTheDoor(message)).toBe(ALLOWED);
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s — and the anonymous client received nothing at all
+AssertionError: an anonymous client on the private channel os:delivery-ff4cc596922c saw SUBSCRIBED @3ms: expected 'SUBSCRIBED' to be 'CHANNEL_ERROR' // Object.is equality
+
+Expected: [32m"CHANNEL_ERROR"[39m
+Received: [31m"SUBSCRIBED"[39m
+
+ ❯ broadcast/cases/delivery-refused-to-an-anonymous-client.ts:26:69
+     24|       const refused = scene.anonymous(topic, "private");
+     25|       const answer = await refused.status(() => true, ANSWERED_WITHIN_…
+     26|       expect(answer?.status, `${refused.name} saw ${saw(refused)}`).to…
+       |                                                                     ^
+     27|       expect(answer?.reason).toMatch(MAY_NOT_READ);
+     28| 
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader; the ready dxb: reader then receives a message of its own by realtime.send, and holds nothing the door sent — the message, and every mark of the os: reader's readiness
+AssertionError: a signed-in client on the private channel dxb:delivery-97f439aa7a62 received what was not for it: expected [ { event: 'ready', …(2) }, …(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "at": 55450.840199,[39m
+[31m+     "event": "ready",[39m
+[31m+     "payload": {[39m
+[31m+       "id": "3e3d39c6-0299-44b8-96a7-abee9a627af7",[39m
+[31m+       "mark": "46ec92e154cd",[39m
+[31m+     },[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "at": 55452.353364,[39m
+[31m+     "event": "look",[39m
+[31m+     "payload": {[39m
+[31m+       "id": "1f031eb2-f5a0-4055-8b2a-027cf2a03d89",[39m
+[31m+       "mark": "bf72ff28e087",[39m
+[31m+       "of": "the foundation",[39m
+[31m+     },[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ expectAliveAndWithout broadcast/fixtures/delivery-subscriber.ts:116:74
+    114|   await expectDelivered(subscriber, own);
+    115|   const mustNotHold = subscriber.received.filter((message) => marks.so…
+    116|   expect(mustNotHold, `${subscriber.name} received what was not for it…
+       |                                                                          ^
+    117| }
+    118| 
+ ❯ broadcast/cases/delivery-os-and-dxb-apart.ts:51:7
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel receive nothing the bridge sends: both are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it; each public subscriber then receives a public message of its own, and holds nothing the door sent — the message, and every mark of the control's readiness
+AssertionError: a signed-in client on the public channel os:delivery-0a98e85e3fcd received what was not for it: expected [ { event: 'ready', …(2) }, …(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "at": 55921.350269,[39m
+[31m+     "event": "ready",[39m
+[31m+     "payload": {[39m
+[31m+       "id": "52aa69ab-10ea-4838-a910-ba6bc9f15aff",[39m
+[31m+       "mark": "dae4ebd57c05",[39m
+[31m+     },[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "at": 55922.815314,[39m
+[31m+     "event": "look",[39m
+[31m+     "payload": {[39m
+[31m+       "for": "those who may read",[39m
+[31m+       "id": "8219573f-ffae-4aac-904e-fea0001a6365",[39m
+[31m+       "mark": "ddd6b9516301",[39m
+[31m+     },[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ expectAliveAndWithout broadcast/fixtures/delivery-subscriber.ts:116:74
+    114|   await expectDelivered(subscriber, own);
+    115|   const mustNotHold = subscriber.received.filter((message) => marks.so…
+    116|   expect(mustNotHold, `${subscriber.name} received what was not for it…
+       |                                                                          ^
+    117| }
+    118| 
+ ❯ broadcast/cases/delivery-not-on-a-public-channel.ts:27:40
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other > T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either
+AssertionError: expected 2 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+ ❯ broadcast/cases/delivery-is-not-a-send-that-returned.ts:23:41
+     21|       const marks = await ready(reader, scene.throughTheDoor);
+     22|       // The count sees this topic's rows: every mark of the readiness…
+     23|       expect(await scene.rowsOn(topic)).toBe(marks.length);
+       |                                         ^
+     24| 
+     25|       const swallowed = aScalarMessage(topic, "look");
+ ❯ withClients broadcast/fixtures/the-clients.ts:107:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 12 passed (17)
+   Start at  02:44:35
+   Duration  58.50s (transform 112ms, setup 0ms, collect 169ms, tests 58.22s, environment 0ms, prepare 32ms)
+

@@ -1,0 +1,30 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ roles/without-the-bench.test.ts > A.1 scramVerifier — PostgreSQL's own stored form > pencil-of-the-bench with the salt UNx3tZGuHcbFu2SKdUYfPA== answers the server's verifier — with the iterations left out and with 4096 said 2ms
+ ✓ roles/without-the-bench.test.ts > A.1 scramVerifier — PostgreSQL's own stored form > Zq8-throwaway_vector.2 with the salt FhOPpGYFfvxdPt87LkbMPQ== answers the server's verifier — with the iterations left out and with 4096 said 1ms
+ ✓ roles/without-the-bench.test.ts > A.2 the real root reads as a chain > with no offence; its first two files are 0001-roles.sql and 0002-os.sql 1ms
+ ✓ roles/without-the-bench.test.ts > A.2 the real root reads as a chain > db/functions stands as a directory and holds a regular file .gitkeep 0ms
+ ✓ roles/without-the-bench.test.ts > A.2 the real root reads as a chain > db/reference stands as a directory and holds a regular file .gitkeep 0ms
+ ✓ roles/without-the-bench.test.ts > A.3 no file of the chain sets a password > no file under db/schema, db/functions or db/reference holds the word password followed by a quote, a dollar-quote or null 1ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file of mode 600 holding four passwords of the minted form gives each login the bench's address — 127.0.0.1, port 54522, database postgres — with its role and its password 1ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file missing → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file not JSON → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file a JSON array → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file without logins → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file logins not an object → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file the password not a text → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file the password empty → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a file without the role → LoginsRefused, reason no-secret 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a well-formed file of mode 644 → LoginsRefused, reason no-secret, for each of the four 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a well-formed file that is a symbolic link to a well-formed file of mode 600 → LoginsRefused, reason no-secret, for each of the four 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a well-formed file holding a password of another form — 43 characters, %41 among them → LoginsRefused, reason no-secret, for each of the four 0ms
+ ✓ roles/without-the-bench.test.ts > A.4 loginConnectionString reads the secret file > a well-formed file in which two logins hold one password → LoginsRefused, reason no-secret, for each of the four 0ms
+ ✓ roles/without-the-bench.test.ts > A.5 the secrets guard of a command's output sees a verifier by its shape (SPEC §11 item 8) > each salt and each key of a verifier is found alone, inside a line; an answer of the step and its progress are not 1ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  04:00:40
+   Duration  341ms (transform 156ms, setup 0ms, collect 215ms, tests 11ms, environment 0ms, prepare 34ms)
+
+exit=0

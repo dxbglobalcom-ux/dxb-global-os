@@ -1,0 +1,41 @@
+THE BREAK (committed by the installer on an instance made for this run): os_broadcaster's membership in anon set to inherit false: its row is empty, the 22 not in it
+  applied: grant anon to os_broadcaster with inherit false, set false
+  undone:  grant anon to os_broadcaster with inherit true, set false
+
+WHAT THE BREAKS TOUCH, UNDER THE BREAK:
+  acl of function public.resolve_setting(text, uuid): {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+  acl of schema os: {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner}
+  acl of schema os_broadcast: {os_owner=UC/os_owner}
+  in os_broadcast: os_broadcast.send(text,text,jsonb) of os_broadcaster acl {os_broadcaster=X/os_broadcaster,os_owner=X/os_broadcaster} definition md5 3d73d9a4b57b7a58db6add6f2c46fb75
+  member: anon has the member os_broadcaster admin=false inherit=false set=false by postgres
+  member: os_broadcaster has the member postgres admin=false inherit=false set=true by postgres
+  member: os_broadcaster has the member postgres admin=true inherit=false set=false by supabase_admin
+
+UNDER THE BREAK — 3 of 3 cases red:
+  RED    T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; one role came, os_broadcaster, and no routine; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed among those who stood before are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; os_broadcaster's row is anon's row, cell for cell, the 22 in it — it gained what anon holds and nothing else; PUBLIC and the chain's five hold no definer routine outside
+      expected [ 'os_broadcaster' ] to deeply equal []
+            expected: []
+            received: ["os_broadcaster"]
+      differs (expected ← received): ["nothing ← os_broadcaster"]
+  RED    T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a function the old chain restricts, a cell false before the file and after it — and the comparison names that one cell as gained, and as lost when it is read the other way — os_broadcaster, anon's member, losing it beside anon; taken back: the 22's losses alone again, the function's ACL as it was
+      expected [ Array(1) ] to deeply equal [ …(2) ]
+            expected: ["lost: anon public.resolve_setting(text, uuid)","lost: os_broadcaster public.resolve_setting(text, uuid)"]
+            received: ["lost: anon public.resolve_setting(text, uuid)"]
+      differs (expected ← received): ["lost: os_broadcaster public.resolve_setting(text, uuid) ← nothing"]
+  RED    T2.5 the bridge's row can go red: EXECUTE on public.resolve_setting(text, uuid) granted to os_broadcaster by the installer — a cell anon does not hold — and the case names that one cell as os_broadcaster's alone, no cell of those who stood before changing; taken back: its row is anon's again, the function's ACL as it was
+      expected [ false, [ …(25) ] ] to deeply equal [ false, [] ]
+            expected: [false,[]]
+            received: [false,["anon alone: net.http_get(text, jsonb, jsonb, integer)","anon alone: net.http_post(text, jsonb, jsonb, jsonb, integer)","anon alone: public.broadcast_approvals()","anon alone: public.broadcast_chat_messages()","anon alone: public.broadcast_cost_ledger()","anon alone: public.broadcast_opslive_agent_runs()","anon alone: public.broadcast_opslive_decisions()","anon alone: public.broadcast_opslive_task_events()","anon alone: public.broadcast_opslive_workflow_runs()","anon alone: public.broadcast_task_events()","anon alone: public.fn_agents_brain_follows_routing()","anon alone: public.fn_alert_on_budget_stop()","anon alone: public.fn_alert_on_cost_threshold()","anon alone: public.fn_alert_on_run_failed()","anon alone: public.fn_alert_supersede_on_task_done()","anon alone: public.fn_alerts_broadcast()","anon alone: public.fn_hook_violation_alert()","anon alone: public.fn_hook_violation_delete_resolve_alerts()","anon alone: public.fn_library_usage()","anon alone: public.fn_org_actor()","anon alone: public.fn_project_milestone_reached()","anon alone: public.fn_setting_numeric(text, numeric)","anon alone: public.fn_task_awaiting_approval_bridge()","anon alone: public.fn_workflow_delete_resolve_alerts()","anon alone: supabase_functions.http_request()"]]
+      differs (expected ← received): [" ← anon alone: net.http_get(text, jsonb, jsonb, integer),anon alone: net.http_post(text, jsonb, jsonb, jsonb, integer),anon alone: public.broadcast_approvals(),anon alone: public.broadcast_chat_messages(),anon alone: public.broadcast_cost_ledger(),anon alone: public.broadcast_opslive_agent_runs(),anon alone: public.broadcast_opslive_decisions(),anon alone: public.broadcast_opslive_task_events(),anon alone: public.broadcast_opslive_workflow_runs(),anon alone: public.broadcast_task_events(),anon alone: public.fn_agents_brain_follows_routing(),anon alone: public.fn_alert_on_budget_stop(),anon alone: public.fn_alert_on_cost_threshold(),anon alone: public.fn_alert_on_run_failed(),anon alone: public.fn_alert_supersede_on_task_done(),anon alone: public.fn_alerts_broadcast(),anon alone: public.fn_hook_violation_alert(),anon alone: public.fn_hook_violation_delete_resolve_alerts(),anon alone: public.fn_library_usage(),anon alone: public.fn_org_actor(),anon alone: public.fn_project_milestone_reached(),anon alone: public.fn_setting_numeric(text, numeric),anon alone: public.fn_task_awaiting_approval_bridge(),anon alone: public.fn_workflow_delete_resolve_alerts(),anon alone: supabase_functions.http_request()"]
+
+AFTER THE BREAK WAS UNDONE — 0 of 3 cases red; what the breaks touch stands as before the first break:
+  green  T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; one role came, os_broadcaster, and no routine; nobody lo
+  green  T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a funct
+  green  T2.5 the bridge's row can go red: EXECUTE on public.resolve_setting(text, uuid) granted to os_broadcaster by the install
+  acl of function public.resolve_setting(text, uuid): {postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+  acl of schema os: {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner}
+  acl of schema os_broadcast: {os_owner=UC/os_owner}
+  in os_broadcast: os_broadcast.send(text,text,jsonb) of os_broadcaster acl {os_broadcaster=X/os_broadcaster,os_owner=X/os_broadcaster} definition md5 3d73d9a4b57b7a58db6add6f2c46fb75
+  member: anon has the member os_broadcaster admin=false inherit=true set=false by postgres
+  member: os_broadcaster has the member postgres admin=false inherit=false set=true by postgres
+  member: os_broadcaster has the member postgres admin=true inherit=false set=false by supabase_admin

@@ -37,7 +37,8 @@ BUILD.md §6, paragraph "9". Written by the lead on 2026-11-29 after two measure
 2. **What the installer may do.** `postgres` creates, alters and drops policies on `realtime.messages` directly
    (`measure-1/b4-policy.out`). It can **not** give a role USAGE on `realtime`: `grant usage on schema realtime to
    os_owner` answers `GRANT` with `WARNING: no privileges were granted for "realtime"`. Membership in
-   `supabase_realtime_admin` is reserved to superusers; `postgres` may not be granted. It holds the admin option on
+   `supabase_realtime_admin` is reserved to superusers — `postgres` is a member of it and can make nobody else one —
+   and the role `postgres` itself may not be granted to another. It holds the admin option on
    `anon`, `authenticated` and `service_role` (`measure-1/b5-grants.out`, `b5c-membership.out`).
 3. **So a function owned by `os_owner` cannot write there** — `permission denied for schema realtime` — unless
    `os_owner` becomes a member of one of the three client roles.
@@ -170,6 +171,14 @@ keys read at run time from the bench, a user made in the instance's own `auth`:
 line — the snapshot's ledger line carries the contract's sha256; the locked case that holds the real outside text
 changed (6c §7), and for each of its nine new lines a case that reads the thing's final state, or its lines in the
 snapshot; the fixtures' chain one position further and their texts with the new file's lines; `REAL_SCHEMA_FILES`.
+
+**T4 — the separation proof meets the sixth role** (lock 7; decided by the lead after T3 stopped at it, rightly):
+piece 7's class table knew neither the role nor the schema, and 7b's "nobody loses, nobody gains" forbade a role to
+come. What the proof says now: `os_broadcaster` is of the chain and is **not one of the five** — a class of its own,
+`bridge` — because the five hold nothing outside and it carries `anon`'s reach; `os_broadcast` is a schema of the new
+side. After the real chain exactly one role came; **its row of the definer matrix is `anon`'s, cell for cell**, and no
+other cell changed but the 22's losses; "PUBLIC and the chain's five hold no definer routine outside" stays about the
+five. No login and no outside role becomes it; the installer may, as it may become the owner.
 
 ## 6. The dependency and the lock commit
 

@@ -1,0 +1,11 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ outside/without-the-bench.test.ts (146 tests) 6051ms
+   ✓ A the usage lines > snapshot's and rows' usage lines are unchanged  356ms
+
+ Test Files  1 passed (1)
+      Tests  146 passed (146)
+   Start at  02:27:46
+   Duration  6.42s (transform 186ms, setup 0ms, collect 256ms, tests 6.05s, environment 0ms, prepare 33ms)
+
