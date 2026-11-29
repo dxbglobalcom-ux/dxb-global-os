@@ -75,7 +75,7 @@
     "foundation/tests/snapshot/cases/the-audit-reading.ts": "12966982ec88dde2747857cd9a217497c1c2e269",
     "foundation/tests/snapshot/cases/the-audit-triggers-indexes-policies.ts": "6646e6ee5edf546df631c2bedff6037fa68172d7",
     "foundation/tests/snapshot/cases/the-fixture.ts": "8a0d2a39d23d8c8000cda5a2dc0cc619d5a52f0e",
-    "foundation/tests/snapshot/cases/the-tied-relations.ts": "c52356fa0eb7f672e587e90e8a96c9ffb87e5420",
+    "foundation/tests/snapshot/cases/the-tied-relations.ts": "2cc84878c47d60974eae30ab00e3919dc9c13bb2",
     "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "b028f74515c0f426d449fce06ae6a68bafdeeaef",
     "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "0f8277bda8270b60b6507d68aff045c19a91bdb8",
     "foundation/tests/snapshot/expected/fixture.snapshot.txt": "694bc448bd0f8ffe780bb5f5157bbb279279448f",
@@ -90,9 +90,9 @@
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
     "foundation/tests/snapshot/fixtures/the-chains.ts": "c399d5fc451248be0f4ed66c608ef7f239b66ee1",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
-    "foundation/tests/snapshot/fixtures/the-form.ts": "85b0a3a21a607324389a5d20d38b85e32c52e0ed",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/snapshot/on-a-fresh-instance.test.ts": "aab4cba2ccac84ff0fb8fcdeffa164feda84c146",
-    "foundation/tests/snapshot/without-the-bench.test.ts": "4cb52f4da118b9df8818c7b4da65841180522fbb",
+    "foundation/tests/snapshot/without-the-bench.test.ts": "3453d933700a94c526b3e634958eba20e178b0ce",
     "foundation/tests/upgrade/cases/after-c5.ts": "03c82f9e870c67257234842c679a442df5267f37",
     "foundation/tests/upgrade/cases/before-spelled.ts": "63870aa29e237c57816327bf38fde063865db148",
     "foundation/tests/upgrade/cases/kept-as-it-stands.ts": "af1b28dfe352bdffd0023e41bfbd103da8c6706c",
@@ -1605,7 +1605,7 @@
       "suite": [
         "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
       ],
-      "name": "9b §5.2a a policy to PUBLIC made on public.snap_probe, a table a login is tied to (its owner, the installer): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal",
+      "name": "9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal",
       "count": 1
     },
     {
@@ -1613,7 +1613,31 @@
       "suite": [
         "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
       ],
-      "name": "9b §5.2b who may hear, widened: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal",
+      "name": "9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal",
       "count": 1
     },
     {
@@ -2366,6 +2390,14 @@
         "A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name"
       ],
       "name": "expected/real.snapshot.txt: the first line, sorted by bytes, no \\r, no empty line, no double space outside a last field, a final newline, every line of §4.3's kinds and shapes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name"
+      ],
+      "name": "outside-rowsecurity's shape takes a relation whose quoted name holds a space, and still refuses a line that is not of the shape",
       "count": 1
     },
     {

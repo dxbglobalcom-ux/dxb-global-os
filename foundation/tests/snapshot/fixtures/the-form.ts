@@ -49,7 +49,8 @@ export const SHAPES: Readonly<Record<string, RegExp>> = {
   ),
   outside: /^outside (owns|granted|in-policy|other) \S+ .+$/,
   // Piece 9b's SPEC §3: whether row security is on for a relation outside the covered schemas that a chain role is tied to.
-  "outside-rowsecurity": new RegExp(`^outside-rowsecurity \\S+ rowsecurity ${B} force ${B}$`),
+  // The relation is the server's regclass text, which quotes a name that holds a space: `.+`, as grant and outside have it.
+  "outside-rowsecurity": new RegExp(`^outside-rowsecurity .+ rowsecurity ${B} force ${B}$`),
   reference: /^reference \S+ \{.*\}$/,
   ledger: /^ledger \d+ \S+ (ledger|schema) [0-9a-f]{64} runner \S+$/,
 };

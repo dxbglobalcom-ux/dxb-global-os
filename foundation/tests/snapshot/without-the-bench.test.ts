@@ -214,6 +214,12 @@ describe("A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4
     for (const [text, offence] of planted) expect(offencesOf(text)).toContain(offence);
   });
 
+  it("outside-rowsecurity's shape takes a relation whose quoted name holds a space, and still refuses a line that is not of the shape", () => {
+    expect(offencesOf('snapshot-format 1\noutside-rowsecurity public."snap probe" rowsecurity t force f\n')).toEqual([]);
+    const notOfTheShape = ['outside-rowsecurity public."snap probe" rowsecurity on force f', 'outside-rowsecurity public."snap probe" rowsecurity t', "outside-rowsecurity rowsecurity t force f"];
+    for (const line of notOfTheShape) expect(offencesOf(`snapshot-format 1\n${line}\n`)).toEqual([`line 2 is not of its kind's shape: ${line}`]);
+  });
+
   it.each([
     ["real", EXPECTED_REAL],
     ["fixture", EXPECTED_FIXTURE],

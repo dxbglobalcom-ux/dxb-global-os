@@ -27,13 +27,13 @@ const OF_THE_TABLE_IT_TIES = [
 ];
 
 export function theTiedRelations(step: Step): void {
-  aChange(step, "9b §5.2a a policy to PUBLIC made on public.snap_probe, a table a login is tied to (its owner, the installer): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal", {
+  aChange(step, "9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal", {
     change: () => asTheInstaller("create policy snap_probe_all on public.snap_probe for select to public using (id > 0)"),
     undo: () => asTheInstaller("drop policy snap_probe_all on public.snap_probe"),
     actualOnly: ["policy public.snap_probe snap_probe_all cmd r permissive to PUBLIC", "policy-using public.snap_probe snap_probe_all (id > 0)"],
   });
 
-  aChange(step, "9b §5.2b who may hear, widened: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal", {
+  aChange(step, "9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal", {
     change: () => asTheInstaller("alter policy os_broadcast_read on realtime.messages using (realtime.topic() like 'os:_%' and extension = 'presence')"),
     undo: () => asTheInstaller(`alter policy os_broadcast_read on realtime.messages using (${WHO_MAY_HEAR})`),
     expectedOnly: [MAY_HEAR_LINE("broadcast")],
@@ -64,6 +64,14 @@ export function theTiedRelations(step: Step): void {
     actualOnly: [PROBES_ROW_SECURITY("t", "t")],
   });
 
+  // The two are apart in pg_class: force is kept while row security is off, and the line says each as it stands.
+  aChange(step, "9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal", {
+    change: () => asTheInstaller("alter table public.snap_probe disable row level security", "alter table public.snap_probe force row level security"),
+    undo: () => asTheInstaller("alter table public.snap_probe enable row level security", "alter table public.snap_probe no force row level security"),
+    expectedOnly: [PROBES_ROW_SECURITY("t", "f")],
+    actualOnly: [PROBES_ROW_SECURITY("f", "t")],
+  });
+
   // Row security is left off on the table: its policy is printed and void, which is what the outside-rowsecurity line is for.
   aChange(step, "9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal", {
     change: () =>
@@ -74,6 +82,42 @@ export function theTiedRelations(step: Step): void {
       ),
     undo: () => asTheInstaller("drop table public.snap_column"),
     actualOnly: [...ONE_COLUMNS_GRANT, ...OF_THE_TABLE_IT_TIES],
+  });
+
+  // 9b §3's two ways of being tied, each alone. Here the first: a grant on the whole table, and no policy naming a chain role.
+  aChange(step, "9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal", {
+    change: () =>
+      asTheInstaller(
+        "create table public.snap_granted (id integer)",
+        "grant select on public.snap_granted to os_reader",
+        "alter table public.snap_granted enable row level security",
+        "create policy snap_granted_all on public.snap_granted for select to public using (true)",
+      ),
+    undo: () => asTheInstaller("drop table public.snap_granted"),
+    actualOnly: [
+      "grant relation public.snap_granted to os_reader SELECT option f by postgres stored",
+      "outside granted os_reader table public.snap_granted",
+      "outside-rowsecurity public.snap_granted rowsecurity t force f",
+      "policy public.snap_granted snap_granted_all cmd r permissive to PUBLIC",
+      "policy-using public.snap_granted snap_granted_all true",
+    ],
+  });
+
+  // The second: a policy that names a chain role, and no grant on the table to any chain role.
+  aChange(step, "9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal", {
+    change: () =>
+      asTheInstaller(
+        "create table public.snap_named (id integer)",
+        "alter table public.snap_named enable row level security",
+        "create policy snap_named_reader on public.snap_named for select to os_reader using (id > 0)",
+      ),
+    undo: () => asTheInstaller("drop table public.snap_named"),
+    actualOnly: [
+      "outside in-policy os_reader policy snap_named_reader on public.snap_named",
+      "outside-rowsecurity public.snap_named rowsecurity t force f",
+      "policy public.snap_named snap_named_reader cmd r permissive to os_reader",
+      "policy-using public.snap_named snap_named_reader (id > 0)",
+    ],
   });
 
   // 9b §3's table: the row-security line is for a tied relation of kind r or p. A view has no row security of its own.
