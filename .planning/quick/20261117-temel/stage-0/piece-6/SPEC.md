@@ -99,6 +99,9 @@ Raw output: `piece-6/evidence/` (the whole-catalogue inventories `inv-*.txt.gz` 
   lines of the text.
 - **What ties a chain role to anything else:** memberships in both directions, settings, default privileges, and
   every object anywhere that one of them owns, is granted on (or granted), or is named in a policy of.
+  A relation outside the covered schemas that one of them is so tied to — owned, granted on, or named in a policy
+  of; a membership ties nothing — also has every policy of it and its row security read (piece 9b,
+  `piece-9b/SPEC.md` §3).
 - **The database itself:** its owner and its whole ACL.
 - **The code-owned reference values:** the rows of every table in a covered schema whose comment begins
   `vocabulary` (piece 4's mark). A table of his policy is structure only.
@@ -322,8 +325,10 @@ runner stays what piece 3's lock judges, and a red check after a green chain mus
 - **A vocabulary's rows are printed whole:** a vocabulary holds no secret, by what a vocabulary is.
 - **The text is read in one snapshot of the catalogue; `pg_get_*` functions read the catalogue's newest state**
   (PostgreSQL's rule). A check that runs while a chain runs may read a mixture; the proofs run when nothing writes.
-- **The platform's date-named partitions** stand outside the covered schemas and are not read; stability across a
-  calendar day is not measured (6b meets it).
+- **The platform's date-named partitions** stand outside the covered schemas and are not read — unless a chain
+  role is tied to one directly, which no file of the chain does (piece 9b: the tie is the parent's, and a partition
+  addressed directly answers by its own grants and policies); stability across a calendar day is not measured (6b
+  meets it).
 - Kinds not measured on the bench and held only by §4.3's wording until a fixture meets them: ranges,
   materialized views, partitioned tables, rules, foreign tables. Each has its line; none has a case.
 - **A vocabulary's file taken out of the chain leaves its rows on a database that had them**, and nothing says so

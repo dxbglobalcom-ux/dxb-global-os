@@ -1,0 +1,17 @@
+== relations a chain role is tied to (pg_shdepend on the relation, or a policy naming it)
+       relation       |        how        | relkind | nspname  | rls | force 
+----------------------+-------------------+---------+----------+-----+-------
+ os.liveness          | shdepend-o        | r       | os       | f   | f
+ os.realtime_messages | shdepend-o        | v       | os       | f   | f
+ realtime.messages    | policy,shdepend-a | p       | realtime | t   | f
+(3 rows)
+
+== every policy of a tied relation outside os and os_chain
+     relation      |        polname         | polcmd | permissive |      roles      | names_chain |                                   using                                   |                                                                                            check                                                                                            
+-------------------+------------------------+--------+------------+-----------------+-------------+---------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ realtime.messages | dxb_ceo_broadcast_read | r      | t          | {authenticated} | f           | ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) | 
+ realtime.messages | os_broadcast_read      | r      | t          | {authenticated} | f           | ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) | 
+ realtime.messages | os_broadcast_send      | a      | t          | {os_owner}      | t           |                                                                           | ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+ realtime.messages | os_broadcast_send_only | a      | f          | {os_owner}      | t           |                                                                           | ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+(4 rows)
+
