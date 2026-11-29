@@ -599,6 +599,37 @@ login needs; a scheduled routine fires and finishes; the old clock and the new o
 A right that breaks PLAN.md's "EXECUTE on its doors only", or a library upgrade the engine's login would have to
 perform, comes back to PLAN.md §2 F before stage 1 builds the engine.
 
+*Done 2026-11-29 (`piece-10/SPEC.md`: §1–§8 the contract and its build, §9 the two blind audits weighed; the evidence
+beside it; session 76178abf). The chain's sixth file makes `os_clock`, owned by `os_owner`, from pg-boss 12.25.1's
+own construction text byte for byte (schema version 36, written by the library's own last statement; a test holds
+the file equal to the installed library), drops the two partitions the library names by the day, and holds the
+library's table `queue` to the one shared job table and to the library's own rule for a name; the seventh gives
+`os_engine` eighteen rights there — it runs a scheduled routine to its end with migration off, makes, alters and
+drops nothing, places no schedule, cannot write the version, reaches nothing of `pgboss`. **No new kind of step:**
+the ledger's hash of a file that is the library's text, with the library's version row, is the record. **The
+adaptation of "EXECUTE on its doors only" (PLAN.md §2 A), for PLAN.md §2 F:** the library speaks its own SQL to its
+own tables, so the engine's login holds those eighteen rights in `os_clock` and nowhere else; in `os` the rule
+stands whole; a library upgrade is never the login's. **What the audits found (Sol, and Fable in its box, one pass,
+side by side) and the lead had missed:** the login could change the version row; a row it wrote — a queue's table
+name, a queue's name — became SQL in a more privileged hand; and the trial this file's own note of 7b orders for
+this piece had not been done. All three closed tests-first (SPEC §9.3–9.4). **Open, for stage 5 — comes back to
+PLAN.md §2 A and §2 F:** only a superuser can give the lock functions, so "the chain grants it by name" cannot be
+carried out for `pg_catalog`: on the company its superuser gives three by name — `pg_try_advisory_lock(bigint)` to
+the installer before the chain starts (the chain's OWN lock needs it: older than this piece, found here), and
+`pg_advisory_xact_lock(bigint)` to `os_owner` and to `os_engine` after the chain's first file made them; the chain
+stops at `0006` by itself and goes on after the grant (`foundation/tests/clock/as-on-the-company.test.ts` holds the
+whole path with PUBLIC's taken away). **For piece 11 (the queue) and every later piece:** read this file's Done
+notes for a sentence that names your piece before the contract is written — the lead of this one read only its own
+paragraph. **For every later real file:** the `rows` text reads every table of the foundation's schemas (the
+clock's version row is in it; with an engine running its timestamps move — a rows proof is taken with the engine
+stopped); a test that imports a module by name cannot be locked before the module is committed (the lock tool
+collects by importing). **Left open, named in SPEC §6 and §9.6:** the library's upgrade step is not built (its
+preconditions are written); the login can still stall its own clock; a second version row only the owner can
+write; the pool's ceiling is stage 1's. Costs: one lead session; hands — Opus 5.5 at high for the two measurements
+(217k, 190k), the counts and lists (236k) and the corrections' tests (183k), at medium for the reading (207k); one
+Fable 5.2 hand at high for the clock's tests (335k); Sol 172k to its end, not flagged; Fable's audit in its box;
+the account's week 44 % → 48 %.*
+
 **11 — the report of additions (§2 M), thin.** Given an office's folder and chain subject (the lead supplies them)
 and a range of commits: every path changed outside them — added, deleted, both ends of a move — with generated files
 listed apart. It reports and forbids nothing. No declaration file and no mark of "named": those come with the first

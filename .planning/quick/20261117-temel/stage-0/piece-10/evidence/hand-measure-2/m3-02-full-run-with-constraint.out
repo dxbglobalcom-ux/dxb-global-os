@@ -1,0 +1,15 @@
+REFUSED 23514 new row for relation "queue" violates check constraint "queue_in_job_common"
+error events: []
+ok start() t+0s
+ok createQueue(p10.m3) by the library t+0s
+ok work(p10.tick) t+0s
+worker took dbdb2af2-18c7-4cd4-8205-c63121a643b7 {"mark":"p10-installer-1795982979150"} t+0s
+ok send(p10.tick) t+0s
+ok send(p10.tick) to be failed t+0s
+ok send(p10.m3) t+0s
+worker took acff3939-02ba-4ddc-819b-d23792f81842 {"mark":"p10-run-1795983217806-sent"} t+1s
+worker throws for ab879552-d00a-4cd3-a53b-330f5a1c3659 t+2s
+ok supervise() pass t+3s
+ok stop() t+6s
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+RUN_RESULT errors=0 stopped_at=none installer_mark_completed=4 sent=completed fail=failed extra=created elapsed=t+6s

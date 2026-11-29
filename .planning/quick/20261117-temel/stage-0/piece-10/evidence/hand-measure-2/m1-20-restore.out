@@ -1,0 +1,49 @@
+select pg_catalog.format('grant execute on function %s to public', p.oid::pg_catalog.regprocedure)
+from pg_catalog.pg_proc p
+where p.pronamespace = 'pg_catalog'::regnamespace
+  and (p.proname like 'pg\_advisory\_%' or p.proname like 'pg\_try\_advisory\_%' or p.oid = 'pg_catalog.pg_notify(text,text)'::pg_catalog.regprocedure)
+order by 1 
+grant execute on function pg_advisory_lock_shared(bigint) to public
+GRANT
+grant execute on function pg_advisory_lock_shared(integer,integer) to public
+GRANT
+grant execute on function pg_advisory_lock(bigint) to public
+GRANT
+grant execute on function pg_advisory_lock(integer,integer) to public
+GRANT
+grant execute on function pg_advisory_unlock_all() to public
+GRANT
+grant execute on function pg_advisory_unlock_shared(bigint) to public
+GRANT
+grant execute on function pg_advisory_unlock_shared(integer,integer) to public
+GRANT
+grant execute on function pg_advisory_unlock(bigint) to public
+GRANT
+grant execute on function pg_advisory_unlock(integer,integer) to public
+GRANT
+grant execute on function pg_advisory_xact_lock_shared(bigint) to public
+GRANT
+grant execute on function pg_advisory_xact_lock_shared(integer,integer) to public
+GRANT
+grant execute on function pg_advisory_xact_lock(bigint) to public
+GRANT
+grant execute on function pg_advisory_xact_lock(integer,integer) to public
+GRANT
+grant execute on function pg_notify(text,text) to public
+GRANT
+grant execute on function pg_try_advisory_lock_shared(bigint) to public
+GRANT
+grant execute on function pg_try_advisory_lock_shared(integer,integer) to public
+GRANT
+grant execute on function pg_try_advisory_lock(bigint) to public
+GRANT
+grant execute on function pg_try_advisory_lock(integer,integer) to public
+GRANT
+grant execute on function pg_try_advisory_xact_lock_shared(bigint) to public
+GRANT
+grant execute on function pg_try_advisory_xact_lock_shared(integer,integer) to public
+GRANT
+grant execute on function pg_try_advisory_xact_lock(bigint) to public
+GRANT
+grant execute on function pg_try_advisory_xact_lock(integer,integer) to public
+GRANT

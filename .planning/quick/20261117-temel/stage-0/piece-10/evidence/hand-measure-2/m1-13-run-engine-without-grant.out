@@ -1,0 +1,4 @@
+ERROR start(): 42501 permission denied for function pg_advisory_xact_lock
+STOPPED at start()
+version row: {"version":36,"cron":false,"flow":false,"bam":false}
+RUN_RESULT errors=1 stopped_at=start() installer_mark_completed=0 sent=none fail=none extra=none elapsed=t+0s

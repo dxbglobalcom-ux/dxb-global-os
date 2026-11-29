@@ -1,0 +1,15 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ clock/on-a-fresh-instance.test.ts (20 tests) 96327ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > fresh makes an instance: INSTANCE_UP, listed  51826ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  453ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs and is seen by what it writes — the queue's monitor_on and maintain_on, null before the clock started, set after it (asked as the owner); every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before  6219ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.8 two clocks, one database: the old clock (pgboss, the installer's connection, its cron loop off) and the new (os_engine, openClock) run with the same queue name; a job is sent into each with its own mark, a schedule row stands with the new mark in os_clock and one with the old mark in pgboss; each worker receives its own sent job; the new worker receives the new schedule's job and never a job with an old mark, the old worker never one with a new mark, and neither clock's table holds a job of the other's; what the case put into pgboss it takes out again  35645ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > down → INSTANCE_DOWN  1790ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  21:55:16
+   Duration  96.59s (transform 104ms, setup 0ms, collect 159ms, tests 96.33s, environment 0ms, prepare 30ms)
+

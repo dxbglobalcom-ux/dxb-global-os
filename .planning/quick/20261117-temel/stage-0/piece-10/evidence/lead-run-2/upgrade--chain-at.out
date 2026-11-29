@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ upgrade/chain-at.test.ts (24 tests) 242ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  21:45:10
+   Duration  542ms (transform 142ms, setup 0ms, collect 192ms, tests 242ms, environment 0ms, prepare 30ms)
+

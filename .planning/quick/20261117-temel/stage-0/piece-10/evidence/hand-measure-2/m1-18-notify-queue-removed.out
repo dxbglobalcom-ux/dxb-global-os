@@ -1,0 +1,3 @@
+[as os_owner (session postgres)]
+ok   select os_clock.delete_queue('p10.notify')
+      {"delete_queue":""}

@@ -1,0 +1,7 @@
+[as postgres (session postgres)]
+ok   select proacl from pg_catalog.pg_proc where oid = 'pg_catalog.pg_try_advisory_lock(bigint)'::regprocedure
+      {"proacl":"{supabase_admin=X/supabase_admin}"}
+ERR  grant execute on function pg_catalog.pg_try_advisory_lock(bigint) to postgres
+     => 42501 permission denied for function pg_try_advisory_lock
+ok   select proacl from pg_catalog.pg_proc where oid = 'pg_catalog.pg_try_advisory_lock(bigint)'::regprocedure
+      {"proacl":"{supabase_admin=X/supabase_admin}"}

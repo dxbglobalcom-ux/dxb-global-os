@@ -1,0 +1,21 @@
+[as os_owner (session postgres)]
+ok   revoke update on table os_clock.version from os_engine
+ok   grant update (cron_on, flow_on) on table os_clock.version to os_engine
+ok   select a.attname, pg_catalog.has_column_privilege('os_engine', 'os_clock.version'::regclass, a.attname, 'UPDATE') upd from pg_catalog.pg_attribute a where a.att
+      {"attname":"version","upd":false}
+      {"attname":"cron_on","upd":true}
+      {"attname":"bam_on","upd":false}
+      {"attname":"flow_on","upd":true}
+ok   select pg_catalog.has_table_privilege('os_engine', 'os_clock.version', 'UPDATE') table_level_update
+      {"table_level_update":false}
+ok start() t+0s
+ok work(p10.tick) t+0s
+ok send(p10.tick) t+0s
+ok send(p10.tick) to be failed t+0s
+worker took e955123e-a525-47a6-a8cd-6a2a0322723c {"mark":"p10-run-1795983041407-sent"} t+1s
+worker throws for 94eda6c4-a7ae-4708-a343-482b29f37175 t+2s
+ok supervise() pass t+3s
+worker took b254c9a4-f7cd-4c6a-9d82-0d19be3f4e49 {"mark":"p10-installer-1795982979150"} t+31s
+ok stop() t+33s
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+RUN_RESULT errors=0 stopped_at=none installer_mark_completed=3 sent=completed fail=failed extra=none elapsed=t+33s

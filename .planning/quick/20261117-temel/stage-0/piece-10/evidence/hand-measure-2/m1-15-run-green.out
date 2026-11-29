@@ -1,0 +1,11 @@
+ok start() t+0s
+ok work(p10.tick) t+0s
+ok send(p10.tick) t+0s
+ok send(p10.tick) to be failed t+0s
+worker took c2dc725d-37bc-4b80-afca-8b37155af1ef {"mark":"p10-run-1795982986722-sent"} t+1s
+worker throws for 90291694-f01d-49d1-95f8-641d52da1ae8 t+2s
+ok supervise() pass t+3s
+worker took 135407ea-a5a0-4121-b931-3091a947b0ec {"mark":"p10-installer-1795982979150"} t+6s
+ok stop() t+8s
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+RUN_RESULT errors=0 stopped_at=none installer_mark_completed=1 sent=completed fail=failed extra=none elapsed=t+8s

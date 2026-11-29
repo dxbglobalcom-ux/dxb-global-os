@@ -1,0 +1,42 @@
+[as os_owner (session postgres)]
+ok   select a.attname, pg_catalog.format_type(a.atttypid, a.atttypmod), a.attnotnull, pg_catalog.pg_get_expr(d.adbin, d.adrelid) dflt from pg_catalog.pg_attribute a 
+      {"attname":"id","format_type":"uuid","attnotnull":true,"dflt":"gen_random_uuid()"}
+      {"attname":"name","format_type":"text","attnotnull":true,"dflt":null}
+      {"attname":"version","format_type":"integer","attnotnull":true,"dflt":null}
+      {"attname":"status","format_type":"text","attnotnull":true,"dflt":"'pending'::text"}
+      {"attname":"queue","format_type":"text","attnotnull":false,"dflt":null}
+      {"attname":"table_name","format_type":"text","attnotnull":true,"dflt":null}
+      {"attname":"command","format_type":"text","attnotnull":true,"dflt":null}
+      {"attname":"error","format_type":"text","attnotnull":false,"dflt":null}
+      {"attname":"created_on","format_type":"timestamp with time zone","attnotnull":true,"dflt":"clock_timestamp()"}
+      {"attname":"started_on","format_type":"timestamp with time zone","attnotnull":false,"dflt":null}
+      {"attname":"completed_on","format_type":"timestamp with time zone","attnotnull":false,"dflt":null}
+ok   insert into os_clock.bam (name, version, status, queue, table_name, command) values ('p10-bam-probe', 36, 'pending', null, 'job_common', 'comment on table os_cl
+      {"id":"b0e35c7a-ce34-4c81-8d58-218c2525e95b"}
+ok   select id, name, version, status, queue, table_name, command, error, started_on, completed_on from os_clock.bam
+      {"id":"b0e35c7a-ce34-4c81-8d58-218c2525e95b","name":"p10-bam-probe","version":36,"status":"pending","queue":null,"table_name":"job_common","command":"comment on table os_clock.warning is 'p10'","error":null,"started_on":null,"completed_on":null}
+ok   select pg_catalog.obj_description('os_clock.warning'::regclass, 'pg_class') as warning_comment
+      {"warning_comment":null}
+ok start() t+0s
+ok work(p10.tick) t+0s
+ok send(p10.tick) t+0s
+worker took bcd9fd6e-ecf8-4e35-8cdb-96359da1494a {"mark":"p10-installer-1795982979150"} t+0s
+ok send(p10.tick) to be failed t+0s
+worker took 128ba48c-184c-4495-a647-e59bb0a2143e {"mark":"p10-run-1795983278001-sent"} t+1s
+worker throws for 837f73a6-0834-4359-a400-84c1496d3697 t+2s
+ok supervise() pass t+3s
+worker took 4554f4cb-4ee7-4e53-90dd-b2894fd2a705 {"mark":"p10-installer-1795982979150"} t+35s
+ok stop() t+44s
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+RUN_RESULT errors=0 stopped_at=none installer_mark_completed=6 sent=completed fail=failed extra=none elapsed=t+44s
+[as os_owner (session postgres)]
+ok   select id, name, version, status, queue, table_name, command, error, started_on, completed_on from os_clock.bam
+      {"id":"b0e35c7a-ce34-4c81-8d58-218c2525e95b","name":"p10-bam-probe","version":36,"status":"pending","queue":null,"table_name":"job_common","command":"comment on table os_clock.warning is 'p10'","error":null,"started_on":null,"completed_on":null}
+ok   select pg_catalog.obj_description('os_clock.warning'::regclass, 'pg_class') as warning_comment
+      {"warning_comment":null}
+ok   select bam_on from os_clock.version
+      {"bam_on":null}
+ok   delete from os_clock.bam where name = 'p10-bam-probe' returning id
+      {"id":"b0e35c7a-ce34-4c81-8d58-218c2525e95b"}
+ok   select count(*) bam_rows from os_clock.bam
+      {"bam_rows":"0"}

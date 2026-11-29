@@ -1,0 +1,28 @@
+error: permission denied for function pg_try_advisory_lock
+    at /home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async ask (file:///home/dxb/DxB%20Global%20OS/foundation/chain/src/lock.ts:21:46)
+    at async granted (file:///home/dxb/DxB%20Global%20OS/foundation/chain/src/lock.ts:23:7)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/chain/src/lock.ts:49:11
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/chain/src/session.ts:72:14
+    at async answer (file:///home/dxb/DxB%20Global%20OS/foundation/chain/src/cli.ts:61:21)
+    at async printed (file:///home/dxb/DxB%20Global%20OS/foundation/chain/src/cli.ts:80:27)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/chain/src/cli.ts:85:28 {
+  length: 111,
+  severity: 'ERROR',
+  code: '42501',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'aclchk.c',
+  line: '2843',
+  routine: 'aclcheck_error'
+}

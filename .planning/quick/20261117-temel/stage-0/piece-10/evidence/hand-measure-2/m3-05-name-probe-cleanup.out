@@ -1,0 +1,8 @@
+[as os_owner (session postgres)]
+ok   delete from os_clock.job_common where name = '__pgboss__send-it' and data->>'name' = 'p10.q''marker' returning id
+      {"id":"6ec3f13a-3cde-4333-bf87-a88fa7b9d353"}
+ok   select os_clock.delete_queue('p10.q''marker')
+      {"delete_queue":""}
+ok   select name from os_clock.queue order by 1
+      {"name":"__pgboss__send-it"}
+      {"name":"p10.tick"}

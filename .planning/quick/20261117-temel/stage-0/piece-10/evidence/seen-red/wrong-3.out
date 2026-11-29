@@ -1,0 +1,137 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ clock/zz-wrong-3.test.ts > W3 wrong code > fresh 52187ms
+ ✓ clock/zz-wrong-3.test.ts > W3 wrong code > chain up, logins 452ms
+ ✓ clock/zz-wrong-3.test.ts > W3 wrong code > the wrong states 0ms
+ × clock/zz-wrong-3.test.ts > W3 wrong code > T1.1 the file is the library's: the bytes of db/schema/0006-clock.sql between the two marked lines equal the installed library's getConstructionPlans('os_clock') less exactly three things — the opening BEGIN;, the closing COMMIT;, the one CREATE SCHEMA IF NOT EXISTS os_clock statement — each found exactly once 6ms
+   → expected '\n    SET LOCAL lock_timeout = 30000;…' to be '\n    SET LOCAL lock_timeout = 30000;…' // Object.is equality
+ × clock/zz-wrong-3.test.ts > W3 wrong code > T1.1 the version is the library's: the installed library's schema version is 36, CLOCK_SCHEMA_VERSION is 36, and os_clock.version holds one row, 36 2ms
+   → expected 35 to be 36 // Object.is equality
+ × clock/zz-wrong-3.test.ts > W3 wrong code > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs; every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before 107ms
+   → expected [ 'os_engine pgboss' ] to deeply equal [ 'os_engine os_clock' ]
+ × clock/zz-wrong-3.test.ts > W3 wrong code > T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before 80ms
+   → expected 'started' to be 'pg-boss database requires migrations' // Object.is equality
+ × clock/zz-wrong-3.test.ts > W3 wrong code > T1.7 how it is opened: clockOptions(x) is exactly the five keys of §4.3 with their values — connectionString x, schema os_clock, migrate false, createSchema false, application_name os_clock — also when a second argument asks for more; clockOptions and openClock take one parameter; CLOCK_SCHEMA is os_clock; openClock(x) is the library's clock 1ms
+   → expected { …(4) } to strictly equal { …(5) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  clock/zz-wrong-3.test.ts > W3 wrong code > T1.1 the file is the library's: the bytes of db/schema/0006-clock.sql between the two marked lines equal the installed library's getConstructionPlans('os_clock') less exactly three things — the opening BEGIN;, the closing COMMIT;, the one CREATE SCHEMA IF NOT EXISTS os_clock statement — each found exactly once
+AssertionError: expected '\n    SET LOCAL lock_timeout = 30000;…' to be '\n    SET LOCAL lock_timeout = 30000;…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -25,11 +25,11 @@[39m
+[2m    ;[22m
+
+[2m      CREATE TABLE os_clock.queue ([22m
+[2m        name text NOT NULL,[22m
+[2m        policy text NOT NULL,[22m
+[32m-       retry_limit [7mbig[27mint NOT NULL,[39m
+[31m+       retry_limit int NOT NULL,[39m
+[2m        retry_delay int NOT NULL,[22m
+[2m        retry_backoff bool NOT NULL,[22m
+[2m        retry_delay_max int,[22m
+[2m        expire_seconds int NOT NULL,[22m
+[2m        retention_seconds int NOT NULL,[22m
+
+ ❯ clock/cases/the-file-is-the-librarys.ts:62:67
+     60|     expect({ begins: librarys.startsWith(`\n${THE_OPENING_BEGIN.part}`…
+     61|     const expected = [THE_OPENING_BEGIN, THE_SCHEMA_STATEMENT, THE_CLO…
+     62|     expect(betweenTheMarkedLines(readFileSync(THE_FILE, "utf8"))).toBe…
+       |                                                                   ^
+     63|   });
+     64| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  clock/zz-wrong-3.test.ts > W3 wrong code > T1.1 the version is the library's: the installed library's schema version is 36, CLOCK_SCHEMA_VERSION is 36, and os_clock.version holds one row, 36
+AssertionError: expected 35 to be 36 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 36[39m
+[31m+ 35[39m
+
+ ❯ clock/cases/the-file-is-the-librarys.ts:67:34
+     65|   aCase("T1.1 the version is the library's: the installed library's sc…
+     66|     expect(theLibrarysSchemaVersion()).toBe(THE_VERSION);
+     67|     expect(CLOCK_SCHEMA_VERSION).toBe(THE_VERSION);
+       |                                  ^
+     68|     expect(await asTheOwner((owner) => columnOf(owner, "select v.versi…
+     69|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  clock/zz-wrong-3.test.ts > W3 wrong code > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs; every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before
+AssertionError: expected [ 'os_engine pgboss' ] to deeply equal [ 'os_engine os_clock' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "os_engine os_clock",[39m
+[31m+   "os_engine pgboss",[39m
+[2m  ][22m
+
+ ❯ clock/cases/a-routine-fires-and-finishes.ts:40:96
+     38|           await clock.send(QUEUE, { mark: marks.failing }, { retryLimi…
+     39|           await clock.supervise();
+     40|           expect(await onTheInstance((installer) => columnOf(installer…
+       |                                                                                                ^
+     41|           const allThreeEnded = (jobs: readonly Job[]): boolean => {
+     42|             const { scheduled, sent, failing } = states(jobs);
+ ❯ whileItRuns clock/fixtures/the-clocks.ts:57:12
+ ❯ clock/cases/a-routine-fires-and-finishes.ts:35:9
+ ❯ leavingTheClockAsItStands clock/fixtures/the-catalogue.ts:64:16
+ ❯ clock/cases/a-routine-fires-and-finishes.ts:32:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  clock/zz-wrong-3.test.ts > W3 wrong code > T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before
+AssertionError: expected 'started' to be 'pg-boss database requires migrations' // Object.is equality
+
+Expected: [32m"pg-boss database requires migrations"[39m
+Received: [31m"started"[39m
+
+ ❯ clock/cases/another-version-is-refused.ts:45:61
+     43|         await theOwnerSaysTheVersionIs(37);
+     44|         expect(await howItStarts(theEnginesClock())).toBe(REQUIRES_MIG…
+     45|         expect(await howItStarts(theClockAskedToMigrate())).toBe(REQUI…
+       |                                                             ^
+     46|         expect(await theVersionRows()).toEqual(["37"]);
+     47|       } finally {
+ ❯ leavingTheClockAsItStands clock/fixtures/the-catalogue.ts:64:16
+ ❯ clock/cases/another-version-is-refused.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  clock/zz-wrong-3.test.ts > W3 wrong code > T1.7 how it is opened: clockOptions(x) is exactly the five keys of §4.3 with their values — connectionString x, schema os_clock, migrate false, createSchema false, application_name os_clock — also when a second argument asks for more; clockOptions and openClock take one parameter; CLOCK_SCHEMA is os_clock; openClock(x) is the library's clock
+AssertionError: expected { …(4) } to strictly equal { …(5) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "application_name": "os_clock",[39m
+[2m    "connectionString": "postgresql://nobody@127.0.0.1:1/nowhere",[22m
+[2m    "createSchema": false,[22m
+[2m    "migrate": false,[22m
+[2m    "schema": "os_clock",[22m
+[2m  }[22m
+
+ ❯ clock/cases/how-it-is-opened.ts:19:38
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  20:06:22
+   Duration  54.80s (transform 96ms, setup 0ms, collect 147ms, tests 54.55s, environment 0ms, prepare 30ms)
+
+exit 1 seconds 131

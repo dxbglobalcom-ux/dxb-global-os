@@ -1,0 +1,22 @@
+[as postgres (session postgres)]
+ok   select name, monitor_on is not null monitored, maintain_on is not null maintained from os_clock.queue order by 1
+      {"name":"__pgboss__send-it","monitored":true,"maintained":true}
+      {"name":"p10.tick","monitored":true,"maintained":true}
+== LOO os_owner:
+revoke execute on function pg_catalog.pg_advisory_xact_lock(bigint) from os_owner;
+REVOKE
+installer runs: SET LOCAL lock_timeout = 30000; SET LOCAL idle_in_transaction_session_timeout = 30000; SELECT pg_advisory_xact_lock( ('x' || encode(sha224((current_database() || '.pgboss.os_clockcreate-queue')::bytea
+PREINSTALL_REFUSED 42501 permission denied for function pg_advisory_xact_lock
+queues: [{"name":"__pgboss__send-it","policy":"standard","partition":false,"table_name":"job_common","notify":false},{"name":"p10.tick","policy":"standard","partition":false,"table_name":"job_common","notify":false}]
+FILE_FAILS 42P06 schema "os_clock" already exists
+where: SQL statement "-- The clock's own schema: pg-boss 12.25.1's objects, schema version 36, owned by os_owner. | -- Between the two marked lines stands the library's own construction text for this schema — made without its | -- CREATE SCHEMA line (the installer makes the schema; the owner may not) and without its BEGIN and COMMIT (the chain | -- holds the transaction). Not one byte of it is ours. A test holds it equal to what the installed library gives.
+grant execute on function pg_catalog.pg_advisory_xact_lock(bigint) to os_owner;
+GRANT
+== LOO postgres (chain lock):
+revoke execute on function pg_catalog.pg_try_advisory_lock(bigint) from postgres;
+REVOKE
+error: permission denied for function pg_try_advisory_lock
+  routine: 'aclcheck_error'
+grant execute on function pg_catalog.pg_try_advisory_lock(bigint) to postgres;
+GRANT
+CHAIN_GREEN applied=0 standing=7 functions=2 reference=0

@@ -1,0 +1,21 @@
+[as os_owner (session postgres)]
+ok   revoke update on table os_clock.version from os_engine
+ok   grant update (flow_on) on table os_clock.version to os_engine
+ok   select a.attname, pg_catalog.has_column_privilege('os_engine', 'os_clock.version'::regclass, a.attname, 'UPDATE') upd from pg_catalog.pg_attribute a where a.att
+      {"attname":"version","upd":false}
+      {"attname":"cron_on","upd":false}
+      {"attname":"bam_on","upd":false}
+      {"attname":"flow_on","upd":true}
+ok   select pg_catalog.has_table_privilege('os_engine', 'os_clock.version', 'UPDATE') table_level_update
+      {"table_level_update":false}
+ok start() t+0s
+ok work(p10.tick) t+0s
+ERROR event: 42501 permission denied for table version
+ok send(p10.tick) t+0s
+ok send(p10.tick) to be failed t+0s
+worker took 9bed9797-90d5-4e85-8138-1579a90cd055 {"mark":"p10-run-1795983084054-sent"} t+1s
+worker throws for 837a6043-ba6e-4b75-9f64-3b106aeabb55 t+2s
+ok supervise() pass t+3s
+ok stop() t+80s
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+RUN_RESULT errors=1 stopped_at=none installer_mark_completed=3 sent=completed fail=failed extra=none elapsed=t+80s

@@ -1,0 +1,21 @@
+[as os_owner (session postgres)]
+ok   revoke update on table os_clock.version from os_engine
+ok   grant update (cron_on, flow_on) on table os_clock.version to os_engine
+ok   select grantee, privilege_type, column_name from information_schema.column_privileges where table_schema='os_clock' and table_name='version' and grantee='os_eng
+      {"grantee":"os_engine","privilege_type":"SELECT","column_name":"bam_on"}
+      {"grantee":"os_engine","privilege_type":"SELECT","column_name":"cron_on"}
+      {"grantee":"os_engine","privilege_type":"SELECT","column_name":"flow_on"}
+      {"grantee":"os_engine","privilege_type":"SELECT","column_name":"version"}
+      {"grantee":"os_engine","privilege_type":"UPDATE","column_name":"cron_on"}
+      {"grantee":"os_engine","privilege_type":"UPDATE","column_name":"flow_on"}
+[as os_engine (session os_engine)]
+ERR  update os_clock.version set version = 35
+     => 42501 permission denied for table version
+ERR  update os_clock.version set bam_on = now()
+     => 42501 permission denied for table version
+ok   select version from os_clock.version
+      {"version":36}
+ok   update os_clock.version set cron_on = cron_on returning true
+      {"?column?":true}
+START_OK
+error events: []

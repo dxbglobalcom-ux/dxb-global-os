@@ -1,0 +1,7 @@
+[as postgres (session postgres)]
+ok   select proacl from pg_catalog.pg_proc where oid = 'pg_catalog.pg_advisory_xact_lock(bigint)'::regprocedure
+      {"proacl":"{supabase_admin=X/supabase_admin,os_engine=X/supabase_admin,os_owner=X/supabase_admin,=X/supabase_admin}"}
+  NOTICE WARNING 01007 no privileges were granted for "pg_advisory_xact_lock"
+ok   grant execute on function pg_catalog.pg_advisory_xact_lock(bigint) to os_reader
+ok   select proacl from pg_catalog.pg_proc where oid = 'pg_catalog.pg_advisory_xact_lock(bigint)'::regprocedure
+      {"proacl":"{supabase_admin=X/supabase_admin,os_engine=X/supabase_admin,os_owner=X/supabase_admin,=X/supabase_admin}"}

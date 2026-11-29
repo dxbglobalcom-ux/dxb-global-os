@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ upgrade/chain-at-bent.test.ts (18 tests) 364ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:45:08
+   Duration  672ms (transform 147ms, setup 0ms, collect 200ms, tests 364ms, environment 0ms, prepare 30ms)
+

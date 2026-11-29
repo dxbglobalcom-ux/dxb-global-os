@@ -1,0 +1,2 @@
+FILE_FAILS 42501 permission denied for function pg_advisory_xact_lock
+where: SQL statement "-- The clock's own schema: pg-boss 12.25.1's objects, schema version 36, owned by os_owner. | -- Between the two marked lines stands the library's own construction text for this schema — made without its | -- CREATE SCHEMA line (the installer makes the schema; the owner may not) and without its BEGIN and COMMIT (the chain | -- holds the transaction). Not one byte of it is ours. A test holds it equal to what the installed library gives.

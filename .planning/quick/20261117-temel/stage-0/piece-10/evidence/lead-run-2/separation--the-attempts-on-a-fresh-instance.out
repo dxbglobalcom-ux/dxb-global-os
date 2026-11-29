@@ -1,0 +1,18 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ separation/the-attempts-on-a-fresh-instance.test.ts (34 tests) 57352ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > fresh makes an instance: INSTANCE_UP, listed  50798ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  443ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time  339ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 one privilege at a time, each login: SELECT, INSERT, UPDATE, DELETE or TRUNCATE alone on the table allows its own form and no other — the update names one column and reads none, the insert asks nothing of the identity's sequence; on the sequence SELECT alone allows the read, USAGE alone nextval, UPDATE alone nextval and setval; everything given again: allowed  742ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.2 the sweep, each login: every relation, sequence and function outside, each operation — no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it  818ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the sweep can go red: SELECT on public.agents granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.3 and C.4 each name it; taken back: all three clean, the table's ACL as it was  676ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal  484ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > down → INSTANCE_DOWN  1508ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  21:47:11
+   Duration  57.63s (transform 118ms, setup 0ms, collect 168ms, tests 57.35s, environment 0ms, prepare 30ms)
+

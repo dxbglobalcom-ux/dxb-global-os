@@ -1,0 +1,180 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ clock/zz-wrong-2.test.ts > W2 wrong objects and rows > fresh 51040ms
+ ✓ clock/zz-wrong-2.test.ts > W2 wrong objects and rows > chain up, logins 437ms
+stdout | clock/zz-wrong-2.test.ts > W2 wrong objects and rows > the wrong states
+WRONG as owner: create table os_clock.queue_stats_20991231 partition of os_clock.queue_stats for values from ('2099-12-31 00:00:00+00') to ('2100-01-01 00:00:00+00')
+
+stdout | clock/zz-wrong-2.test.ts > W2 wrong objects and rows > the wrong states
+WRONG as owner: grant create on schema os_clock to postgres
+
+stdout | clock/zz-wrong-2.test.ts > W2 wrong objects and rows > the wrong states
+WRONG as installer: create function os_clock.p10_anothers() returns integer language sql as $f$ select 1 $f$
+
+stdout | clock/zz-wrong-2.test.ts > W2 wrong objects and rows > the wrong states
+WRONG as owner: insert into os_clock.version (version) values (35)
+
+ ✓ clock/zz-wrong-2.test.ts > W2 wrong objects and rows > the wrong states 34ms
+ ✓ clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.1 the file is the library's: the bytes of db/schema/0006-clock.sql between the two marked lines equal the installed library's getConstructionPlans('os_clock') less exactly three things — the opening BEGIN;, the closing COMMIT;, the one CREATE SCHEMA IF NOT EXISTS os_clock statement — each found exactly once 2ms
+ × clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.1 the version is the library's: the installed library's schema version is 36, CLOCK_SCHEMA_VERSION is 36, and os_clock.version holds one row, 36 11ms
+   → expected [ '36', '35' ] to deeply equal [ '36' ]
+ × clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.2 whose it is: the schema os_clock is os_owner's, and no relation, function or type of it has another owner 8ms
+   → expected [ …(3) ] to deeply equal [ 'functions: os_owner', …(2) ]
+ × clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.2 what stands in it: 8 tables, 2 partitioned tables, 19 indexes, 3 partitioned indexes and no relation of another kind; 5 functions, none SECURITY DEFINER; the enum job_state with its six labels in order, and no other type of its own; job has the one partition job_common, queue_stats has none; no relation's name carries a date 9ms
+   → expected { table: 9, index: 21, …(2) } to deeply equal { table: 8, …(3) }
+ × clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the seventeen of §2.4, none grantable 9ms
+   → expected [ …(18) ] to deeply equal [ …(17) ]
+ ✓ clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.3 nobody else holds anything: by has_*_privilege os_executor, os_intake, os_reader, PUBLIC, anon, authenticated and service_role hold nothing on the schema, a table, a column, a function or the type — and the same questions answer the seventeen, and no more, for os_engine 15ms
+ × clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs; every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before 10ms
+   → expected { table: 9, index: 21, …(2) } to deeply equal { table: 8, …(3) }
+ × clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before 8ms
+   → expected { table: 9, index: 21, …(2) } to deeply equal { table: 8, …(3) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.1 the version is the library's: the installed library's schema version is 36, CLOCK_SCHEMA_VERSION is 36, and os_clock.version holds one row, 36
+AssertionError: expected [ '36', '35' ] to deeply equal [ '36' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "36",[22m
+[31m+   "35",[39m
+[2m  ][22m
+
+ ❯ clock/cases/the-file-is-the-librarys.ts:68:108
+     66|     expect(theLibrarysSchemaVersion()).toBe(THE_VERSION);
+     67|     expect(CLOCK_SCHEMA_VERSION).toBe(THE_VERSION);
+     68|     expect(await asTheOwner((owner) => columnOf(owner, "select v.versi…
+       |                                                                                                            ^
+     69|   });
+     70| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.2 whose it is: the schema os_clock is os_owner's, and no relation, function or type of it has another owner
+AssertionError: expected [ …(3) ] to deeply equal [ 'functions: os_owner', …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "functions: os_owner",[39m
+[31m+   "functions: os_owner, postgres",[39m
+[2m    "relations: os_owner",[22m
+[2m    "types: os_owner",[22m
+[2m  ][22m
+
+ ❯ clock/cases/whose-it-is.ts:45:52
+     43|       expect(await valueOf(installer, `select pg_catalog.pg_get_userby…
+     44|       // A kind with no object would have no line: "no other owner" of…
+     45|       expect(await inOrder(installer, THE_OWNERS)).toEqual(["functions…
+       |                                                    ^
+     46|     });
+     47|   });
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ clock/cases/whose-it-is.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.2 what stands in it: 8 tables, 2 partitioned tables, 19 indexes, 3 partitioned indexes and no relation of another kind; 5 functions, none SECURITY DEFINER; the enum job_state with its six labels in order, and no other type of its own; job has the one partition job_common, queue_stats has none; no relation's name carries a date
+AssertionError: expected { table: 9, index: 21, …(2) } to deeply equal { table: 8, …(3) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "index": 19,[39m
+[31m+   "index": 21,[39m
+[2m    "partitioned index": 3,[22m
+[2m    "partitioned table": 2,[22m
+[32m-   "table": 8,[39m
+[31m+   "table": 9,[39m
+[2m  }[22m
+
+ ❯ clock/cases/whose-it-is.ts:51:31
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the seventeen of §2.4, none grantable
+AssertionError: expected [ …(18) ] to deeply equal [ …(17) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,6 +14,7 @@[39m
+[2m    "os_engine: UPDATE on table job",[22m
+[2m    "os_engine: UPDATE on table job_common",[22m
+[2m    "os_engine: UPDATE on table queue",[22m
+[2m    "os_engine: UPDATE on table version",[22m
+[2m    "os_engine: USAGE on schema os_clock",[22m
+[31m+   "postgres: CREATE on schema os_clock",[39m
+[2m  ][22m
+
+ ❯ clock/cases/the-logins-rights.ts:101:91
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs; every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before
+AssertionError: expected { table: 9, index: 21, …(2) } to deeply equal { table: 8, …(3) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "index": 19,[39m
+[31m+   "index": 21,[39m
+[2m    "partitioned index": 3,[22m
+[2m    "partitioned table": 2,[22m
+[32m-   "table": 8,[39m
+[31m+   "table": 9,[39m
+[2m  }[22m
+
+ ❯ leavingTheClockAsItStands clock/fixtures/the-catalogue.ts:63:36
+     61|   const before = await standingInTheClock();
+     62|   // "As it stood" of a schema that is not the contract's would say no…
+     63|   expect(byKind(before.relations)).toEqual(RELATIONS_BY_KIND);
+       |                                    ^
+     64|   const done = await work();
+     65|   expect(await standingInTheClock()).toEqual(before);
+ ❯ clock/cases/a-routine-fires-and-finishes.ts:32:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  clock/zz-wrong-2.test.ts > W2 wrong objects and rows > T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before
+AssertionError: expected { table: 9, index: 21, …(2) } to deeply equal { table: 8, …(3) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "index": 19,[39m
+[31m+   "index": 21,[39m
+[2m    "partitioned index": 3,[22m
+[2m    "partitioned table": 2,[22m
+[32m-   "table": 8,[39m
+[31m+   "table": 9,[39m
+[2m  }[22m
+
+ ❯ leavingTheClockAsItStands clock/fixtures/the-catalogue.ts:63:36
+     61|   const before = await standingInTheClock();
+     62|   // "As it stood" of a schema that is not the contract's would say no…
+     63|   expect(byKind(before.relations)).toEqual(RELATIONS_BY_KIND);
+       |                                    ^
+     64|   const done = await work();
+     65|   expect(await standingInTheClock()).toEqual(before);
+ ❯ clock/cases/another-version-is-refused.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  20:04:07
+   Duration  53.34s (transform 97ms, setup 0ms, collect 149ms, tests 53.08s, environment 0ms, prepare 31ms)
+
+exit 1 seconds 95

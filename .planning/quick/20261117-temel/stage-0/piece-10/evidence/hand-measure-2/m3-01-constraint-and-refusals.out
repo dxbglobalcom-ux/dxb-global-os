@@ -1,0 +1,23 @@
+[as os_owner (session postgres)]
+ok   alter table os_clock.queue add constraint queue_in_job_common check (not partition and table_name = 'job_common')
+ok   select conname, pg_catalog.pg_get_constraintdef(oid) from pg_catalog.pg_constraint where conrelid = 'os_clock.queue'::regclass and contype = 'c' order by 1
+      {"conname":"queue_check","pg_get_constraintdef":"CHECK ((dead_letter IS DISTINCT FROM name))"}
+      {"conname":"queue_in_job_common","pg_get_constraintdef":"CHECK (((NOT partition) AND (table_name = 'job_common'::text)))"}
+[as os_engine (session os_engine)]
+ERR  insert into os_clock.queue (name, policy, retry_limit, retry_delay, retry_backoff, expire_seconds, retention_seconds, deletion_seconds, partition, table_name) v
+     => 23514 new row for relation "queue" violates check constraint "queue_in_job_common"
+ERR  insert into os_clock.queue (name, policy, retry_limit, retry_delay, retry_backoff, expire_seconds, retention_seconds, deletion_seconds, partition, table_name) v
+     => 23514 new row for relation "queue" violates check constraint "queue_in_job_common"
+ERR  select os_clock.create_queue('p10.y', '{"partition":"yes"}'::jsonb)
+     => 23502 null value in column "policy" of relation "queue" violates not-null constraint
+ERR  select os_clock.create_queue('p10.y', '{"partition":"yes","policy":"standard"}'::jsonb)
+     => 23514 new row for relation "queue" violates check constraint "queue_in_job_common"
+ERR  select os_clock.create_queue('p10.y2', '{"partition":true,"policy":"standard"}'::jsonb)
+     => 23514 new row for relation "queue" violates check constraint "queue_in_job_common"
+ERR  update os_clock.queue set table_name = 'x' where name = 'p10.tick'
+     => 23514 new row for relation "queue" violates check constraint "queue_in_job_common"
+ERR  update os_clock.queue set partition = true where name = 'p10.tick'
+     => 23514 new row for relation "queue" violates check constraint "queue_in_job_common"
+ok   select name, partition, table_name from os_clock.queue order by 1
+      {"name":"__pgboss__send-it","partition":false,"table_name":"job_common"}
+      {"name":"p10.tick","partition":false,"table_name":"job_common"}

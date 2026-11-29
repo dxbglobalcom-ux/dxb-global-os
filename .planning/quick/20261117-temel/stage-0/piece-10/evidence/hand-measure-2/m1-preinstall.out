@@ -1,0 +1,5 @@
+installer runs: SET LOCAL lock_timeout = 30000; SET LOCAL idle_in_transaction_session_timeout = 30000; SELECT pg_advisory_xact_lock( ('x' || encode(sha224((current_database() || '.pgboss.os_clockcreate-queue')::bytea
+installer runs: SET LOCAL lock_timeout = 30000; SET LOCAL idle_in_transaction_session_timeout = 30000; SELECT pg_advisory_xact_lock( ('x' || encode(sha224((current_database() || '.pgboss.os_clockcreate-queue')::bytea
+SCHEDULE_MARK p10-installer-1795982979150
+PREINSTALL_OK
+queues: [{"name":"__pgboss__send-it","policy":"standard","partition":false,"table_name":"job_common","notify":false},{"name":"p10.tick","policy":"standard","partition":false,"table_name":"job_common","notify":false}]

@@ -1,0 +1,8 @@
+[as os_owner (session postgres)]
+ok   select os_clock.create_queue('p10.notify', '{"policy":"standard","notify":true}'::jsonb)
+      {"create_queue":""}
+ok   select name, notify from os_clock.queue where name = 'p10.notify'
+      {"name":"p10.notify","notify":true}
+send(p10.tick) ok
+send(p10.notify) REFUSED 42501 permission denied for function pg_notify
+error events: []

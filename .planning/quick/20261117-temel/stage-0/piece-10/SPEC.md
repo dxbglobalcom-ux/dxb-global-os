@@ -57,7 +57,7 @@ through the real chain.
    | On | The login holds |
    |---|---|
    | schema `os_clock` | USAGE |
-   | `version` | SELECT, UPDATE |
+   | `version` | SELECT, UPDATE — *corrected after the audit (§9.3): SELECT, and UPDATE of `cron_on`, `flow_on` only* |
    | `queue` | SELECT, INSERT, UPDATE |
    | `create_queue(text, jsonb)` | EXECUTE |
    | `schedule` | SELECT |
@@ -291,3 +291,148 @@ and `pgboss` compared whole before and after. Each case was seen red on a wrong 
 
 `LOCK_GREEN` for pieces 1–10 at the code's commit; the real upgrade green with the snapshot at 655 lines; the audit
 weighed and its A and B fixed; BUILD.md's paragraph carries the Done note and the adaptation of §3.5.
+
+## 9. The blind audit (2026-11-29, one pass, two auditors side by side) — weighed by the lead
+
+`audit/SOL.md` (GPT-6.2 Sol, high, to its end, not flagged) and `audit/fable-audit.md` (Fable 5.2, high, in its
+walled box; it had no library source, no `sql_read` and no history — it says so). Both found, each by its own road,
+that the login could change the version row and that a row it writes becomes SQL in a more privileged hand; Fable
+alone found that the piece had not done the trial BUILD.md names for it. Where §1–§8 above say "seventeen", read this
+section: the list is now eighteen ACL entries.
+
+### 9.1 What the lead missed, said plainly
+BUILD.md §6, the Done note of 7b: "For the pieces that use them (9 the broadcast, **10 the clock**, 11 the queue): on
+the company PUBLIC holds no EXECUTE on the 21 advisory-lock functions nor on `pg_notify()` … what a new login needs of
+these the chain grants it by name, and it is tried on this bench with PUBLIC's taken away first." The lead read the
+paragraph "10" and not the note above it; the first contract did not hold the trial. Fable's A3.
+
+### 9.2 Measured after the audit (`evidence/hand-measure-2/`, an Opus 5.5 hand at high; `evidence/measure-3/` the lead's)
+
+1. **The lock functions, PUBLIC's EXECUTE taken away by the superuser as on the company** (`m1-*`). The library
+   calls one of the 22: `pg_advisory_xact_lock(bigint)` — in the install text, at every `start()` (its own queue),
+   in supervision. The chain itself calls `pg_try_advisory_lock(bigint)` as the installer and falls before its first
+   file without it — older than this piece (piece 3's lock). **Only the superuser can give these**: the installer's
+   GRANT is refused (`42501`), or with PUBLIC's standing does nothing (`01007 no privileges were granted`). With the
+   three given by the superuser — (`postgres`, `pg_try_advisory_lock(bigint)`), (`os_owner`,
+   `pg_advisory_xact_lock(bigint)`), (`os_engine`, `pg_advisory_xact_lock(bigint)`) — the chain is green and the
+   clock runs, 0 errors; each taken away alone: the chain cannot start · `0006` falls (`CHAIN_RED file-failed
+   applied=5`, and after the grant the chain goes on: `applied=2 standing=7`) · `start()` is refused. `pg_notify` is
+   not needed: the library calls it only for a queue whose row says `notify`.
+2. **`version`** (`m2-*`): the running login writes `cron_on` and `flow_on` and nothing else (`bam_on` only with
+   migration on). With `update (cron_on, flow_on)`: 0 errors; either taken away: an error event, and without
+   `cron_on` the schedule never fires. `update os_clock.version set version = 35` → `42501`.
+3. **The CHECK on `queue`** (`m3-*`): with `check (not partition and table_name = 'job_common')` the run is green;
+   a direct INSERT with another table name, `create_queue(…, '{"policy":"standard","partition":"yes"}')`,
+   `set table_name`, `set partition = true` → `23514`, each accepted without it; the library's
+   `createQueue({partition: true})` is now refused by the CHECK (`23514`), no longer at the schema; the owner's
+   `delete_queue` of a standard queue still works. **`table_name` is not the only raw value**: a queue's `name`
+   goes between single quotes into the library's SQL at eleven places; the library's own rule
+   (`/^[\w.\-/]+$/`) guards it on the way in through its API, not on a row written directly — a queue named
+   `p10.q'marker` written by the login made `send()` fail with a syntax error at the splice (`m3-04`).
+4. **`bam` with migration off** (`m4-01`): a `pending` row the owner placed was not read and not applied in 44 s of
+   the login's clock; it stayed `pending`.
+5. **The corrected files through the real chain** (`measure-3/run.out`): `CHAIN_GREEN applied=7`, the snapshot 658
+   lines — against the 655 three lines gone (the table-level UPDATE on `version`, the two ledger lines) and six new
+   (the two constraints, the two column grants, the two ledger lines); the outside and separation texts byte-equal
+   still; the clock run under the corrected rights, `errors seen: 0`.
+
+### 9.3 Taken — the files (the lead's, corrected in place: they stand in no kept database)
+
+- `0006-clock.sql`, after the closing mark: `queue_in_job_common check (not partition and table_name =
+  'job_common')` and `queue_name_plain check (name ~ '^[A-Za-z0-9_./-]+$')` — the library's own rule for a name,
+  held by the database. The foundation's clock has no partitioned queue. (Sol A1, Fable A1.)
+- `0007-clock-engine.sql`: on `version`, SELECT and `update (cron_on, flow_on)` — never the version (Sol A2, Fable
+  A2). The login's entries are eighteen: the seventeen less the table-level UPDATE, plus the two column grants.
+- `foundation/clock/src/index.ts`: an address that carries `application_name` is refused — the driver lets the
+  address win over the option (Sol B2, Fable B6); and its comment says what it is: the one place of the options,
+  not a wall (Sol A3 — weighed as the record's fault, below).
+
+### 9.4 Taken — the tests (an Opus 5.5 hand, high; each new case seen red on the uncorrected files)
+
+T1.2 the two constraints, by the catalogue's own definition · T1.3 the eighteen, the two as column entries, and no
+default ACL of any role for `os_clock` (Sol A4, Fable 5) · T1.4 the supervision pass seen by what it writes
+(`monitor_on`, `maintain_on` of the queue's row; Sol A5) · T1.5 the login is refused: `set version`, `set bam_on`
+(`42501`); the four writes of §9.2.3 and a name outside the rule (`23514`); the library's partitioned queue now by
+the CHECK; after the login's own `grant … to anon`, `anon` holds nothing (Fable B3) · T1.7 an address with
+`application_name` is refused · **T1.9, a file of its own — as on the company**: the superuser takes PUBLIC's
+EXECUTE on the 22 away; `chain up` is refused at its own lock; with (`postgres`, `pg_try_advisory_lock`) it stops
+at `0006`, `CHAIN_RED file-failed applied=5`; with `os_owner`'s grant it goes on to green; `os_engine`'s `start()`
+is refused `42501`; with its grant the scheduled routine fires and finishes, 0 errors.
+
+### 9.5 Taken — the records
+
+- **§1.3, §4.3, §5 T1.7 said "no caller can open it another way". Wrong as a wall** (Sol A3: the instance's
+  configuration can be changed by code that holds it; Fable: `pg-boss` can be imported by any package). The module
+  is the one place of the options; what holds against a wrong caller is that the login owns nothing in `os_clock`
+  (§2.6, §2.7: with migration on it alters nothing). **For stage 1:** a dependency rule — only `foundation/clock`
+  imports `pg-boss` — is the engine's to keep.
+- **§3.5's bound** ("in `os_clock` and nowhere else") was false while a row could become SQL in the owner's hand;
+  with the two CHECKs the two values the library splices are closed. Named still: a job's data that the library's
+  cron relay reads back (`__pgboss__send-it`) is spliced with the rights of whoever runs the loop — the login
+  itself; and `delete_queue` trusts `table_name`, now always `job_common`.
+- **§3.1 and §6.2, the version's two guards said as they are** (Sol B1): T1.1 holds the bytes between the marks
+  and the schema version 36; a statement added outside the marks is held by the ledger hash in the snapshot, not by
+  T1.1; a library raised to a version that gives the same text and the same schema version is seen by the
+  workspace's lock file in every lock, not by T1.1.
+- **§6.2, the upgrade step's preconditions** (Fable A1, B1; Sol A1): it runs the library's migration text as the
+  owner — before it, every row of `queue` is read against the two CHECKs (they hold by construction; a library
+  that drops them in a migration is seen by the snapshot); it applies itself whatever the migration queues in
+  `bam`, because with migration off no running process does (§9.2.4); a version row already at the target makes
+  the library's migration text fall — the row is the chain's and the login can no longer write it.
+- **§2's citations corrected** (Sol B3, Fable B3, B4): §2.6 — `q4b-probes.out` holds 34 refusals, not 32, and
+  three `ALLOWED` lines: the lock on its own table (§6.1), `grant select … to anon` (a warning, nothing granted —
+  now a case), `create temp table` (PUBLIC's TEMPORARY on the bench's database; on the company PUBLIC has none;
+  older than this piece); §2.5 — in `run-2.out` the scheduled job's `completed` row is the one the script counts
+  under `older rows: 1`; the four `completed` rows are in `q4b-19-real.out`; §2.8 — the shared default label
+  `pgboss` is read at `db.js:12`, `q5` names both labels itself; §3.6 — of the 485 lines 170 are function bodies
+  (199 is the whole text's count); `measure-1/run.out`'s `engine rights: 0` is the query's blindness
+  (`information_schema` shows the installer no grant between two other roles), not a fact — the rights are in the
+  snapshot text and in T1.3; §5a — in T1.8 `pgboss` is compared by its queues, schedules, version, job counts by
+  name and state, and relations, not row by row.
+- **The red before the code** (Fable B2, Sol): `red-without-the-code.out` shows only the import failing, no case
+  run. What shows the cases red each for its own reason: the first test hand's four runs on wrong states and a
+  wrong module, kept after all (`evidence/seen-red/wrong-1…4.out`: a function owned by another role, a dated
+  partition, a definer function, extra grants to three roles, a module without the session's name, one that
+  honours a second argument, a clock opened on `pgboss`), and the corrections' run on the uncorrected files
+  (`evidence/red-on-the-old-files.out`: six cases red — no CHECK of ours, the table-level UPDATE in both
+  instruments, `set version` and `set bam_on` allowed, the five writes allowed, the partitioned queue refused at
+  the schema and not by the CHECK). Four of the corrections' cases could not be red there, the correction not
+  touching what they ask: the default ACL (its question is seen to say yes inside a rolled-back transaction), the
+  supervision's marks (null before, set after), `anon` after the login's grant, the address — a test of the module.
+
+### 9.5a The corrections' commits **[lead]**
+`52ef4617` the tests with locks 6, 7, 8 and 10 (the others written again and unchanged; lock 10 holds 29 cases,
+1–9 the same counts as before the piece) — after the lead's run of every affected directory with the corrected
+files present (`evidence/lead-run-2.log`: 23 files, `LEAD_RUN red=0`) · `671938d2` the two schema files and the
+module.
+
+### 9.6 Open conditions — named, not closed here
+
+1. **Stage 5, a set-up act of the company's superuser (comes back to PLAN.md §2 F and §2 A as BUILD.md asks).** The
+   chain cannot give the three lock functions; the sentence "the chain grants it by name" cannot be carried out
+   for `pg_catalog`. On the company the three grants of §9.2.1 are made by its superuser — the first before the
+   chain starts, the two for `os_owner` and `os_engine` after the chain's first file made the roles and before
+   `0006`: the chain stops there by itself and goes on after the grant (T1.9 holds this path). Whether the
+   company's `postgres` already holds `pg_try_advisory_lock` is not measured (no hand of this piece connects
+   there). Like the logins' passwords (PLAN.md §2 A, line 59), it is an install step outside the repository.
+2. **The chain's own lock** needs `pg_try_advisory_lock(bigint)` for the installer — older than this piece (piece
+   3), found here; same act.
+3. **A second version row** can be written by the owner alone; the library then reads whichever row comes first.
+   No login can make one; the snapshot does not read rows; T1.1 holds one row on a fresh build.
+4. **The login can still harm its own clock**: write any time into `cron_on` and `flow_on`, set `notify` on a
+   queue row (its sends are then refused at `pg_notify` on the company), lock its tables (§6.1). Its own clock
+   only.
+5. **T1.8 runs the old clock with its cron loop off**: "an old schedule does not fire in the new clock" is
+   measured once with both loops on (`q5-two-clocks.out`), not locked (Fable B5).
+
+### 9.7 Not taken, with reasons
+
+- **A wrapper that never hands out the library's instance** (Sol A3's correction): the engine of stage 1 is the
+  only caller and is ours; a wrapper would re-expose the library's whole surface method by method to no gain in
+  what a login may do. The record is corrected instead (§9.5).
+- **"Check at opening that exactly one version row stands"** (Sol A2, second half): only the owner can write a
+  second row; a check in the module would be a second guard against our own set-up authority. Named (§9.6.3).
+- **A regression that runs the library's maintenance as the owner** (Sol A1): nobody runs the clock as the owner;
+  the CHECKs close the values, and T1.5 holds the CHECKs.
+- No second audit round (the door's rule). The corrections' tests and the corrected files are unaudited; the
+  stage's audit (piece 14) reads them.

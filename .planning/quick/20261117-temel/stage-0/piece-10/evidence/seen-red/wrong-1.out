@@ -1,0 +1,150 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ clock/zz-wrong-1.test.ts > W1 wrong rights > fresh 51423ms
+ ✓ clock/zz-wrong-1.test.ts > W1 wrong rights > chain up, logins 445ms
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+PROBE select current_user::text, (select rolsuper from pg_catalog.pg_roles where rolname = current_user) as superuser => [{"current_user":"postgres","superuser":false}]
+
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+PROBE select m.roleid::regrole::text as member_of, m.inherit_option, m.set_option from pg_catalog.pg_auth_members m where m.member = 'postgres'::regrole order by 1 => [{"member_of":"anon","inherit_option":true,"set_option":true},{"member_of":"authenticated","inherit_option":true,"set_option":true},{"member_of":"authenticator","inherit_option":true,"set_option":true},{"member_of":"os_engine","inherit_option":false,"set_option":false},{"member_of":"os_executor","inherit_option":false,"set_option":false},{"member_of":"os_intake","inherit_option":false,"set_option":false},{"member_of":"os_owner","inherit_option":false,"set_option":true},{"member_of":"os_owner","inherit_option":false,"set_option":false},{"member_of":"os_reader","inherit_option":false,"set_option":false},{"member_of":"pg_create_subscription","inherit_option":true,"set_option":true},{"member_of":"pg_monitor","inherit_option":true,"set_option":true},{"member_of":"pg_read_all_data","inherit_option":true,"set_option":true},{"member_of":"pg_signal_backend","inherit_option":true,"set_option":true},{"member_of":"service_role","inherit_option":true,"set_option":true},{"member_of":"supabase_functions_admin","inherit_option":true,"set_option":true},{"member_of":"supabase_privileged_role","inherit_option":true,"set_option":true},{"member_of":"supabase_realtime_admin","inherit_option":true,"set_option":true}]
+
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+PROBE select t.typname::text, t.typacl is null as no_acl, pg_catalog.has_type_privilege('public', t.oid, 'usage') as public_usage, pg_catalog.has_type_privilege('anon', t.oid, 'usage') as anon_usage from pg_catalog.pg_type t where t.typnamespace = 'os_clock'::regnamespace and t.typname in ('queue', '_queue', 'job_state', '_job_state') order by 1 => [{"typname":"_job_state","no_acl":true,"public_usage":false,"anon_usage":false},{"typname":"_queue","no_acl":true,"public_usage":true,"anon_usage":true},{"typname":"job_state","no_acl":false,"public_usage":false,"anon_usage":false},{"typname":"queue","no_acl":true,"public_usage":true,"anon_usage":true}]
+
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+PROBE select pg_catalog.has_schema_privilege('postgres', 'os_clock', 'usage') as installer_usage, pg_catalog.has_table_privilege('postgres', 'os_clock.job', 'select') as installer_reads_job, pg_catalog.has_function_privilege('postgres', 'os_clock.delete_queue(text)', 'execute') as installer_executes => [{"installer_usage":true,"installer_reads_job":true,"installer_executes":false}]
+
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+WRONG as owner: grant select on os_clock.warning to os_engine
+
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+WRONG as owner: grant usage on schema os_clock to os_reader
+
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+WRONG as owner: grant update (cron) on os_clock.schedule to os_intake
+
+stdout | clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states
+WRONG as owner: alter function os_clock.delete_queue(text) security definer
+
+ ✓ clock/zz-wrong-1.test.ts > W1 wrong rights > the wrong states 56ms
+ ✓ clock/zz-wrong-1.test.ts > W1 wrong rights > T1.2 whose it is: the schema os_clock is os_owner's, and no relation, function or type of it has another owner 7ms
+ × clock/zz-wrong-1.test.ts > W1 wrong rights > T1.2 what stands in it: 8 tables, 2 partitioned tables, 19 indexes, 3 partitioned indexes and no relation of another kind; 5 functions, none SECURITY DEFINER; the enum job_state with its six labels in order, and no other type of its own; job has the one partition job_common, queue_stats has none; no relation's name carries a date 17ms
+   → expected [ 'delete_queue SECURITY DEFINER' ] to deeply equal []
+ × clock/zz-wrong-1.test.ts > W1 wrong rights > T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the seventeen of §2.4, none grantable 9ms
+   → expected [ …(20) ] to deeply equal [ …(17) ]
+ × clock/zz-wrong-1.test.ts > W1 wrong rights > T1.3 nobody else holds anything: by has_*_privilege os_executor, os_intake, os_reader, PUBLIC, anon, authenticated and service_role hold nothing on the schema, a table, a column, a function or the type — and the same questions answer the seventeen, and no more, for os_engine 9ms
+   → expected [ …(2) ] to deeply equal []
+ ✓ clock/zz-wrong-1.test.ts > W1 wrong rights > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs; every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before 6201ms
+ × clock/zz-wrong-1.test.ts > W1 wrong rights > T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; SELECT on pgboss.job — it holds no USAGE of pgboss; CREATE SCHEMA 14ms
+   → expected [ …(22) ] to deeply equal [ …(22) ]
+ ✓ clock/zz-wrong-1.test.ts > W1 wrong rights > T1.5 and through the library: os_engine's started clock is refused createQueue with partition: true — 42501 at the schema — and nothing is made in os_clock 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  clock/zz-wrong-1.test.ts > W1 wrong rights > T1.2 what stands in it: 8 tables, 2 partitioned tables, 19 indexes, 3 partitioned indexes and no relation of another kind; 5 functions, none SECURITY DEFINER; the enum job_state with its six labels in order, and no other type of its own; job has the one partition job_common, queue_stats has none; no relation's name carries a date
+AssertionError: expected [ 'delete_queue SECURITY DEFINER' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "delete_queue SECURITY DEFINER",[39m
+[31m+ ][39m
+
+ ❯ clock/cases/whose-it-is.ts:56:76
+     54|       const functions = await inOrder(installer, THE_FUNCTIONS_RIGHTS);
+     55|       expect(functions).toHaveLength(5);
+     56|       expect(functions.filter((said) => !said.endsWith(" as its caller…
+       |                                                                            ^
+     57|       expect(await inOrder(installer, THE_TYPES_OF_THEIR_OWN)).toEqual…
+     58|       expect(await columnOf(installer, THE_LABELS)).toEqual(["created"…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ clock/cases/whose-it-is.ts:53:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  clock/zz-wrong-1.test.ts > W1 wrong rights > T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the seventeen of §2.4, none grantable
+AssertionError: expected [ …(20) ] to deeply equal [ …(17) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -9,11 +9,14 @@[39m
+[2m    "os_engine: SELECT on table job_common",[22m
+[2m    "os_engine: SELECT on table job_dependency",[22m
+[2m    "os_engine: SELECT on table queue",[22m
+[2m    "os_engine: SELECT on table schedule",[22m
+[2m    "os_engine: SELECT on table version",[22m
+[31m+   "os_engine: SELECT on table warning",[39m
+[2m    "os_engine: UPDATE on table job",[22m
+[2m    "os_engine: UPDATE on table job_common",[22m
+[2m    "os_engine: UPDATE on table queue",[22m
+[2m    "os_engine: UPDATE on table version",[22m
+[2m    "os_engine: USAGE on schema os_clock",[22m
+[31m+   "os_intake: UPDATE on column schedule.cron",[39m
+[31m+   "os_reader: USAGE on schema os_clock",[39m
+[2m  ][22m
+
+ ❯ clock/cases/the-logins-rights.ts:101:91
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  clock/zz-wrong-1.test.ts > W1 wrong rights > T1.3 nobody else holds anything: by has_*_privilege os_executor, os_intake, os_reader, PUBLIC, anon, authenticated and service_role hold nothing on the schema, a table, a column, a function or the type — and the same questions answer the seventeen, and no more, for os_engine
+AssertionError: expected [ …(2) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "os_intake: UPDATE on a column of schedule",[39m
+[31m+   "os_reader: USAGE on schema os_clock",[39m
+[31m+ ][39m
+
+ ❯ clock/cases/the-logins-rights.ts:105:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  clock/zz-wrong-1.test.ts > W1 wrong rights > T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; SELECT on pgboss.job — it holds no USAGE of pgboss; CREATE SCHEMA
+AssertionError: expected [ …(22) ] to deeply equal [ …(22) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -10,11 +10,11 @@[39m
+[2m    "delete from os_clock.queue where false → 42501 permission denied for table queue",[22m
+[2m    "delete from os_clock.version where false → 42501 permission denied for table version",[22m
+[2m    "delete from os_clock.schedule where false → 42501 permission denied for table schedule",[22m
+[2m    "insert into os_clock.schedule select where false → 42501 permission denied for table schedule",[22m
+[2m    "update os_clock.schedule set cron = default where false → 42501 permission denied for table schedule",[22m
+[32m-   "select from os_clock.warning limit 0 → 42501 permission denied for table warning",[39m
+[31m+   "select from os_clock.warning limit 0 → allowed",[39m
+[2m    "select from os_clock.bam limit 0 → 42501 permission denied for table bam",[22m
+[2m    "select from os_clock.subscription limit 0 → 42501 permission denied for table subscription",[22m
+[2m    "select from os_clock.queue_stats limit 0 → 42501 permission denied for table queue_stats",[22m
+[2m    "select os_clock.delete_queue('p10.none') → 42501 permission denied for function delete_queue",[22m
+[2m    "select os_clock.job_table_run('select 1') → 42501 permission denied for function job_table_run",[22m
+
+ ❯ clock/cases/what-the-login-is-refused.ts:75:83
+     73|     await asTheEngine(async (engine) => {
+     74|       const answers = await answersTo(engine, REFUSED.map(([statement]…
+     75|       expect(REFUSED.map(([statement], nth) => `${statement} → ${answe…
+       |                                                                                   ^
+     76|       expect(await valueOf(engine, USAGE_OF_THE_TWO)).toBe("os_clock u…
+     77|     });
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ clock/cases/what-the-login-is-refused.ts:73:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+   Start at  20:02:10
+   Duration  60.05s (transform 96ms, setup 0ms, collect 145ms, tests 59.79s, environment 0ms, prepare 30ms)
+
+exit 1 seconds 61

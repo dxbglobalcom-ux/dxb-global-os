@@ -1,0 +1,14 @@
+select proacl from pg_catalog.pg_proc where oid = 'pg_catalog.pg_try_advisory_lock(bigint)'::regprocedure;
+              proacl               
+-----------------------------------
+ {supabase_admin=X/supabase_admin}
+(1 row)
+
+grant execute on function pg_catalog.pg_try_advisory_lock(bigint) to postgres;
+GRANT
+select proacl from pg_catalog.pg_proc where oid = 'pg_catalog.pg_try_advisory_lock(bigint)'::regprocedure;
+                           proacl                            
+-------------------------------------------------------------
+ {supabase_admin=X/supabase_admin,postgres=X/supabase_admin}
+(1 row)
+

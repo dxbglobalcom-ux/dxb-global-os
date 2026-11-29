@@ -1,0 +1,11 @@
+queue row with a quote in its name written by os_engine: ok
+send-it job row carrying that name written by os_engine: ok
+(a) send REFUSED 42601 syntax error at or near "' as name,
+      data,
+      COALESCE(priority, 0) as priority,
+      j.start_after,
+      "singletonKey",
+      CASE
+        WHEN "singletonSeconds" IS NOT NULL THEN '"
+(b) send-it rows carrying the name: [{"state":"completed","n":1}] ; jobs that reached the queue: 0
+error events: []

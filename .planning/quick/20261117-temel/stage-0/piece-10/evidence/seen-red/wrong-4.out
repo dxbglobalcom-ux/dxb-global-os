@@ -1,0 +1,51 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ clock/zz-wrong-4.test.ts > W4 the clocks cross > fresh 51358ms
+ ✓ clock/zz-wrong-4.test.ts > W4 the clocks cross > chain up, logins 443ms
+ ✓ clock/zz-wrong-4.test.ts > W4 the clocks cross > the wrong states 0ms
+ × clock/zz-wrong-4.test.ts > W4 the clocks cross > T1.8 two clocks, one database: the old clock (pgboss, the installer's connection, its cron loop off) and the new (os_engine, openClock) run with the same queue name; a job is sent into each with its own mark, a schedule row stands with the new mark in os_clock and one with the old mark in pgboss; each worker receives its own sent job; the new worker receives the new schedule's job and never a job with an old mark, the old worker never one with a new mark, and neither clock's table holds a job of the other's; what the case put into pgboss it takes out again 90650ms
+   → expected { new: [ …(2) ], old: [ …(2) ] } to deeply equal { new: [ …(2) ], …(1) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  clock/zz-wrong-4.test.ts > W4 the clocks cross > T1.8 two clocks, one database: the old clock (pgboss, the installer's connection, its cron loop off) and the new (os_engine, openClock) run with the same queue name; a job is sent into each with its own mark, a schedule row stands with the new mark in os_clock and one with the old mark in pgboss; each worker receives its own sent job; the new worker receives the new schedule's job and never a job with an old mark, the old worker never one with a new mark, and neither clock's table holds a job of the other's; what the case put into pgboss it takes out again
+AssertionError: expected { new: [ …(2) ], old: [ …(2) ] } to deeply equal { new: [ …(2) ], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "new": [[22m
+[32m-     "new-scheduled-430d9f84b281",[39m
+[32m-     "new-sent-7a378d8cb046",[39m
+[31m+     "old-scheduled-c780f4447df1",[39m
+[31m+     "old-sent-9e476aecdd35",[39m
+[2m    ],[22m
+[2m    "old": [[22m
+[32m-     "old-sent-9e476aecdd35",[39m
+[31m+     "new-sent-7a378d8cb046",[39m
+[31m+     "old-scheduled-c780f4447df1",[39m
+[2m    ],[22m
+[2m  }[22m
+
+ ❯ clock/cases/two-clocks-one-database.ts:73:72
+     71|             [...jobs.new.filter((job) => job.queue === QUEUE || job.qu…
+     72|           const jobs = await eventually(async () => ({ new: await jobs…
+     73|           expect({ new: once(received.new), old: once(received.old) })…
+       |                                                                        ^
+     74|           expect({ new: marksCarried(jobs.new), old: marksCarried(jobs…
+     75|         }),
+ ❯ whileItRuns clock/fixtures/the-clocks.ts:57:12
+ ❯ whileItRuns clock/fixtures/the-clocks.ts:57:12
+ ❯ clock/cases/two-clocks-one-database.ts:58:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  20:07:25
+   Duration  144.23s (transform 87ms, setup 0ms, collect 134ms, tests 143.99s, environment 0ms, prepare 31ms)
+
+exit 1 seconds 145

@@ -1,0 +1,9 @@
+[as os_owner (session postgres)]
+ok   select name, partition, table_name, (select count(*) from os_clock.job j where j.name = q.name) jobs from os_clock.queue q where name = 'p10.m3'
+      {"name":"p10.m3","partition":false,"table_name":"job_common","jobs":"1"}
+ok   select os_clock.delete_queue('p10.m3')
+      {"delete_queue":""}
+ok   select count(*) queue_rows from os_clock.queue where name = 'p10.m3'
+      {"queue_rows":"0"}
+ok   select count(*) job_rows from os_clock.job where name = 'p10.m3'
+      {"job_rows":"0"}
