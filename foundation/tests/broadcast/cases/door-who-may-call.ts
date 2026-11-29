@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Client } from "pg";
 import { expect } from "vitest";
 import { columnOf } from "../../chain/fixtures/looking.ts";
@@ -6,7 +7,7 @@ import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { THE_FOUR } from "../../roles/fixtures/catalogue.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { refusedAtTheSchema } from "../../separation/fixtures/attempts-forms.ts";
-import { BROADCAST, THE_BROADCAST, VIEW, aPrivateBroadcast, aRowInto, answersOnTheirOwn, asTheRole, expectNothingWritten, sending, writtenOn } from "../fixtures/the-door.ts";
+import { BROADCAST, THE_BROADCAST, VIEW, aPrivateBroadcast, aRightRow, answersOnTheirOwn, asTheRole, expectNothingWritten, sending, writtenOn } from "../fixtures/the-door.ts";
 
 // Piece 9's SPEC §5 T1.3, read through §9: the owner of os may call os.broadcast and nobody else may, and nobody else
 // reaches the view it writes through. A login's attempt is its own session over TCP — session_user is the login; the
@@ -18,9 +19,15 @@ const TOPIC = "os:t1-who-may-call";
 /** A send that would land if its caller were let in: the caller's name is in the payload. */
 const aSendBy = (caller: string): string => sending(BROADCAST, TOPIC, "look", `{"by":"${caller}"}`);
 
+/** A row the two send policies take — its payload carries its id — with its speaker's name beside the id. */
+function aRowBy(speaker: string): string {
+  const itsId = randomUUID();
+  return aRightRow(itsId, TOPIC, { payload: `'{"by":"${speaker}","id":"${itsId}"}'` });
+}
+
 /** The four statements on the view, each of which would do its work if its speaker were let in. */
 const onTheViewBy = (speaker: string): string[] => [
-  aRowInto(VIEW, `'${TOPIC}', 'broadcast', true, 'look', '{"by":"${speaker}"}'`),
+  aRowBy(speaker),
   `select pg_catalog.count(*) from ${VIEW}`,
   `update ${VIEW} set event = 'changed'`,
   `delete from ${VIEW}`,

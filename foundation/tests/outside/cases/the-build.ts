@@ -99,13 +99,13 @@ export function theBuild(step: Step, run: TheRun): void {
 
   beforeTheThirdFile(step, run);
 
-  step("B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its two doors made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=368; what the chain made is read, marked in", 4 * COMMAND_MS, async () => {
+  step("B.2 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its two doors made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=374; what the chain made is read, marked in", 4 * COMMAND_MS, async () => {
     expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=3 standing=5 functions=2 reference=0", 0);
     const printed = await printedBy(["outside", "--before", run.fresh]);
     expect(printed.stdout, printed.stderr.slice(-1_500)).toBe(textOf(EXPECTED_REAL));
     expect(printed.code).toBe(0);
     const said = await outsideSaid(run.fresh, EXPECTED_REAL);
-    expect(said.lines, shown(said)).toEqual(["OUTSIDE_EQUAL lines=368"]);
+    expect(said.lines, shown(said)).toEqual(["OUTSIDE_EQUAL lines=374"]);
     expect(said.code).toBe(0);
     const now = await inventoryPrinted();
     expect(now).toMatch(/^row in pg_namespace [0-9a-f]{64} schema os$/m);

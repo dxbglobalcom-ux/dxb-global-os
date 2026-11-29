@@ -96,6 +96,28 @@ export const WHAT_A_WRITER_GIVES = "topic, extension, private, event, payload";
 /** One row written into `relation` by its name — the view's, the table's or a partition's — as a statement. */
 export const aRowInto = (relation: string, values: string, columns = WHAT_A_WRITER_GIVES): string => `insert into ${relation} (${columns}) values (${values})`;
 
+/** The six columns the view carries, in the order a writer of a whole row names them. */
+const THE_VIEWS_COLUMNS = ["id", "topic", "extension", "private", "event", "payload"] as const;
+type Column = (typeof THE_VIEWS_COLUMNS)[number];
+
+/** In the place of a column's value: the column is not named, and the table's default stands. */
+export const LEFT_OUT = Symbol("left out");
+
+/** Where a row is not the right row: a column's value as a statement says it, or LEFT_OUT. */
+export type SaidOtherwise = { readonly [column in Column]?: string | typeof LEFT_OUT };
+
+/**
+ * One INSERT of the right row — the row os.broadcast writes, and the one row the two send policies take: an os: topic,
+ * private, a broadcast, the event `look`, a payload that is an object and carries the row's id (here the id alone) —
+ * but for the columns `but` names. A row meant to be refused is said so: it differs from the right row in what the
+ * case names and in nothing else, and a refusal has no other reason.
+ */
+export function aRightRow(id: string, topic: string, but: SaidOtherwise = {}, relation: string = VIEW): string {
+  const said: Record<Column, string | typeof LEFT_OUT> = { id: literal(id), topic: literal(topic), extension: "'broadcast'", private: "true", event: "'look'", payload: literal(`{"id":"${id}"}`), ...but };
+  const named = THE_VIEWS_COLUMNS.filter((column) => said[column] !== LEFT_OUT);
+  return aRowInto(relation, named.map((column) => String(said[column])).join(", "), named.join(", "));
+}
+
 /** The session set to `role`, seen to be so before anything is asked of it. */
 export async function become(installer: Client, role: string): Promise<void> {
   await installer.query(`set role ${role}`);
@@ -195,7 +217,7 @@ const A_UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
  * A private broadcast as SPEC §4.2 says a row is written — `private` true, `extension` broadcast, no binary payload, an
  * id and two times of the table's own — with the payload the case says it must hold.
  */
-export const aPrivateBroadcast = (topic: string, event: string, payload: unknown): unknown => ({
+export const aPrivateBroadcast = (topic: string, event: string, payload: unknown): Record<string, unknown> => ({
   id: expect.stringMatching(A_UUID),
   topic,
   event,
@@ -206,3 +228,6 @@ export const aPrivateBroadcast = (topic: string, event: string, payload: unknown
   inserted_at: expect.any(String),
   updated_at: expect.any(String),
 });
+
+/** A row said with `aRightRow` as the installer reads it once written: the id its writer gave, and the payload it gave — the id alone, where none is said. */
+export const aRightRowAsWritten = (id: string, topic: string, payload: unknown = { id }): unknown => ({ ...aPrivateBroadcast(topic, "look", payload), id });

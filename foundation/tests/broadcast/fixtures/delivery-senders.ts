@@ -3,12 +3,14 @@
 // door — a door of os as every door of os is made, called by os_engine on a session it logged in on itself — and the
 // platform's own realtime.send said by the installer: the old system's way, for the dxb: half and for a public row,
 // which os.broadcast never writes. A send answers what the server said of the statement. That is a fact of SQL, as a
-// count of rows is: neither is ever taken for delivery.
+// count of rows is: neither is ever taken for delivery. A third way writes no row and joins no channel: the realtime
+// service's own HTTP door, which answers a status — no more delivery than the others' answers.
 import { randomBytes } from "node:crypto";
 import { DatabaseError, type Client } from "pg";
-import { valueOf } from "../../chain/fixtures/looking.ts";
+import { columnOf, valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { ALLOWED } from "../../separation/fixtures/attempts-forms.ts";
+import { postedToTheApi, type Bearer } from "./the-clients.ts";
 
 /** How a subscriber joins a topic, and how a row is written: private as a surface joins, or public as anyone may join any name. */
 export type Channel = "private" | "public";
@@ -65,6 +67,25 @@ export const throughTheDoor = (engine: Client): Send => (message) => sent(messag
 /** realtime.send, said on the installer's session: a row of the kind asked for, on any topic. */
 export const byThePlatform = (installer: Client, as: Channel): Send => (message) =>
   sent(message, installer, "select realtime.send($3::jsonb, $2, $1, $4)", [as === "private"]);
+
+/** The realtime service's HTTP door for broadcasts, behind the instance's API: it takes a list of messages, and no channel is joined. */
+const BROADCAST_OVER_HTTP = "/realtime/v1/api/broadcast";
+
+/** The message said over HTTP under that bearer, as a private one: the HTTP status the service answered. */
+export function privatelyOverHttp(bearer: Bearer, message: Message): Promise<number> {
+  startsNow(message);
+  const { topic, event, payload } = message;
+  return postedToTheApi(BROADCAST_OVER_HTTP, bearer, { messages: [{ topic, event, payload, private: true }] });
+}
+
+/**
+ * The id of the one row of the topic that carries the message's mark, as the installer reads it. No such row, or
+ * more than one, is answered as that count — `0 rows` — which is no id and equals none.
+ */
+export async function rowIdOf(installer: Client, message: Message): Promise<string> {
+  const ids = await columnOf(installer, "select id::text from realtime.messages where topic = $1 and payload ->> 'mark' = $2", [message.topic, message.mark]);
+  return ids.length === 1 ? String(ids[0]) : `${ids.length} rows`;
+}
 
 /** How many rows realtime.messages holds on the topic, as the installer counts them. */
 export const rowsOn = async (installer: Client, topic: string): Promise<number> =>

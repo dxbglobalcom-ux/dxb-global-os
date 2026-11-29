@@ -42,6 +42,10 @@ type Routine = Held & { arguments: string[]; execute: boolean };
 // A view that is not security_invoker has a second half: its owner must hold the same privilege on every relation its
 // `_RETURN` rule rests on (pg_depend), membership counted as the server counts it. `owner_<operation>` names the first
 // of those, by name, the owner lacks it on — `<table|view> <name>`, as the server's refusal says it — or is NULL.
+// Its proven reach: it asks the owner's TABLE-level privilege, the same kind on every relation the `_RETURN` rule
+// rests on. Not modelled: a view owner who holds only a COLUMN privilege there, a view over a view of another owner, a
+// write an INSTEAD OF trigger or rule turns into other statements, a `security_invoker` view. Where the server and the
+// prediction differ for one of those, the sweep shows a disagreement — red — never a false agreement.
 const OWNER_LACKS = (privilege: string): string =>
   `min(case when not pg_catalog.has_table_privilege(c.relowner, b.oid, '${privilege}') then b.said end)`;
 const RELATIONS = `

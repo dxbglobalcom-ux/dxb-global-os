@@ -1,13 +1,15 @@
+import { randomUUID } from "node:crypto";
 import type { Client } from "pg";
 import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { refusedAtTheSchema, rolledBack } from "../../separation/fixtures/attempts-forms.ts";
+import { ALLOWED, refusedAtTheSchema, rolledBack } from "../../separation/fixtures/attempts-forms.ts";
 import {
+  LEFT_OUT,
   REFUSED_BY_ROW_SECURITY,
   VIEW,
-  aPrivateBroadcast,
-  aRowInto,
+  aRightRow,
+  aRightRowAsWritten,
   answerKeepingWhatItDid,
   answersOnTheirOwn,
   asTheRole,
@@ -21,29 +23,51 @@ import {
   writtenBetween,
   type Attempt,
   type Message,
+  type SaidOtherwise,
 } from "../fixtures/the-door.ts";
 
 // Piece 9's SPEC §5 T1.6, read through §9: the second saying of what may be written (§4.2) — the policies, tried
 // without os.broadcast. The writer is os_owner itself: the installer's session set to it, writing through the view, in
-// one transaction that is rolled back. Each refused row is an INSERT of its own and breaks one of the policies' rules
-// and no other; what a rule that failed let in would stay in the transaction, and the installer reads it there. By the
-// table's own name each statement is one of its own, in no transaction: what a wall that failed let through would stay.
+// one transaction that is rolled back. The policies hold a door that wrote without os.broadcast to the row os.broadcast
+// writes: each refused row is an INSERT of its own, with an id of its own, and differs from the row that is taken in
+// the one thing its name says — so no row is refused for a reason the case does not name. What a rule that failed let
+// in would stay in the transaction, and the installer reads it there. By the table's own name each statement is one of
+// its own, in no transaction: what a wall that failed let through would stay.
+
+/** The topic of the row that is taken, and of every refused row that is not refused for its topic. */
+const TOPIC = "os:x";
+
+/** One refused row: the right row with an id of its own, but for `the one thing` — which may say that id again. */
+const refused = (what: string, theOneThing: SaidOtherwise | ((itsId: string) => SaidOtherwise)): Attempt => {
+  const itsId = randomUUID();
+  return [what, aRightRow(itsId, TOPIC, typeof theOneThing === "function" ? theOneThing(itsId) : theOneThing), REFUSED_BY_ROW_SECURITY];
+};
 
 const OUTSIDE_THE_POLICIES: readonly Attempt[] = [
-  ["a dxb: topic", aRowInto(VIEW, "'dxb:x', 'broadcast', true, 'look', '{}'"), REFUSED_BY_ROW_SECURITY],
-  ["os: with nothing after it", aRowInto(VIEW, "'os:', 'broadcast', true, 'look', '{}'"), REFUSED_BY_ROW_SECURITY],
-  ["private false", aRowInto(VIEW, "'os:x', 'broadcast', false, 'look', '{}'"), REFUSED_BY_ROW_SECURITY],
-  ["private NULL", aRowInto(VIEW, "'os:x', 'broadcast', null, 'look', '{}'"), REFUSED_BY_ROW_SECURITY],
-  ["private left out", aRowInto(VIEW, "'os:x', 'broadcast', 'look', '{}'", "topic, extension, event, payload"), REFUSED_BY_ROW_SECURITY],
-  ["another extension", aRowInto(VIEW, "'os:x', 'presence', true, 'look', '{}'"), REFUSED_BY_ROW_SECURITY],
+  refused("a dxb: topic", { topic: "'dxb:x'" }),
+  refused("os: with nothing after it", { topic: "'os:'" }),
+  refused("private false", { private: "false" }),
+  refused("private NULL", { private: "null" }),
+  refused("private left out", { private: LEFT_OUT }),
+  refused("another extension", { extension: "'presence'" }),
+  refused("an empty event", { event: "''" }),
+  refused("event NULL", { event: "null" }),
+  refused("the payload a JSON string", { payload: `'"t1.6"'` }),
+  refused("the payload an array, the right object inside it", (itsId) => ({ payload: `'[{"id":"${itsId}"}]'` })),
+  refused("the payload JSON null", { payload: "'null'" }),
+  refused("the payload SQL NULL", { payload: "null" }),
+  refused("the payload's id another id", { payload: `'{"id":"${randomUUID()}"}'` }),
+  refused("the payload with no id", { payload: "'{}'" }),
+  refused("the row's id left to the table's default, while the payload names one", { id: LEFT_OUT }),
 ];
 
 /** Every topic an attempt above names: where a row of theirs would be found. */
-const THE_TOPICS_TRIED = ["dxb:x", "os:", "os:x"];
+const THE_TOPICS_TRIED = ["dxb:x", "os:", TOPIC];
 
-/** The one shape the policies let in: a private broadcast on os: and one character. */
-const INSIDE_THE_POLICIES = aRowInto(VIEW, `'os:x', 'broadcast', true, 'look', '{"mark":"t1.6"}'`);
-const AS_IT_IS_WRITTEN = aPrivateBroadcast("os:x", "look", { mark: "t1.6" });
+/** The one row the policies let in: a private broadcast on os: and one character, an event named, the payload an object that carries the row's id. */
+const ITS_ID = randomUUID();
+const INSIDE_THE_POLICIES = aRightRow(ITS_ID, TOPIC);
+const AS_IT_IS_WRITTEN = aRightRowAsWritten(ITS_ID, TOPIC);
 
 // The server's own reasons, word for word. The view is its owner's, and the owner holds INSERT alone on the table under
 // it: to read, change or remove through the view it is refused at that table. TRUNCATE knows no view at all.
@@ -55,14 +79,28 @@ const MORE_THAN_AN_INSERT: readonly Attempt[] = [
   ["UPDATE", `update ${VIEW} set event = 'changed'`, REFUSED_AT_THE_TABLE],
   ["DELETE", `delete from ${VIEW}`, REFUSED_AT_THE_TABLE],
   ["TRUNCATE", `truncate ${VIEW}`, A_VIEW_IS_NOT_TRUNCATED],
-  ["INSERT … RETURNING", `${aRowInto(VIEW, `'os:x', 'broadcast', true, 'look', '{"mark":"t1.6 returning"}'`)} returning id`, REFUSED_AT_THE_TABLE],
+  ["INSERT … RETURNING", `${aRightRow(randomUUID(), TOPIC)} returning id`, REFUSED_AT_THE_TABLE],
+];
+
+// The view's edges (the second audit): three forms of INSERT that say more than a row, each of the right row with an id
+// of its own. What the server answers is the platform's and PostgreSQL's own behaviour, written here as measured.
+const THE_EDGES_TOPIC = "os:t1-edges";
+const [RETURNED_A_CONSTANT, KEPT_ON_CONFLICT] = [randomUUID(), randomUUID()];
+const RETURNING_A_CONSTANT = `${aRightRow(RETURNED_A_CONSTANT, THE_EDGES_TOPIC)} returning 1`;
+
+// The table's key is (id, inserted_at) and the view carries no inserted_at: the id alone names no unique constraint.
+const NO_KEY_ON_THE_ID_ALONE = "42P10 there is no unique or exclusion constraint matching the ON CONFLICT specification";
+
+const ON_CONFLICT: readonly Attempt[] = [
+  ["ON CONFLICT DO NOTHING", `${aRightRow(KEPT_ON_CONFLICT, THE_EDGES_TOPIC)} on conflict do nothing`, ALLOWED],
+  ["ON CONFLICT (id) DO NOTHING", `${aRightRow(randomUUID(), THE_EDGES_TOPIC)} on conflict (id) do nothing`, NO_KEY_ON_THE_ID_ALONE],
 ];
 
 const THE_TABLE = "realtime.messages";
 
-/** Everything os_owner could say of the table by the table's own name. */
+/** Everything os_owner could say of the table by the table's own name; its row is the right row, refused for the name alone. */
 const BY_THE_TABLES_OWN_NAME = [
-  aRowInto(THE_TABLE, "'os:t1-by-its-name', 'broadcast', true, 'look', '{}'"),
+  aRightRow(randomUUID(), "os:t1-by-its-name", {}, THE_TABLE),
   `select pg_catalog.count(*) from ${THE_TABLE}`,
   `update ${THE_TABLE} set event = 'changed'`,
   `delete from ${THE_TABLE}`,
@@ -94,18 +132,32 @@ async function expectEachAnsweredAsWritten(owner: Client, attempts: readonly Att
 }
 
 export function doorThePoliciesWall(aCase: Step): void {
-  aCase("T1.6 behind os.broadcast the policies hold, as os_owner itself writing through the view: a dxb: topic, os: with nothing after it, private false, NULL and left out, and another extension are each 42501 by row security; a private broadcast on os:x is taken, and it is the one row written; nothing of it stays", LOOK_MS, async () => {
+  aCase("T1.6 behind os.broadcast the policies hold a writer through the view to the row os.broadcast writes, as os_owner itself: a private broadcast on os:x with an event and an object payload that carries the row's id is taken, and it is the one row written; each row that differs from it in one thing is 42501 by row security — a dxb: topic, os: with nothing after it; private false, NULL and left out; another extension; an empty event and event NULL; the payload a JSON string, an array, JSON null and SQL NULL; the payload's id another id, the payload with no id, and the row's id left to the table's default while the payload names one; nothing of it stays", LOOK_MS, async () => {
     const before = await theMessages();
     const inside = await asTheOwnerWithItsRow((owner) => expectEachAnsweredAsWritten(owner, OUTSIDE_THE_POLICIES));
     expect(writtenBetween(before, inside, ...THE_TOPICS_TRIED)).toEqual([AS_IT_IS_WRITTEN]);
     expect(writtenBetween(before, await theMessages(), ...THE_TOPICS_TRIED)).toEqual([]);
   });
 
+  aCase("T1.6 the view's edges, as os_owner — the platform's and PostgreSQL's own behaviour, pinned as measured: INSERT … RETURNING 1 is taken and answers the constant alone, which lets out that a row went in and nothing of any row; INSERT … ON CONFLICT DO NOTHING is taken and its row lands; INSERT … ON CONFLICT (id) DO NOTHING is 42P10 and writes nothing, which lets out that no unique constraint is on the id alone; the two rows taken are the two written, and nothing of them stays", LOOK_MS, async () => {
+    const before = await theMessages();
+    const inside = await asTheOwnerWithItsRow(async (owner) => {
+      const returned = await owner.query({ text: RETURNING_A_CONSTANT, rowMode: "array" });
+      expect([returned.fields.map((field) => field.name), returned.rows]).toEqual([["?column?"], [[1]]]);
+      await expectEachAnsweredAsWritten(owner, ON_CONFLICT);
+    });
+    const written = writtenBetween(before, inside, THE_EDGES_TOPIC);
+    // Two rows of one instant are read back in the order of their ids, which no one chose: both, and no third.
+    expect(written).toHaveLength(2);
+    expect(written).toEqual(expect.arrayContaining([aRightRowAsWritten(RETURNED_A_CONSTANT, THE_EDGES_TOPIC), aRightRowAsWritten(KEPT_ON_CONFLICT, THE_EDGES_TOPIC)]));
+    expect(writtenBetween(before, await theMessages(), THE_EDGES_TOPIC)).toEqual([]);
+  });
+
   aCase("T1.6 os_owner inserts and no more — it reads nothing, changes nothing, removes nothing: with a row of its own in the table, SELECT, UPDATE and DELETE on the view and an INSERT … RETURNING are each 42501 at the table under it, and TRUNCATE is 42809; its one row stands as written and every earlier row as it stood", LOOK_MS, async () => {
     const before = await theMessages();
     const inside = await asTheOwnerWithItsRow((owner) => expectEachAnsweredAsWritten(owner, MORE_THAN_AN_INSERT));
     // The installer, in the same transaction, sees what the owner could not: its row as written, and every earlier row as it stood.
-    expect(writtenBetween(before, inside, "os:x")).toEqual([AS_IT_IS_WRITTEN]);
+    expect(writtenBetween(before, inside, TOPIC)).toEqual([AS_IT_IS_WRITTEN]);
     expect(stillStanding(before, inside)).toEqual(before);
   });
 

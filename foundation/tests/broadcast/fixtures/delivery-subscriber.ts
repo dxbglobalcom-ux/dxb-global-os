@@ -2,9 +2,13 @@
 // given, with its time, and every broadcast it received — and a case asks it about marks only.
 //   Ready is not acknowledged (§3 fact 8): a subscriber is ready once it was acknowledged AND a mark sent after that
 //     has arrived. Marks go every 250 ms, for 10 s at most; one that is not ready by then fails with what it saw.
-//   Delivered is said of the mark, the event and the payload's content.
-//   Not delivered is never a bare silence: the case first sees the same message arrive at a ready control, and then
-//     the silent subscriber receives a message of its own — sent after it, so it was alive throughout.
+//   Delivered is said of the mark, the event and the whole payload: what was sent and the one key the row's id adds,
+//     or — a client's own broadcast, which is no row — what was sent and nothing more. A key more or less is red.
+//   Not delivered is never a bare silence: the case first sees the same message arrive at a ready control, then the
+//     silent subscriber receives a message of its own — sent after it, so it was alive throughout — and is WATCHED
+//     for half a second more before it is asked what it holds: a message that came late is held then. Through the
+//     watch an acknowledged subscriber was given no other status: one that left and came back was not watching. One
+//     that was refused may be refused again — the library asks again, and that is the same refusal — never acknowledged.
 //   A client's own broadcast (`channel.send`) is answered by the library, not by the service: its "ok" is never
 //     taken for delivery either — a witness joined the same channel receives it, or nobody is said to.
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -27,6 +31,12 @@ const A_MARK_EVERY_MS = 250;
 const READY_WITHIN_MS = 10_000;
 /** A message arrives within this of the start of its statement. Measured: under 10 ms every time, 1.7 ms at the fastest. */
 const DELIVERED_WITHIN_MS = 3_000;
+/**
+ * A subscriber that must not have received something is watched this long after its own closing message arrived,
+ * and only then asked. Measured: a delivery takes 2–6 ms on this bench, so a message that was on its way has half a
+ * second — eighty times the slowest — to arrive behind the closing one.
+ */
+const WATCHED_AFTER_CLOSING_MS = 500;
 
 export type Status = { status: string; reason: string | undefined; afterMs: number };
 export type Received = { event: string; payload: unknown; at: number };
@@ -48,17 +58,23 @@ export type Subscriber = {
 /** A mark is random hex: a message carries it when its payload, as JSON, holds that text — as a member or as the scalar itself. */
 const carries = (received: Received, mark: string): boolean => JSON.stringify(received.payload ?? null).includes(mark);
 
-/** The client subscribes to the topic, as the dashboard does (`{ config: { private } }`), and listens to every event of it. */
-export function subscribe(client: SupabaseClient, who: string, topic: string, as: Channel): Subscriber {
+/** What a client asks of its own broadcasts when it joins: with `self` the service is to send them back to it. */
+export type Echo = { self: boolean };
+
+/**
+ * The client subscribes to the topic, as the dashboard does (`{ config: { private } }`), and listens to every event
+ * of it; its own broadcasts are asked back only when `echo` says so.
+ */
+export function subscribe(client: SupabaseClient, who: string, topic: string, as: Channel, echo: Echo = { self: false }): Subscriber {
   const statuses = aWatch<Status>();
   const received = aWatch<Received>();
   const subscribedAt = performance.now();
   const channel = client
-    .channel(topic, { config: { private: as === "private" } })
+    .channel(topic, { config: { private: as === "private", broadcast: echo } })
     .on("broadcast", { event: "*" }, (message) => received.note({ event: message.event, payload: message.payload, at: performance.now() }));
   channel.subscribe((status, error) => statuses.note({ status, reason: error?.message, afterMs: Math.round(performance.now() - subscribedAt) }));
   return {
-    name: `${who} on the ${as} channel ${topic}`,
+    name: `${who} on the ${as} channel ${topic}${echo.self ? ", joined with self: true" : ""}`,
     topic,
     statuses: statuses.seen,
     received: received.seen,
@@ -102,28 +118,73 @@ export async function ready(subscriber: Subscriber, send: Send): Promise<string[
   return expect.fail(`${subscriber.name} was acknowledged and not ready within ${READY_WITHIN_MS} ms: ${marks.length} marks sent, none arrived; it saw ${saw(subscriber)}`);
 }
 
-/** The message arrived at the subscriber: by its mark, within the bound — and with its event and the payload's content. */
-export async function expectDelivered(subscriber: Subscriber, message: Message): Promise<void> {
+/** The message arrived at the subscriber: by its mark, within the bound — under its event, and with exactly this payload. */
+async function expectArrived(subscriber: Subscriber, message: Message, payload: unknown): Promise<void> {
   const arrived = await subscriber.arrival([message.mark], DELIVERED_WITHIN_MS);
   const held = `it saw ${saw(subscriber)} and holds ${subscriber.received.length} messages`;
   expect(arrived, `${subscriber.name} did not receive "${message.event}" ${message.mark} within ${DELIVERED_WITHIN_MS} ms: ${held}`).toBeDefined();
-  expect({ event: arrived?.event, payload: arrived?.payload }, subscriber.name).toMatchObject({ event: message.event, payload: message.payload });
+  expect({ event: arrived?.event, payload: arrived?.payload }, subscriber.name).toEqual({ event: message.event, payload });
   theTimes.deliveries += 1;
   theTimes.slowestDeliveryMs = Math.max(theTimes.slowestDeliveryMs, (arrived?.at ?? 0) - (whenSent(message) ?? 0));
 }
 
+const A_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/**
+ * A message that a statement wrote — the door's, or realtime.send's — arrived at the subscriber, whole: its payload
+ * is what was sent and one key more, `id`, which both ways add (§3 fact 6). That id is the row's where the case read
+ * the row and gives it (`rowId`), and of a uuid's form otherwise.
+ */
+export const expectDelivered = (subscriber: Subscriber, message: Message, rowId?: string): Promise<void> =>
+  expectArrived(subscriber, message, { ...(message.payload as object), id: rowId ?? expect.stringMatching(A_UUID) });
+
+/** How many of the messages the subscriber holds carry the mark. */
+export const timesReceived = (subscriber: Subscriber, mark: string): number => subscriber.received.filter((message) => carries(message, mark)).length;
+
+/** What the library reports of a join that was refused, the first time and each time it asks again. */
+const OF_A_REFUSED_JOIN = ["CHANNEL_ERROR", "TIMED_OUT", "CLOSED"];
+
+/**
+ * The one way "did not receive" is said, of any subscriber, once what closes its case has arrived — its own closing
+ * message, or for one that was refused the control's: it is watched for the window, and then holds nothing that
+ * carries any of `marks`. Of its statuses during the watch, what is meant for its kind: one that was acknowledged
+ * was given none; one that never was may have been refused again — for the reason it was refused before — and was
+ * given nothing else, an acknowledgement least of all. The wait is FOR what must not come — it ends at once when
+ * one of the marks is held.
+ */
+export async function expectWatchedWithout(subscriber: Subscriber, marks: readonly string[]): Promise<void> {
+  const before = [...subscriber.statuses];
+  const sawBefore = saw(subscriber);
+  await subscriber.arrival(marks, WATCHED_AFTER_CLOSING_MS);
+  if (before.some(({ status }) => status === "SUBSCRIBED")) {
+    expect(saw(subscriber), `${subscriber.name} was given a status while it was watched`).toBe(sawBefore);
+  } else {
+    const refusedFor = before.find(({ status }) => status === "CHANNEL_ERROR")?.reason;
+    const noSuchRefusal = subscriber.statuses
+      .slice(before.length)
+      .filter(({ status, reason }) => !OF_A_REFUSED_JOIN.includes(status) || (status === "CHANNEL_ERROR" && reason !== refusedFor));
+    expect(noSuchRefusal, `${subscriber.name}, never acknowledged, was given more than the same refusal while it was watched`).toEqual([]);
+  }
+  const mustNotHold = subscriber.received.filter((message) => marks.some((mark) => carries(message, mark)));
+  expect(mustNotHold, `${subscriber.name} received what was not for it`).toEqual([]);
+}
+
 /**
  * The silent half of "not delivered", asked once the control has received what this subscriber must not: a message
- * of its own by `itsOwn` — a way that does reach it — arrives, so it was alive throughout; and nothing it holds
- * carries any of `marks`.
+ * of its own by `itsOwn` — a way that does reach it — arrives, so it was alive; it is then watched, and holds
+ * nothing that carries any of `marks`; and from its subscription to the watch's end it was acknowledged once and
+ * given no other status.
  */
 export async function expectAliveAndWithout(subscriber: Subscriber, itsOwn: Send, marks: readonly string[]): Promise<void> {
   const own = aMessage(subscriber.topic, "own");
   expect(await itsOwn(own), `${subscriber.name}: a message of its own was not sent`).toBe(ALLOWED);
   await expectDelivered(subscriber, own);
-  const mustNotHold = subscriber.received.filter((message) => marks.some((mark) => carries(message, mark)));
-  expect(mustNotHold, `${subscriber.name} received what was not for it`).toEqual([]);
+  await expectWatchedWithout(subscriber, marks);
+  expect(subscriber.statuses.map(({ status }) => status), `${subscriber.name} saw ${saw(subscriber)}`).toEqual(["SUBSCRIBED"]);
 }
+
+/** A client's own broadcast arrived at the subscriber, whole: it is no row, so its payload is what was said and nothing more. */
+export const expectSaidArrived = (subscriber: Subscriber, said: Message): Promise<void> => expectArrived(subscriber, said, said.payload);
 
 /**
  * A client's own broadcast that IS delivered, where it may be: `sender` says a message on its public channel, the
@@ -133,6 +194,6 @@ export async function expectAliveAndWithout(subscriber: Subscriber, itsOwn: Send
 export async function saidAndWitnessed(sender: Subscriber, witness: Subscriber, content: Record<string, unknown>): Promise<string> {
   const said = aMessage(sender.topic, "said", content);
   expect(await sender.says(said), `${sender.name}: its own broadcast was not answered "ok"`).toBe("ok");
-  await expectDelivered(witness, said);
+  await expectSaidArrived(witness, said);
   return said.mark;
 }

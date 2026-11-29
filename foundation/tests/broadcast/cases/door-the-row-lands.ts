@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { DOOR, aPrivateBroadcast, sending, sendingByThePlatform, writtenOn, type Message } from "../fixtures/the-door.ts";
+import { DOOR, aPrivateBroadcast, sending, sendingByThePlatform, theMessages, writtenBetween, writtenOn, type Message } from "../fixtures/the-door.ts";
 
 // Piece 9's SPEC §5 T1.4, read through §9: what a send leaves. The call is os_engine's own, on its session over TCP,
 // through the trial door; the row is read by the installer. The platform's row beside it is realtime.send's, called by
@@ -50,6 +50,14 @@ export function doorTheRowLands(aCase: Step): void {
     const written = await sentByTheEngine("os:t1-own-id", "look", `{"id":"${GIVEN_BY_THE_CALLER}","mark":"t1.4 own id"}`);
     expect(written).toEqual([aPrivateBroadcast("os:t1-own-id", "look", { id: written[0]?.id, mark: "t1.4 own id" })]);
     expect(written[0]?.id).not.toBe(GIVEN_BY_THE_CALLER);
+  });
+
+  aCase("T1.4 nothing of the payload reaches a column: a payload whose own keys say private false, extension presence, topic dxb:x and event other lands as data — the row is on the topic and of the event the arguments gave, private true, extension broadcast — and no row came on dxb:x", LOOK_MS, async () => {
+    const [topic, theTopicThePayloadSays] = ["os:t1-payload-keys", "dxb:x"];
+    const before = await theMessages();
+    await asItself("os_engine", (engine) => engine.query(sending(DOOR, topic, "look", `{"private":false,"extension":"presence","topic":"${theTopicThePayloadSays}","event":"other"}`)));
+    const written = writtenBetween(before, await theMessages(), topic, theTopicThePayloadSays);
+    expect(written).toEqual([aPrivateBroadcast(topic, "look", { private: false, extension: "presence", topic: theTopicThePayloadSays, event: "other", id: written[0]?.id })]);
   });
 
   aCase("T1.4 two looks cannot be made one: two calls that give the same id land as two rows with two different ids, each payload carrying its own row's", LOOK_MS, async () => {

@@ -30,6 +30,8 @@ const BY_ITS_EVENT: readonly Attempt[] = [
 const BY_ITS_PAYLOAD: readonly Attempt[] = [
   ["an array", sending(DOOR, A_TOPIC_OF_OS, "look", '["t1.5"]'), NOT_AN_OBJECT],
   ["a scalar", sending(DOOR, A_TOPIC_OF_OS, "look", '"t1.5"'), NOT_AN_OBJECT],
+  // JSON's own null is a payload, and no object; SQL's NULL below is no payload at all.
+  ["JSON null", sending(DOOR, A_TOPIC_OF_OS, "look", "null"), NOT_AN_OBJECT],
   ["no payload", sending(DOOR, A_TOPIC_OF_OS, "look", null), NOT_AN_OBJECT],
 ];
 
@@ -50,7 +52,7 @@ export function doorRefusals(aCase: Step): void {
     await expectRefusedAsWritten(BY_ITS_EVENT, A_TOPIC_OF_OS);
   });
 
-  aCase("T1.5 os.broadcast refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and no row written", LOOK_MS, async () => {
+  aCase("T1.5 os.broadcast refuses a payload that is not an object: an array, a scalar, JSON null and no payload — each 22023, and no row written", LOOK_MS, async () => {
     await expectRefusedAsWritten(BY_ITS_PAYLOAD, A_TOPIC_OF_OS);
   });
 

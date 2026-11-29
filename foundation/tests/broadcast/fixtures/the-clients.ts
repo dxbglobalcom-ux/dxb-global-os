@@ -2,7 +2,9 @@
 // will use it. The instance's address and its two keys are read at run time from the bench's own stack (`supabase
 // status` of foundation/bench, by the binary the bench package installs) and are kept in this process's memory only:
 // never printed, never written, never part of an error's text. The one test user is made in the instance's own auth,
-// with a password drawn for this run. Every client made here is closed here — its channels removed, its socket shut.
+// with a password drawn for this run. Every client made here is closed here — its channels removed, its socket shut —
+// and stays in the register of open clients until that removal was answered "ok": a closing that failed is said, and
+// the module's last clean-up finds the client again. A request over HTTP is Node's own fetch, and answers its status.
 import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { join } from "node:path";
@@ -15,6 +17,8 @@ const SUPABASE = join(BENCH_DIRECTORY, "node_modules/.bin/supabase");
 
 /** `supabase status` reads Docker and answers; it was not timed — the bound is room for a busy machine. */
 const STATUS_MS = 30_000;
+/** A POST to the instance's API is answered within this; it was not timed — the bound is room for a busy machine. */
+const POST_MS = 10_000;
 
 // A client keeps no session anywhere and refreshes none: what it is ends with it.
 const NOTHING_KEPT = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
@@ -75,40 +79,114 @@ function anonymous(): SupabaseClient {
   return client;
 }
 
-/** A client of the test user's: signed in with the password, its session's token given to its realtime connection. */
-async function signedIn(): Promise<SupabaseClient> {
+/** The test user signs in on the client with the password: the access token of the session it was answered. */
+async function theUsersToken(client: SupabaseClient): Promise<string> {
   if (user === undefined) throw new Error("no test user was made: the set-up makes one before any client signs in");
-  const client = anonymous();
   const { data, error } = await client.auth.signInWithPassword(user);
   if (error !== null || data.session === null) throw new Error(`the test user could not sign in: ${error?.message ?? "no session came"}`);
-  await client.realtime.setAuth(data.session.access_token);
+  return data.session.access_token;
+}
+
+/** A client of the test user's: signed in with the password, its session's token given to its realtime connection. */
+async function signedIn(): Promise<SupabaseClient> {
+  const client = anonymous();
+  await client.realtime.setAuth(await theUsersToken(client));
   return client;
 }
 
-/** Every channel of the client removed and its socket shut; the client is no longer open. */
+export type SelfSignedUp = {
+  client: SupabaseClient;
+  /** What the instance's auth answered the sign-up: "a session", "no session", or `refused: <its reason>`. */
+  answered: string;
+};
+
+/**
+ * A client that holds the anon key alone and signs itself up — an address and a password it drew itself, asked of
+ * nobody. Answered a session, it gives that session's token to its realtime connection, as a signed-in client does.
+ */
+async function selfSignedUp(): Promise<SelfSignedUp> {
+  const client = anonymous();
+  const drawn = { email: `self-signed-up-${randomBytes(4).toString("hex")}@example.test`, password: randomBytes(18).toString("base64url") };
+  const { data, error } = await client.auth.signUp(drawn);
+  if (error !== null) return { client, answered: `refused: ${error.message}` };
+  if (data.session === null) return { client, answered: "no session" };
+  await client.realtime.setAuth(data.session.access_token);
+  return { client, answered: "a session" };
+}
+
+/** Whose word a request to the instance's API carries as its bearer. Beside it every request gives the anon key as `apikey`, as a page does. */
+export type Bearer = "the test user's access token" | "the anon key" | "the service key";
+
+async function theBearer(whose: Bearer): Promise<string> {
+  const { url, anonKey, serviceKey } = theInstance();
+  if (whose === "the anon key") return anonKey;
+  if (whose === "the service key") return serviceKey;
+  return theUsersToken(createClient(url, anonKey, NOTHING_KEPT));
+}
+
+/**
+ * One POST of JSON to a path of the instance's API under that bearer: the HTTP status it was answered. Its headers
+ * hold a key and a token: no error here carries anything of the request but its path.
+ */
+export async function postedToTheApi(path: string, bearer: Bearer, body: unknown): Promise<number> {
+  const { url, anonKey } = theInstance();
+  const headers = { "content-type": "application/json", apikey: anonKey, authorization: `Bearer ${await theBearer(bearer)}` };
+  const request = { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(POST_MS) };
+  const answer = await fetch(`${url}${path}`, request).catch(() => undefined);
+  if (answer === undefined) throw new Error(`the instance's API gave no answer within ${POST_MS} ms to a POST of ${path}`);
+  await answer.body?.cancel();
+  return answer.status;
+}
+
+/**
+ * Every channel of the client removed and its socket shut. The client is no longer open once every removal was
+ * answered "ok"; one that was not is an error, and the client stays in the register for the last clean-up to find.
+ */
 async function close(client: SupabaseClient): Promise<void> {
+  const answers = await client.removeAllChannels();
+  const failed = answers.filter((answer) => answer !== "ok");
+  if (failed.length > 0) throw new Error(`a client's channels were not removed: ${answers.length} asked, answered ${failed.join(", ")}`);
   open.delete(client);
-  await client.removeAllChannels();
+}
+
+/** Every one of the clients closed, each asked whatever the others answered; the closings that failed are one error, with each reason. */
+async function closeAll(clients: Iterable<SupabaseClient>): Promise<void> {
+  const closings = await Promise.allSettled([...clients].map(close));
+  const reasons = closings.flatMap((closing) => (closing.status === "rejected" ? [String(closing.reason instanceof Error ? closing.reason.message : closing.reason)] : []));
+  if (reasons.length > 0) throw new Error(reasons.join("; "));
 }
 
 /** Every client still open is closed: what the module asks at its end, whatever its cases did. */
-export const everyClientIsClosed = async (): Promise<void> => void (await Promise.all([...open].map(close)));
+export const everyClientIsClosed = (): Promise<void> => closeAll(open);
 
 /** How many clients are open now. */
 export const clientsOpen = (): number => open.size;
 
-export type Clients = { signedIn(): Promise<SupabaseClient>; anonymous(): SupabaseClient };
+export type Clients = { signedIn(): Promise<SupabaseClient>; anonymous(): SupabaseClient; selfSignedUp(): Promise<SelfSignedUp> };
 
-/** `work` with clients of its own: each one it makes is closed however the work ends. */
+/**
+ * `work` with clients of its own: each one it makes is closed however the work ends. A closing that failed fails the
+ * work that had not failed; beside a failure of the work's own it is left to the last clean-up, which finds the client.
+ */
 export async function withClients<T>(work: (clients: Clients) => Promise<T>): Promise<T> {
   const mine: SupabaseClient[] = [];
   const kept = (client: SupabaseClient): SupabaseClient => {
     mine.push(client);
     return client;
   };
+  const keptAfterSigningUp = async (): Promise<SelfSignedUp> => {
+    const signedUp = await selfSignedUp();
+    kept(signedUp.client);
+    return signedUp;
+  };
+  let theWorkFailed = false;
   try {
-    return await work({ signedIn: async () => kept(await signedIn()), anonymous: () => kept(anonymous()) });
+    return await work({ signedIn: async () => kept(await signedIn()), anonymous: () => kept(anonymous()), selfSignedUp: keptAfterSigningUp });
+  } catch (failure) {
+    theWorkFailed = true;
+    throw failure;
   } finally {
-    await Promise.all(mine.map(close));
+    const closed = closeAll(mine);
+    await (theWorkFailed ? closed.catch(() => undefined) : closed);
   }
 }

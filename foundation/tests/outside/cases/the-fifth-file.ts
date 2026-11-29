@@ -13,17 +13,23 @@ import { COMMAND_MS } from "../fixtures/the-outside.ts";
 // ACL: a pg_depend line is accepted by the case of the policy it belongs to. The view os.realtime_messages stands in
 // os: it and its rule's rows of pg_depend are marked in, and no line of the text.
 
-/** The fifteen lines the fifth file adds to the real chain's outside text: each policy's row, the rows it depends by, and the ACL item. */
+/** The twenty-one lines the fifth file adds to the real chain's outside text: each policy's row, the rows it depends by, and the ACL item. */
 export const THE_FIFTH_FILES_LINES = [
   "added acl pg_class table realtime.messages has os_owner=a/supabase_realtime_admin",
   "added row pg_depend policy os_broadcast_read on realtime.messages -> function realtime.topic() n",
   "added row pg_depend policy os_broadcast_read on realtime.messages -> table column realtime.messages.extension n",
   "added row pg_depend policy os_broadcast_read on realtime.messages -> table realtime.messages a",
+  "added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.event n",
   "added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.extension n",
+  "added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.id n",
+  "added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.payload n",
   "added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n",
   "added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n",
   "added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a",
+  "added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.event n",
   "added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.extension n",
+  "added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.id n",
+  "added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.payload n",
   "added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.private n",
   "added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.topic n",
   "added row pg_depend policy os_broadcast_send_only on realtime.messages -> table realtime.messages a",
@@ -86,7 +92,7 @@ async function readUnderAnEmptyPath(client: Client, sql: string): Promise<string
 }
 
 export function afterTheFifthFile(step: Step): void {
-  step("B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the three policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast; os_broadcast_send lets os_owner insert a private os: broadcast, and os_broadcast_send_only, restrictive, lets it insert nothing else, each its one predicate — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table; each send policy on the columns extension, private and topic and the table; and the owner of os's one item on the table, INSERT by its owner supabase_realtime_admin, not to be handed on, and none on a column: of the table's privileges it may INSERT and nothing else", COMMAND_MS, async () => {
+  step("B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the three policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast; os_broadcast_send lets os_owner insert a private os: broadcast, and os_broadcast_send_only, restrictive, lets it insert nothing else, each its one predicate, a send policy's also asking an event named, a payload that is an object and its id the row's — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table; each send policy on the columns event, extension, id, payload, private and topic and the table, and on no function of pg_catalog; and the owner of os's one item on the table, INSERT by its owner supabase_realtime_admin, not to be handed on, and none on a column: of the table's privileges it may INSERT and nothing else", COMMAND_MS, async () => {
     const [policies, depends, items, may] = await onTheInstance(async (client) => [
       await readUnderAnEmptyPath(client, THE_POLICIES),
       sortedByBytes(await readUnderAnEmptyPath(client, WHAT_THEY_DEPEND_ON)),
@@ -97,18 +103,24 @@ export function afterTheFifthFile(step: Step): void {
     expect({ policies, depends, items, may }).toEqual({
       policies: [
         "os_broadcast_read cmd r permissive t to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) check -",
-        "os_broadcast_send cmd a permissive t to os_owner using - check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)",
-        "os_broadcast_send_only cmd a permissive f to os_owner using - check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)",
+        "os_broadcast_send cmd a permissive t to os_owner using - check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))",
+        "os_broadcast_send_only cmd a permissive f to os_owner using - check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))",
       ],
       depends: [
         "os_broadcast_read on column realtime.messages.extension n",
         "os_broadcast_read on relation realtime.messages a",
         "os_broadcast_read on routine realtime.topic() n",
+        "os_broadcast_send on column realtime.messages.event n",
         "os_broadcast_send on column realtime.messages.extension n",
+        "os_broadcast_send on column realtime.messages.id n",
+        "os_broadcast_send on column realtime.messages.payload n",
         "os_broadcast_send on column realtime.messages.private n",
         "os_broadcast_send on column realtime.messages.topic n",
         "os_broadcast_send on relation realtime.messages a",
+        "os_broadcast_send_only on column realtime.messages.event n",
         "os_broadcast_send_only on column realtime.messages.extension n",
+        "os_broadcast_send_only on column realtime.messages.id n",
+        "os_broadcast_send_only on column realtime.messages.payload n",
         "os_broadcast_send_only on column realtime.messages.private n",
         "os_broadcast_send_only on column realtime.messages.topic n",
         "os_broadcast_send_only on relation realtime.messages a",

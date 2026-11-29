@@ -190,7 +190,7 @@ ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
-ledger 5 0005-broadcast.sql schema f4391a4da4af1f65d8fa7fd45d299b08968e5426c4fb87274f2e904f37edada8 runner 1
+ledger 5 0005-broadcast.sql schema 52546add9cc1b4eec84eb5fc5ff37c97c479a69c7868581824137e1f78df99a4 runner 1
 ledger 6 9003-inside.sql schema a4035d4978c6f4aac58fef4399cdf885688c96982d0cde00cd5a88ba26802eca runner 1
 ledger 7 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
 member os_engine has postgres admin t inherit f set f by supabase_admin
@@ -213,8 +213,8 @@ policy public.snap_probe snap_probe_reader cmd r permissive to os_reader
 policy realtime.messages os_broadcast_send cmd a permissive to os_owner
 policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
 policy-check os.parts parts_write (code <> ''::text)
-policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
-policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
+policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
 policy-using os.parts parts_read (qty > 0)
 policy-using public.snap_probe snap_probe_reader true
 reference os.kinds {"name": "bolt", "label": "Bolt", "weight": 0.1}

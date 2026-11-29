@@ -8,6 +8,8 @@ import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fi
 import { deliveryIsNotASendThatReturned } from "./cases/delivery-is-not-a-send-that-returned.ts";
 import { deliveryNotByAClientsOwnSend } from "./cases/delivery-not-by-a-clients-own-send.ts";
 import { deliveryNotOnAPublicChannel } from "./cases/delivery-not-on-a-public-channel.ts";
+import { deliveryNotOverHttp } from "./cases/delivery-not-over-http.ts";
+import { deliveryOpenSignUp } from "./cases/delivery-open-sign-up.ts";
 import { deliveryOsAndDxbApart } from "./cases/delivery-os-and-dxb-apart.ts";
 import { deliveryRefusedToAnAnonymousClient } from "./cases/delivery-refused-to-an-anonymous-client.ts";
 import { deliveryToASignedInClient } from "./cases/delivery-to-a-signed-in-client.ts";
@@ -39,10 +41,16 @@ const aCase: Step = (name, timeoutMs, body) => {
 
 describe("piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them", () => {
   afterAll(async () => {
-    // Whatever happened above, the module leaves no client open, no trial door and no instance standing.
-    await everyClientIsClosed().catch(() => undefined);
-    await theDoorIsRemoved().catch(() => undefined);
-    await command("down", DESTROY_MS).catch(() => undefined);
+    // Whatever happened above, the module leaves no client open, no trial door and no instance standing — and a
+    // clean-up that failed is said, with its reason: it fails the run. Each is tried whatever the one before it did;
+    // the door is removed only while an instance stands to hold it.
+    const failed: string[] = [];
+    const saying = (what: string) => (reason: unknown): void => void failed.push(`${what}: ${reason instanceof Error ? reason.message : String(reason)}`);
+    await everyClientIsClosed().catch(saying("a client stayed open"));
+    if (readInstances().length > 0) await theDoorIsRemoved().catch(saying("the trial door was not removed"));
+    const down = await command("down", DESTROY_MS).catch(saying("down did not end"));
+    if (down !== undefined && down.code !== 0) failed.push(`down ended with ${down.code}: ${tail(down.output)}`);
+    expect(failed, "the module's last clean-up").toEqual([]);
   }, DESTROY_MS + 30_000);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
@@ -75,6 +83,8 @@ describe("piece 9 — delivery on a fresh instance: what a door of os sends by o
   deliveryNotOnAPublicChannel(aCase);
   deliveryIsNotASendThatReturned(aCase);
   deliveryNotByAClientsOwnSend(aCase);
+  deliveryNotOverHttp(aCase);
+  deliveryOpenSignUp(aCase);
   deliveryWakeAndOpsLive(aCase);
 
   // Not one of §5's six: the figures the bounds of fixtures/delivery-subscriber.ts are weighed against, said by the

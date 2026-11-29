@@ -12,7 +12,7 @@ import { expectAliveAndWithout, expectDelivered, ready } from "../fixtures/deliv
 
 export function deliveryOsAndDxbApart(aCase: Step): void {
   // The half that rests on nothing of the chain's fifth file: it is green without it, and says the instrument works.
-  aCase("T2.3 the old half by itself: a signed-in client on a private dxb: topic, once ready, receives what realtime.send wrote on it as the installer — by its mark, under its event, with the payload's content", LOOK_MS, () =>
+  aCase("T2.3 the old half by itself: a signed-in client on a private dxb: topic, once ready, receives what realtime.send wrote on it as the installer — by its mark, under its event, with a payload equal to what was sent and one key more, `id`, of a uuid's form", LOOK_MS, () =>
     inAScene(async (scene) => {
       const topic = `dxb:${aTopicName()}`;
       const reader = await scene.signedIn(topic, "private");
@@ -23,7 +23,7 @@ export function deliveryOsAndDxbApart(aCase: Step): void {
     }),
   );
 
-  aCase("T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, and holds nothing sent on the dxb: topic — the message, and every mark of the dxb: reader's readiness", LOOK_MS, () =>
+  aCase("T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, is watched, and holds nothing sent on the dxb: topic — the message, and every mark of the dxb: reader's readiness", LOOK_MS, () =>
     inAScene(async (scene) => {
       const name = aTopicName();
       const os = await scene.signedIn(`os:${name}`, "private");
@@ -37,7 +37,7 @@ export function deliveryOsAndDxbApart(aCase: Step): void {
     }),
   );
 
-  aCase("T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader; the ready dxb: reader then receives a message of its own by realtime.send, and holds nothing the door sent — the message, and every mark of the os: reader's readiness", LOOK_MS, () =>
+  aCase("T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader, whole and with its row's id; the ready dxb: reader then receives a message of its own by realtime.send, is watched, and holds nothing the door sent — the message, and every mark of the os: reader's readiness", LOOK_MS, () =>
     inAScene(async (scene) => {
       const name = aTopicName();
       // The dxb: reader stands ready before the door sends anything on the os: topic of the same name.
@@ -47,7 +47,7 @@ export function deliveryOsAndDxbApart(aCase: Step): void {
       const marks = await ready(os, scene.throughTheDoor);
       const message = aMessage(os.topic, "look", { of: "the foundation" });
       expect(await scene.throughTheDoor(message)).toBe(ALLOWED);
-      await expectDelivered(os, message);
+      await expectDelivered(os, message, await scene.rowIdOf(message));
       await expectAliveAndWithout(dxb, scene.byThePlatform("private"), [...marks, message.mark]);
     }),
   );

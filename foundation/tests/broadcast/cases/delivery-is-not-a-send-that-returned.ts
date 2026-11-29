@@ -14,7 +14,7 @@ import { expectAliveAndWithout, ready } from "../fixtures/delivery-subscriber.ts
 const OS_BROADCAST_REFUSES = "22023 os.broadcast: the payload is an object";
 
 export function deliveryIsNotASendThatReturned(aCase: Step): void {
-  aCase("T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either", LOOK_MS, () =>
+  aCase("T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own and is watched; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either, asked the same way", LOOK_MS, () =>
     inAScene(async (scene) => {
       const topic = `os:${aTopicName()}`;
       const reader = await scene.signedIn(topic, "private");

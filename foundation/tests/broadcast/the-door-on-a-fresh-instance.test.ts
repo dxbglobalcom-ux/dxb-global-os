@@ -9,11 +9,13 @@ import { doorFinalState } from "./cases/door-final-state.ts";
 import { doorLoudWhereThePlatformIsSilent } from "./cases/door-loud-where-the-platform-is-silent.ts";
 import { doorRefusals } from "./cases/door-refusals.ts";
 import { doorTemporaryNames } from "./cases/door-temporary-names.ts";
+import { doorTheCallersSession } from "./cases/door-the-callers-session.ts";
 import { doorTheDaysPartition } from "./cases/door-the-days-partition.ts";
 import { doorTheOwnerOutsideOs } from "./cases/door-the-owner-outside-os.ts";
 import { doorThePoliciesWall } from "./cases/door-the-policies-wall.ts";
 import { doorTheRestrictivePolicy } from "./cases/door-the-restrictive-policy.ts";
 import { doorTheRowLands } from "./cases/door-the-row-lands.ts";
+import { doorWhoElseWrites } from "./cases/door-who-else-writes.ts";
 import { doorWhoMayCall } from "./cases/door-who-may-call.ts";
 import { DOOR, functionsOfOs, makeTheDoor, removeTheDoor, removeTheDoorOfTheOldForm } from "./fixtures/the-door.ts";
 
@@ -78,6 +80,8 @@ describe("piece 9 — os.broadcast and its walls on a fresh instance: a door of 
   doorTheDaysPartition(aCase);
   doorLoudWhereThePlatformIsSilent(aCase);
   doorTemporaryNames(aCase);
+  doorTheCallersSession(aCase);
+  doorWhoElseWrites(aCase);
 
   step("the trial door is removed: os holds no function of a trial door's name", LOOK_MS, async () => {
     await removeTheDoor();
