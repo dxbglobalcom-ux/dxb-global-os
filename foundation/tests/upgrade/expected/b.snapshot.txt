@@ -211,6 +211,8 @@ constraint os_clock.job_common q_fkey type f deferrable t deferred t validated t
 constraint os_clock.job_dependency job_dependency_pkey type p deferrable f deferred f validated t def PRIMARY KEY (child_name, child_id, parent_name, parent_id)
 constraint os_clock.queue queue_check type c deferrable f deferred f validated t def CHECK ((dead_letter IS DISTINCT FROM name))
 constraint os_clock.queue queue_dead_letter_fkey type f deferrable f deferred f validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(name)
+constraint os_clock.queue queue_in_job_common type c deferrable f deferred f validated t def CHECK (((NOT partition) AND (table_name = 'job_common'::text)))
+constraint os_clock.queue queue_name_plain type c deferrable f deferred f validated t def CHECK ((name ~ '^[A-Za-z0-9_./-]+$'::text))
 constraint os_clock.queue queue_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name)
 constraint os_clock.queue_stats queue_stats_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id, captured_on)
 constraint os_clock.schedule schedule_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE CASCADE
@@ -429,6 +431,8 @@ function-body os_clock.job_table_run_async(text,integer,text,text,text) 00039|
 function-setting os.count_parts(integer) search_path=""
 function-setting os.count_parts(integer) work_mem=8MB
 grant column os.parts.qty to os_intake UPDATE option f by os_owner stored
+grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
+grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
 grant database postgres to PUBLIC CONNECT option f by postgres stored
 grant database postgres to PUBLIC TEMPORARY option f by postgres stored
 grant database postgres to dashboard_user CONNECT option f by postgres stored
@@ -593,7 +597,6 @@ grant relation os_clock.subscription to os_owner TRIGGER option f by os_owner de
 grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner default
 grant relation os_clock.subscription to os_owner UPDATE option f by os_owner default
 grant relation os_clock.version to os_engine SELECT option f by os_owner stored
-grant relation os_clock.version to os_engine UPDATE option f by os_owner stored
 grant relation os_clock.version to os_owner DELETE option f by os_owner stored
 grant relation os_clock.version to os_owner INSERT option f by os_owner stored
 grant relation os_clock.version to os_owner MAINTAIN option f by os_owner stored
@@ -674,8 +677,8 @@ ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0
 ledger 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
 ledger 5 0005-broadcast.sql schema 52546add9cc1b4eec84eb5fc5ff37c97c479a69c7868581824137e1f78df99a4 runner 1
-ledger 6 0006-clock.sql schema 6b3fc8d39a270e471aa24eec5fb7eb8957dbd685d617a555c021c7a066883ef1 runner 1
-ledger 7 0007-clock-engine.sql schema 5836c103aa9be396464ccca6c3ef7c2ea132068c6dc3a158b46508b157d9a0c5 runner 1
+ledger 6 0006-clock.sql schema 1a51c518b8fd93a47b85232138fb17bf10ad70b4d82cc6aa06877da566d052e5 runner 1
+ledger 7 0007-clock-engine.sql schema 2d3190790fdc0482a0b0dd833655436b3d4368f7bacb0f29d92ae12b0f516965 runner 1
 ledger 8 9003-inside.sql schema a4035d4978c6f4aac58fef4399cdf885688c96982d0cde00cd5a88ba26802eca runner 1
 ledger 9 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
 member os_engine has postgres admin t inherit f set f by supabase_admin

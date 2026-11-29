@@ -37,17 +37,18 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
-    "foundation/tests/clock/cases/a-routine-fires-and-finishes.ts": "64e3bbbdb65df5e06f9bc76cb9da76df2f83dc7d",
+    "foundation/tests/clock/as-on-the-company.test.ts": "28d0ff0d995bde016679d851c4755bfd551aad68",
+    "foundation/tests/clock/cases/a-routine-fires-and-finishes.ts": "89352c8d0c9138683b1fd35acd8b7ae7e95bc1fb",
     "foundation/tests/clock/cases/another-version-is-refused.ts": "1a8df3072655361dc6cab4e5167d11ffda5b9fd7",
-    "foundation/tests/clock/cases/how-it-is-opened.ts": "da88e692b16118ee2a2c67d1da826909de174c60",
+    "foundation/tests/clock/cases/how-it-is-opened.ts": "e19ac1ae6aa0bb6011075adc74c27cd7c32ee2d1",
     "foundation/tests/clock/cases/the-file-is-the-librarys.ts": "c03f7424be724b8f0edb7a16e50aa498cc94abd4",
-    "foundation/tests/clock/cases/the-logins-rights.ts": "fcb8ed90cce94918cb431b532cf010d6b3947b8e",
+    "foundation/tests/clock/cases/the-logins-rights.ts": "c29005649cdad386e0ef5fbf5448feb382ee6edb",
     "foundation/tests/clock/cases/two-clocks-one-database.ts": "7c596ae5af7e6755e66cba5bbf2bd5a826298432",
-    "foundation/tests/clock/cases/what-the-login-is-refused.ts": "5f4e9a4cdc47ee788287e7dc9d3ef19dda65f29c",
-    "foundation/tests/clock/cases/whose-it-is.ts": "124ac9162ef8a077b0a07347381bef7e0c942b9a",
+    "foundation/tests/clock/cases/what-the-login-is-refused.ts": "180043648e1cbfb3b081fd1a009b42cfe16adcde",
+    "foundation/tests/clock/cases/whose-it-is.ts": "c081478cace946295177ea09ef35b66c053cb00c",
     "foundation/tests/clock/fixtures/the-catalogue.ts": "1fabd723fdedd808a04cdeb8dfc812af79ca0eb9",
-    "foundation/tests/clock/fixtures/the-clocks.ts": "b7511c656912ddda0560bc2be7f734c622bdf58b",
-    "foundation/tests/clock/on-a-fresh-instance.test.ts": "e5d371f8def67ecd770b4c8b81a73572c0acb44e",
+    "foundation/tests/clock/fixtures/the-clocks.ts": "5b58dd00ff5fb0aa8a999986094bf68baa60477b",
+    "foundation/tests/clock/on-a-fresh-instance.test.ts": "0e4af78e5df472c432e91966b855356883395c00",
     "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -67,6 +68,11 @@
     "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "a85bb904234175532ccb15681727c0cbb21269db",
+    "foundation/tests/snapshot/fixtures/changes.ts": "7b2679c139f069ec06acc390a3851a16ea1bdf75",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "cdebfc69368b9a0308048e9e3cad72dec09d9b35",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
     "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
@@ -82,9 +88,81 @@
   },
   "cases": [
     {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 a. before the chain, the superuser takes PUBLIC's EXECUTE away from the 22: the catalogue's own advisory-lock functions of pg_catalog are the 21 written by hand; before, PUBLIC and the installer may call all 22; after, neither may call one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 b. chain up is refused at its own lock, before any file: exit 1, nothing on stdout, the server's 42501 `permission denied for function pg_try_advisory_lock`; no ledger and no role os_owner stand",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 c. the superuser gives pg_try_advisory_lock(bigint) to postgres: chain up applies the first five files and stops at the sixth — FAILED 0006-clock.sql permission denied for function pg_advisory_xact_lock, CHAIN_RED file-failed applied=5, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 d. the installer cannot give the library's lock to the owner: its own `grant execute on function pg_catalog.pg_advisory_xact_lock(bigint) to os_owner` is refused 42501, and nobody may call it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=2 standing=7 functions=2 reference=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 f. the logins set → LOGINS_SET logins=4; os_engine's clock, opened by openClock, is refused its start: 42501 permission denied for function pg_advisory_xact_lock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 g. the superuser gives pg_advisory_xact_lock(bigint) to os_engine: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine's clock starts, and within two minutes its worker receives the mark's job and that job is completed; the library raised no error event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/as-on-the-company.test.ts",
+      "suite": [
+        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.1 the file is the library's: the bytes of db/schema/0006-clock.sql between the two marked lines equal the installed library's getConstructionPlans('os_clock') less exactly three things — the opening BEGIN;, the closing COMMIT;, the one CREATE SCHEMA IF NOT EXISTS os_clock statement — each found exactly once",
       "count": 1
@@ -92,7 +170,7 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.1 the version is the library's: the installed library's schema version is 36, CLOCK_SCHEMA_VERSION is 36, and os_clock.version holds one row, 36",
       "count": 1
@@ -100,7 +178,15 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.2 ours on the library's table: os_clock.queue carries exactly two CHECK constraints beside the library's own queue_check — queue_in_job_common, CHECK (((NOT partition) AND (table_name = 'job_common'::text))), and queue_name_plain, CHECK ((name ~ '^[A-Za-z0-9_./-]+$'::text)) — each validated, asked of the catalogue (pg_get_constraintdef)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.2 what stands in it: 8 tables, 2 partitioned tables, 19 indexes, 3 partitioned indexes and no relation of another kind; 5 functions, none SECURITY DEFINER; the enum job_state with its six labels in order, and no other type of its own; job has the one partition job_common, queue_stats has none; no relation's name carries a date",
       "count": 1
@@ -108,7 +194,7 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.2 whose it is: the schema os_clock is os_owner's, and no relation, function or type of it has another owner",
       "count": 1
@@ -116,47 +202,71 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
-      "name": "T1.3 nobody else holds anything: by has_*_privilege os_executor, os_intake, os_reader, PUBLIC, anon, authenticated and service_role hold nothing on the schema, a table, a column, a function or the type — and the same questions answer the seventeen, and no more, for os_engine",
+      "name": "T1.3 and nothing is handed out later by a default: no default ACL of any role names os_clock (pg_default_acl) — the question seen to say yes inside a transaction rolled back, where os_owner sets one for os_engine",
       "count": 1
     },
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
-      "name": "T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the seventeen of §2.4, none grantable",
+      "name": "T1.3 nobody else holds anything: by has_*_privilege os_executor, os_intake, os_reader, PUBLIC, anon, authenticated and service_role hold nothing on the schema, a table, a column, a function or the type — and the same questions answer the eighteen, each column named, and no more, for os_engine",
       "count": 1
     },
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
-      "name": "T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs; every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before",
+      "name": "T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the eighteen of §2.4 and §9.3 — on version SELECT of the table and UPDATE of the columns cron_on and flow_on alone — none grantable",
       "count": 1
     },
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
-      "name": "T1.5 and through the library: os_engine's started clock is refused createQueue with partition: true — 42501 at the schema — and nothing is made in os_clock",
+      "name": "T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs and is seen by what it writes — the queue's monitor_on and maintain_on, null before the clock started, set after it (asked as the owner); every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before",
       "count": 1
     },
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
-      "name": "T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; SELECT on pgboss.job — it holds no USAGE of pgboss; CREATE SCHEMA",
+      "name": "T1.5 a queue's row cannot carry a value into the library's SQL, each 23514 by the CHECK it breaks: with a standard queue's row standing, as os_engine — a direct INSERT with partition true and another table_name, create_queue('p10.y', policy standard, partition \"yes\"), UPDATE … SET table_name = 'x', UPDATE … SET partition = true — queue_in_job_common; an otherwise valid INSERT of a queue named p10.q'marker — queue_name_plain; the standing row is taken out after",
       "count": 1
     },
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.5 and through the library: os_engine's started clock is refused createQueue with partition: true — 23514 by the CHECK queue_in_job_common — and nothing is made in os_clock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.5 it gives nothing away: os_engine's own `grant select on os_clock.queue to anon` returns with the server's warning 01007 \"no privileges were granted\" — and has_table_privilege('anon', 'os_clock.queue', 'select') is false after it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; UPDATE of version's version and of its bam_on; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; SELECT on pgboss.job — it holds no USAGE of pgboss; CREATE SCHEMA",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before",
       "count": 1
@@ -164,7 +274,15 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.7 an address that carries application_name is refused — by clockOptions and by openClock, with the parameter alone, after another parameter, and in capitals — the message exactly `the clock's connection names itself os_clock: the address must not carry application_name`",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.7 how it is opened: clockOptions(x) is exactly the five keys of §4.3 with their values — connectionString x, schema os_clock, migrate false, createSchema false, application_name os_clock — also when a second argument asks for more; clockOptions and openClock take one parameter; CLOCK_SCHEMA is os_clock; openClock(x) is the library's clock",
       "count": 1
@@ -172,7 +290,7 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.8 two clocks, one database: the old clock (pgboss, the installer's connection, its cron loop off) and the new (os_engine, openClock) run with the same queue name; a job is sent into each with its own mark, a schedule row stands with the new mark in os_clock and one with the old mark in pgboss; each worker receives its own sent job; the new worker receives the new schedule's job and never a job with an old mark, the old worker never one with a new mark, and neither clock's table holds a job of the other's; what the case put into pgboss it takes out again",
       "count": 1
@@ -180,7 +298,7 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
       "count": 1
@@ -188,7 +306,7 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "down → INSTANCE_DOWN",
       "count": 1
@@ -196,7 +314,7 @@
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1

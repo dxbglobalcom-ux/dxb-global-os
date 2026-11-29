@@ -79,6 +79,23 @@ export const theOwnerPlaces = (queue: string, mark: string): Promise<void> =>
     await library.schedule(queue, EVERY_MINUTE, { mark });
   });
 
+/** The installer, acting as os_owner, makes a queue in os_clock by the library's own statement — a standard one, and no schedule. */
+export const theOwnerMakesAQueue = (queue: string): Promise<void> => asTheOwner(async (owner) => void (await theLibraryAs(owner).createQueue(queue)));
+
+/**
+ * How a call of the library ended: "allowed", or the server's `<SQLSTATE> <message>` — known by the SQLSTATE it
+ * carries, since the error is thrown by the library's own driver. Any other failure is the case's own.
+ */
+export const answerOfTheLibrary = (call: Promise<unknown>): Promise<string> =>
+  call.then(
+    () => "allowed",
+    (refusal: unknown) => {
+      const { code, message } = refusal as { code?: unknown; message?: unknown };
+      if (typeof code === "string") return `${code} ${String(message)}`;
+      throw refusal;
+    },
+  );
+
 /** A worker on `queue` that keeps the mark of every job it receives, in order — and throws on the one made to fail. */
 export async function aWorkerOn(clock: PgBoss, queue: string, madeToFail?: string): Promise<string[]> {
   const received: string[] = [];

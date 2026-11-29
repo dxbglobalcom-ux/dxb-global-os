@@ -34,6 +34,23 @@ select e.enumlabel::text from pg_catalog.pg_enum e where e.enumtypid = 'os_clock
 const THE_PARTITIONS_OF = `
 select i.inhrelid::pg_catalog.regclass::text from pg_catalog.pg_inherits i where i.inhparent = $1::pg_catalog.regclass`;
 
+/** Every CHECK constraint of os_clock.queue, as `<name> <validated|NOT VALID> <its definition as PostgreSQL prints it>`. */
+const THE_CHECKS_OF_QUEUE = `
+select c.conname::text || case when c.convalidated then ' validated ' else ' NOT VALID ' end || pg_catalog.pg_get_constraintdef(c.oid)
+  from pg_catalog.pg_constraint c where c.conrelid = 'os_clock.queue'::pg_catalog.regclass and c.contype = 'c'`;
+
+/** The library's own CHECK on queue — its construction text's `CHECK (dead_letter IS DISTINCT FROM name)` — told by its name. */
+const THE_LIBRARYS_CHECK = "queue_check";
+
+/**
+ * SPEC §9.3, by hand: the two CHECKs of ours on queue, each as PostgreSQL prints its definition (the snapshot's
+ * measured lines) — and validated, so that they hold for every row, not only for the rows written after them.
+ */
+const OUR_CHECKS = [
+  "queue_in_job_common validated CHECK (((NOT partition) AND (table_name = 'job_common'::text)))",
+  "queue_name_plain validated CHECK ((name ~ '^[A-Za-z0-9_./-]+$'::text))",
+];
+
 /** A day in a name, as the library spells one in a partition's name (SPEC §2.2) or as a date is written. */
 const A_DATE = /\d{4}[-_]?\d{2}[-_]?\d{2}/;
 
@@ -59,5 +76,12 @@ export function whoseItIs(aCase: Step): void {
       expect(await inOrder(installer, THE_PARTITIONS_OF, ["os_clock.job"])).toEqual(["os_clock.job_common"]);
       expect(await inOrder(installer, THE_PARTITIONS_OF, ["os_clock.queue_stats"])).toEqual([]);
     });
+  });
+
+  aCase("T1.2 ours on the library's table: os_clock.queue carries exactly two CHECK constraints beside the library's own queue_check — queue_in_job_common, CHECK (((NOT partition) AND (table_name = 'job_common'::text))), and queue_name_plain, CHECK ((name ~ '^[A-Za-z0-9_./-]+$'::text)) — each validated, asked of the catalogue (pg_get_constraintdef)", LOOK_MS, async () => {
+    const checks = await onTheInstance((installer) => inOrder(installer, THE_CHECKS_OF_QUEUE));
+    // Told apart by name: the library's one stands once, so a CHECK of ours cannot hide behind its name.
+    expect(checks.filter((check) => check.startsWith(`${THE_LIBRARYS_CHECK} `))).toHaveLength(1);
+    expect(checks.filter((check) => !check.startsWith(`${THE_LIBRARYS_CHECK} `))).toEqual(OUR_CHECKS);
   });
 }

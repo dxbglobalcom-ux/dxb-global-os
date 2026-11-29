@@ -39,7 +39,7 @@ const aLook: Step = (name, timeoutMs, body) => {
   it(name, { timeout: timeoutMs }, body);
 };
 
-describe("piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more", () => {
+describe("piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing.
     await command("down", DESTROY_MS).catch(() => undefined);
