@@ -1,0 +1,15 @@
+== an extra old-way door whose BODY declares a bare-typed variable (to see whether the rule reaches body declarations)
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+COMMIT
+                  oid                   | pg_get_userbyid |              proconfig              |                   proacl                   
+----------------------------------------+-----------------+-------------------------------------+--------------------------------------------
+ os.trial_send(text,text,jsonb)         | os_owner        | {"search_path=pg_catalog, pg_temp"} | {os_owner=X/os_owner,os_engine=X/os_owner}
+ os.trial_send_old(text,text,jsonb)     | os_owner        | {"search_path=\"\""}                | {os_owner=X/os_owner,os_engine=X/os_owner}
+ os.trial_send_old_var(text,text,jsonb) | os_owner        | {"search_path=\"\""}                | {os_owner=X/os_owner,os_engine=X/os_owner}
+(3 rows)
+

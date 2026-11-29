@@ -1,0 +1,10 @@
+session: session_user=os_reader current_user=os_reader new backend pid=4529
+
+> select os.broadcast('os:x', 'look', '{"mark":"c4-fn"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 42501 | permission denied for schema os
+
+> insert into os.realtime_messages (topic, extension, private, event, payload) values ('os:x','broadcast',true,'look','{"mark":"c4-ins"}');
+  ERROR SQLSTATE 42501 | permission denied for schema os
+
+> select * from os.realtime_messages limit 1;
+  ERROR SQLSTATE 42501 | permission denied for schema os

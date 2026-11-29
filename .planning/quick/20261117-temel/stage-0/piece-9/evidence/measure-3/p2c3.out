@@ -1,0 +1,40 @@
+BEGIN
+CREATE POLICY
+SET
+SAVEPOINT
+== with "wide" added: os_owner inserts dxb:x through the view
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c3.sql:7: ERROR:  42501: new row violates row-level security policy "os_broadcast_send_only" for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2153
+ROLLBACK
+== with "wide" added: os_owner inserts os:x private=false through the view
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c3.sql:10: ERROR:  42501: new row violates row-level security policy "os_broadcast_send_only" for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2153
+ROLLBACK
+RESET
+== drop os_broadcast_send_only in the same transaction
+DROP POLICY
+SET
+SAVEPOINT
+== wide stands, the restrictive gone: os_owner inserts dxb:x through the view
+INSERT 0 1
+RESET
+     mark      | topic 
+---------------+-------
+ c3-norestrict | dxb:x
+(1 row)
+
+ROLLBACK
+== after rollback
+       policyname       | permissive  |      roles      |  cmd   
+------------------------+-------------+-----------------+--------
+ dxb_ceo_broadcast_read | PERMISSIVE  | {authenticated} | SELECT
+ os_broadcast_read      | PERMISSIVE  | {authenticated} | SELECT
+ os_broadcast_send      | PERMISSIVE  | {os_owner}      | INSERT
+ os_broadcast_send_only | RESTRICTIVE | {os_owner}      | INSERT
+(4 rows)
+
+ c3_rows 
+---------
+       0
+(1 row)
+

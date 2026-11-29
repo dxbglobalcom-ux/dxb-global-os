@@ -1,0 +1,81 @@
+ send 
+------
+ 
+(1 row)
+
+ send 
+------
+ 
+(1 row)
+
+Expanded display is on.
+-[ RECORD 1 ]--------+---------------------------------------------------------------------
+part                 | realtime.messages_2026_11_29
+topic                | os:probe
+extension            | broadcast
+payload              | {"id": "560ad4e8-90e2-44df-823b-b8e460033865", "mark": "b-door"}
+event                | look
+private              | t
+updated_at           | 2026-11-29 03:49:47.686968
+inserted_at          | 2026-11-29 03:49:47.686968
+id                   | 560ad4e8-90e2-44df-823b-b8e460033865
+binary_payload       | 
+payload_id_is_row_id | t
+-[ RECORD 2 ]--------+---------------------------------------------------------------------
+part                 | realtime.messages_2026_11_29
+topic                | os:probe
+extension            | broadcast
+payload              | {"id": "b3e8eff0-9aec-4ec7-bb3d-47535967a4e1", "mark": "b-ownid"}
+event                | look
+private              | t
+updated_at           | 2026-11-29 03:49:47.692086
+inserted_at          | 2026-11-29 03:49:47.692086
+id                   | b3e8eff0-9aec-4ec7-bb3d-47535967a4e1
+binary_payload       | 
+payload_id_is_row_id | t
+-[ RECORD 3 ]--------+---------------------------------------------------------------------
+part                 | realtime.messages_2026_11_29
+topic                | os:probe
+extension            | broadcast
+payload              | {"id": "829e6357-5d87-4caa-b56c-bf1e03024d7b", "mark": "b-platform"}
+event                | look
+private              | t
+updated_at           | 2026-11-29 03:49:47.857679
+inserted_at          | 2026-11-29 03:49:47.857679
+id                   | 829e6357-5d87-4caa-b56c-bf1e03024d7b
+binary_payload       | 
+payload_id_is_row_id | t
+-[ RECORD 4 ]--------+---------------------------------------------------------------------
+part                 | realtime.messages_2026_11_29
+topic                | os:probe
+extension            | broadcast
+payload              | {"id": "given-by-caller", "mark": "b-platform-ownid"}
+event                | look
+private              | t
+updated_at           | 2026-11-29 03:49:47.861755
+inserted_at          | 2026-11-29 03:49:47.861755
+id                   | f5a0869d-2ed5-47d2-974e-c7331cbffb4e
+binary_payload       | 
+payload_id_is_row_id | f
+
+Expanded display is off.
+== columns of realtime.messages
+ attnum |    attname     |         format_type         | attnotnull |       dflt        
+--------+----------------+-----------------------------+------------+-------------------
+      3 | topic          | text                        | t          | 
+      4 | extension      | text                        | t          | 
+      5 | payload        | jsonb                       | f          | 
+      6 | event          | text                        | f          | 
+      7 | private        | boolean                     | f          | false
+      8 | updated_at     | timestamp without time zone | t          | now()
+      9 | inserted_at    | timestamp without time zone | t          | now()
+     10 | id             | uuid                        | t          | gen_random_uuid()
+     11 | binary_payload | bytea                       | f          | 
+(9 rows)
+
+== door vs platform, same input: columns besides id, timestamps, payload.id
+ topic_same | ext_same | event_same | private_same | payload_minus_id_same | same_partition 
+------------+----------+------------+--------------+-----------------------+----------------
+ t          | t        | t          | t            | f                     | t
+(1 row)
+

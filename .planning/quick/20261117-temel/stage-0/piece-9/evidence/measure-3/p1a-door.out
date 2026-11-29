@@ -1,0 +1,13 @@
+== 1a trial door, as a door of os is made
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+COMMIT
+              oid               | pg_get_userbyid | prosecdef |      proconfig       |                   proacl                   
+--------------------------------+-----------------+-----------+----------------------+--------------------------------------------
+ os.trial_send(text,text,jsonb) | os_owner        | t         | {"search_path=\"\""} | {os_owner=X/os_owner,os_engine=X/os_owner}
+(1 row)
+

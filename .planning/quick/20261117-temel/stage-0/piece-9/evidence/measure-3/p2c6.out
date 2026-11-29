@@ -1,0 +1,43 @@
+== partitions of realtime.messages, with owner, RLS, ACL, bound
+             part             |          owner          | rls |                                                                        relacl                                                                        |                               bound                                
+------------------------------+-------------------------+-----+------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------
+ realtime.messages_2026_11_28 | supabase_realtime_admin | f   | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin} | FOR VALUES FROM ('2026-11-28 00:00:00') TO ('2026-11-29 00:00:00')
+ realtime.messages_2026_11_29 | supabase_realtime_admin | f   | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin} | FOR VALUES FROM ('2026-11-29 00:00:00') TO ('2026-11-30 00:00:00')
+ realtime.messages_2026_11_30 | supabase_realtime_admin | f   | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin} | FOR VALUES FROM ('2026-11-30 00:00:00') TO ('2026-12-01 00:00:00')
+ realtime.messages_2026_12_01 | supabase_realtime_admin | f   | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin} | FOR VALUES FROM ('2026-12-01 00:00:00') TO ('2026-12-02 00:00:00')
+ realtime.messages_2026_12_02 | supabase_realtime_admin | f   | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin} | FOR VALUES FROM ('2026-12-02 00:00:00') TO ('2026-12-03 00:00:00')
+(5 rows)
+
+            today             
+------------------------------
+ realtime.messages_2026_11_29
+(1 row)
+
+== as os_owner: insert intopsql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c6.sql:5: error: unterminated quoted string
+
+BEGIN
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c6.sql:7: ERROR:  42501: permission denied for schema realtime
+LINE 1: insert into realtime.messages_2026_11_29 (topic, extension, ...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+ROLLBACK
+== as anon
+BEGIN
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c6.sql:11: ERROR:  42501: permission denied for table messages_2026_11_29
+HINT:  Grant the required privileges to the current role with: GRANT INSERT ON realtime.messages_2026_11_29 TO anon;
+LOCATION:  aclcheck_error, aclchk.c:2843
+ROLLBACK
+== as authenticated
+BEGIN
+SET
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c6.sql:15: ERROR:  42501: permission denied for table messages_2026_11_29
+HINT:  Grant the required privileges to the current role with: GRANT INSERT ON realtime.messages_2026_11_29 TO authenticated;
+LOCATION:  aclcheck_error, aclchk.c:2843
+ROLLBACK
+ c6_rows 
+---------
+       0
+(1 row)
+

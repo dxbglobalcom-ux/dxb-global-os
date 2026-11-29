@@ -208,3 +208,90 @@ After the file's commit, `piece-8/evidence/real-upgrade.sh` from the standing `f
 - **Outside this job, found on the way:** on the bench `anon` holds TRUNCATE on 60 tables of the old `public` —
   the old chain's grants. Not reachable through the API by what was measured here (not tried); to be read on the
   company in stage 5.
+
+## 9. The audit, weighed (2026-11-29) **[lead]**
+
+**Who audited, said plainly.** GPT-6.2 Sol's pass and then GPT-6.2 Astra's, on the same brief unchanged, each ended
+with no finding: their provider flagged the content ("possible cybersecurity risk") after about 165k and 170k tokens
+and stopped the run (`SOL-flagged.raw`, `ASTRA-flagged.raw`, on the disk). The brief was not reworded to pass the
+flag. Fable 5.2 audited in its walled box (`fable-audit.md`), and beside it **Opus 5.5 at high audited instead of the
+auditor — read-only by word, not by tool — because both GPT models were stopped** (its report: the session's record).
+No GPT auditor has read this piece; the stage's audit (14) is owed that.
+
+**A1 — real, confirmed by a run** (both auditors, independently; `evidence/measure-3/p1b.out`, `p1b-forge.out`). The
+bridge declares `made_id uuid` under `set search_path = ''`. A temporary schema that is not listed in the path is
+searched first for relations **and types**: a real `os_engine` session made a domain `pg_temp.uuid` whose check calls
+its own function, called a door of `os_owner` that calls the bridge, and its code ran as `os_broadcaster` — `ran as
+os_broadcaster (session os_engine)` — and wrote a forged `os:` row that landed. With the membership in `anon` (fact
+10) that is the old system's tables. Nothing calls the bridge today; the first door would have opened it. **It is a
+rule for every door** (measured, `p2c7.out`, `p2c8.out`): a door of `os_owner` whose body declares a bare-typed
+variable under `search_path = ''` runs the caller's code as `os_owner`; with `set search_path = pg_catalog, pg_temp`
+it does not. A type in a door's signature is fixed when the door is made and is not reachable this way.
+
+**B1 (Fable) — taken, and it replaces the design.** USAGE on a schema is asked when a name is looked up, never when
+a row is written. The table's owner may grant `os_owner` INSERT on `realtime.messages` (fact 2's
+`os_owner=a/supabase_realtime_admin`), and a view made by the installer — which may say the name — and handed to
+`os_owner` carries the table under a name of `os`. Measured whole on a fresh instance (`evidence/measure-3/p2*.out`):
+the two draft files ran unchanged; a door of `os_owner` called by a real `os_engine` session wrote the platform's
+own row and a signed-in client received it in 3–6 ms; every wall of §5 T1 held on the view; `os_owner` reads,
+changes and removes nothing; with a policy `to public with check (true)` added beside them the restrictive policy
+still refused a `dxb:` row, and without it the row went in; the same temporary-schema attack with domains named
+`uuid`, `text`, `jsonb` and a temp table of the view's name did nothing. **So §4.1's table has a fourth row, and it
+is the one taken:** no role of its own, no membership in `anon`, nothing carried from the old system — BUILD.md's
+sentence stands as it was written, "a function owned by `os_owner` sends". What the role and the schema were for was
+to hold a borrowed reach apart; with nothing borrowed they hold nothing. **Its price, measured (`p2f.out`):** the
+view rests on the table — `drop table realtime.messages` is refused, naming the view, until the view is dropped or
+the drop cascades; attaching and detaching a day's partition is unhindered. A platform upgrade that drops the table
+is tried on the bench first, as every upgrade is.
+
+**The second round's contract** (bytes: `evidence/round-2/`):
+- `db/schema/0005-broadcast.sql`, corrected in place — it stands in no kept database (`from.txt` is older): the
+  three policies (`os_broadcast_read`; `os_broadcast_send`, permissive, to `os_owner`; `os_broadcast_send_only`,
+  restrictive, the same check — Fable's B2), INSERT on `realtime.messages` to `os_owner`, the view
+  `os.realtime_messages`. No `os_broadcaster`, no `os_broadcast`.
+- `db/functions/broadcast.sql`: `os.broadcast(topic, event, payload)`, the owner's, granted to no one — called by
+  the doors. It writes through the view, refuses what §4.2 refuses, and **the message's id is always the row's** (a
+  caller's `id` is replaced: two "looks" cannot be made one).
+- `db/functions/liveness_beat.sql`: its setting becomes `pg_catalog, pg_temp` and its comment says the rule — the
+  door was not open (it names no type), the house form was.
+- **For every later door (BUILD.md's rule, corrected):** `set search_path = pg_catalog, pg_temp`; every relation
+  and every type — in the body too — named with its schema.
+
+**What the tests owe in the second round** (the four directories of this piece, and locks 5–9):
+- T1 again on the new objects (§5 T1's nine items read with `os.broadcast` for the bridge and `os_owner` on the
+  view for `os_broadcaster`): item 2 becomes "outside `os` the owner holds INSERT on `realtime.messages` and is
+  named by two policies, and nothing else"; item 9 gains the types — domains `uuid`, `text`, `jsonb` in the
+  caller's temporary schema whose check would leave a trace, and none fires (A1's missing case); the restrictive
+  policy's own case (a wide policy beside it changes nothing); a direct insert into the day's partition is refused
+  to `os_owner`, `anon` and `authenticated` (Fable's B7); the id is the row's.
+- T2 unchanged in its rules; added (Fable's B3, Opus's B1; the facts in `measure-3/p2de-client.out`): a second
+  signed-in client's `channel.send` on the private `os:` topic reaches nobody and writes no row though it answers
+  `"ok"`; public sends on `os:<x>` and on `private:os:<x>`, anonymous and signed-in, do not reach the private
+  subscriber; T2.4 asks the private control that it did NOT receive the public sends; T2.3's first direction holds
+  the `dxb:` reader's readiness marks too.
+- T3 again: the three real texts (measured: snapshot 165 lines, outside 368, separation 380 — `measure-3/i2-g-*`),
+  the fixtures' texts, the outside text's lines with their final-state case.
+- T4 and T5 taken back to what the proof said before the sixth role, with what is now true: the five stay five and
+  there is no sixth; the class table has no `bridge` and no `os_broadcast`; "PUBLIC and the chain's five hold no
+  definer routine outside" as it was; `os_owner` may create nowhere but `os`, as it was. New and pinned: `os_owner`
+  holds one privilege outside `os` — INSERT on `realtime.messages` — where it held none (Opus's B3 falls away with
+  the role). The chain's counts: five schema files, **two** function files.
+- The trial doors of the tests are written by the rule above.
+
+**Not taken, or carried:**
+- Fable's B4 — `os_broadcast_read` is not in the snapshot — is **right and is owed before the stage closes**, as a
+  piece of its own right after this one (**9b**): the snapshot reads every policy of a table a chain role is granted
+  on or named in a policy of, so that who may hear is held on the company too. It changes piece 6's contract and
+  code; it is not folded into a correction of a schema file.
+- Opus's fourth way (the platform's superuser grants USAGE in a set-up step outside the chain): not taken — the
+  view needs no superuser and carries less.
+- Records, corrected in the second round's records commit: fact 2's and 3's refusals are in
+  `measure-1/b5b-least-set.out` (`b5-grants.out`'s E1/E2 failed on the instrument's own grant — Fable's B6); fact 10
+  did not say `anon` reads `realtime.subscription` and writes `supabase_functions.hooks` — moot for the chain once
+  nothing is borrowed, still true of `anon`; §8 gains: the platform's roles that pass row security (`postgres`,
+  `service_role`, `supabase_admin` — whoever holds the service key) write and read every `os:` row (Fable's B5,
+  Opus's B2), the tenant's limits (100 events a second, 3,000 KB a payload — `measure-1/c8-tenant.out`), and that a
+  client's `send` answers `"ok"` when it was refused.
+- Older than this work (C): PUBLIC's TEMPORARY on the database — the ground A1 stood on; `anon`'s TRUNCATE on 60
+  tables of the old `public`; both read policies ask the session's `realtime.topic()`, not the row's topic — a
+  role that speaks SQL as `authenticated` reads every broadcast row, as the old policy already allowed.

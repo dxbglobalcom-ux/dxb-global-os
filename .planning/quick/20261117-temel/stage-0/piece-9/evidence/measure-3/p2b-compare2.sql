@@ -1,0 +1,1 @@
+select (a.payload - 'id' - 'mark') door_rest, (b.payload - 'id' - 'mark') platform_rest, a.binary_payload is null and b.binary_payload is null both_binary_null from realtime.messages a, realtime.messages b where a.payload->>'mark'='b-door' and b.payload->>'mark'='b-platform';

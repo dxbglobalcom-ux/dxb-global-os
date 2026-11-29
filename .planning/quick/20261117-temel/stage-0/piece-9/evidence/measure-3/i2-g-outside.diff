@@ -1,0 +1,9 @@
+1a2
+> added acl pg_class table realtime.messages has os_owner=a/supabase_realtime_admin
+338a340,343
+> added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.extension n
+> added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.private n
+> added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.topic n
+> added row pg_depend policy os_broadcast_send_only on realtime.messages -> table realtime.messages a
+340a346
+> added row pg_policy policy os_broadcast_send_only on realtime.messages

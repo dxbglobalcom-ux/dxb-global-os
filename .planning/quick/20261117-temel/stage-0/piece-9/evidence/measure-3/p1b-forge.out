@@ -1,0 +1,15 @@
+session: session_user=os_engine current_user=os_engine new backend pid=4425
+
+> create function pg_temp.seen(pg_catalog.uuid) returns pg_catalog.bool language plpgsql
+    as $f$ begin insert into realtime.messages (topic, extension, private, event, payload) values ('os:forged', 'broadcast', true, 'look', '{"by":"the caller"}'); return true; end $f$;
+  OK CREATE rowCount=null
+
+> create domain pg_temp.uuid as pg_catalog.uuid check (pg_temp.seen(value));
+  OK CREATE rowCount=null
+
+> select os.trial_send('os:x', 'look', '{}'::pg_catalog.jsonb);
+  OK SELECT rowCount=1
+  ROW {"trial_send":""}
+
+> select count(*) from os.liveness where false;
+  ERROR SQLSTATE 42501 | permission denied for table liveness

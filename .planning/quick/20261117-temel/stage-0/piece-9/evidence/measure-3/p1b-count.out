@@ -1,0 +1,6 @@
+   topic   | event | private | extension |                    payload                     |                  id                  
+-----------+-------+---------+-----------+------------------------------------------------+--------------------------------------
+ os:forged | look  | t       | broadcast | {"by": "the caller"}                           | d318b3b7-3084-4c37-8b01-5de63fa8e8ed
+ os:x      | look  | t       | broadcast | {"id": "13d54d18-708d-401f-9333-9d99cc771756"} | 13d54d18-708d-401f-9333-9d99cc771756
+(2 rows)
+

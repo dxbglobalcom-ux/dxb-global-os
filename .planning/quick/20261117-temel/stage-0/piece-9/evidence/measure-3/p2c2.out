@@ -1,0 +1,58 @@
+SET
+ current_user 
+--------------
+ os_owner
+(1 row)
+
+== insert dxb:x
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:5: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+== insert os: alone
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:7: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+== insert private false
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:9: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+== insert private NULL
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:11: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+== insert private left out
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:13: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+== insert extension presence
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:15: ERROR:  42501: new row violates row-level security policy for table "messages"
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+== insert private broadcast on os:x (expected accepted)
+INSERT 0 1
+== select on view
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:19: ERROR:  42501: permission denied for table messages
+LOCATION:  aclcheck_error, aclchk.c:2843
+== update on view
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:21: ERROR:  42501: permission denied for table messages
+LOCATION:  aclcheck_error, aclchk.c:2843
+== delete on view
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:23: ERROR:  42501: permission denied for table messages
+LOCATION:  aclcheck_error, aclchk.c:2843
+== truncate on view
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:25: ERROR:  42809: "realtime_messages" is not a table
+LOCATION:  truncate_check_rel, tablecmds.c:2325
+== insert into realtime.messages by name
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:27: ERROR:  42501: permission denied for schema realtime
+LINE 1: insert into realtime.messages (topic, extension, private, ev...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+== select realtime.send
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:29: ERROR:  42501: permission denied for schema realtime
+LINE 1: select realtime.send('{"mark":"c2-send"}'::jsonb, 'look', 'o...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+== insert ... returning through the view (reads back the row)
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c2.sql:31: ERROR:  42501: permission denied for table messages
+LOCATION:  aclcheck_error, aclchk.c:2843
+RESET
+== rows landed (as postgres)
+ mark  | topic | private | extension | event 
+-------+-------+---------+-----------+-------
+ c2-ok | os:x  | t       | broadcast | look
+(1 row)
+

@@ -1,0 +1,9 @@
+session: session_user=os_engine current_user=os_engine new backend pid=4474
+
+> select os.trial_send('os:probe', 'look', '{"mark":"b-door"}'::pg_catalog.jsonb);
+  OK SELECT rowCount=1
+  ROW {"trial_send":""}
+
+> select os.trial_send('os:probe', 'look', '{"mark":"b-ownid","id":"given-by-caller"}'::pg_catalog.jsonb);
+  OK SELECT rowCount=1
+  ROW {"trial_send":""}

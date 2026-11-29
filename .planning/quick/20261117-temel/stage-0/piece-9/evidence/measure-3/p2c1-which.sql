@@ -1,0 +1,1 @@
+select topic, event, payload, inserted_at from realtime.messages where payload::text like '%c1-%' or topic in ('dxb:x','os:','OS:x') or (topic='os:x' and inserted_at > now() - interval '5 minutes'); select topic, count(*) from realtime.messages group by 1 order by 1;

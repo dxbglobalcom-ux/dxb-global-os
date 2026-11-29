@@ -1,0 +1,17 @@
+select os.trial_send('dxb:x', 'look', '{"mark":"c1-dxb"}'::pg_catalog.jsonb);
+--;;
+select os.trial_send('os:', 'look', '{"mark":"c1-bare"}'::pg_catalog.jsonb);
+--;;
+select os.trial_send('OS:x', 'look', '{"mark":"c1-upper"}'::pg_catalog.jsonb);
+--;;
+select os.trial_send(null, 'look', '{"mark":"c1-null"}'::pg_catalog.jsonb);
+--;;
+select os.trial_send('os:x', '', '{"mark":"c1-evempty"}'::pg_catalog.jsonb);
+--;;
+select os.trial_send('os:x', null, '{"mark":"c1-evnull"}'::pg_catalog.jsonb);
+--;;
+select os.trial_send('os:x', 'look', '["c1-arr"]'::pg_catalog.jsonb);
+--;;
+select os.trial_send('os:x', 'look', '"c1-scalar"'::pg_catalog.jsonb);
+--;;
+select os.trial_send('os:x', 'look', null);

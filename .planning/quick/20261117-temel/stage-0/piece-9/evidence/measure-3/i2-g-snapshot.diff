@@ -1,0 +1,115 @@
+8a9,14
+> column os.realtime_messages 1 id type uuid not-null f identity - generated - collation - default -
+> column os.realtime_messages 2 payload type jsonb not-null f identity - generated - collation - default -
+> column os.realtime_messages 3 event type text not-null f identity - generated - collation - default -
+> column os.realtime_messages 4 topic type text not-null f identity - generated - collation - default -
+> column os.realtime_messages 5 private type boolean not-null f identity - generated - collation - default -
+> column os.realtime_messages 6 extension type text not-null f identity - generated - collation - default -
+15a22
+> comment function os.broadcast(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) 00001|door of doors: one private broadcast on an os: topic
+17,18d23
+< comment function os_broadcast.send(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) 00001|bridge: writes one private broadcast on an os: topic
+< comment schema os_broadcast 00001|the bridge to the platform's broadcast: one function, called by the doors of os
+19a25
+> comment view os.realtime_messages 00001|the platform's realtime.messages under a name of os: the owner inserts through it and reads nothing
+36a43
+> function os.broadcast(text,text,jsonb) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+38,39c45,63
+< function os_broadcast.send(text,text,jsonb) kind f owner os_broadcaster language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+< function-arguments os_broadcast.send(text,text,jsonb) topic text, event text, payload jsonb
+---
+> function-arguments os.broadcast(text,text,jsonb) topic text, event text, payload jsonb
+> function-body os.broadcast(text,text,jsonb) 00001|
+> function-body os.broadcast(text,text,jsonb) 00002|declare
+> function-body os.broadcast(text,text,jsonb) 00003|  made_id pg_catalog.uuid := pg_catalog.gen_random_uuid();
+> function-body os.broadcast(text,text,jsonb) 00004|begin
+> function-body os.broadcast(text,text,jsonb) 00005|  if topic is null or pg_catalog.left(topic, 3) <> 'os:' or pg_catalog.length(topic) < 4 then
+> function-body os.broadcast(text,text,jsonb) 00006|    raise exception 'os.broadcast: the topic % is not a topic of os', pg_catalog.quote_nullable(topic)
+> function-body os.broadcast(text,text,jsonb) 00007|      using errcode = 'invalid_parameter_value';
+> function-body os.broadcast(text,text,jsonb) 00008|  end if;
+> function-body os.broadcast(text,text,jsonb) 00009|  if event is null or event = '' then
+> function-body os.broadcast(text,text,jsonb) 00010|    raise exception 'os.broadcast: a message names its event' using errcode = 'invalid_parameter_value';
+> function-body os.broadcast(text,text,jsonb) 00011|  end if;
+> function-body os.broadcast(text,text,jsonb) 00012|  if payload is null or pg_catalog.jsonb_typeof(payload) <> 'object' then
+> function-body os.broadcast(text,text,jsonb) 00013|    raise exception 'os.broadcast: the payload is an object' using errcode = 'invalid_parameter_value';
+> function-body os.broadcast(text,text,jsonb) 00014|  end if;
+> function-body os.broadcast(text,text,jsonb) 00015|  insert into os.realtime_messages (id, payload, event, topic, private, extension)
+> function-body os.broadcast(text,text,jsonb) 00016|  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast');
+> function-body os.broadcast(text,text,jsonb) 00017|end
+> function-body os.broadcast(text,text,jsonb) 00018|
+51,70c75
+< function-body os_broadcast.send(text,text,jsonb) 00001|
+< function-body os_broadcast.send(text,text,jsonb) 00002|declare
+< function-body os_broadcast.send(text,text,jsonb) 00003|  made_id uuid := pg_catalog.gen_random_uuid();
+< function-body os_broadcast.send(text,text,jsonb) 00004|begin
+< function-body os_broadcast.send(text,text,jsonb) 00005|  if topic is null or pg_catalog.left(topic, 3) <> 'os:' or pg_catalog.length(topic) < 4 then
+< function-body os_broadcast.send(text,text,jsonb) 00006|    raise exception 'os_broadcast.send: the topic % is not a topic of os', pg_catalog.quote_nullable(topic)
+< function-body os_broadcast.send(text,text,jsonb) 00007|      using errcode = 'invalid_parameter_value';
+< function-body os_broadcast.send(text,text,jsonb) 00008|  end if;
+< function-body os_broadcast.send(text,text,jsonb) 00009|  if event is null or event = '' then
+< function-body os_broadcast.send(text,text,jsonb) 00010|    raise exception 'os_broadcast.send: a message names its event' using errcode = 'invalid_parameter_value';
+< function-body os_broadcast.send(text,text,jsonb) 00011|  end if;
+< function-body os_broadcast.send(text,text,jsonb) 00012|  if payload is null or pg_catalog.jsonb_typeof(payload) <> 'object' then
+< function-body os_broadcast.send(text,text,jsonb) 00013|    raise exception 'os_broadcast.send: the payload is an object' using errcode = 'invalid_parameter_value';
+< function-body os_broadcast.send(text,text,jsonb) 00014|  end if;
+< function-body os_broadcast.send(text,text,jsonb) 00015|  insert into realtime.messages (id, payload, event, topic, private, extension)
+< function-body os_broadcast.send(text,text,jsonb) 00016|  values (made_id,
+< function-body os_broadcast.send(text,text,jsonb) 00017|          case when payload ? 'id' then payload else pg_catalog.jsonb_set(payload, '{id}', pg_catalog.to_jsonb(made_id)) end,
+< function-body os_broadcast.send(text,text,jsonb) 00018|          event, topic, true, 'broadcast');
+< function-body os_broadcast.send(text,text,jsonb) 00019|end
+< function-body os_broadcast.send(text,text,jsonb) 00020|
+---
+> function-setting os.broadcast(text,text,jsonb) search_path=pg_catalog, pg_temp
+72d76
+< function-setting os_broadcast.send(text,text,jsonb) search_path=""
+82a87
+> grant function os.broadcast(text,text,jsonb) to os_owner EXECUTE option f by os_owner stored
+87,88d91
+< grant function os_broadcast.send(text,text,jsonb) to os_broadcaster EXECUTE option f by os_broadcaster stored
+< grant function os_broadcast.send(text,text,jsonb) to os_owner EXECUTE option f by os_broadcaster stored
+96a100,107
+> grant relation os.realtime_messages to os_owner DELETE option f by os_owner default
+> grant relation os.realtime_messages to os_owner INSERT option f by os_owner default
+> grant relation os.realtime_messages to os_owner MAINTAIN option f by os_owner default
+> grant relation os.realtime_messages to os_owner REFERENCES option f by os_owner default
+> grant relation os.realtime_messages to os_owner SELECT option f by os_owner default
+> grant relation os.realtime_messages to os_owner TRIGGER option f by os_owner default
+> grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner default
+> grant relation os.realtime_messages to os_owner UPDATE option f by os_owner default
+104a116
+> grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
+110,111d121
+< grant schema os_broadcast to os_owner CREATE option f by os_owner stored
+< grant schema os_broadcast to os_owner USAGE option f by os_owner stored
+123,126c133
+< ledger 5 0005-broadcast.sql schema b29b56bd7b6d646bc93191716f6e3253d143cef35e079e8017efd94af16faaed runner 1
+< member anon has os_broadcaster admin f inherit t set f by postgres
+< member os_broadcaster has postgres admin f inherit f set t by postgres
+< member os_broadcaster has postgres admin t inherit f set f by supabase_admin
+---
+> ledger 5 0005-broadcast.sql schema aa4afa8435b8f14566a1af8ad0c9bd248f3c059b24f041c0c6bd70b35057112d runner 1
+133,134c140,144
+< outside in-policy os_broadcaster policy os_broadcast_send on realtime.messages
+< policy realtime.messages os_broadcast_send cmd a permissive to os_broadcaster
+---
+> outside granted os_owner table realtime.messages
+> outside in-policy os_owner policy os_broadcast_send on realtime.messages
+> outside in-policy os_owner policy os_broadcast_send_only on realtime.messages
+> policy realtime.messages os_broadcast_send cmd a permissive to os_owner
+> policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
+135a146
+> policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
+136a148
+> relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
+138d149
+< role os_broadcaster super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+147d157
+< schema os_broadcast owner os_owner
+148a159,165
+> view os.realtime_messages 00001| SELECT id,
+> view os.realtime_messages 00002|    payload,
+> view os.realtime_messages 00003|    event,
+> view os.realtime_messages 00004|    topic,
+> view os.realtime_messages 00005|    private,
+> view os.realtime_messages 00006|    extension
+> view os.realtime_messages 00007|   FROM realtime.messages;

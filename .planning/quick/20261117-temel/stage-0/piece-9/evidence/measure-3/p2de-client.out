@@ -1,0 +1,42 @@
+sysid ok; rt before any client: pubs=[supabase_realtime] pubrels=[] slots=[] partitions=5
+user made
+
+== 2d readiness: A1 signed in, private os:probe; a door mark every 250 ms until one arrives (bounded 20 s)
+A1 join: first=SUBSCRIBED after 95 ms err=undefined
+  ready mark +0 ms after SUBSCRIBED: lost
+  ready mark +256 ms after SUBSCRIBED: ARRIVED in 6 ms
+  ready=true
+
+== 2d five sends through the trial door (real os_engine session)
+  send 1: A1=5.6 ms payload.id present=true
+  send 2: A1=3.5 ms payload.id present=true
+  send 3: A1=6.2 ms payload.id present=true
+  send 4: A1=6.2 ms payload.id present=true
+  send 5: A1=3.2 ms payload.id present=true
+
+== 2d anonymous client on private os:probe
+  first=CHANNEL_ERROR after 5005 ms err=Unauthorized: You do not have permissions to read from this Channel topic: os:probe; statuses=["CHANNEL_ERROR : Unauthorized: You do not have permissions to read from this Channel topic: os:probe @5005ms"]
+  door send: anon got=false control A1 got=true
+
+== 2e(i) a second signed-in client A2 on private os:probe sends a client broadcast 'forged'
+  A2 join: SUBSCRIBED 4 ms err=undefined
+  A2 acknowledged; door mark reached A2=true
+  try 1: send answered="ok"; A1 got=false; A2 got=false; rows in realtime.messages=[]; A2 statuses=["SUBSCRIBED @4ms"]
+  try 2: send answered="ok"; A1 got=false; A2 got=false; rows in realtime.messages=[]; A2 statuses=["SUBSCRIBED @4ms"]
+
+== 2e(ii) anonymous client Q joins PUBLIC 'os:probe' and PUBLIC 'private:os:probe', sends on each
+  Q public os:probe: SUBSCRIBED 3 ms err=undefined; Q public private:os:probe: SUBSCRIBED 1 ms err=undefined
+  anon public os:probe: send answered="ok"; private subscriber A1 got=false; rows=0
+  anon public private:os:probe: send answered="ok"; private subscriber A1 got=false; rows=0
+
+== 2e(iii) signed-in client P joins PUBLIC 'os:probe' and PUBLIC 'private:os:probe', sends on each
+  P public os:probe: SUBSCRIBED 3 ms err=undefined; P public private:os:probe: SUBSCRIBED 1 ms err=undefined
+  signed-in public os:probe: send answered="ok"; private subscriber A1 got=false; Q (anon, same public topic) got=true; rows=0
+  signed-in public private:os:probe: send answered="ok"; private subscriber A1 got=false; Q (anon, same public topic) got=true; rows=0
+
+== control: A1 still receives the door after all of that
+  A1=4.3 ms
+totals: {"A1":9,"A2":2,"N":0,"Q1":1,"Q2":1,"P1":0,"P2":0}
+events seen by A1: ["look"]
+notices: []
+rt at the end: pubs=[supabase_realtime,supabase_realtime_messages_publication] pubrels=[supabase_realtime_messages_publication->realtime.messages] slots=[supabase_realtime_messages_replication_slot_:pgoutput:logical:active=true:temp=true] partitions=5

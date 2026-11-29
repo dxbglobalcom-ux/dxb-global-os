@@ -1,0 +1,76 @@
+  current_user  | super 
+----------------+-------
+ supabase_admin | t
+(1 row)
+
+== 2f-1 drop table realtime.messages (rolled back)
+BEGIN
+ERROR:  2BP01: cannot drop table realtime.messages because other objects depend on it
+DETAIL:  view os.realtime_messages depends on table realtime.messages
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+LOCATION:  reportDependentObjects, dependency.c:1148
+ROLLBACK
+== 2f-2 drop table realtime.messages cascade (rolled back)
+BEGIN
+NOTICE:  00000: drop cascades to view os.realtime_messages
+LOCATION:  reportDependentObjects, dependency.c:1176
+DROP TABLE
+ view_stands_inside 
+--------------------
+                  0
+(1 row)
+
+ policies_inside 
+-----------------
+               0
+(1 row)
+
+ROLLBACK
+== after rollback: the view stands
+         oid          | pg_get_userbyid | relkind 
+----------------------+-----------------+---------
+ os.realtime_messages | os_owner        | v
+(1 row)
+
+ policies_after 
+----------------
+              3
+(1 row)
+
+== 2f-3 a new daily partition, far date, as the table owner, CREATE ... PARTITION OF (rolled back)
+BEGIN
+SET
+CREATE TABLE
+             oid              |     pg_get_userbyid     |                            pg_get_expr                             
+------------------------------+-------------------------+--------------------------------------------------------------------
+ realtime.messages_2031_03_14 | supabase_realtime_admin | FOR VALUES FROM ('2031-03-14 00:00:00') TO ('2031-03-15 00:00:00')
+(1 row)
+
+ROLLBACK
+== 2f-4 the same by CREATE TABLE (LIKE) then ATTACH PARTITION, as the owner (rolled back)
+BEGIN
+SET
+CREATE TABLE
+ALTER TABLE
+           inhrelid           |     inhparent     
+------------------------------+-------------------
+ realtime.messages_2031_03_15 | realtime.messages
+(1 row)
+
+== an insert through the view lands in the far partition (os_owner, inserted_at given)
+RESET
+SET
+INSERT 0 1
+RESET
+ROLLBACK
+== 2f-5 detach of an existing partition with the view standing (rolled back)
+BEGIN
+SET
+ALTER TABLE
+DROP TABLE
+ROLLBACK
+ partitions_after 
+------------------
+                5
+(1 row)
+

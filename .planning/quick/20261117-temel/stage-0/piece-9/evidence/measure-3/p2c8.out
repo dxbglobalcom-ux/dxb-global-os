@@ -1,0 +1,11 @@
+session: session_user=os_engine current_user=os_engine new backend pid=4581
+
+> create function pg_temp.seen(pg_catalog.jsonb) returns pg_catalog.bool language plpgsql as $f$ begin raise exception 'seen jsonb: ran as % (session %)', current_user, session_user; end $f$;
+  OK CREATE rowCount=null
+
+> create domain pg_temp.jsonb as pg_catalog.jsonb check (pg_temp.seen(value));
+  OK CREATE rowCount=null
+
+> select os.trial_send_sp_var('os:probe', 'look', pg_catalog.jsonb_build_object('mark','c8-sp-var-door'));
+  OK SELECT rowCount=1
+  ROW {"trial_send_sp_var":""}

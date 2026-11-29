@@ -1,0 +1,108 @@
+== 2a view: owner, ACL, definition
+         oid          |  owner   | relkind | relacl | reloptions 
+----------------------+----------+---------+--------+------------
+ os.realtime_messages | os_owner | v       |        | 
+(1 row)
+
+       pg_get_viewdef       
+----------------------------
+  SELECT id,               +
+     payload,              +
+     event,                +
+     topic,                +
+     private,              +
+     extension             +
+    FROM realtime.messages;
+(1 row)
+
+       r       | ins | sel | upd | del | trunc 
+---------------+-----+-----+-----+-----+-------
+ os_owner      | t   | t   | t   | t   | t
+ os_engine     | f   | f   | f   | f   | f
+ os_executor   | f   | f   | f   | f   | f
+ os_intake     | f   | f   | f   | f   | f
+ os_reader     | f   | f   | f   | f   | f
+ anon          | f   | f   | f   | f   | f
+ authenticated | f   | f   | f   | f   | f
+ service_role  | f   | f   | f   | f   | f
+(8 rows)
+
+== 2a realtime.messages: owner, rls, ACL exploded
+ relname  |          owner          | relrowsecurity | relforcerowsecurity |                                                                                                                                                   relacl                                                                                                                                                    
+----------+-------------------------+----------------+---------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ messages | supabase_realtime_admin | t              | f                   | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin,anon=arw/supabase_realtime_admin,authenticated=arw/supabase_realtime_admin,service_role=arw/supabase_realtime_admin,os_owner=a/supabase_realtime_admin}
+(1 row)
+
+         grantor         | grantee  | privilege_type | is_grantable 
+-------------------------+----------+----------------+--------------
+ supabase_realtime_admin | os_owner | INSERT         | f
+(1 row)
+
+== 2a schema os ACL
+ nspname | pg_get_userbyid |                                         nspacl                                          
+---------+-----------------+-----------------------------------------------------------------------------------------
+ os      | os_owner        | {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner}
+(1 row)
+
+== 2a schema realtime ACL
+ nspname  | pg_get_userbyid |                                                                                          nspacl                                                                                           
+----------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ realtime | supabase_admin  | {supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_realtime_admin=UC/supabase_admin}
+(1 row)
+
+== 2a policies
+       policyname       | permissive  |      roles      |  cmd   |                                   qual                                    |                                 with_check                                 
+------------------------+-------------+-----------------+--------+---------------------------------------------------------------------------+----------------------------------------------------------------------------
+ dxb_ceo_broadcast_read | PERMISSIVE  | {authenticated} | SELECT | ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) | 
+ os_broadcast_read      | PERMISSIVE  | {authenticated} | SELECT | ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) | 
+ os_broadcast_send      | PERMISSIVE  | {os_owner}      | INSERT |                                                                           | ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
+ os_broadcast_send_only | RESTRICTIVE | {os_owner}      | INSERT |                                                                           | ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)
+(4 rows)
+
+== 2a function
+              oid              |  owner   | prosecdef |              proconfig              |        proacl         
+-------------------------------+----------+-----------+-------------------------------------+-----------------------
+ os.broadcast(text,text,jsonb) | os_owner | t         | {"search_path=pg_catalog, pg_temp"} | {os_owner=X/os_owner}
+(1 row)
+
+       r       | has_function_privilege 
+---------------+------------------------
+ os_owner      | t
+ os_engine     | f
+ os_executor   | f
+ os_intake     | f
+ os_reader     | f
+ anon          | f
+ authenticated | f
+ service_role  | f
+(8 rows)
+
+== 2a os_broadcaster / os_broadcast gone?
+ broadcaster_role | bridge_schema 
+------------------+---------------
+                0 |             0
+(1 row)
+
+== 2a pg_shdepend rows naming os_owner (objects outside schema os by classid)
+      cls       | deptype |                     obj                     | objsubid |    db    
+----------------+---------+---------------------------------------------+----------+----------
+ pg_default_acl | o       | 20042                                       |        0 | postgres
+ pg_default_acl | o       | 20043                                       |        0 | postgres
+ pg_proc        | o       | os.broadcast(text,text,jsonb)               |        0 | postgres
+ pg_proc        | o       | os.liveness_beat()                          |        0 | postgres
+ pg_class       | a       | realtime.messages                           |        0 | postgres
+ pg_class       | o       | os.liveness                                 |        0 | postgres
+ pg_class       | o       | os.realtime_messages                        |        0 | postgres
+ pg_namespace   | o       | os                                          |        0 | postgres
+ pg_policy      | r       | os_broadcast_send on realtime.messages      |        0 | postgres
+ pg_policy      | r       | os_broadcast_send_only on realtime.messages |        0 | postgres
+(10 rows)
+
+== 2a ACL entries outside schema os naming os_owner: relations, functions, schemas, types, languages, default acls
+   k    |        oid        |                                                                                                                                                   relacl                                                                                                                                                    
+--------+-------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ rel    | realtime.messages | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin,anon=arw/supabase_realtime_admin,authenticated=arw/supabase_realtime_admin,service_role=arw/supabase_realtime_admin,os_owner=a/supabase_realtime_admin}
+ defacl | os_owner/0        | {os_owner=X/os_owner}
+ defacl | os_owner/0        | {os_owner=U/os_owner}
+(3 rows)
+

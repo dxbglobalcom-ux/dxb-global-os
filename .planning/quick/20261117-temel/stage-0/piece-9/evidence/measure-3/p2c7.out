@@ -1,0 +1,43 @@
+session: session_user=os_engine current_user=os_engine new backend pid=4567
+
+> create function pg_temp.seen(pg_catalog.uuid) returns pg_catalog.bool language plpgsql as $f$ begin raise exception 'seen uuid: ran as % (session %)', current_user, session_user; end $f$;
+  OK CREATE rowCount=null
+
+> create function pg_temp.seen(pg_catalog.text) returns pg_catalog.bool language plpgsql as $f$ begin raise exception 'seen text: ran as % (session %)', current_user, session_user; end $f$;
+  OK CREATE rowCount=null
+
+> create function pg_temp.seen(pg_catalog.jsonb) returns pg_catalog.bool language plpgsql as $f$ begin raise exception 'seen jsonb: ran as % (session %)', current_user, session_user; end $f$;
+  OK CREATE rowCount=null
+
+> create domain pg_temp.uuid as pg_catalog.uuid check (pg_temp.seen(value));
+  OK CREATE rowCount=null
+
+> create domain pg_temp.text as pg_catalog.text check (pg_temp.seen(value));
+  OK CREATE rowCount=null
+
+> create domain pg_temp.jsonb as pg_catalog.jsonb check (pg_temp.seen(value));
+  OK CREATE rowCount=null
+
+> create temp table realtime_messages (id pg_catalog.uuid, payload pg_catalog.jsonb, event pg_catalog.text, topic pg_catalog.text, private pg_catalog.bool, extension pg_catalog.text);
+  OK CREATE rowCount=null
+
+> select n.nspname, t.typname from pg_catalog.pg_type t join pg_catalog.pg_namespace n on n.oid=t.typnamespace where n.oid = pg_catalog.pg_my_temp_schema() and t.typtype='d';
+  OK SELECT rowCount=3
+  ROW {"nspname":"pg_temp_65","typname":"uuid"}
+  ROW {"nspname":"pg_temp_65","typname":"text"}
+  ROW {"nspname":"pg_temp_65","typname":"jsonb"}
+
+> select os.trial_send('os:probe', 'look', pg_catalog.jsonb_build_object('mark','c7-new-door'));
+  OK SELECT rowCount=1
+  ROW {"trial_send":""}
+
+> select os.trial_send_old('os:probe', 'look', pg_catalog.jsonb_build_object('mark','c7-old-door'));
+  OK SELECT rowCount=1
+  ROW {"trial_send_old":""}
+
+> select os.trial_send_old_var('os:probe', 'look', pg_catalog.jsonb_build_object('mark','c7-old-var-door'));
+  ERROR SQLSTATE P0001 | seen jsonb: ran as os_owner (session os_engine) | WHERE PL/pgSQL function pg_temp_65.seen(jsonb) line 1 at RAISE / PL/pgSQL function os.trial_send_old_var(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) line 1 during statement block local variable initialization
+
+> select pg_catalog.count(*) as temp_table_rows from pg_temp.realtime_messages;
+  OK SELECT rowCount=1
+  ROW {"temp_table_rows":"0"}

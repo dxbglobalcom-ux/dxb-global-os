@@ -1,0 +1,20 @@
+2d1
+< becomes postgres os_broadcaster
+4d2
+< becomes supabase_admin os_broadcaster
+12a11,16
+> depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.event
+> depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.extension
+> depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.id
+> depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.payload
+> depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.private
+> depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.topic
+287a292
+> grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
+293d297
+< member anon has os_broadcaster admin f inherit t set f by postgres
+299,300d302
+< member os_broadcaster has postgres admin f inherit f set t by postgres
+< member os_broadcaster has postgres admin t inherit f set f by supabase_admin
+347d348
+< role os_broadcaster super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -

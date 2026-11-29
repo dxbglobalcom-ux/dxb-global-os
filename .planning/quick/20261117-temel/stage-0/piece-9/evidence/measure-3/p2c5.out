@@ -1,0 +1,51 @@
+SET
+== anon
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:4: ERROR:  42501: permission denied for schema os
+LINE 1: select os.broadcast('os:x', 'look', '{"mark":"c5-fn-anon"}':...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:5: ERROR:  42501: permission denied for schema os
+LINE 1: insert into os.realtime_messages (topic, extension, private,...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:6: ERROR:  42501: permission denied for schema os
+LINE 1: select * from os.realtime_messages limit 1;
+                      ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+RESET
+SET
+== authenticated
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:10: ERROR:  42501: permission denied for schema os
+LINE 1: select os.broadcast('os:x', 'look', '{"mark":"c5-fn-auth"}':...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:11: ERROR:  42501: permission denied for schema os
+LINE 1: insert into os.realtime_messages (topic, extension, private,...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:12: ERROR:  42501: permission denied for schema os
+LINE 1: select * from os.realtime_messages limit 1;
+                      ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+RESET
+SET
+== service_role
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:16: ERROR:  42501: permission denied for schema os
+LINE 1: select os.broadcast('os:x', 'look', '{"mark":"c5-fn-svc"}'::...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:17: ERROR:  42501: permission denied for schema os
+LINE 1: insert into os.realtime_messages (topic, extension, private,...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+psql:/tmp/claude-1000/-home-dxb-DxB-Global-OS/b7ce8bcc-42f0-464f-ae5c-faff25629851/scratchpad/piece-9-measure-3/p2c5.sql:18: ERROR:  42501: permission denied for schema os
+LINE 1: select * from os.realtime_messages limit 1;
+                      ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+RESET
+== rows c4/c5
+ count 
+-------
+     0
+(1 row)
+

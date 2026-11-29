@@ -1,0 +1,10 @@
+session: session_user=os_intake current_user=os_intake new backend pid=4528
+
+> select os.broadcast('os:x', 'look', '{"mark":"c4-fn"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 42501 | permission denied for function broadcast
+
+> insert into os.realtime_messages (topic, extension, private, event, payload) values ('os:x','broadcast',true,'look','{"mark":"c4-ins"}');
+  ERROR SQLSTATE 42501 | permission denied for view realtime_messages
+
+> select * from os.realtime_messages limit 1;
+  ERROR SQLSTATE 42501 | permission denied for view realtime_messages

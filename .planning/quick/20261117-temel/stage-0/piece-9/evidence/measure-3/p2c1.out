@@ -1,0 +1,28 @@
+session: session_user=os_engine current_user=os_engine new backend pid=4487
+
+> select os.trial_send('dxb:x', 'look', '{"mark":"c1-dxb"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: the topic 'dxb:x' is not a topic of os | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 6 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send('os:', 'look', '{"mark":"c1-bare"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: the topic 'os:' is not a topic of os | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 6 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send('OS:x', 'look', '{"mark":"c1-upper"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: the topic 'OS:x' is not a topic of os | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 6 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send(null, 'look', '{"mark":"c1-null"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: the topic NULL is not a topic of os | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 6 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send('os:x', '', '{"mark":"c1-evempty"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: a message names its event | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 10 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send('os:x', null, '{"mark":"c1-evnull"}'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: a message names its event | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 10 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send('os:x', 'look', '["c1-arr"]'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: the payload is an object | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 13 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send('os:x', 'look', '"c1-scalar"'::pg_catalog.jsonb);
+  ERROR SQLSTATE 22023 | os.broadcast: the payload is an object | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 13 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM
+
+> select os.trial_send('os:x', 'look', null);
+  ERROR SQLSTATE 22023 | os.broadcast: the payload is an object | WHERE PL/pgSQL function os.broadcast(text,text,jsonb) line 13 at RAISE / SQL statement "SELECT os.broadcast(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM

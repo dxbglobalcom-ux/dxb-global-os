@@ -1,0 +1,6 @@
+    mark     |  topic   |                  id                  |                                payload                                
+-------------+----------+--------------------------------------+-----------------------------------------------------------------------
+ c7-new-door | os:probe | 12962cac-d1df-4b43-a20f-772e4ddf9887 | {"id": "12962cac-d1df-4b43-a20f-772e4ddf9887", "mark": "c7-new-door"}
+ c7-old-door | os:probe | afe14be0-052a-410c-b20f-9a356ee86ef3 | {"id": "afe14be0-052a-410c-b20f-9a356ee86ef3", "mark": "c7-old-door"}
+(2 rows)
+

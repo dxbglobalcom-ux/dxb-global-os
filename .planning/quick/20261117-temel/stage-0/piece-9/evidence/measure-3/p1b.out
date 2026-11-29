@@ -1,0 +1,11 @@
+session: session_user=os_engine current_user=os_engine new backend pid=4416
+
+> create function pg_temp.seen(pg_catalog.uuid) returns pg_catalog.bool language plpgsql
+    as $f$ begin raise exception 'ran as % (session %)', current_user, session_user; end $f$;
+  OK CREATE rowCount=null
+
+> create domain pg_temp.uuid as pg_catalog.uuid check (pg_temp.seen(value));
+  OK CREATE rowCount=null
+
+> select os.trial_send('os:x', 'look', '{}'::pg_catalog.jsonb);
+  ERROR SQLSTATE P0001 | ran as os_broadcaster (session os_engine) | WHERE PL/pgSQL function pg_temp_12.seen(uuid) line 1 at RAISE / PL/pgSQL function os_broadcast.send(text,text,jsonb) line 3 during statement block local variable initialization / SQL statement "SELECT os_broadcast.send(topic, event, payload)" / PL/pgSQL function os.trial_send(text,text,jsonb) line 1 at PERFORM

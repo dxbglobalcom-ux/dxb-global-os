@@ -1,0 +1,17 @@
+== 2b trial doors of os_owner calling os.broadcast: the new way (qualified types, search_path pg_catalog, pg_temp) and the old way (bare types, search_path )
+BEGIN
+SET
+CREATE FUNCTION
+REVOKE
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+RESET
+COMMIT
+                oid                 | pg_get_userbyid | prosecdef |              proconfig              |                   proacl                   
+------------------------------------+-----------------+-----------+-------------------------------------+--------------------------------------------
+ os.trial_send(text,text,jsonb)     | os_owner        | t         | {"search_path=pg_catalog, pg_temp"} | {os_owner=X/os_owner,os_engine=X/os_owner}
+ os.trial_send_old(text,text,jsonb) | os_owner        | t         | {"search_path=\"\""}                | {os_owner=X/os_owner,os_engine=X/os_owner}
+(2 rows)
+

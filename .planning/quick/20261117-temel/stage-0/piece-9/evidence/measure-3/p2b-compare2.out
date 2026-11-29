@@ -1,0 +1,5 @@
+ door_rest | platform_rest | both_binary_null 
+-----------+---------------+------------------
+ {}        | {}            | t
+(1 row)
+
