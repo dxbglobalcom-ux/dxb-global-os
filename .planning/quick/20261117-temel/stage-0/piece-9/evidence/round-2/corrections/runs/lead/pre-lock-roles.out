@@ -1,0 +1,20 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ roles/on-a-fresh-instance.test.ts (35 tests) 70696ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  53968ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.10 what the platform leaves open to every login: a temporary table, a large object made and unlinked, hstore put into os and dropped again by the login — while it stands, the chain is red by its manifest; afterwards green  425ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the step's refusals — createdb on os_intake, pg_monitor to os_reader, the host lock held by another — each leaving every stored password and the file as they were, each put back  617ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the order of SPEC §6 step 2, pinned: a login with two faults says its first reason — os_intake given createdb and made a member of pg_monitor → os_intake createdb; two faulty logins say the first login, not the first reason — os_executor a member, os_reader given createdb → os_executor member  553ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 1: connection limit 0 on os_executor → logins → LOGINS_REFUSED os_executor cannot-log-in, exit 6; the file kept, the verifiers the step's new ones of it; put back, logins green and all four come in  421ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 items 4, 5: another session holds os_reader's row — the last login's — and four are minted → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (55P03)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was, the file ahead; rolled back, logins green with the file as it stood and all four come in  5465ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 4, the cancel path: with the installer's own statement_timeout = '2s' (role-level, put back) and os_reader's row held as above → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (57014)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was; rolled back, logins green and all four come in  2491ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.13 a taken name: the real root applied to a throwaway database of the same instance → file-failed at 0001-roles.sql, role "os_owner" already exists, nothing applied, the ledger's bootstrap row alone  1175ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > down → INSTANCE_DOWN, and the secret file stands as it stood: down does not remove it  1526ms
+ ✓ roles/without-the-bench.test.ts (20 tests) 10ms
+
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+   Start at  07:29:10
+   Duration  71.24s (transform 205ms, setup 0ms, collect 324ms, tests 70.71s, environment 0ms, prepare 61ms)
+

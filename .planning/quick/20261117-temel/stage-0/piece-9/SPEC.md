@@ -295,3 +295,135 @@ is tried on the bench first, as every upgrade is.
 - Older than this work (C): PUBLIC's TEMPORARY on the database — the ground A1 stood on; `anon`'s TRUNCATE on 60
   tables of the old `public`; both read policies ask the session's `realtime.topic()`, not the row's topic — a
   role that speaks SQL as `authenticated` reads every broadcast row, as the old policy already allowed.
+
+## 10. The second round built, its audit weighed (2026-11-29) **[lead]**
+
+**Built.** `adbe32d9` — the tests of the five directories and locks 5–9, alone, while the tree held the first design
+(red there: `evidence/round-2/runs/t1/old.out` … `t4/`); `a525398b` — the three files, alone. At the files' commit
+every lock is green (5: 55 cases, 6: 445, 7: 179, 8: 30, 9: 51; `LOCKS_RED pieces=9 red=0 owed=3` — 10, 11, 13:
+`evidence/round-2/verify-at-the-files-commit.log`), and the real chain's upgrade from the standing `from.txt` carries
+the three rows through the corrected file and replaces piece 8's door in place (`SNAPSHOT_EQUAL lines=165`,
+`ROWS_KEPT rows=3`, `OUTSIDE_EQUAL lines=368`, `SEPARATION_EQUAL lines=380`: `evidence/round-2/real-upgrade.out`).
+The hand-written real texts equal the lead's measured ones but for the two lines that had to differ (the file's hash,
+the door's setting). Against §9's bytes two things changed before the tests ran them — §9 said "ran unchanged" of the
+draft, and that was the draft: a comment line of `0005`, and `returns pg_catalog.void` in both function files (a test
+hand saw the bare `void`; the rule says every type).
+
+**What the hands stopped at, and the lead's judgement.** The separation proof's instrument predicted, from the
+caller's half alone, that `supabase_read_only_user` may read the view; the server refused, as the design says it must.
+The instrument was taught the server's rule — a statement through a view that is not `security_invoker` also needs
+the view OWNER's privilege on what the view rests on — from the catalogue, with no object named; no exception was
+written. A door of the old house form cannot be made in a transaction rolled back and still be called by another
+session: the control of the temporary-names case is made for its case and removed.
+
+**Who audited.** GPT-6.2 Sol at xhigh, this time to its end (211k tokens; `round-2-audit/SOL.md`) — the brief was a
+new one for the new design, in the first round's form, and was not flagged — and Fable 5.2 in its walled box
+(`round-2-audit/fable-audit.md`), blind, at the same time, from the same brief. **Both: the design stands.** Neither
+found a way for a login, `anon` or `authenticated` to write an `os:` row, for `os.broadcast` to write anything else,
+or for a caller's code to run as `os_owner`; both say the restrictive policy is what holds. Fable graded no A; Sol
+graded three, all in the tests.
+
+**Taken — fixed in this pass** (the corrections: one more change of the fifth file, three hands' tests):
+1. *The second wall said only half* (Sol B1, Fable B3 — both). The two send policies asked the topic, `private` and
+   the extension; the event and the payload were said once, by the function. Both policies now also ask `event <> ''`,
+   `jsonb_typeof(payload) = 'object'` and `payload ->> 'id' = id::text`: a door that wrote through the view without
+   `os.broadcast` is held to the row `os.broadcast` writes — the id too, so that two "looks" cannot be given one id by
+   any door. Measured before the tests (`evidence/round-2/corrections/measure-4/run.out`): each wrong row refused by
+   row security, the function's rows accepted. The file is corrected in place once more — it still stands in no kept
+   database. A break showed the payload's kind is implied by the id term (a payload that is no object has no `id`);
+   the kind stays said, by name.
+2. *"Not delivered" read at one instant* (Sol A1). The helper asked what had arrived the moment the subscriber's own
+   closing message arrived; a forbidden message arriving after it passed. It now watches for a named time after the
+   closing message, holds the subscriber's statuses unchanged meanwhile, and is shown red without the bench.
+3. *The sender was not asked* (Sol A2): a client's own send on the private topic is now asked of the sender too, with
+   `self: true` as well, and a control that an echo is seen where one exists.
+4. *A second transport* (Fable B2): a broadcast said over HTTP (`/realtime/v1/api/broadcast`, `private: true`) with a
+   user's token and with the anon key does not reach the private subscriber; with the service key it does, and that
+   is named below. The service answers `202` to all three: the answer says nothing of delivery.
+5. *A locked case that reached one file less* (Sol A3): piece 6a's B.5 stopped at `broadcast.sql` and no longer
+   showed `liveness_beat.sql` refused. Both are shown again — in the diverted state `os.broadcast` alone is given to
+   the installer, and the pass then stops at the second file. Graded B here, not A: the case's sentence — the
+   installer may not replace a door of another owner — was held throughout; a file's evidence was missing, and is
+   back.
+6. *The door's edges* (Sol B3, part of Fable's §6): a payload's own `private`, `extension`, `topic`, `event` keys
+   reach no column; JSON `null` refused; a "look" for work rolled back is not sent; `RETURNING` a constant and
+   `ON CONFLICT` on the view pinned as measured; a caller's `row_security = off` fails its own call and silences no
+   wall.
+7. *Delivery said exactly* (Sol B4): the payload compared for equality; the public channel `private:os:<x>` asked as
+   a receiver; a failed clean-up said, not swallowed.
+8. *Who passes the wall, by name from the catalogue* (Fable C2, Sol B6): a case reads who holds INSERT (and SELECT)
+   on `realtime.messages` and is not subject to its row security, and pins the list: INSERT — `postgres`,
+   `service_role`, `supabase_admin`, `supabase_realtime_admin`; SELECT — those four, `supabase_etl_admin` and
+   `supabase_read_only_user`. Subject to row security with INSERT: `os_owner` (the two policies) and `anon`,
+   `authenticated`, `dashboard_user`, `pg_write_all_data` (no policy lets them in).
+9. *An open sign-up* (Fable B1): see §8 below — named, and held by a case in the form of piece 7's OPEN case.
+10. *The instrument's reach said* (Sol B5): a comment — table-level privileges of the owner on what the `_RETURN`
+    rule rests on; column privileges, views over views, INSTEAD OF and `security_invoker` are not modelled and show
+    as a disagreement, never a false agreement (Fable read it the same way).
+
+**The rule for every door, completed** (Sol B2, Fable B5 — both; BUILD.md carries it): `set search_path = pg_catalog,
+pg_temp`; every relation and every type named with its schema, signature and body; AND: a door names objects of the
+foundation's own schemas and `pg_catalog` only — never `pg_temp`, never a schema a login may create in; no SQL is
+built from an argument; a door a login may call takes no polymorphic, `reg*` or `refcursor` parameter; a setting a
+door's work depends on is fixed by the door, by name. The snapshot holds every door's body line for line, so a bare
+name in a body is a changed text, not only a trap that may fire.
+
+**What the view and the policies cost the platform, measured** (Fable B4; `measure-4/run.out`): `alter column … type`
+on a column a policy names is refused — `cannot alter type of a column used in a policy definition` — and that was
+already true of `extension` through the old system's own policy; `drop column extension` is refused naming all four
+policies and the view; a column renamed is followed by the view; a column added, and `updated_at` dropped, are
+unhindered. So a realtime upgrade that retypes or drops `id`, `payload`, `event`, `topic`, `private` or `extension`
+stops until the view and the policies are dropped and made again by a new chain file — it is tried on the bench with
+the chain standing, as every upgrade is. If the platform ever recreates the table, the grant, the policies and the
+view are gone, the ledger still says the fifth file ran, and the snapshot is red: it is seen; a new file brings them
+back.
+
+**Not taken.**
+- `os.broadcast` does not fix `row_security` or the time zone itself: a caller that turns row security off fails its
+  own call, loudly, and gains nothing (pinned); the time zone is §8's. Neither is a wall; both are settled with the
+  first door that sends.
+- A longer watch for a reconnecting subscriber's "connection identity" (Sol A1's second half): the statuses held
+  unchanged through the watch say the same thing with what the client library shows.
+- Records, corrected here rather than in the evidence: `measure-3/p2f.out:60`'s label says "inserted_at given" — the
+  command gives none and the view has no such column; the row goes to the day's partition (Fable B6). §9's "3–6 ms"
+  is `p2de-client.out`'s 3.2–6.2 ms; `p2c6.out` has one malformed statement among the partition attempts — the locked
+  case says them cleanly for three roles (Sol B6).
+
+**§8 gains** (open conditions — named, not solved here):
+- **Stage 1 (identity and authority) and stage 5 — an open sign-up.** On the bench, and in the company's
+  configuration file (`supabase/config.toml`: `enable_signup = true`, confirmations off), whoever holds the anon key
+  and reaches the API signs itself up and is a signed-in client: "an anonymous client is refused" stands on the auth
+  service's setting, not on a policy. The read policy admits every signed-in client (§4.4). The identity piece closes
+  it — sign-up shut, or the policy asking who — and until then the case that shows it open is in the lock. The same
+  setting opens the OLD system's `dxb:` topics, which carry whole rows; whether the company's API can be reached from
+  outside the machine was not measured here.
+- **The platform's own that pass row security** — whoever the catalogue says holds INSERT or SELECT on
+  `realtime.messages` and is a superuser, has `BYPASSRLS` or owns the table (row security is not forced): they write
+  and read every `os:` row, the service key's role among them, over SQL and over the HTTP broadcast path. The list is
+  pinned by a case, by name.
+- **Stage 1 (the first sender):** the tenant's limits (100 events a second, 3,000 KB a payload —
+  `measure-1/c8-tenant.out`), shared with the old system's topics as far as was measured — whether an `os:` burst
+  drops `dxb:` messages was not; a client's `send` answers `"ok"` before the service has judged it; a door that sends
+  holds a lock on `realtime.messages` until its transaction ends — doors stay short and send last; a topic is not
+  bounded by the function: 5,000 repeated characters landed, 6,400 that do not compress failed at the table's index
+  (`54000`, loud); the row's day is the caller's session's — `inserted_at` is `now()` without a time zone — a session
+  twelve hours behind UTC wrote into yesterday's partition (five stand: yesterday to three days on), so the logins'
+  time zone is fixed before the first door sends; which characters and event names the service treats specially was
+  not measured.
+- **Stage 1 (topics by principal):** a read policy that looks into a table of `os` is evaluated as `authenticated` —
+  the first grant on `os` to a role that is not the chain's, and a line of the separation text.
+- **Stage 5:** in place of the old line about `anon` — whether the installer there is an inheriting member of the
+  owner of `realtime.messages` (it grants INSERT as that member), and what the installer already holds on `os`
+  before the file runs (the file's closing REVOKE takes a grant of the same grantor away).
+
+**The corrections, built.** `d6e101e6` — the corrections' tests with locks 5–9, alone, while the tree held the
+uncorrected file (the policy cases red on it: `evidence/round-2/corrections/runs/t1/old.out`, `t3/`); `ebb62538` —
+the corrected fifth file, alone (sha256 `52546add…`). At it every lock is green (5: 55 cases, 6: 445, 7: 179, 8: 30,
+9: 79; `LOCKS_RED pieces=9 red=0 owed=3`: `evidence/round-2/corrections/verify-at-the-corrected-file.log`) and the
+real upgrade with rows is green (`SNAPSHOT_EQUAL lines=165`, `ROWS_KEPT rows=3`, `OUTSIDE_EQUAL lines=374`,
+`SEPARATION_EQUAL lines=380`: `corrections/real-upgrade.out`). The hand-written texts equal the lead's measured ones
+line for line (`corrections/measure-4/real.*.txt`). No second audit round (the door): the corrections' tests and the
+corrected policies are read by the stage's audit (14). Said of the corrections, not hidden: the case of a "look" for
+work rolled back and the case of the view's edges were not shown red by a break; a failed clean-up's failing path
+was never exercised; under the break that lets `authenticated` insert, the plain own-send case goes red at the first
+subscriber and so never reaches the sender's check — the `self: true` case is the one that shows the sender red.

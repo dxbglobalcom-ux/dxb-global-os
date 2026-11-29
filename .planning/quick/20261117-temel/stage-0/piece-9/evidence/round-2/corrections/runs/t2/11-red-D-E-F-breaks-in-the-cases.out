@@ -1,0 +1,193 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > fresh makes an instance: INSTANCE_UP, listed 53402ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4 426ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > the bench says the instance's API address and keys; one test user is made in the instance's own auth; the trial door is made by the installer as os_owner, and stands 383ms
+ × broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with a payload equal to what was sent and one key more, `id`, the id of the row the send wrote — no other key more, none less; the send answered without error and wrote one row, and the arrival is asked apart from both 675ms
+   → a signed-in client on the private channel os:delivery-1d331d5f4e1e: expected { event: 'look', payload: { …(6) } } to deeply equal { event: 'look', payload: { …(6) } }
+ × broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready — whole, with its row's id, and exactly once: each client then receives a closing message, is watched, and holds each of the five marks one time 975ms
+   → a signed-in client on the private channel os:delivery-a45b306724bb: expected [ 1, 1, 1, 1, 1 ] to deeply equal [ 1, 1, 1, 1, 2 ]
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s, each whole and with its row's id; the anonymous client is then watched, was given no status meanwhile, holds neither message nor any mark of the control's readiness — and received nothing at all 10253ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.3 the old half by itself: a signed-in client on a private dxb: topic, once ready, receives what realtime.send wrote on it as the installer — by its mark, under its event, with the payload's content 389ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, is watched, and holds nothing sent on the dxb: topic — the message, and every mark of the dxb: reader's readiness 958ms
+ × broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader, whole and with its row's id; the ready dxb: reader then receives a message of its own by realtime.send, is watched, and holds nothing the door sent — the message, and every mark of the os: reader's readiness 469ms
+   → a signed-in client on the private channel os:delivery-5178126057c7: expected { event: 'look', payload: { …(3) } } to deeply equal { event: 'look', payload: { …(2) } }
+ × broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel, and a signed-in and an anonymous client that joined the public channel named private:os:<x>, receive nothing the door sends: the four are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it, whole and with its row's id; each of the four public subscribers then receives a public message of its own, is watched, and holds nothing the door sent — the message, and every mark of the control's readiness; the other way, each of the two says a broadcast of its own on the public channel, answered "ok" and received by the other, and the private control — which then receives a message of its own through the door and is watched — holds neither 1543ms
+   → a signed-in client on the public channel private:os:delivery-95dee352695d received what was not for it: expected [ { event: 'look', …(2) } ] to deeply equal []
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own and is watched; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either, asked the same way 1397ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a second signed-in client's own send on the private os: topic reaches nobody and writes no row: two signed-in clients are ready on the topic; the second says a broadcast on its channel and is answered "ok"; a message through the door then arrives at both — the second stood subscribed, and was given no other status — and the topic holds that one row more and no other; the first then receives a message of its own through the door, is watched, and holds nothing of what the second said — and the second, the sender, is asked the same way and holds nothing of it either 1469ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ the same send by a signed-in client whose channel was joined with the broadcast option self: true still brings the sender nothing, and nobody else anything: it and a second signed-in client are ready on the private os: topic; it says a broadcast on its channel and is answered "ok"; the sender, and then the other client, each receive a message of their own through the door, are watched, and hold nothing of what was said; the topic holds those two rows more and no other 1462ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ the control of the sender's silence — an echo is seen where there is one: on the public channel named os:<x> a signed-in client joined with self: true says a broadcast, is answered "ok", and receives its own message, whole and with no key added; an anonymous client on that channel receives it too 387ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ public sends on a channel named os:<x> and on one named private:os:<x>, by an anonymous and by a signed-in client, do not reach the private subscriber of os:<x>: on each of the two names both clients are ready on the public channel, each says a broadcast answered "ok" and the other receives it; the ready private subscriber then receives a message of its own through the door, and holds none of the four 1033ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a private message said over HTTP on an os: topic with the test user's access token as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other 960ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a private message said over HTTP on an os: topic with the anon key as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other 892ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a NAMED fact, not a wall — SPEC §8: the platform's service key speaks on every topic. A private message said over HTTP on an os: topic with the service key as the bearer IS delivered: the request is answered 202, the ready private subscriber receives it whole and with no key added, and no row is written for it 387ms
+ × broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ OPEN on this bench — SPEC §8 names it for the identity piece and for stage 5, which measures the company's: sign-up is open, so "an anonymous client is refused" stands on the auth service's setting and not on the policy — a client that holds only the anon key signs itself up with an address of its own making, is answered a session, joins the private os: topic, is ready, and receives a door's message whole and with its row's id 1584ms
+   → expected 'a session' to be 'no session' // Object.is equality
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.6 os_wake and dxb_ops_live do not meet: os_executor listens on os_wake and os_intake on dxb_ops_live, each on its own session; the old system's own trigger sends one — fired by one statement of the installer's, a row of public.decision_log — and os_engine sends the other with NOTIFY; each listener hears its own, then a closing notification of its own, and nothing else; the row and its receipt are taken back 31ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.6 with PUBLIC's EXECUTE on pg_notify() taken away by the superuser, as on the company: before, os_engine's pg_notify('os_wake') is heard; while it is taken away, NOTIFY os_wake from os_engine's session is still heard, its pg_notify() is refused (42501) and nothing of it is heard — a NOTIFY after it is; the superuser gives the EXECUTE back, and pg_notify() is heard again 148ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > the times of this run: at least one readiness and one delivery were timed — a count of none would say nothing was looked for — and the slowest of each is annotated 1ms
+
+   ❯ broadcast/delivery-on-a-fresh-instance.test.ts:97:11 times
+     ↳ slowest readiness 259.8 ms of 29 (at most 2 marks until one arrived); slowest delivery 6.3 ms of 40
+
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > what the cases opened, they closed, and the trial door goes: no client is open; the door stood until now, the installer removes it as os_owner, and no function of its name is left in os 17ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > down → INSTANCE_DOWN 1539ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with a payload equal to what was sent and one key more, `id`, the id of the row the send wrote — no other key more, none less; the send answered without error and wrote one row, and the arrival is asked apart from both
+AssertionError: a signed-in client on the private channel os:delivery-1d331d5f4e1e: expected { event: 'look', payload: { …(6) } } to deeply equal { event: 'look', payload: { …(6) } }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,10 +1,10 @@[39m
+[2m  {[22m
+[2m    "event": "look",[22m
+[2m    "payload": {[22m
+[2m      "beats": 3,[22m
+[32m-     "id": "00000000-0000-4000-8000-000000000000",[39m
+[31m+     "id": "589dc0cf-673c-4615-a678-abba28fbc47e",[39m
+[2m      "mark": "5958d4fca5e1",[22m
+[2m      "observed": "answers",[22m
+[2m      "parts": [[22m
+[2m        "a",[22m
+[2m        {[22m
+
+ ❯ expectArrived broadcast/fixtures/delivery-subscriber.ts:125:81
+    123|   const held = `it saw ${saw(subscriber)} and holds ${subscriber.recei…
+    124|   expect(arrived, `${subscriber.name} did not receive "${message.event…
+    125|   expect({ event: arrived?.event, payload: arrived?.payload }, subscri…
+       |                                                                                 ^
+    126|   theTimes.deliveries += 1;
+    127|   theTimes.slowestDeliveryMs = Math.max(theTimes.slowestDeliveryMs, (a…
+ ❯ broadcast/cases/delivery-to-a-signed-in-client.ts:25:7
+ ❯ withClients broadcast/fixtures/the-clients.ts:184:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready — whole, with its row's id, and exactly once: each client then receives a closing message, is watched, and holds each of the five marks one time
+AssertionError: a signed-in client on the private channel os:delivery-a45b306724bb: expected [ 1, 1, 1, 1, 1 ] to deeply equal [ 1, 1, 1, 1, 2 ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    1,[22m
+[2m    1,[22m
+[2m    1,[22m
+[2m    1,[22m
+[32m-   2,[39m
+[31m+   1,[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/delivery-to-a-signed-in-client.ts:48:78
+     46|         // Nothing is forbidden here: the closing message and the watc…
+     47|         await expectAliveAndWithout(client, scene.throughTheDoor, []);
+     48|         expect(sent.map((mark) => timesReceived(client, mark)), client…
+       |                                                                              ^
+     49|       }
+     50|     }),
+ ❯ withClients broadcast/fixtures/the-clients.ts:184:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader, whole and with its row's id; the ready dxb: reader then receives a message of its own by realtime.send, is watched, and holds nothing the door sent — the message, and every mark of the os: reader's readiness
+AssertionError: a signed-in client on the private channel os:delivery-5178126057c7: expected { event: 'look', payload: { …(3) } } to deeply equal { event: 'look', payload: { …(2) } }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "event": "look",[22m
+[2m    "payload": {[22m
+[2m      "id": "9794fefc-86eb-49c0-b112-9508432d78c3",[22m
+[2m      "mark": "8ff4b1b8a3b0",[22m
+[31m+     "of": "the foundation",[39m
+[2m    },[22m
+[2m  }[22m
+
+ ❯ expectArrived broadcast/fixtures/delivery-subscriber.ts:125:81
+    123|   const held = `it saw ${saw(subscriber)} and holds ${subscriber.recei…
+    124|   expect(arrived, `${subscriber.name} did not receive "${message.event…
+    125|   expect({ event: arrived?.event, payload: arrived?.payload }, subscri…
+       |                                                                                 ^
+    126|   theTimes.deliveries += 1;
+    127|   theTimes.slowestDeliveryMs = Math.max(theTimes.slowestDeliveryMs, (a…
+ ❯ broadcast/cases/delivery-os-and-dxb-apart.ts:51:7
+ ❯ withClients broadcast/fixtures/the-clients.ts:184:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel, and a signed-in and an anonymous client that joined the public channel named private:os:<x>, receive nothing the door sends: the four are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it, whole and with its row's id; each of the four public subscribers then receives a public message of its own, is watched, and holds nothing the door sent — the message, and every mark of the control's readiness; the other way, each of the two says a broadcast of its own on the public channel, answered "ok" and received by the other, and the private control — which then receives a message of its own through the door and is watched — holds neither
+AssertionError: a signed-in client on the public channel private:os:delivery-95dee352695d received what was not for it: expected [ { event: 'look', …(2) } ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "at": 68433.052495,[39m
+[31m+     "event": "look",[39m
+[31m+     "payload": {[39m
+[31m+       "for": "those who may read",[39m
+[31m+       "id": "d3712f05-4660-4b58-a00c-dfd4e5faf4d1",[39m
+[31m+       "mark": "14c816c2b07a",[39m
+[31m+     },[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ expectWatchedWithout broadcast/fixtures/delivery-subscriber.ts:154:74
+    152|   expect(saw(subscriber), `${subscriber.name} was given a status while…
+    153|   const mustNotHold = subscriber.received.filter((message) => marks.so…
+    154|   expect(mustNotHold, `${subscriber.name} received what was not for it…
+       |                                                                          ^
+    155| }
+    156| 
+ ❯ expectAliveAndWithout broadcast/fixtures/delivery-subscriber.ts:167:3
+ ❯ broadcast/cases/delivery-not-on-a-public-channel.ts:33:40
+ ❯ withClients broadcast/fixtures/the-clients.ts:184:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  broadcast/delivery-on-a-fresh-instance.test.ts > piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ OPEN on this bench — SPEC §8 names it for the identity piece and for stage 5, which measures the company's: sign-up is open, so "an anonymous client is refused" stands on the auth service's setting and not on the policy — a client that holds only the anon key signs itself up with an address of its own making, is answered a session, joins the private os: topic, is ready, and receives a door's message whole and with its row's id
+AssertionError: expected 'a session' to be 'no session' // Object.is equality
+
+Expected: [32m"[7mno[27m session"[39m
+Received: [31m"[7ma[27m session"[39m
+
+ ❯ broadcast/cases/delivery-open-sign-up.ts:19:24
+     17|       const topic = `os:${aTopicName()}`;
+     18|       const { answered, subscriber } = await scene.selfSignedUp(topic,…
+     19|       expect(answered).toBe("no session"); // BREAK F
+       |                        ^
+     20|       await ready(subscriber, scene.throughTheDoor);
+     21| 
+ ❯ withClients broadcast/fixtures/the-clients.ts:184:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/delivery-on-a-fresh-instance.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 19 passed (24)
+   Start at  07:17:48
+   Duration  81.18s (transform 118ms, setup 0ms, collect 181ms, tests 80.89s, environment 0ms, prepare 32ms)
+

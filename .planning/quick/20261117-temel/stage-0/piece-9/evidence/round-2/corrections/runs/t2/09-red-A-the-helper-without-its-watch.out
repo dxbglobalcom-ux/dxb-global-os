@@ -1,0 +1,102 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ × broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a subscriber acknowledged once, whose closing message arrives and to whom nothing forbidden comes, passes — and not before it was watched for 500 ms after the closing message; a message of another mark that arrives 100 ms after the closing one is not held against it 9ms
+   → expected 0.4831789999999785 to be greater than or equal to 495
+ × broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a forbidden message that arrives 100 ms AFTER the closing message fails the helper — "received what was not for it" 7ms
+   → promise resolved "undefined" instead of rejecting
+ ✓ broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a forbidden message held already, before the closing message was sent, fails the helper the same 6ms
+ × broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CLOSED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched" 6ms
+   → promise resolved "undefined" instead of rejecting
+ × broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CHANNEL_ERROR given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched" 6ms
+   → promise resolved "undefined" instead of rejecting
+ × broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status TIMED_OUT given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched" 5ms
+   → promise resolved "undefined" instead of rejecting
+ × broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status SUBSCRIBED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched" 6ms
+   → promise resolved "undefined" instead of rejecting
+ × broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a subscriber that left and came back BEFORE its closing message — CLOSED, then SUBSCRIBED again — fails the helper though nothing changed inside the watch: it was not watching throughout 6ms
+   → promise resolved "undefined" instead of rejecting
+ ✓ broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a subscriber whose closing message never arrives fails the helper — it is not said to be alive 3004ms
+ ✓ broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > the refused subscriber's half — it has no closing message of its own: given CHANNEL_ERROR and nothing after, with nothing arriving, it passes after 500 ms; a forbidden message 100 ms into the watch fails it, and so does an acknowledgement 100 ms into the watch 1101ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a subscriber acknowledged once, whose closing message arrives and to whom nothing forbidden comes, passes — and not before it was watched for 500 ms after the closing message; a message of another mark that arrives 100 ms after the closing one is not held against it
+AssertionError: expected 0.4831789999999785 to be greater than or equal to 495
+ ❯ broadcast/delivery-watch-without-the-bench.test.ts:70:42
+     68|     await expectAliveAndWithout(fed.subscriber, closing, [forbidden]);
+     69|     // A timer may fire a millisecond early by this clock: 495 ms is t…
+     70|     expect(performance.now() - closedAt).toBeGreaterThanOrEqual(495);
+       |                                          ^
+     71|     expect(fed.subscriber.received).toHaveLength(2);
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a forbidden message that arrives 100 ms AFTER the closing message fails the helper — "received what was not for it"
+AssertionError: promise resolved "undefined" instead of rejecting
+
+[32m- Expected:[39m 
+Error {
+  "message": "rejected promise",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ broadcast/delivery-watch-without-the-bench.test.ts:78:77
+     76|     const forbidden = aMark();
+     77|     const closing = fed.itsOwn(() => later(() => fed.receives(forbidde…
+     78|     await expect(expectAliveAndWithout(fed.subscriber, closing, [forbi…
+       |                                                                             ^
+     79|   });
+     80| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CLOSED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"
+ FAIL  broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CHANNEL_ERROR given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"
+ FAIL  broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status TIMED_OUT given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"
+ FAIL  broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status SUBSCRIBED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"
+AssertionError: promise resolved "undefined" instead of rejecting
+
+[32m- Expected:[39m 
+Error {
+  "message": "rejected promise",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ broadcast/delivery-watch-without-the-bench.test.ts:91:75
+     89|     const fed = aSubscriberOfOurOwn("SUBSCRIBED");
+     90|     const closing = fed.itsOwn(() => later(() => fed.isGiven(status)));
+     91|     await expect(expectAliveAndWithout(fed.subscriber, closing, [aMark…
+       |                                                                           ^
+     92|   });
+     93| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  broadcast/delivery-watch-without-the-bench.test.ts > piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a subscriber that left and came back BEFORE its closing message — CLOSED, then SUBSCRIBED again — fails the helper though nothing changed inside the watch: it was not watching throughout
+AssertionError: promise resolved "undefined" instead of rejecting
+
+[32m- Expected:[39m 
+Error {
+  "message": "rejected promise",
+}
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ broadcast/delivery-watch-without-the-bench.test.ts:96:80
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)
+   Start at  07:11:09
+   Duration  4.39s (transform 82ms, setup 0ms, collect 126ms, tests 4.16s, environment 0ms, prepare 31ms)
+

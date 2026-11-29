@@ -1,0 +1,136 @@
+== fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=55.8
+== chain up: CHAIN_GREEN applied=5 standing=5 functions=2 reference=0
+snapshot lines=165
+outside lines=374
+separation lines=380
+== the policies tried as os_owner
+SET
+ broadcast 
+-----------
+ 
+(1 row)
+
+ broadcast 
+-----------
+ 
+(1 row)
+
+-- through the view, the row whole and right: accepted
+INSERT 0 1
+-- the payload id is not the row id
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:8: ERROR:  new row violates row-level security policy for table "messages"
+-- the payload carries no id
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:10: ERROR:  new row violates row-level security policy for table "messages"
+-- the row id left to thepsql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:11: error: unterminated quoted string
+
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:12: ERROR:  new row violates row-level security policy for table "messages"
+-- event empty, event null
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:14: ERROR:  new row violates row-level security policy for table "messages"
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:15: ERROR:  new row violates row-level security policy for table "messages"
+-- payload a scalar, an array, json null, sql null
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:17: ERROR:  new row violates row-level security policy for table "messages"
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:18: ERROR:  new row violates row-level security policy for table "messages"
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:19: ERROR:  new row violates row-level security policy for table "messages"
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:20: ERROR:  new row violates row-level security policy for table "messages"
+-- returning a constant; on conflict do nothing; on conflict with a target
+ ?column? 
+----------
+        1
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:24: ERROR:  there is no unique or exclusion constraint matching the ON CONFLICT specification
+-- thepsql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:25: error: unterminated quoted string
+
+SET
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:27: ERROR:  query would be affected by row-level security policy for table "messages"
+RESET
+-- a session in another time zone
+SET
+ broadcast 
+-----------
+ 
+(1 row)
+
+SET
+ broadcast 
+-----------
+ 
+(1 row)
+
+RESET
+-- a very long topic
+ broadcast 
+-----------
+ 
+(1 row)
+
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/measure-4/policies.sql:37: ERROR:  index row size 6424 exceeds btree version 4 maximum 2704 for index "messages_2026_11_29_inserted_at_topic_idx"
+RESET
+-- what landed (read by the installer)
+ m4 | topic_length | event | private | extension |             payload              | id_is_the_rows | day_from_utc_today 
+----+--------------+-------+---------+-----------+----------------------------------+----------------+--------------------
+ t  |            5 | look  | t       | broadcast | {"mark": "utc-12"}               | t              |                 -1
+ t  |            5 | look  | t       | broadcast | {"mark": "through the function"} | t              |                  0
+ t  |            5 | look  | t       | broadcast | {"mark": "a caller id"}          | t              |                  0
+ t  |            5 | look  | t       | broadcast | {"mark": "view"}                 | t              |                  0
+ t  |            5 | look  | t       | broadcast | {}                               | t              |                  0
+ t  |            5 | look  | t       | broadcast | {}                               | t              |                  0
+ f  |         5003 | look  | t       | broadcast | {}                               | t              |                  0
+ t  |            5 | look  | t       | broadcast | {"mark": "utc+14"}               | t              |                  0
+(8 rows)
+
+== what the view's dependency refuses the platform (as supabase_admin, each rolled back)
+BEGIN
+psql:<stdin>:2: ERROR:  cannot alter type of a column used in a policy definition
+DETAIL:  policy os_broadcast_send on table realtime.messages depends on column "topic"
+ROLLBACK
+BEGIN
+psql:<stdin>:3: ERROR:  cannot alter type of a column used in a policy definition
+DETAIL:  policy os_broadcast_send on table realtime.messages depends on column "payload"
+ROLLBACK
+BEGIN
+psql:<stdin>:4: ERROR:  cannot drop desired object(s) because other objects depend on them
+DETAIL:  policy dxb_ceo_broadcast_read on table realtime.messages depends on column extension of table realtime.messages
+policy os_broadcast_read on table realtime.messages depends on column extension of table realtime.messages
+policy os_broadcast_send on table realtime.messages depends on column extension of table realtime.messages
+policy os_broadcast_send_only on table realtime.messages depends on column extension of table realtime.messages
+view os.realtime_messages depends on column extension of table realtime.messages
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+ROLLBACK
+BEGIN
+ALTER TABLE
+       pg_get_viewdef       
+----------------------------
+  SELECT id,               +
+     payload,              +
+     event_name AS event,  +
+     topic,                +
+     private,              +
+     extension             +
+    FROM realtime.messages;
+(1 row)
+
+ROLLBACK
+BEGIN
+ALTER TABLE
+ROLLBACK
+BEGIN
+psql:<stdin>:7: ERROR:  cannot alter column "inserted_at" because it is part of the partition key of relation "messages"
+ROLLBACK
+BEGIN
+ALTER TABLE
+ROLLBACK
+ partitions |        first        |        last         
+------------+---------------------+---------------------
+          5 | messages_2026_11_28 | messages_2026_12_02
+(1 row)
+
+ TimeZone 
+----------
+ UTC
+(1 row)
+
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT

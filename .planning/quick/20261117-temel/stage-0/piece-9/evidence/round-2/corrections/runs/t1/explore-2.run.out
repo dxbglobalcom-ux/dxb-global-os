@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ .planning/quick/20261117-temel/stage-0/piece-9/evidence/round-2/corrections/runs/t1/explore-2.test.ts (5 tests) 57192ms
+   ✓ piece 9 T1, the corrections — what the bench answers > an instance, the real chain, the logins, the trial door  55375ms
+   ✓ piece 9 T1, the corrections — what the bench answers > down → INSTANCE_DOWN  1675ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  06:53:32
+   Duration  57.43s (transform 93ms, setup 0ms, collect 129ms, tests 57.19s, environment 0ms, prepare 31ms)
+

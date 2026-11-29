@@ -523,7 +523,8 @@ runs a fixture chain on top of an instance the real chain built drops the real c
 (`dropTheRealChainsDoor`). **For every later piece that adds a door:** its file is in `db/functions/` alone;
 every relation in it is named with its schema (a bare name is found in the caller's `pg_temp` first, even under
 `search_path = ''`) and it never names `pg_temp`; a row its login needs is written by the schema file that
-makes the login. **For piece 9:** the first upgrade that carries rows through new files is yours — run
+makes the login — **completed by piece 9, whose note holds the whole rule: types too, and the setting is
+`pg_catalog, pg_temp`.** **For piece 9:** the first upgrade that carries rows through new files is yours — run
 `piece-8/evidence/real-upgrade.sh` (it stops at the first failure and checks the rows it gave). **For piece
 13:** the bench command's verdict on a database is the snapshot's, never `CHAIN_GREEN` alone (SPEC §10.1); it
 gives `real/rows.sql` and sees the rows given, as that script does. **For the stage's audit (14):** whether the
@@ -545,6 +546,42 @@ their own mark:* a signed-in client receives it; an anonymous one is refused; a 
 and not the `os:` one, and the reverse; `os_wake` and `dxb_ops_live` each deliver to their own listener only. A send
 that returns without error is not taken as delivery. Each object the chain owns outside `os` for this enters the
 snapshot by name.
+
+*Done 2026-11-29 (`piece-9/SPEC.md`: §1–§8 the first contract, §9 the first audit weighed and the second contract,
+§10 the second round built and its audit weighed; the evidence beside it). **The adaptation:** nobody the installer
+can reach may grant USAGE on schema `realtime`, so the sentence "a function owned by `os_owner` sends" is kept by
+another road than naming the table: the table's owner grants `os_owner` INSERT and nothing else; a view of `os`,
+made by the installer and handed to the owner, carries the table under a name of `os`; `os.broadcast(topic, event,
+payload)` — the owner's, granted to no one, called by the doors — writes through it; two policies name the owner,
+one restrictive, and both hold the whole row: an `os:` topic, private, a broadcast, an event named, a payload that
+is an object and carries the row's id. **What the first round got wrong, said plainly:** it gave a role of its own
+a membership in `anon` to reach the table, and its function declared a bare type under `search_path = ''`; the
+first audit (Fable in its box and an Opus stand-in — both GPT auditors were stopped by their provider's filter)
+showed by a run that a service login could have run its own code under that role through the first door of `os`.
+Nothing called it yet. The design was replaced, not patched; the second audit (Sol to its end, and Fable) found no
+way through it and ten things to make firmer, all taken (§10). **The rule for every door of `os`, whole:** its file
+is in `db/functions/` alone; `security definer set search_path = pg_catalog, pg_temp`; every relation and every
+type — signature and body — named with its schema; only objects of the foundation's own schemas and `pg_catalog`,
+never `pg_temp`, never a schema a login may create in; no SQL built from an argument; a door a login may call takes
+no polymorphic, `reg*` or `refcursor` parameter; a setting its work depends on is fixed by the door, by name; a row
+its login needs is written by the schema file that makes the login. `os.liveness_beat()` was brought to the form.
+**For every later piece that adds a real file** (my miss in the first round): it reaches `snapshot`, `outside`,
+`upgrade`, `separation` (the texts AND the attempts), `roles`, `liveness`, `broadcast` — every directory's files are
+run with the new file present before the lock commit, not only the ones briefed. A function file added changes the
+chain's verdict (`functions=N`) in four case files and makes the fixture chains drop one more door. **Left open,
+named in SPEC §8 and §10:** *9b, owed before the stage closes* — the snapshot reads every policy of a table a chain
+role is granted on or named in a policy of (`os_broadcast_read` names no chain role and is held by the outside
+text alone); *stage 1, identity:* sign-up is open on the bench and in the company's configuration — whoever holds
+the anon key and reaches the API is a signed-in client, and the read policy admits every signed-in client (a case
+holds it as OPEN); *stage 1, the first sender:* a "look" can be lost (an acknowledged subscription is not yet a live
+one), the tenant's limits, a topic's length, the caller's time zone deciding the row's day, a door that sends holds
+a lock on the platform's table until it ends; *stage 5:* whether the installer there is an inheriting member of the
+table's owner; *every platform upgrade:* a column of `realtime.messages` that a policy or the view names cannot be
+retyped or dropped until they are — tried on the bench with the chain standing. The platform's own roles that pass
+row security write and read every `os:` row; a case pins them by name. Costs (this piece, three lead sessions):
+the first round as its note lists; the second — test hands on Fable 5.2 at high 316k and 259k, at medium 130k and
+191k; on Opus 5.5 at high 284k, 255k, 160k; Sol 212k, to its end; Fable's audit in its box; three `verify --all`
+and three whole runs of the seven directories before a lock; the account's week 35 % → 41 %.*
 
 **10 — the clock, measured.** pg-boss's own objects are installed in `os_clock` with set-up authority, as a ledgered
 step that records the library's version; the engine's login runs it with migration off. *Shown:* the least rights the

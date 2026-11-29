@@ -1,0 +1,189 @@
+== as the installer: the catalogue
+> select p.policyname::text || ' ' || p.permissive || ' ' || p.cmd || ' to ' || pg_catalog.array_to_string(p.roles, ', ') || ' using ' || coalesce(p.qual, '-') || ' with check ' || coalesce(p.with_check, '-') from pg_catalog.pg_policies p where p.schemaname = 'realtime' and p.tablename = 'messages' order by p.policyname collate "C"
+    dxb_ceo_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) with check -
+    os_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) with check -
+    os_broadcast_send PERMISSIVE INSERT to os_owner using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+    os_broadcast_send_only RESTRICTIVE INSERT to os_owner using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+    (SELECT 4)
+> select c.relrowsecurity, c.relforcerowsecurity, pg_catalog.pg_get_userbyid(c.relowner), c.relkind, c.relacl::text from pg_catalog.pg_class c where c.oid = 'realtime.messages'::pg_catalog.regclass
+    true | false | supabase_realtime_admin | p | {supabase_realtime_admin=arwdDxtm/supabase_realtime_admin,postgres=arwdDxtm/supabase_realtime_admin,dashboard_user=arwdDxtm/supabase_realtime_admin,anon=arw/supabase_realtime_admin,authenticated=arw/supabase_realtime_admin,service_role=arw/supabase_realtime_admin,os_owner=a/supabase_realtime_admin}
+    (SELECT 1)
+> select conname, contype, pg_catalog.pg_get_constraintdef(oid) from pg_catalog.pg_constraint where conrelid = 'realtime.messages'::pg_catalog.regclass
+    messages_payload_exclusive | c | CHECK (((payload IS NULL) OR (binary_payload IS NULL))) NOT VALID
+    messages_pkey | p | PRIMARY KEY (id, inserted_at)
+    (SELECT 2)
+> select indexrelid::pg_catalog.regclass::text, pg_catalog.pg_get_indexdef(indexrelid) from pg_catalog.pg_index where indrelid = 'realtime.messages'::pg_catalog.regclass
+    realtime.messages_pkey | CREATE UNIQUE INDEX messages_pkey ON ONLY realtime.messages USING btree (id, inserted_at)
+    realtime.messages_inserted_at_topic_index | CREATE INDEX messages_inserted_at_topic_index ON ONLY realtime.messages USING btree (inserted_at DESC, topic) WHERE ((extension = 'broadcast'::text) AND (private IS TRUE))
+    (SELECT 2)
+> select attname, atttypid::pg_catalog.regtype::text, attnotnull, pg_catalog.pg_get_expr(d.adbin, d.adrelid) from pg_catalog.pg_attribute a left join pg_catalog.pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum where a.attrelid = 'realtime.messages'::pg_catalog.regclass and a.attnum > 0 order by a.attnum
+    ........pg.dropped.1........ | - | false | null
+    ........pg.dropped.2........ | - | false | null
+    topic | text | true | null
+    extension | text | true | null
+    payload | jsonb | false | null
+    event | text | false | null
+    private | boolean | false | false
+    updated_at | timestamp without time zone | true | now()
+    inserted_at | timestamp without time zone | true | now()
+    id | uuid | true | gen_random_uuid()
+    binary_payload | bytea | false | null
+    (SELECT 11)
+> 
+select r.rolname::text || ' super=' || r.rolsuper || ' bypassrls=' || r.rolbypassrls || ' login=' || r.rolcanlogin || ' inherit=' || r.rolinherit
+       || ' insert=' || pg_catalog.has_table_privilege(r.oid, t.oid, 'insert') || ' select=' || pg_catalog.has_table_privilege(r.oid, t.oid, 'select')
+       || ' owner=' || pg_catalog.pg_has_role(r.oid, t.relowner, 'usage') || ' passes=' || coalesce(case when r.rolsuper then 'a superuser' when r.rolbypassrls then 'BYPASSRLS'
+                     when not t.relforcerowsecurity and pg_catalog.pg_has_role(r.oid, t.relowner, 'usage') then 'holds the owner''s rights' end, '-')
+       || ' member of ' || coalesce((select pg_catalog.string_agg(m.roleid::pg_catalog.regrole::text || '/' || m.inherit_option, ', ') from pg_catalog.pg_auth_members m where m.member = r.oid), '-')
+  from pg_catalog.pg_roles r, pg_catalog.pg_class t where t.oid = 'realtime.messages'::pg_catalog.regclass order by r.rolname collate "C"
+    anon super=false bypassrls=false login=false inherit=true insert=true select=true owner=false passes=- member of -
+    authenticated super=false bypassrls=false login=false inherit=true insert=true select=true owner=false passes=- member of -
+    authenticator super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of anon/false, authenticated/false, service_role/false
+    dashboard_user super=false bypassrls=false login=false inherit=true insert=true select=true owner=false passes=- member of -
+    os_engine super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of -
+    os_executor super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of -
+    os_intake super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of -
+    os_owner super=false bypassrls=false login=false inherit=false insert=true select=false owner=false passes=- member of -
+    os_reader super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of -
+    pg_checkpoint super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_create_subscription super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_database_owner super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_execute_server_program super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_maintain super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_monitor super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of pg_read_all_settings/true, pg_read_all_stats/true, pg_stat_scan_tables/true
+    pg_read_all_data super=false bypassrls=false login=false inherit=true insert=false select=true owner=false passes=- member of -
+    pg_read_all_settings super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_read_all_stats super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_read_server_files super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_signal_backend super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_stat_scan_tables super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_use_reserved_connections super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pg_write_all_data super=false bypassrls=false login=false inherit=true insert=true select=false owner=false passes=- member of -
+    pg_write_server_files super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    pgbouncer super=false bypassrls=false login=true inherit=true insert=false select=false owner=false passes=- member of -
+    postgres super=false bypassrls=true login=true inherit=true insert=true select=true owner=true passes=BYPASSRLS member of anon/true, authenticated/true, service_role/true, authenticator/true, pg_monitor/true, pg_read_all_data/true, pg_signal_backend/true, pg_create_subscription/true, supabase_privileged_role/true, supabase_functions_admin/true, supabase_realtime_admin/true, os_owner/false, os_engine/false, os_executor/false, os_intake/false, os_reader/false, os_owner/false
+    service_role super=false bypassrls=true login=false inherit=true insert=true select=true owner=false passes=BYPASSRLS member of -
+    supabase_admin super=true bypassrls=true login=true inherit=true insert=true select=true owner=true passes=a superuser member of -
+    supabase_auth_admin super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of -
+    supabase_etl_admin super=false bypassrls=true login=true inherit=true insert=false select=true owner=false passes=BYPASSRLS member of pg_read_all_data/true, pg_monitor/true, supabase_privileged_role/true
+    supabase_functions_admin super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of -
+    supabase_privileged_role super=false bypassrls=false login=false inherit=true insert=false select=false owner=false passes=- member of -
+    supabase_read_only_user super=false bypassrls=true login=true inherit=true insert=false select=true owner=false passes=BYPASSRLS member of pg_read_all_data/true, pg_monitor/true
+    supabase_realtime_admin super=false bypassrls=false login=false inherit=false insert=true select=true owner=true passes=holds the owner's rights member of -
+    supabase_replication_admin super=false bypassrls=false login=true inherit=true insert=false select=false owner=false passes=- member of -
+    supabase_storage_admin super=false bypassrls=false login=true inherit=false insert=false select=false owner=false passes=- member of authenticator/false
+    (SELECT 36)
+> select polname::text, polcmd::text, polpermissive, polroles::pg_catalog.regrole[]::text from pg_catalog.pg_policy where polrelid = 'realtime.messages'::pg_catalog.regclass order by 1
+    dxb_ceo_broadcast_read | r | true | {authenticated}
+    os_broadcast_read | r | true | {authenticated}
+    os_broadcast_send | a | true | {os_owner}
+    os_broadcast_send_only | a | false | {os_owner}
+    (SELECT 4)
+== as os_engine on its own session
+> set row_security = off
+    (SET null)
+> show row_security
+    off
+    (SHOW null)
+> select os.trial_send('os:explore-off', 'look', '{"mark":"off"}'::pg_catalog.jsonb)
+    REFUSED 42501 query would be affected by row-level security policy for table "messages"
+> reset row_security
+    (RESET null)
+> select os.trial_send('os:explore-off', 'look', '{"mark":"on again"}'::pg_catalog.jsonb)
+    
+    (SELECT 1)
+> begin
+    (BEGIN null)
+> select os.trial_send('os:explore-rolled-back', 'look', '{"mark":"rolled back"}'::pg_catalog.jsonb)
+    
+    (SELECT 1)
+> rollback
+    (ROLLBACK null)
+> select os.trial_send('os:explore-null', 'look', 'null'::pg_catalog.jsonb)
+    REFUSED 22023 os.broadcast: the payload is an object
+> select os.trial_send('os:explore-keys', 'look', '{"private":false,"extension":"presence","topic":"dxb:x","event":"other"}'::pg_catalog.jsonb)
+    
+    (SELECT 1)
+== as os_owner on the installer's session, through the view, in one transaction rolled back (each attempt in a savepoint)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000001', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000001"}')
+    (INSERT 1)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000002', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000002"}') returning 1
+    1
+    (INSERT 1)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000003', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000003"}') returning id
+    REFUSED 42501 permission denied for table messages
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000004', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000004"}') on conflict do nothing
+    (INSERT 1)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000004', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000004"}') on conflict do nothing
+    (INSERT 0)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000005', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000005"}') on conflict (id) do nothing
+    REFUSED 42P10 there is no unique or exclusion constraint matching the ON CONFLICT specification
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000006', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000006"}') on conflict (id, inserted_at) do nothing
+    REFUSED 42703 column "inserted_at" does not exist
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000007', 'os:explore', 'broadcast', true, 'look', '"scalar"')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000008', 'os:explore', 'broadcast', true, 'look', '[{"id":"aaaaaaaa-0000-4000-8000-000000000008"}]')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000009', 'os:explore', 'broadcast', true, 'look', 'null')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000009', 'os:explore', 'broadcast', true, 'look', null)
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000009', 'os:explore', 'broadcast', true, 'look', '{}')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000009', 'os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000001"}')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000009', 'os:explore', 'broadcast', true, '', '{"id":"aaaaaaaa-0000-4000-8000-000000000009"}')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000009', 'os:explore', 'broadcast', true, null, '{"id":"aaaaaaaa-0000-4000-8000-000000000009"}')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+> insert into os.realtime_messages (topic, extension, private, event, payload) values ('os:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000009"}')
+    REFUSED 42501 new row violates row-level security policy for table "messages"
+== what stands in the transaction, read by the installer
+> select m.id::text || ' ' || m.topic || ' ' || m.event || ' ' || m.payload::text from realtime.messages m where m.topic like 'os:explore%' order by m.id
+    044d22f1-985e-4b3c-bffe-dbfe9dedf777 os:explore-keys look {"id": "044d22f1-985e-4b3c-bffe-dbfe9dedf777", "event": "other", "topic": "dxb:x", "private": false, "extension": "presence"}
+    aaaaaaaa-0000-4000-8000-000000000001 os:explore look {"id": "aaaaaaaa-0000-4000-8000-000000000001"}
+    aaaaaaaa-0000-4000-8000-000000000002 os:explore look {"id": "aaaaaaaa-0000-4000-8000-000000000002"}
+    aaaaaaaa-0000-4000-8000-000000000004 os:explore look {"id": "aaaaaaaa-0000-4000-8000-000000000004"}
+    d29aeff9-c808-4879-83b2-0dc686b8eabc os:explore-off look {"id": "d29aeff9-c808-4879-83b2-0dc686b8eabc", "mark": "on again"}
+    (SELECT 5)
+== the restrictive policy beside a wide one
+> create policy t1_wide on realtime.messages for insert to public with check (true)
+    (CREATE null)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000007', 'os:explore', 'broadcast', true, 'look', '"scalar"')
+    REFUSED 42501 new row violates row-level security policy "os_broadcast_send_only" for table "messages"
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000008', 'dxb:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000008"}')
+    REFUSED 42501 new row violates row-level security policy "os_broadcast_send_only" for table "messages"
+> drop policy os_broadcast_send_only on realtime.messages
+    (DROP null)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000007', 'os:explore', 'broadcast', true, 'look', '"scalar"')
+    (INSERT 1)
+> insert into os.realtime_messages (id, topic, extension, private, event, payload) values ('aaaaaaaa-0000-4000-8000-000000000008', 'dxb:explore', 'broadcast', true, 'look', '{"id":"aaaaaaaa-0000-4000-8000-000000000008"}')
+    (INSERT 1)
+== after the rollback, and what the engine's calls left
+> select m.topic || ' ' || m.event || ' ' || m.private || ' ' || m.extension || ' ' || (m.payload - 'id')::text || ' id is the row''s=' || ((m.payload ->> 'id') = m.id::text) from realtime.messages m where m.topic like 'os:explore%' or m.topic like 'dxb:%' order by m.inserted_at, m.id
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-storyboard-previz", "type": "employee.created", "event_id": "856b505c-c265-44d2-9256-5109d1085222", "department": "media-studio", "employee_id": "94b800f2-a052-4463-a82a-16e46ea3c1d4"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-product-brand-consistency", "type": "employee.created", "event_id": "84ff7af1-aac7-4cd9-9c20-9c3c07e5bd6f", "department": "media-studio", "employee_id": "c26272a1-f3ce-4c16-a6bd-4b35f68cd39e"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-film-director", "type": "employee.created", "event_id": "ddbc7205-59e2-4903-a582-c83934f36531", "department": "media-studio", "employee_id": "8620d521-3cec-44a4-b259-52cba8036e9a"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-sound-music", "type": "employee.created", "event_id": "fff61d23-7c44-4ff8-b3cb-49d138f8dea7", "department": "media-studio", "employee_id": "7d4bdbb6-5a50-4486-95cd-9ca6c4ce464a"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-creative-director", "type": "employee.created", "event_id": "a6b36a5d-c6cf-4560-b354-03cab9dffc3e", "department": "media-studio", "employee_id": "950eed97-e0b4-4b84-bc4a-2c581d974344"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-cinematographer", "type": "employee.created", "event_id": "2f7d64ca-0706-4592-9982-5c9eac1b4e76", "department": "media-studio", "employee_id": "0599c038-c8c9-46fa-8fbd-845759d17236"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-delivery-qc", "type": "employee.created", "event_id": "7be39476-d95c-4b2f-befe-34aa5372994f", "department": "media-studio", "employee_id": "54f3b35f-afe6-4759-921e-e5d64d1ab71a"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-advertising-director", "type": "employee.created", "event_id": "89926f0e-d075-4261-b359-465d0089cf49", "department": "media-studio", "employee_id": "2d560888-7bcc-419b-82e1-49d4386461fa"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-ai-video-engineer", "type": "employee.created", "event_id": "de8d49f3-7495-4d4d-9c1a-fa92ebc72b09", "department": "media-studio", "employee_id": "d6617fb2-8e85-4ae1-aa08-41c02f16dd55"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-vfx-post", "type": "employee.created", "event_id": "79b4f641-5716-4ff1-9214-bae12b41d1e8", "department": "media-studio", "employee_id": "62a6c6c8-bb01-47e7-9f57-d907ea55dc90"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-screenwriter", "type": "employee.created", "event_id": "590cd2eb-4b9d-4fc6-b276-91d30e672971", "department": "media-studio", "employee_id": "ddb16870-258b-4c6e-b2f9-4c3576cbfe64"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-failure-analysis", "type": "employee.created", "event_id": "b249a9fb-a080-479a-914c-c18fda7ba037", "department": "media-studio", "employee_id": "3626ae8a-5d2e-49a6-8018-d77f2b172a98"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-character-identity", "type": "employee.created", "event_id": "d8615ef3-ef13-4809-8758-ef4f03603a77", "department": "media-studio", "employee_id": "c8b5f459-0362-495e-a728-c6c7fb6d4131"} id is the row's=true
+    dxb:org employee.created true broadcast {"ts": "2026-11-29T05:54:24.654404+00:00", "slug": "media-continuity", "type": "employee.created", "event_id": "d3870a5a-b49b-4588-b42a-92ed496c44db", "department": "media-studio", "employee_id": "e1ea1132-fa5b-4a58-ae73-603e5ff16ca5"} id is the row's=true
+    dxb:settings library_item.changed true broadcast {"ts": "2026-11-29T05:54:24.771082+00:00", "corr": {}, "type": "library_item.changed", "actor": "ceo", "entity": {"id": "95635a6c-2591-46df-b2a4-0f126bfff654", "kind": "library_item"}, "payload": {"op": "register", "kind": "mcp", "name": "dxb-mcp/media", "change_id": 1}, "event_id": "17a6b24e-af98-4172-81d2-81d88559f5eb"} id is the row's=true
+    dxb:settings library_grant.changed true broadcast {"ts": "2026-11-29T05:54:24.771082+00:00", "corr": {}, "type": "library_grant.changed", "actor": "ceo", "entity": {"id": "95635a6c-2591-46df-b2a4-0f126bfff654", "kind": "library_item"}, "payload": {"op": "grant", "grant_id": 1, "grantee_id": "media-studio", "grantee_kind": "department"}, "event_id": "462b509a-18cc-408d-b84e-36a537382303"} id is the row's=true
+    dxb:settings library_grant.changed true broadcast {"ts": "2026-11-29T05:54:25.331413+00:00", "corr": {}, "type": "library_grant.changed", "actor": "ceo", "entity": {"id": "95635a6c-2591-46df-b2a4-0f126bfff654", "kind": "library_item"}, "payload": {"op": "grant", "grant_id": 3, "grantee_id": "261c72e9-96cc-465e-accd-9f7bd9fb81ef", "grantee_kind": "employee"}, "event_id": "9e527f8a-583d-45be-8ca8-b0be9041bce5"} id is the row's=true
+    dxb:settings library_grant.changed true broadcast {"ts": "2026-11-29T05:54:25.331413+00:00", "corr": {}, "type": "library_grant.changed", "actor": "ceo", "entity": {"id": "95635a6c-2591-46df-b2a4-0f126bfff654", "kind": "library_item"}, "payload": {"op": "grant", "grant_id": 2, "grantee_id": "d2e90c95-a6da-4c05-83aa-411dc36a7463", "grantee_kind": "employee"}, "event_id": "fec225ff-3081-445b-acd5-1676ccb3e3c8"} id is the row's=true
+    dxb:settings routing.changed true broadcast {"op": "succession", "ts": "2026-11-29T05:54:26.601935+00:00", "new": "claude-opus-5-5", "old": "fable-5", "type": "routing.changed", "audit_id": 32, "event_id": "e048a304-1781-49f5-b971-30571d84303d"} id is the row's=true
+    dxb:settings routing.changed true broadcast {"op": "succession", "ts": "2026-11-29T05:54:26.601935+00:00", "new": "gpt-6.1-sol", "old": "codex-5.6", "type": "routing.changed", "audit_id": 34, "event_id": "a7555365-31f5-4dbc-b0bb-ee007d18756a"} id is the row's=true
+    dxb:settings routing.changed true broadcast {"op": "succession", "ts": "2026-11-29T05:54:26.601935+00:00", "new": "claude-sonnet-5-5", "old": "claude-sonnet-5", "type": "routing.changed", "audit_id": 33, "event_id": "0c2a75f0-f503-43b7-b865-f405bda8d41d"} id is the row's=true
+    dxb:settings routing.changed true broadcast {"op": "succession_undo", "ts": "2026-11-29T05:54:26.726743+00:00", "new": "claude-opus-5-5", "old": "fable-5", "type": "routing.changed", "audit_id": 35, "event_id": "243ab20c-034e-43d7-82de-72fa72d01dab"} id is the row's=true
+    dxb:settings routing.changed true broadcast {"op": "succession", "ts": "2026-11-29T05:54:26.960144+00:00", "new": "claude-opus-5-5", "old": "fable-5", "type": "routing.changed", "audit_id": 38, "event_id": "0ed26c3b-6915-4508-8e56-e8da999df447"} id is the row's=true
+    os:explore-off look true broadcast {"mark": "on again"} id is the row's=true
+    os:explore-keys look true broadcast {"event": "other", "topic": "dxb:x", "private": false, "extension": "presence"} id is the row's=true
+    (SELECT 25)
