@@ -1,0 +1,13 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests) 53644ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > fresh makes an instance: INSTANCE_UP, listed  50759ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  435ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > down → INSTANCE_DOWN  1524ms
+
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  20:34:07
+   Duration  53.91s (transform 105ms, setup 0ms, collect 148ms, tests 53.64s, environment 0ms, prepare 30ms)
+

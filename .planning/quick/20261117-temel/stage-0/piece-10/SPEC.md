@@ -212,6 +212,38 @@ two. The places are listed in `evidence/reading-chain.md` §2.5 (the reading han
 The real outside and separation texts are not expected to change (§2.3); if a run says otherwise the hand stops
 and reports.
 
+### 5a. What the tests pinned beyond §5 — read and accepted by the lead
+
+**T1** (15 tests in one file, 92 s): the byte form of the three things the file's text is less than the library's
+(`BEGIN;` and `COMMIT;` with their lines, the schema statement without its `;`), each also counted in any spelling;
+no relation of another kind and `job_state` the only type of its own; a null ACL read as the default it stands for
+(else PUBLIC's EXECUTE on a function would be invisible); the same `has_*_privilege` questions answering exactly the
+seventeen for `os_engine`; the server's words beside each `42501`; after each refused start the version row as the
+owner set it, and a caller that hands `openClock` a second argument asking for migration refused the same; in the two
+clocks' case the old clock's supervision off as well as its cron loop, neither job table holding the other's marks,
+and `pgboss` compared whole before and after. Each case was seen red on a wrong state or a wrong module by its hand
+(its report; the outputs were scratch files), and the directory red on a tree without the code by the lead
+(`evidence/red-without-the-code.out`).
+
+**T2 — what the two files reached that §5 had not named** (each the hand's stop, the lead's decision):
+
+- **The rows text reads the clock's schema** (`rows` reads every table of the covered schemas): the line
+  `row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}` stands in
+  `upgrade/expected/a.rows.txt`, `b.rows.txt`, `CLEAN_B_ROWS`, `C6_TEXT`; the kept counts move by one
+  (`upgraded` 8 → 9 and 16 → 17; `liveness` T1.8 3 → 4 — there the count is the rows of the text taken before, and
+  the version row was written by the first build, so it is kept, not new). Right, not a defect: the version row is
+  a row of the foundation an upgrade must keep. Its cost is limit 8 below.
+- **`upgrade/upgraded` C.7 and C.8** read the rows text through `os_reader`, which holds nothing in `os_clock`
+  (§2.9) and was refused at the schema before row security could speak. The case's own grant now follows the text:
+  beside SELECT on everything of `os` it gives, inside the case, USAGE on `os_clock` and SELECT on its tables. What
+  C.7 says — row security alone refuses — is unchanged.
+- **`outside/the-third-file-on-shapes`**: the routines a real build changes are the 28, the two doors and the
+  clock's five functions, named.
+- **`separation`**: with `os_clock` in `SCHEMAS.new` (and in `text-form.ts`'s `isOnTheNewSide`) every file is green
+  and no expected value moved. How many attempts the sweep makes on `os_clock` is not printed by the test.
+- **`upgrade/cases/the-texts.ts`**: a ledger position of 10 stands, by bytes, between 1 and 2 — measured by
+  `upgrade/clean` (`SNAPSHOT_EQUAL` against `b.snapshot.txt`); the case's expected list is sorted the same way.
+
 ## 6. Known limits, said before the build
 
 1. **The login can stall its own clock.** UPDATE on a table lets its holder take an `ACCESS EXCLUSIVE` lock on it;
@@ -228,16 +260,31 @@ and reports.
 6. **Rows are not in the snapshot.** A queue or schedule row a later file writes is held by that file's ledger
    hash, not by a line of the text.
 7. **The connection pool** (default ceiling 10) is not set here; stage 1.
+8. **The rows text reads the clock's tables.** On a fresh build that is one row. Once an engine runs, `version`'s
+   three timestamps move every few seconds and jobs come and go: a rows proof taken across an upgrade (`rows
+   --kept`) with the clock running would call those rows changed. The proof is taken with the engine stopped —
+   stage 5's to arrange; nothing runs a clock at stage 0.
+9. **PostgreSQL's own USAGE on row types.** PUBLIC holds the built-in USAGE on the row types of the clock's
+   relations (a null ACL; `job_state`, the one type of its own, is closed). It gives no reach to a table: without
+   USAGE on the schema the type cannot be named. T1.3 reads defaults only for types of their own.
+10. **After a refused start the library's pool stays open and `stop()` does nothing** (read in the library, not
+    measured for how long) — the engine of stage 1 must end the process, not retry in place.
 
 ## 7. The lock and the order of commits **[lead]**
 
-1. `records`: this contract and the evidence.
-2. `chore`: the package's frame — `foundation/clock/package.json`, the workspace's lock file — nothing else, so
-   that the lock file's hash is final before any lock is made.
-3. `test`: T1 with lock `piece-10`, T2 with locks 1–9 made again; the lead has seen T1 red without the files and
-   the module, and every directory green with them present.
-4. `feat`: the two files and `foundation/clock/src/index.ts`.
-5. `pnpm foundation:verify --all --rev HEAD` and the real upgrade; then one blind audit — Sol and Fable side by
+1. `records` `03be4cf0`: this contract and the evidence.
+2. `chore` `bd0a4672`: the package's frame — `foundation/clock/package.json`, the tests' manifest, the workspace's
+   lock file — so that the lock file's hash is final before any lock is made.
+3. `feat` `e8f79d1e`: `foundation/clock/src/index.ts`, alone and BEFORE its tests — a departure from "tests first",
+   forced and named: the lock tool collects a test file's cases by importing it (`LOCK_REFUSED … fails to collect`),
+   so a test that imports the module by name cannot be locked while the module is absent. The tests were written
+   from the contract by a hand that did not write it, and the lead saw them red on a tree without it
+   (`evidence/red-without-the-code.out`).
+4. `test` `dd93de0d`: T1 with lock `piece-10`, T2 with locks 1–9 made again (the case counts of 1–9 unchanged) —
+   after the lead's run of every affected directory with the code present (`evidence/lead-run.log`: 22 files,
+   `LEAD_RUN red=0`). Red at this commit: the two schema files are not in it.
+5. `feat` `23d268da`: the two schema files, the fixed bytes.
+6. `pnpm foundation:verify --all --rev HEAD` and the real upgrade; then one blind audit — Sol and Fable side by
    side (a login's rights) — its findings fixed; the records.
 
 ## 8. Done when

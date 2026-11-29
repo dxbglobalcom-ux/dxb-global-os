@@ -1,0 +1,26 @@
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  clock/on-a-fresh-instance.test.ts [ clock/on-a-fresh-instance.test.ts ]
+Error: Failed to resolve entry for package "@dxb-foundation/clock". The package may have incorrect main/module/exports specified in its package.json.
+  Plugin: vite:import-analysis
+  File: /home/dxb/DxB Global OS/foundation/tests/clock/fixtures/the-clocks.ts:10:26
+  3  |  import { expect } from "vitest";
+  4  |  import { loginConnectionString } from "@dxb-foundation/bench";
+  5  |  import { openClock } from "@dxb-foundation/clock";
+     |                             ^
+  6  |  import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
+  7  |  import { asLogin } from "../../roles/fixtures/tcp-logins.ts";
+ ❯ packageEntryFailure ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:32896:32
+ ❯ resolvePackageEntry ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:32893:2
+ ❯ tryNodeResolve ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:32796:70
+ ❯ ResolveIdContext.handler ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:32635:16
+ ❯ EnvironmentPluginContainer.resolveId ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:28797:56
+ ❯ TransformPluginContext.resolve ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:29009:13
+ ❯ normalizeUrl ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:27191:22
+ ❯ ../../../DxB%20Global%20OS/node_modules/.pnpm/vite@7.3.6_@types+node@22.20.0_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:27257:32
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  20:18:33
+   Duration  219ms (transform 79ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 31ms)
+== put back: 0001-roles.sql 0002-os.sql 0003-old-definer-functions-closed.sql 0004-liveness.sql 0005-broadcast.sql 0006-clock.sql 0007-clock-engine.sql  index.ts

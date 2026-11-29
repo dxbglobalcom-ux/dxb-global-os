@@ -1,0 +1,72 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ snapshot/on-a-fresh-instance.test.ts (68 tests) 77513ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  51513ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL  409ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256  407ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal  337ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal  806ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL  368ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in  337ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in  334ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in  338ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in  338ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC  335ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in  338ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in  334ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out  340ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line  487ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each  436ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in  336ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in  348ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in  335ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in  338ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out  337ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out  336ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in  337ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go  340ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in  341ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in  337ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege  340ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal  481ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal  351ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line  341ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)  335ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal  606ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal  599ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal  333ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal  335ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal  337ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in  340ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal  442ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal  441ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal  446ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal  443ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal  341ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal  800ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal  665ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no pg_temp  482ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL  646ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal  331ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal  338ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal  329ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal  333ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal  340ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal  330ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal  336ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal  335ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN  1529ms
+
+ Test Files  1 passed (1)
+      Tests  68 passed (68)
+   Start at  20:24:30
+   Duration  77.88s (transform 189ms, setup 0ms, collect 262ms, tests 77.51s, environment 0ms, prepare 30ms)
+

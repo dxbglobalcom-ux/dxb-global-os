@@ -1,0 +1,20 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ upgrade/upgraded.test.ts (13 tests) 58597ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  51196ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte  1297ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT  471ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept  472ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read  636ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole  428ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library  1033ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text  432ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after  431ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN  1544ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  20:26:49
+   Duration  58.96s (transform 182ms, setup 0ms, collect 248ms, tests 58.60s, environment 0ms, prepare 31ms)
+

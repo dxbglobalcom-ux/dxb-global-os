@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ upgrade/without-the-bench.test.ts (102 tests) 5126ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table in before and none in after: lost holds 150,000 lines, the first and the last as written; under ten seconds  306ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table, all kept; under ten seconds  443ms
+
+ Test Files  1 passed (1)
+      Tests  102 passed (102)
+   Start at  20:27:49
+   Duration  5.49s (transform 176ms, setup 0ms, collect 239ms, tests 5.13s, environment 0ms, prepare 31ms)
+

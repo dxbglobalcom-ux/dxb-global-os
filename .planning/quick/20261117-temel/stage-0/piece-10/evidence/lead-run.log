@@ -1,0 +1,23 @@
+roles/on-a-fresh-instance.test.ts exit=0  Tests 35 passed (35) 67.77s
+roles/without-the-bench.test.ts exit=0  Tests 20 passed (20) 331ms
+outside/on-a-fresh-instance.test.ts exit=0  Tests 22 passed (22) 159.77s
+outside/the-third-file-on-a-fresh-instance.test.ts exit=0  Tests 8 passed (8) 54.38s
+outside/without-the-bench.test.ts exit=0  Tests 146 passed (146) 6.18s
+snapshot/a-file-left-out.test.ts exit=0  Tests 6 passed (6) 55.33s
+snapshot/on-a-fresh-instance.test.ts exit=0  Tests 68 passed (68) 77.88s
+snapshot/without-the-bench.test.ts exit=0  Tests 45 passed (45) 2.96s
+upgrade/chain-at-bent.test.ts exit=0  Tests 18 passed (18) 648ms
+upgrade/chain-at.test.ts exit=0  Tests 24 passed (24) 553ms
+upgrade/clean.test.ts exit=0  Tests 5 passed (5) 54.77s
+upgrade/upgraded.test.ts exit=0  Tests 13 passed (13) 58.96s
+upgrade/without-the-bench.test.ts exit=0  Tests 102 passed (102) 5.49s
+separation/the-attempts-on-a-fresh-instance.test.ts exit=0  Tests 34 passed (34) 57.74s
+separation/the-old-system-on-a-fresh-instance.test.ts exit=0  Tests 9 passed (9) 54.52s
+separation/the-text-on-a-fresh-instance.test.ts exit=0  Tests 45 passed (45) 106.76s
+separation/without-the-bench.test.ts exit=0  Tests 91 passed (91) 2.20s
+liveness/on-a-fresh-instance.test.ts exit=0  Tests 30 passed (30) 55.41s
+broadcast/delivery-on-a-fresh-instance.test.ts exit=0  Tests 24 passed (24) 82.39s
+broadcast/delivery-watch-without-the-bench.test.ts exit=0  Tests 14 passed (14) 9.49s
+broadcast/the-door-on-a-fresh-instance.test.ts exit=0  Tests 41 passed (41) 53.91s
+clock/on-a-fresh-instance.test.ts exit=0  Tests 15 passed (15) 95.52s
+LEAD_RUN red=0 rev=bd0a4672 INSTANCE_ABSENT

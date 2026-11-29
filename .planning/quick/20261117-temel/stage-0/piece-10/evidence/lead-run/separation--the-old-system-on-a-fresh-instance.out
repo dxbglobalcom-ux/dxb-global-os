@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ separation/the-old-system-on-a-fresh-instance.test.ts (9 tests) 54272ms
+   ✓ piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > fresh makes an instance: INSTANCE_UP, listed  52109ms
+   ✓ piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one > down → INSTANCE_DOWN  1469ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  20:28:53
+   Duration  54.52s (transform 101ms, setup 0ms, collect 141ms, tests 54.27s, environment 0ms, prepare 29ms)
+
