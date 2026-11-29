@@ -21,10 +21,11 @@ security is on at all.
   Two name only `authenticated` and are not read today: `os_broadcast_read` (the chain's) and
   `dxb_ceo_broadcast_read` (the old system's), each with a USING predicate and no WITH CHECK.
 - So the real text gains four policy lines (two `policy`, two `policy-using`) and one row-security line: 170.
-- The fixture chain ties two relations outside: `public.snap_probe` (granted to `os_reader`, one policy naming it)
-  and `realtime.messages`.
-- Not measured, read by the test hand at its source: whether row security is on for `public.snap_probe` and for
-  `realtime.messages`.
+- The fixture chain ties three relations outside: `public.snap_probe` (granted to `os_reader`, one policy naming it),
+  `realtime.messages`, and `snap_elsewhere.owned`, which `os_owner` owns in a schema it does not own (the test
+  hand's reading of §3, right: ownership ties). The fixture text gains seven lines.
+- Row security, measured by the test hand on a fresh instance with the fixture chain (`pg_class`):
+  `realtime.messages` (kind `p`) on, not forced; `public.snap_probe` on, not forced; `snap_elsewhere.owned` off.
 
 ## 3. The rule
 

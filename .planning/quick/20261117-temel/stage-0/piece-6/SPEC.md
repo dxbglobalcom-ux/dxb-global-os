@@ -139,7 +139,7 @@ Raw output: `piece-6/evidence/` (the whole-catalogue inventories `inv-*.txt.gz` 
 | `trigger <regclass> <name> enabled <O\|D\|R\|A> def <pg_get_triggerdef>` | each trigger that is not internal |
 | `trigger-internal <regclass> <constraint\|-> <regprocedure of its function> enabled <D\|R\|A>` | each internal trigger whose `tgenabled` is not `O` (§11.1) — never its generated name |
 | `rule <regclass> <name> enabled <c> def <pg_get_ruledef>` | each rule but a view's `_RETURN` |
-| `policy <regclass> <name> cmd <r\|a\|w\|d\|*> <permissive\|restrictive> to <roles, sorted, comma>` | each policy on a covered relation, and each policy anywhere that names a chain role (§11.1) |
+| `policy <regclass> <name> cmd <r\|a\|w\|d\|*> <permissive\|restrictive> to <roles, sorted, comma>` | each policy on a covered relation, and each policy on a relation outside that a chain role is tied to, whoever the policy names (§11.1 row 3; widened by piece 9b, `piece-9b/SPEC.md` §3) |
 | `policy-using <regclass> <name> <pg_get_expr>` · `policy-check <regclass> <name> <pg_get_expr>` | each predicate that exists — a line of its own, so one changed predicate is one changed line |
 | `view <regclass> <number>\|<line of pg_get_viewdef>` | views and materialized views |
 | `sequence <regclass> type <format_type> start <n> increment <n> min <n> max <n> cache <n> cycle <b> owned-by <regclass.column\|->` | each sequence; never `last_value` |
@@ -154,6 +154,7 @@ Raw output: `piece-6/evidence/` (the whole-catalogue inventories `inv-*.txt.gz` 
 | `comment <type> <identity> <number>\|<line>` | each comment on a covered schema or on anything in one, by `pg_identify_object` |
 | `grant <database\|schema\|relation\|column\|function\|type> <object> to <grantee> <PRIVILEGE> option <b> by <grantor> <stored\|default>` | **every** item of the database and of each covered object (`default`: the ACL is NULL and the items are `acldefault`'s; a column has stored items only; `<object>` of a column is `<regclass>.<name>`); **and, for an object of these kinds anywhere else, each item whose grantee or grantor is a chain role** — and so for the kinds `language`, `fdw`, `server`, `tablespace`, `parameter` (`<object>` is `quote_ident` of the name), which have lines for a chain role's items only (§11.1) |
 | `outside <owns\|granted\|in-policy\|other> <role> <type> <identity>` | each `pg_shdepend` row of a chain role whose object is not this database, a covered schema, something in one (a policy, trigger, constraint or column belongs where its relation does) or a default-ACL row. A row of another database: `outside <…> <role> other-database <database> <catalogue>`. A large object's identity is `-` |
+| `outside-rowsecurity <regclass> rowsecurity <t\|f> force <t\|f>` | each table (kind `r` or `p`) outside the covered schemas that a chain role is tied to — by a `pg_shdepend` row on the relation or one of its columns, or by a policy that names one (piece 9b, `piece-9b/SPEC.md` §3) |
 | `reference <regclass> <to_jsonb(row)::text>` | each row of each vocabulary's table |
 | `ledger <position> <file> <kind> <hash> runner <runner_version>` | each ledger row |
 
@@ -426,7 +427,8 @@ The cases were written by a hand that did not write the code, seen red each for 
 3. A publication's column list is read from its own `pg_publication_rel` row, in the table's column order; no list
    is `*`, no filter `-`; a table published through its schema, through "all tables" or through its parent is `* -`.
 4. A policy "names a chain role" when its roles hold one; a policy `to PUBLIC` outside the covered schemas is not
-   read (6b's ground).
+   read (6b's ground) — unless its relation is one a chain role is tied to: since piece 9b every policy of such a
+   relation is read (`piece-9b/SPEC.md` §3).
 5. "Temporary" is the schema's name — `pg_temp_<n>`, `pg_toast_temp_<n>`, the server's own test — asked in one
    place (`inATemporarySchema`, `snapshot/sql.ts`); a relation of persistence `t` stands only in such a schema.
 6. **The driver fixes the client encoding itself** (measured: pg 8.22 writes `client_encoding UTF8` into every
