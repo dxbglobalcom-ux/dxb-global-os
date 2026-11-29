@@ -1,0 +1,8 @@
+INSTANCE_UP sysid=7713449991476736039 db=127.0.0.1:54522 seconds=53.5
+CHAIN_GREEN applied=5 standing=5 functions=2 reference=0
+as it stands: predicted=42501 permission denied for table messages | answered=42501 permission denied for table messages | agree
+SELECT granted to os_owner by the superuser: predicted=allowed | answered=allowed | agree
+revoked by the superuser: predicted=42501 permission denied for table messages | answered=42501 permission denied for table messages | agree
+the table's ACL as it was: true
+script exit=0
+INSTANCE_DOWN

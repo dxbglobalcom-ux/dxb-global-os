@@ -7,7 +7,7 @@
 -- A row written is not a message delivered; a surface reads the state again on a clock of its own.
 -- Every relation and every type is named with its schema, and the temporary schema is searched last: a name left
 -- bare would be looked for in the caller's temporary schema first.
-create or replace function os.broadcast(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void
+create or replace function os.broadcast(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns pg_catalog.void
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 declare

@@ -1,0 +1,144 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ roles/on-a-fresh-instance.test.ts (35 tests | 31 failed) 55985ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  53894ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.1 before the chain: none of the five roles and no schema os stands; logins → LOGINS_REFUSED os_engine missing, exit 6, the secret file untouched 159ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.2 the chain: foundation:chain up, no --root, by an installer whose own createrole_self_grant is 'set, inherit' (put back after it) → exit 0, CHAIN_GREEN applied=n standing=n, n ≥ 2 260ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.3 the roles: each of the five has exactly SPEC §4's attributes, no setting, is a member of nothing, and its membership rows are exactly the platform's one and, for os_owner, the installer's SET; the installer may SET ROLE to os_owner alone 10ms
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it 12ms
+     → expected [ 'os_broadcast' ] to deeply equal []
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.5 the default privileges: exactly the two global rows of os_owner; one object of every kind made in os as os_owner is its own, and no one else holds a privilege of its kind 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.6 before the install step, each of the four over TCP — no password, an empty one, a guessed one — is refused as an authentication failure; so is os_owner 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.7 the install step: logins → LOGINS_SET logins=4 sysid=<the instance's>, exit 0, nothing secret said; the file, the stored verifiers and the server's log as SPEC §8 says 1ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.8 after it: each login comes in with loginConnectionString(<role>) on the bench's address and is itself; a wrong password is still refused; os_owner still is — with a right password too, refused as one that may not log in (28000) 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.9 none can create: each login, as itself, is refused with 42501 a schema, a table and a function in os, a table in every schema, a role, a database, a publication, set role to os_owner and to the installer, a reading of the ledger 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.10 what the platform leaves open to every login: a temporary table, a large object made and unlinked, hstore put into os and dropped again by the login — while it stands, the chain is red by its manifest; afterwards green 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.11 again: a second chain up → applied=0, the same standing; the five are the same rows and the logins still come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.11 again: a second logins keeps the file's passwords — and puts back the one a login changed — and the logins come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.11 again: with the file's sysid changed to another, logins mints four new passwords — the old are refused, the new come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the step's refusals — createdb on os_intake, pg_monitor to os_reader, the host lock held by another — each leaving every stored password and the file as they were, each put back 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the order of SPEC §6 step 2, pinned: a login with two faults says its first reason — os_intake given createdb and made a member of pg_monitor → os_intake createdb; two faulty logins say the first login, not the first reason — os_executor a member, os_reader given createdb → os_executor member 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 1: connection limit 0 on os_executor → logins → LOGINS_REFUSED os_executor cannot-log-in, exit 6; the file kept, the verifiers the step's new ones of it; put back, logins green and all four come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: the file made mode 644 → logins green, the file 600 again with four new passwords; the old refused, the new come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: a symbolic link in the file's place, to a well-formed file of mode 600 → logins green, a regular file of mode 600 in its place with four new passwords, the link's target untouched 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: two logins holding one password (os_intake holds os_engine's) → logins green, four new passwords, the old refused, the new come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: a password of another form (os_reader's: 43 characters, %41 among them) → logins green, four new passwords, the old refused, the new come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 items 4, 5: another session holds os_reader's row — the last login's — and four are minted → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (55P03)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was, the file ahead; rolled back, logins green with the file as it stood and all four come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 4, the cancel path: with the installer's own statement_timeout = '2s' (role-level, put back) and os_reader's row held as above → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (57014)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was; rolled back, logins green and all four come in 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 5: with statement logging on for the installer's sessions (log_min_duration_statement = 0, role-level, put back) a green logins leaves no SCRAM-SHA-256$ in the log's window 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.13 a taken name: the real root applied to a throwaway database of the same instance → file-failed at 0001-roles.sql, role "os_owner" already exists, nothing applied, the ledger's bootstrap row alone 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.14 a function file → os.<name> stands, os_owner's; run again with another body → the same oid, the new body, still os_owner's 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.14 a vocabulary made under set role os_owner, and its file → reconciled, the table and its rows the owner's; the installer, not saying set role, is refused a row of it (42501) 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.14 the same vocabulary with force row level security and a policy that hides its one row → pass-failed at that file, naming row-level security; the row stands as it was 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.14 a schema os whose owner the runner may not SET ROLE to → pass-failed at the first function file, permission denied to set role; nothing is made 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.14 pin: the same met by the reference pass → pass-failed at its first file by name, permission denied to set role; no row written 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.14 pin: a second function file after one whose text ends with reset role is still os_owner's 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 7: os the runner's own → neither pass says a role: a function file meets role none, a vocabulary's column of current_setting('role') reads none 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > what the module made, it removed: no throwaway database it made still stands 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > down → INSTANCE_DOWN, and the secret file stands as it stood: down does not remove it 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+   × piece 5 — the roles and the schema os on a fresh instance, in order > B.15 at the end, after down: logins → LOGINS_REFUSED no-instance, exit 6, and the secret file untouched 0ms
+     → not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it
+AssertionError: expected [ 'os_broadcast' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "os_broadcast",[39m
+[31m+ ][39m
+
+ ❯ roles/cases/the-roles.ts:113:52
+    111| 
+    112|       const elsewhere = ascending("select n.nspname::text as said from…
+    113|       expect(await columnOf(installer, elsewhere)).toEqual([]);
+       |                                                    ^
+    114|       expect(await valueOf(installer, "select pg_catalog.has_database_…
+    115| 
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ roles/cases/the-roles.ts:102:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/31]⎯
+
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.5 the default privileges: exactly the two global rows of os_owner; one object of every kind made in os as os_owner is its own, and no one else holds a privilege of its kind
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.6 before the install step, each of the four over TCP — no password, an empty one, a guessed one — is refused as an authentication failure; so is os_owner
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.7 the install step: logins → LOGINS_SET logins=4 sysid=<the instance's>, exit 0, nothing secret said; the file, the stored verifiers and the server's log as SPEC §8 says
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.8 after it: each login comes in with loginConnectionString(<role>) on the bench's address and is itself; a wrong password is still refused; os_owner still is — with a right password too, refused as one that may not log in (28000)
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.9 none can create: each login, as itself, is refused with 42501 a schema, a table and a function in os, a table in every schema, a role, a database, a publication, set role to os_owner and to the installer, a reading of the ledger
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.10 what the platform leaves open to every login: a temporary table, a large object made and unlinked, hstore put into os and dropped again by the login — while it stands, the chain is red by its manifest; afterwards green
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.11 again: a second chain up → applied=0, the same standing; the five are the same rows and the logins still come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.11 again: a second logins keeps the file's passwords — and puts back the one a login changed — and the logins come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.11 again: with the file's sysid changed to another, logins mints four new passwords — the old are refused, the new come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the step's refusals — createdb on os_intake, pg_monitor to os_reader, the host lock held by another — each leaving every stored password and the file as they were, each put back
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the order of SPEC §6 step 2, pinned: a login with two faults says its first reason — os_intake given createdb and made a member of pg_monitor → os_intake createdb; two faulty logins say the first login, not the first reason — os_executor a member, os_reader given createdb → os_executor member
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 1: connection limit 0 on os_executor → logins → LOGINS_REFUSED os_executor cannot-log-in, exit 6; the file kept, the verifiers the step's new ones of it; put back, logins green and all four come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: the file made mode 644 → logins green, the file 600 again with four new passwords; the old refused, the new come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: a symbolic link in the file's place, to a well-formed file of mode 600 → logins green, a regular file of mode 600 in its place with four new passwords, the link's target untouched
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: two logins holding one password (os_intake holds os_engine's) → logins green, four new passwords, the old refused, the new come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 2: a password of another form (os_reader's: 43 characters, %41 among them) → logins green, four new passwords, the old refused, the new come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 items 4, 5: another session holds os_reader's row — the last login's — and four are minted → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (55P03)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was, the file ahead; rolled back, logins green with the file as it stood and all four come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 4, the cancel path: with the installer's own statement_timeout = '2s' (role-level, put back) and os_reader's row held as above → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (57014)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was; rolled back, logins green and all four come in
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 5: with statement logging on for the installer's sessions (log_min_duration_statement = 0, role-level, put back) a green logins leaves no SCRAM-SHA-256$ in the log's window
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.13 a taken name: the real root applied to a throwaway database of the same instance → file-failed at 0001-roles.sql, role "os_owner" already exists, nothing applied, the ledger's bootstrap row alone
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.14 a function file → os.<name> stands, os_owner's; run again with another body → the same oid, the new body, still os_owner's
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.14 a vocabulary made under set role os_owner, and its file → reconciled, the table and its rows the owner's; the installer, not saying set role, is refused a row of it (42501)
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.14 the same vocabulary with force row level security and a policy that hides its one row → pass-failed at that file, naming row-level security; the row stands as it was
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.14 a schema os whose owner the runner may not SET ROLE to → pass-failed at the first function file, permission denied to set role; nothing is made
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.14 pin: the same met by the reference pass → pass-failed at its first file by name, permission denied to set role; no row written
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.14 pin: a second function file after one whose text ends with reset role is still os_owner's
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 7: os the runner's own → neither pass says a role: a function file meets role none, a vocabulary's column of current_setting('role') reads none
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > what the module made, it removed: no throwaway database it made still stands
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > down → INSTANCE_DOWN, and the secret file stands as it stood: down does not remove it
+ FAIL  roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.15 at the end, after down: logins → LOGINS_REFUSED no-instance, exit 6, and the secret file untouched
+Error: not run: the step "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/31]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  31 failed | 4 passed (35)
+   Start at  05:15:30
+   Duration  56.37s (transform 194ms, setup 0ms, collect 270ms, tests 55.98s, environment 0ms, prepare 31ms)
+

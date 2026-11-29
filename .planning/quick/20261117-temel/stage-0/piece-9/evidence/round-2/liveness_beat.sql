@@ -4,7 +4,7 @@
 -- no other. A login that has no row is refused: a beat that wrote nothing would be taken for life.
 -- It runs with the owner's rights, names every relation and every type with its schema, and searches the temporary
 -- schema last: a name left bare would be looked for in the caller's temporary schema first.
-create or replace function os.liveness_beat() returns void
+create or replace function os.liveness_beat() returns pg_catalog.void
   language plpgsql security definer set search_path = pg_catalog, pg_temp
 as $door$
 begin

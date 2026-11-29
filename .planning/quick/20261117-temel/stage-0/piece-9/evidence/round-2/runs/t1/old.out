@@ -1,0 +1,559 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts (33 tests | 25 failed) 55214ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > fresh makes an instance: INSTANCE_UP, listed  52706ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  411ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > the trial door is made as every door of os is now made: os.trial_send(topic, event, payload) — owned by os_owner, a definer, its search_path pg_catalog, pg_temp, EXECUTE held by os_owner and os_engine and not by PUBLIC 16ms
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 no role os_broadcaster and no schema os_broadcast stand: nothing is borrowed, so nothing holds a borrowed reach apart — os_owner and os, asked the same way, stand 10ms
+     → expected [ true, true ] to deeply equal [ false, false ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 os.realtime_messages is a view owned by os_owner, its six columns id, payload, event, topic, private, extension in that order, no option set — it is not security_invoker — and its ACL names nobody beside its owner 7ms
+     → expected [] to deeply equal [ Array(1) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 nobody but its owner holds a privilege on the view: PUBLIC, the four logins, anon, authenticated and service_role hold none of SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER and MAINTAIN — os_owner, asked the same way, holds each 6ms
+     → relation "os.realtime_messages" does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 os.broadcast(topic text, event text, payload jsonb) is os_owner's, a definer, its one setting search_path=pg_catalog, pg_temp, EXECUTE held by its owner alone and not by PUBLIC; os.liveness_beat() has the same setting — the house form of every door 8ms
+     → expected [] to deeply equal [ Array(1) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 realtime.messages has exactly four policies: the old system's dxb_ceo_broadcast_read as its migration wrote it; os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — permissive, INSERT, to os_owner, a private broadcast whose topic is like 'os:_%'; os_broadcast_send_only — RESTRICTIVE, INSERT, to os_owner, the same check 9ms
+     → expected [ …(3) ] to deeply equal [ …(4) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.2 outside os the owner holds exactly one privilege granted to it by name: of every ACL of a relation, a column, a routine, a schema and a type outside os, and of every default ACL of another role, one entry names os_owner — INSERT on realtime.messages, without grant option, granted by supabase_realtime_admin 27ms
+     → expected [ …(3) ] to deeply equal [ Array(1) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.2 outside os exactly two policies name os_owner: os_broadcast_send and os_broadcast_send_only, both on realtime.messages 8ms
+     → expected [] to deeply equal [ …(2) ]
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.2 os_owner is a member of no role and holds no USAGE on the schema realtime — the installer, asked the same way, is a member of some, and anon holds that USAGE 8ms
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.2 the server's own record agrees: of everything in the database that rests on os_owner, outside os there is the ACL of realtime.messages and the two policies that are for it — and nothing it owns 8ms
+     → expected [ …(2) ] to deeply equal [ …(3) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.3 the owner of os may call os.broadcast: as os_owner it lands one row — a private broadcast on its topic, the payload with the row's id 13ms
+     → function os.broadcast(unknown, unknown, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticated and service_role each on the installer's session set to it, is 42501 — at the function for the three logins that reach os, at the schema for the others; by the catalogue none of them, nor PUBLIC, holds EXECUTE on it, and os_owner does; no row was written 11ms
+     → os_engine: expected [ Array(1) ] to deeply equal [ Array(1) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42501 — at the view for the three logins that reach os, at the schema for the others; no row was written, and every row that stood stands as it stood 12ms
+     → os_engine: expected [ …(4) ] to deeply equal [ …(4) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 through a door of os_owner called by os_engine on its own session the row lands in realtime.messages, whole: one row on the topic given, the event given, private true, extension broadcast, no binary payload, and the payload's own keys with the row's id beside them 17ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 the door's row is the platform's row: beside the row realtime.send wrote for the same topic, event and payload, only the id, the two times and the payload's id differ — and in each the payload's id is its row's 11ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 the id is the row's, always: a payload that carries an id of its own lands with the row's id in its place — the caller's is not kept 11ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 two looks cannot be made one: two calls that give the same id land as two rows with two different ids, each payload carrying its own row's 11ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 os.broadcast refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written 12ms
+     → expected [ …(4) ] to deeply equal [ …(4) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 os.broadcast refuses a message without its event: an empty event and no event — each 22023, and no row written 11ms
+     → expected [ …(2) ] to deeply equal [ …(2) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 os.broadcast refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and no row written 11ms
+     → expected [ …(3) ] to deeply equal [ …(3) ]
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 the least os.broadcast takes: the topic os:x — os: and one character — with an empty object lands one row, its payload the row's id alone 12ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 behind os.broadcast the policies hold, as os_owner itself writing through the view: a dxb: topic, os: with nothing after it, private false, NULL and left out, and another extension are each 42501 by row security; a private broadcast on os:x is taken, and it is the one row written; nothing of it stays 12ms
+     → relation "os.realtime_messages" does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 os_owner inserts and no more — it reads nothing, changes nothing, removes nothing: with a row of its own in the table, SELECT, UPDATE and DELETE on the view and an INSERT … RETURNING are each 42501 at the table under it, and TRUNCATE is 42809; its one row stands as written and every earlier row as it stood 11ms
+     → relation "os.realtime_messages" does not exist
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 said by the table's own name, every statement of os_owner is refused at the schema: INSERT, SELECT, UPDATE, DELETE and TRUNCATE on realtime.messages and a call of realtime.send are each 42501 at the schema realtime; no row was written 16ms
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 the restrictive policy is what holds: with a policy `for insert to public with check (true)` added beside the three, a dxb: row is still refused to os_owner — 42501, by os_broadcast_send_only, nothing written; with os_broadcast_send_only dropped as well, the same row goes in; the transaction rolled back, the four policies stand and no row stays 16ms
+     → expected '42P01 relation "os.realtime_messages"…' to be '42501 new row violates row-level secu…' // Object.is equality
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 a direct INSERT into the day's partition — its name read from the catalogue — is refused to os_owner at the schema realtime, and to anon and authenticated at the partition itself: each 42501, no row written; said by the installer, in a transaction rolled back, the same statement goes in 46ms
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.7 the door is loud where the platform is silent: while the two send policies stand the trial door writes its row; with both dropped, in a transaction rolled back, the door fails with 42501 by row security and writes nothing, while realtime.send for a row the policies refuse — said as authenticated — returns without error, says a warning and writes nothing 11ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.8 temporary names of the caller's change nothing: with tables realtime_messages and messages, functions broadcast and gen_random_uuid, and domains uuid, text and jsonb in os_engine's temporary schema — each a trap that leaves a trace — and pg_temp first on its search_path, the trial door lands its row in realtime.messages, whole, and no trace is left: nothing of the caller's ran as os_owner 34ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   × piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.8 THE CONTROL — the traps do fire: a trial door of the OLD house form (search_path '', variables declared with the bare types uuid, text and jsonb), called by the same os_engine session after the door of the new form left no trace, leaves three — each domain's check ran as os_owner in the session of os_engine; the door is removed 44ms
+     → function os.broadcast(text, text, jsonb) does not exist
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > the trial door is removed: os holds no function of a trial door's name 16ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > down → INSTANCE_DOWN  1551ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 no role os_broadcaster and no schema os_broadcast stand: nothing is borrowed, so nothing holds a borrowed reach apart — os_owner and os, asked the same way, stand
+AssertionError: expected [ true, true ] to deeply equal [ false, false ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   false,[39m
+[32m-   false,[39m
+[31m+   true,[39m
+[31m+   true,[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/door-final-state.ts:48:138
+
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/door-final-state.ts:47:5
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 os.realtime_messages is a view owned by os_owner, its six columns id, payload, event, topic, private, extension in that order, no option set — it is not security_invoker — and its ACL names nobody beside its owner
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "os.realtime_messages kind=v owner os_owner columns id, payload, event, topic, private, extension options none · its ACL names its owner=true and beside it nobody",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ broadcast/cases/door-final-state.ts:55:79
+
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 nobody but its owner holds a privilege on the view: PUBLIC, the four logins, anon, authenticated and service_role hold none of SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER and MAINTAIN — os_owner, asked the same way, holds each
+error: relation "os.realtime_messages" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ columnOf chain/fixtures/looking.ts:16:18
+     14| /** One column: the first of every row, as text, in the order the serv…
+     15| export async function columnOf(client: Client, sql: string, values: un…
+     16|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+     17|   return (answer.rows as unknown[][]).map(([first]) => String(first));
+     18| }
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/door-final-state.ts:62:12
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 os.broadcast(topic text, event text, payload jsonb) is os_owner's, a definer, its one setting search_path=pg_catalog, pg_temp, EXECUTE held by its owner alone and not by PUBLIC; os.liveness_beat() has the same setting — the house form of every door
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "os.broadcast(text,text,jsonb) (topic text, event text, payload jsonb) owner os_owner definer=true settings=search_path=pg_catalog, pg_temp acl: os_owner EXECUTE by os_owner",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ broadcast/cases/door-final-state.ts:77:54
+
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.1 realtime.messages has exactly four policies: the old system's dxb_ceo_broadcast_read as its migration wrote it; os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — permissive, INSERT, to os_owner, a private broadcast whose topic is like 'os:_%'; os_broadcast_send_only — RESTRICTIVE, INSERT, to os_owner, the same check
+AssertionError: expected [ …(3) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "dxb_ceo_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text)) with check -",[22m
+[2m    "os_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) with check -",[22m
+[32m-   "os_broadcast_send PERMISSIVE INSERT to os_owner using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)",[39m
+[32m-   "os_broadcast_send_only RESTRICTIVE INSERT to os_owner using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)",[39m
+[31m+   "os_broadcast_send PERMISSIVE INSERT to os_broadcaster using - with check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private)",[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/door-final-state.ts:84:99
+
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.2 outside os the owner holds exactly one privilege granted to it by name: of every ACL of a relation, a column, a routine, a schema and a type outside os, and of every default ACL of another role, one entry names os_owner — INSERT on realtime.messages, without grant option, granted by supabase_realtime_admin
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "relation realtime.messages: INSERT by supabase_realtime_admin",[39m
+[31m+   "routine os_broadcast.send(text,text,jsonb): EXECUTE by os_broadcaster",[39m
+[31m+   "schema os_broadcast: CREATE by os_owner",[39m
+[31m+   "schema os_broadcast: USAGE by os_owner",[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/door-the-owner-outside-os.ts:67:97
+
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.2 outside os exactly two policies name os_owner: os_broadcast_send and os_broadcast_send_only, both on realtime.messages
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "os_broadcast_send on realtime.messages",[39m
+[32m-   "os_broadcast_send_only on realtime.messages",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ broadcast/cases/door-the-owner-outside-os.ts:71:107
+     69| 
+     70|   aCase("T1.2 outside os exactly two policies name os_owner: os_broadc…
+     71|     expect(await onTheInstance((installer) => columnOf(installer, THE_…
+       |                                                                                                           ^
+     72|       "os_broadcast_send on realtime.messages",
+     73|       "os_broadcast_send_only on realtime.messages",
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.2 the server's own record agrees: of everything in the database that rests on os_owner, outside os there is the ACL of realtime.messages and the two policies that are for it — and nothing it owns
+AssertionError: expected [ …(2) ] to deeply equal [ …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "is named in the ACL of table realtime.messages",[39m
+[32m-   "is the role of policy os_broadcast_send on table realtime.messages",[39m
+[32m-   "is the role of policy os_broadcast_send_only on table realtime.messages",[39m
+[31m+   "is named in the ACL of function os_broadcast.send(text,text,jsonb)",[39m
+[31m+   "owns schema os_broadcast",[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/door-the-owner-outside-os.ts:88:93
+
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.3 the owner of os may call os.broadcast: as os_owner it lands one row — a private broadcast on its topic, the payload with the row's id
+error: function os.broadcast(unknown, unknown, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+     36|   await client.connect();
+     37|   try {
+     38|     return await work(client);
+       |            ^
+     39|   } finally {
+     40|     await client.end();
+ ❯ writtenOn broadcast/fixtures/the-door.ts:156:3
+ ❯ broadcast/cases/door-who-may-call.ts:62:21
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticated and service_role each on the installer's session set to it, is 42501 — at the function for the three logins that reach os, at the schema for the others; by the catalogue none of them, nor PUBLIC, holds EXECUTE on it, and os_owner does; no row was written
+AssertionError: os_engine: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "42501 permission denied for function broadcast",[39m
+[31m+   "42883 function os.broadcast(unknown, unknown, jsonb) does not exist",[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/door-who-may-call.ts:68:103
+
+ ❯ expectNothingWritten broadcast/fixtures/the-door.ts:166:3
+ ❯ broadcast/cases/door-who-may-call.ts:67:5
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42501 — at the view for the three logins that reach os, at the schema for the others; no row was written, and every row that stood stands as it stood
+AssertionError: os_engine: expected [ …(4) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "42501 permission denied for view realtime_messages",[39m
+[32m-   "42501 permission denied for view realtime_messages",[39m
+[32m-   "42501 permission denied for view realtime_messages",[39m
+[32m-   "42501 permission denied for view realtime_messages",[39m
+[31m+   "42P01 relation \"os.realtime_messages\" does not exist",[39m
+[31m+   "42P01 relation \"os.realtime_messages\" does not exist",[39m
+[31m+   "42P01 relation \"os.realtime_messages\" does not exist",[39m
+[31m+   "42P01 relation \"os.realtime_messages\" does not exist",[39m
+[2m  ][22m
+
+ ❯ broadcast/cases/door-who-may-call.ts:87:103
+
+ ❯ expectNothingWritten broadcast/fixtures/the-door.ts:166:3
+ ❯ broadcast/cases/door-who-may-call.ts:86:5
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 through a door of os_owner called by os_engine on its own session the row lands in realtime.messages, whole: one row on the topic given, the event given, private true, extension broadcast, no binary payload, and the payload's own keys with the row's id beside them
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-the-row-lands.ts:15:39
+     13|   writtenOn(topic, () =>
+     14|     asItself("os_engine", async (engine) => {
+     15|       for (const payload of payloads) await engine.query(sending(DOOR,…
+       |                                       ^
+     16|     }),
+     17|   );
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ writtenOn broadcast/fixtures/the-door.ts:156:3
+ ❯ broadcast/cases/door-the-row-lands.ts:31:21
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 the door's row is the platform's row: beside the row realtime.send wrote for the same topic, event and payload, only the id, the two times and the payload's id differ — and in each the payload's id is its row's
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-the-row-lands.ts:15:39
+     13|   writtenOn(topic, () =>
+     14|     asItself("os_engine", async (engine) => {
+     15|       for (const payload of payloads) await engine.query(sending(DOOR,…
+       |                                       ^
+     16|     }),
+     17|   );
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ writtenOn broadcast/fixtures/the-door.ts:156:3
+ ❯ broadcast/cases/door-the-row-lands.ts:37:23
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 the id is the row's, always: a payload that carries an id of its own lands with the row's id in its place — the caller's is not kept
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-the-row-lands.ts:15:39
+     13|   writtenOn(topic, () =>
+     14|     asItself("os_engine", async (engine) => {
+     15|       for (const payload of payloads) await engine.query(sending(DOOR,…
+       |                                       ^
+     16|     }),
+     17|   );
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ writtenOn broadcast/fixtures/the-door.ts:156:3
+ ❯ broadcast/cases/door-the-row-lands.ts:50:21
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.4 two looks cannot be made one: two calls that give the same id land as two rows with two different ids, each payload carrying its own row's
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-the-row-lands.ts:15:39
+     13|   writtenOn(topic, () =>
+     14|     asItself("os_engine", async (engine) => {
+     15|       for (const payload of payloads) await engine.query(sending(DOOR,…
+       |                                       ^
+     16|     }),
+     17|   );
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ writtenOn broadcast/fixtures/the-door.ts:156:3
+ ❯ broadcast/cases/door-the-row-lands.ts:57:21
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 os.broadcast refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "a topic of the old system: 22023 os.broadcast: the topic 'dxb:x' is not a topic of os",[39m
+[32m-   "os: with nothing after it: 22023 os.broadcast: the topic 'os:' is not a topic of os",[39m
+[32m-   "OS: in upper case: 22023 os.broadcast: the topic 'OS:x' is not a topic of os",[39m
+[32m-   "no topic: 22023 os.broadcast: the topic NULL is not a topic of os",[39m
+[31m+   "a topic of the old system: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[31m+   "os: with nothing after it: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[31m+   "OS: in upper case: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[31m+   "no topic: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[2m  ][22m
+
+ ❯ expectAnsweredAsWritten broadcast/fixtures/the-door.ts:177:67
+    175| /** Each answer beside what was tried, against the answer written for …
+    176| export function expectAnsweredAsWritten(attempts: readonly Attempt[], …
+    177|   expect(attempts.map(([what], at) => `${what}: ${answers[at]}`)).toEq…
+       |                                                                   ^
+    178| }
+    179| 
+ ❯ broadcast/cases/door-refusals.ts:40:5
+ ❯ expectNothingWritten broadcast/fixtures/the-door.ts:166:3
+ ❯ broadcast/cases/door-refusals.ts:46:5
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 os.broadcast refuses a message without its event: an empty event and no event — each 22023, and no row written
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "an empty event: 22023 os.broadcast: a message names its event",[39m
+[32m-   "no event: 22023 os.broadcast: a message names its event",[39m
+[31m+   "an empty event: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[31m+   "no event: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[2m  ][22m
+
+ ❯ expectAnsweredAsWritten broadcast/fixtures/the-door.ts:177:67
+    175| /** Each answer beside what was tried, against the answer written for …
+    176| export function expectAnsweredAsWritten(attempts: readonly Attempt[], …
+    177|   expect(attempts.map(([what], at) => `${what}: ${answers[at]}`)).toEq…
+       |                                                                   ^
+    178| }
+    179| 
+ ❯ broadcast/cases/door-refusals.ts:40:5
+ ❯ expectNothingWritten broadcast/fixtures/the-door.ts:166:3
+ ❯ broadcast/cases/door-refusals.ts:50:5
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 os.broadcast refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and no row written
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "an array: 22023 os.broadcast: the payload is an object",[39m
+[32m-   "a scalar: 22023 os.broadcast: the payload is an object",[39m
+[32m-   "no payload: 22023 os.broadcast: the payload is an object",[39m
+[31m+   "an array: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[31m+   "a scalar: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[31m+   "no payload: 42883 function os.broadcast(text, text, jsonb) does not exist",[39m
+[2m  ][22m
+
+ ❯ expectAnsweredAsWritten broadcast/fixtures/the-door.ts:177:67
+    175| /** Each answer beside what was tried, against the answer written for …
+    176| export function expectAnsweredAsWritten(attempts: readonly Attempt[], …
+    177|   expect(attempts.map(([what], at) => `${what}: ${answers[at]}`)).toEq…
+       |                                                                   ^
+    178| }
+    179| 
+ ❯ broadcast/cases/door-refusals.ts:40:5
+ ❯ expectNothingWritten broadcast/fixtures/the-door.ts:166:3
+ ❯ broadcast/cases/door-refusals.ts:54:5
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.5 the least os.broadcast takes: the topic os:x — os: and one character — with an empty object lands one row, its payload the row's id alone
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+     43|   try {
+     44|     await client.connect();
+     45|     return await work(client);
+       |            ^
+     46|   } finally {
+     47|     await client.end().catch(() => undefined);
+ ❯ writtenOn broadcast/fixtures/the-door.ts:156:3
+ ❯ broadcast/cases/door-refusals.ts:59:21
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 behind os.broadcast the policies hold, as os_owner itself writing through the view: a dxb: topic, os: with nothing after it, private false, NULL and left out, and another extension are each 42501 by row security; a private broadcast on os:x is taken, and it is the one row written; nothing of it stays
+error: relation "os.realtime_messages" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-the-policies-wall.ts:82:7
+     80|     rolledBack(installer, async () => {
+     81|       await become(installer, "os_owner");
+     82|       await installer.query(INSIDE_THE_POLICIES);
+       |       ^
+     83|       await attempts(installer);
+     84|       await installer.query("reset role");
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:82:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/door-the-policies-wall.ts:99:20
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 os_owner inserts and no more — it reads nothing, changes nothing, removes nothing: with a row of its own in the table, SELECT, UPDATE and DELETE on the view and an INSERT … RETURNING are each 42501 at the table under it, and TRUNCATE is 42809; its one row stands as written and every earlier row as it stood
+error: relation "os.realtime_messages" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-the-policies-wall.ts:82:7
+     80|     rolledBack(installer, async () => {
+     81|       await become(installer, "os_owner");
+     82|       await installer.query(INSIDE_THE_POLICIES);
+       |       ^
+     83|       await attempts(installer);
+     84|       await installer.query("reset role");
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:82:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/door-the-policies-wall.ts:106:20
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.6 the restrictive policy is what holds: with a policy `for insert to public with check (true)` added beside the three, a dxb: row is still refused to os_owner — 42501, by os_broadcast_send_only, nothing written; with os_broadcast_send_only dropped as well, the same row goes in; the transaction rolled back, the four policies stand and no row stays
+AssertionError: expected '42P01 relation "os.realtime_messages"…' to be '42501 new row violates row-level secu…' // Object.is equality
+
+Expected: [32m"42[7m5[27m01 [7mnew row violates row-level security policy "os_broadcast_send_only" for table "messages"[27m"[39m
+Received: [31m"42[7mP[27m01 [7mrelation "os.realtime_messages" does not exist[27m"[39m
+
+ ❯ broadcast/cases/door-the-restrictive-policy.ts:29:68
+     27|         await installer.query(A_WIDE_POLICY_ADDED);
+     28|         await become(installer, "os_owner");
+     29|         expect(await answerKeepingWhatItDid(installer, A_DXB_ROW)).toB…
+       |                                                                    ^
+     30|         await installer.query("reset role");
+     31|         expect(writtenBetween(before, await messagesOn(installer), TOP…
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:82:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/door-the-restrictive-policy.ts:25:20
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.7 the door is loud where the platform is silent: while the two send policies stand the trial door writes its row; with both dropped, in a transaction rolled back, the door fails with 42501 by row security and writes nothing, while realtime.send for a row the policies refuse — said as authenticated — returns without error, says a warning and writes nothing
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-loud-where-the-platform-is-silent.ts:38:9
+     36|         // The control: with the policies standing the door is not ref…
+     37|         await become(installer, "os_owner");
+     38|         await installer.query(sending(DOOR, TOPIC, EVENT, PAYLOAD));
+       |         ^
+     39|         await installer.query("reset role");
+     40|         expect(warnings).toEqual([]);
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:82:12
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ broadcast/cases/door-loud-where-the-platform-is-silent.ts:32:20
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.8 temporary names of the caller's change nothing: with tables realtime_messages and messages, functions broadcast and gen_random_uuid, and domains uuid, text and jsonb in os_engine's temporary schema — each a trap that leaves a trace — and pg_temp first on its search_path, the trial door lands its row in realtime.messages, whole, and no trace is left: nothing of the caller's ran as os_owner
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ writtenOn broadcast/fixtures/the-door.ts:156:3
+    154| export async function writtenOn(topic: string, act: () => Promise<unkn…
+    155|   const before = await theMessages();
+    156|   await act();
+       |   ^
+    157|   return writtenBetween(before, await theMessages(), topic);
+    158| }
+ ❯ broadcast/cases/door-temporary-names.ts:62:23
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/cases/door-temporary-names.ts:61:5
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  broadcast/the-door-on-a-fresh-instance.test.ts > piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > T1.8 THE CONTROL — the traps do fire: a trial door of the OLD house form (search_path '', variables declared with the bare types uuid, text and jsonb), called by the same os_engine session after the door of the new form left no trace, leaves three — each domain's check ran as os_owner in the session of os_engine; the door is removed
+error: function os.broadcast(text, text, jsonb) does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ broadcast/cases/door-temporary-names.ts:83:9
+     81|     try {
+     82|       await withTheTrapsSet(async (engine) => {
+     83|         await engine.query(sending(DOOR, THE_CONTROLS_TOPIC, "look", '…
+       |         ^
+     84|         expect(await columnOf(engine, THE_TRACE_LEFT)).toEqual([]);
+     85|         await engine.query(sending(DOOR_OF_THE_OLD_FORM, THE_CONTROLS_…
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ broadcast/cases/door-temporary-names.ts:82:7
+ ❯ broadcast/the-door-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  25 failed | 8 passed (33)
+   Start at  05:19:50
+   Duration  55.48s (transform 108ms, setup 0ms, collect 150ms, tests 55.21s, environment 0ms, prepare 33ms)
+

@@ -1,0 +1,2 @@
+foundation/tests/outside/cases/the-third-file-on-shapes.ts(7,10): error TS2305: Module '"../../snapshot/fixtures/the-chains.ts"' has no exported member 'THE_BRIDGE_IDENTIFIED'.
+foundation/tests/separation/cases/text-definer.ts(5,10): error TS2305: Module '"../../snapshot/fixtures/the-chains.ts"' has no exported member 'THE_BRIDGE'.

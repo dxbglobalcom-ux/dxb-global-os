@@ -1,0 +1,65 @@
+INSTANCE_UP sysid=7713447843846590503 db=127.0.0.1:54522 seconds=53.3
+CHAIN_GREEN applied=5 standing=5 functions=2 reference=0
+--- as it stands
+{
+  "besidePublic": [
+    "os_owner table realtime.messages INSERT"
+  ],
+  "items": [
+    "table realtime.messages INSERT to os_owner by supabase_realtime_admin grantable=false"
+  ],
+  "policies": [
+    "os_broadcast_send on realtime.messages permissive INSERT to os_owner",
+    "os_broadcast_send_only on realtime.messages restrictive INSERT to os_owner"
+  ]
+}
+as it stands: GREEN
+--- broken: grant select on realtime.messages to os_owner, in a transaction rolled back
+{
+  "besidePublic": [
+    "os_owner table realtime.messages INSERT",
+    "os_owner table realtime.messages SELECT"
+  ],
+  "items": [
+    "table realtime.messages INSERT to os_owner by supabase_realtime_admin grantable=false",
+    "table realtime.messages SELECT to os_owner by supabase_realtime_admin grantable=false"
+  ],
+  "policies": [
+    "os_broadcast_send on realtime.messages permissive INSERT to os_owner",
+    "os_broadcast_send_only on realtime.messages restrictive INSERT to os_owner"
+  ]
+}
+broken: grant select on realtime.messages to os_owner, in a transaction rolled back: RED
+Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    besidePublic: [
+      'os_owner table realtime.messages INSERT',
++     'os_owner table realtime.messages SELECT'
+    ],
+    items: [
+      'table realtime.messages INSERT to os_owner by supabase_realtime_admin grantable=false',
++     'table realtime.messages SELECT to os_owner by supabase_realtime_admin grantable=false'
+    ],
+    policies: [
+      'os_broadcast_send on realtime.messages permissive INSERT to os_owner',
+      'os_broadcast_send_only on realtime.messages restrictive INSERT to os_owner'
+    ]
+
+--- after the rollback
+{
+  "besidePublic": [
+    "os_owner table realtime.messages INSERT"
+  ],
+  "items": [
+    "table realtime.messages INSERT to os_owner by supabase_realtime_admin grantable=false"
+  ],
+  "policies": [
+    "os_broadcast_send on realtime.messages permissive INSERT to os_owner",
+    "os_broadcast_send_only on realtime.messages restrictive INSERT to os_owner"
+  ]
+}
+after the rollback: GREEN
+script exit=0
+INSTANCE_DOWN

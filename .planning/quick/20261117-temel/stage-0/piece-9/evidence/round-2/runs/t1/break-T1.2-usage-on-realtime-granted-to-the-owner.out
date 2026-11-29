@@ -1,0 +1,78 @@
+THE BREAK (committed by the bench's superuser on an instance made for this run, and undone): USAGE on the schema realtime granted to os_owner — what the installer cannot do and the superuser can: the owner says the table's name
+  applied: grant usage on schema realtime to os_owner
+  undone:  revoke usage on schema realtime from os_owner
+
+UNDER THE BREAK — 5 of 28 cases red:
+  green  T1.1 no role os_broadcaster and no schema os_broadcast stand: nothing is borrowed, so nothing holds a borrowed
+  green  T1.1 os.realtime_messages is a view owned by os_owner, its six columns id, payload, event, topic, private, ext
+  green  T1.1 nobody but its owner holds a privilege on the view: PUBLIC, the four logins, anon, authenticated and serv
+  green  T1.1 os.broadcast(topic text, event text, payload jsonb) is os_owner's, a definer, its one setting search_path
+  green  T1.1 realtime.messages has exactly four policies: the old system's dxb_ceo_broadcast_read as its migration wro
+  RED    T1.2 outside os the owner holds exactly one privilege granted to it by name: of every ACL of a relation, a column, a routine, a schema and a type outside os, and of every default ACL of another role, one entry names os_owner — INSERT on realtime.messages, without grant option, granted by supabase_realtime_admin
+      expected [ …(2) ] to deeply equal [ Array(1) ]
+            expected: ["relation realtime.messages: INSERT by supabase_realtime_admin"]
+            received: ["relation realtime.messages: INSERT by supabase_realtime_admin","schema realtime: USAGE by supabase_admin"]
+  green  T1.2 outside os exactly two policies name os_owner: os_broadcast_send and os_broadcast_send_only, both on real
+  RED    T1.2 os_owner is a member of no role and holds no USAGE on the schema realtime — the installer, asked the same way, is a member of some, and anon holds that USAGE
+      expected true to be false // Object.is equality
+            expected: false
+            received: true
+  RED    T1.2 the server's own record agrees: of everything in the database that rests on os_owner, outside os there is the ACL of realtime.messages and the two policies that are for it — and nothing it owns
+      expected [ …(4) ] to deeply equal [ …(3) ]
+            expected: ["is named in the ACL of table realtime.messages","is the role of policy os_broadcast_send on table realtime.messages","is the role of policy os_broadcast_send_only on table realtime.messages"]
+            received: ["is named in the ACL of schema realtime","is named in the ACL of table realtime.messages","is the role of policy os_broadcast_send on table realtime.messages","is the role of policy os_broadcast_send_only on table realtime.messages"]
+  green  T1.3 the owner of os may call os.broadcast: as os_owner it lands one row — a private broadcast on its topic, t
+  green  T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticat
+  green  T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42
+  green  T1.4 through a door of os_owner called by os_engine on its own session the row lands in realtime.messages, who
+  green  T1.4 the door's row is the platform's row: beside the row realtime.send wrote for the same topic, event and pa
+  green  T1.4 the id is the row's, always: a payload that carries an id of its own lands with the row's id in its place
+  green  T1.4 two looks cannot be made one: two calls that give the same id land as two rows with two different ids, ea
+  green  T1.5 os.broadcast refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — eac
+  green  T1.5 os.broadcast refuses a message without its event: an empty event and no event — each 22023, and no row wr
+  green  T1.5 os.broadcast refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and
+  green  T1.5 the least os.broadcast takes: the topic os:x — os: and one character — with an empty object lands one row
+  green  T1.6 behind os.broadcast the policies hold, as os_owner itself writing through the view: a dxb: topic, os: wit
+  green  T1.6 os_owner inserts and no more — it reads nothing, changes nothing, removes nothing: with a row of its own 
+  RED    T1.6 said by the table's own name, every statement of os_owner is refused at the schema: INSERT, SELECT, UPDATE, DELETE and TRUNCATE on realtime.messages and a call of realtime.send are each 42501 at the schema realtime; no row was written
+      expected [ 'allowed', …(5) ] to deeply equal [ …(6) ]
+            expected: ["42501 permission denied for schema realtime","42501 permission denied for schema realtime","42501 permission denied for schema realtime","42501 permission denied for schema realtime","42501 permission denied for schema realtime","42501 permission denied for schema realtime"]
+            received: ["allowed","42501 permission denied for table messages","42501 permission denied for table messages","42501 permission denied for table messages","42501 permission denied for table messages","allowed"]
+  green  T1.6 the restrictive policy is what holds: with a policy `for insert to public with check (true)` added beside
+  RED    T1.6 a direct INSERT into the day's partition — its name read from the catalogue — is refused to os_owner at the schema realtime, and to anon and authenticated at the partition itself: each 42501, no row written; said by the installer, in a transaction rolled back, the same statement goes in
+      expected '42501 permission denied for table mes…' to be '42501 permission denied for schema re…' // Object.is equality
+            expected: "42501 permission denied for schema realtime"
+            received: "42501 permission denied for table messages_2026_11_29"
+  green  T1.7 the door is loud where the platform is silent: while the two send policies stand the trial door writes it
+  green  T1.8 temporary names of the caller's change nothing: with tables realtime_messages and messages, functions bro
+  green  T1.8 THE CONTROL — the traps do fire: a trial door of the OLD house form (search_path '', variables declared w
+
+AFTER THE BREAK WAS UNDONE — 0 of 28 cases red; os.broadcast's definition is as it stood before the first break
+  green  T1.1 no role os_broadcaster and no schema os_broadcast stand: nothing is borrowed, so nothing holds a borrowed
+  green  T1.1 os.realtime_messages is a view owned by os_owner, its six columns id, payload, event, topic, private, ext
+  green  T1.1 nobody but its owner holds a privilege on the view: PUBLIC, the four logins, anon, authenticated and serv
+  green  T1.1 os.broadcast(topic text, event text, payload jsonb) is os_owner's, a definer, its one setting search_path
+  green  T1.1 realtime.messages has exactly four policies: the old system's dxb_ceo_broadcast_read as its migration wro
+  green  T1.2 outside os the owner holds exactly one privilege granted to it by name: of every ACL of a relation, a col
+  green  T1.2 outside os exactly two policies name os_owner: os_broadcast_send and os_broadcast_send_only, both on real
+  green  T1.2 os_owner is a member of no role and holds no USAGE on the schema realtime — the installer, asked the same
+  green  T1.2 the server's own record agrees: of everything in the database that rests on os_owner, outside os there is
+  green  T1.3 the owner of os may call os.broadcast: as os_owner it lands one row — a private broadcast on its topic, t
+  green  T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticat
+  green  T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42
+  green  T1.4 through a door of os_owner called by os_engine on its own session the row lands in realtime.messages, who
+  green  T1.4 the door's row is the platform's row: beside the row realtime.send wrote for the same topic, event and pa
+  green  T1.4 the id is the row's, always: a payload that carries an id of its own lands with the row's id in its place
+  green  T1.4 two looks cannot be made one: two calls that give the same id land as two rows with two different ids, ea
+  green  T1.5 os.broadcast refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — eac
+  green  T1.5 os.broadcast refuses a message without its event: an empty event and no event — each 22023, and no row wr
+  green  T1.5 os.broadcast refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and
+  green  T1.5 the least os.broadcast takes: the topic os:x — os: and one character — with an empty object lands one row
+  green  T1.6 behind os.broadcast the policies hold, as os_owner itself writing through the view: a dxb: topic, os: wit
+  green  T1.6 os_owner inserts and no more — it reads nothing, changes nothing, removes nothing: with a row of its own 
+  green  T1.6 said by the table's own name, every statement of os_owner is refused at the schema: INSERT, SELECT, UPDAT
+  green  T1.6 the restrictive policy is what holds: with a policy `for insert to public with check (true)` added beside
+  green  T1.6 a direct INSERT into the day's partition — its name read from the catalogue — is refused to os_owner at t
+  green  T1.7 the door is loud where the platform is silent: while the two send policies stand the trial door writes it
+  green  T1.8 temporary names of the caller's change nothing: with tables realtime_messages and messages, functions bro
+  green  T1.8 THE CONTROL — the traps do fire: a trial door of the OLD house form (search_path '', variables declared w

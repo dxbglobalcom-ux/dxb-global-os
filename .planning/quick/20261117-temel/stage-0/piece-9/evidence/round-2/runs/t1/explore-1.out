@@ -1,0 +1,257 @@
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 31.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] the old chain …
+[bench] the old chain — 22.3 s
+INSTANCE_UP sysid=7713440802263437351 db=127.0.0.1:54522 seconds=54.2
+[chain] disk: 5 files
+[chain] ledger: none stands
+[chain] pending: 5 files
+[chain] ledger: made
+[chain] 0001-roles.sql …
+[chain] 0001-roles.sql — 0.0 s
+[chain] 0002-os.sql …
+[chain] 0002-os.sql — 0.0 s
+[chain] 0003-old-definer-functions-closed.sql …
+[chain] 0003-old-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] functions …
+[chain] functions: 2 files
+[chain] reference …
+[chain] reference: 0 files
+CHAIN_GREEN applied=5 standing=5 functions=2 reference=0
+[bench] the logins' verifiers …
+[bench] the logins' verifiers — 0.0 s
+[bench] each login comes in …
+[bench] each login comes in — 0.0 s
+LOGINS_SET logins=4 sysid=7713440802263437351
+
+##### session: session_user=postgres current_user=postgres
+> select current_user, (select rolsuper from pg_roles where rolname = current_user), (select string_agg(roleid::regrole::text || '/' || admin_option || inherit_option || set_option, ', ') from pg_auth_members where member = 'postgres'::regrole);
+  OK SELECT rowCount=1
+  ROW ["postgres",false,"anon/truetruetrue, authenticated/truetruetrue, service_role/truetruetrue, authenticator/truetruetrue, pg_monitor/truetruetrue, pg_read_all_data/truetruetrue, pg_signal_backend/truetruetrue, pg_create_subscription/truetruetrue, supabase_privileged_role/falsetruetrue, supabase_functions_admin/falsetruetrue, supabase_realtime_admin/falsetruetrue, os_owner/truefalsefalse, os_engine/truefalsefalse, os_executor/truefalsefalse, os_intake/truefalsefalse, os_reader/truefalsefalse, os_owner/falsefalsetrue"]
+> select c.relkind::text || ' owner ' || pg_catalog.pg_get_userbyid(c.relowner)::text || ' columns ' || (select pg_catalog.string_agg(a.attname::text, ', ' order by a.attnum) from pg_catalog.pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped) || ' options ' || coalesce(pg_catalog.array_to_string(c.reloptions, ' | '), 'none') || ' acl ' || coalesce(c.relacl::text, 'null') || ' default ' || acldefault('r', c.relowner)::text from pg_catalog.pg_class c where c.oid = pg_catalog.to_regclass('os.realtime_messages');
+  OK SELECT rowCount=1
+  ROW ["v owner os_owner columns id, payload, event, topic, private, extension options none acl null default {os_owner=arwdDxtm/os_owner}"]
+> select r || ': ' || coalesce((select string_agg(p, ', ' order by p) from unnest('{select,insert,update,delete,truncate,references,trigger,maintain}'::text[]) p where has_table_privilege(r, 'os.realtime_messages', p)), 'nothing') from unnest('{os_owner,public,os_engine,os_executor,os_intake,os_reader,anon,authenticated,service_role,postgres}'::text[]) with ordinality as asked(r, at) order by at;
+  OK SELECT rowCount=10
+  ROW ["os_owner: delete, insert, maintain, references, select, trigger, truncate, update"]
+  ROW ["public: nothing"]
+  ROW ["os_engine: nothing"]
+  ROW ["os_executor: nothing"]
+  ROW ["os_intake: nothing"]
+  ROW ["os_reader: nothing"]
+  ROW ["anon: nothing"]
+  ROW ["authenticated: nothing"]
+  ROW ["service_role: nothing"]
+  ROW ["postgres: select"]
+> select p.oid::regprocedure::text, pg_get_function_arguments(p.oid), pg_get_userbyid(p.proowner), p.prosecdef, p.proconfig, p.proacl from pg_proc p where p.pronamespace = 'os'::regnamespace order by 1;
+  OK SELECT rowCount=2
+  ROW ["os.broadcast(text,text,jsonb)","topic text, event text, payload jsonb","os_owner",true,["search_path=pg_catalog, pg_temp"],"{os_owner=X/os_owner}"]
+  ROW ["os.liveness_beat()","","os_owner",true,["search_path=pg_catalog, pg_temp"],"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}"]
+> select d.deptype, pg_describe_object(d.classid, d.objid, d.objsubid), (pg_identify_object(d.classid, d.objid, d.objsubid)).*, d.dbid from pg_shdepend d where d.refclassid = 'pg_authid'::regclass and d.refobjid = 'os_owner'::regrole order by 1, 2;
+  OK SELECT rowCount=10
+  ROW ["a","table realtime.messages","table","realtime","messages","realtime.messages",5]
+  ROW ["o","default privileges on new functions belonging to role os_owner","default acl",null,null,"for role os_owner on functions",5]
+  ROW ["o","default privileges on new types belonging to role os_owner","default acl",null,null,"for role os_owner on types",5]
+  ROW ["o","function os.broadcast(text,text,jsonb)","function","os",null,"os.broadcast(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb)",5]
+  ROW ["o","function os.liveness_beat()","function","os",null,"os.liveness_beat()",5]
+  ROW ["o","schema os","schema",null,"os","os",5]
+  ROW ["o","table os.liveness","table","os","liveness","os.liveness",5]
+  ROW ["o","view os.realtime_messages","view","os","realtime_messages","os.realtime_messages",5]
+  ROW ["r","policy os_broadcast_send on table realtime.messages","policy",null,null,"os_broadcast_send on realtime.messages",5]
+  ROW ["r","policy os_broadcast_send_only on table realtime.messages","policy",null,null,"os_broadcast_send_only on realtime.messages",5]
+> select m.roleid::regrole, m.member::regrole, m.admin_option, m.inherit_option, m.set_option, m.grantor::regrole from pg_auth_members m where 'os_owner'::regrole in (m.roleid, m.member);
+  OK SELECT rowCount=2
+  ROW ["os_owner","postgres",true,false,false,"supabase_admin"]
+  ROW ["os_owner","postgres",false,false,true,"postgres"]
+> select d.defaclrole::regrole, d.defaclnamespace, d.defaclobjtype, d.defaclacl from pg_default_acl d order by 1, 2, 3;
+  OK SELECT rowCount=30
+  ROW ["supabase_admin",2200,"S","{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"]
+  ROW ["supabase_admin",2200,"f","{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"]
+  ROW ["supabase_admin",2200,"r","{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"]
+  ROW ["supabase_admin",16394,"S","{postgres=r*w*U*/supabase_admin}"]
+  ROW ["supabase_admin",16394,"f","{postgres=X*/supabase_admin}"]
+  ROW ["supabase_admin",16394,"r","{postgres=a*r*w*d*D*x*t*m*/supabase_admin}"]
+  ROW ["supabase_admin",16555,"S","{postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}"]
+  ROW ["supabase_admin",16555,"f","{postgres=X/supabase_admin,dashboard_user=X/supabase_admin}"]
+  ROW ["supabase_admin",16555,"r","{postgres=arwdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}"]
+  ROW ["supabase_admin",16563,"S","{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"]
+  ROW ["supabase_admin",16563,"f","{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"]
+  ROW ["supabase_admin",16563,"r","{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"]
+  ROW ["supabase_admin",16574,"S","{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"]
+  ROW ["supabase_admin",16574,"f","{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"]
+  ROW ["supabase_admin",16574,"r","{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"]
+  ROW ["supabase_admin",16710,"S","{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"]
+  ROW ["supabase_admin",16710,"f","{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"]
+  ROW ["supabase_admin",16710,"r","{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"]
+  ROW ["postgres",0,"f","{postgres=X/postgres}"]
+  ROW ["postgres",2200,"S","{postgres=rwU/postgres,anon=w/postgres,authenticated=w/postgres,service_role=w/postgres}"]
+  ROW ["postgres",2200,"f","{postgres=X/postgres}"]
+  ROW ["postgres",2200,"r","{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}"]
+  ROW ["postgres",16505,"S","{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"]
+  ROW ["postgres",16505,"f","{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"]
+  ROW ["postgres",16505,"r","{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"]
+  ROW ["supabase_auth_admin",16457,"S","{postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}"]
+  ROW ["supabase_auth_admin",16457,"f","{postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}"]
+  ROW ["supabase_auth_admin",16457,"r","{postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}"]
+  ROW ["os_owner",0,"T","{os_owner=U/os_owner}"]
+  ROW ["os_owner",0,"f","{os_owner=X/os_owner}"]
+> select 'db', datname, datacl::text from pg_database where datacl::text ~ 'os_' union all select 'lang', lanname, lanacl::text from pg_language where lanacl::text ~ 'os_' union all select 'param', parname, paracl::text from pg_parameter_acl where paracl::text ~ 'os_';
+  OK SELECT rowCount=0
+> begin; insert into realtime.messages (topic, extension, private, event, payload) values ('os:t1-day', 'broadcast', true, 'look', '{}') returning tableoid::regclass::text; rollback;
+  OK BEGIN rowCount=null
+  OK INSERT rowCount=1
+  ROW ["realtime.messages_2026_11_29"]
+  OK ROLLBACK rowCount=null
+> select i.inhrelid::regclass::text from pg_inherits i where i.inhparent = 'realtime.messages'::regclass order by 1;
+  OK SELECT rowCount=5
+  ROW ["realtime.messages_2026_11_28"]
+  ROW ["realtime.messages_2026_11_29"]
+  ROW ["realtime.messages_2026_11_30"]
+  ROW ["realtime.messages_2026_12_01"]
+  ROW ["realtime.messages_2026_12_02"]
+> select topic, count(*), min(inserted_at), max(inserted_at), now() from realtime.messages group by 1 order by 1;
+  OK SELECT rowCount=2
+  ROW ["dxb:org","14","2026-11-29T03:10:36.800Z","2026-11-29T03:10:36.800Z","2026-11-29T04:10:40.555Z"]
+  ROW ["dxb:settings","9","2026-11-29T03:10:36.915Z","2026-11-29T03:10:39.066Z","2026-11-29T04:10:40.555Z"]
+> set role os_engine;
+  ERROR 42501 | permission denied to set role "os_engine"
+> reset role;
+  OK RESET rowCount=null
+> begin;
+  OK BEGIN rowCount=null
+> drop policy os_broadcast_send on realtime.messages; drop policy os_broadcast_send_only on realtime.messages;
+  OK DROP rowCount=null
+  OK DROP rowCount=null
+> set role os_owner;
+  OK SET rowCount=null
+> savepoint a;
+  OK SAVEPOINT rowCount=null
+> insert into os.realtime_messages (topic, extension, private, event, payload) values ('os:t1-loud', 'broadcast', true, 'look', '{}');
+  ERROR 42501 | new row violates row-level security policy for table "messages"
+> rollback to savepoint a;
+  OK ROLLBACK rowCount=null
+> select os.broadcast('os:t1-loud', 'look', '{"mark":"loud"}'::pg_catalog.jsonb);
+  ERROR 42501 | new row violates row-level security policy for table "messages" | WHERE SQL statement "insert into os.realtime_messages (id, payload, event, topic, private, extension) /   values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast')" / PL/pgSQL function os.broadcast(text,text,jsonb) line 15 at SQL statement
+> rollback to savepoint a;
+  OK ROLLBACK rowCount=null
+> set role authenticated;
+  OK SET rowCount=null
+> select realtime.send('{"mark":"loud"}'::jsonb, 'look', 'os:t1-loud', true);
+  OK SELECT rowCount=1
+  ROW [""]
+  NOTICES ["WARNING 01000 WarnSendingBroadcastMessage: new row violates row-level security policy for table \"messages\""]
+> reset role;
+  OK RESET rowCount=null
+> select count(*) from realtime.messages where topic = 'os:t1-loud';
+  OK SELECT rowCount=1
+  ROW ["0"]
+> rollback;
+  OK ROLLBACK rowCount=null
+> set role os_owner;
+  OK SET rowCount=null
+> create function os.trial_send(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql security definer set search_path = pg_catalog, pg_temp as $door$ begin perform os.broadcast(topic, event, payload); end $door$;
+  OK CREATE rowCount=null
+> revoke all on function os.trial_send(pg_catalog.text, pg_catalog.text, pg_catalog.jsonb) from public; grant execute on function os.trial_send(pg_catalog.text, pg_catalog.text, pg_catalog.jsonb) to os_engine;
+  OK REVOKE rowCount=null
+  OK GRANT rowCount=null
+> create function os.trial_send_old_form(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql security definer set search_path = '' as $door$ declare made_id uuid := pg_catalog.gen_random_uuid(); begin perform os.broadcast(topic, event, payload); end $door$;
+  OK CREATE rowCount=null
+> revoke all on function os.trial_send_old_form(pg_catalog.text, pg_catalog.text, pg_catalog.jsonb) from public; grant execute on function os.trial_send_old_form(pg_catalog.text, pg_catalog.text, pg_catalog.jsonb) to os_engine;
+  OK REVOKE rowCount=null
+  OK GRANT rowCount=null
+
+##### session: session_user=os_engine current_user=os_engine
+> create temporary table trace (said pg_catalog.text);
+  OK CREATE rowCount=null
+> grant insert on pg_temp.trace to public;
+  OK GRANT rowCount=null
+> create function pg_temp.leave_a_trace(what pg_catalog.text) returns pg_catalog.bool language plpgsql as $trap$ begin insert into pg_temp.trace values (what || ' ran as ' || current_user || ' in the session of ' || session_user); return true; end $trap$;
+  OK CREATE rowCount=null
+> create temporary table realtime_messages (id pg_catalog.uuid, payload pg_catalog.jsonb, event pg_catalog.text, topic pg_catalog.text, private pg_catalog.bool, extension pg_catalog.text);
+  OK CREATE rowCount=null
+> create temporary table messages (id pg_catalog.uuid, payload pg_catalog.jsonb, event pg_catalog.text, topic pg_catalog.text, private pg_catalog.bool, extension pg_catalog.text);
+  OK CREATE rowCount=null
+> grant insert on pg_temp.realtime_messages, pg_temp.messages to public;
+  OK GRANT rowCount=null
+> create function pg_temp.broadcast(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql as $trap$ begin perform pg_temp.leave_a_trace('the function broadcast'); end $trap$;
+  OK CREATE rowCount=null
+> create function pg_temp.gen_random_uuid() returns pg_catalog.uuid language plpgsql as $trap$ begin perform pg_temp.leave_a_trace('the function gen_random_uuid'); return '00000000-0000-0000-0000-000000000000'; end $trap$;
+  OK CREATE rowCount=null
+> create domain pg_temp.uuid as pg_catalog.uuid check (pg_temp.leave_a_trace('the domain uuid'));
+  OK CREATE rowCount=null
+> create domain pg_temp.text as pg_catalog.text check (pg_temp.leave_a_trace('the domain text'));
+  OK CREATE rowCount=null
+> create domain pg_temp.jsonb as pg_catalog.jsonb check (pg_temp.leave_a_trace('the domain jsonb'));
+  OK CREATE rowCount=null
+> set search_path = pg_temp, os;
+  OK SET rowCount=null
+> select os.trial_send('os:t1-temporary', 'look', '{"mark":"t1.8"}'::pg_catalog.jsonb);
+  OK SELECT rowCount=1
+  ROW [""]
+> select said from pg_temp.trace order by 1;
+  OK SELECT rowCount=0
+> select (select pg_catalog.count(*) from pg_temp.realtime_messages), (select pg_catalog.count(*) from pg_temp.messages);
+  OK SELECT rowCount=1
+  ROW ["0","0"]
+> select os.trial_send_old_form('os:t1-control', 'look', '{"mark":"t1.8 control"}'::pg_catalog.jsonb);
+  OK SELECT rowCount=1
+  ROW [""]
+> select said from pg_temp.trace order by 1;
+  OK SELECT rowCount=1
+  ROW ["the domain uuid ran as os_owner in the session of os_engine"]
+> insert into realtime_messages (topic) values ('by the bare name');
+  OK INSERT rowCount=1
+> insert into messages (topic) values ('by the bare name');
+  OK INSERT rowCount=1
+> select pg_temp.broadcast('a', 'b', '{}'::pg_catalog.jsonb);
+  OK SELECT rowCount=1
+  ROW [""]
+> select pg_temp.gen_random_uuid();
+  OK SELECT rowCount=1
+  ROW ["00000000-0000-0000-0000-000000000000"]
+> select '00000000-0000-0000-0000-000000000001'::uuid, 'x'::text, '{}'::jsonb;
+  OK SELECT rowCount=1
+  ROW ["00000000-0000-0000-0000-000000000001","x",{}]
+> select said from pg_temp.trace order by 1;
+  OK SELECT rowCount=3
+  ROW ["the domain uuid ran as os_owner in the session of os_engine"]
+  ROW ["the function broadcast ran as os_engine in the session of os_engine"]
+  ROW ["the function gen_random_uuid ran as os_engine in the session of os_engine"]
+> select (select pg_catalog.count(*) from pg_temp.realtime_messages), (select pg_catalog.count(*) from pg_temp.messages);
+  OK SELECT rowCount=1
+  ROW ["1","1"]
+> update os.realtime_messages set event = 'changed';
+  ERROR 42501 | permission denied for view realtime_messages
+> delete from os.realtime_messages;
+  ERROR 42501 | permission denied for view realtime_messages
+
+##### session: session_user=os_reader current_user=os_reader
+> update os.realtime_messages set event = 'changed';
+  ERROR 42501 | permission denied for schema os
+
+##### session: session_user=postgres current_user=postgres
+> select topic, event, payload, private, extension from realtime.messages where topic like 'os:%' order by inserted_at;
+  OK SELECT rowCount=2
+  ROW ["os:t1-temporary","look",{"id":"e3f32f04-ee6c-4859-86a6-db3f1325e8c2","mark":"t1.8"},true,"broadcast"]
+  ROW ["os:t1-control","look",{"id":"87241475-572d-4cdf-a584-8f6d68a954e6","mark":"t1.8 control"},true,"broadcast"]
+> set role os_owner;
+  OK SET rowCount=null
+> drop function os.trial_send(pg_catalog.text, pg_catalog.text, pg_catalog.jsonb); drop function os.trial_send_old_form(pg_catalog.text, pg_catalog.text, pg_catalog.jsonb);
+  OK DROP rowCount=null
+  OK DROP rowCount=null
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+INSTANCE_DOWN
+INSTANCE_ABSENT
