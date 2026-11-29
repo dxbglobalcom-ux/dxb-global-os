@@ -41,13 +41,13 @@
     "foundation/tests/liveness/cases/at-first.ts": "45b5c994ba5447d9f4566973cc74cc8740eaf9ca",
     "foundation/tests/liveness/cases/names-nothing-borrows-no-one.ts": "46334d1ab51462dc4622de0efb2cf9e91f6e31c4",
     "foundation/tests/liveness/cases/no-login-reaches-the-table.ts": "d6640f53275399138394d4a7b5e0235947a2f954",
-    "foundation/tests/liveness/cases/the-chain-again.ts": "f6bb853dd76a7c7d1016fc1056a67e12409e06a6",
+    "foundation/tests/liveness/cases/the-chain-again.ts": "b29f8af50f5df27613736bae7a28d23dc69bb0f8",
     "foundation/tests/liveness/cases/the-tables-rules.ts": "a8a1b14e5c7ad1488b4d4fc27f0c232a606f8165",
     "foundation/tests/liveness/cases/who-may-call.ts": "50677390e6fca2bf0066d91fc53c2b467e5d1d30",
     "foundation/tests/liveness/cases/who-reads-without-a-grant.ts": "2494a63929ca1f4116f8356ab9e42390fd7593bf",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "0ce3bbfc6ac5bf4994c3107c8b8b47bab76fe8f1",
+    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "a598e0171cd0a7de710e8bb2d9a7c3bfe7d974bb",
     "foundation/tests/package.json": "2db2a319b27b869aa231a53340709642686ca8ac",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -188,7 +188,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before → ROWS_KEPT rows=3 sequences=0",
+      "name": "T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=5 functions=1 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before → ROWS_KEPT rows=3 sequences=0",
       "count": 1
     },
     {
@@ -228,7 +228,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "the real chain is four schema files and one function file: the set-up's chain up said CHAIN_GREEN applied=4 standing=4 functions=1 reference=0",
+      "name": "the real chain is five schema files and one function file: the set-up's chain up said CHAIN_GREEN applied=5 standing=5 functions=1 reference=0",
       "count": 1
     },
     {
@@ -244,7 +244,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "§10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=4 functions=1 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again",
+      "name": "§10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=5 functions=1 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again",
       "count": 1
     },
     {
@@ -260,7 +260,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone",
+      "name": "§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=5 functions=1 reference=0, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone",
       "count": 1
     },
     {

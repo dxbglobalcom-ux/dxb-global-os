@@ -52,7 +52,7 @@
     "foundation/tests/roles/cases/the-chain.ts": "bede98ac71b72c34962ba312464e51d18c246c65",
     "foundation/tests/roles/cases/the-install-step.ts": "a27c7a4eeee88b3c7def7c6d4e118fc444dbc842",
     "foundation/tests/roles/cases/the-real-root-elsewhere.ts": "8f446c66722f763016bc870366d159774a55fcac",
-    "foundation/tests/roles/cases/the-roles.ts": "dcf9cf3bd9b318623851e84d4c5107b4b27f4aca",
+    "foundation/tests/roles/cases/the-roles.ts": "40e03d7c6d8431ed9dcd4a3cadbb5a6c6bd261b1",
     "foundation/tests/roles/cases/what-a-login-can-do.ts": "175875bde4df4794963874fc6b502df33506d9cc",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -217,7 +217,7 @@
       "suite": [
         "piece 5 — the roles and the schema os on a fresh instance, in order"
       ],
-      "name": "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it",
+      "name": "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner owns exactly os and os_broadcast, may create in those two and nowhere else; the ledger is the installer's and none of the five reaches it",
       "count": 1
     },
     {
