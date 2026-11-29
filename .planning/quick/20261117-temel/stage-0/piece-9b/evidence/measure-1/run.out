@@ -1,0 +1,49 @@
+== fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=52.6
+== chain up: CHAIN_GREEN applied=5 standing=5 functions=2 reference=0
+snapshot lines=165
+EQUAL to the expected real text
+== relations a chain role is tied to (pg_shdepend on the relation, or a policy naming it)
+psql:/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-9b/evidence/measure-1/tied.sql:12: ERROR:  operator is not unique: unknown || "char"
+LINE 3:   select s.objid as rel, 'shdepend-' || s.deptype as how fro...
+                                             ^
+HINT:  Could not choose a best candidate operator. You might need to add explicit type casts.
+== every policy of a tied relation outside os and os_chain
+-[ RECORD 1 ]--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+relation    | realtime.messages
+polname     | dxb_ceo_broadcast_read
+polcmd      | r
+permissive  | t
+roles       | {authenticated}
+names_chain | f
+using       | ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text))
+check       | 
+-[ RECORD 2 ]--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+relation    | realtime.messages
+polname     | os_broadcast_read
+polcmd      | r
+permissive  | t
+roles       | {authenticated}
+names_chain | f
+using       | ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text))
+check       | 
+-[ RECORD 3 ]--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+relation    | realtime.messages
+polname     | os_broadcast_send
+polcmd      | a
+permissive  | t
+roles       | {os_owner}
+names_chain | t
+using       | 
+check       | ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+-[ RECORD 4 ]--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+relation    | realtime.messages
+polname     | os_broadcast_send_only
+polcmd      | a
+permissive  | f
+roles       | {os_owner}
+names_chain | t
+using       | 
+check       | ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT
