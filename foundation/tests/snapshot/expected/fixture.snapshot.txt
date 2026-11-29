@@ -37,6 +37,144 @@ column os_chain.ledger 4 hash type text not-null t identity - generated - collat
 column os_chain.ledger 5 applied_at type timestamp with time zone not-null t identity - generated - collation - default -
 column os_chain.ledger 6 applied_by type text not-null t identity - generated - collation - default -
 column os_chain.ledger 7 runner_version type text not-null t identity - generated - collation - default -
+column os_clock.bam 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.bam 10 started_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.bam 11 completed_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.bam 2 name type text not-null t identity - generated - collation - default -
+column os_clock.bam 3 version type integer not-null t identity - generated - collation - default -
+column os_clock.bam 4 status type text not-null t identity - generated - collation - default 'pending'::text
+column os_clock.bam 5 queue type text not-null f identity - generated - collation - default -
+column os_clock.bam 6 table_name type text not-null t identity - generated - collation - default -
+column os_clock.bam 7 command type text not-null t identity - generated - collation - default -
+column os_clock.bam 8 error type text not-null f identity - generated - collation - default -
+column os_clock.bam 9 created_on type timestamp with time zone not-null t identity - generated - collation - default clock_timestamp()
+column os_clock.job 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.job 10 retry_delay_max type integer not-null f identity - generated - collation - default -
+column os_clock.job 11 expire_seconds type integer not-null t identity - generated - collation - default 900
+column os_clock.job 12 deletion_seconds type integer not-null t identity - generated - collation - default 604800
+column os_clock.job 13 singleton_key type text not-null f identity - generated - collation - default -
+column os_clock.job 14 singleton_on type timestamp without time zone not-null f identity - generated - collation - default -
+column os_clock.job 15 group_id type text not-null f identity - generated - collation - default -
+column os_clock.job 16 group_tier type text not-null f identity - generated - collation - default -
+column os_clock.job 17 start_after type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job 18 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job 19 started_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 2 name type text not-null t identity - generated - collation - default -
+column os_clock.job 20 completed_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 21 keep_until type timestamp with time zone not-null t identity - generated - collation - default (now() + '336:00:00'::interval)
+column os_clock.job 22 output type jsonb not-null f identity - generated - collation - default -
+column os_clock.job 23 dead_letter type text not-null f identity - generated - collation - default -
+column os_clock.job 24 policy type text not-null f identity - generated - collation - default -
+column os_clock.job 25 heartbeat_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 26 heartbeat_seconds type integer not-null f identity - generated - collation - default -
+column os_clock.job 27 blocked type boolean not-null t identity - generated - collation - default false
+column os_clock.job 28 blocking type boolean not-null t identity - generated - collation - default false
+column os_clock.job 29 pending_dependencies type integer not-null t identity - generated - collation - default 0
+column os_clock.job 3 priority type integer not-null t identity - generated - collation - default 0
+column os_clock.job 30 source_name type text not-null f identity - generated - collation - default -
+column os_clock.job 31 source_id type uuid not-null f identity - generated - collation - default -
+column os_clock.job 32 source_created_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 33 source_retry_count type integer not-null f identity - generated - collation - default -
+column os_clock.job 4 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.job 5 state type os_clock.job_state not-null t identity - generated - collation - default 'created'::os_clock.job_state
+column os_clock.job 6 retry_limit type integer not-null t identity - generated - collation - default 2
+column os_clock.job 7 retry_count type integer not-null t identity - generated - collation - default 0
+column os_clock.job 8 retry_delay type integer not-null t identity - generated - collation - default 0
+column os_clock.job 9 retry_backoff type boolean not-null t identity - generated - collation - default false
+column os_clock.job_common 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.job_common 10 retry_delay_max type integer not-null f identity - generated - collation - default -
+column os_clock.job_common 11 expire_seconds type integer not-null t identity - generated - collation - default 900
+column os_clock.job_common 12 deletion_seconds type integer not-null t identity - generated - collation - default 604800
+column os_clock.job_common 13 singleton_key type text not-null f identity - generated - collation - default -
+column os_clock.job_common 14 singleton_on type timestamp without time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 15 group_id type text not-null f identity - generated - collation - default -
+column os_clock.job_common 16 group_tier type text not-null f identity - generated - collation - default -
+column os_clock.job_common 17 start_after type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job_common 18 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job_common 19 started_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 2 name type text not-null t identity - generated - collation - default -
+column os_clock.job_common 20 completed_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 21 keep_until type timestamp with time zone not-null t identity - generated - collation - default (now() + '336:00:00'::interval)
+column os_clock.job_common 22 output type jsonb not-null f identity - generated - collation - default -
+column os_clock.job_common 23 dead_letter type text not-null f identity - generated - collation - default -
+column os_clock.job_common 24 policy type text not-null f identity - generated - collation - default -
+column os_clock.job_common 25 heartbeat_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 26 heartbeat_seconds type integer not-null f identity - generated - collation - default -
+column os_clock.job_common 27 blocked type boolean not-null t identity - generated - collation - default false
+column os_clock.job_common 28 blocking type boolean not-null t identity - generated - collation - default false
+column os_clock.job_common 29 pending_dependencies type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 3 priority type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 30 source_name type text not-null f identity - generated - collation - default -
+column os_clock.job_common 31 source_id type uuid not-null f identity - generated - collation - default -
+column os_clock.job_common 32 source_created_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 33 source_retry_count type integer not-null f identity - generated - collation - default -
+column os_clock.job_common 4 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.job_common 5 state type os_clock.job_state not-null t identity - generated - collation - default 'created'::os_clock.job_state
+column os_clock.job_common 6 retry_limit type integer not-null t identity - generated - collation - default 2
+column os_clock.job_common 7 retry_count type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 8 retry_delay type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 9 retry_backoff type boolean not-null t identity - generated - collation - default false
+column os_clock.job_dependency 1 child_name type text not-null t identity - generated - collation - default -
+column os_clock.job_dependency 2 child_id type uuid not-null t identity - generated - collation - default -
+column os_clock.job_dependency 3 parent_name type text not-null t identity - generated - collation - default -
+column os_clock.job_dependency 4 parent_id type uuid not-null t identity - generated - collation - default -
+column os_clock.queue 1 name type text not-null t identity - generated - collation - default -
+column os_clock.queue 10 dead_letter type text not-null f identity - generated - collation - default -
+column os_clock.queue 11 partition type boolean not-null t identity - generated - collation - default -
+column os_clock.queue 12 table_name type text not-null t identity - generated - collation - default -
+column os_clock.queue 13 deferred_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 14 queued_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 15 ready_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 16 warning_queued type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 17 active_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 18 failed_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 19 total_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 2 policy type text not-null t identity - generated - collation - default -
+column os_clock.queue 20 ready_history type integer[] not-null t identity - generated - collation - default '{}'::integer[]
+column os_clock.queue 21 heartbeat_seconds type integer not-null f identity - generated - collation - default -
+column os_clock.queue 22 notify type boolean not-null t identity - generated - collation - default false
+column os_clock.queue 23 singletons_active type text[] not-null f identity - generated - collation - default -
+column os_clock.queue 24 monitor_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.queue 25 maintain_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.queue 26 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.queue 27 updated_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.queue 3 retry_limit type integer not-null t identity - generated - collation - default -
+column os_clock.queue 4 retry_delay type integer not-null t identity - generated - collation - default -
+column os_clock.queue 5 retry_backoff type boolean not-null t identity - generated - collation - default -
+column os_clock.queue 6 retry_delay_max type integer not-null f identity - generated - collation - default -
+column os_clock.queue 7 expire_seconds type integer not-null t identity - generated - collation - default -
+column os_clock.queue 8 retention_seconds type integer not-null t identity - generated - collation - default -
+column os_clock.queue 9 deletion_seconds type integer not-null t identity - generated - collation - default -
+column os_clock.queue_stats 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.queue_stats 2 name type text not-null t identity - generated - collation - default -
+column os_clock.queue_stats 3 deferred_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 4 queued_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 5 ready_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 6 active_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 7 failed_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 8 total_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 9 captured_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.schedule 1 name type text not-null t identity - generated - collation - default -
+column os_clock.schedule 2 key type text not-null t identity - generated - collation - default ''::text
+column os_clock.schedule 3 cron type text not-null t identity - generated - collation - default -
+column os_clock.schedule 4 timezone type text not-null f identity - generated - collation - default -
+column os_clock.schedule 5 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.schedule 6 options type jsonb not-null f identity - generated - collation - default -
+column os_clock.schedule 7 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.schedule 8 updated_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.subscription 1 event type text not-null t identity - generated - collation - default -
+column os_clock.subscription 2 name type text not-null t identity - generated - collation - default -
+column os_clock.subscription 3 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.subscription 4 updated_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.version 1 version type integer not-null t identity - generated - collation - default -
+column os_clock.version 2 cron_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.version 3 bam_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.version 4 flow_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.warning 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.warning 2 type type text not-null t identity - generated - collation - default -
+column os_clock.warning 3 message type text not-null t identity - generated - collation - default -
+column os_clock.warning 4 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.warning 5 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
 comment table os.kinds 00001|vocabulary: kinds of parts
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
 comment table os.parts 00001|parts of the fixture,
@@ -60,6 +198,23 @@ constraint os_chain.ledger ledger_hash_check type c deferrable f deferred f vali
 constraint os_chain.ledger ledger_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['ledger'::text, 'schema'::text])))
 constraint os_chain.ledger ledger_pkey type p deferrable f deferred f validated t def PRIMARY KEY ("position")
 constraint os_chain.ledger ledger_position_check type c deferrable f deferred f validated t def CHECK (("position" >= 0))
+constraint os_clock.bam bam_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os_clock.job job_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name, id)
+constraint os_clock.job_common dlq_fkey type f deferrable t deferred t validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED
+constraint os_clock.job_common job_common_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name, id)
+constraint os_clock.job_common job_key_strict_fifo_singleton_key_check type c deferrable f deferred f validated t def CHECK ((NOT ((policy = 'key_strict_fifo'::text) AND (singleton_key IS NULL))))
+constraint os_clock.job_common q_fkey type f deferrable t deferred t validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED
+constraint os_clock.job_dependency job_dependency_pkey type p deferrable f deferred f validated t def PRIMARY KEY (child_name, child_id, parent_name, parent_id)
+constraint os_clock.queue queue_check type c deferrable f deferred f validated t def CHECK ((dead_letter IS DISTINCT FROM name))
+constraint os_clock.queue queue_dead_letter_fkey type f deferrable f deferred f validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(name)
+constraint os_clock.queue queue_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name)
+constraint os_clock.queue_stats queue_stats_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id, captured_on)
+constraint os_clock.schedule schedule_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE CASCADE
+constraint os_clock.schedule schedule_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name, key)
+constraint os_clock.subscription subscription_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE CASCADE
+constraint os_clock.subscription subscription_pkey type p deferrable f deferred f validated t def PRIMARY KEY (event, name)
+constraint os_clock.version version_pkey type p deferrable f deferred f validated t def PRIMARY KEY (version)
+constraint os_clock.warning warning_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 database postgres owner postgres encoding UTF8 collate en_US.UTF-8 ctype en_US.UTF-8 connlimit -1
 default-acl for os_owner in * on T to os_owner USAGE option f
 default-acl for os_owner in * on f to os_owner EXECUTE option f
@@ -68,11 +223,27 @@ domain os.code base text not-null f collation - default -
 domain-constraint os.code code_check validated t def CHECK ((VALUE ~ '^[A-Z]'::text))
 enum-label os.mood 1 'calm'
 enum-label os.mood 2 'busy'
+enum-label os_clock.job_state 1 'created'
+enum-label os_clock.job_state 2 'retry'
+enum-label os_clock.job_state 3 'active'
+enum-label os_clock.job_state 4 'completed'
+enum-label os_clock.job_state 5 'cancelled'
+enum-label os_clock.job_state 6 'failed'
 function os.count_parts(integer) kind f owner os_owner language sql returns bigint definer t volatility s strict t parallel u leakproof f cost 100 rows 0
 function os.next_ticket(text,double precision) kind f owner os_owner language sql returns text definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.parts_touch() kind f owner os_owner language plpgsql returns trigger definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.create_queue(text,jsonb) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.delete_queue(text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.job_table_format(text,text) kind f owner os_owner language sql returns text definer f volatility i strict f parallel u leakproof f cost 100 rows 0
+function os_clock.job_table_run(text,text,text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.job_table_run_async(text,integer,text,text,text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function-arguments os.count_parts(integer) min_qty integer
 function-arguments os.next_ticket(text,double precision) prefix text DEFAULT 'T-'::text, scale double precision DEFAULT 0.1
+function-arguments os_clock.create_queue(text,jsonb) queue_name text, options jsonb
+function-arguments os_clock.delete_queue(text) queue_name text
+function-arguments os_clock.job_table_format(text,text) command text, table_name text
+function-arguments os_clock.job_table_run(text,text,text) command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text
+function-arguments os_clock.job_table_run_async(text,integer,text,text,text) command_name text, version integer, command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text
 function-body os.count_parts(integer) 00001|select count(*) from os.parts where qty >= min_qty
 function-body os.next_ticket(text,double precision) 00001|select prefix || nextval('os.ticket_seq')::text || (scale * 1)::text
 function-body os.parts_touch() 00001|
@@ -81,6 +252,176 @@ function-body os.parts_touch() 00003|  new.qty := coalesce(new.qty, 1);
 function-body os.parts_touch() 00004|  return new;
 function-body os.parts_touch() 00005|end;
 function-body os.parts_touch() 00006|
+function-body os_clock.create_queue(text,jsonb) 00001|
+function-body os_clock.create_queue(text,jsonb) 00002|    DECLARE
+function-body os_clock.create_queue(text,jsonb) 00003|      tablename varchar := CASE WHEN options->>'partition' = 'true'
+function-body os_clock.create_queue(text,jsonb) 00004|                            THEN 'j' || encode(sha224(queue_name::bytea), 'hex')
+function-body os_clock.create_queue(text,jsonb) 00005|                            ELSE 'job_common'
+function-body os_clock.create_queue(text,jsonb) 00006|                            END;
+function-body os_clock.create_queue(text,jsonb) 00007|      queue_created_on timestamptz;
+function-body os_clock.create_queue(text,jsonb) 00008|    BEGIN
+function-body os_clock.create_queue(text,jsonb) 00009|
+function-body os_clock.create_queue(text,jsonb) 00010|      WITH q as (
+function-body os_clock.create_queue(text,jsonb) 00011|        INSERT INTO os_clock.queue (
+function-body os_clock.create_queue(text,jsonb) 00012|          name,
+function-body os_clock.create_queue(text,jsonb) 00013|          policy,
+function-body os_clock.create_queue(text,jsonb) 00014|          retry_limit,
+function-body os_clock.create_queue(text,jsonb) 00015|          retry_delay,
+function-body os_clock.create_queue(text,jsonb) 00016|          retry_backoff,
+function-body os_clock.create_queue(text,jsonb) 00017|          retry_delay_max,
+function-body os_clock.create_queue(text,jsonb) 00018|          expire_seconds,
+function-body os_clock.create_queue(text,jsonb) 00019|          retention_seconds,
+function-body os_clock.create_queue(text,jsonb) 00020|          deletion_seconds,
+function-body os_clock.create_queue(text,jsonb) 00021|          warning_queued,
+function-body os_clock.create_queue(text,jsonb) 00022|          dead_letter,
+function-body os_clock.create_queue(text,jsonb) 00023|          partition,
+function-body os_clock.create_queue(text,jsonb) 00024|          table_name,
+function-body os_clock.create_queue(text,jsonb) 00025|          heartbeat_seconds,
+function-body os_clock.create_queue(text,jsonb) 00026|          notify
+function-body os_clock.create_queue(text,jsonb) 00027|        )
+function-body os_clock.create_queue(text,jsonb) 00028|        VALUES (
+function-body os_clock.create_queue(text,jsonb) 00029|          queue_name,
+function-body os_clock.create_queue(text,jsonb) 00030|          options->>'policy',
+function-body os_clock.create_queue(text,jsonb) 00031|          COALESCE((options->>'retryLimit')::int, 2),
+function-body os_clock.create_queue(text,jsonb) 00032|          COALESCE((options->>'retryDelay')::int, 0),
+function-body os_clock.create_queue(text,jsonb) 00033|          COALESCE((options->>'retryBackoff')::bool, false),
+function-body os_clock.create_queue(text,jsonb) 00034|          (options->>'retryDelayMax')::int,
+function-body os_clock.create_queue(text,jsonb) 00035|          COALESCE((options->>'expireInSeconds')::int, 900),
+function-body os_clock.create_queue(text,jsonb) 00036|          COALESCE((options->>'retentionSeconds')::int, 1209600),
+function-body os_clock.create_queue(text,jsonb) 00037|          COALESCE((options->>'deleteAfterSeconds')::int, 604800),
+function-body os_clock.create_queue(text,jsonb) 00038|          COALESCE((options->>'warningQueueSize')::int, 0),
+function-body os_clock.create_queue(text,jsonb) 00039|          options->>'deadLetter',
+function-body os_clock.create_queue(text,jsonb) 00040|          COALESCE((options->>'partition')::bool, false),
+function-body os_clock.create_queue(text,jsonb) 00041|          tablename,
+function-body os_clock.create_queue(text,jsonb) 00042|          (options->>'heartbeatSeconds')::int,
+function-body os_clock.create_queue(text,jsonb) 00043|          COALESCE((options->>'notify')::bool, false)
+function-body os_clock.create_queue(text,jsonb) 00044|        )
+function-body os_clock.create_queue(text,jsonb) 00045|        ON CONFLICT DO NOTHING
+function-body os_clock.create_queue(text,jsonb) 00046|        RETURNING created_on
+function-body os_clock.create_queue(text,jsonb) 00047|      )
+function-body os_clock.create_queue(text,jsonb) 00048|      SELECT created_on into queue_created_on from q;
+function-body os_clock.create_queue(text,jsonb) 00049|
+function-body os_clock.create_queue(text,jsonb) 00050|      IF queue_created_on IS NULL OR options->>'partition' IS DISTINCT FROM 'true' THEN
+function-body os_clock.create_queue(text,jsonb) 00051|        RETURN;
+function-body os_clock.create_queue(text,jsonb) 00052|      END IF;
+function-body os_clock.create_queue(text,jsonb) 00053|
+function-body os_clock.create_queue(text,jsonb) 00054|      EXECUTE format('CREATE TABLE os_clock.%I (LIKE os_clock.job INCLUDING DEFAULTS)', tablename);
+function-body os_clock.create_queue(text,jsonb) 00055|
+function-body os_clock.create_queue(text,jsonb) 00056|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD PRIMARY KEY (name, id)$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00057|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT q_fkey FOREIGN KEY (name) REFERENCES os_clock.queue (name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00058|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT dlq_fkey FOREIGN KEY (dead_letter) REFERENCES os_clock.queue (name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00059|
+function-body os_clock.create_queue(text,jsonb) 00060|      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i5 ON os_clock.job (name, start_after) WHERE state < 'active' AND NOT blocked$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00061|      EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i4 ON os_clock.job (name, singleton_on, COALESCE(singleton_key, '')) WHERE state <> 'cancelled' AND singleton_on IS NOT NULL$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00062|      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i7 ON os_clock.job (name, group_id) WHERE state = 'active' AND group_id IS NOT NULL$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00063|      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i9 ON os_clock.job (name, id) WHERE blocking AND state = 'completed'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00064|
+function-body os_clock.create_queue(text,jsonb) 00065|      IF options->>'policy' = 'short' THEN
+function-body os_clock.create_queue(text,jsonb) 00066|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i1 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state = 'created' AND policy = 'short'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00067|      ELSIF options->>'policy' = 'singleton' THEN
+function-body os_clock.create_queue(text,jsonb) 00068|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i2 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state = 'active' AND policy = 'singleton'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00069|      ELSIF options->>'policy' = 'stately' THEN
+function-body os_clock.create_queue(text,jsonb) 00070|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i3 ON os_clock.job (name, state, COALESCE(singleton_key, '')) WHERE state <= 'active' AND policy = 'stately'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00071|      ELSIF options->>'policy' = 'exclusive' THEN
+function-body os_clock.create_queue(text,jsonb) 00072|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i6 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state <= 'active' AND policy = 'exclusive'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00073|      ELSIF options->>'policy' = 'key_strict_fifo' THEN
+function-body os_clock.create_queue(text,jsonb) 00074|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i8 ON os_clock.job (name, singleton_key) WHERE state IN ('active', 'retry', 'failed') AND policy = 'key_strict_fifo'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00075|        EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT job_key_strict_fifo_singleton_key_check CHECK (NOT (policy = 'key_strict_fifo' AND singleton_key IS NULL))$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00076|      END IF;
+function-body os_clock.create_queue(text,jsonb) 00077|
+function-body os_clock.create_queue(text,jsonb) 00078|      EXECUTE format('ALTER TABLE os_clock.%I ADD CONSTRAINT cjc CHECK (name=%L)', tablename, queue_name);
+function-body os_clock.create_queue(text,jsonb) 00079|      EXECUTE format('ALTER TABLE os_clock.job ATTACH PARTITION os_clock.%I FOR VALUES IN (%L)', tablename, queue_name);
+function-body os_clock.create_queue(text,jsonb) 00080|    END;
+function-body os_clock.create_queue(text,jsonb) 00081|    
+function-body os_clock.delete_queue(text) 00001|
+function-body os_clock.delete_queue(text) 00002|    DECLARE
+function-body os_clock.delete_queue(text) 00003|      v_table varchar;
+function-body os_clock.delete_queue(text) 00004|      v_partition bool;
+function-body os_clock.delete_queue(text) 00005|    BEGIN
+function-body os_clock.delete_queue(text) 00006|      
+function-body os_clock.delete_queue(text) 00007|      SELECT table_name, partition
+function-body os_clock.delete_queue(text) 00008|      FROM os_clock.queue
+function-body os_clock.delete_queue(text) 00009|      WHERE name = queue_name
+function-body os_clock.delete_queue(text) 00010|      INTO v_table, v_partition;
+function-body os_clock.delete_queue(text) 00011|
+function-body os_clock.delete_queue(text) 00012|      IF v_partition THEN
+function-body os_clock.delete_queue(text) 00013|        EXECUTE format('DROP TABLE IF EXISTS os_clock.%I', v_table);
+function-body os_clock.delete_queue(text) 00014|      ELSE
+function-body os_clock.delete_queue(text) 00015|        EXECUTE format('DELETE FROM os_clock.%I WHERE name = %L', v_table, queue_name);
+function-body os_clock.delete_queue(text) 00016|      END IF;
+function-body os_clock.delete_queue(text) 00017|    
+function-body os_clock.delete_queue(text) 00018|      DELETE FROM os_clock.queue WHERE name = queue_name;
+function-body os_clock.delete_queue(text) 00019|    END;
+function-body os_clock.delete_queue(text) 00020|    
+function-body os_clock.job_table_format(text,text) 00001|
+function-body os_clock.job_table_format(text,text) 00002|      SELECT format(
+function-body os_clock.job_table_format(text,text) 00003|        replace(
+function-body os_clock.job_table_format(text,text) 00004|          replace(command, '.job', '.%1$I'),
+function-body os_clock.job_table_format(text,text) 00005|          'job_i', '%1$s_i'
+function-body os_clock.job_table_format(text,text) 00006|        ),
+function-body os_clock.job_table_format(text,text) 00007|        table_name
+function-body os_clock.job_table_format(text,text) 00008|      );
+function-body os_clock.job_table_format(text,text) 00009|    
+function-body os_clock.job_table_run(text,text,text) 00001|
+function-body os_clock.job_table_run(text,text,text) 00002|    DECLARE
+function-body os_clock.job_table_run(text,text,text) 00003|      tbl RECORD;
+function-body os_clock.job_table_run(text,text,text) 00004|    BEGIN
+function-body os_clock.job_table_run(text,text,text) 00005|      IF queue_name IS NOT NULL THEN
+function-body os_clock.job_table_run(text,text,text) 00006|        SELECT table_name INTO tbl_name FROM os_clock.queue WHERE name = queue_name;
+function-body os_clock.job_table_run(text,text,text) 00007|      END IF;
+function-body os_clock.job_table_run(text,text,text) 00008|
+function-body os_clock.job_table_run(text,text,text) 00009|      IF tbl_name IS NOT NULL THEN
+function-body os_clock.job_table_run(text,text,text) 00010|        EXECUTE os_clock.job_table_format(command, tbl_name);
+function-body os_clock.job_table_run(text,text,text) 00011|        RETURN;
+function-body os_clock.job_table_run(text,text,text) 00012|      END IF;
+function-body os_clock.job_table_run(text,text,text) 00013|
+function-body os_clock.job_table_run(text,text,text) 00014|      EXECUTE os_clock.job_table_format(command, 'job_common');
+function-body os_clock.job_table_run(text,text,text) 00015|
+function-body os_clock.job_table_run(text,text,text) 00016|      FOR tbl IN SELECT table_name FROM os_clock.queue WHERE partition = true
+function-body os_clock.job_table_run(text,text,text) 00017|      LOOP
+function-body os_clock.job_table_run(text,text,text) 00018|        EXECUTE os_clock.job_table_format(command, tbl.table_name);
+function-body os_clock.job_table_run(text,text,text) 00019|      END LOOP;
+function-body os_clock.job_table_run(text,text,text) 00020|    END;
+function-body os_clock.job_table_run(text,text,text) 00021|    
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00001|
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00002|    BEGIN
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00003|      IF queue_name IS NOT NULL THEN
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00004|        SELECT table_name INTO tbl_name FROM os_clock.queue WHERE name = queue_name;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00005|      END IF;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00006|
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00007|      IF tbl_name IS NOT NULL THEN
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00008|        INSERT INTO os_clock.bam (name, version, status, queue, table_name, command)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00009|        VALUES (
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00010|          command_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00011|          version,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00012|          'pending',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00013|          queue_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00014|          tbl_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00015|          os_clock.job_table_format(command, tbl_name)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00016|        );
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00017|        RETURN;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00018|      END IF;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00019|
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00020|      INSERT INTO os_clock.bam (name, version, status, queue, table_name, command)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00021|      SELECT
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00022|        command_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00023|        version,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00024|        'pending',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00025|        NULL,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00026|        'job_common',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00027|        os_clock.job_table_format(command, 'job_common')
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00028|      UNION ALL
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00029|      SELECT
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00030|        command_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00031|        version,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00032|        'pending',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00033|        queue.name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00034|        queue.table_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00035|        os_clock.job_table_format(command, queue.table_name)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00036|      FROM os_clock.queue
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00037|      WHERE partition = true;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00038|    END;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00039|    
 function-setting os.count_parts(integer) search_path=""
 function-setting os.count_parts(integer) work_mem=8MB
 grant column os.parts.qty to os_intake UPDATE option f by os_owner stored
@@ -98,6 +439,12 @@ grant function os.count_parts(integer) to os_owner EXECUTE option f by os_owner 
 grant function os.count_parts(integer) to os_reader EXECUTE option f by os_owner stored
 grant function os.next_ticket(text,double precision) to os_owner EXECUTE option f by os_owner stored
 grant function os.parts_touch() to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.create_queue(text,jsonb) to os_engine EXECUTE option f by os_owner stored
+grant function os_clock.create_queue(text,jsonb) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.delete_queue(text) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.job_table_format(text,text) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.job_table_run(text,text,text) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.job_table_run_async(text,integer,text,text,text) to os_owner EXECUTE option f by os_owner stored
 grant relation os.kinds to os_owner DELETE option f by os_owner default
 grant relation os.kinds to os_owner INSERT option f by os_owner default
 grant relation os.kinds to os_owner MAINTAIN option f by os_owner default
@@ -155,6 +502,101 @@ grant relation os_chain.ledger to postgres SELECT option f by postgres default
 grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
 grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
 grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+grant relation os_clock.bam to os_owner DELETE option f by os_owner default
+grant relation os_clock.bam to os_owner INSERT option f by os_owner default
+grant relation os_clock.bam to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.bam to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.bam to os_owner SELECT option f by os_owner default
+grant relation os_clock.bam to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.bam to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.bam to os_owner UPDATE option f by os_owner default
+grant relation os_clock.job to os_engine INSERT option f by os_owner stored
+grant relation os_clock.job to os_engine SELECT option f by os_owner stored
+grant relation os_clock.job to os_engine UPDATE option f by os_owner stored
+grant relation os_clock.job to os_owner DELETE option f by os_owner stored
+grant relation os_clock.job to os_owner INSERT option f by os_owner stored
+grant relation os_clock.job to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.job to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.job to os_owner SELECT option f by os_owner stored
+grant relation os_clock.job to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.job to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.job to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.job_common to os_engine DELETE option f by os_owner stored
+grant relation os_clock.job_common to os_engine INSERT option f by os_owner stored
+grant relation os_clock.job_common to os_engine SELECT option f by os_owner stored
+grant relation os_clock.job_common to os_engine UPDATE option f by os_owner stored
+grant relation os_clock.job_common to os_owner DELETE option f by os_owner stored
+grant relation os_clock.job_common to os_owner INSERT option f by os_owner stored
+grant relation os_clock.job_common to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.job_common to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.job_common to os_owner SELECT option f by os_owner stored
+grant relation os_clock.job_common to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.job_common to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.job_common to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.job_dependency to os_engine DELETE option f by os_owner stored
+grant relation os_clock.job_dependency to os_engine SELECT option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner DELETE option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner INSERT option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner SELECT option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.queue to os_engine INSERT option f by os_owner stored
+grant relation os_clock.queue to os_engine SELECT option f by os_owner stored
+grant relation os_clock.queue to os_engine UPDATE option f by os_owner stored
+grant relation os_clock.queue to os_owner DELETE option f by os_owner stored
+grant relation os_clock.queue to os_owner INSERT option f by os_owner stored
+grant relation os_clock.queue to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.queue to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.queue to os_owner SELECT option f by os_owner stored
+grant relation os_clock.queue to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.queue to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.queue to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.queue_stats to os_owner DELETE option f by os_owner default
+grant relation os_clock.queue_stats to os_owner INSERT option f by os_owner default
+grant relation os_clock.queue_stats to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.queue_stats to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.queue_stats to os_owner SELECT option f by os_owner default
+grant relation os_clock.queue_stats to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.queue_stats to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.queue_stats to os_owner UPDATE option f by os_owner default
+grant relation os_clock.schedule to os_engine SELECT option f by os_owner stored
+grant relation os_clock.schedule to os_owner DELETE option f by os_owner stored
+grant relation os_clock.schedule to os_owner INSERT option f by os_owner stored
+grant relation os_clock.schedule to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.schedule to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.schedule to os_owner SELECT option f by os_owner stored
+grant relation os_clock.schedule to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.schedule to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.schedule to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.subscription to os_owner DELETE option f by os_owner default
+grant relation os_clock.subscription to os_owner INSERT option f by os_owner default
+grant relation os_clock.subscription to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.subscription to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.subscription to os_owner SELECT option f by os_owner default
+grant relation os_clock.subscription to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.subscription to os_owner UPDATE option f by os_owner default
+grant relation os_clock.version to os_engine SELECT option f by os_owner stored
+grant relation os_clock.version to os_engine UPDATE option f by os_owner stored
+grant relation os_clock.version to os_owner DELETE option f by os_owner stored
+grant relation os_clock.version to os_owner INSERT option f by os_owner stored
+grant relation os_clock.version to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.version to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.version to os_owner SELECT option f by os_owner stored
+grant relation os_clock.version to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.version to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.version to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.warning to os_owner DELETE option f by os_owner default
+grant relation os_clock.warning to os_owner INSERT option f by os_owner default
+grant relation os_clock.warning to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.warning to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.warning to os_owner SELECT option f by os_owner default
+grant relation os_clock.warning to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.warning to os_owner UPDATE option f by os_owner default
 grant relation public.snap_probe to os_reader SELECT option f by postgres stored
 grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
 grant relation snap_elsewhere.owned to os_owner DELETE option f by os_owner default
@@ -173,11 +615,15 @@ grant schema os to os_owner USAGE option f by os_owner stored
 grant schema os to os_reader USAGE option f by os_owner stored
 grant schema os_chain to postgres CREATE option f by postgres default
 grant schema os_chain to postgres USAGE option f by postgres default
+grant schema os_clock to os_engine USAGE option f by os_owner stored
+grant schema os_clock to os_owner CREATE option f by os_owner stored
+grant schema os_clock to os_owner USAGE option f by os_owner stored
 grant schema snap_elsewhere to os_owner CREATE option f by postgres stored
 grant schema snap_elsewhere to os_owner USAGE option f by postgres stored
 grant type os.code to os_owner USAGE option f by os_owner stored
 grant type os.mood to os_owner USAGE option f by os_owner stored
 grant type os.mood to os_reader USAGE option f by os_owner stored
+grant type os_clock.job_state to os_owner USAGE option f by os_owner stored
 index os.kinds valid t replident f clustered f def CREATE UNIQUE INDEX kinds_pkey ON os.kinds USING btree (name)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_login_key ON os.liveness USING btree (login)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_pkey ON os.liveness USING btree (id)
@@ -185,14 +631,38 @@ index os.parts valid t replident f clustered f def CREATE INDEX parts_kind_idx O
 index os.parts valid t replident f clustered f def CREATE UNIQUE INDEX parts_pkey ON os.parts USING btree (id)
 index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_file_key ON os_chain.ledger USING btree (file)
 index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_pkey ON os_chain.ledger USING btree ("position")
+index os_clock.bam valid t replident f clustered f def CREATE UNIQUE INDEX bam_pkey ON os_clock.bam USING btree (id)
+index os_clock.job valid t replident f clustered f def CREATE UNIQUE INDEX job_pkey ON ONLY os_clock.job USING btree (name, id)
+index os_clock.job_common valid t replident f clustered f def CREATE INDEX job_common_i5 ON os_clock.job_common USING btree (name, start_after) WHERE ((state < 'active'::os_clock.job_state) AND (NOT blocked))
+index os_clock.job_common valid t replident f clustered f def CREATE INDEX job_common_i7 ON os_clock.job_common USING btree (name, group_id) WHERE ((state = 'active'::os_clock.job_state) AND (group_id IS NOT NULL))
+index os_clock.job_common valid t replident f clustered f def CREATE INDEX job_common_i9 ON os_clock.job_common USING btree (name, id) WHERE (blocking AND (state = 'completed'::os_clock.job_state))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i1 ON os_clock.job_common USING btree (name, COALESCE(singleton_key, ''::text)) WHERE ((state = 'created'::os_clock.job_state) AND (policy = 'short'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i2 ON os_clock.job_common USING btree (name, COALESCE(singleton_key, ''::text)) WHERE ((state = 'active'::os_clock.job_state) AND (policy = 'singleton'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i3 ON os_clock.job_common USING btree (name, state, COALESCE(singleton_key, ''::text)) WHERE ((state <= 'active'::os_clock.job_state) AND (policy = 'stately'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i4 ON os_clock.job_common USING btree (name, singleton_on, COALESCE(singleton_key, ''::text)) WHERE ((state <> 'cancelled'::os_clock.job_state) AND (singleton_on IS NOT NULL))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i6 ON os_clock.job_common USING btree (name, COALESCE(singleton_key, ''::text)) WHERE ((state <= 'active'::os_clock.job_state) AND (policy = 'exclusive'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i8 ON os_clock.job_common USING btree (name, singleton_key) WHERE ((state = ANY (ARRAY['active'::os_clock.job_state, 'retry'::os_clock.job_state, 'failed'::os_clock.job_state])) AND (policy = 'key_strict_fifo'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_pkey ON os_clock.job_common USING btree (name, id)
+index os_clock.job_dependency valid t replident f clustered f def CREATE INDEX job_dep_parent_idx ON os_clock.job_dependency USING btree (parent_name, parent_id)
+index os_clock.job_dependency valid t replident f clustered f def CREATE UNIQUE INDEX job_dependency_pkey ON os_clock.job_dependency USING btree (child_name, child_id, parent_name, parent_id)
+index os_clock.queue valid t replident f clustered f def CREATE UNIQUE INDEX queue_pkey ON os_clock.queue USING btree (name)
+index os_clock.queue_stats valid t replident f clustered f def CREATE INDEX queue_stats_i1 ON ONLY os_clock.queue_stats USING btree (name, captured_on DESC) INCLUDE (deferred_count, queued_count, ready_count, active_count, failed_count, total_count)
+index os_clock.queue_stats valid t replident f clustered f def CREATE UNIQUE INDEX queue_stats_pkey ON ONLY os_clock.queue_stats USING btree (id, captured_on)
+index os_clock.schedule valid t replident f clustered f def CREATE UNIQUE INDEX schedule_pkey ON os_clock.schedule USING btree (name, key)
+index os_clock.subscription valid t replident f clustered f def CREATE UNIQUE INDEX subscription_pkey ON os_clock.subscription USING btree (event, name)
+index os_clock.version valid t replident f clustered f def CREATE UNIQUE INDEX version_pkey ON os_clock.version USING btree (version)
+index os_clock.warning valid t replident f clustered f def CREATE INDEX warning_i1 ON os_clock.warning USING btree (created_on DESC)
+index os_clock.warning valid t replident f clustered f def CREATE UNIQUE INDEX warning_pkey ON os_clock.warning USING btree (id)
 ledger 0 (ledger) ledger 2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0debe74fced00 runner 1
 ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9 runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
 ledger 5 0005-broadcast.sql schema 52546add9cc1b4eec84eb5fc5ff37c97c479a69c7868581824137e1f78df99a4 runner 1
-ledger 6 9003-inside.sql schema a4035d4978c6f4aac58fef4399cdf885688c96982d0cde00cd5a88ba26802eca runner 1
-ledger 7 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
+ledger 6 0006-clock.sql schema 6b3fc8d39a270e471aa24eec5fb7eb8957dbd685d617a555c021c7a066883ef1 runner 1
+ledger 7 0007-clock-engine.sql schema 5836c103aa9be396464ccca6c3ef7c2ea132068c6dc3a158b46508b157d9a0c5 runner 1
+ledger 8 9003-inside.sql schema a4035d4978c6f4aac58fef4399cdf885688c96982d0cde00cd5a88ba26802eca runner 1
+ledger 9 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
 member os_engine has postgres admin t inherit f set f by supabase_admin
 member os_executor has postgres admin t inherit f set f by supabase_admin
 member os_intake has postgres admin t inherit f set f by supabase_admin
@@ -210,6 +680,9 @@ outside owns os_owner table snap_elsewhere.owned
 outside-rowsecurity public.snap_probe rowsecurity t force f
 outside-rowsecurity realtime.messages rowsecurity t force f
 outside-rowsecurity snap_elsewhere.owned rowsecurity f force f
+partition-key os_clock.job LIST (name)
+partition-key os_clock.queue_stats RANGE (captured_on)
+partition-of os_clock.job_common os_clock.job DEFAULT
 policy os.parts parts_read cmd r permissive to os_reader
 policy os.parts parts_write cmd a restrictive to os_engine
 policy public.snap_probe snap_probe_reader cmd r permissive to os_reader
@@ -235,6 +708,16 @@ relation os.parts_view kind v owner os_owner persistence p rowsecurity f force f
 relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.ticket_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os_chain.ledger kind r owner postgres persistence p rowsecurity f force f replident d options -
+relation os_clock.bam kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.job kind p owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.job_common kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.job_dependency kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.queue kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.queue_stats kind p owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.schedule kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.subscription kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.version kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.warning kind r owner os_owner persistence p rowsecurity f force f replident d options -
 role os_engine super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role os_executor super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role os_intake super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
@@ -244,11 +727,13 @@ role-setting * in postgres app.settings.jwt_exp=<hidden>
 role-setting * in postgres app.settings.jwt_secret=<hidden>
 schema os owner os_owner
 schema os_chain owner postgres
+schema os_clock owner os_owner
 sequence os.parts_id_seq type bigint start 10 increment 10 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.parts.id
 sequence os.ticket_seq type bigint start 100 increment 5 min 1 max 9223372036854775807 cache 1 cycle f owned-by -
 trigger os.parts parts_touch enabled O def CREATE TRIGGER parts_touch BEFORE INSERT OR UPDATE ON os.parts FOR EACH ROW EXECUTE FUNCTION os.parts_touch()
 type os.code kind d owner os_owner
 type os.mood kind e owner os_owner
+type os_clock.job_state kind e owner os_owner
 view os.parts_view 00001| SELECT id,
 view os.parts_view 00002|    (ratio8 * (2)::double precision) AS twice
 view os.parts_view 00003|   FROM os.parts

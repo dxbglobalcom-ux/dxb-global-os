@@ -22,7 +22,7 @@ export const ROLES = {
 } as const satisfies Classes;
 
 export const SCHEMAS = {
-  new: ["os", "os_chain"],
+  new: ["os", "os_chain", "os_clock"],
   old: ["dxb_internal", "pgboss", "public", "supabase_migrations"],
   platform: ["_realtime", "auth", "extensions", "graphql", "graphql_public", "net", "pgbouncer", "realtime", "storage", "supabase_functions", "vault"],
   system: ["information_schema", "pg_catalog", "pg_toast"],

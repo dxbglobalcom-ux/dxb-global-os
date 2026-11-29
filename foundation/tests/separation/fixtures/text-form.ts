@@ -120,10 +120,11 @@ export function schemaOf(kind: string, object: string): string | undefined {
 }
 
 /**
- * Whether an object of a line is on the new side, as far as a text alone can say: `os`, `os_chain`, or in one. A
- * further schema `os_owner` came to own would be new too (§4) — the real text holds none.
+ * Whether an object of a line is on the new side, as far as a text alone can say: `os`, `os_chain`, `os_clock` (piece
+ * 10, as fixtures/attempts-classes.ts's SCHEMAS.new), or in one. A further schema `os_owner` came to own would be new
+ * too (§4) — the real text holds none.
  */
-export const isOnTheNewSide = (kind: string, object: string): boolean => ["os", "os_chain"].includes(schemaOf(kind, object) ?? "");
+export const isOnTheNewSide = (kind: string, object: string): boolean => ["os", "os_chain", "os_clock"].includes(schemaOf(kind, object) ?? "");
 
 /** Every `grant` line of a text, read: a line the reader cannot read gives none. */
 export const grantsOf = (text: string): Grant[] => linesOfKind(text, "grant").flatMap((line) => grantOf(line) ?? []);

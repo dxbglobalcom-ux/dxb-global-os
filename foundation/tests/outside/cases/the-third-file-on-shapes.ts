@@ -52,6 +52,15 @@ export type TheShapesRun = { planted: RoutinesRead };
 /** The ledger of an instance at the chain's first two files, row 0 first. */
 const THE_FIRST_TWO_LEDGERED = ["(ledger)", "0001-roles.sql", "0002-os.sql"];
 
+/** The clock's five functions, which the real chain's sixth file makes in os_clock (piece 10), by their identity. */
+const THE_CLOCKS_FUNCTIONS = [
+  "os_clock.create_queue(pg_catalog.text,pg_catalog.jsonb)",
+  "os_clock.delete_queue(pg_catalog.text)",
+  "os_clock.job_table_format(pg_catalog.text,pg_catalog.text)",
+  "os_clock.job_table_run(pg_catalog.text,pg_catalog.text,pg_catalog.text)",
+  "os_clock.job_table_run_async(pg_catalog.text,integer,pg_catalog.text,pg_catalog.text,pg_catalog.text)",
+];
+
 const ROLES_STANDING = "select r.rolname::text from pg_catalog.pg_roles r where r.rolname = any($1::text[])";
 
 /** Where the name `vector` leads a new session of the installer. */
@@ -134,8 +143,8 @@ export function oneNameTwicePlanted(step: Step, run: TheShapesRun): void {
 }
 
 export function theShapesClosed(step: Step, run: TheShapesRun): void {
-  step("C1 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its two doors made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28 and the two doors, new in os, and no other, each of the 28 keeping its oid", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=3 standing=5 functions=2 reference=0", 0);
+  step("C1 chain up (the real chain) → CHAIN_GREEN, its third to seventh files applied and its two doors made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28, the two doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the 28 keeping its oid", 4 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=5 standing=7 functions=2 reference=0", 0);
     const closed = await everyRoutine();
     for (const [routine, state] of Object.entries(PLANTED_AFTER_THE_FILE)) expect(saidOf(closed.get(routine)), routine).toEqual(state);
     for (const routine of THE_22) expect(saidOf(closed.get(routine)), routine).toEqual(ONE_OF_THE_22_CLOSED);
@@ -144,7 +153,7 @@ export function theShapesClosed(step: Step, run: TheShapesRun): void {
     // a reading before.
     expect(run.planted.has(THE_REAL_CHAINS_DOOR)).toBe(false);
     expect(run.planted.has(THE_BROADCAST_DOOR_IDENTIFIED)).toBe(false);
-    expect(differing(run.planted, closed)).toEqual(sortedByBytes([...CHANGED_BY_THE_FILE, THE_REAL_CHAINS_DOOR, THE_BROADCAST_DOOR_IDENTIFIED]));
+    expect(differing(run.planted, closed)).toEqual(sortedByBytes([...CHANGED_BY_THE_FILE, THE_REAL_CHAINS_DOOR, THE_BROADCAST_DOOR_IDENTIFIED, ...THE_CLOCKS_FUNCTIONS]));
     // Each of the 28 is the routine it was: closed where it stood, not dropped and made again.
     expect(CHANGED_BY_THE_FILE.filter((routine) => closed.get(routine)?.oid !== run.planted.get(routine)?.oid)).toEqual([]);
   });

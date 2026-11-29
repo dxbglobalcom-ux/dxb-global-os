@@ -43,7 +43,7 @@
     "foundation/tests/broadcast/cases/door-temporary-names.ts": "fb43cf9e79df14bb9b9a6c6116c0bd53482128fb",
     "foundation/tests/broadcast/cases/door-the-callers-session.ts": "c47a30bd40fdbd3b47dc9a20433c84b3a2bcdd27",
     "foundation/tests/broadcast/cases/door-the-days-partition.ts": "4c44da330bfa784b4dbf0508bb1485fd79cd4f6d",
-    "foundation/tests/broadcast/cases/door-the-owner-outside-os.ts": "9c196e7a8875fb0be1418ed25c3eeffd4eb1a575",
+    "foundation/tests/broadcast/cases/door-the-owner-outside-os.ts": "0b929b305ea39fd5e42bb019df0d50a13868b2ed",
     "foundation/tests/broadcast/cases/door-the-policies-wall.ts": "f662b73da09aefa6e6dc6b4ffec647cc5950fa7e",
     "foundation/tests/broadcast/cases/door-the-restrictive-policy.ts": "df792dd9a967671c23e82f78b53207d235bc8e12",
     "foundation/tests/broadcast/cases/door-the-row-lands.ts": "994b3f2364b8e7b2e7782f50004f19fed977c7c4",
@@ -70,7 +70,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/package.json": "2db2a319b27b869aa231a53340709642686ca8ac",
+    "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -79,7 +79,7 @@
     "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "bdd72a2f7ef204490f7d082c01e42152f5176cf6",
-    "foundation/tests/separation/fixtures/attempts-classes.ts": "10e4e1f73e16bd8a2c41cabe5e8d36e3c144d46c",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "34471106405b1594aad7e567daa2d3473439262c",
     "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
     "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
     "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
@@ -87,16 +87,16 @@
     "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
     "foundation/tests/separation/fixtures/old-system-chain.ts": "6541483c4ca891de3fa9ec8c4460b7e858ab731a",
     "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
-    "foundation/tests/separation/fixtures/text-form.ts": "ed184b0694fd3f497bb174a3d8245ed2ace9ed8a",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "a85bb904234175532ccb15681727c0cbb21269db",
     "foundation/tests/snapshot/fixtures/changes.ts": "7b2679c139f069ec06acc390a3851a16ea1bdf75",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "c399d5fc451248be0f4ed66c608ef7f239b66ee1",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "cdebfc69368b9a0308048e9e3cad72dec09d9b35",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
-    "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
-    "pnpm-lock.yaml": "5246aeabe1c422e5da38e8e8863f9af7e32eb464",
+    "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
+    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
     "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
   },
   "scripts": {
@@ -497,7 +497,7 @@
       "suite": [
         "piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there"
       ],
-      "name": "T1.2 outside os exactly two policies name os_owner: os_broadcast_send and os_broadcast_send_only, both on realtime.messages",
+      "name": "T1.2 outside the foundation's own schemas (os, os_clock) exactly two policies name os_owner: os_broadcast_send and os_broadcast_send_only, both on realtime.messages",
       "count": 1
     },
     {
@@ -505,7 +505,7 @@
       "suite": [
         "piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there"
       ],
-      "name": "T1.2 outside os the owner holds exactly one privilege granted to it by name: of every ACL of a relation, a column, a routine, a schema and a type outside os, and of every default ACL of another role, one entry names os_owner — INSERT on realtime.messages, without grant option, granted by supabase_realtime_admin",
+      "name": "T1.2 outside the foundation's own schemas (os, os_clock) the owner holds exactly one privilege granted to it by name: of every ACL of a relation, a column, a routine, a schema and a type outside them, and of every default ACL of another role, one entry names os_owner — INSERT on realtime.messages, without grant option, granted by supabase_realtime_admin",
       "count": 1
     },
     {
@@ -513,7 +513,7 @@
       "suite": [
         "piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there"
       ],
-      "name": "T1.2 the server's own record agrees: of everything in the database that rests on os_owner, outside os there is the ACL of realtime.messages and the two policies that are for it — and nothing it owns",
+      "name": "T1.2 the server's own record agrees: of everything in the database that rests on os_owner, outside the foundation's own schemas (os, os_clock) there is the ACL of realtime.messages and the two policies that are for it — and nothing it owns",
       "count": 1
     },
     {

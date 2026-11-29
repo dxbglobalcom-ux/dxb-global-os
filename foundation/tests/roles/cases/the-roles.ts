@@ -98,7 +98,7 @@ export function theRoles(step: Step, run: TheRun): void {
     });
   });
 
-  step("B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it", LOOK_MS, async () => {
+  step("B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it", LOOK_MS, async () => {
     await onTheInstance(async (installer) => {
       expect(await valueOf(installer, "select nspowner::regrole::text from pg_catalog.pg_namespace where nspname = 'os'")).toBe("os_owner");
       // No grantee outside the foundation's own five; PUBLIC holds nothing; no login may create. USAGE reaches a
@@ -109,8 +109,9 @@ export function theRoles(step: Step, run: TheRun): void {
       // The installer is no grantee either; it reads every schema through the platform's pg_read_all_data, and may create in none of the owner's.
       expect(await holders(installer, "has_schema_privilege", "os", ["CREATE"], [run.installer])).toEqual([]);
 
+      // Outside os, the owner creates in its own schema of the clock alone (piece 10), which it owns.
       const elsewhere = ascending("select n.nspname::text as said from pg_catalog.pg_namespace n where n.nspname <> 'os' and pg_catalog.has_schema_privilege('os_owner', n.oid, 'CREATE')");
-      expect(await columnOf(installer, elsewhere)).toEqual([]);
+      expect(await columnOf(installer, elsewhere)).toEqual(["os_clock"]);
       expect(await valueOf(installer, "select pg_catalog.has_database_privilege('os_owner', pg_catalog.current_database(), 'CREATE')")).toBe(false);
 
       expect(await valueOf(installer, "select nspowner::regrole::text from pg_catalog.pg_namespace where nspname = 'os_chain'")).toBe(run.installer);

@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "piece": "piece-10",
+  "dirs": [
+    "foundation/tests/clock"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "0372864db69a2d80bf7f20964cbd01b0a6295885",
+    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "464e170e1dfccb08b2860f954c1b6c5b933c83ac",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "e182237198d754a7687d9546ccd6e49445dcbdf3",
+    "foundation/lock/src/lockfile.ts": "20c1a49c6911fdd73fcb93a44bfe403cab32a0bd",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "9444c5a0366276b6fe0961ac1cab87c815219b18",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
+    "foundation/tests/clock/cases/a-routine-fires-and-finishes.ts": "64e3bbbdb65df5e06f9bc76cb9da76df2f83dc7d",
+    "foundation/tests/clock/cases/another-version-is-refused.ts": "1a8df3072655361dc6cab4e5167d11ffda5b9fd7",
+    "foundation/tests/clock/cases/how-it-is-opened.ts": "da88e692b16118ee2a2c67d1da826909de174c60",
+    "foundation/tests/clock/cases/the-file-is-the-librarys.ts": "c03f7424be724b8f0edb7a16e50aa498cc94abd4",
+    "foundation/tests/clock/cases/the-logins-rights.ts": "fcb8ed90cce94918cb431b532cf010d6b3947b8e",
+    "foundation/tests/clock/cases/two-clocks-one-database.ts": "7c596ae5af7e6755e66cba5bbf2bd5a826298432",
+    "foundation/tests/clock/cases/what-the-login-is-refused.ts": "5f4e9a4cdc47ee788287e7dc9d3ef19dda65f29c",
+    "foundation/tests/clock/cases/whose-it-is.ts": "124ac9162ef8a077b0a07347381bef7e0c942b9a",
+    "foundation/tests/clock/fixtures/the-catalogue.ts": "1fabd723fdedd808a04cdeb8dfc812af79ca0eb9",
+    "foundation/tests/clock/fixtures/the-clocks.ts": "b7511c656912ddda0560bc2be7f734c622bdf58b",
+    "foundation/tests/clock/on-a-fresh-instance.test.ts": "e5d371f8def67ecd770b4c8b81a73572c0acb44e",
+    "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "bdd72a2f7ef204490f7d082c01e42152f5176cf6",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "34471106405b1594aad7e567daa2d3473439262c",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "b95c220d451c2258fea89eb975ff5bbce7f191e9",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
+    "foundation/tests/separation/fixtures/old-system-chain.ts": "6541483c4ca891de3fa9ec8c4460b7e858ab731a",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "a85bb904234175532ccb15681727c0cbb21269db",
+    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
+    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
+    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+  },
+  "scripts": {
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.1 the file is the library's: the bytes of db/schema/0006-clock.sql between the two marked lines equal the installed library's getConstructionPlans('os_clock') less exactly three things — the opening BEGIN;, the closing COMMIT;, the one CREATE SCHEMA IF NOT EXISTS os_clock statement — each found exactly once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.1 the version is the library's: the installed library's schema version is 36, CLOCK_SCHEMA_VERSION is 36, and os_clock.version holds one row, 36",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.2 what stands in it: 8 tables, 2 partitioned tables, 19 indexes, 3 partitioned indexes and no relation of another kind; 5 functions, none SECURITY DEFINER; the enum job_state with its six labels in order, and no other type of its own; job has the one partition job_common, queue_stats has none; no relation's name carries a date",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.2 whose it is: the schema os_clock is os_owner's, and no relation, function or type of it has another owner",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.3 nobody else holds anything: by has_*_privilege os_executor, os_intake, os_reader, PUBLIC, anon, authenticated and service_role hold nothing on the schema, a table, a column, a function or the type — and the same questions answer the seventeen, and no more, for os_engine",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the seventeen of §2.4, none grantable",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs; every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.5 and through the library: os_engine's started clock is refused createQueue with partition: true — 42501 at the schema — and nothing is made in os_clock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; SELECT on pgboss.job — it holds no USAGE of pgboss; CREATE SCHEMA",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.7 how it is opened: clockOptions(x) is exactly the five keys of §4.3 with their values — connectionString x, schema os_clock, migrate false, createSchema false, application_name os_clock — also when a second argument asks for more; clockOptions and openClock take one parameter; CLOCK_SCHEMA is os_clock; openClock(x) is the library's clock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "T1.8 two clocks, one database: the old clock (pgboss, the installer's connection, its cron loop off) and the new (os_engine, openClock) run with the same queue name; a job is sent into each with its own mark, a schedule row stands with the new mark in os_clock and one with the old mark in pgboss; each worker receives its own sent job; the new worker receives the new schedule's job and never a job with an old mark, the old worker never one with a new mark, and neither clock's table holds a job of the other's; what the case put into pgboss it takes out again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under seventeen rights and no more"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    }
+  ]
+}

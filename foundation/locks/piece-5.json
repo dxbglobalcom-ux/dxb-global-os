@@ -37,7 +37,7 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
-    "foundation/tests/package.json": "2db2a319b27b869aa231a53340709642686ca8ac",
+    "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
     "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
     "foundation/tests/passes/fixtures/outcomes.ts": "05805276464a4be0d15a1db3a24c2bcd40e37602",
     "foundation/tests/passes/fixtures/pass-files.ts": "14dd9351e612c696ccf11988bf21bd90a1a45fa7",
@@ -52,7 +52,7 @@
     "foundation/tests/roles/cases/the-chain.ts": "bede98ac71b72c34962ba312464e51d18c246c65",
     "foundation/tests/roles/cases/the-install-step.ts": "a27c7a4eeee88b3c7def7c6d4e118fc444dbc842",
     "foundation/tests/roles/cases/the-real-root-elsewhere.ts": "8f446c66722f763016bc870366d159774a55fcac",
-    "foundation/tests/roles/cases/the-roles.ts": "dcf9cf3bd9b318623851e84d4c5107b4b27f4aca",
+    "foundation/tests/roles/cases/the-roles.ts": "2947a02c6c57344935b94b2d3a5bd04a50242ff6",
     "foundation/tests/roles/cases/what-a-login-can-do.ts": "175875bde4df4794963874fc6b502df33506d9cc",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -63,8 +63,8 @@
     "foundation/tests/roles/on-a-fresh-instance.test.ts": "c0409903cdce1dc653cc6763a78bb7e728cdbdcd",
     "foundation/tests/roles/without-the-bench.test.ts": "bea5afd49fa24c89ad5f2976f15d4e173288438a",
     "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
-    "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
-    "pnpm-lock.yaml": "5246aeabe1c422e5da38e8e8863f9af7e32eb464",
+    "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
+    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
     "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
   },
   "scripts": {
@@ -217,7 +217,7 @@
       "suite": [
         "piece 5 — the roles and the schema os on a fresh instance, in order"
       ],
-      "name": "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; os_owner may create nowhere else; the ledger is the installer's and none of the five reaches it",
+      "name": "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it",
       "count": 1
     },
     {

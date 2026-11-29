@@ -39,10 +39,10 @@
     "foundation/tests/bench/removal-authority.test.ts": "f66cd32f27121c469893a99705a813decaaa5bdc",
     "foundation/tests/bench/state-directory.test.ts": "e9d082ff103162fb722922efe08b3644b10291d8",
     "foundation/tests/bench/status-of.test.ts": "a68697f6ab4cf3e17b10d7a5cd63b84416137e55",
-    "foundation/tests/package.json": "2db2a319b27b869aa231a53340709642686ca8ac",
+    "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
     "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
-    "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
-    "pnpm-lock.yaml": "5246aeabe1c422e5da38e8e8863f9af7e32eb464",
+    "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
+    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
     "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
   },
   "scripts": {
