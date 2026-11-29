@@ -273,3 +273,120 @@ The tests are committed with the three locks alone and were seen red without the
 files are committed apart with the hashes of §4; the typecheck is 0; `verify --all` says `LOCK_GREEN` for pieces
 1-8; §6.4's and §7's proofs are kept in `evidence/`; the audit is weighed and its corrections taken; BUILD.md
 carries the Done note and the adaptation of §4.
+
+## 10. The blind audit (2026-11-29) — weighed by the lead
+
+GPT-6.2 Sol at xhigh (`SOL.md`; 176k tokens) and Fable 5.2 at high in its walled box (`fable-audit.md`), the same
+brief, at the same time, neither seeing the other. Both: the door does what was asked — no way was found for a
+login to write a row that is not its own, to reach the table, or to call the door without being one of the
+three. Sol graded two findings A; Fable found the same two facts and graded them C. Fable had no `.git`.
+
+### 10.1 Sol's two A — weighed as the chain's own named limit, pinned here with what sees it **[lead]**
+
+- **A1** an EXECUTE on the door that the owner (or a restore) gave to another role outlives `chain up`:
+  `create or replace` keeps the ACL, and the file takes back PUBLIC's alone. **A2** USAGE on `os` taken from a
+  login is not given back: the schema file is in the ledger and is not run again; the run is green and the
+  login is refused at the schema.
+- **Measured** (`evidence/lead-measure-3-corrected.out`): with both planted by the owner, `chain up` says
+  `CHAIN_GREEN applied=0 standing=4 functions=1 reference=0`, and `snapshot --check` says
+  `+ grant function os.liveness_beat() to os_reader EXECUTE …` / `- grant schema os to os_intake USAGE …` /
+  `SNAPSHOT_RED expected_only=1 database_only=1`, exit 1. Neither is a login's act: only the owner, or the
+  installer as the owner, can do either.
+- **Why not A.** That `chain up` applies and does not judge what stands is piece 3's and piece 4's contract
+  (piece 4 §10: "the manifest is names and bodies — an owner or a grant that `create or replace` keeps from
+  before is not seen"), and piece 6 pinned what the chain does not see; the snapshot is the instrument that
+  judges a database, and it sees both. This piece makes the limit real — it has the first function — so it is
+  **taken as a locked case**: both drifts planted, the chain green, the snapshot red by those two lines, the
+  login refused; put back, `SNAPSHOT_EQUAL`. **Carried:** for piece 13, the bench command's verdict on a
+  database is the snapshot's, never `CHAIN_GREEN` alone; for stage 5, the delivery says so. *A better way, not
+  taken here:* a functions pass that strips every grant of a function before its file runs, so that a file states
+  its whole ACL — a change to piece 4's locked runner, the stage's to weigh (piece 14), not a door's.
+
+### 10.2 Taken — tests first, then the code
+
+1. **The table refuses what means nothing** (Sol B1, Fable B5): an empty `id`, `login` or `failure`, and an
+   observation at `infinity` or `-infinity` (no reader could find it overdue). `0004-liveness.sql` corrected in
+   place — it stands in no kept database and `from.txt` has not moved: sha256
+   `25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88`; one constraint more
+   (`liveness_id_check`), three widened by an `and`; the real snapshot is 110 lines.
+2. **Cases the door lacked** (Fable B2, B3, B4; Sol B2): a row that is no process stands untouched through
+   every login's beat; a beat after the second `chain up`, when the door has been made again; no login holds a
+   privilege on the table or on a column of it, by the catalogue; `set_config('role' |
+   'session_authorization', …)` refused; an operator `=`(text, name) of the caller's in `pg_temp` changes
+   nothing; a NULL kind and a second row of one id refused, two rows without a login taken. A refused statement
+   is tried in a transaction that is rolled back, and what a case sets up is put back in a `finally`.
+3. **Who reads the table without a grant, pinned** (Fable B1): the platform's `pg_read_all_data` members —
+   `postgres`, `supabase_etl_admin`, `supabase_read_only_user` — and nobody but the owner writes (the predefined
+   `pg_write_all_data` has no member but the bench's superuser). Measured in pieces 5 and 7; §4's "no role but
+   the owner reaches it", §8.5's reason and §8.7's "not measured" were wrong and are corrected below.
+4. **10.1's case.**
+
+### 10.3 Taken — the records
+
+- **§4 and §8.5, corrected:** the table is read by the owner and by the platform's three readers above (C: the
+  platform's, counted in piece 7's text); row security would not stop them (they bypass it). It is off because
+  no role of the new side reads the table; the first grant to a reading role decides it.
+- **§8.7, corrected:** the installer's USAGE on `os` is `pg_read_all_data`'s.
+- **What the adaptation of §4 gave up** (Fable B7): with the file of a vocabulary, a row removed by hand came
+  back at the next run; now nothing puts it back and the snapshot holds no rows — only the process's own beat
+  says it, by `P0002`. The rows are sown once by the file that makes their thing; from then on a change to them
+  is a versioned change. **For stage 1's reader:** a login that holds EXECUTE on the door and has no row is
+  shown, not left out.
+- **`id` is a text** where PLAN.md §2 A keeps uuid keys for entities: a liveness row is not an entity but the
+  place where one is watched, named by code that must find it without a lookup.
+- **§5 T1.5's "a login makes nothing in `os`"** means: holds no CREATE on `os`. (A privileged extension placed
+  into `os` by a login is piece 5's named limit.)
+- **Readiness on a row never observed** is taken by the table and pinned so by T1.9; whether it should be is
+  decided with readiness's first writer (stage 1).
+- **§3, narrowed to what the evidence shows** (Sol B3, Fable B6): fact 4's five refused statements are shown for
+  `os_engine` and `os_reader` in the lead's run and for all four logins by T1.5. Facts 1-3 are the helper's: its
+  statements are kept (`evidence/helper-trial/`), its output is its report in the lead's session, not a file.
+  The red and green runs of T1 and its three bent doors: `evidence/t1-runs/`; E1's orphan run before the drop:
+  `evidence/t2-runs/snap-green-1.log`.
+- **`evidence/real-upgrade.sh`** (Sol B4) stops at the first step that fails, compares the rows it gave with the
+  rows it reads, and removes the instance on every path.
+- **§7, said plainly:** after the move the first proof is `applied=0` — rows kept through a run of the chain,
+  no more than T1.8 shows; the first upgrade that carries rows through new files is the next piece's.
+- **For stage 1** (Sol): a beat counts when its transaction commits — a call that returned inside an open
+  transaction is not life. **For stage 5:** on the chosen endpoint each service runs `select session_user,
+  current_user` on its own connection and its committed beat is seen to move its own row alone (§8.1).
+
+### 10.4 Not taken, with reasons
+
+- *Verifying owners, the table and USAGE inside `chain up` before green* (Sol A2's correction): the chain's
+  design is one judge, the snapshot; a second, partial one in the runner would be a second truth (10.1).
+- *A rule that only a kind with capacity carries readiness* (Sol B1): N.1 names a lane as an example, not as
+  the list.
+- *A loopback through `dblink` as another login* (Fable, unverified): the extension does not stand on the bench
+  (`select … from pg_extension where extname = 'dblink'` → 0 rows).
+- *A second process of one login* falls on one row (both auditors, no finding): stage 1's, if it wants a row
+  for each.
+
+### 10.5 What the corrections' cases pinned, and what was done (read and accepted by the lead)
+
+- **The tests** (`3577a83b`; piece 8's lock 19 → 28 cases; a Fable 5.2 hand at high for the door, an Opus 5.5
+  hand at high for the three snapshot texts — `real.snapshot.txt` written by hand, byte-equal to the measured
+  one). Against the committed file exactly one case was red, 10.2.1's, all five rows `allowed`; green against
+  the corrected one. Pinned beyond 10.2: the `set_config` refusals say what `set role`'s say; the caller's
+  `pg_temp` operator named whole answers true while a bare `=` does not find it; "the door made again" is read
+  (its catalogue row has another `xmin` after `chain up`); the table's ACL names nobody; the logins that are
+  members of `pg_read_all_data` are exactly the three; the planted lane is `failed`, with a text and `full`.
+  T1.3 now puts the intake's row back as it stood; T1.5's five statements run in savepoints of one rolled-back
+  transaction; T1.7's put-back is in a `finally` — what each proves is unchanged.
+- **Seen red on bent instances by the hand** (`evidence/t1-runs/corrections-mutant-*.out`): a door that writes
+  rows that are no process; one that keeps a failure; one that names `operator(pg_temp.=)`; a column grant and a
+  table grant to a login; `kind` without NOT NULL; a membership given to a login. **Never seen red:** 10.1's
+  case, the beat after the door is made again, the second row of one id, 10.2.3's SELECT line, T1.7's put-back on
+  a failing path.
+- **Found on the way:** `pg_maintain` holds MAINTAIN on the table without a grant (the platform's; carried to
+  the stage's audit). A member of `pg_write_all_data` that does not inherit is not seen by `has_table_privilege`
+  — the case's membership line sees it. Fact 3 holds for bare names: a door that *names* `pg_temp` reaches the
+  caller's objects — no door ever may.
+- **The file** corrected in place, `2cbc814f`, sha256 of 10.2.1. `verify --all` at it: `LOCK_GREEN` pieces 1-8
+  (`evidence/verify-at-the-corrections-commit.log`).
+- **§7, done** (`16dbca76`): the upgrade from the old `from` green once more at `2cbc814f`
+  (`evidence/real-upgrade-from-the-old-from.out`); `from.txt` → `2cbc814f…` and `real/rows.sql`, with the locks
+  of pieces 6 and 7, which both hold them; from the new one `ROWS_KEPT rows=3 sequences=0` and the three real
+  texts equal (`evidence/real-upgrade-with-rows.out`); every lock at the move: `evidence/verify-at-the-move.log`.
+- No second audit round (the door): the corrections' tests and the corrected file are unaudited; the lead read
+  the two new cases nobody saw red and the diff of the file. The stage's audit (piece 14) reads them.

@@ -1,0 +1,150 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ liveness/mutants-probe.test.ts > mutant a > set-up and the mutant 51816ms
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.1 at first: exactly the rows engine, executor, intake — each a process, with the logins os_engine, os_executor, os_intake, and every observation column empty; each login a row names is a role that can log in, and comes in as itself 31ms
+ × liveness/mutants-probe.test.ts > mutant a > T1.2 a process beats its own row: the executor's beat — in a transaction it opened before the first reading of the clock — leaves its row observed between the two readings and after its transaction's start, answers, no failure, readiness empty; the engine's and the intake's rows are as they stood: the executor cannot beat for the engine 25ms
+   → os_executor: 2026-11-28T22:26:38.210633 ≤ 2026-11-28T22:26:38.205783 ≤ 2026-11-28T22:26:38.219329: expected false to be true // Object.is equality
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.2 then each of the three beats: its own row alone; a second beat of the engine moves its row's time forward, and no other row 76ms
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.3 a beat ends a failure: the owner marks the intake's row failed with a text; the intake beats; the row says answers, holds no failure, and its time moved forward 28ms
+ × liveness/mutants-probe.test.ts > mutant a > §4 a beat leaves readiness alone: the owner says the engine's row full; the engine beats; the row is full still; the owner empties it again 39ms
+   → os_engine: expected [ { id: 'engine', …(7) }, …(2) ] to deeply equal [ { id: 'engine', …(7) }, …(2) ]
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.4 the caller names nothing: os.liveness_beat('engine') is 42883 for each of the three, and no row moved 29ms
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.4 the caller borrows no one: as each of the three, set role and set session authorization — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after each writes the caller's own row alone 271ms
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.4 a temporary table liveness of the caller's, with search_path = pg_temp, is not what the door writes: for each of the three the real row moves and the temporary one does not — and the door's own update, said by the bare name, does write the temporary one 77ms
+ × liveness/mutants-probe.test.ts > mutant a > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.liveness are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood 14ms
+   → os_engine: expected [ 'allowed', …(4) ] to deeply equal [ …(5) ]
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.5 a login makes nothing in os: create table and create function are each 42501 for each of the four logins — the three hold USAGE on os and no CREATE, os_reader neither 30ms
+ × liveness/mutants-probe.test.ts > mutant a > T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved 19ms
+   → expected [ 'postgres allowed', …(3) ] to deeply equal [ …(4) ]
+ × liveness/mutants-probe.test.ts > mutant a > T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again 35ms
+   → expected 'allowed' to be 'P0002 liveness_beat: the login os_int…' // Object.is equality
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before → ROWS_KEPT rows=3 sequences=0 366ms
+ ✓ liveness/mutants-probe.test.ts > mutant a > T1.9 the table's rules, as the owner: each of the six kinds is taken, unknown with a time and failed with a text are taken; a kind outside the six, a process without a login, another kind with one, a second row of one login, observed without its time and the reverse, observed outside its three words, failed without a text, a text without failed, a readiness outside its two words — each is refused by the constraint that says it, by name; nothing of the set-up stays 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  liveness/mutants-probe.test.ts > mutant a > T1.2 a process beats its own row: the executor's beat — in a transaction it opened before the first reading of the clock — leaves its row observed between the two readings and after its transaction's start, answers, no failure, readiness empty; the engine's and the intake's rows are as they stood: the executor cannot beat for the engine
+AssertionError: os_executor: 2026-11-28T22:26:38.210633 ≤ 2026-11-28T22:26:38.205783 ≤ 2026-11-28T22:26:38.219329: expected false to be true // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+ ❯ expectOwnRowAlone liveness/fixtures/the-callers.ts:44:117
+     42|   const own = rowOf(after.rows, id) as Row;
+     43|   const observedAt = String(own.observed_at);
+     44|   expect(before.at <= observedAt && observedAt <= after.at, `${login}:…
+       |                                                                                                                     ^
+     45|   return own;
+     46| }
+ ❯ liveness/cases/a-process-beats.ts:21:19
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ liveness/cases/a-process-beats.ts:16:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  liveness/mutants-probe.test.ts > mutant a > §4 a beat leaves readiness alone: the owner says the engine's row full; the engine beats; the row is full still; the owner empties it again
+AssertionError: os_engine: expected [ { id: 'engine', …(7) }, …(2) ] to deeply equal [ { id: 'engine', …(7) }, …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -4,11 +4,11 @@[39m
+[2m      "id": "engine",[22m
+[2m      "kind": "process",[22m
+[2m      "login": "os_engine",[22m
+[2m      "observed": "answers",[22m
+[2m      "observed_at": Any<String>,[22m
+[32m-     "readiness": "full",[39m
+[31m+     "readiness": null,[39m
+[2m      "written_by": Any<String>,[22m
+[2m    },[22m
+[2m    {[22m
+[2m      "failure": null,[22m
+[2m      "id": "executor",[22m
+
+ ❯ expectOwnRowAlone liveness/fixtures/the-callers.ts:41:29
+     39|   const after = await aReading();
+     40|   const asABeatLeavesIt = (row: Row): unknown => ({ ...row, observed_a…
+     41|   expect(after.rows, login).toEqual(before.rows.map((row) => (row.id =…
+       |                             ^
+     42|   const own = rowOf(after.rows, id) as Row;
+     43|   const observedAt = String(own.observed_at);
+ ❯ liveness/cases/a-process-beats.ts:50:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  liveness/mutants-probe.test.ts > mutant a > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.liveness are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood
+AssertionError: os_engine: expected [ 'allowed', …(4) ] to deeply equal [ …(5) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "42501 permission denied for table liveness",[39m
+[31m+   "allowed",[39m
+[2m    "42501 permission denied for table liveness",[22m
+[2m    "42501 permission denied for table liveness",[22m
+[2m    "42501 permission denied for table liveness",[22m
+[2m    "42501 permission denied for table liveness",[22m
+[2m  ][22m
+
+ ❯ liveness/cases/no-login-reaches-the-table.ts:44:30
+     42|       });
+     43|       const refusal = login === "os_reader" ? refusedAtTheSchema("os")…
+     44|       expect(answers, login).toEqual(EVERY_STATEMENT_ON_THE_TABLE.map(…
+       |                              ^
+     45|     }
+     46|     expect(await theRows()).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  liveness/mutants-probe.test.ts > mutant a > T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved
+AssertionError: expected [ 'postgres allowed', …(3) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "postgres 42501 permission denied for function liveness_beat",[39m
+[31m+   "postgres allowed",[39m
+[2m    "anon 42501 permission denied for schema os",[22m
+[2m    "authenticated 42501 permission denied for schema os",[22m
+[2m    "service_role 42501 permission denied for schema os",[22m
+[2m  ][22m
+
+ ❯ liveness/cases/who-may-call.ts:46:44
+     44|     const before = await theRows();
+     45|     expect(await asItself("os_reader", (reader) => answerOnItsOwn(read…
+     46|     expect(await attemptsOfTheInstaller()).toEqual([
+       |                                            ^
+     47|       `${INSTALLER} ${REFUSED_AT_THE_DOOR}`,
+     48|       ...BECOME_BY_THE_INSTALLER.map((role) => `${role} ${refusedAtThe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  liveness/mutants-probe.test.ts > mutant a > T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again
+AssertionError: expected 'allowed' to be 'P0002 liveness_beat: the login os_int…' // Object.is equality
+
+Expected: [32m"P0002 liveness_beat: the login os_intake has no row in os.liveness"[39m
+Received: [31m"allowed"[39m
+
+ ❯ liveness/cases/who-may-call.ts:77:85
+     75|       expect(without).toEqual(before.filter((row) => row.id !== "intak…
+     76|       expect(without).toHaveLength(2);
+     77|       expect(await asItself("os_intake", (intake) => answerOnItsOwn(in…
+       |                                                                                     ^
+     78|       expect(await theRows()).toEqual(without);
+     79|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 10 passed (15)
+   Start at  23:25:46
+   Duration  54.61s (transform 96ms, setup 0ms, collect 132ms, tests 54.37s, environment 0ms, prepare 31ms)
+

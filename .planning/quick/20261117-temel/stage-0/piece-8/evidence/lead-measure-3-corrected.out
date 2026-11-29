@@ -1,0 +1,70 @@
+
+=== up
+INSTANCE_UP sysid=7713369021805535271 db=127.0.0.1:54522 seconds=51.8
+
+=== chain up
+CHAIN_GREEN applied=4 standing=4 functions=1 reference=0
+LOGINS_SET logins=4 sysid=7713369021805535271
+
+=== snapshot
+lines 110
+
+=== the corrected rules and two drifts by the owner
+[installer] set role os_owner
+    OK (SET )
+[installer] insert into os.liveness (id, kind) values ('', 'lane')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_id_check"
+[installer] insert into os.liveness (id, kind, login) values ('g', 'process', '')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_login_check"
+[installer] insert into os.liveness (id, kind, observed_at, observed, failure) values ('g', 'lane', now(), 'failed', '')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_failure_check"
+[installer] insert into os.liveness (id, kind, observed_at, observed) values ('g', 'lane', 'infinity', 'answers')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_observed_at_check"
+[installer] insert into os.liveness (id, kind, observed_at, observed) values ('g', 'lane', '-infinity', 'unknown')
+    ERROR 23514 new row for relation "liveness" violates check constraint "liveness_observed_at_check"
+[installer] insert into os.liveness (id, kind) values ('g', null)
+    ERROR 23502 null value in column "kind" of relation "liveness" violates not-null constraint
+[installer] insert into os.liveness (id, kind, login) values ('engine', 'process', 'x')
+    ERROR 23505 duplicate key value violates unique constraint "liveness_pkey"
+[installer] begin
+    OK (BEGIN )
+[installer] insert into os.liveness (id, kind) values ('g', 'lane'), ('h', 'connector')
+    OK (INSERT 2)
+[installer] insert into os.liveness (id, kind, observed_at, observed, failure) values ('i', 'lane', now(), 'failed', 'down')
+    OK (INSERT 1)
+[installer] rollback
+    OK (ROLLBACK )
+[installer] grant execute on function os.liveness_beat() to os_reader
+    OK (GRANT )
+[installer] revoke usage on schema os from os_intake
+    OK (REVOKE )
+[installer] select has_table_privilege(r, 'os.liveness', 'select') as reads, has_table_privilege(r, 'os.liveness', 'insert') as writes, r from (select rolname::text r from pg_roles where not rolsuper and rolname <> 'os_owner' and has_table_privilege(rolname, 'os.liveness', 'select,insert,update,delete,truncate') order by 1) x
+    OK [{"reads":true,"writes":false,"r":"pg_read_all_data"},{"reads":false,"writes":true,"r":"pg_write_all_data"},{"reads":true,"writes":false,"r":"postgres"},{"reads":true,"writes":false,"r":"supabase_etl_admin"},{"reads":true,"writes":false,"r":"supabase_read_only_user"}]
+[installer] select extname from pg_extension where extname = 'dblink'
+    OK (SELECT 0)
+
+=== chain up with the drifts standing
+CHAIN_GREEN applied=0 standing=4 functions=1 reference=0
+
+=== what the snapshot says of them
++ grant function os.liveness_beat() to os_reader EXECUTE option f by os_owner stored
+- grant schema os to os_intake USAGE option f by os_owner stored
+SNAPSHOT_RED expected_only=1 database_only=1
+exit 1
+
+=== intake beats without usage
+[os_intake] select os.liveness_beat()
+    ERROR 42501 permission denied for schema os
+
+=== back
+[installer] set role os_owner
+    OK (SET )
+[installer] revoke execute on function os.liveness_beat() from os_reader
+    OK (REVOKE )
+[installer] grant usage on schema os to os_intake
+    OK (GRANT )
+SNAPSHOT_EQUAL lines=110
+
+=== down
+INSTANCE_DOWN
+INSTANCE_ABSENT

@@ -1,0 +1,73 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ liveness/on-a-fresh-instance.test.ts (28 tests | 1 failed) 56422ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > fresh makes an instance: INSTANCE_UP, listed  52080ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  392ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > the real chain is four schema files and one function file: the set-up's chain up said CHAIN_GREEN applied=4 standing=4 functions=1 reference=0 0ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.1 at first: exactly the rows engine, executor, intake — each a process, with the logins os_engine, os_executor, os_intake, and every observation column empty; each login a row names is a role that can log in, and comes in as itself 29ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 a process beats its own row: the executor's beat — in a transaction it opened before the first reading of the clock — leaves its row observed between the two readings and after its transaction's start, answers, no failure, readiness empty; the engine's and the intake's rows are as they stood: the executor cannot beat for the engine 19ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 then each of the three beats: its own row alone; a second beat of the engine moves its row's time forward, and no other row 70ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.3 a beat ends a failure: the owner marks the intake's row failed with a text; the intake beats; the row says answers, holds no failure, and its time moved forward; the owner puts the row back as it stood 51ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §4 a beat leaves readiness alone: the owner says the engine's row full; the engine beats; the row is full still; the owner empties it again 36ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 a row that is no process stands untouched through every login's beat: the owner plants a lane — failed with a text, and full; each of the three beats its own row alone; the lane is as it was planted, to the transaction that wrote it; the owner removes it 88ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller names nothing: os.liveness_beat('engine') is 42883 for each of the three, and no row moved 26ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller borrows no one: as each of the three, set role and set session authorization — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after each writes the caller's own row alone 240ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 a temporary table liveness of the caller's, with search_path = pg_temp, is not what the door writes: for each of the three the real row moves and the temporary one does not — and the door's own update, said by the bare name, does write the temporary one 65ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 the caller borrows no one by set_config either: as each of the three, set_config('role', …, false) and set_config('session_authorization', …, false) — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after them writes the caller's own row alone 138ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 an operator = (text, name) of the caller's own in pg_temp that always answers true, with search_path = pg_temp, is not what the door compares by: each of the three may make it, named whole it answers true where the bare = answers false, and a beat after it writes the caller's own row alone 71ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.liveness are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood 34ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 a login makes nothing in os: create table and create function are each 42501 for each of the four logins — the three hold USAGE on os and no CREATE, os_reader neither 26ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 by the catalogue, no login holds a privilege on the table or on a column of it: for each of the four logins has_table_privilege is false for SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER and MAINTAIN, and has_any_column_privilege for SELECT, INSERT, UPDATE and REFERENCES — the same questions answer true, each one, for os_owner 6ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.3 who reads without a grant: the table grants nothing to anyone; of the roles that are no superusers and not os_owner, exactly pg_read_all_data, postgres, supabase_etl_admin and supabase_read_only_user may SELECT; exactly pg_write_all_data may INSERT, UPDATE or DELETE, and no role that can log in and is no superuser is a member of it 10ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved 25ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again 63ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before → ROWS_KEPT rows=3 sequences=0  371ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone 197ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=4 functions=1 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again  682ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.9 the table's rules, as the owner: each of the six kinds is taken, unknown with a time and failed with a text are taken; a kind outside the six, a process without a login, another kind with one, a second row of one login, observed without its time and the reverse, observed outside its three words, failed without a text, a text without failed, a readiness outside its two words — each is refused by the constraint that says it, by name; nothing of the set-up stays 19ms
+   × piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.1 the table refuses what means nothing, as the owner: an empty id, an empty login on a process, an empty text on a failed row, an observation at infinity and one at -infinity — each is refused by the constraint that says it, by name; nothing of the set-up stays 17ms
+     → expected [ 'an empty id: allowed', …(4) ] to deeply equal [ …(5) ]
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 the columns' own rules, as the owner: a kind left empty is refused (23502), a second row of one id is refused by liveness_pkey (23505), and two rows without a login are taken together; nothing of the set-up stays 17ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > what the cases set up, they took back: exactly the rows engine, executor, intake stand, each a process with its login, none failed and none with a readiness 5ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > down → INSTANCE_DOWN  1541ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.1 the table refuses what means nothing, as the owner: an empty id, an empty login on a process, an empty text on a failed row, an observation at infinity and one at -infinity — each is refused by the constraint that says it, by name; nothing of the set-up stays
+AssertionError: expected [ 'an empty id: allowed', …(4) ] to deeply equal [ …(5) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "an empty id: 23514 new row for relation \"liveness\" violates check constraint \"liveness_id_check\"",[39m
+[32m-   "an empty login on a process: 23514 new row for relation \"liveness\" violates check constraint \"liveness_login_check\"",[39m
+[32m-   "an empty text on a failed row: 23514 new row for relation \"liveness\" violates check constraint \"liveness_failure_check\"",[39m
+[32m-   "an observation at infinity: 23514 new row for relation \"liveness\" violates check constraint \"liveness_observed_at_check\"",[39m
+[32m-   "an observation at -infinity: 23514 new row for relation \"liveness\" violates check constraint \"liveness_observed_at_check\"",[39m
+[31m+   "an empty id: allowed",[39m
+[31m+   "an empty login on a process: allowed",[39m
+[31m+   "an empty text on a failed row: allowed",[39m
+[31m+   "an observation at infinity: allowed",[39m
+[31m+   "an observation at -infinity: allowed",[39m
+[2m  ][22m
+
+ ❯ expectAnsweredAsWritten liveness/cases/the-tables-rules.ts:68:64
+     66|   const before = await theRows();
+     67|   const answers = await inTheOwnersSession((owner) => answersTo(owner,…
+     68|   expect(rules.map(([what], at) => `${what}: ${answers[at]}`)).toEqual…
+       |                                                                ^
+     69|   expect(await theRows()).toEqual(before);
+     70| }
+ ❯ liveness/cases/the-tables-rules.ts:84:5
+ ❯ liveness/on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  00:53:56
+   Duration  56.68s (transform 108ms, setup 0ms, collect 151ms, tests 56.42s, environment 0ms, prepare 30ms)
+

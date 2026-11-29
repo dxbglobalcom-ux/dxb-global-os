@@ -1,0 +1,355 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > fresh makes an instance: INSTANCE_UP, listed 52125ms
+ ✓ liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4 369ms
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > the real chain is four schema files and one function file: the set-up's chain up said CHAIN_GREEN applied=4 standing=4 functions=1 reference=0 3ms
+   → expected 'CHAIN_GREEN applied=3 standing=3 func…' to be 'CHAIN_GREEN applied=4 standing=4 func…' // Object.is equality
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.1 at first: exactly the rows engine, executor, intake — each a process, with the logins os_engine, os_executor, os_intake, and every observation column empty; each login a row names is a role that can log in, and comes in as itself 8ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 a process beats its own row: the executor's beat — in a transaction it opened before the first reading of the clock — leaves its row observed between the two readings and after its transaction's start, answers, no failure, readiness empty; the engine's and the intake's rows are as they stood: the executor cannot beat for the engine 14ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 then each of the three beats: its own row alone; a second beat of the engine moves its row's time forward, and no other row 6ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.3 a beat ends a failure: the owner marks the intake's row failed with a text; the intake beats; the row says answers, holds no failure, and its time moved forward 5ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §4 a beat leaves readiness alone: the owner says the engine's row full; the engine beats; the row is full still; the owner empties it again 6ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller names nothing: os.liveness_beat('engine') is 42883 for each of the three, and no row moved 7ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller borrows no one: as each of the three, set role and set session authorization — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after each writes the caller's own row alone 12ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 a temporary table liveness of the caller's, with search_path = pg_temp, is not what the door writes: for each of the three the real row moves and the temporary one does not — and the door's own update, said by the bare name, does write the temporary one 18ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.liveness are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood 5ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 a login makes nothing in os: create table and create function are each 42501 for each of the four logins — the three hold USAGE on os and no CREATE, os_reader neither 32ms
+   → expected [ …(4) ] to deeply equal [ …(4) ]
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved 6ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again 6ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before → ROWS_KEPT rows=3 sequences=0 6ms
+   → permission denied for schema os
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.9 the table's rules, as the owner: each of the six kinds is taken, unknown with a time and failed with a text are taken; a kind outside the six, a process without a login, another kind with one, a second row of one login, observed without its time and the reverse, observed outside its three words, failed without a text, a text without failed, a readiness outside its two words — each is refused by the constraint that says it, by name; nothing of the set-up stays 6ms
+   → relation "os.liveness" does not exist
+ × liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > what the cases set up, they took back: exactly the rows engine, executor, intake stand, each a process with its login, none failed and none with a readiness 6ms
+   → relation "os.liveness" does not exist
+ ✓ liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > down → INSTANCE_DOWN 1601ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > the real chain is four schema files and one function file: the set-up's chain up said CHAIN_GREEN applied=4 standing=4 functions=1 reference=0
+AssertionError: expected 'CHAIN_GREEN applied=3 standing=3 func…' to be 'CHAIN_GREEN applied=4 standing=4 func…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m4[27m standing=[7m4[27m functions=[7m1[27m reference=0"[39m
+Received: [31m"CHAIN_GREEN applied=[7m3[27m standing=[7m3[27m functions=[7m0[27m reference=0"[39m
+
+ ❯ liveness/on-a-fresh-instance.test.ts:65:33
+     63|   // Not one of §5's nine: SPEC §1's count of the real chain, said by …
+     64|   aCase("the real chain is four schema files and one function file: th…
+     65|     expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=4 standing=4…
+       |                                 ^
+     66|   });
+     67| 
+ ❯ liveness/on-a-fresh-instance.test.ts:35:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.1 at first: exactly the rows engine, executor, intake — each a process, with the logins os_engine, os_executor, os_intake, and every observation column empty; each login a row names is a role that can log in, and comes in as itself
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/at-first.ts:20:18
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 a process beats its own row: the executor's beat — in a transaction it opened before the first reading of the clock — leaves its row observed between the two readings and after its transaction's start, answers, no failure, readiness empty; the engine's and the intake's rows are as they stood: the executor cannot beat for the engine
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ liveness/fixtures/the-table.ts:52:97
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ expectOwnRowAlone liveness/fixtures/the-callers.ts:35:18
+ ❯ liveness/cases/a-process-beats.ts:21:19
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ liveness/cases/a-process-beats.ts:16:5
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 then each of the three beats: its own row alone; a second beat of the engine moves its row's time forward, and no other row
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ liveness/fixtures/the-table.ts:52:97
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ expectOwnRowAlone liveness/fixtures/the-callers.ts:35:18
+ ❯ liveness/cases/a-process-beats.ts:31:19
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.3 a beat ends a failure: the owner marks the intake's row failed with a text; the intake beats; the row says answers, holds no failure, and its time moved forward
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ liveness/fixtures/the-table.ts:56:45
+     54| /** One statement of the owner's, committed: what a case sets up, and …
+     55| export const theOwnerSays = (statement: string, values: unknown[] = []…
+     56|   inTheOwnersSession(async (owner) => void (await owner.query(statemen…
+       |                                             ^
+     57| 
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/a-process-beats.ts:38:5
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 109, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '8', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §4 a beat leaves readiness alone: the owner says the engine's row full; the engine beats; the row is full still; the owner empties it again
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ liveness/fixtures/the-table.ts:56:45
+     54| /** One statement of the owner's, committed: what a case sets up, and …
+     55| export const theOwnerSays = (statement: string, values: unknown[] = []…
+     56|   inTheOwnersSession(async (owner) => void (await owner.query(statemen…
+       |                                             ^
+     57| 
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/a-process-beats.ts:48:5
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 109, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '8', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller names nothing: os.liveness_beat('engine') is 42883 for each of the three, and no row moved
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/names-nothing-borrows-no-one.ts:33:20
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller borrows no one: as each of the three, set role and set session authorization — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after each writes the caller's own row alone
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ liveness/fixtures/the-table.ts:52:97
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ expectOwnRowAlone liveness/fixtures/the-callers.ts:35:18
+ ❯ liveness/cases/names-nothing-borrows-no-one.ts:45:13
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ liveness/cases/names-nothing-borrows-no-one.ts:41:7
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 a temporary table liveness of the caller's, with search_path = pg_temp, is not what the door writes: for each of the three the real row moves and the temporary one does not — and the door's own update, said by the bare name, does write the temporary one
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ liveness/fixtures/the-table.ts:52:97
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ expectOwnRowAlone liveness/fixtures/the-callers.ts:35:18
+ ❯ liveness/cases/names-nothing-borrows-no-one.ts:57:9
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ liveness/cases/names-nothing-borrows-no-one.ts:55:7
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.liveness are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/no-login-reaches-the-table.ts:34:20
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 a login makes nothing in os: create table and create function are each 42501 for each of the four logins — the three hold USAGE on os and no CREATE, os_reader neither
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "os_engine usage=true create=false",[39m
+[32m-   "os_executor usage=true create=false",[39m
+[32m-   "os_intake usage=true create=false",[39m
+[31m+   "os_engine usage=false create=false",[39m
+[31m+   "os_executor usage=false create=false",[39m
+[31m+   "os_intake usage=false create=false",[39m
+[2m    "os_reader usage=false create=false",[22m
+[2m  ][22m
+
+ ❯ liveness/cases/no-login-reaches-the-table.ts:56:98
+     54|     }
+     55|     // The refusal is the same with and without USAGE: that the three …
+     56|     expect(await onTheInstance((installer) => columnOf(installer, HELD…
+       |                                                                                                  ^
+     57|       "os_engine usage=true create=false",
+     58|       "os_executor usage=true create=false",
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/who-may-call.ts:44:20
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/who-may-call.ts:69:20
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before → ROWS_KEPT rows=3 sequences=0
+error: permission denied for schema os
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ liveness/fixtures/the-callers.ts:26:97
+     24| 
+     25| /** One beat by the login, on a session of its own. */
+     26| export const beatBy = (login: Caller): Promise<void> => asItself(login…
+       |                                                                                                 ^
+     27| 
+     28| /**
+ ❯ asLogin roles/fixtures/tcp-logins.ts:45:12
+ ❯ liveness/cases/the-chain-again.ts:17:5
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 94, severity: 'ERROR', code: '42501', detail: undefined, hint: undefined, position: '8', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'aclchk.c', routine: 'aclcheck_error' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.9 the table's rules, as the owner: each of the six kinds is taken, unknown with a time and failed with a text are taken; a kind outside the six, a process without a login, another kind with one, a second row of one login, observed without its time and the reverse, observed outside its three words, failed without a text, a text without failed, a readiness outside its two words — each is refused by the constraint that says it, by name; nothing of the set-up stays
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/cases/the-tables-rules.ts:48:20
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > what the cases set up, they took back: exactly the rows engine, executor, intake stand, each a process with its login, none failed and none with a readiness
+error: relation "os.liveness" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ rowsOn liveness/fixtures/the-table.ts:37:65
+     35| 
+     36| /** Every row of the table, by id, as the session reads it. */
+     37| export const rowsOn = async (owner: Client): Promise<Row[]> => (await …
+       |                                                                 ^
+     38| 
+     39| /** Every row of the table, by id, read by the owner on a session of i…
+ ❯ connected chain/fixtures/throwaway-database.ts:38:12
+ ❯ liveness/on-a-fresh-instance.test.ts:77:18
+ ❯ liveness/on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 111, severity: 'ERROR', code: '42P01', detail: undefined, hint: undefined, position: '171', internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'parse_relation.c', routine: 'parserOpenTable' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 3 passed (19)
+   Start at  23:30:13
+   Duration  54.58s (transform 96ms, setup 0ms, collect 135ms, tests 54.34s, environment 0ms, prepare 30ms)
+

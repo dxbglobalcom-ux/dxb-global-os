@@ -1,0 +1,114 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ upgrade/upgraded.test.ts (13 tests | 12 failed) 53471ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  51571ms
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte 394ms
+     → - constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))
++ constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK (((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)))
+- constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))
+- constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK ((((kind = 'process'::text) = (login IS NOT NULL)) AND (login <> ''::text)))
++ constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK (((kind = 'process'::text) = (login IS NOT NULL)))
+- constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK ((((observed_at IS NULL) = (observed IS NULL)) AND isfinite(observed_at)))
++ constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK (((observed_at IS NULL) = (observed IS NULL)))
+- ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
++ ledger 4 0004-liveness.sql schema d84fbbe74e90b2cdf719f14afb75038802afcd0f9b00d761726fb2fdb6f8f3c8 runner 1
+SNAPSHOT_RED expected_only=5 database_only=4
+--- stderr
+: expected [ …(10) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=223' ]
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 read twice by the library, and once through a connection whose own settings are hostile: the same bytes 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT 1ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of os, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.9 (§10.1 row 10) rows --kept, its raw stdout byte for byte, final newline and all: ROWS_KEPT against C.6's text; ROWS_RED against b.rows.txt — C.5's difference 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte
+AssertionError: - constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))
++ constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK (((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)))
+- constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))
+- constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK ((((kind = 'process'::text) = (login IS NOT NULL)) AND (login <> ''::text)))
++ constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK (((kind = 'process'::text) = (login IS NOT NULL)))
+- constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK ((((observed_at IS NULL) = (observed IS NULL)) AND isfinite(observed_at)))
++ constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK (((observed_at IS NULL) = (observed IS NULL)))
+- ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
++ ledger 4 0004-liveness.sql schema d84fbbe74e90b2cdf719f14afb75038802afcd0f9b00d761726fb2fdb6f8f3c8 runner 1
+SNAPSHOT_RED expected_only=5 database_only=4
+--- stderr
+: expected [ …(10) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=223' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "SNAPSHOT_EQUAL lines=223",[39m
+[31m+   "- constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))",[39m
+[31m+   "+ constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK (((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)))",[39m
+[31m+   "- constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))",[39m
+[31m+   "- constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK ((((kind = 'process'::text) = (login IS NOT NULL)) AND (login <> ''::text)))",[39m
+[31m+   "+ constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK (((kind = 'process'::text) = (login IS NOT NULL)))",[39m
+[31m+   "- constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK ((((observed_at IS NULL) = (observed IS NULL)) AND isfinite(observed_at)))",[39m
+[31m+   "+ constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK (((observed_at IS NULL) = (observed IS NULL)))",[39m
+[31m+   "- ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1",[39m
+[31m+   "+ ledger 4 0004-liveness.sql schema d84fbbe74e90b2cdf719f14afb75038802afcd0f9b00d761726fb2fdb6f8f3c8 runner 1",[39m
+[31m+   "SNAPSHOT_RED expected_only=5 database_only=4",[39m
+[2m  ][22m
+
+ ❯ expectEqual snapshot/fixtures/the-check.ts:42:35
+     40| export async function expectEqual(file: string, lineCount: number): Pr…
+     41|   const said = await check(file);
+     42|   expect(said.lines, shown(said)).toEqual([`SNAPSHOT_EQUAL lines=${lin…
+       |                                   ^
+     43|   expect(said.code).toBe(0);
+     44| }
+ ❯ upgrade/upgraded.test.ts:87:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 read twice by the library, and once through a connection whose own settings are hostile: the same bytes
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of os, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.9 (§10.1 row 10) rows --kept, its raw stdout byte for byte, final newline and all: ROWS_KEPT against C.6's text; ROWS_RED against b.rows.txt — C.5's difference
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 1 passed (13)
+   Start at  00:40:13
+   Duration  53.82s (transform 181ms, setup 0ms, collect 246ms, tests 53.47s, environment 0ms, prepare 31ms)
+

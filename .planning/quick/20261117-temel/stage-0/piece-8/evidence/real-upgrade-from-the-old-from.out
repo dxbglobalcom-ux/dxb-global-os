@@ -1,0 +1,26 @@
+== HEAD 2cbc814f25e99df93f4a0a0697f30b6e89dcb3eb; from 46115fd119f23b07baef3d462e448c0cdba76f0e
+chainAt {"commit":"46115fd119f23b07baef3d462e448c0cdba76f0e","files":4}
+== instance fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=51.5
+inventory lines=48386
+== chain up --root <from>
+CHAIN_GREEN applied=2 standing=2 functions=0 reference=0
+== rows before the upgrade: 0
+rows-format 1
+== chain up — the delivery command
+CHAIN_GREEN applied=2 standing=4 functions=1 reference=0
+== snapshot --check real
+SNAPSHOT_EQUAL lines=110
+== rows --kept
+ROWS_KEPT rows=0 sequences=0
+== rows after
+rows-format 1
+row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+== outside --check real
+OUTSIDE_EQUAL lines=353
+== separation --check real
+SEPARATION_EQUAL lines=373
+== REAL_UPGRADE_GREEN
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT

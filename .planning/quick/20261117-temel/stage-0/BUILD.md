@@ -495,6 +495,50 @@ beat for the engine; no login writes the table directly; a replay of the referen
 **Moved to stage 1, with the engine that beats:** the probe's door, the reader and its states, the interval. A state
 shown without the process that produces it would prove a number the test invented.
 
+*Done 2026-11-29 — contract `dfed52de`, tests with the locks `fcbbf029`, the files `a3b574ba`, the audit's
+corrections `3577a83b` (tests) and `2cbc814f` (the file), the move `16dbca76`; `piece-8/SPEC.md`. `os.liveness` and
+`os.liveness_beat()` stand: the door takes no argument and marks the row whose login is `session_user`; a login
+with no row is refused (`P0002`); the three resident logins hold USAGE on `os` and EXECUTE on the door, nothing
+on the table. **An adaptation of this paragraph [lead]:** the three rows are written by the schema file and the
+table is no vocabulary — "reference rows … a replay of the reference file" became "a second run of the chain, and
+an upgrade, keep what was observed". Measured reason: the snapshot prints a vocabulary's rows whole, so the real
+snapshot changed with every beat (SPEC §3.6, §4); and N.1's later rows are made at runtime, which a file that
+removes what it does not hold could not allow. `db/reference/` stays empty; the door lies in `db/functions/`
+alone, because a function a real schema file made would be an orphan in every fixture chain. 28 cases in piece
+8's lock, 444 in piece 6's, 178 in piece 7's; every lock green at `16dbca76`. The audit: GPT-6.2 Sol at xhigh (2
+blocking, 4 to fix) and Fable 5.2 in its walled box (none blocking, 7 to fix) — neither found a way for a login
+to write another's row, reach the table or call the door uninvited. Sol's two blocking findings are the chain's
+own named limit made real by the first function — a grant the owner adds to the door, or takes from the schema,
+outlives a green `chain up` — weighed as not blocking and locked as a case with what sees it, the snapshot
+(SPEC §10.1). Taken tests-first: the table refuses an empty id, login and failure and an observation at
+infinity (`0004` corrected in place); nine cases the door lacked. **6b's debt, paid otherwise than worded:**
+`upgrade/real/rows.sql` could not come "in the same lock commit as the expected text" — the rows are given at
+`from.txt`, which held no table; so `from.txt` moved to `2cbc814f` in a lock commit of its own with the rows
+file, after the upgrade from the old revision was shown green once more (`evidence/real-upgrade-from-the-old-
+from.out`); from the new one: `SNAPSHOT_EQUAL lines=110`, `ROWS_KEPT rows=3`, `OUTSIDE_EQUAL lines=353`,
+`SEPARATION_EQUAL lines=373` (`evidence/real-upgrade-with-rows.out`). The four schema files are now files a
+correction may not edit in place. **7b's note, corrected:** a real file that makes an object in `os` changes
+the fixture's expected texts by that object's lines too, not by the ledger's positions alone; and a case that
+runs a fixture chain on top of an instance the real chain built drops the real chain's functions first
+(`dropTheRealChainsDoor`). **For every later piece that adds a door:** its file is in `db/functions/` alone;
+every relation in it is named with its schema (a bare name is found in the caller's `pg_temp` first, even under
+`search_path = ''`) and it never names `pg_temp`; a row its login needs is written by the schema file that
+makes the login. **For piece 9:** the first upgrade that carries rows through new files is yours — run
+`piece-8/evidence/real-upgrade.sh` (it stops at the first failure and checks the rows it gave). **For piece
+13:** the bench command's verdict on a database is the snapshot's, never `CHAIN_GREEN` alone (SPEC §10.1); it
+gives `real/rows.sql` and sees the rows given, as that script does. **For the stage's audit (14):** whether the
+functions pass should strip every grant of a function before its file runs, so that a file states its whole
+ACL; `pg_maintain` holds MAINTAIN on the table without a grant (the platform's; not tried: whether a member
+could lock the table and stall beats). **For stage 1:** the reader shows a login that holds EXECUTE on the door
+and has no row; a beat counts when its transaction commits; whether a readiness may stand on a row never
+observed is decided with readiness's first writer; a second process of one login falls on one row. **For stage
+5:** through a pooler `session_user` is not measured — each service runs `select session_user, current_user` on
+its own connection at the chosen endpoint and its committed beat is seen to move its own row alone. Costs: one
+lead session, contract to records (the account's week 24 % → 29 %; Fable's own week not read — the tool asks
+only near 80 %); a gatherer on Sonnet 5.5 (95k tokens) and a measuring helper on Opus 5.5 at high (132k); two
+test hands on Fable 5.2 at high (217k, 227k) and two on Opus 5.5, at xhigh (414k) and at high (99k); Sol 0.18M,
+about 9 minutes; three `verify --all`, about 20 minutes each.*
+
 **9 — the broadcast, measured.** *Measured first:* what the installer may do on `realtime.messages`. A function
 owned by `os_owner` sends on a private `os:` topic. *Shown with acknowledged subscriptions and messages that carry
 their own mark:* a signed-in client receives it; an anonymous one is refused; a `dxb:` message reaches its subscriber
