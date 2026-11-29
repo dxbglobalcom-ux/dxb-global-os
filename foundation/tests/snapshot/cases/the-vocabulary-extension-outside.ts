@@ -53,10 +53,10 @@ export function theVocabularyTheExtensionOutside(step: Step): void {
   const EXTRA_GRANTS = ["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"].map(
     (privilege) => `grant relation snap_elsewhere.extra to os_owner ${privilege} option f by os_owner default`,
   );
-  aChange(step, "B.8 outside os, an object os_owner owns elsewhere: its outside line and the owner's default grants on it", {
+  aChange(step, "B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line", {
     change: () => asTheOwner("create table snap_elsewhere.extra (id integer)"),
     undo: () => asTheOwner("drop table snap_elsewhere.extra"),
-    actualOnly: ["outside owns os_owner table snap_elsewhere.extra", ...EXTRA_GRANTS],
+    actualOnly: ["outside owns os_owner table snap_elsewhere.extra", "outside-rowsecurity snap_elsewhere.extra rowsecurity f force f", ...EXTRA_GRANTS],
   });
 
   aChange(step, "B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)", {

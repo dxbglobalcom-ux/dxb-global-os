@@ -13,6 +13,7 @@ import { theAuditGrantsPublicationLargeObject } from "./cases/the-audit-grants-p
 import { theAuditReading } from "./cases/the-audit-reading.ts";
 import { theAuditTriggersIndexesPolicies } from "./cases/the-audit-triggers-indexes-policies.ts";
 import { theFixture } from "./cases/the-fixture.ts";
+import { theTiedRelations } from "./cases/the-tied-relations.ts";
 import { theVocabularyTheExtensionOutside } from "./cases/the-vocabulary-extension-outside.ts";
 import { whatTheChainDoesNotSee } from "./cases/what-the-chain-does-not-see.ts";
 
@@ -48,6 +49,8 @@ describe("piece 6a — the snapshot on a fresh instance, in order: clean, and ev
   theAuditTriggersIndexesPolicies(step);
   theAuditGrantsPublicationLargeObject(step);
   theAuditReading(step);
+  // Piece 9b's SPEC §5: every policy of a relation a chain role is tied to, and whether its row security is on.
+  theTiedRelations(step);
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);

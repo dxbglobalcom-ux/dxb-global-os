@@ -207,9 +207,14 @@ outside in-policy os_owner policy os_broadcast_send on realtime.messages
 outside in-policy os_owner policy os_broadcast_send_only on realtime.messages
 outside in-policy os_reader policy snap_probe_reader on public.snap_probe
 outside owns os_owner table snap_elsewhere.owned
+outside-rowsecurity public.snap_probe rowsecurity t force f
+outside-rowsecurity realtime.messages rowsecurity t force f
+outside-rowsecurity snap_elsewhere.owned rowsecurity f force f
 policy os.parts parts_read cmd r permissive to os_reader
 policy os.parts parts_write cmd a restrictive to os_engine
 policy public.snap_probe snap_probe_reader cmd r permissive to os_reader
+policy realtime.messages dxb_ceo_broadcast_read cmd r permissive to authenticated
+policy realtime.messages os_broadcast_read cmd r permissive to authenticated
 policy realtime.messages os_broadcast_send cmd a permissive to os_owner
 policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
 policy-check os.parts parts_write (code <> ''::text)
@@ -217,6 +222,8 @@ policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (
 policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
 policy-using os.parts parts_read (qty > 0)
 policy-using public.snap_probe snap_probe_reader true
+policy-using realtime.messages dxb_ceo_broadcast_read ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text))
+policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text))
 reference os.kinds {"name": "bolt", "label": "Bolt", "weight": 0.1}
 reference os.kinds {"name": "nut", "label": "Nut", "weight": 0.0000001}
 reference os.kinds {"name": "washer", "label": "Washer", "weight": 0.30000000000000004}

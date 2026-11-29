@@ -140,10 +140,15 @@ member os_reader has postgres admin t inherit f set f by supabase_admin
 outside granted os_owner table realtime.messages
 outside in-policy os_owner policy os_broadcast_send on realtime.messages
 outside in-policy os_owner policy os_broadcast_send_only on realtime.messages
+outside-rowsecurity realtime.messages rowsecurity t force f
+policy realtime.messages dxb_ceo_broadcast_read cmd r permissive to authenticated
+policy realtime.messages os_broadcast_read cmd r permissive to authenticated
 policy realtime.messages os_broadcast_send cmd a permissive to os_owner
 policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
 policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
 policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+policy-using realtime.messages dxb_ceo_broadcast_read ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text))
+policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text))
 relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
 relation os_chain.ledger kind r owner postgres persistence p rowsecurity f force f replident d options -

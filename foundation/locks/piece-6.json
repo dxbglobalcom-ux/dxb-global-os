@@ -67,7 +67,7 @@
     "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
-    "foundation/tests/snapshot/a-file-left-out.test.ts": "9d4de985385702af952a0b72e14796d45d407b62",
+    "foundation/tests/snapshot/a-file-left-out.test.ts": "715eb0180ea9f0c10bef843a4788a621218d1897",
     "foundation/tests/snapshot/cases/clean.ts": "72f4b92095c5fbb5b39b848a07286a3fc4c47626",
     "foundation/tests/snapshot/cases/owners-roles-structure.ts": "446b6412298c89e525cb7cb0d84c0f6b528292a2",
     "foundation/tests/snapshot/cases/routines-policies-grants.ts": "3586657ab521be62d9273bb5adb3a708b940fa64",
@@ -75,10 +75,11 @@
     "foundation/tests/snapshot/cases/the-audit-reading.ts": "12966982ec88dde2747857cd9a217497c1c2e269",
     "foundation/tests/snapshot/cases/the-audit-triggers-indexes-policies.ts": "6646e6ee5edf546df631c2bedff6037fa68172d7",
     "foundation/tests/snapshot/cases/the-fixture.ts": "8a0d2a39d23d8c8000cda5a2dc0cc619d5a52f0e",
-    "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "343f576236f75fb11f8dd1c138df2f6aba1cc17c",
+    "foundation/tests/snapshot/cases/the-tied-relations.ts": "c52356fa0eb7f672e587e90e8a96c9ffb87e5420",
+    "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "b028f74515c0f426d449fce06ae6a68bafdeeaef",
     "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "0f8277bda8270b60b6507d68aff045c19a91bdb8",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "5145bb090a1c3ad2045b8a1c4a0b93af78d9467a",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "cd3979bf767c67b56b501c51fd7b6e2a2aee220a",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "694bc448bd0f8ffe780bb5f5157bbb279279448f",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "3ba045424f9cf1b20f184757119fdd5e2b3a31c3",
     "foundation/tests/snapshot/fixtures/chain/functions/count_parts.sql": "fb648190ea6bcdf74fedb5bd70edd876fe2447bf",
     "foundation/tests/snapshot/fixtures/chain/functions/next_ticket.sql": "35a4eac5478876fbe77e192432f8bd0873de80ed",
     "foundation/tests/snapshot/fixtures/chain/functions/parts_touch.sql": "ff79ed23a793a8bd5203f5721d77cafbccea6f7c",
@@ -89,8 +90,8 @@
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
     "foundation/tests/snapshot/fixtures/the-chains.ts": "c399d5fc451248be0f4ed66c608ef7f239b66ee1",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
-    "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
-    "foundation/tests/snapshot/on-a-fresh-instance.test.ts": "646bd3887306ce049772a9ff2cb370a200e3915f",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "85b0a3a21a607324389a5d20d38b85e32c52e0ed",
+    "foundation/tests/snapshot/on-a-fresh-instance.test.ts": "aab4cba2ccac84ff0fb8fcdeffa164feda84c146",
     "foundation/tests/snapshot/without-the-bench.test.ts": "4cb52f4da118b9df8818c7b4da65841180522fbb",
     "foundation/tests/upgrade/cases/after-c5.ts": "03c82f9e870c67257234842c679a442df5267f37",
     "foundation/tests/upgrade/cases/before-spelled.ts": "63870aa29e237c57816327bf38fde063865db148",
@@ -103,7 +104,7 @@
     "foundation/tests/upgrade/clean.test.ts": "a0af574fcd4fd57aeeba55677eb7b581e701df55",
     "foundation/tests/upgrade/expected/a.rows.txt": "cac43e8a47e860ac5d585438f9378b97836bd9f4",
     "foundation/tests/upgrade/expected/b.rows.txt": "34ce10ee2c5dbebd881f2dd718b1ea29e5aae2dd",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "4cb092f9ab338c2cdd6807d7575edc449f1d13cf",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "e3b1e35191de7f7262a69acb104fed843046e695",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
     "foundation/tests/upgrade/fixtures/chain-b/functions/count_parts.sql": "7da048e3251b8d4f167188638bdeb59632613bc5",
@@ -1596,6 +1597,70 @@
       "suite": [
         "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
       ],
+      "name": "9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2a a policy to PUBLIC made on public.snap_probe, a table a login is tied to (its owner, the installer): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2b who may hear, widened: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
       "name": "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL",
       "count": 1
     },
@@ -1868,7 +1933,7 @@
       "suite": [
         "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
       ],
-      "name": "B.8 outside os, an object os_owner owns elsewhere: its outside line and the owner's default grants on it",
+      "name": "B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line",
       "count": 1
     },
     {

@@ -48,6 +48,8 @@ export const SHAPES: Readonly<Record<string, RegExp>> = {
     `^grant (database|schema|relation|column|function|type|language|fdw|server|tablespace|parameter) .+ to \\S+ [A-Z]+(?: [A-Z]+)? option ${B} by \\S+ (stored|default)$`,
   ),
   outside: /^outside (owns|granted|in-policy|other) \S+ .+$/,
+  // Piece 9b's SPEC §3: whether row security is on for a relation outside the covered schemas that a chain role is tied to.
+  "outside-rowsecurity": new RegExp(`^outside-rowsecurity \\S+ rowsecurity ${B} force ${B}$`),
   reference: /^reference \S+ \{.*\}$/,
   ledger: /^ledger \d+ \S+ (ledger|schema) [0-9a-f]{64} runner \S+$/,
 };
