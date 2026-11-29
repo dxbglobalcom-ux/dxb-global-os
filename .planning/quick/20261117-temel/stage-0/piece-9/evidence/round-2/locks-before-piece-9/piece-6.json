@@ -1,0 +1,3690 @@
+{
+  "format": 1,
+  "piece": "piece-6",
+  "dirs": [
+    "foundation/tests/outside",
+    "foundation/tests/snapshot",
+    "foundation/tests/upgrade"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "0372864db69a2d80bf7f20964cbd01b0a6295885",
+    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "464e170e1dfccb08b2860f954c1b6c5b933c83ac",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "e182237198d754a7687d9546ccd6e49445dcbdf3",
+    "foundation/lock/src/lockfile.ts": "20c1a49c6911fdd73fcb93a44bfe403cab32a0bd",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "9444c5a0366276b6fe0961ac1cab87c815219b18",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
+    "foundation/tests/outside/cases/after-the-audit.ts": "ced04b295d6cba9fd01cae96db3901c26a69cacf",
+    "foundation/tests/outside/cases/outside-of.ts": "4f0690c910a3442a36e9d00181731904b7c97fa2",
+    "foundation/tests/outside/cases/pinned-limits.ts": "a5d407cce770deb2652e0d5c8b98d45286630b80",
+    "foundation/tests/outside/cases/red-then-green.ts": "6a40ca1f43339f157f7b8e1a68b161c4adda6ce0",
+    "foundation/tests/outside/cases/refusals.ts": "e6daab11254d6ac1fff8997bd5da14d842181e45",
+    "foundation/tests/outside/cases/the-build.ts": "0c5026cd8e6c2b036b53db6a1e9d328afa0a7e6f",
+    "foundation/tests/outside/cases/the-old-definer-functions.ts": "81c0428b72d4889b00c549e2e5782f5a8bc3e367",
+    "foundation/tests/outside/cases/the-texts.ts": "0f524bfc79019e95f0a3591dacf53e0b3c8dd8fc",
+    "foundation/tests/outside/cases/the-third-file-on-shapes.ts": "085ae4614bd179bda1461b2b7920812a6d50efbe",
+    "foundation/tests/outside/expected/fixture.outside.txt": "91beba11eac99e471a7855ad65ac3050c8eaa345",
+    "foundation/tests/outside/expected/further.outside.txt": "dfcb98908c92539d9b4a5b8dafa29d54732523fe",
+    "foundation/tests/outside/expected/real.outside.txt": "a72c6dbd3fa9db91df81a74537f032cc2bc0026e",
+    "foundation/tests/outside/fixtures/chain-further/schema/9006-further-outside.sql": "7118b10e36b9e1e459c4ad58cd70ba74f4a395b9",
+    "foundation/tests/outside/fixtures/the-old-definer-functions.ts": "1929e9084ea06a8df7c6ef5b1bcb7dcf7385dbcd",
+    "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
+    "foundation/tests/outside/fixtures/the-outside.ts": "0b08032e47958b5b45147dda4dd1663d666fb351",
+    "foundation/tests/outside/fixtures/the-shapes.ts": "891b22a211ed923a265ebf7344f2c97f8ac08136",
+    "foundation/tests/outside/on-a-fresh-instance.test.ts": "6b99aa6a9ee7ae8c42b45f5ae046995fc064921b",
+    "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts": "95276872f5ca86b56d737e7bead46448bf10ef0d",
+    "foundation/tests/outside/without-the-bench.test.ts": "903c1a493c4986d96c31c943ebc94bfce4737000",
+    "foundation/tests/package.json": "bd4e193ba789b2552c5d2cc6d620ace556ae951e",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/snapshot/a-file-left-out.test.ts": "2bccabefc294f3f0e46c09fbde4b165d21325be4",
+    "foundation/tests/snapshot/cases/clean.ts": "1ed66e658f2f39462319577c38854772edf64217",
+    "foundation/tests/snapshot/cases/owners-roles-structure.ts": "446b6412298c89e525cb7cb0d84c0f6b528292a2",
+    "foundation/tests/snapshot/cases/routines-policies-grants.ts": "0a8f73519322d0a0dbd25a3c8fc3bd39606f05bd",
+    "foundation/tests/snapshot/cases/the-audit-grants-publication-large-object.ts": "1ed10fc1f8bc74102a2cb53b2f7b09f06c8096df",
+    "foundation/tests/snapshot/cases/the-audit-reading.ts": "12966982ec88dde2747857cd9a217497c1c2e269",
+    "foundation/tests/snapshot/cases/the-audit-triggers-indexes-policies.ts": "6646e6ee5edf546df631c2bedff6037fa68172d7",
+    "foundation/tests/snapshot/cases/the-fixture.ts": "c14f98e83a04c98c3ef7222ba5f96d663fbd150a",
+    "foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts": "7eb9e3a68afa94b03020c03a098327e544f465dc",
+    "foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts": "b61d85f9ab7dbe5c4b2098730e3df6ebca71cb7c",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "46f1478f4fdf8089f7e012a43be9ac90a4ffde88",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "ee1b491b982de37c08dc61239b55861a4ada9440",
+    "foundation/tests/snapshot/fixtures/chain/functions/count_parts.sql": "fb648190ea6bcdf74fedb5bd70edd876fe2447bf",
+    "foundation/tests/snapshot/fixtures/chain/functions/next_ticket.sql": "35a4eac5478876fbe77e192432f8bd0873de80ed",
+    "foundation/tests/snapshot/fixtures/chain/functions/parts_touch.sql": "ff79ed23a793a8bd5203f5721d77cafbccea6f7c",
+    "foundation/tests/snapshot/fixtures/chain/reference/kinds.json": "67b188a2ce777f01c7c099508ab82050e3f56abc",
+    "foundation/tests/snapshot/fixtures/chain/schema/9003-inside.sql": "19a956824f866d52bb269668fbf2eec51a485e09",
+    "foundation/tests/snapshot/fixtures/chain/schema/9004-outside.sql": "2c7e59c3c5e7112469151c5d8b42a8612864d1e8",
+    "foundation/tests/snapshot/fixtures/changes.ts": "5001802356d5b1558cbf713351100b8edc2b330e",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "f18353fcada3a6d85504743f704f51647fff41bf",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
+    "foundation/tests/snapshot/on-a-fresh-instance.test.ts": "646bd3887306ce049772a9ff2cb370a200e3915f",
+    "foundation/tests/snapshot/without-the-bench.test.ts": "4251d023f94cd5ca7fea81d4f39e74e0b1537b0d",
+    "foundation/tests/upgrade/cases/after-c5.ts": "03c82f9e870c67257234842c679a442df5267f37",
+    "foundation/tests/upgrade/cases/before-spelled.ts": "63870aa29e237c57816327bf38fde063865db148",
+    "foundation/tests/upgrade/cases/kept-as-it-stands.ts": "af1b28dfe352bdffd0023e41bfbd103da8c6706c",
+    "foundation/tests/upgrade/cases/kept.ts": "2924689c30c6bb119b0b863eb611ed4587765907",
+    "foundation/tests/upgrade/cases/refusals.ts": "69d5e036bd310c540e15089eca7139adaa34bf8c",
+    "foundation/tests/upgrade/cases/the-texts.ts": "0a1c1b225aea9d6b58d5c67c9f0c22b541b2a42f",
+    "foundation/tests/upgrade/chain-at-bent.test.ts": "5353e634efae3c3771a17ed19ee50216e47f01d7",
+    "foundation/tests/upgrade/chain-at.test.ts": "79f5d54c30b15af0ce3fdeeb08e4c85b30712e0e",
+    "foundation/tests/upgrade/clean.test.ts": "27a2aeb1dbe78efa86e7bdee4cad84f42308cec6",
+    "foundation/tests/upgrade/expected/a.rows.txt": "cac43e8a47e860ac5d585438f9378b97836bd9f4",
+    "foundation/tests/upgrade/expected/b.rows.txt": "34ce10ee2c5dbebd881f2dd718b1ea29e5aae2dd",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "7936cdcb98ca20c2515cdcd6bbf96ec08925fe58",
+    "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
+    "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
+    "foundation/tests/upgrade/fixtures/chain-b/functions/count_parts.sql": "7da048e3251b8d4f167188638bdeb59632613bc5",
+    "foundation/tests/upgrade/fixtures/chain-b/functions/next_ticket.sql": "62d913cd560ef9dbc0f50e774aa59ad82b3d738a",
+    "foundation/tests/upgrade/fixtures/chain-b/reference/kinds.json": "654359c983b931606fa65fb0e1e2d49e4902e9f2",
+    "foundation/tests/upgrade/fixtures/chain-b/schema/9005-grade-size-notes.sql": "9ff69e47cda315c737263eefd57799dc4e6e6a43",
+    "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "c7a745edbad9406b936b2b04220c2aa0846d0781",
+    "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
+    "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
+    "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
+    "foundation/tests/upgrade/fixtures/variants/9005-not-null-no-default.sql": "12ab80db649b491206a46a078689ce65d20e9069",
+    "foundation/tests/upgrade/fixtures/variants/9006-rows-decide.sql": "4d233b0b291e44c37f49441b219868a8dcc1653c",
+    "foundation/tests/upgrade/real/from.txt": "f8185a152a735bd4c70175ba262075176531e589",
+    "foundation/tests/upgrade/real/rows.sql": "1e0979381060632597e10526f66f5f58f08a27c9",
+    "foundation/tests/upgrade/upgraded.test.ts": "2398c730f0a2be8d140d5fc4e7fe011186b200d5",
+    "foundation/tests/upgrade/without-the-bench.test.ts": "fff8c2e302b1a079f99ef4c6ef7d50839a758cf9",
+    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
+    "pnpm-lock.yaml": "fda8eb167c85bc00d0c176c2ccd300383968a79c",
+    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+  },
+  "scripts": {
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.1 an inventory obeys its form; its read and left-out lines name every relation of kind r in pg_catalog; five read lines are the test's own counts; nothing is in before the chain; read twice, and by the library, the same bytes — kept aside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.1b (piece 7b) the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; outside --before <fresh> prints the first line alone; each of the 22 is PUBLIC's by its owner's default, no ACL stored",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.1c (piece 7b §5 T1.8) the wrong role fails and changes nothing: the third file's text as os_owner, in a transaction rolled back → refused, naming public.fn_task_awaiting_approval_bridge(); outside still the first line alone, no routine's ACL moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.2 chain up (the real chain) → CHAIN_GREEN, its third and fourth files applied and its door made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=353; what the chain made is read, marked in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.2b (piece 7b §5 T1.5) every line B.2 accepts, by a query of the test's own: each of the 22 stores an ACL of exactly the 16 roles — EXECUTE alone, no grant option, granted by postgres, no item of PUBLIC; the routines whose ACL differs from the fresh instance's are the 22 and no other",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.3 the real chain's door dropped by the owner, which the fixture chain holds no file of; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6c — what a build changes outside os, on a fresh instance, in order"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C1 a function and a procedure of one name that do stand, both open — f(integer, integer) and a procedure f(integer, OUT integer): planted beside C1's shapes and left standing for the chain's third file; each read as written down by hand, the procedure by its input argument alone; no other routine moved, the ledger at the first two files",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C1 chain up (the real chain) → CHAIN_GREEN, its third and fourth files applied and its door made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28 and the door, new in os, and no other, each of the 28 keeping its oid",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C1 the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; the shapes planted — a quoted schema, a definer procedure with a quoted name, a quoted INOUT and a VARIADIC argument, a procedure with an OUT argument alone, one name with an open form and a form restricted to authenticated, an open function that carries another role's grant option, a quoted role, an open invoker function, an open definer function in os_chain and one in a schema os_owner owns — each read as written down by hand, the 22 beside them; a new session of the installer searches a schema of the test's own alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-old-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — the 22 and C1's still open; dropped and seen gone, the file's text is not refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-old-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "C2 a function and a procedure of one name, as the audit named them — f(integer) and a procedure f(integer, OUT integer) — cannot stand together: the server refuses the second, function \"one_name\" already exists with same argument types; nothing of the try is left",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before that is a directory → OUTSIDE_REFUSED no-before, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before that is a file that cannot be read → OUTSIDE_REFUSED no-before, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before that is a file that is absent → OUTSIDE_REFUSED no-before, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a byte that is never UTF-8 (0xff) → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a byte-order mark before the first line → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a carriage return ending each line → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a catalogue's rows with no read line, another's read line beside them → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a first line missing → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a first line that is not inventory-format 1 → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a line out of order → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a read line that counts one row too few → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a read line that counts one row too many → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a read line that counts the out rows alone, beside an in row → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with a snapshot's text, not an inventory → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with an empty last line → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with an empty line → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with an outside text, not an inventory → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with cut short at a line's end: the last catalogue's row gone, its read line standing → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with no bytes at all → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with no final newline → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with no read line at all, a row line standing → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with no read line at all, an owner, an acl and a held line standing → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with out of order by UTF-8 bytes, though in order by UTF-16 code units → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with the auditor's: read pg_class 1 and no row line of pg_class → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a before with the first line alone: no read line → OUTSIDE_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "a good before, alone and with each committed expected text: no refusal of the files — the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text that is a directory, beside a good before → OUTSIDE_REFUSED no-expected, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text that is absent, beside a good before → OUTSIDE_REFUSED no-expected, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with a byte-order mark before the first line, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with a carriage return ending each line, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with a first line that is not outside-format 1, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with a line out of order, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with an empty line, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with an inventory, not an outside text, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with no bytes at all, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "an expected text with no final newline, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "inventory with no instance standing: no text at all on stdout — a text is whole or there is none — and the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "no instance stands while these cases run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "one catalogue read and no row is an inventory: no refusal, the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "the before is judged first: both absent → no-before; a malformed before beside an absent expected text → before-malformed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outside refuses before any connection"
+      ],
+      "name": "the files are not written: an absent before and an absent expected text are still absent after the refusals",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a carriage return ending each line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a catalogue's rows with no read line, another's read line beside them",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a first line missing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a line of no kind §4.2 names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a line out of order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a read line that counts one row too few",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a read line that counts one row too many",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a read line that counts the out rows alone, beside an in row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a row line marked neither in nor out",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: a snapshot's first line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: an empty last line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: an empty line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: an outside text, not an inventory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: cut short at a line's end: the last catalogue's row gone, its read line standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: no bytes at all",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: no final newline",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: no read line at all, a row line standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: no read line at all, an owner, an acl and a held line standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: out of order by UTF-8 bytes, though in order by UTF-16 code units",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: the auditor's: read pg_class 1 and no row line of pg_class",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a before that is not an inventory's spelling throws: the first line alone: no read line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a key that holds one row before and two after → one changed row, whatever the number of rows",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a key that holds two equal rows, after once → changed row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a key that holds two equal rows, after twice → nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a key that holds two rows, one of them changed → one changed row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a key whose out rows are the same and an in row is new beside them → nothing: each text is read by its own marks",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a privilege added to an item that stood → its old item removed, its new one added",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a row whose key stands in both with another digest → changed row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a row whose key stands only after → added row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a row whose key stands only before → removed row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a thing in, then out → added",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "a thing out, then in → removed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "acl lines are a multiset of whole lines: once before, twice after → added once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a carriage return ending each line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a catalogue's rows with no read line, another's read line beside them",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a first line missing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a line of no kind §4.2 names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a line out of order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a read line that counts one row too few",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a read line that counts one row too many",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a read line that counts the out rows alone, beside an in row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a row line marked neither in nor out",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: a snapshot's first line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: an empty last line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: an empty line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: an outside text, not an inventory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: cut short at a line's end: the last catalogue's row gone, its read line standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: no bytes at all",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: no final newline",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: no read line at all, a row line standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: no read line at all, an owner, an acl and a held line standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: out of order by UTF-8 bytes, though in order by UTF-16 code units",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: the auditor's: read pg_class 1 and no row line of pg_class",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an after that is not an inventory's spelling throws: the first line alone: no read line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an item for PUBLIC added → added acl, its grantee empty as the server prints it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an owner changed → its old line removed and its new one added",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "an owner line out, then in → removed; an acl line in, then out → added",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "held: a table's rows changed, a sequence gone, a sequence new",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "held: the word is part of the key — rows and position of one name are two keys",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "in lines are never read: every kind of in line changed, added and removed → the first line alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "one of each, the lines sorted by their bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "owner lines are a multiset of whole lines: twice before, once after → removed once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "pure: the same two texts give the same text, and neither is changed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "read and left-out lines are not compared: other catalogues, another count (of in rows)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "sorted by UTF-8 bytes, not by UTF-16 code units",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "the auditor's own pair: read pg_class 1 with no row line of pg_class, against read pg_class 0 — thrown either way",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "the hand's own texts are seen to be in the form first: every inventory and every outside text written here",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "the judge is seen to work: each malformed text below is one the form refuses",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "two equal inventories → the first line alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A outsideOf(before, after), on inventories written by hand"
+      ],
+      "name": "two inventories that read one catalogue of no row → the first line alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "expected/fixture.outside.txt holds no line for anything inside os or os_chain, or of a chain role",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "expected/fixture.outside.txt: the first line, sorted by bytes, no \\r, no empty line, a final newline, only §4.3's lines of their shapes, no digest, a key once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "expected/further.outside.txt holds no line for anything inside os or os_chain, or of a chain role",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "expected/further.outside.txt: the first line, sorted by bytes, no \\r, no empty line, a final newline, only §4.3's lines of their shapes, no digest, a key once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "expected/real.outside.txt holds no line for anything inside os or os_chain, or of a chain role",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "expected/real.outside.txt is the real chain's third file and no other line: for each of the 22, PUBLIC's EXECUTE removed and one of the 15's added — 22 and 330, each an =X by postgres",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "expected/real.outside.txt: the first line, sorted by bytes, no \\r, no empty line, a final newline, only §4.3's lines of their shapes, no digest, a key once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "fixture.outside.txt is real.outside.txt and more: every line of the real chain's text stands in it — the fixture chain is the real chain, then its own files",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "further.outside.txt is fixture.outside.txt and more: every line of the fixture's text stands in it — 9006 changes nothing 9004 made so that a line of it changes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "the further root, assembled, reads with no offence: revision B's seven schema files, then 9006",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "the judge of two readings of the routines' ACLs is seen to work: a stored ACL for a default one of the same items, an item more, a routine in one reading alone — each named, sorted by bytes; equal readings, none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "the judge of what a line is for is seen to work",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the three expected texts obey the outside text's form"
+      ],
+      "name": "the judges are seen to work first: each finds the offence planted in a text that is otherwise in the form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "--before a, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "--check a, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "Inventory, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "Outside, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "inventories, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "inventory --before a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "inventory --check a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "inventory extra → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --before --check a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --before a --before b → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --before a --check b --check c → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --before a --check b extra → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --before a --check → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --before a extra → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --before → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --check a --before b (the options out of order) → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --check a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside --kept a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside extra → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outside → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "outsides, none of the command's calls → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/outside/without-the-bench.test.ts",
+      "suite": [
+        "A the usage lines"
+      ],
+      "name": "snapshot's and rows' usage lines are unchanged",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/a-file-left-out.test.ts",
+      "suite": [
+        "piece 6a — a file left out, on a second fresh instance, in order"
+      ],
+      "name": "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/a-file-left-out.test.ts",
+      "suite": [
+        "piece 6a — a file left out, on a second fresh instance, in order"
+      ],
+      "name": "C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/a-file-left-out.test.ts",
+      "suite": [
+        "piece 6a — a file left out, on a second fresh instance, in order"
+      ],
+      "name": "C.3 one reference file left out: the pass answers reference=0 and writes nothing — the rows C.1 wrote stand, so the check reads them, equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/a-file-left-out.test.ts",
+      "suite": [
+        "piece 6a — a file left out, on a second fresh instance, in order"
+      ],
+      "name": "C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/a-file-left-out.test.ts",
+      "suite": [
+        "piece 6a — a file left out, on a second fresh instance, in order"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/a-file-left-out.test.ts",
+      "suite": [
+        "piece 6a — a file left out, on a second fresh instance, in order"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.2 read only: through a session that cannot write (default_transaction_read_only=on) the same bytes, and nothing that stands moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.2 read through a connection whose own settings are hostile (search_path holding os, DateStyle, IntervalStyle, TimeZone, bytea_output, quote_all_identifiers, extra_float_digits=0): the same bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.2 read twice by the library, and once by the command's stdout: the same bytes, the committed text's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the door's file alone, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; put back: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.6 the real chain's door dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.7 nothing stands unseen: every relation, live column, routine, type, constraint, trigger, policy and index the test reads in the covered schemas is named by a line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 **a grant** added to a login: one grant line in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 **a grant** on a column: one grant column line in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 **a grant** removed: one grant line out",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 **a grant** with grant option: the item's line, option f out, option t in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 **a policy's predicate**: exactly one policy-using line out, one in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a column's default: the column line, default 1 out, 2 in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a constraint dropped: its constraint line out",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a default privilege: one default-acl line in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a function's body: one function-body line out, one in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a membership: one member line in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a role's attribute: the role line, connlimit -1 out, 3 in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a sequence's increment: the sequence line, increment 5 out, 7 in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 a trigger disabled: the trigger line, enabled O out, D in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 an index dropped: its index line out",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 force off: the relation line, force t out, f in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 its definer flag: the function line, definer t out, definer f in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 one of its settings: one function-setting line out, one in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 outside os, a grant to a login on a table of public: its grant line and its outside line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 outside os, an object os_owner owns elsewhere: its outside line and the owner's default grants on it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 row security off: the relation line, rowsecurity t out, f in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 the view: the one view line that changed, out and in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no pg_temp",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 7 a comment holding \\r\\n: the difference holds the two characters \\r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen"
+      ],
+      "name": "§11.1 row 9 the reader's own statements, recorded in process: the guard's, then start transaction … read only, the ten set local before any read, nothing that writes, locks or sets a role, the rollback last",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.1 differenceOf — lines as multisets, each list sorted by bytes"
+      ],
+      "name": "a final newline missing is not equal: the difference is not empty, on either side",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.1 differenceOf — lines as multisets, each list sorted by bytes"
+      ],
+      "name": "a line twice against once: the one it holds more of, once — and the other way round",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.1 differenceOf — lines as multisets, each list sorted by bytes"
+      ],
+      "name": "each list is sorted by UTF-8 bytes, whatever order the lines came in — U+FF01 before U+1F600, which UTF-16 order puts after it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.1 differenceOf — lines as multisets, each list sorted by bytes"
+      ],
+      "name": "equal texts: nothing on either side",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.1 differenceOf — lines as multisets, each list sorted by bytes"
+      ],
+      "name": "one changed line: the old line on the expected side, the new on the actual side",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "Snapshot, neither up nor snapshot → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a carriage return inside a line → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a carriage return → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a directory → SNAPSHOT_REFUSED no-expected, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a file that cannot be read → SNAPSHOT_REFUSED no-expected, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a file that is absent → SNAPSHOT_REFUSED no-expected, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a first line missing → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a first line that is not snapshot-format 1 → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "a line out of order → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "an empty last line → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "an empty line → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "check, neither up nor snapshot → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "down, neither up nor snapshot → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "no bytes at all → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "no final newline → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "no instance stands while these cases run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "no word, neither up nor snapshot → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "snapshot --check a --check b → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "snapshot --check a b → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "snapshot --check → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "snapshot --fix → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "snapshot --root a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "snapshot extra → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "snapshots, neither up nor snapshot → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the command refuses before any connection, and answers its usage lines"
+      ],
+      "name": "the absent file is still absent after the refusal: the command never writes an expected text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name"
+      ],
+      "name": "expected/fixture.snapshot.txt: the first line, sorted by bytes, no \\r, no empty line, no double space outside a last field, a final newline, every line of §4.3's kinds and shapes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name"
+      ],
+      "name": "expected/real.snapshot.txt: the first line, sorted by bytes, no \\r, no empty line, no double space outside a last field, a final newline, every line of §4.3's kinds and shapes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name"
+      ],
+      "name": "the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7)"
+      ],
+      "name": "fixture: the real four, then the fixture's own",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7)"
+      ],
+      "name": "real: the files of db/schema, by position",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7)"
+      ],
+      "name": "the fixture chain, assembled, reads with no offence: its schema files, its function files and its reference file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "a byte that is never UTF-8 (0xff) → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "a byte-order mark before the first line → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "a character cut short (0xe2 0x82, then a newline) → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "a continuation byte with nothing before it (0x80) → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "a line held twice, side by side, is no malformation: answered as the file holding it once is, by the refused connection, never expected-malformed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "an overlong spelling of '/' (0xc0 0xaf) → SNAPSHOT_REFUSED expected-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "differenceOf splits at \\n and nothing else: a text holding \\r\\n keeps the carriage return on its line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/snapshot/without-the-bench.test.ts",
+      "suite": [
+        "SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line"
+      ],
+      "name": "no instance stands while these cases run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 2 — a replace ref changes nothing of what is written (SOL A3)"
+      ],
+      "name": "chainAt of the middle commit, by its id and by its branch: the middle commit's own files, byte for byte",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 2 — a replace ref changes nothing of what is written (SOL A3)"
+      ],
+      "name": "chainAt of the middle commit: the blob's own bytes, every file byte for byte",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 2 — a replace ref changes nothing of what is written (SOL A3)"
+      ],
+      "name": "the blob's replace ref bites in plain git: the middle commit's schema/0002-b.sql reads as the replacing bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 2 — a replace ref changes nothing of what is written (SOL A3)"
+      ],
+      "name": "the commit's replace ref bites in plain git: the middle commit reads as the last one's tree, and only without replace objects as its own",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 3 — a name under the three directories that is not UTF-8 is not-a-file (SOL A4)"
+      ],
+      "name": "the commit holds the name byte for byte, 0xff and all",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 3 — a name under the three directories that is not UTF-8 is not-a-file (SOL A4)"
+      ],
+      "name": "the same name under db/migrations/, outside the three directories, is no refusal: the one file of the chain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 3 — a name under the three directories that is not UTF-8 is not-a-file (SOL A4)"
+      ],
+      "name": "→ not-a-file, and nothing written: a missing into is still missing, an empty into still empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "a path in a tree — main:db → unknown-revision, and nothing written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "a path in a tree, a gitlink to the first commit — gitlink:db/functions/sub → unknown-revision, and nothing written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "a path in the index, a blob — :db/schema/0001-a.sql → unknown-revision, and nothing written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "a path in the index, a gitlink to the middle commit — :db/staged-link → unknown-revision, and nothing written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "a search of the commits' messages — :/chain changed → unknown-revision, and nothing written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "a stage of a path in the index — :0:db/schema/0001-a.sql → unknown-revision, and nothing written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "in plain git each of them resolves — to the object named here — so the refusal below is the code's, not git's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 4 — a revision that holds a `:` is unknown-revision, never handed to git (SOL B4)"
+      ],
+      "name": "the root tree of HEAD — HEAD: → unknown-revision, and nothing written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 5 — an into that is a symbolic link is into-not-empty, wherever it points (SOL B5)"
+      ],
+      "name": "a link to an empty directory → into-not-empty; nothing is written through it, and the link stands as it was",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 row 5 — an into that is a symbolic link is into-not-empty, wherever it points (SOL B5)"
+      ],
+      "name": "a link to nothing → into-not-empty, for a commit with a chain and for one with none; what it points at is not made",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at-bent.test.ts",
+      "suite": [
+        "§10.1 the bent repository is not written to"
+      ],
+      "name": "after every call above: HEAD, the index, every file of .git and of the working tree as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a gitlink under functions/ → not-a-file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a link outside the three directories is no refusal: the middle commit, answered above, holds two",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a link under schema/ → not-a-file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a name no ref carries → unknown-revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a refused call (not-a-file, at gitlink) writes nothing: a missing into is still missing, an empty into still empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a refused call (not-a-file, at link) writes nothing: a missing into is still missing, an empty into still empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a refused call (unknown-revision, at no-such-branch) writes nothing: a missing into is still missing, an empty into still empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a revision past the first commit → unknown-revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a revision that begins with -: --all → unknown-revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a revision that begins with -: -h → unknown-revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a revision that begins with -: an id behind a dash → unknown-revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "a revision that names a tree, not a commit → unknown-revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "an id no object carries → unknown-revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "an into that holds a file → into-not-empty, and the file is as it was",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "an into that holds only an empty directory → into-not-empty",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt refuses, each by its reason"
+      ],
+      "name": "an into that is a regular file → into-not-empty, and its bytes are as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt — the chain as a commit holds it"
+      ],
+      "name": "a branch name, a short id and a full id resolve to the same commit and the same files",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt — the chain as a commit holds it"
+      ],
+      "name": "an into that stands empty is written into",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt — the chain as a commit holds it"
+      ],
+      "name": "the first commit holds no chain: files 0, and no directory is made in an empty into",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt — the chain as a commit holds it"
+      ],
+      "name": "the first commit with into missing: files 0, and into is not made (the lead's reading)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt — the chain as a commit holds it"
+      ],
+      "name": "the fixture is what the case says: three commits on main, the working tree and the index ahead of the last",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt — the chain as a commit holds it"
+      ],
+      "name": "the last commit, by HEAD and by main: its files — not the working tree's change, not the index's, not the untracked file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 chainAt — the chain as a commit holds it"
+      ],
+      "name": "the middle commit: every file of schema/, functions/ and reference/ at its path below db/, byte for byte — the CRLF, the file without a final newline, the bytes that are not UTF-8, the empty and the nested file among them — and none of db/'s other directories",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/chain-at.test.ts",
+      "suite": [
+        "A.4 the repository is not written to"
+      ],
+      "name": "after every call above: HEAD, the index, every file of .git and of the working tree as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/clean.test.ts",
+      "suite": [
+        "piece 6b — B on a fresh instance: clean"
+      ],
+      "name": "B from nothing: chain up --root <B> → CHAIN_GREEN applied=7 standing=7 functions=3 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/clean.test.ts",
+      "suite": [
+        "piece 6b — B on a fresh instance: clean"
+      ],
+      "name": "C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/clean.test.ts",
+      "suite": [
+        "piece 6b — B on a fresh instance: clean"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/clean.test.ts",
+      "suite": [
+        "piece 6b — B on a fresh instance: clean"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/clean.test.ts",
+      "suite": [
+        "piece 6b — B on a fresh instance: clean"
+      ],
+      "name": "rows holds the three rows of os.liveness, none observed, the seeded row and no row of os.parts: the text written here, printed by the command and answered by the library",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.1 read twice by the library, and once through a connection whose own settings are hostile: the same bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of os, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "C.9 (§10.1 row 10) rows --kept, its raw stdout byte for byte, final newline and all: ROWS_KEPT against C.6's text; ROWS_RED against b.rows.txt — C.5's difference",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/upgraded.test.ts",
+      "suite": [
+        "piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — equal is printed the same (the lead's reading of §5)"
+      ],
+      "name": "a number's text changed with its value unchanged — 12.5000 to 12.5, 1.0 to 1, 1e-7 to 0.0000001 — loses the row, `-` and `+` printed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — equal is printed the same (the lead's reading of §5)"
+      ],
+      "name": "a row's keys are a set: the same keys in another order are kept, with a key added too",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — equal is printed the same (the lead's reading of §5)"
+      ],
+      "name": "a string holding \\\", \\\\ and \\n escapes and an é is equal to itself",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — equal is printed the same (the lead's reading of §5)"
+      ],
+      "name": "a string that differs only inside an escape — \\n becomes \\t — loses its row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — equal is printed the same (the lead's reading of §5)"
+      ],
+      "name": "after holds the …0001 row twice and no …0002: one row lost — a value rounded through a double would have kept it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — equal is printed the same (the lead's reading of §5)"
+      ],
+      "name": "two rows that differ only in a digit a double cannot hold, unchanged while a column is added: both kept",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a column added costs nothing: every key of before is held, with its value",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a column gone loses every row of its table, each beside the row of after that answered for none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a column retyped — its value's JSON changed — loses the rows whose value changed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a row added, and a table added, cost nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a row deleted: its `-` alone — every row left in its table answered for one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a table gone — or emptied, or renamed — loses every row of it; the rows of another table are not named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a value changed: one `-` for the row before, one `+` for what it became; the rows that answered are not named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "a value inside a nested JSON value that gained a key is a changed value: only a row's own keys may be added",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "equal texts: nothing lost, nothing back, the counts of before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "one row of after answers for one row of before at most: two rows of before that it would each match lose one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "rows are a multiset: two equal rows against one lose one; two against two lose none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — rows"
+      ],
+      "name": "the first line alone against the first line alone: zero rows, zero sequences",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — sequences"
+      ],
+      "name": "`called` gone back from t to f at the same value; sorted by the line after its sign, so the `+` comes first",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — sequences"
+      ],
+      "name": "a sequence gone: its line of before alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — sequences"
+      ],
+      "name": "behind, ascending: its line of before and its line of after",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — sequences"
+      ],
+      "name": "behind, descending: a higher last_value",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — sequences"
+      ],
+      "name": "further on is kept: ascending higher, descending lower, and `called` from f to t at the same value",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — the lists' order and the counts"
+      ],
+      "name": "lost across tables and back apart, each sorted by the line after its sign — `x\": 0` before `x\": 2`, `os.p 6` before `os.p 7` before `os.q`; the rows of a table that lost none are not named; the counts are the lines of before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.1 keptOf — the lists' order and the counts"
+      ],
+      "name": "sorted by UTF-8 bytes, not by UTF-16 code units: U+FF01 before U+1F600",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a byte that is never UTF-8 (0xff) → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a byte-order mark before the first line → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a carriage return ending each line → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a carriage return inside a line → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a character cut short (0xe2 0x82) → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a continuation byte with nothing before it (0x80) → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a directory → ROWS_REFUSED no-before, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a file that cannot be read → ROWS_REFUSED no-before, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a file that is absent → ROWS_REFUSED no-before, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a first line missing → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a first line that is not rows-format 1 → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a line out of order → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a row held twice, side by side, is no malformation: answered as the file holding it once is, by the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "a snapshot's text, not a rows' text → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "an empty last line → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "an empty line → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "an overlong spelling of '/' (0xc0 0xaf) → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "no bytes at all → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "no final newline → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "no instance stands while these cases run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "out of order by UTF-8 bytes, though in order by UTF-16 code units → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "the absent file is still absent after the refusal: the command never writes a file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 rows --kept refuses before any connection"
+      ],
+      "name": "the first line alone is a rows' text (a database with no covered schema): no refusal, the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "--kept a, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "Rows, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "kept, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "no word, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "row, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "rows --check a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "rows --kept --kept → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "rows --kept a --kept b → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "rows --kept a b → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "rows --kept → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "rows --root a → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "rows extra → its own usage line, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "snapshot --kept a → snapshot's usage line, unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.2 the usage lines"
+      ],
+      "name": "snapshot extra → snapshot's usage line, unchanged, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause"
+      ],
+      "name": "B's root and C's, assembled, read with no offence: seven and eight schema files, A's three function files with B's two, B's reference file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause"
+      ],
+      "name": "against 6a's committed fixture text: out the lines A's next_ticket, count_parts body and two vocabulary rows made; in the lines B's files make",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause"
+      ],
+      "name": "its ledger carries each schema file's SHA-256, as the runner writes it: the real four, the fixture's two, then B's 9005",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause"
+      ],
+      "name": "the first line, sorted by bytes, no \\r, no empty line, no double space outside a last field, a final newline, every line of 6a §4.3's kinds and shapes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 real/from.txt (SPEC §7)"
+      ],
+      "name": "is forty lower-case hex digits and one newline",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line"
+      ],
+      "name": "a.rows.txt holds the three rows of os.liveness, the five rows given and the two sequences; b.rows.txt the same three and five, the seeded row and the same two",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line"
+      ],
+      "name": "an upgrade keeps what was observed: b.rows.txt holds a.rows.txt's three rows of os.liveness, byte for byte — the engine's answering, the executor's failed with its text, the intake's never observed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line"
+      ],
+      "name": "expected/a.rows.txt: the first line, sorted by bytes, no \\r, no empty line, a final newline, only row and sequence-position lines of their shapes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line"
+      ],
+      "name": "expected/b.rows.txt: the first line, sorted by bytes, no \\r, no empty line, a final newline, only row and sequence-position lines of their shapes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line"
+      ],
+      "name": "the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 1 — a sequence whose direction changed is back (SOL A2)"
+      ],
+      "name": "ascending to descending with a last_value further on by the old direction (110 to 120): still back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 1 — a sequence whose direction changed is back (SOL A2)"
+      ],
+      "name": "ascending to descending, last_value and called the same — 110 called t both — the audit's case: back holds the - line of before and the + line of after",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 1 — a sequence whose direction changed is back (SOL A2)"
+      ],
+      "name": "called gone from f to t with the direction changed — further on by every other measure: still back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 1 — a sequence whose direction changed is back (SOL A2)"
+      ],
+      "name": "descending to ascending with a last_value further on by the old direction (-10 to -20): still back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 1 — a sequence whose direction changed is back (SOL A2)"
+      ],
+      "name": "descending to ascending, last_value and called the same: back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 1 — a sequence whose direction changed is back (SOL A2)"
+      ],
+      "name": "the direction the same, further on: kept — the rule bites only on a turn",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a last_value of 0, and a negative one → no refusal of the file: the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a last_value of minus zero with leading zeros: -0010 → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a last_value of minus zero: -0 → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a last_value with leading zeros: 000110 → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a quoted name part holding a $ → no refusal of the file: the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a quoted name part holding a space and a doubled quote → no refusal of the file: the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a quoted name part holding a tab → no refusal of the file: the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a quoted name part holding upper-case letters → no refusal of the file: the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a row whose unquoted name part begins with a digit → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a row whose unquoted name part holds a $ → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a row whose unquoted name part holds a tab → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a row whose unquoted schema part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a row whose unquoted table part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "a sequence whose unquoted name part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "an unquoted name with an underscore and digits: _a1.b_2 → no refusal of the file: the refused connection",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — rows --kept refuses a spelling the server never prints"
+      ],
+      "name": "no instance stands while these cases run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3)"
+      ],
+      "name": "\"é\" against \"\\u00e9\" inside a nested value: lost",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3)"
+      ],
+      "name": "\"é\" against \"\\u00e9\" under a row's own key: lost — another text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3)"
+      ],
+      "name": "the same nested text, the row's own keys in another order and one added: kept — a row's own keys are still a set",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3)"
+      ],
+      "name": "two rows that differ only in a nested object's key order: lost, `-` and `+` printed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3)"
+      ],
+      "name": "two rows that differ only in white space inside a nested array: lost",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3)"
+      ],
+      "name": "two rows that differ only in white space inside a nested object: lost",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 8 — no list is spread into a call's arguments (SOL B2)"
+      ],
+      "name": "150,000 rows of one table in before and none in after: lost holds 150,000 lines, the first and the last as written; under ten seconds",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/upgrade/without-the-bench.test.ts",
+      "suite": [
+        "§10.1 row 8 — no list is spread into a call's arguments (SOL B2)"
+      ],
+      "name": "150,000 rows of one table, all kept; under ten seconds",
+      "count": 1
+    }
+  ]
+}

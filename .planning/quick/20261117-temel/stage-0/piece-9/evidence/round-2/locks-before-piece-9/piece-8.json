@@ -1,0 +1,323 @@
+{
+  "format": 1,
+  "piece": "piece-8",
+  "dirs": [
+    "foundation/tests/liveness"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "0372864db69a2d80bf7f20964cbd01b0a6295885",
+    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "464e170e1dfccb08b2860f954c1b6c5b933c83ac",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "e182237198d754a7687d9546ccd6e49445dcbdf3",
+    "foundation/lock/src/lockfile.ts": "20c1a49c6911fdd73fcb93a44bfe403cab32a0bd",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "9444c5a0366276b6fe0961ac1cab87c815219b18",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
+    "foundation/tests/liveness/cases/a-process-beats.ts": "ea9f58c6fd639407c01755216567ab0d038212ef",
+    "foundation/tests/liveness/cases/at-first.ts": "45b5c994ba5447d9f4566973cc74cc8740eaf9ca",
+    "foundation/tests/liveness/cases/names-nothing-borrows-no-one.ts": "46334d1ab51462dc4622de0efb2cf9e91f6e31c4",
+    "foundation/tests/liveness/cases/no-login-reaches-the-table.ts": "d6640f53275399138394d4a7b5e0235947a2f954",
+    "foundation/tests/liveness/cases/the-chain-again.ts": "f6bb853dd76a7c7d1016fc1056a67e12409e06a6",
+    "foundation/tests/liveness/cases/the-tables-rules.ts": "a8a1b14e5c7ad1488b4d4fc27f0c232a606f8165",
+    "foundation/tests/liveness/cases/who-may-call.ts": "50677390e6fca2bf0066d91fc53c2b467e5d1d30",
+    "foundation/tests/liveness/cases/who-reads-without-a-grant.ts": "2494a63929ca1f4116f8356ab9e42390fd7593bf",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "0ce3bbfc6ac5bf4994c3107c8b8b47bab76fe8f1",
+    "foundation/tests/package.json": "bd4e193ba789b2552c5d2cc6d620ace556ae951e",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "60523131dea7777d56032926b282ae71dcde2b8e",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "ff1cbae1a5ba02c80a0413651c190cc01ee6772c",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "10e4e1f73e16bd8a2c41cabe5e8d36e3c144d46c",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "93e3851618600db0288fee65109cd0d483517b5d",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "b95c220d451c2258fea89eb975ff5bbce7f191e9",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
+    "foundation/tests/separation/fixtures/old-system-chain.ts": "6541483c4ca891de3fa9ec8c4460b7e858ab731a",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "ed184b0694fd3f497bb174a3d8245ed2ace9ed8a",
+    "foundation/tests/separation/fixtures/text-measured.ts": "a85bb904234175532ccb15681727c0cbb21269db",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "46f1478f4fdf8089f7e012a43be9ac90a4ffde88",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "ee1b491b982de37c08dc61239b55861a4ada9440",
+    "foundation/tests/snapshot/fixtures/changes.ts": "5001802356d5b1558cbf713351100b8edc2b330e",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "f18353fcada3a6d85504743f704f51647fff41bf",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
+    "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
+    "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
+    "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "c7a745edbad9406b936b2b04220c2aa0846d0781",
+    "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
+    "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
+    "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
+    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
+    "pnpm-lock.yaml": "fda8eb167c85bc00d0c176c2ccd300383968a79c",
+    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+  },
+  "scripts": {
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.1 at first: exactly the rows engine, executor, intake — each a process, with the logins os_engine, os_executor, os_intake, and every observation column empty; each login a row names is a role that can log in, and comes in as itself",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.2 a process beats its own row: the executor's beat — in a transaction it opened before the first reading of the clock — leaves its row observed between the two readings and after its transaction's start, answers, no failure, readiness empty; the engine's and the intake's rows are as they stood: the executor cannot beat for the engine",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.2 then each of the three beats: its own row alone; a second beat of the engine moves its row's time forward, and no other row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.3 a beat ends a failure: the owner marks the intake's row failed with a text; the intake beats; the row says answers, holds no failure, and its time moved forward; the owner puts the row back as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.4 a temporary table liveness of the caller's, with search_path = pg_temp, is not what the door writes: for each of the three the real row moves and the temporary one does not — and the door's own update, said by the bare name, does write the temporary one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.4 the caller borrows no one: as each of the three, set role and set session authorization — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after each writes the caller's own row alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.4 the caller names nothing: os.liveness_beat('engine') is 42883 for each of the three, and no row moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.5 a login makes nothing in os: create table and create function are each 42501 for each of the four logins — the three hold USAGE on os and no CREATE, os_reader neither",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.liveness are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before → ROWS_KEPT rows=3 sequences=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "T1.9 the table's rules, as the owner: each of the six kinds is taken, unknown with a time and failed with a text are taken; a kind outside the six, a process without a login, another kind with one, a second row of one login, observed without its time and the reverse, observed outside its three words, failed without a text, a text without failed, a readiness outside its two words — each is refused by the constraint that says it, by name; nothing of the set-up stays",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "the real chain is four schema files and one function file: the set-up's chain up said CHAIN_GREEN applied=4 standing=4 functions=1 reference=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "what the cases set up, they took back: exactly the rows engine, executor, intake stand, each a process with its login, none failed and none with a readiness",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=4 functions=1 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.1 the table refuses what means nothing, as the owner: an empty id, an empty login on a process, an empty text on a failed row, an observation at infinity and one at -infinity — each is refused by the constraint that says it, by name; nothing of the set-up stays",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=4 functions=1 reference=0, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.2 a row that is no process stands untouched through every login's beat: the owner plants a lane — failed with a text, and full; each of the three beats its own row alone; the lane is as it was planted, to the transaction that wrote it; the owner removes it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.2 an operator = (text, name) of the caller's own in pg_temp that always answers true, with search_path = pg_temp, is not what the door compares by: each of the three may make it, named whole it answers true where the bare = answers false, and a beat after it writes the caller's own row alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.2 by the catalogue, no login holds a privilege on the table or on a column of it: for each of the four logins has_table_privilege is false for SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER and MAINTAIN, and has_any_column_privilege for SELECT, INSERT, UPDATE and REFERENCES — the same questions answer true, each one, for os_owner",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.2 the caller borrows no one by set_config either: as each of the three, set_config('role', …, false) and set_config('session_authorization', …, false) — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after them writes the caller's own row alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.2 the columns' own rules, as the owner: a kind left empty is refused (23502), a second row of one id is refused by liveness_pkey (23505), and two rows without a login are taken together; nothing of the set-up stays",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§10.2.3 who reads without a grant: the table grants nothing to anyone; of the roles that are no superusers and not os_owner, exactly pg_read_all_data, postgres, supabase_etl_admin and supabase_read_only_user may SELECT; exactly pg_write_all_data may INSERT, UPDATE or DELETE, and no role that can log in and is no superuser is a member of it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "§4 a beat leaves readiness alone: the owner says the engine's row full; the engine beats; the row is full still; the owner empties it again",
+      "count": 1
+    }
+  ]
+}
