@@ -37,6 +37,19 @@ export const inATemporarySchema = (namespace: string): string => `coalesce((
   select pg_catalog.starts_with(temp_n.nspname::pg_catalog.text, 'pg_temp_') or pg_catalog.starts_with(temp_n.nspname::pg_catalog.text, 'pg_toast_temp_')
     from pg_catalog.pg_namespace temp_n where temp_n.oid = ${namespace}), false)`;
 
+/**
+ * Piece 9b's SPEC §3, in the one place it is spelled: whether a chain role (`$2`) is tied to the relation `relation`
+ * (a `pg_class` oid) — `pg_shdepend` holds a row of one for it in this database, whatever the column and however it
+ * is tied, or it holds a policy whose roles hold one. Whether the relation stands in a covered schema or a temporary
+ * one is the reader's to ask beside it.
+ */
+export const tiedToAChainRole = (relation: string): string => `(exists (
+  select 1 from pg_catalog.pg_shdepend tied_s
+   where tied_s.refclassid = 'pg_catalog.pg_authid'::pg_catalog.regclass and tied_s.refobjid = any ($2::pg_catalog.oid[])
+     and tied_s.classid = 'pg_catalog.pg_class'::pg_catalog.regclass and tied_s.objid = ${relation}
+     and tied_s.dbid = (select tied_d.oid from pg_catalog.pg_database tied_d where tied_d.datname = pg_catalog.current_database()))
+  or exists (select 1 from pg_catalog.pg_policy tied_y where tied_y.polrelid = ${relation} and tied_y.polroles && $2::pg_catalog.oid[]))`;
+
 /** A role as §4.2 spells it: `quote_ident` of its name, role 0 `PUBLIC`. */
 export const role = (oid: string): string => `case when ${oid} = 0 then 'PUBLIC' else pg_catalog.quote_ident(pg_catalog.pg_get_userbyid(${oid})) end`;
 

@@ -2,7 +2,7 @@
 // `trigger-internal`, `rule`, `policy`, `policy-using`, `policy-check`. Each definition is the server's own deparse,
 // unchanged.
 import type { Client } from "pg";
-import { flag, inATemporarySchema, linesOf, orDash, role } from "./sql.ts";
+import { flag, inATemporarySchema, linesOf, orDash, role, tiedToAChainRole } from "./sql.ts";
 import type { Covered } from "./sql.ts";
 
 // `$1` is the covered schemas throughout: a part stands where its relation `c` stands.
@@ -55,13 +55,14 @@ select 'rule ' || w.ev_class::pg_catalog.regclass::pg_catalog.text || ' ' || pg_
   join pg_catalog.pg_class c on c.oid = w.ev_class
  where ${OF_A_COVERED_RELATION} and not (w.rulename = '_RETURN' and c.relkind in ('v', 'm'))`;
 
-// The policies read: each on a covered relation, and each anywhere that names a chain role (`$2`) — what a login is
-// let see or write outside `os` is a chain role's meaning too (SPEC §11.1 row 3); its `outside in-policy` line stays.
+// The policies read: each on a covered relation, and each on a relation a chain role (`$2`) is tied to, whoever the
+// policy names (piece 9b's SPEC §3) — who else is let through on a table the chain reaches is the chain's meaning
+// too; a policy that names a chain role ties its relation (SPEC §11.1 row 3), and its `outside in-policy` line stays.
 // None on a temporary relation (§11.1 row 6).
 const POLICIES_READ = `
   from pg_catalog.pg_policy y
   join pg_catalog.pg_class c on c.oid = y.polrelid
- where (${OF_A_COVERED_RELATION} or y.polroles && $2::pg_catalog.oid[]) and not ${inATemporarySchema("c.relnamespace")}`;
+ where (${OF_A_COVERED_RELATION} or ${tiedToAChainRole("c.oid")}) and not ${inATemporarySchema("c.relnamespace")}`;
 
 // Each policy, its roles sorted by their bytes; its predicates are lines of their own, below.
 const POLICIES = `
@@ -77,7 +78,7 @@ select '${kind} ' || y.polrelid::pg_catalog.regclass::pg_catalog.text || ' ' || 
        || ' ' || pg_catalog.pg_get_expr(y.${expression}, y.polrelid) as line
 ${POLICIES_READ} and y.${expression} is not null`;
 
-/** What the covered relations hold beside their columns, and the policies anywhere that name a chain role. */
+/** What the covered relations hold beside their columns, and every policy of a relation a chain role is tied to. */
 export async function relationPartLines(conn: Client, { schemas, roles }: Covered): Promise<string[]> {
   const lines: string[] = [];
   for (const sql of [CONSTRAINTS, INDEXES, TRIGGERS, SILENCED_INTERNAL_TRIGGERS, RULES]) lines.push(...(await linesOf(conn, sql, [schemas])));
