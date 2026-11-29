@@ -6,9 +6,11 @@
   "dependencies": {
     "@dxb-foundation/bench": "workspace:*",
     "@dxb-foundation/chain": "workspace:*",
+    "@dxb-foundation/clock": "workspace:*",
     "@dxb-foundation/lock": "workspace:*",
     "@supabase/supabase-js": "catalog:",
-    "pg": "catalog:"
+    "pg": "catalog:",
+    "pg-boss": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
