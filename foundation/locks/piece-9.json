@@ -1,0 +1,433 @@
+{
+  "format": 1,
+  "piece": "piece-9",
+  "dirs": [
+    "foundation/tests/broadcast"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "0372864db69a2d80bf7f20964cbd01b0a6295885",
+    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "464e170e1dfccb08b2860f954c1b6c5b933c83ac",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "e182237198d754a7687d9546ccd6e49445dcbdf3",
+    "foundation/lock/src/lockfile.ts": "20c1a49c6911fdd73fcb93a44bfe403cab32a0bd",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/broadcast/cases/bridge-final-state.ts": "de4235ec4632364d35d4c571110bd1334898f87c",
+    "foundation/tests/broadcast/cases/bridge-holds-nothing-of-its-own.ts": "5163c5101c9607fce69c552f0733daa3280b2615",
+    "foundation/tests/broadcast/cases/bridge-loud-where-the-platform-is-silent.ts": "c5db4331ad14bf9ecc574a0af829e51069179de6",
+    "foundation/tests/broadcast/cases/bridge-refusals.ts": "380fe8928c66305c0108cf8c5c0a65555e1e1515",
+    "foundation/tests/broadcast/cases/bridge-temporary-names.ts": "8ac40f50aaab7741cab2caa1d95bfecb1eec2c9c",
+    "foundation/tests/broadcast/cases/bridge-the-owner-cannot-write.ts": "6b4fd01e067ee6d2ad71b3bcc914fd67b88437ab",
+    "foundation/tests/broadcast/cases/bridge-the-policys-wall.ts": "51dd75446f8c2cd297d3a4a457b1ae63a2efb7b1",
+    "foundation/tests/broadcast/cases/bridge-the-row-lands.ts": "4a4904cbe45a7d84120589f33ac2e38c5d430fd6",
+    "foundation/tests/broadcast/cases/bridge-who-may-call.ts": "ea2040f41cc4fdf4a81f7f1ce5ec4a4f6a32709c",
+    "foundation/tests/broadcast/cases/delivery-is-not-a-send-that-returned.ts": "31f62233a2e8bfdbd7c453e3b4611d2aeab917cf",
+    "foundation/tests/broadcast/cases/delivery-not-on-a-public-channel.ts": "eb1eda6cbf699626827b02cfd557eaf32d1e7c4a",
+    "foundation/tests/broadcast/cases/delivery-os-and-dxb-apart.ts": "531c95b42e24cf2f83f5f410e7dd452ba5bd5cfa",
+    "foundation/tests/broadcast/cases/delivery-refused-to-an-anonymous-client.ts": "5644d0687f614628402989c153b26f44cc4908f3",
+    "foundation/tests/broadcast/cases/delivery-to-a-signed-in-client.ts": "e461537be10bf1373643390f85cc37e80c76faf4",
+    "foundation/tests/broadcast/cases/delivery-wake-and-ops-live.ts": "456f20faf9b4df2db171f572d60620e4c2661551",
+    "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts": "913ec81127c5298999608a039a3fc865cfd498a6",
+    "foundation/tests/broadcast/fixtures/delivery-listeners.ts": "5a1946475147d0862181c4515f190c0095f56836",
+    "foundation/tests/broadcast/fixtures/delivery-scene.ts": "0e3db64137ac530e74a8ee856ce47cac26647f22",
+    "foundation/tests/broadcast/fixtures/delivery-senders.ts": "c5bf689502d64ad890e8eeceb54e3d70e3f08982",
+    "foundation/tests/broadcast/fixtures/delivery-subscriber.ts": "da4acdb8f1c0eb4e8e6feb0e9a26e450b726e2dc",
+    "foundation/tests/broadcast/fixtures/delivery-watch.ts": "cf4275fe1b6368782f5483509ad49876c8b6f84f",
+    "foundation/tests/broadcast/fixtures/the-bridge.ts": "ff668f27372c4f23fa8f82db06343838d6353c66",
+    "foundation/tests/broadcast/fixtures/the-clients.ts": "fe787de2c9f0dc7b4f556ab81c516f08f9659f8b",
+    "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts": "38375f690de17358a5bdfcb08def2d2f50ee4c5a",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "9444c5a0366276b6fe0961ac1cab87c815219b18",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/package.json": "2db2a319b27b869aa231a53340709642686ca8ac",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "60523131dea7777d56032926b282ae71dcde2b8e",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "ff1cbae1a5ba02c80a0413651c190cc01ee6772c",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "51eb5e090199793c1fe4f18b9d624072601219fb",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "421a95b623029ea9dbc722cc1b367da57d03c92f",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "b95c220d451c2258fea89eb975ff5bbce7f191e9",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
+    "foundation/tests/separation/fixtures/old-system-chain.ts": "6541483c4ca891de3fa9ec8c4460b7e858ab731a",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "ed184b0694fd3f497bb174a3d8245ed2ace9ed8a",
+    "foundation/tests/separation/fixtures/text-measured.ts": "7e0f78b21810225462eb3f60e660c8511c2e3f53",
+    "foundation/tests/snapshot/fixtures/changes.ts": "5001802356d5b1558cbf713351100b8edc2b330e",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "c1fd37b00fa0000ec3b4cb270d5ed92892be39e4",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
+    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
+    "pnpm-lock.yaml": "5246aeabe1c422e5da38e8e8863f9af7e32eb464",
+    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+  },
+  "scripts": {
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with the payload's content whole; the send answered without error and wrote one row, and the arrival is asked apart from both",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s — and the anonymous client received nothing at all",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.3 a dxb: message reaches its subscriber and not the os: one: it arrives at the ready dxb: reader; the ready os: reader then receives a message of its own through the door, and holds nothing of the dxb: one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.3 an os: message reaches its subscriber and not the dxb: one: it arrives at the ready os: reader; the ready dxb: reader then receives a message of its own by realtime.send, and holds nothing the door sent — the message, and every mark of the os: reader's readiness",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.3 the old half by itself: a signed-in client on a private dxb: topic, once ready, receives what realtime.send wrote on it as the installer — by its mark, under its event, with the payload's content",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel receive nothing the bridge sends: both are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it; each public subscriber then receives a public message of its own, and holds nothing the door sent — the message, and every mark of the control's readiness",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.6 os_wake and dxb_ops_live do not meet: os_executor listens on os_wake and os_intake on dxb_ops_live, each on its own session; the old system's own trigger sends one — fired by one statement of the installer's, a row of public.decision_log — and os_engine sends the other with NOTIFY; each listener hears its own, then a closing notification of its own, and nothing else; the row and its receipt are taken back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "T2.6 with PUBLIC's EXECUTE on pg_notify() taken away by the superuser, as on the company: before, os_engine's pg_notify('os_wake') is heard; while it is taken away, NOTIFY os_wake from os_engine's session is still heard, its pg_notify() is refused (42501) and nothing of it is heard — a NOTIFY after it is; the superuser gives the EXECUTE back, and pg_notify() is heard again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "the bench says the instance's API address and keys; one test user is made in the instance's own auth; the trial door is made by the installer as os_owner, and stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "the times of this run: at least one readiness and one delivery were timed — a count of none would say nothing was looked for — and the slowest of each is annotated",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends through the bridge reaches the clients that may read it, and no other"
+      ],
+      "name": "what the cases opened, they closed, and the trial door goes: no client is open; the door stood until now, the installer removes it as os_owner, and no function of its name is left in os",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.1 nothing else in the database rests on os_broadcaster: it owns the bridge and nothing more, the policy os_broadcast_send is for it, and no ACL and no default ACL names it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.1 realtime.messages has exactly three policies: the old system's dxb_ceo_broadcast_read as its migration wrote it; os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — INSERT, to os_broadcaster, a private broadcast whose topic is like 'os:_%'",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.1 the role os_broadcaster: no superuser, no inherit, no createrole, no createdb, no login, no replication, no bypassrls, no password and no setting; exactly three membership rows name it — it is a member of anon, inheriting and with no set; the installer is its one member, with set and no inherit, and holds the admin option a role's maker is given",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.1 the schema os_broadcast is os_owner's, USAGE and CREATE held by its owner alone, and holds one thing: the function os_broadcast.send(topic text, event text, payload jsonb) — owned by os_broadcaster, a definer, its search_path empty, EXECUTE held by its owner and by os_owner and not by PUBLIC",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.2 os_broadcaster holds nothing of its own: every privilege it has on a table, a column, a sequence, a routine and a schema — computed over the whole catalogue for both roles — anon has too, EXECUTE on the bridge alone excepted; and of each kind there is something both hold",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.3 no login becomes os_broadcaster: for each of the four logins on its own session, set role and set session authorization to it are each 42501, and the session is still the login's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.3 nobody else may call the bridge: each of the four logins on its own session, and anon, authenticated and service_role each on the installer's session set to it, is 42501 at the schema; the installer as itself, which reaches every schema, is 42501 at the function; by the catalogue none of them, nor PUBLIC, holds EXECUTE on the bridge, and none but the installer USAGE on os_broadcast — os_owner holds both, os_broadcaster EXECUTE alone; no row was written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.3 the owner of os may call the bridge: as os_owner, os_broadcast.send lands one row — a private broadcast on its topic, the payload with the row's id",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.4 a caller's id is kept: a payload that carries an id of its own is written as given, and the row's id is another",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.4 the bridge's row is the platform's row: beside the row realtime.send wrote for the same topic, event and payload, only the id, the two times and the payload's id differ — and in each the payload's id is its row's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.4 through a door of os_owner called by os_engine on its own session the row lands, whole: one row on the topic given, the event given, private true, extension broadcast, no binary payload, and the payload given with the row's id added",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.5 the bridge refuses a message without its event: an empty event and no event — each 22023, and no row written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.5 the bridge refuses a payload that is not an object: an array, a scalar and no payload — each 22023, and no row written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.5 the bridge refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.5 the least the bridge takes: the topic os:x — os: and one character — with an empty object lands one row, its payload the row's id alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.6 behind the bridge the policy holds, as os_broadcaster itself: an insert of a dxb: topic, of os: with nothing after it, of private false, NULL and left out, and of another extension is each 42501 by row security; a private broadcast on os:x is taken; nothing of it stays",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.6 os_broadcaster inserts and no more: of a table that holds its own row it sees no row, its UPDATE changes none, its DELETE is 42501 at the table, and create table and create function in os_broadcast are each 42501 at the schema",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.7 os_owner cannot write realtime.messages nor call realtime.send: each is 42501 at the schema realtime; by the catalogue it holds no USAGE there and is a member of none of anon, authenticated and service_role; no row was written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.8 the bridge is loud where the platform is silent: while os_broadcast_send stands the door and realtime.send each write their row; with the policy dropped, in a transaction rolled back, the door fails with 42501 by row security, and realtime.send for the same row returns without error, says a warning and writes nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "T1.9 a table messages and a function send of the caller's own in its temporary schema, with pg_temp first on its search_path, change nothing of what is written: the door called by os_engine lands its row in realtime.messages and none in the temporary table — which a statement by the bare name, and the function called by its name, do write",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "the trial door is made as a door of os is made: os.trial_send(topic, event, payload) — owned by os_owner, a definer, its search_path empty, EXECUTE held by os_owner and os_engine and not by PUBLIC",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/the-bridge-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — the bridge and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function of a role of its own, and nothing else of ours writes there"
+      ],
+      "name": "the trial door is removed: os holds no function of its name",
+      "count": 1
+    }
+  ]
+}

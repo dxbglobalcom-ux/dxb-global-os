@@ -37,14 +37,14 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
-    "foundation/tests/outside/expected/fixture.outside.txt": "91beba11eac99e471a7855ad65ac3050c8eaa345",
-    "foundation/tests/outside/expected/further.outside.txt": "dfcb98908c92539d9b4a5b8dafa29d54732523fe",
-    "foundation/tests/outside/expected/real.outside.txt": "a72c6dbd3fa9db91df81a74537f032cc2bc0026e",
+    "foundation/tests/outside/expected/fixture.outside.txt": "776e84fa8266085c8851184b16e75caa90cec0e7",
+    "foundation/tests/outside/expected/further.outside.txt": "8a797fb61e8d43068c92d189cf294340b5c193cb",
+    "foundation/tests/outside/expected/real.outside.txt": "e31315024638ffcbef342e87ba8e2808557c0785",
     "foundation/tests/outside/fixtures/the-old-definer-functions.ts": "1929e9084ea06a8df7c6ef5b1bcb7dcf7385dbcd",
     "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
     "foundation/tests/outside/fixtures/the-outside.ts": "0b08032e47958b5b45147dda4dd1663d666fb351",
     "foundation/tests/outside/fixtures/the-shapes.ts": "891b22a211ed923a265ebf7344f2c97f8ac08136",
-    "foundation/tests/package.json": "bd4e193ba789b2552c5d2cc6d620ace556ae951e",
+    "foundation/tests/package.json": "2db2a319b27b869aa231a53340709642686ca8ac",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -55,27 +55,27 @@
     "foundation/tests/separation/cases/attempts-corrections.ts": "8339d65240cbbcac1007d6e6ec52e64671c66858",
     "foundation/tests/separation/cases/attempts-definer-functions.ts": "0e7695ededeea81db050d4ff93f61b59bfb46d8b",
     "foundation/tests/separation/cases/attempts-form-controls.ts": "739e7a0b041a0d8c0d8417d1aead81e45d2f0ea3",
-    "foundation/tests/separation/cases/attempts-other-direction.ts": "94d25aca44f276d859a20c03664b65eedab53455",
+    "foundation/tests/separation/cases/attempts-other-direction.ts": "3dca8f357f42a69a2701aa42d790a90b2130dd02",
     "foundation/tests/separation/cases/attempts-set-role.ts": "64fb1c7a4a15be95223d27fee110ef61de1e4cc6",
     "foundation/tests/separation/cases/attempts-sweep.ts": "3e923a652c71a8685e6dcfb93ef9f75a20cccebc",
     "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "c5d96932652f1324acd0783e0934c77d421c4a8c",
-    "foundation/tests/separation/cases/old-system-nobody-loses.ts": "1329874a691050b1f42652939926540ddbca327c",
+    "foundation/tests/separation/cases/old-system-nobody-loses.ts": "6711d17e6d915a01ec7d4d0736d9fa0b2a2498ac",
     "foundation/tests/separation/cases/old-system-still-works.ts": "492d5091d75c9e059b67b8fb643b304a37e0f7ec",
     "foundation/tests/separation/cases/text-born-closed.ts": "e1cc19b4c98168196473892e64207707dff8f35a",
     "foundation/tests/separation/cases/text-check-pure.ts": "fb420b0ca7254d989428151c3c8cab7616afca05",
-    "foundation/tests/separation/cases/text-clean.ts": "aa73732a123caeca8256899f83c1557431b25844",
+    "foundation/tests/separation/cases/text-clean.ts": "ab05e2deacae611e60aa105e2c3c505a79be7987",
     "foundation/tests/separation/cases/text-corrections-kinds.ts": "a82b8ae62b3157731e7595c675ab9b92d483836f",
     "foundation/tests/separation/cases/text-corrections-lines.ts": "94643523be8e93e6bb103a5533f1b3974544e639",
-    "foundation/tests/separation/cases/text-definer.ts": "d5aa16524e722c666fafd7c2895fa0ee861b73d4",
+    "foundation/tests/separation/cases/text-definer.ts": "d34f54a25d8d6d948c87d4309cdc42da2852e84e",
     "foundation/tests/separation/cases/text-real-public-outside.ts": "6c472c436cc363cd591cae8d0e4962abce400cce",
-    "foundation/tests/separation/cases/text-real.ts": "36f0e8c2eec4289d1c2b122a2696bd36b1539ffa",
+    "foundation/tests/separation/cases/text-real.ts": "414f4114b2694be89b84a9f7812a76df50d19f11",
     "foundation/tests/separation/cases/text-red-then-equal.ts": "44c722a8badcaa96b37356cdf2236c290af964e6",
     "foundation/tests/separation/cases/text-refusals.ts": "cb1bef7bdbb00aedfc26b8a7f7eb191bcbc179c5",
-    "foundation/tests/separation/expected/real.separation.txt": "9f6618228043c9d655b60525df71057715755953",
+    "foundation/tests/separation/expected/real.separation.txt": "5c1aaf356b5e071bfff1f376b10f42e8d4c6f459",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "60523131dea7777d56032926b282ae71dcde2b8e",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "ff1cbae1a5ba02c80a0413651c190cc01ee6772c",
-    "foundation/tests/separation/fixtures/attempts-classes.ts": "10e4e1f73e16bd8a2c41cabe5e8d36e3c144d46c",
-    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "93e3851618600db0288fee65109cd0d483517b5d",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "51eb5e090199793c1fe4f18b9d624072601219fb",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "421a95b623029ea9dbc722cc1b367da57d03c92f",
     "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
     "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
     "foundation/tests/separation/fixtures/attempts-outside.ts": "b95c220d451c2258fea89eb975ff5bbce7f191e9",
@@ -83,25 +83,25 @@
     "foundation/tests/separation/fixtures/old-system-chain.ts": "6541483c4ca891de3fa9ec8c4460b7e858ab731a",
     "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
     "foundation/tests/separation/fixtures/text-form.ts": "ed184b0694fd3f497bb174a3d8245ed2ace9ed8a",
-    "foundation/tests/separation/fixtures/text-measured.ts": "a85bb904234175532ccb15681727c0cbb21269db",
+    "foundation/tests/separation/fixtures/text-measured.ts": "7e0f78b21810225462eb3f60e660c8511c2e3f53",
     "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts": "c929df0c97541fe0e9130ddbe971e9f1b9c83a17",
     "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts": "a417fa435f45b59d441a200022f16988f55ac56c",
     "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "68ebb04ad73958c9b3ffb0fd925b88bfaf708785",
     "foundation/tests/separation/without-the-bench.test.ts": "951b57a8a357796dd38bcb8cae700d422fc2fc1f",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "46f1478f4fdf8089f7e012a43be9ac90a4ffde88",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "ee1b491b982de37c08dc61239b55861a4ada9440",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "609a5d1ce9e0eb6f770abe3fee87fbe957d34ade",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "a3ff2e0efff3d1f0b81b6a773a48889fdf4fced7",
     "foundation/tests/snapshot/fixtures/changes.ts": "5001802356d5b1558cbf713351100b8edc2b330e",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "f18353fcada3a6d85504743f704f51647fff41bf",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "c1fd37b00fa0000ec3b4cb270d5ed92892be39e4",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "5cf804cfe2e93ab0ede7a884d08fb819af01b649",
     "foundation/tests/upgrade/expected/a.rows.txt": "cac43e8a47e860ac5d585438f9378b97836bd9f4",
     "foundation/tests/upgrade/expected/b.rows.txt": "34ce10ee2c5dbebd881f2dd718b1ea29e5aae2dd",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "7936cdcb98ca20c2515cdcd6bbf96ec08925fe58",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "8c0a832f032d14bcbd5bfc1087c21b30fe6f4384",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
     "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "c7a745edbad9406b936b2b04220c2aa0846d0781",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "96a113868359f93902023ff1086f38506272ea67",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -109,7 +109,7 @@
     "foundation/tests/upgrade/real/rows.sql": "1e0979381060632597e10526f66f5f58f08a27c9",
     "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
     "foundation/tsconfig.json": "4eb3b5c0b63913b217384ba6edb5cf33b78c4f9e",
-    "pnpm-lock.yaml": "fda8eb167c85bc00d0c176c2ccd300383968a79c",
+    "pnpm-lock.yaml": "5246aeabe1c422e5da38e8e8863f9af7e32eb464",
     "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
   },
   "scripts": {
@@ -198,7 +198,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture and the ledger, a table in os and in os_chain, and each of the five roles",
+      "name": "C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture and the ledger and a call of the bridge os_broadcast.send, a table in os, in os_chain and in os_broadcast, and each of the five roles and os_broadcaster",
       "count": 1
     },
     {
@@ -206,7 +206,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.8 postgres reads both rows and the ledger without set role, may set role os_owner, and is refused set role os_engine (42501)",
+      "name": "C.8 postgres reads both rows and the ledger without set role, may set role os_owner and os_broadcaster — and as os_broadcaster, which is not the owner, is refused at the schema os (42501) the read it was allowed as itself — and is refused set role os_engine (42501)",
       "count": 1
     },
     {
@@ -398,7 +398,7 @@
       "suite": [
         "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
       ],
-      "name": "T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a function the old chain restricts, a cell false before the file and after it — and the comparison names that one cell as gained, and as lost when it is read the other way; taken back: the 22's losses alone again, the function's ACL as it was",
+      "name": "T2.5 the bridge's row can go red: EXECUTE on public.resolve_setting(text, uuid) granted to os_broadcaster by the installer — a cell anon does not hold — and the case names that one cell as os_broadcaster's alone, no cell of those who stood before changing; taken back: its row is anon's again, the function's ACL as it was",
       "count": 1
     },
     {
@@ -406,7 +406,15 @@
       "suite": [
         "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
       ],
-      "name": "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside",
+      "name": "T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a function the old chain restricts, a cell false before the file and after it — and the comparison names that one cell as gained, and as lost when it is read the other way — os_broadcaster, anon's member, losing it beside anon; taken back: the 22's losses alone again, the function's ACL as it was",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
+      ],
+      "name": "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; one role came, os_broadcaster, and no routine; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed among those who stood before are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; os_broadcaster's row is anon's row, cell for cell, the 22 in it — it gained what anon holds and nothing else; PUBLIC and the chain's five hold no definer routine outside",
       "count": 1
     },
     {
@@ -742,7 +750,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 97 SECURITY DEFINER routines of the database — the real chain's door among them (piece 8) — none is named by one of the real text's 230 grant function lines — each of which names a routine this reading spells the same way",
+      "name": "C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 98 SECURITY DEFINER routines of the database — the real chain's door among them (piece 8), and its bridge (piece 9) — none is named by one of the real text's 230 grant function lines — each of which names a routine this reading spells the same way",
       "count": 1
     },
     {
@@ -790,7 +798,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "chain up (the real chain, no --root) → CHAIN_GREEN applied=4 standing=4",
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN applied=5 standing=5",
       "count": 1
     },
     {
@@ -1414,7 +1422,7 @@
       "suite": [
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
-      "name": "the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 373 lines it was",
+      "name": "the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 379 lines it is since the chain's fifth file (piece 9)",
       "count": 1
     },
     {
@@ -1462,7 +1470,7 @@
       "suite": [
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
-      "name": "§3 fact 1: 36 role lines, 29 member lines — and every role a member, power, becomes, owner or grant line names has its role line",
+      "name": "§3 fact 1: 37 role lines, 32 member lines — and every role a member, power, becomes, owner or grant line names has its role line",
       "count": 1
     },
     {

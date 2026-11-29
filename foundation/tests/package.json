@@ -7,6 +7,7 @@
     "@dxb-foundation/bench": "workspace:*",
     "@dxb-foundation/chain": "workspace:*",
     "@dxb-foundation/lock": "workspace:*",
+    "@supabase/supabase-js": "catalog:",
     "pg": "catalog:"
   },
   "devDependencies": {

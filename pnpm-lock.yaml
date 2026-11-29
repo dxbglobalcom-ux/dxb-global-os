@@ -216,6 +216,9 @@ importers:
       '@dxb-foundation/lock':
         specifier: workspace:*
         version: link:../lock
+      '@supabase/supabase-js':
+        specifier: 'catalog:'
+        version: 2.110.0
       pg:
         specifier: 'catalog:'
         version: 8.22.0

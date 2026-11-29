@@ -122,10 +122,10 @@ export function theRealTextCases(): void {
       expect(linesOfKind(realText(), "publishes")).toEqual([]);
     });
 
-    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 373 lines it was", () => {
+    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 379 lines it is since the chain's fifth file (piece 9)", () => {
       expect(offencesOf(`${FIRST_LINE}\ndefiner function public.fn_risk_rank(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
       expect(linesOfKind(realText(), "definer")).toEqual([]);
-      expect(realText().split("\n").length - 1).toBe(373);
+      expect(realText().split("\n").length - 1).toBe(379);
     });
 
     it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {
@@ -157,7 +157,7 @@ export function theRealTextCases(): void {
 
     it("every role and member line of expected/real.snapshot.txt is a line of the real text", () => {
       const theirs = snapshot.filter((line) => line.startsWith("role ") || line.startsWith("member "));
-      expect(theirs.length).toBe(11);
+      expect(theirs.length).toBe(15);
       expect(theirs.filter((line) => !real().includes(line))).toEqual([]);
     });
 

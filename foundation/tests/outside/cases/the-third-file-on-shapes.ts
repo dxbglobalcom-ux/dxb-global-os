@@ -4,7 +4,7 @@ import { columnOf, filesLedgered, ledgerToTheInstant, valueOf } from "../../chai
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
 import { expectChainSaid } from "../../snapshot/fixtures/changes.ts";
-import { THE_REAL_CHAINS_DOOR } from "../../snapshot/fixtures/the-chains.ts";
+import { THE_BRIDGE_IDENTIFIED, THE_REAL_CHAINS_DOOR } from "../../snapshot/fixtures/the-chains.ts";
 import { sortedByBytes } from "../../snapshot/fixtures/the-check.ts";
 import {
   THE_22, THIRD_FILE,
@@ -134,15 +134,17 @@ export function oneNameTwicePlanted(step: Step, run: TheShapesRun): void {
 }
 
 export function theShapesClosed(step: Step, run: TheShapesRun): void {
-  step("C1 chain up (the real chain) → CHAIN_GREEN, its third and fourth files applied and its door made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28 and the door, new in os, and no other, each of the 28 keeping its oid", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=2 standing=4 functions=1 reference=0", 0);
+  step("C1 chain up (the real chain) → CHAIN_GREEN, its third, fourth and fifth files applied and its door made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28, the door, new in os, and the bridge, new in os_broadcast, and no other, each of the 28 keeping its oid", 4 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=3 standing=5 functions=1 reference=0", 0);
     const closed = await everyRoutine();
     for (const [routine, state] of Object.entries(PLANTED_AFTER_THE_FILE)) expect(saidOf(closed.get(routine)), routine).toEqual(state);
     for (const routine of THE_22) expect(saidOf(closed.get(routine)), routine).toEqual(ONE_OF_THE_22_CLOSED);
     expect(CHANGED_BY_THE_FILE.length).toBe(28);
     // The real chain's door (piece 8) is made by its functions pass, not by the third file: it stood in no reading before.
     expect(run.planted.has(THE_REAL_CHAINS_DOOR)).toBe(false);
-    expect(differing(run.planted, closed)).toEqual(sortedByBytes([...CHANGED_BY_THE_FILE, THE_REAL_CHAINS_DOOR]));
+    // The bridge (piece 9) is made by the fifth file, in a schema of os_owner's that did not stand before it either.
+    expect(run.planted.has(THE_BRIDGE_IDENTIFIED)).toBe(false);
+    expect(differing(run.planted, closed)).toEqual(sortedByBytes([...CHANGED_BY_THE_FILE, THE_REAL_CHAINS_DOOR, THE_BRIDGE_IDENTIFIED]));
     // Each of the 28 is the routine it was: closed where it stood, not dropped and made again.
     expect(CHANGED_BY_THE_FILE.filter((routine) => closed.get(routine)?.oid !== run.planted.get(routine)?.oid)).toEqual([]);
   });

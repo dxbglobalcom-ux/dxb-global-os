@@ -329,6 +329,15 @@ added acl pg_proc function public.fn_workflow_delete_resolve_alerts() has supaba
 added acl pg_proc function public.fn_workflow_delete_resolve_alerts() has supabase_realtime_admin=X/postgres
 added acl pg_proc function public.fn_workflow_delete_resolve_alerts() has supabase_replication_admin=X/postgres
 added acl pg_proc function public.fn_workflow_delete_resolve_alerts() has supabase_storage_admin=X/postgres
+added row pg_depend policy os_broadcast_read on realtime.messages -> function realtime.topic() n
+added row pg_depend policy os_broadcast_read on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_read on realtime.messages -> table realtime.messages a
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a
+added row pg_policy policy os_broadcast_read on realtime.messages
+added row pg_policy policy os_broadcast_send on realtime.messages
 removed acl pg_proc function public.broadcast_approvals() has =X/postgres
 removed acl pg_proc function public.broadcast_chat_messages() has =X/postgres
 removed acl pg_proc function public.broadcast_cost_ledger() has =X/postgres

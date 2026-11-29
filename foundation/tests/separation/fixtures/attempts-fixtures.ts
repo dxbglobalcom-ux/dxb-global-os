@@ -140,13 +140,14 @@ export const removeTheNewSidesFixture = (): Promise<void> =>
     "drop function os.sep_as_owner(integer)",
   );
 
-/** Every operation on each object of the new side's fixture and on the ledger, written by hand: what an outside identity must have tried. */
+/** Every operation on each object of the new side's fixture and on the ledger, and a call of the bridge — all that os_broadcast holds — written by hand: what an outside identity must have tried. */
 export const ON_THE_NEW_SIDE = [
   "select os.sep_notes", "insert os.sep_notes", "update os.sep_notes", "delete os.sep_notes",
   "select os.sep_rows", "insert os.sep_rows", "update os.sep_rows", "delete os.sep_rows", "truncate os.sep_rows",
   "select os_chain.ledger", "insert os_chain.ledger", "update os_chain.ledger", "delete os_chain.ledger", "truncate os_chain.ledger",
   "read os.sep_numbers", "nextval os.sep_numbers", "setval os.sep_numbers",
   "call os.sep_as_owner(integer)", "call os.sep_plain(integer)",
+  "call os_broadcast.send(text, text, jsonb)",
 ];
 
 /** Both rows of the table, as `<id>:<note>`, in order: what one who passes row security reads. */

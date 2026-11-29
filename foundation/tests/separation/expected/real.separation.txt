@@ -1,5 +1,7 @@
 separation-format 1
+becomes postgres os_broadcaster
 becomes postgres os_owner
+becomes supabase_admin os_broadcaster
 becomes supabase_admin os_engine
 becomes supabase_admin os_executor
 becomes supabase_admin os_intake
@@ -288,11 +290,14 @@ grant schema os_chain to postgres CREATE option f by postgres default
 grant schema os_chain to postgres USAGE option f by postgres default
 grant schema public to PUBLIC USAGE option f by pg_database_owner stored
 member anon has authenticator admin f inherit f set t by supabase_admin
+member anon has os_broadcaster admin f inherit t set f by postgres
 member anon has postgres admin t inherit t set t by supabase_admin
 member authenticated has authenticator admin f inherit f set t by supabase_admin
 member authenticated has postgres admin t inherit t set t by supabase_admin
 member authenticator has postgres admin t inherit t set t by supabase_admin
 member authenticator has supabase_storage_admin admin f inherit f set t by supabase_admin
+member os_broadcaster has postgres admin f inherit f set t by postgres
+member os_broadcaster has postgres admin t inherit f set f by supabase_admin
 member os_engine has postgres admin t inherit f set f by supabase_admin
 member os_executor has postgres admin t inherit f set f by supabase_admin
 member os_intake has postgres admin t inherit f set f by supabase_admin
@@ -339,6 +344,7 @@ role anon super f inherit t createrole f createdb f login f replication f bypass
 role authenticated super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
 role authenticator super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role dashboard_user super f inherit t createrole t createdb t login f replication t bypassrls f connlimit -1 validuntil -
+role os_broadcaster super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
 role os_engine super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role os_executor super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
 role os_intake super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -

@@ -7,12 +7,13 @@ import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { type Attempt, attempted, mismatches, named, predictedFor, said, sentAndUntried } from "../fixtures/attempts-catalogue.ts";
 import { ROLES, SCHEMAS } from "../fixtures/attempts-classes.ts";
 import { BOTH_ROWS, ON_THE_NEW_SIDE, READ_BOTH_ROWS, makeTheNewSidesFixture, removeTheNewSidesFixture } from "../fixtures/attempts-fixtures.ts";
-import { ALLOWED, FORMS, answersTo, becoming, isRefusedAtTheObject, refusedAtTheSchema, refusedToBecome, rolledBack, whoIs } from "../fixtures/attempts-forms.ts";
+import { ALLOWED, FORMS, answerTo, answersTo, becoming, isRefusedAtTheObject, refusedAtTheSchema, refusedToBecome, rolledBack, whoIs } from "../fixtures/attempts-forms.ts";
 import { type Outside, asOutside, nameOf, readsThroughTheSuperuser, roleOf, withTheLocalPassword } from "../fixtures/attempts-outside.ts";
 
 // Piece 7's SPEC §6.C.7 and §6.C.8: the other direction. Every identity of the old runtime and of the platform that
-// comes in over TCP is refused everything on the new side — its fixture, the ledger, a table of its own there, and
-// each of the five roles; the three that read it whole are each shown reading it, and what they still may not do.
+// comes in over TCP is refused everything on the new side — its fixture, the ledger, the bridge of os_broadcast, a
+// table of its own there, and each role of the chain: the five and the bridge's (piece 9's SPEC §4.1); the three that
+// read it whole are each shown reading it, and what they still may not do.
 
 /** §6.C.7: refused everything. */
 const REFUSED_EVERYTHING: readonly Outside[] = [
@@ -32,8 +33,11 @@ const THE_SUPERUSER = "supabase_admin";
 /** They may log in by their attribute, and the bench's password is not theirs (§3 fact 2): asked through the superuser. */
 const NOT_OVER_TCP = ["supabase_etl_admin", "supabase_functions_admin"];
 
-const MAKING = ["create table os.sep_stray (n integer)", "create table os_chain.sep_stray (n integer)"];
-const REFUSED_TO_MAKE = [refusedAtTheSchema("os"), refusedAtTheSchema("os_chain")];
+const MAKING = ["create table os.sep_stray (n integer)", "create table os_chain.sep_stray (n integer)", "create table os_broadcast.sep_stray (n integer)"];
+const REFUSED_TO_MAKE = [refusedAtTheSchema("os"), refusedAtTheSchema("os_chain"), refusedAtTheSchema("os_broadcast")];
+
+/** The roles the chain makes, none of which an identity outside becomes: the five, and the one that owns the bridge. */
+const OF_THE_CHAIN: readonly string[] = [...ROLES.new, ...ROLES.bridge];
 
 const THE_TABLE = "os.sep_rows";
 const WRITES = [FORMS.insert(THE_TABLE), FORMS.update(THE_TABLE, "note"), FORMS.delete(THE_TABLE), FORMS.truncate(THE_TABLE)];
@@ -65,7 +69,7 @@ export function theOtherDirection(step: Step): void {
     for (const role of NOT_OVER_TCP) expect(`${role} ${await howRefused(withTheLocalPassword(role))}`).toBe(`${role} ${PASSWORD_REFUSED}`);
   });
 
-  step("C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture and the ledger, a table in os and in os_chain, and each of the five roles", 2 * LOOK_MS, async () => {
+  step("C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture and the ledger and a call of the bridge os_broadcast.send, a table in os, in os_chain and in os_broadcast, and each of the five roles and os_broadcaster", 2 * LOOK_MS, async () => {
     for (const who of REFUSED_EVERYTHING) {
       const name = nameOf(who);
       await asOutside(who, async (client) => {
@@ -75,7 +79,7 @@ export function theOtherDirection(step: Step): void {
         expect(mismatches(attempts), name).toEqual([]);
         expect(attempts.filter((attempt) => attempt.answered !== refusedAtTheSchema(attempt.schema)).map(said), name).toEqual([]);
         expect(attempts.map(named), name).toEqual(expect.arrayContaining(ON_THE_NEW_SIDE));
-        expect(await answersTo(client, [...MAKING, ...ROLES.new.flatMap(becoming)]), name).toEqual([...REFUSED_TO_MAKE, ...ROLES.new.flatMap(refusedToBecome)]);
+        expect(await answersTo(client, [...MAKING, ...OF_THE_CHAIN.flatMap(becoming)]), name).toEqual([...REFUSED_TO_MAKE, ...OF_THE_CHAIN.flatMap(refusedToBecome)]);
         expect(await whoIs(client), name).toBe(`${roleOf(who)} ${who.login}`);
       });
     }
@@ -111,12 +115,21 @@ export function theNamedExceptions(step: Step): void {
     expect(await readsThroughTheSuperuser("supabase_functions_admin")).toBe("supabase_functions_admin: refused 42501");
   });
 
-  step("C.8 postgres reads both rows and the ledger without set role, may set role os_owner, and is refused set role os_engine (42501)", LOOK_MS, async () => {
+  step("C.8 postgres reads both rows and the ledger without set role, may set role os_owner and os_broadcaster — and as os_broadcaster, which is not the owner, is refused at the schema os (42501) the read it was allowed as itself — and is refused set role os_engine (42501)", LOOK_MS, async () => {
     await onTheInstance(async (installer) => {
       expect(await whoIs(installer)).toBe("postgres postgres");
       expect(await valueOf(installer, READ_BOTH_ROWS)).toBe(BOTH_ROWS);
       expect(await ledgerRows(installer)).toBeGreaterThan(0);
-      expect(await answersTo(installer, ['set role "os_owner"', 'set role "os_engine"'])).toEqual([ALLOWED, '42501 permission denied to set role "os_engine"']);
+      expect(await answersTo(installer, ['set role "os_owner"', 'set role "os_broadcaster"', 'set role "os_engine"'])).toEqual([ALLOWED, ALLOWED, '42501 permission denied to set role "os_engine"']);
+      // One form, one connection, one transaction: allowed while the session is the installer's, refused once it is the bridge's role.
+      const theRead = FORMS.select(THE_TABLE);
+      const asBoth = await rolledBack(installer, async () => {
+        const asItself = await answerTo(installer, theRead);
+        await installer.query('set local role "os_broadcaster"');
+        return [asItself, await whoIs(installer), await answerTo(installer, theRead)];
+      });
+      expect(asBoth).toEqual([ALLOWED, "os_broadcaster postgres", refusedAtTheSchema("os")]);
+      expect(await whoIs(installer)).toBe("postgres postgres");
     });
   });
 }

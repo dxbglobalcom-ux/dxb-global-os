@@ -100,9 +100,12 @@ export const NET_FUNCTIONS = [
   "net.worker_restart()",
 ] as const;
 
-/** §3 fact 1, counted in `m1.out`: the roles of the cluster and the rows of `pg_auth_members`. */
-export const ROLES = 36;
-export const MEMBERSHIPS = 29;
+/**
+ * §3 fact 1, counted in `m1.out`: the roles of the cluster and the rows of `pg_auth_members` — 36 and 29 — and the
+ * chain's fifth file's (piece 9): its role os_broadcaster, and its three rows, a member of anon and the installer's two.
+ */
+export const ROLES = 37;
+export const MEMBERSHIPS = 32;
 
 /** The roles `m1.out` shows with the attribute REPLICATION (its column `repl`): the one superuser, and four more. */
 export const THE_SUPERUSER = "supabase_admin";
