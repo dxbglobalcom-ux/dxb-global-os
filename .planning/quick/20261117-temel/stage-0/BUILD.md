@@ -583,6 +583,16 @@ the first round as its note lists; the second — test hands on Fable 5.2 at hig
 191k; on Opus 5.5 at high 284k, 255k, 160k; Sol 212k, to its end; Fable's audit in its box; three `verify --all`
 and three whole runs of the seven directories before a lock; the account's week 35 % → 41 %.*
 
+**9b — every policy of a tied table, in the snapshot.** *Done 2026-11-29* (`piece-9b/SPEC.md`; session 6d1e5070).
+A relation outside the covered schemas is tied when `pg_shdepend` holds a row of a chain role for it or one of its
+columns, or a policy of it names one; every policy of a tied relation is read whoever it names, and each tied table
+has one `outside-rowsecurity` line. The real text is 170 lines: `os_broadcast_read` and the old
+`dxb_ceo_broadcast_read` are in it. One blind audit (Sol, high): three test gaps and a shape closed, each new case
+shown red against its wrong implementation. **Left open, named in SPEC §4:** what a predicate's names resolve to (a
+tied table's column types, the body of `realtime.topic()`) and the grants to platform roles on a tied table are not
+lines of the snapshot — piece 6c's inventory sees a build change them, and what a hand may change between two builds
+on the company is stage 5's to weigh. The tests stand in piece 6's directories; no lock of its own.
+
 **10 — the clock, measured.** pg-boss's own objects are installed in `os_clock` with set-up authority, as a ledgered
 step that records the library's version; the engine's login runs it with migration off. *Shown:* the least rights the
 login needs; a scheduled routine fires and finishes; the old clock and the new one each consume only their own work.
