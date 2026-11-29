@@ -1,0 +1,9 @@
+== + grant usage on schema os_clock to os_engine
+GRANT
+ERROR start(): 42501 permission denied for table version
+STOPPED at start()
+== + grant select on os_clock.version to os_engine
+GRANT
+ERROR event: 42501 permission denied for table version
+ERROR start(): 42501 permission denied for function create_queue
+STOPPED at start()

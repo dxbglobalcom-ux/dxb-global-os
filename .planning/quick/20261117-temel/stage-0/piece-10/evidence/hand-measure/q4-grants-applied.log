@@ -1,0 +1,17 @@
+GRANT-STEP: grant usage on schema os_clock to os_engine
+GRANT-STEP: grant select on os_clock.version to os_engine
+GRANT-STEP: grant execute on function os_clock.create_queue(text, jsonb) to os_engine
+GRANT-STEP: grant insert on os_clock.queue to os_engine
+GRANT-STEP: grant select on os_clock.queue to os_engine
+GRANT-STEP: grant update on os_clock.version to os_engine
+GRANT-STEP: grant insert on os_clock.job_common to os_engine
+GRANT-STEP: grant select on os_clock.job_common to os_engine
+GRANT-STEP: grant update on os_clock.job_common to os_engine
+GRANT-STEP: grant select on os_clock.schedule to os_engine
+GRANT-STEP: grant update on os_clock.queue to os_engine
+GRANT-STEP: grant delete on os_clock.job_common to os_engine
+GRANT-STEP: grant select on os_clock.job to os_engine
+GRANT-STEP: grant insert on os_clock.job to os_engine
+GRANT-STEP: grant update on os_clock.job to os_engine
+GRANT-STEP: grant select on os_clock.job_dependency to os_engine
+GRANT-STEP: grant delete on os_clock.job_dependency to os_engine

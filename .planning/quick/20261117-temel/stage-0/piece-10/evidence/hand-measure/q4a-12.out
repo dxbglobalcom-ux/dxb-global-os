@@ -1,0 +1,8 @@
+ok start()
+ok createQueue(p10.tick)
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ERROR event: 42501 permission denied for table job_common
+ok send(p10.tick)
+ERROR supervise() pass: 42501 permission denied for table queue
+STOPPED at supervise() pass

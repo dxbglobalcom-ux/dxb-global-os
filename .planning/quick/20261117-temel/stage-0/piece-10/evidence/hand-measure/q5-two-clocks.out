@@ -1,0 +1,12 @@
+both started
+waited s 66
+LISTEN sessions:
+   {"application_name":"p10-new","usename":"os_engine","query":"LISTEN \"pgboss_6292e07aa1e35504c17f0f0a\""}
+   {"application_name":"p10-old","usename":"postgres","query":"LISTEN \"pgboss_454650302e472074f72063fd\""}
+connections: [{"application_name":"p10-new","usename":"os_engine","count":3},{"application_name":"p10-old","usename":"postgres","count":5}]
+worker on pgboss received: ["old-sent-1795976254215","old-cron-1795976254215"]
+worker on os_clock received: ["new-sent-1795976254215","new-cron-1795976254215"]
+pgboss worker got any new-*: false | os_clock worker got any old-*: false
+rows in pgboss.job for p10.same: [{"mark":"old-sent-1795976254215","state":"completed"},{"mark":"old-cron-1795976254215","state":"completed"}]
+rows in os_clock.job for p10.same: [{"mark":"new-sent-1795976254215","state":"completed"},{"mark":"new-cron-1795976254215","state":"completed"}]
+channel and advisory-lock keys: {"ch_pgboss":"pgboss_454650302e472074f72063fd","ch_os_clock":"pgboss_6292e07aa1e35504c17f0f0a","lock_pgboss":"-6933726825547352964","lock_os_clock":"5469382256880306518","lock_pgboss_cq":"-4562718475563713975","lock_os_clock_cq":"7706210702102731106"}

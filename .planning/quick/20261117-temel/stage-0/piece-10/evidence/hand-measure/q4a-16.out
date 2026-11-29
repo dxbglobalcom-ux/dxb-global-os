@@ -1,0 +1,9 @@
+ok start()
+ok createQueue(p10.tick)
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ok send(p10.tick)
+ERROR supervise() pass: 42501 permission denied for table queue
+STOPPED at supervise() pass
+worker took 87395c4e-98c7-4fe6-9ded-92f081e40a91 {"mark":"p10-a-fast-1795975920634-sent"} t+0s
+ERROR event: ERR_ASSERTION Database connection is not opened (Queue: p10.tick, Worker: d566eb00-eaeb-48de-b41b-c6543f9c45bf)

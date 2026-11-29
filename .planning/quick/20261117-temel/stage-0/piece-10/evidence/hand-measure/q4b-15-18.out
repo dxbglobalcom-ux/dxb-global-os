@@ -1,0 +1,19 @@
+== + grant insert on os_clock.job to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job
+ERROR event: 42501 permission denied for table job_dependency
+ERROR supervise() pass: 42501 permission denied for table job_dependency
+STOPPED at supervise() pass
+== + grant update on os_clock.job to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job_dependency
+ERROR supervise() pass: 42501 permission denied for table job_dependency
+STOPPED at supervise() pass
+== + grant select on os_clock.job_dependency to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job_dependency
+ERROR supervise() pass: 42501 permission denied for table job_dependency
+STOPPED at supervise() pass
+== + grant delete on os_clock.job_dependency to os_engine
+GRANT
+errors seen: 0

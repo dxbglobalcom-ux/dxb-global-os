@@ -1,0 +1,10 @@
+bytes: exact 17163 exact-minus-BEGIN/COMMIT 17138 createSchema:false 17127 createSchema:false-minus-BEGIN/COMMIT 17102
+createSchema:false differs from exact only by the CREATE SCHEMA line: true
+A  exact text, chain form, schema made first by postgres AUTHORIZATION os_owner, then set local role os_owner => REFUSED: 0A000 EXECUTE of transaction commands is not implemented
+A2 exact text as one plain query, as postgres, no role change (the library's own way) => APPLIED; schema owner postgres
+   (dropped again)
+B  text minus BEGIN/COMMIT, chain form, schema by postgres AUTHORIZATION os_owner, set local role os_owner => REFUSED: 42501 permission denied for database postgres
+B2 text minus BEGIN/COMMIT, chain form, NO schema made first, set local role os_owner => REFUSED: 42501 permission denied for database postgres
+C  createSchema:false minus BEGIN/COMMIT, chain form, schema by postgres AUTHORIZATION os_owner, set local role os_owner => APPLIED (rolled back)
+D  text minus BEGIN/COMMIT, chain form, as postgres without role change (owner would be postgres) => APPLIED (rolled back)
+FINAL: form C committed

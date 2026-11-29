@@ -1,0 +1,83 @@
+== schema USAGE/CREATE on os_clock
+       r       | usage | create 
+---------------+-------+--------
+ public        | f     | f
+ anon          | f     | f
+ authenticated | f     | f
+ service_role  | f     | f
+ os_engine     | t     | f
+ os_executor   | f     | f
+ os_intake     | f     | f
+ os_reader     | f     | f
+(8 rows)
+
+== table rights by role (any of select/insert/update/delete/truncate/references/trigger) — listed only where true
+     r     |    relname     |             privs             
+-----------+----------------+-------------------------------
+ os_engine | job            | {SELECT,INSERT,UPDATE}
+ os_engine | job_common     | {SELECT,INSERT,UPDATE,DELETE}
+ os_engine | job_dependency | {SELECT,DELETE}
+ os_engine | queue          | {SELECT,INSERT,UPDATE}
+ os_engine | schedule       | {SELECT}
+ os_engine | version        | {SELECT,UPDATE}
+(6 rows)
+
+== EXECUTE on os_clock functions by role (true only)
+     r     |   proname    | prosecdef 
+-----------+--------------+-----------
+ os_engine | create_queue | f
+(1 row)
+
+== USAGE on the type job_state by role
+       r       | has_type_privilege 
+---------------+--------------------
+ public        | f
+ anon          | f
+ authenticated | f
+ service_role  | f
+ os_engine     | f
+(5 rows)
+
+== raw ACLs (schema, relations with an ACL, functions, type)
+   k    |          n          |                         acl                          
+--------+---------------------+------------------------------------------------------
+ func   | create_queue        | {os_owner=X/os_owner,os_engine=X/os_owner}
+ func   | delete_queue        | {os_owner=X/os_owner}
+ func   | job_table_format    | {os_owner=X/os_owner}
+ func   | job_table_run       | {os_owner=X/os_owner}
+ func   | job_table_run_async | {os_owner=X/os_owner}
+ rel    | job                 | {os_owner=arwdDxtm/os_owner,os_engine=arw/os_owner}
+ rel    | job_common          | {os_owner=arwdDxtm/os_owner,os_engine=arwd/os_owner}
+ rel    | job_dependency      | {os_owner=arwdDxtm/os_owner,os_engine=rd/os_owner}
+ rel    | queue               | {os_owner=arwdDxtm/os_owner,os_engine=arw/os_owner}
+ rel    | schedule            | {os_owner=arwdDxtm/os_owner,os_engine=r/os_owner}
+ rel    | version             | {os_owner=arwdDxtm/os_owner,os_engine=rw/os_owner}
+ schema | os_clock            | {os_owner=UC/os_owner,os_engine=U/os_owner}
+ type   | job_state           | {os_owner=U/os_owner}
+(13 rows)
+
+== SECURITY DEFINER functions in os_clock
+ secdef 
+--------
+      0
+(1 row)
+
+== default privileges that could apply to objects created by os_owner or postgres in os_clock
+   role   | ns | defaclobjtype |       defaclacl       
+----------+----+---------------+-----------------------
+ os_owner | -  | T             | {os_owner=U/os_owner}
+ os_owner | -  | f             | {os_owner=X/os_owner}
+ postgres | -  | f             | {postgres=X/postgres}
+(3 rows)
+
+== event triggers that might grant on create (Supabase)
+          evtname          |    evtevent     |         evtfoid         | evtenabled 
+---------------------------+-----------------+-------------------------+------------
+ issue_graphql_placeholder | sql_drop        | set_graphql_placeholder | O
+ issue_pg_cron_access      | ddl_command_end | grant_pg_cron_access    | O
+ issue_pg_graphql_access   | ddl_command_end | grant_pg_graphql_access | O
+ issue_pg_net_access       | ddl_command_end | grant_pg_net_access     | O
+ pgrst_ddl_watch           | ddl_command_end | pgrst_ddl_watch         | O
+ pgrst_drop_watch          | sql_drop        | pgrst_drop_watch        | O
+(6 rows)
+

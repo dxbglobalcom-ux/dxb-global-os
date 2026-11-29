@@ -1,0 +1,40 @@
+connected as {"current_user":"os_engine","session_user":"os_engine"}
+REFUSED   create table os_clock.p10_x (id int) => 42501 permission denied for schema os_clock
+REFUSED   alter table os_clock.queue add column p10_z int => 42501 must be owner of table queue
+REFUSED   drop table os_clock.warning => 42501 must be owner of table warning
+REFUSED   create index p10_i on os_clock.job_common (id) => 42501 must be owner of table job_common
+REFUSED   truncate os_clock.job_common => 42501 permission denied for table job_common
+ALLOWED   lock table os_clock.queue in access exclusive mode 
+REFUSED   create function os_clock.p10_f() returns int language sql as $$select 1$$ => 42501 permission denied for schema os_clock
+REFUSED   create table os_clock.p10_part partition of os_clock.job for values in ('p10.part') => 42501 permission denied for schema os_clock
+REFUSED   create table os_clock.queue_stats_20991231 partition of os_clock.queue_stats for values from ('2099-12-31 00:00:00+00') to ('2100-01-01 00:00:00+00') => 42501 permission denied for schema os_clock
+REFUSED   alter function os_clock.create_queue(text, jsonb) security definer => 42501 must be owner of function os_clock.create_queue
+REFUSED   comment on table os_clock.queue is $$p10$$ => 42501 must be owner of table queue
+ALLOWED   grant select on os_clock.queue to anon 
+REFUSED   select os_clock.create_queue('p10.partitioned', '{"policy":"standard","partition":true}'::jsonb) => 42501 permission denied for schema os_clock
+REFUSED   select os_clock.delete_queue('p10.tick') => 42501 permission denied for function delete_queue
+REFUSED   select os_clock.job_table_run('select 1') => 42501 permission denied for function job_table_run
+REFUSED   select count(*) from os_clock.warning => 42501 permission denied for table warning
+REFUSED   select count(*) from os_clock.bam => 42501 permission denied for table bam
+REFUSED   select count(*) from os_clock.subscription => 42501 permission denied for table subscription
+REFUSED   insert into os_clock.queue_stats (name) values ($$p10$$) => 42501 permission denied for table queue_stats
+REFUSED   delete from os_clock.queue where false => 42501 permission denied for table queue
+REFUSED   delete from os_clock.version where false => 42501 permission denied for table version
+REFUSED   delete from os_clock.schedule where false => 42501 permission denied for table schedule
+REFUSED   set role os_owner => 42501 permission denied to set role "os_owner"
+REFUSED   select count(*) from pgboss.version => 42501 permission denied for schema pgboss
+REFUSED   select count(*) from pgboss.job => 42501 permission denied for schema pgboss
+REFUSED   insert into pgboss.job (name) values ('p10.same') => 42501 permission denied for schema pgboss
+REFUSED   update pgboss.version set cron_on = now() => 42501 permission denied for schema pgboss
+REFUSED   select pgboss.create_queue('p10.x', '{}'::jsonb) => 42501 permission denied for schema pgboss
+REFUSED   create table pgboss.p10_x (id int) => 42501 permission denied for schema pgboss
+REFUSED   create schema p10_new => 42501 permission denied for database postgres
+REFUSED   create table public.p10_x (id int) => 42501 permission denied for schema public
+ALLOWED   create temp table p10_t (id int) 
+privilege functions: {"pgboss_usage":false,"os_clock_create":false,"os_create":false,"db_create":false}
+LIB REFUSED createQueue partition:true => 42501 permission denied for schema os_clock
+LIB OK      deleteQueue(p10.tick) — the library swallows errors here
+LIB REFUSED deleteAllJobs() — TRUNCATE => 42501 permission denied for table job
+migrate:true start() as os_engine on an installed v36 schema: OK (nothing to migrate)
+start() on schema pgboss REFUSED => 42501 permission denied for schema pgboss
+start() migrate:false on absent schema =>  pg-boss is not installed

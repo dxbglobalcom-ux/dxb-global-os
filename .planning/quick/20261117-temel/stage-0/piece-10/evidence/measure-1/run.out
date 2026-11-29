@@ -1,0 +1,32 @@
+== fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=52.0
+== chain up: CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+snapshot lines=655
+outside lines=374
+separation lines=380
+== chain up again: CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+objects not owned by os_owner in os_clock: 0
+relations by kind: i=19 I=3 p=2 r=8
+functions: 5 definer=0
+partitions of queue_stats: 0
+partitions of job: os_clock.job_common
+version: 36
+schema acl: {os_owner=UC/os_owner,os_engine=U/os_owner} owner=os_owner
+engine rights: 0
+
+ledger: 0 (ledger) ledger 2179aece4924
+ledger: 1 0001-roles.sql schema 6e4099fff778
+ledger: 2 0002-os.sql schema 5b814cb9fd1e
+ledger: 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a
+ledger: 4 0004-liveness.sql schema 25d7cecd04fc
+ledger: 5 0005-broadcast.sql schema 52546add9cc1
+ledger: 6 0006-clock.sql schema 6b3fc8d39a27
+ledger: 7 0007-clock-engine.sql schema 5836c103aa9b
+== the installer places a queue and a schedule row; os_engine runs the clock, migration off
+schedule row mark p10-b-installer-1795976982656
+queues: [{"name":"__pgboss__send-it","policy":"standard","partition":false,"table_name":"job_common"},{"name":"p10.tick","policy":"standard","partition":false,"table_name":"job_common"}]
+schedule: [{"name":"p10.tick","key":"","cron":"* * * * *","timezone":"UTC","data":{"mark":"p10-b-installer-1795976982656"}}]
+ERROR start(): 28P01 password authentication failed for user "os_engine"
+STOPPED at start()
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT
+MEASURE_END

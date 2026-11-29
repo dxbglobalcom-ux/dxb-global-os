@@ -1,0 +1,8 @@
+ok start()
+ok createQueue(p10.tick)
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ok send(p10.tick)
+worker took 007b56fb-93c1-49fb-934b-c6e9e37220da {"mark":"p10-a-fast-1795975903818"} t+0s
+ERROR supervise() pass: 42501 permission denied for table job_common
+STOPPED at supervise() pass

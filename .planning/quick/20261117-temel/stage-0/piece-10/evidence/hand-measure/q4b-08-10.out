@@ -1,0 +1,20 @@
+== + grant insert on os_clock.job_common to os_engine
+GRANT
+ERROR send(p10.tick): 42501 permission denied for table job_common
+STOPPED at send(p10.tick)
+ERROR event: 42501 permission denied for table job_common
+== + grant select on os_clock.job_common to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job_common
+ERROR event: 42501 permission denied for table queue
+ERROR event: 42501 permission denied for table schedule
+ERROR supervise() pass: 42501 permission denied for table queue
+STOPPED at supervise() pass
+== + grant update on os_clock.job_common to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job
+ERROR event: 42501 permission denied for table job_common (Queue: p10.tick, Worker: be514daa-a1df-4fa1-8d44-3bbe06ba0faf)
+ERROR event: 42501 permission denied for table queue
+ERROR event: 42501 permission denied for table schedule
+ERROR supervise() pass: 42501 permission denied for table queue
+STOPPED at supervise() pass

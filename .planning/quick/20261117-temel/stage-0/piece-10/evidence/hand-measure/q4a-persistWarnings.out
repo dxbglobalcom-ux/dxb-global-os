@@ -1,0 +1,4 @@
+      1 ERROR event: 42501 permission denied for table warning
+      1 ERROR supervise() pass: 42501 permission denied for table warning
+      1 STOPPED at supervise() pass
+     12 WARNING Warning: slow query. Your queues and/or database server should be reviewed

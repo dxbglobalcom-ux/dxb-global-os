@@ -1,0 +1,9 @@
+[1] without: usage on schema os_clock  =>  ERROR start(): 42501 permission denied for schema os_clock STOPPED at start() 
+[2] without: select on table os_clock.version  =>  ERROR start(): 42501 permission denied for table version STOPPED at start() 
+[3] without: update on table os_clock.version  =>  ERROR event: 42501 permission denied for table version 
+[4] without: select on table os_clock.queue  =>  ERROR start(): 42501 permission denied for table queue STOPPED at start() 
+[5] without: insert on table os_clock.queue  =>  ERROR start(): 42501 permission denied for table queue STOPPED at start() 
+[6] without: update on table os_clock.queue  =>  ERROR event: 42501 permission denied for table queue ERROR supervise() pass: 42501 permission denied for table queue STOPPED at supervise() pass 
+[7] without: execute on function os_clock.create_queue(text, jsonb)  =>  ERROR start(): 42501 permission denied for function create_queue STOPPED at start() 
+[8] without: select on table os_clock.schedule  =>  ERROR schedule(p10.tick, * * * * *): 42501 permission denied for table schedule STOPPED at schedule(p10.tick, * * * * *) ERROR event: 42501 permission denied for table schedule 
+[9] without: insert on table os_clock.schedule  =>  ERROR schedule(p10.tick, * * * * *): 42501 permission denied for table schedule STOPPED at schedule(p10.tick, * * * * *) 

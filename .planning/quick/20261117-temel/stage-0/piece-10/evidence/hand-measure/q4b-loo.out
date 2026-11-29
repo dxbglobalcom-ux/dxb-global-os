@@ -1,0 +1,17 @@
+[1] without: usage on schema os_clock  =>  ERROR start(): 42501 permission denied for schema os_clock STOPPED at start() 
+[2] without: select on table os_clock.version  =>  ERROR start(): 42501 permission denied for table version STOPPED at start() 
+[3] without: update on table os_clock.version  =>  ERROR event: 42501 permission denied for table version 
+[4] without: select on table os_clock.queue  =>  ERROR start(): 42501 permission denied for table queue STOPPED at start() 
+[5] without: insert on table os_clock.queue  =>  ERROR start(): 42501 permission denied for table queue STOPPED at start() 
+[6] without: update on table os_clock.queue  =>  ERROR event: 42501 permission denied for table queue ERROR supervise() pass: 42501 permission denied for table queue STOPPED at supervise() pass 
+[7] without: execute on function os_clock.create_queue(text, jsonb)  =>  ERROR start(): 42501 permission denied for function create_queue STOPPED at start() 
+[8] without: select on table os_clock.job_common  =>  ERROR send(p10.tick): 42501 permission denied for table job_common STOPPED at send(p10.tick) 
+[9] without: insert on table os_clock.job_common  =>  ERROR send(p10.tick): 42501 permission denied for table job_common STOPPED at send(p10.tick) 
+[10] without: update on table os_clock.job_common  =>  ERROR event: 42501 permission denied for table job_common 
+[11] without: delete on table os_clock.job_common  =>  ERROR event: 42501 permission denied for table job_common (Queue: p10.tick, Worker: 5dc9def9-542f-430d-83af-91fc4268fb17) ERROR event: 42501 permission denied for table job_common ERROR supervise() pass: 42501 permission denied for table job_common 
+[12] without: select on table os_clock.job  =>  ERROR event: 42501 permission denied for table job 
+[13] without: insert on table os_clock.job  =>  ERROR event: 42501 permission denied for table job ERROR event: 42501 permission denied for table job (Queue: p10.tick, Worker: 35d05251-b0f0-4b91-a67c-ceac306a3b60) ERROR supervise() pass: 42501 permission denied for table job 
+[14] without: update on table os_clock.job  =>  ERROR event: 42501 permission denied for table job 
+[15] without: select on table os_clock.job_dependency  =>  ERROR event: 42501 permission denied for table job_dependency ERROR supervise() pass: 42501 permission denied for table job_dependency STOPPED at supervise() pass 
+[16] without: delete on table os_clock.job_dependency  =>  ERROR event: 42501 permission denied for table job_dependency ERROR supervise() pass: 42501 permission denied for table job_dependency STOPPED at supervise() pass 
+[17] without: select on table os_clock.schedule  =>  ERROR event: 42501 permission denied for table schedule 

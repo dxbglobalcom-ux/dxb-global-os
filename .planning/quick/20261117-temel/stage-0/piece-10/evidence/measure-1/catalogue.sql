@@ -1,0 +1,10 @@
+select 'objects not owned by os_owner in os_clock: ' || count(*) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='os_clock' and pg_get_userbyid(c.relowner) <> 'os_owner';
+select 'relations by kind: ' || string_agg(k || '=' || n, ' ' order by k) from (select c.relkind::text k, count(*) n from pg_class c join pg_namespace ns on ns.oid=c.relnamespace where ns.nspname='os_clock' group by 1) s;
+select 'functions: ' || count(*) || ' definer=' || count(*) filter (where prosecdef) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='os_clock';
+select 'partitions of queue_stats: ' || count(*) from pg_inherits where inhparent='os_clock.queue_stats'::regclass;
+select 'partitions of job: ' || string_agg(inhrelid::regclass::text, ',') from pg_inherits where inhparent='os_clock.job'::regclass;
+select 'version: ' || version from os_clock.version;
+select 'schema acl: ' || coalesce(nspacl::text,'<null>') || ' owner=' || pg_get_userbyid(nspowner) from pg_namespace where nspname='os_clock';
+select 'engine rights: ' || count(*) from (select 1 from information_schema.role_table_grants where grantee='os_engine' and table_schema='os_clock' union all select 1 from information_schema.role_routine_grants where grantee='os_engine' and routine_schema='os_clock') s;
+select 'grantees in os_clock: ' || string_agg(distinct grantee, ',') from (select grantee from information_schema.role_table_grants where table_schema='os_clock' union select grantee from information_schema.role_routine_grants where routine_schema='os_clock') s;
+select 'ledger: ' || position || ' ' || file || ' ' || kind || ' ' || left(hash,12) from os_chain.ledger order by position;

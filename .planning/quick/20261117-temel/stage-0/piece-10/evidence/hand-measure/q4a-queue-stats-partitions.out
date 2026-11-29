@@ -1,0 +1,10 @@
+GRANT
+== with INSERT on queue_stats, both partitions standing
+ERROR getQueueStats: 42501 permission denied for table queue_stats
+STOPPED at getQueueStats
+== tomorrow's partition dropped by the owner (as if the day had turned)
+ERROR event: 42501 permission denied for schema os_clock
+ERROR supervise() pass: 42501 permission denied for schema os_clock
+STOPPED at supervise() pass
+== restored by the owner, INSERT revoked
+queue_stats_20261129 queue_stats_20261130

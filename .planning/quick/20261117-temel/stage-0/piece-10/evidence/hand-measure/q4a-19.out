@@ -1,0 +1,8 @@
+ok start()
+ok createQueue(p10.tick)
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ok send(p10.tick)
+worker took 007dd626-d26e-42c6-8dba-01af94435c6f {"mark":"p10-a-fast-1795975931230-sent"} t+0s
+ERROR supervise() pass: 42501 permission denied for table job_dependency
+STOPPED at supervise() pass

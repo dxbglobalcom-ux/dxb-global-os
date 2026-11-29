@@ -1,0 +1,32 @@
+ok start()
+ok work(p10.tick)
+ok send(p10.tick)
+ok send(p10.tick) to be failed
+worker took bbdbc3b6-cbb6-4d3a-b12d-1b26b9d1e701 {"mark":"p10-b-real-1795976552277-sent"} t+1s
+worker throws for 0a67a831-2049-407a-a8cc-8a83e5e973e0
+ok supervise() pass
+ok getQueueStats
+worker took 6950a530-35e1-4463-ab19-4f421af010a3 {"mark":"p10-b-installer-1795976409143"} t+35s
+connections of the instance (os_engine, p10-engine): 5
+ok stop()
+jobs of this run in os_clock:
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-b-real-1795976552277-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"failed","mark":"p10-b-real-1795976552277-fail","sendit_for":null,"done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+older rows: 44
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+queues: [{"name":"__pgboss__send-it","monitored":true,"maintained":true},{"name":"p10.tick","monitored":true,"maintained":true}]
+cron mark of this run p10-b-real-1795976552277 received by the worker: false
+elapsed s 35
+errors seen: 0
+             mark              |   state   |          created_on           |         completed_on          
+-------------------------------+-----------+-------------------------------+-------------------------------
+ p10-b-installer-1795976409143 | completed | 2026-11-29 18:20:46.158311+00 | 2026-11-29 18:20:47.158691+00
+ p10-b-installer-1795976409143 | completed | 2026-11-29 18:21:04.027368+00 | 2026-11-29 18:21:06.02551+00
+ p10-b-installer-1795976409143 | completed | 2026-11-29 18:22:07.479974+00 | 2026-11-29 18:22:08.477381+00
+ p10-b-installer-1795976409143 | completed | 2026-11-29 18:23:07.300687+00 | 2026-11-29 18:23:07.313775+00
+(4 rows)
+

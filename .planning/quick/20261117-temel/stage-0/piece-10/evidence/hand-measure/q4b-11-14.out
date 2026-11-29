@@ -1,0 +1,26 @@
+== + grant select on os_clock.schedule to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job
+ERROR event: 42501 permission denied for table queue
+ERROR event: 42501 permission denied for table job_common (Queue: p10.tick, Worker: 88ae3f99-4468-412b-a7de-2e74b79397da)
+ERROR supervise() pass: 42501 permission denied for table queue
+STOPPED at supervise() pass
+== + grant update on os_clock.queue to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job
+ERROR event: 42501 permission denied for table job_common
+ERROR event: 42501 permission denied for table job_common (Queue: p10.tick, Worker: 24e91ad4-52df-4fd9-97e2-0aaa6345fa8a)
+ERROR supervise() pass: 42501 permission denied for table job_common
+STOPPED at supervise() pass
+== + grant delete on os_clock.job_common to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job
+ERROR event: 42501 permission denied for table job (Queue: p10.tick, Worker: ae6bd925-0ec9-490c-a663-f7494aa42ed0)
+ERROR supervise() pass: 42501 permission denied for table job
+STOPPED at supervise() pass
+== + grant select on os_clock.job to os_engine
+GRANT
+ERROR event: 42501 permission denied for table job
+ERROR event: 42501 permission denied for table job (Queue: p10.tick, Worker: 4ec6b582-f01c-44bf-a7e6-03744ef748ff)
+ERROR supervise() pass: 42501 permission denied for table job
+STOPPED at supervise() pass

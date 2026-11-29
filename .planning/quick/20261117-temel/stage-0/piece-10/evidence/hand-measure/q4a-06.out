@@ -1,0 +1,5 @@
+ok start()
+ERROR event: 42501 permission denied for table version
+ok createQueue(p10.tick)
+ERROR schedule(p10.tick, * * * * *): 42501 permission denied for table schedule
+STOPPED at schedule(p10.tick, * * * * *)

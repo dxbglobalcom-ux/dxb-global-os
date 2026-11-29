@@ -1,0 +1,30 @@
+ok start()
+ok createQueue(p10.tick)
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ok send(p10.tick)
+worker took d16c99f0-1fb5-41b5-a982-0b5ff59df18f {"mark":"p10-a-fast-1795975935745-sent"} t+0s
+ok supervise() pass
+ok getQueueStats
+worker took 05d48e5b-ba4e-4f91-884a-70cff9f1da1a {"mark":"p10-a-fast-1795975941854-sent"} t+1s
+worker took 1a1b8615-bddf-49ca-81d7-7e99f2898c26 {"mark":"p10-a-fast-1795975951056-sent"} t+2s
+worker took 49df2872-8e4f-4a08-aa63-66be5deca2fb {"mark":"p10-a-fast-1795975955569-sent"} t+3s
+connections of the instance (os_engine, p10-engine): 3
+ok stop()
+jobs in os_clock:
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975899167-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"active","mark":"p10-a-fast-1795975889696","sendit_for":null,"done":false}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975903818-sent","sendit_for":null,"done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"p10.tick","state":"active","mark":"p10-a-fast-1795975920634-sent","sendit_for":null,"done":false}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975903818","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975926654-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975931230-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975935745-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975941854-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975951056-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-fast-1795975955569-sent","sendit_for":null,"done":true}
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+queues: [{"name":"__pgboss__send-it","monitored":true,"maintained":true},{"name":"p10.tick","monitored":true,"maintained":true}]
+errors seen: 0

@@ -1,0 +1,13 @@
+== version 35 (older): row now [{"version":35}]
+version 35 (older) migrate:false => REFUSED:  pg-boss database requires migrations
+version 35 (older) migrate:true => REFUSED: 42501 must be owner of table bam
+   row after the tries [{"version":35}]
+== version 37 (newer): row now [{"version":37}]
+version 37 (newer) migrate:false => REFUSED:  pg-boss database requires migrations
+version 37 (newer) migrate:true => STARTED
+   row after the tries [{"version":37}]
+== no version row: row now []
+no version row migrate:false => REFUSED:  pg-boss database requires migrations
+no version row migrate:true => STARTED
+   row after the tries []
+restored [{"version":36}]

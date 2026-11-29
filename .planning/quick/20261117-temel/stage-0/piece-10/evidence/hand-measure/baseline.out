@@ -1,0 +1,115 @@
+== schemas
+       nspname       |       owner       |                                                                                                            nspacl                                                                                                            
+---------------------+-------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ _realtime           | postgres          | 
+ auth                | supabase_admin    | {supabase_admin=UC/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_auth_admin=UC/supabase_admin,dashboard_user=UC/supabase_admin,postgres=U/supabase_admin}
+ dxb_internal        | postgres          | {postgres=UC/postgres}
+ extensions          | postgres          | {postgres=UC/postgres,anon=U/postgres,authenticated=U/postgres,service_role=U/postgres,dashboard_user=UC/postgres}
+ graphql             | supabase_admin    | {supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}
+ graphql_public      | supabase_admin    | {supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}
+ information_schema  | supabase_admin    | {supabase_admin=UC/supabase_admin,=U/supabase_admin}
+ net                 | supabase_admin    | {supabase_admin=UC/supabase_admin,=U/supabase_admin,supabase_functions_admin=U/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}
+ os                  | os_owner          | {os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner}
+ os_chain            | postgres          | 
+ pg_catalog          | supabase_admin    | {supabase_admin=UC/supabase_admin,=U/supabase_admin}
+ pgboss              | postgres          | 
+ pgbouncer           | pgbouncer         | 
+ public              | pg_database_owner | {pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner}
+ realtime            | supabase_admin    | {supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_realtime_admin=UC/supabase_admin}
+ storage             | supabase_admin    | {supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_storage_admin=U*C*/supabase_admin,dashboard_user=UC/supabase_admin}
+ supabase_functions  | supabase_admin    | {supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_functions_admin=UC/supabase_admin}
+ supabase_migrations | postgres          | 
+ vault               | supabase_admin    | {supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,service_role=U/supabase_admin}
+(19 rows)
+
+== pgboss version if present
+ pgboss_version_table 
+----------------------
+ pgboss.version
+(1 row)
+
+== roles of interest
+    rolname     | rolsuper | rolcreaterole | rolbypassrls | rolcanlogin | rolinherit 
+----------------+----------+---------------+--------------+-------------+------------
+ anon           | f        | f             | f            | f           | t
+ authenticated  | f        | f             | f            | f           | t
+ os_engine      | f        | f             | f            | t           | f
+ os_executor    | f        | f             | f            | t           | f
+ os_intake      | f        | f             | f            | t           | f
+ os_owner       | f        | f             | f            | f           | f
+ os_reader      | f        | f             | f            | t           | f
+ postgres       | f        | t             | t            | t           | t
+ service_role   | f        | f             | t            | f           | t
+ supabase_admin | t        | t             | t            | t           | t
+(10 rows)
+
+== memberships of os_engine / postgres in os_owner
+   role   |  member  | set_option | inherit_option | admin_option 
+----------+----------+------------+----------------+--------------
+ os_owner | postgres | f          | f              | t
+ os_owner | postgres | t          | f              | f
+(2 rows)
+
+== database privileges
+ datname  |                                                              datacl                                                              
+----------+----------------------------------------------------------------------------------------------------------------------------------
+ postgres | {=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}
+(1 row)
+
+ owner_create_db | engine_create_db | engine_temp | postgres_create_db 
+-----------------+------------------+-------------+--------------------
+ f               | f                | t           | t
+(1 row)
+
+== public schema
+ engine_create_public | engine_usage_public 
+----------------------+---------------------
+ f                    | t
+(1 row)
+
+== default acls
+        role         |         ns         | defaclobjtype |                                                                 defaclacl                                                                  
+---------------------+--------------------+---------------+--------------------------------------------------------------------------------------------------------------------------------------------
+ os_owner            | -                  | T             | {os_owner=U/os_owner}
+ os_owner            | -                  | f             | {os_owner=X/os_owner}
+ postgres            | -                  | f             | {postgres=X/postgres}
+ postgres            | public             | S             | {postgres=rwU/postgres,anon=w/postgres,authenticated=w/postgres,service_role=w/postgres}
+ postgres            | public             | f             | {postgres=X/postgres}
+ postgres            | public             | r             | {postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}
+ postgres            | storage            | S             | {postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}
+ postgres            | storage            | f             | {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}
+ postgres            | storage            | r             | {postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}
+ supabase_admin      | public             | S             | {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}
+ supabase_admin      | public             | f             | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+ supabase_admin      | public             | r             | {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}
+ supabase_admin      | extensions         | S             | {postgres=r*w*U*/supabase_admin}
+ supabase_admin      | extensions         | f             | {postgres=X*/supabase_admin}
+ supabase_admin      | extensions         | r             | {postgres=a*r*w*d*D*x*t*m*/supabase_admin}
+ supabase_admin      | realtime           | S             | {postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}
+ supabase_admin      | realtime           | f             | {postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+ supabase_admin      | realtime           | r             | {postgres=arwdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}
+ supabase_admin      | graphql_public     | S             | {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}
+ supabase_admin      | graphql_public     | f             | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+ supabase_admin      | graphql_public     | r             | {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}
+ supabase_admin      | graphql            | S             | {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}
+ supabase_admin      | graphql            | f             | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+ supabase_admin      | graphql            | r             | {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}
+ supabase_admin      | supabase_functions | S             | {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}
+ supabase_admin      | supabase_functions | f             | {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+ supabase_admin      | supabase_functions | r             | {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}
+ supabase_auth_admin | auth               | S             | {postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}
+ supabase_auth_admin | auth               | f             | {postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}
+ supabase_auth_admin | auth               | r             | {postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}
+(30 rows)
+
+== server
+                                   version                                    
+------------------------------------------------------------------------------
+ PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit
+(1 row)
+
+ server_version 
+----------------
+ 17.6
+(1 row)
+

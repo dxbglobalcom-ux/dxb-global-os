@@ -1,0 +1,20 @@
+== + grant execute on function os_clock.create_queue(text, jsonb) to os_engine
+GRANT
+ERROR event: 42501 permission denied for table version
+ERROR start(): 42501 permission denied for table queue
+STOPPED at start()
+== + grant insert on os_clock.queue to os_engine
+GRANT
+ERROR event: 42501 permission denied for table version
+ERROR start(): 42501 permission denied for table queue
+STOPPED at start()
+== + grant select on os_clock.queue to os_engine
+GRANT
+ERROR event: 42501 permission denied for table version
+ERROR send(p10.tick): 42501 permission denied for table job_common
+STOPPED at send(p10.tick)
+== + grant update on os_clock.version to os_engine
+GRANT
+ERROR send(p10.tick): 42501 permission denied for table job_common
+STOPPED at send(p10.tick)
+ERROR event: 42501 permission denied for table job_common

@@ -1,0 +1,3 @@
+NOTICE/WARNING from server: WARNING no privileges were granted for "queue"
+{"anon_select":false,"acl":"{os_owner=arwdDxtm/os_owner,os_engine=arw/os_owner}"}
+lock held by os_engine: [{"mode":"AccessExclusiveLock","granted":true}]

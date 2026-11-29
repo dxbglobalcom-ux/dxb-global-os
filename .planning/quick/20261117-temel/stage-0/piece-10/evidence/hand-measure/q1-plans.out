@@ -1,0 +1,30 @@
+exports: getConstructionPlans,getMigrationPlans,getRollbackPlans
+construction bytes 17163 sha256 87d6f5e77295d190d737dd69a8878ec9e53184d35b8eee0cb7316b074f784a89
+second call identical: true 87d6f5e77295d190d737dd69a8878ec9e53184d35b8eee0cb7316b074f784a89
+migration 35->36 bytes 450
+rollback 36->35 bytes 370
+{
+ "BEGIN;": 1,
+ "SET LOCAL lock_timeout": 1,
+ "SET LOCAL idle_in_transaction_session_timeout": 1,
+ "SELECT pg_advisory_xact_lock": 1,
+ "CREATE SCHEMA": 1,
+ "CREATE TYPE": 1,
+ "CREATE TABLE": 12,
+ "CREATE FUNCTION": 5,
+ "INSERT INTO": 4,
+ "ALTER TABLE … ADD PRIMARY KEY": 3,
+ "SELECT os_clock.job_table_run": 13,
+ "ALTER TABLE … ADD CONSTRAINT": 7,
+ "CREATE UNIQUE INDEX": 12,
+ "CREATE INDEX": 8,
+ "ALTER TABLE … ATTACH PARTITION": 2,
+ "DO $$": 1,
+ "EXECUTE format": 6,
+ "CREATE INDEX IF NOT EXISTS": 1,
+ "COMMIT;": 1
+}
+mentions schema creation: true
+mentions EXTENSION: false  SECURITY DEFINER: false  GRANT/REVOKE: false  OWNER: false
+version insert: INSERT INTO os_clock.version(version) VALUES ('36');
+default schema text differs only by name: false

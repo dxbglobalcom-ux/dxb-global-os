@@ -1,0 +1,7 @@
+ok start()
+ok createQueue(p10.tick)
+ERROR event: 42501 permission denied for table job_common
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ERROR send(p10.tick): 42501 permission denied for table job_common
+STOPPED at send(p10.tick)

@@ -1,0 +1,19 @@
+       name        |   state   | count 
+-------------------+-----------+-------
+ __pgboss__send-it | completed |     1
+ p10.same          | completed |     2
+(2 rows)
+
+         name          |    cron    
+-----------------------+------------
+ hr.performance_daily  | 30 2 * * *
+ hr.probation_check    | 0 6 * * *
+ hr.stale_persona_scan | 0 5 * * *
+ hr.training_queue     | 0 7 * * *
+ p10.same              | * * * * *
+ revenue.brief         | 40 5 * * *
+ revenue.rollup        | 55 5 * * *
+ revenue.scan          | 10 5 * * *
+ revenue.score         | 25 5 * * *
+(9 rows)
+

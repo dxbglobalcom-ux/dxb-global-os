@@ -1,0 +1,31 @@
+== fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=52.4
+== chain up: CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+== logins set: exit 0
+== the installer places a queue and a schedule row; os_engine runs the clock, migration off
+schedule row mark p10-b-installer-1795977056442
+queues: [{"name":"__pgboss__send-it","policy":"standard","partition":false,"table_name":"job_common"},{"name":"p10.tick","policy":"standard","partition":false,"table_name":"job_common"}]
+schedule: [{"name":"p10.tick","key":"","cron":"* * * * *","timezone":"UTC","data":{"mark":"p10-b-installer-1795977056442"}}]
+ok start()
+ok work(p10.tick)
+ok send(p10.tick)
+ok send(p10.tick) to be failed
+worker took c58f27c1-65d1-445e-b64c-82baf5213798 {"mark":"p10-b-real-1795977056525-sent"} t+1s
+worker throws for 8f862565-0b32-4a4b-8013-408009cb00aa
+ok supervise() pass
+ok getQueueStats
+worker took 8d25f6a4-d6f0-42b8-8ac9-cdaac64fb4dd {"mark":"p10-b-installer-1795977056442"} t+6s
+connections of the instance (os_engine, p10-engine): 5
+ok stop()
+jobs of this run in os_clock:
+   {"name":"p10.tick","state":"completed","mark":"p10-b-real-1795977056525-sent","sendit_for":null,"done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"p10.tick","state":"failed","mark":"p10-b-real-1795977056525-fail","sendit_for":null,"done":true}
+older rows: 1
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+queues: [{"name":"__pgboss__send-it","monitored":true,"maintained":true},{"name":"p10.tick","monitored":true,"maintained":true}]
+cron mark of this run p10-b-real-1795977056525 received by the worker: false
+elapsed s 8
+errors seen: 0
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT
+MEASURE_END

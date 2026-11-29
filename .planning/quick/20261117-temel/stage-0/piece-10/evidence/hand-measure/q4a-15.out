@@ -1,0 +1,9 @@
+ok start()
+ok createQueue(p10.tick)
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ERROR event: 42501 permission denied for table job_dependency
+worker took effe3b6e-c7a7-4130-b4f2-2c09af763a13 {"mark":"p10-a-fast-1795975903818-sent"} t+0s
+ok send(p10.tick)
+ERROR supervise() pass: 42501 permission denied for table queue
+STOPPED at supervise() pass

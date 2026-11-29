@@ -1,0 +1,3 @@
+ERROR event: 42501 permission denied for table version
+ERROR start(): 42501 permission denied for function create_queue
+STOPPED at start()

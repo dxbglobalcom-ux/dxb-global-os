@@ -1,0 +1,5 @@
+installer runs: SET LOCAL lock_timeout = 30000; SET LOCAL idle_in_transaction_session_timeout = 30000; SELECT pg_advisory_xact_lock( ('x' || encode(sha224((current_database() || '.pgboss.os_clockcreate-queue')::bytea), 'hex'))::bit(64)::bigint ); SELECT os_clock.create_queue('__pgboss__send-it', '{"policy":"standard"}'::jsonb);
+installer runs: SET LOCAL lock_timeout = 30000; SET LOCAL idle_in_transaction_session_timeout = 30000; SELECT pg_advisory_xact_lock( ('x' || encode(sha224((current_database() || '.pgboss.os_clockcreate-queue')::bytea), 'hex'))::bit(64)::bigint ); SELECT os_clock.create_queue('p10.tick', '{"policy":"standard"}'::jsonb);
+schedule row mark p10-b-installer-1795977056442
+queues: [{"name":"__pgboss__send-it","policy":"standard","partition":false,"table_name":"job_common"},{"name":"p10.tick","policy":"standard","partition":false,"table_name":"job_common"}]
+schedule: [{"name":"p10.tick","key":"","cron":"* * * * *","timezone":"UTC","data":{"mark":"p10-b-installer-1795977056442"}}]

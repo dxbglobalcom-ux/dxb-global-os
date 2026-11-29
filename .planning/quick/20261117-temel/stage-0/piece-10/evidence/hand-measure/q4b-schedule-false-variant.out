@@ -1,0 +1,13 @@
+== schedule:false, without EXECUTE create_queue and INSERT queue
+ok start()
+ok work(p10.tick)
+ok send(p10.tick)
+ok send(p10.tick) to be failed
+ok supervise() pass
+ok getQueueStats
+ok stop()
+errors seen: 0
+== same, schedule:true (default)
+ERROR start(): 42501 permission denied for function create_queue
+STOPPED at start()
+restored

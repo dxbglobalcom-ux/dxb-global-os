@@ -1,0 +1,2 @@
+ERROR start(): 42501 permission denied for table version
+STOPPED at start()

@@ -1,0 +1,30 @@
+ version | cron_on |            bam_on             |            flow_on            
+---------+---------+-------------------------------+-------------------------------
+      36 |         | 2026-11-29 18:07:56.879805+00 | 2026-11-29 18:07:56.877664+00
+(1 row)
+
+         name          |  policy  | partition | table_name 
+-----------------------+----------+-----------+------------
+ __pgboss__send-it     | standard | f         | job_common
+ lease-reaper          | standard | f         | job_common
+ hr.performance_daily  | standard | f         | job_common
+ hr.training_queue     | standard | f         | job_common
+ hr.stale_persona_scan | standard | f         | job_common
+ hr.probation_check    | standard | f         | job_common
+ revenue.score         | standard | f         | job_common
+ revenue.rollup        | standard | f         | job_common
+ revenue.scan          | standard | f         | job_common
+ revenue.brief         | standard | f         | job_common
+ task.worker           | short    | f         | job_common
+(11 rows)
+
+ count 
+-------
+     8
+(1 row)
+
+ pg_get_userbyid | count 
+-----------------+-------
+ postgres        |    38
+(1 row)
+

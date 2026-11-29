@@ -1,0 +1,14 @@
+import { client, engineUrl, err } from './common.mjs';
+const c = await client(engineUrl());
+c.on('notice', (n) => console.log('NOTICE/WARNING from server:', n.severity, n.message));
+await c.query('begin');
+await c.query('grant select on os_clock.queue to anon');
+const r = await c.query("select has_table_privilege('anon','os_clock.queue','SELECT') anon_select, (select relacl::text from pg_class where oid='os_clock.queue'::regclass) acl");
+console.log(JSON.stringify(r.rows[0]));
+await c.query('rollback');
+await c.query('begin');
+await c.query('lock table os_clock.queue in access exclusive mode');
+const l = await c.query("select mode, granted from pg_locks where relation='os_clock.queue'::regclass and pid=pg_backend_pid()");
+console.log('lock held by os_engine:', JSON.stringify(l.rows));
+await c.query('rollback');
+await c.end();

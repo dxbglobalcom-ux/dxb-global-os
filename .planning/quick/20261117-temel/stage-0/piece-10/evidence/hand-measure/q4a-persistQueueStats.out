@@ -1,0 +1,3 @@
+ERROR event: 42501 permission denied for table queue_stats
+ERROR supervise() pass: 42501 permission denied for table queue_stats
+STOPPED at supervise() pass

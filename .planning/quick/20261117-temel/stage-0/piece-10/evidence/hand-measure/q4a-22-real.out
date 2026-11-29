@@ -1,0 +1,28 @@
+ok start()
+ok createQueue(p10.tick)
+ok schedule(p10.tick, * * * * *)
+ok work(p10.tick)
+ok send(p10.tick)
+ok send(p10.tick) to be failed
+worker took c3d0abe7-86ff-4d85-b368-e141e4b5eb46 {"mark":"p10-a-real-1795976081447-sent"} t+1s
+worker throws for b8043135-607b-4145-b86b-9cb75088e387
+ok supervise() pass
+ok getQueueStats
+worker took 1b89e401-58dc-471d-beb1-aa3f5812bb20 {"mark":"p10-a-real-1795976081447"} t+35s
+connections of the instance (os_engine, p10-engine): 4
+ok stop()
+jobs of this run in os_clock:
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-real-1795976081447-sent","sendit_for":null,"done":true}
+   {"name":"p10.tick","state":"failed","mark":"p10-a-real-1795976081447-fail","sendit_for":null,"done":true}
+   {"name":"__pgboss__send-it","state":"completed","mark":null,"sendit_for":"p10.tick","done":true}
+   {"name":"p10.tick","state":"completed","mark":"p10-a-real-1795976081447","sendit_for":null,"done":true}
+older rows: 33
+version row: {"version":36,"cron":true,"flow":true,"bam":false}
+queues: [{"name":"__pgboss__send-it","monitored":true,"maintained":true},{"name":"p10.tick","monitored":true,"maintained":true}]
+cron mark of this run p10-a-real-1795976081447 received by the worker: true
+elapsed s 35
+errors seen: 0

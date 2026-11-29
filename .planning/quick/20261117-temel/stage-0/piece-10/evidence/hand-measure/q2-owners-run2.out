@@ -1,0 +1,125 @@
+== schema
+ nspname  |  owner   | nspacl 
+----------+----------+--------
+ os_clock | os_owner | 
+(1 row)
+
+== relations (tables, partitions, indexes) by kind and owner
+ relkind |  owner   | count 
+---------+----------+-------
+ I       | os_owner |     3
+ i       | os_owner |    23
+ p       | os_owner |     2
+ r       | os_owner |    10
+(4 rows)
+
+== every relation
+                             relname                             | relkind | part |  owner   | relacl 
+-----------------------------------------------------------------+---------+------+----------+--------
+ job_pkey                                                        | I       | f    | os_owner | 
+ queue_stats_i1                                                  | I       | f    | os_owner | 
+ queue_stats_pkey                                                | I       | f    | os_owner | 
+ bam_pkey                                                        | i       | f    | os_owner | 
+ job_common_i1                                                   | i       | f    | os_owner | 
+ job_common_i2                                                   | i       | f    | os_owner | 
+ job_common_i3                                                   | i       | f    | os_owner | 
+ job_common_i4                                                   | i       | f    | os_owner | 
+ job_common_i5                                                   | i       | f    | os_owner | 
+ job_common_i6                                                   | i       | f    | os_owner | 
+ job_common_i7                                                   | i       | f    | os_owner | 
+ job_common_i8                                                   | i       | f    | os_owner | 
+ job_common_i9                                                   | i       | f    | os_owner | 
+ job_common_pkey                                                 | i       | t    | os_owner | 
+ job_dep_parent_idx                                              | i       | f    | os_owner | 
+ job_dependency_pkey                                             | i       | f    | os_owner | 
+ queue_pkey                                                      | i       | f    | os_owner | 
+ queue_stats_20261129_name_captured_on_deferred_count_queued_idx | i       | t    | os_owner | 
+ queue_stats_20261129_pkey                                       | i       | t    | os_owner | 
+ queue_stats_20261130_name_captured_on_deferred_count_queued_idx | i       | t    | os_owner | 
+ queue_stats_20261130_pkey                                       | i       | t    | os_owner | 
+ schedule_pkey                                                   | i       | f    | os_owner | 
+ subscription_pkey                                               | i       | f    | os_owner | 
+ version_pkey                                                    | i       | f    | os_owner | 
+ warning_i1                                                      | i       | f    | os_owner | 
+ warning_pkey                                                    | i       | f    | os_owner | 
+ job                                                             | p       | f    | os_owner | 
+ queue_stats                                                     | p       | f    | os_owner | 
+ bam                                                             | r       | f    | os_owner | 
+ job_common                                                      | r       | t    | os_owner | 
+ job_dependency                                                  | r       | f    | os_owner | 
+ queue                                                           | r       | f    | os_owner | 
+ queue_stats_20261129                                            | r       | t    | os_owner | 
+ queue_stats_20261130                                            | r       | t    | os_owner | 
+ schedule                                                        | r       | f    | os_owner | 
+ subscription                                                    | r       | f    | os_owner | 
+ version                                                         | r       | f    | os_owner | 
+ warning                                                         | r       | f    | os_owner | 
+(38 rows)
+
+== types
+        typname        | typtype |  owner   |        typacl         
+-----------------------+---------+----------+-----------------------
+ _bam                  | b       | os_owner | 
+ _job                  | b       | os_owner | 
+ _job_common           | b       | os_owner | 
+ _job_dependency       | b       | os_owner | 
+ _job_state            | b       | os_owner | 
+ _queue                | b       | os_owner | 
+ _queue_stats          | b       | os_owner | 
+ _queue_stats_20261129 | b       | os_owner | 
+ _queue_stats_20261130 | b       | os_owner | 
+ _schedule             | b       | os_owner | 
+ _subscription         | b       | os_owner | 
+ _version              | b       | os_owner | 
+ _warning              | b       | os_owner | 
+ job_state             | e       | os_owner | {os_owner=U/os_owner}
+(14 rows)
+
+ typtype |  owner   | count 
+---------+----------+-------
+ b       | os_owner |    13
+ c       | os_owner |    12
+ e       | os_owner |     1
+(3 rows)
+
+== functions
+       proname       |                                       args                                       |  owner   | secdef |        proacl         | provolatile 
+---------------------+----------------------------------------------------------------------------------+----------+--------+-----------------------+-------------
+ create_queue        | queue_name text, options jsonb                                                   | os_owner | f      | {os_owner=X/os_owner} | v
+ delete_queue        | queue_name text                                                                  | os_owner | f      | {os_owner=X/os_owner} | v
+ job_table_format    | command text, table_name text                                                    | os_owner | f      | {os_owner=X/os_owner} | i
+ job_table_run       | command text, tbl_name text, queue_name text                                     | os_owner | f      | {os_owner=X/os_owner} | v
+ job_table_run_async | command_name text, version integer, command text, tbl_name text, queue_name text | os_owner | f      | {os_owner=X/os_owner} | v
+(5 rows)
+
+== anything in os_clock NOT owned by os_owner (pg_class, pg_type, pg_proc)
+ k | n | o 
+---+---+---
+(0 rows)
+
+== pg_depend: objects depending on os_clock schema, by class
+ classid  | count 
+----------+-------
+ pg_type  |     1
+ pg_proc  |     5
+ pg_class |    12
+(3 rows)
+
+== version row
+ version | cron_on | bam_on | flow_on 
+---------+---------+--------+---------
+      36 |         |        | 
+(1 row)
+
+== extensions in the database (none created by the text)
+      extname       | extnamespace 
+--------------------+--------------
+ pg_net             | extensions
+ pg_stat_statements | extensions
+ pgcrypto           | extensions
+ plpgsql            | pg_catalog
+ supabase_vault     | vault
+ uuid-ossp          | extensions
+ vector             | public
+(7 rows)
+
