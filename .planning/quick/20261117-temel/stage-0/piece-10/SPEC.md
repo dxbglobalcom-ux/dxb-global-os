@@ -436,3 +436,11 @@ module.
   the CHECKs close the values, and T1.5 holds the CHECKs.
 - No second audit round (the door's rule). The corrections' tests and the corrected files are unaudited; the
   stage's audit (piece 14) reads them.
+
+### 9.8 The verdict **[lead]**
+`pnpm foundation:verify --all --rev HEAD` at `7678980e` (the corrected code is `671938d2`, unchanged since):
+`LOCK_GREEN` pieces 1–10 (10: 29 cases), `LOCKS_RED pieces=10 red=0 owed=2` — owed are 11 and 13
+(`evidence/verify-all-2.log`). The real upgrade from the standing `from.txt`: `SNAPSHOT_EQUAL lines=658`,
+`ROWS_KEPT rows=3`, `OUTSIDE_EQUAL lines=374`, `SEPARATION_EQUAL lines=380`, `REAL_UPGRADE_GREEN`
+(`evidence/real-upgrade-2.out`). Before the corrections, at `11f3eeac`: the same ten green, the snapshot at 655
+(`evidence/verify-all.log`, `evidence/real-upgrade.out`).
