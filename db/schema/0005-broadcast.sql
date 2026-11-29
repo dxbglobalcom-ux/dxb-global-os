@@ -6,16 +6,20 @@
 -- the table's name. It does not need to: the table's owner grants it INSERT, and the view os.realtime_messages —
 -- made here by the installer, which may say the name, and handed to the owner — carries the table under a name of
 -- os. On the table the owner holds INSERT and nothing else: it reads, changes and removes no message. What it may write
--- is said by two policies that name it — one lets a private broadcast on an os: topic in, one lets nothing else
--- in, whatever policy is added beside them later. The platform's own roles that pass row security (the installer
--- among them, which the old system logs in as) write and read there as they always could.
+-- is said by two policies that name it — one lets a private broadcast on an os: topic in: an event named, a payload
+-- that is an object and carries the row's id —, one lets nothing else in, whatever policy is added beside them
+-- later. A door that wrote through the view without os.broadcast is held to the same row. The platform's own roles
+-- that pass row security (the installer among them, which the old system logs in as) write and read there as they
+-- always could.
 -- The view rests on the table: a platform upgrade that drops realtime.messages is refused until the view is.
 create policy os_broadcast_read on realtime.messages for select to authenticated
   using (realtime.topic() like 'os:_%' and extension = 'broadcast');
 create policy os_broadcast_send on realtime.messages for insert to os_owner
-  with check (topic like 'os:_%' and extension = 'broadcast' and private);
+  with check (topic like 'os:_%' and extension = 'broadcast' and private
+              and event <> '' and jsonb_typeof(payload) = 'object' and payload ->> 'id' = id::text);
 create policy os_broadcast_send_only on realtime.messages as restrictive for insert to os_owner
-  with check (topic like 'os:_%' and extension = 'broadcast' and private);
+  with check (topic like 'os:_%' and extension = 'broadcast' and private
+              and event <> '' and jsonb_typeof(payload) = 'object' and payload ->> 'id' = id::text);
 grant insert on table realtime.messages to os_owner;
 set local role os_owner;
 do $installer$ begin execute format('grant usage, create on schema os to %I', session_user); end $installer$;
