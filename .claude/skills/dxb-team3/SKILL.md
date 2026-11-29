@@ -92,7 +92,7 @@ from the brief alone, what the job needs and what the plan lacks.
 **When Fable 5.2's quota runs short**, Opus 5.5 writes the plan in the lead's place — at `high` or `max`,
 the lead choosing by the job's importance <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->:
 the lead opens it as a hand — the `Plan` agent with `model: opus` and `effort: high` or `max` — and gives it
-the same brief (measured 2026-11-11 in the hand's own record: Opus 5.5 at `max`). Its plan is audited like the
+the same brief. Its plan is audited like the
 lead's own. `scripts/governance/second-plan.sh`, which sealed two writers from each other
 <!-- CEO-OK: plan-writers-sealed-independent-2026-10-19 -->, stays in the repository and outside this flow.
 
@@ -127,16 +127,14 @@ Fable's quota runs short (§1). His word on the level overrides: "bunu high'da d
 - **How.** Four small skills carry the level in their `effort` field — `dxb-effort-low`, `dxb-effort-medium`, `dxb-effort-high`,
   `dxb-effort-xhigh`. Opening one sets the level of the turn it is opened in, in the background — nothing is
   typed into his prompt box — and the level ends with the turn; the next turn starts again at the session's
-  own level, his saved default (any session's `/effort` rewrites that default for the model — measured 2026-11-16). Measured 2026-11-10 (Claude Code 2.1.322), in the transcript's own record: in a
-  session at high the steps after `effort: medium` ran at medium, the steps after `effort: xhigh` at xhigh.
+  own level, his saved default (any session's `/effort` rewrites that default for the model).
 - **Before the thinking** <!-- CEO-OK: plan-warning-before-the-thinking-2026-10-12 -->. On each of his messages
   the hook `dxb-effort-warn.py` tells the lead the session's own level and where the level goes down or up; in a
   session below `high`, or whose level is not known, opening the skill of the level the reply needs is the
   lead's first action, before it thinks about the substance; in any session a truly complex, important job opens
   `dxb-effort-xhigh` first, before the thinking. A plan, a design or an architecture weighed at the
   wrong level is the failure this exists for (2026-10-12). A report opens a turn too — a hand's, or a background command's: in a session below `high`,
-  or whose level is not known, the hook says then, in one line, that in a dxb-team3 job verifying it is managing
-  (measured 2026-11-11: such a turn fell back to `medium`).
+  or whose level is not known, the hook says then, in one line, that in a dxb-team3 job verifying it is managing.
 - **He sees it.** In the reply where the level changes from the reply before, the lead opens with a few words
   naming it and why ("high: plan"); otherwise it says nothing about effort. For a truly complex, important job
   the reason is one line ("bu iş gerçekten karmaşık ve önemli, xhigh'da çalışıyorum, çünkü …").
@@ -148,8 +146,7 @@ Fable's quota runs short (§1). His word on the level overrides: "bunu high'da d
   On an important job code is normally written by Fable 5.2 at `high` — the lead judges the job and the piece —
   by the lead, its fork, or a `helper-writer` opened at `high`
   <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. The level given
-  when a hand is opened (the Agent tool's `effort`) overrides the seat's own — measured 2026-11-11 in the hands'
-  own records: `helper-writer` ran at `high` and at `xhigh`, as opened.
+  when a hand is opened (the Agent tool's `effort`) overrides the seat's own.
 - **The session's own level**, as the hook reads it: the newest, by timestamp, of the status line's record
   (`$XDG_RUNTIME_DIR/claude-ctx/<session>.json`, field `effort` — the session's setting, which a skill's lift
   does not change) and the transcript's last /effort row (`Set effort level to …`). A step in the transcript
@@ -191,16 +188,12 @@ hand and when one returns. A window that cannot carry a
 piece does not get it: the lead divides the work when it divides — a part is finished, verified and committed,
 the rest follows — and waits for the reset when it does not (a film, a tightly bound piece), telling him in one
 line. The quota never lowers the model or the level: an important piece stays Fable 5.2's at `high`, and a
-lighter hand takes a piece only because the piece is light (§2). Measured 2026-11-12, Max 5×, Fable 5.2: one
-long `helper-writer` at `high`, with the lead's own turns beside it, took 27 points of a window (59 % → 86 %
-in 44 minutes), and the writer opened next, at 86 %, was cut after 22 minutes.
+lighter hand takes a piece only because the piece is light (§2).
 
 **The same hand or a fresh one.** A next piece that follows from the one a hand just finished goes to that
 hand while it is still small — its brief is ready before the hand returns, because a hand idle over 4 minutes
 is not resumed (§7). A hand that has grown large is not continued; a fresh one is opened: every step rereads
-the hand's whole context. How large is too large the lead judges; the one figure there is is a calculation, not
-a trial (2026-11-12, from the two writers' own records at list-price weights — how the Max quota weighs a cache
-read is not measured: carrying on a writer of about 400k tokens came to about 1.5 times the fresh one opened).
+the hand's whole context. How large is too large the lead judges.
 
 **The arrangement — four, all equal**
 <!-- CEO-OK: orchestration-three-arrangements-lead-chooses-2026-10-03 --> <!-- CEO-OK: four-equal-arrangements-lead-chooses-2026-10-08 -->:
@@ -251,8 +244,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   high` — the same brief; its findings take the same form and
   the same A/B/C. An audit can run long: launch each as the background command itself (a small
   script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
-  a line in a file (2026-11-13: such a loop, on a marker written to the wrong file, left a session asleep
-  for a night).
+  a line in a file.
 - **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
   mission and vision); his words verbatim; the plan's decisions as facts ("this door
   is closed on purpose"); the range; where the raw test and battery output lies. Never the lead's reasoning, a
@@ -291,8 +283,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   and a resident service whose
   code changed is restarted (`dxb-verify`). The typecheck covers `packages/` and `apps/`, then `tests/` and
   `db/seed/` (`tsconfig.tests.json`, since 2026-10-06). The battery: `pnpm construction:battery`, the whole suite in
-  both halves against the construction's own engine (port 54422), 1,486 tests, about 6 minutes
-  (2026-10-04). Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
+  both halves against the construction's own engine (port 54422), about 6 minutes. Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
   its exit wakes the lead; green is the line
   `BATTERY_GREEN`. It answers the one question no single test can: did this break anything else.
 - **Text only** → no battery. A door, the core or a record: the commit hook's rulers read those on
@@ -352,9 +343,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   what it inherits — against the holding's written purpose (the core, already loaded), the approved plan's part for
   the piece, and his words of the job at their source in the predecessor's transcript, not only as the note quotes
   them. Its first reply tells him, in five lines at most, what it inherits and where it sees weakness; then it
-  carries on. A note's "next" is the predecessor's reading, not an order. Measured 2026-11-22: a successor ran the
-  note's "audit, fix, cut" unweighed, an example of his had been written into the work as a specification, and he
-  had to stop it himself.
+  carries on. A note's "next" is the predecessor's reading, not an order.
 - **The handover** is done by the engineer, never the CEO
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->. A note in the scratchpad, in the author's
   own voice, whose first line tells the successor to open this door — `Skill("dxb-team3")` — before

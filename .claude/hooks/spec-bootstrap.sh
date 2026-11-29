@@ -117,6 +117,12 @@ if [[ -s "$exa_flag" ]]; then
   exa_line="EXA KEY OR CREDIT RAN OUT since $(cut -d' ' -f1 "$exa_flag") — tell him in your first reply, in one line: research uses Exa keyless until credit is added (dashboard.exa.ai, Billing); adding credit is money out, his call."
 fi
 
+# The notices above are not in the sections' budgets: while one is raised, the NEXT section gives up its bytes, so
+# the block stays inside the 8,000 the harness delivers whole (measured 2026-11-29: the Exa notice alone put the
+# block at 8,547 and the opening ruler red for every door commit).
+notices="${locks_line}${stale_line}${exa_line}"
+if [[ -n "$notices" ]]; then next_budget=$(( next_budget - ${#notices} - 120 )); (( next_budget < 800 )) && next_budget=800; fi
+
 cat <<EOF
 === DXB — WHERE THE WORK STANDS ===
 Always-on core: .claude/CLAUDE.md (authority order, the boundaries, the doors).
