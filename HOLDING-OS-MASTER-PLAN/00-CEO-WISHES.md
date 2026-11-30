@@ -102,7 +102,6 @@ He can see, inspect, change and control each of these from one system. — "tek 
 - On his screens there is no '…' truncation, no horizontal scroll, no field without decision information, no decoration-only element, and status chips are of equal width. This is not a wish for plainness. — "bu kurallar kalabilir ama bu benim herşeyde sadelik istediğim anlamına gelmez" (2026-10-21)
 - Desktop and ultrawide screens come first. On mobile he gets only the summary, alerts, approvals, live status and emergency controls. (2026-07-10)
 - The left navigation runs Command, Finance, Operations, Organization, Intelligence, Governance, System. The places that make money (portfolio, CRM, opportunities, objectives) sit under Operations, and no Tasks menu is needed. — "Command’ten sonra Finance, sonra Operations, sonra Organization, sonra Intelligence, sonra govenance, sonra System." (2026-07-19; 2026-07-29)
-- Nothing is built before he has approved it visually: every page, every state, Hamza in every state, the masters, the meeting room, the chat and the voice. — "SİSTEM ÖNCE DESIGN OLARAK BANA SUNULACAK GERÇEĞE GEÇMEDEN ÖNCE … BEĞENMEDİĞİM ŞEYİ ASLA ONAYLAMAM!" · "IMPLEMENTASYON EN SON." (2026-07-29)
 
 ## 6. Hamza and voice
 
