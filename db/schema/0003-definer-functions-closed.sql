@@ -4,8 +4,11 @@
 -- What stands open when this file runs is closed: EXECUTE is handed by name to every role that holds it at this
 -- moment — measured for each routine, never taken to be every role — and then taken from PUBLIC: no role outside
 -- the new side loses a call it had, none gains one. A predefined role (pg_…) and a role of this chain (os_…) are
--- handed nothing. What the installer makes afterwards is born closed: its default privileges give PUBLIC no EXECUTE
--- on a routine, in any schema of this database; a routine that is to be called is granted by name.
+-- handed nothing. What the installer makes afterwards is born closed to PUBLIC: its default privileges, in every
+-- schema of this database, give PUBLIC no EXECUTE on a routine — function or procedure, definer or not; a routine
+-- that is to be called is granted by name. A default the platform keeps for one schema still adds its own roles
+-- there. The installer is the login the chain runs as: said under any other role the statement is refused, and
+-- the file with it.
 -- The new side is what the snapshot covers: os, the ledger's schema and every schema os_owner owns. Read from the
 -- catalogue, so the same file holds wherever the chain is applied; where nothing is open it closes nothing. It runs
 -- as the installer; what it could not close fails the file by name, so that it never passes having closed less
@@ -30,7 +33,6 @@ declare
   holder record;
   left_open text;
 begin
-  execute pg_catalog.format('alter default privileges for role %I revoke execute on functions from public', current_user);
   for routine in execute open_now loop
     continue when not routine.ours;
     for holder in
@@ -49,4 +51,5 @@ begin
   if left_open is not null then
     raise exception 'PUBLIC may still execute a SECURITY DEFINER routine outside the new side: %', left_open;
   end if;
+  execute pg_catalog.format('alter default privileges for role %I revoke execute on functions from public', session_user);
 end $closing$;

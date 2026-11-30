@@ -26,7 +26,6 @@ type InspectedContainer = {
   Name: string;
   Created: string;
   State: { Running: boolean };
-  Config: { Labels: Record<string, string> | null };
   Mounts: { Type: string; Name?: string }[] | null;
   NetworkSettings: { Ports: Record<string, { HostIp: string; HostPort: string }[] | null> | null };
 };
@@ -42,7 +41,6 @@ function benchContainerOf(inspected: InspectedContainer): BenchContainer {
   return {
     id: inspected.Id,
     name: inspected.Name.replace(/^\//, ""),
-    project: inspected.Config.Labels?.[PROJECT_LABEL_KEY] ?? "",
     createdAt: inspected.Created,
     volumes,
     running: inspected.State.Running,

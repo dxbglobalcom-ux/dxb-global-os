@@ -1,6 +1,6 @@
 import type { InstanceRecord } from "./instances.ts";
 
-export type ContainerFacts = { id: string; name: string; project: string; createdAt: string; volumes: string[] };
+export type ContainerFacts = { id: string; name: string; createdAt: string; volumes: string[] };
 
 /** A volume that carries the project's label now. Docker gives a volume's creation to the whole second. */
 export type VolumeFacts = { name: string; createdAt: string };
