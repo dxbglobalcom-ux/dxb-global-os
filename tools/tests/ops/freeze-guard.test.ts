@@ -23,7 +23,8 @@
 // kill a real process; the shield leg is deliberately NOT dry, because the
 // value being asserted is the one it writes into /proc.
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { once } from "node:events";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -437,5 +438,109 @@ describe("freeze-guard — the editor is never the designated victim", () => {
     const text = readFileSync(unit, "utf8");
     expect(text).toMatch(/FREEZE_GUARD_INTERVAL=([1-9]|1[0-5])\b/);
     expect(text).toMatch(/Restart=always/);
+  });
+});
+
+// Measured 2026-11-30: the claude-mem worker keeps ONE chroma-mcp alive as its
+// index, and the guard killed it every six minutes as "stuck" (4,789 kill lines
+// in var/freeze-guard.log); a kill in mid-write damaged the index on 2026-11-25.
+//
+// These cases hand the guard a written process table and meminfo, so age and
+// pressure are exact and no real process is ever a candidate. The chroma-mcp
+// pids are above the kernel's pid_max (2^22 at most), so no process on any
+// machine can carry them. The worker, however, is a REAL live decoy: the guard
+// must prove the pid in the pid file is alive and is the worker before it
+// shields anything.
+describe("freeze-guard — the claude-mem worker's own index is not stuck by age", () => {
+  const PROCS = join(tmpdir(), "freeze-guard-test.procs");
+  const MEMINFO = join(tmpdir(), "freeze-guard-test.meminfo");
+  const WORKER_PIDFILE = join(tmpdir(), "freeze-guard-test.worker.pid");
+  const WORKER_ARGS =
+    "/home/x/.bun/bin/bun /home/x/.claude/plugins/cache/thedotmack/claude-mem/15.8.0/scripts/worker-service.cjs --daemon";
+  const CALM = "MemTotal: 1000 kB\nMemAvailable: 900 kB\nSwapTotal: 1000 kB\nSwapFree: 900 kB\n";
+  const PRESSURE = "MemTotal: 1000 kB\nMemAvailable: 100 kB\nSwapTotal: 1000 kB\nSwapFree: 900 kB\n";
+  const AN_HOUR = 3600; // older than both graces, 360 s and 60 s
+
+  /**
+   * The pair claude-mem really runs (`uv tool uvx … chroma-mcp` and its python
+   * child), under `parent`. Each row is its own session leader, so the widow
+   * rule has nothing to say and only the chroma-mcp rule can convict.
+   */
+  function chromaPair(uvx: number, python: number, parent: number): string[] {
+    return [
+      `${uvx} ${parent} ${uvx} ${AN_HOUR} Sl /home/x/.local/bin/uv tool uvx --from chroma-mcp==0.2.6 chroma-mcp --client-type persistent`,
+      `${python} ${uvx} ${python} ${AN_HOUR} Sl /home/x/.cache/uv/bin/python /home/x/.cache/uv/bin/chroma-mcp --client-type persistent`,
+    ];
+  }
+
+  /** One dry pass over the written table; the pids it would kill as stuck chroma-mcp. */
+  function stuckChroma(rows: string[], meminfo: string, pidInFile: number): number[] {
+    writeFileSync(PROCS, `${rows.join("\n")}\n`);
+    writeFileSync(MEMINFO, meminfo);
+    writeFileSync(
+      WORKER_PIDFILE,
+      JSON.stringify({ pid: pidInFile, port: 37700, startedAt: "2026-11-30T21:51:16.787Z" }),
+    );
+    rmSync(LOG, { force: true });
+    runGuard({
+      FREEZE_GUARD_PROCS: PROCS,
+      FREEZE_GUARD_MEMINFO: MEMINFO,
+      FREEZE_GUARD_WORKER_PIDFILE: WORKER_PIDFILE,
+    });
+    return logText()
+      .split("\n")
+      .filter((l) => l.includes("chroma-mcp stuck"))
+      .flatMap((l) => (l.split("would kill ")[1] ?? "").split(/\s+/))
+      .filter(Boolean)
+      .map(Number);
+  }
+
+  let worker = 0;
+  beforeAll(() => {
+    worker = start(WORKER_ARGS);
+  });
+
+  afterAll(() => {
+    for (const child of decoys) child.kill("SIGKILL");
+    for (const file of [PROCS, MEMINFO, WORKER_PIDFILE]) rmSync(file, { force: true });
+  });
+
+  it("leaves the live worker's chroma-mcp alone when the machine is calm, however old", () => {
+    expect(stuckChroma(chromaPair(4_194_400, 4_194_401, worker), CALM, worker)).toEqual([]);
+  });
+
+  it("still kills the worker's chroma-mcp under memory pressure", () => {
+    // The guard's purpose is the machine; under pressure nothing is shielded.
+    expect(stuckChroma(chromaPair(4_194_400, 4_194_401, worker), PRESSURE, worker)).toEqual([
+      4_194_400, 4_194_401,
+    ]);
+  });
+
+  it("kills an old chroma-mcp that is not the worker's, in the same pass the worker's is spared", () => {
+    const rows = [
+      ...chromaPair(4_194_400, 4_194_401, worker),
+      ...chromaPair(4_194_410, 4_194_411, process.pid),
+    ];
+    expect(stuckChroma(rows, CALM, worker)).toEqual([4_194_410, 4_194_411]);
+  });
+
+  it("shields nothing when the pid file names a dead process, even one that was the worker", async () => {
+    const gone = spawn("bash", ["-c", `exec -a ${JSON.stringify(WORKER_ARGS)} sleep 120`], {
+      stdio: "ignore",
+    });
+    const dead = gone.pid ?? 0;
+    gone.kill("SIGKILL");
+    await once(gone, "exit");
+    expect(existsSync(`/proc/${dead}`), "the stale worker is still alive").toBe(false);
+    expect(stuckChroma(chromaPair(4_194_400, 4_194_401, dead), CALM, dead)).toEqual([
+      4_194_400, 4_194_401,
+    ]);
+  });
+
+  it("shields nothing when the pid file names a live process that is not the worker", () => {
+    const stranger = start("/home/x/.bun/bin/bun /home/x/some-other-service.cjs --daemon");
+    expect(stuckChroma(chromaPair(4_194_400, 4_194_401, stranger), CALM, stranger)).toEqual([
+      4_194_400, 4_194_401,
+    ]);
   });
 });

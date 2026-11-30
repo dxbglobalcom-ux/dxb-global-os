@@ -4,8 +4,8 @@
 # with swap exhausted; measured drivers were transient process leaks, not the
 # project residents. This sweep kills ONLY known leak patterns:
 #
-#   1. chroma-mcp (claude-mem per-hook spawn): normal life <4 min; measured
-#      spike 10 concurrent x ~200MB. Older than 6 min = stuck.
+#   1. chroma-mcp: measured spike 10 concurrent x ~200MB. Older than 6 min =
+#      stuck, except the claude-mem worker's resident index while calm.
 #   2. Playwright headless_shell browsers older than 30 min: design passes
 #      finish in minutes; an old headless_shell is an orphan. The CEO's real
 #      Chrome is /opt/google/chrome/chrome and is NEVER matched.
@@ -52,6 +52,10 @@
 #   FREEZE_GUARD_STATE      how long each suspended process has stood still
 #   FREEZE_GUARD_INTERVAL   seconds between passes; 0/unset = single pass
 #   FREEZE_GUARD_DRY_KILL   1 = shield only, never kill (used by the suite)
+#   FREEZE_GUARD_PROCS      a written process table read instead of `ps` (suite)
+#   FREEZE_GUARD_MEMINFO    meminfo to read (default: /proc/meminfo)
+#   FREEZE_GUARD_WORKER_PIDFILE  claude-mem worker pid file
+#                           (default: ~/.claude-mem/worker.pid)
 set -uo pipefail
 # The default log path used to name /home/ghost — the X230 user. The move to
 # DXB-Center left it pointing at a directory that does not exist, so the guard
@@ -112,6 +116,13 @@ adopted_widow() {
   return 0
 }
 DRY_KILL="${FREEZE_GUARD_DRY_KILL:-0}"
+MEMINFO="${FREEZE_GUARD_MEMINFO:-/proc/meminfo}"
+WORKER_PIDFILE="${FREEZE_GUARD_WORKER_PIDFILE:-$HOME/.claude-mem/worker.pid}"
+
+process_table() { # pid ppid sid etimes stat args, one line per process
+  if [[ -n "${FREEZE_GUARD_PROCS:-}" ]]; then cat -- "$FREEZE_GUARD_PROCS"
+  else ps -weo pid=,ppid=,sid=,etimes=,stat=,args=; fi
+}
 
 # ── A SESSION IS NEVER JUNK, HOWEVER LONG IT STANDS STILL ───────────────────
 # CEO ruling 2026-07-29. A draft of this guard proposed closing agent sessions
@@ -155,7 +166,7 @@ run_once() {
       SwapTotal:) swap_total=$val ;;
       SwapFree:) swap_free=$val; break ;;
     esac
-  done < /proc/meminfo
+  done < "$MEMINFO"
   local mem_avail_pct=100 swap_free_pct=100
   [[ "$mem_total" -gt 0 ]] && mem_avail_pct=$((mem_avail * 100 / mem_total))
   [[ "$swap_total" -gt 0 ]] && swap_free_pct=$((swap_free * 100 / swap_total))
@@ -172,15 +183,30 @@ run_once() {
   local chroma_max=360
   [[ "$under_pressure" -eq 1 ]] && chroma_max=60
 
+  # The claude-mem worker keeps ONE chroma-mcp resident as its index; killing it
+  # mid-write damaged the index (2026-11-25). Its pid file is trusted only while
+  # that pid is alive and its command line is the worker's — a stale file
+  # shields nothing. Builtins only: no fork.
+  local worker=0 worker_json="" worker_args=()
+  [[ -r "$WORKER_PIDFILE" ]] && read -r -d '' worker_json < "$WORKER_PIDFILE"
+  if [[ "$worker_json" =~ \"pid\"[[:space:]]*:[[:space:]]*([0-9]+) ]] \
+    && [[ -r "/proc/${BASH_REMATCH[1]}/cmdline" ]]; then
+    worker=${BASH_REMATCH[1]}
+    mapfile -d '' worker_args 2>/dev/null < "/proc/$worker/cmdline"
+    [[ "${worker_args[*]}" == *claude-mem*worker-service* ]] || worker=0
+  fi
+
   # ── ONE process table read per pass ───────────────────────────────────────
   # Four `ps` calls plus a subshell per candidate cost 4% of a core at a 3s
   # cadence (measured 2026-07-29). A guard against resource exhaustion may not
   # itself be a resource problem: one read, no forks inside the loop.
   local pid ppid sid etimes state args tier cur now
-  local stuck_chroma="" old_headless="" ghost_hosts="" lost_sessions=""
+  local stuck_chroma="" old_chroma="" old_headless="" ghost_hosts="" lost_sessions=""
   local raised_scaffolding=0 raised_tab=0
+  local -A parent_of=()
   while read -r pid ppid sid etimes state args; do
     [[ -z "${args:-}" ]] && continue
+    parent_of[$pid]=$ppid
     # The editor is never a candidate for anything this script does.
     case "$args" in *"/usr/share/code/code"*) continue ;; esac
     case "$args" in *"freeze-guard.sh"*) continue ;; esac
@@ -188,7 +214,7 @@ run_once() {
     tier=0
     case "$args" in
       *chroma-mcp*)
-        [[ "$etimes" -gt "$chroma_max" ]] && stuck_chroma+="$pid"$'\n'
+        [[ "$etimes" -gt "$chroma_max" ]] && old_chroma+="$pid "
         tier=$SHIELD_SCAFFOLDING ;;
       *headless_shell*)
         [[ "$etimes" -gt 1800 ]] && old_headless+="$pid"$'\n'
@@ -244,8 +270,21 @@ run_once() {
     # the guard cheap. Measured 2026-07-29 at a 3s cadence: 6.2% of a core when
     # the shell examined all ~250 processes itself, against 0.x% when awk hands
     # it only the two dozen lines that can possibly match.
-  done < <(ps -weo pid=,ppid=,sid=,etimes=,stat=,args= \
+  done < <(process_table \
     | awk '!/\/usr\/share\/code\/code/ && !/freeze-guard/ && (/mcp/ || /headless_shell/ || /kilo serve/ || /app-server/ || /\/opt\/google\/chrome\/chrome/)')
+
+  # An old chroma-mcp is stuck unless, with the machine calm, it descends from
+  # the live worker — walked up through the lines read above (python → uvx →
+  # worker). The hop cap keeps a resident loop from spinning on a bad table.
+  local ancestor hops
+  for pid in $old_chroma; do
+    ancestor=$pid hops=0
+    while [[ "$under_pressure" -eq 0 && "$worker" -gt 0 && "$ancestor" != "$worker" \
+      && -n "${parent_of[$ancestor]:-}" && "$hops" -lt 8 ]]; do
+      ancestor=${parent_of[$ancestor]} hops=$((hops + 1))
+    done
+    [[ "$ancestor" == "$worker" ]] || stuck_chroma+="$pid"$'\n'
+  done
 
   # 1. stuck chroma-mcp (child + uv wrapper both match the pattern)
   printf '%s' "$stuck_chroma" | kill_pids "chroma-mcp stuck >${chroma_max}s"
