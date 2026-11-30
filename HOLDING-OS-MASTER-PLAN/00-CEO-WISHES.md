@@ -90,6 +90,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 
 ## 5. Aliveness and design
 
+- Each screen is drawn when its part of the holding is built: an office's own dashboard when that office is built; the home screen, the emblem, the loading animation and the entrance when the parts stand. — "her parça kurulurken çizilebilir. aynen." (2026-11-29) `screens-drawn-as-each-part-is-built-2026-11-29`
 - Every page and panel is alive. The flows between the parts look like light-filled blood moving through vessels, not literal electricity effects. — "HER PANELIN CANLI OLDUĞU YAŞAYAN BİR HOLDİNG." · "ben bunu söyledim diye de hani elektrik şeyi yapmayın" · "Damar bağlantıları ve içinden akan ışıklı kan akımları gibi." (2026-07-29)
 - The system is 2D/3D and animated: lively and exciting, never unserious. — "3d ve animasyonlu animatik bir sistem olsun animatik derken ciddiyetsiz değil CANLI HEYCANLI ANLAMINDA!" (2026-07-29)
 - Pages connect to each other perfectly and every detail is one click away. Charts appear only where they are tied to the business. — "SADE AMA DETAYLARA BİR TIKLA ULAŞILABİLİNEN, SAYFALARIN BİRBİRİYLE BAĞLANTISI MÜKEMMEL" · "GRAFİKLER … BOŞ SAÇMA SAPAN ALAKIZCA DEĞİL" (2026-07-29)
