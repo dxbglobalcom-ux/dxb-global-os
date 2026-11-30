@@ -34,13 +34,13 @@ ARRANGE   the lead chooses the hands (§3) and says it in one line
    │
 BUILD     the hands write and run their own tests; the lead verifies every piece and commits it
    │
-TEST      code changed → typecheck and the battery (§5), ended before Sol starts
+TEST      code changed → typecheck and the suite (§5), ended before Sol starts
    │
 AUDIT     Sol and Fable, one blind, read-only pass each, at the same time, over the job's commits, the
-          battery's output in hand (§4) — A blocks · B fixed now · C in the report
+          suite's output in hand (§4) — A blocks · B fixed now · C in the report
    │
 FIX       a fork or a writing helper fixes; the lead verifies; no second audit round; the touched tests,
-          typecheck, and the battery again when a fix changed code
+          typecheck, and the suite again when a fix changed code
    │
 COMMIT the fixes → TELL him in a few lines (§6) → STATE, when nothing is left in hand
 ```
@@ -63,8 +63,8 @@ catalogue `archify-tr.json` beside this door as `meta.translations`) opened in h
 before it goes to him; not a small job. The lead writes it. On an important or complex job a second
 Opus 5.5 writes the same plan from the same brief, so the two complete each other; neither sees the
 other's, by tool, not by promise <!-- CEO-OK: plan-writers-sealed-independent-2026-10-19 -->.
-1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text,
-   one source with the employees' `holdingLine()` (`packages/voice/src/prompt-core.ts`) <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
+1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
+   <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
    job belongs to a business line, that line's mission and vision; then his words verbatim, the scope, the facts measured. On a two-writer job
    it starts the second writer: `scripts/governance/second-plan.sh start <job> <brief> [high|max]` runs
    Opus 5.5 walled off in bwrap — the brief and a copy of HEAD only, no shell; the lead's scratchpad, the
@@ -138,9 +138,7 @@ After the plan is talked through and he says yes, the lead at `high` looks at th
 one of the four by its own judgement, and tells him in one line which and why. Writing itself is one of the
 four, not the default.
 
-- Parallel writers never touch the same file, and run their tests with `DXB_ENGINE_LOCK_WAIT=200`: one
-  run at a time holds the construction engine, and with it a second one queues instead of being refused
-  — inside the 4-minute rule (§7), so the lead starts no battery while writers are testing.
+- Parallel writers never touch the same file.
 - Each writer gets a spec it can work from alone: the files, the
   behaviour, the measured facts it must not re-litigate, the test it writes first, what it reports.
 - Whoever writes — lead, fork, `helper-writer`, `builder` — writes by the principles in
@@ -168,12 +166,10 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   a line in a file.
 - **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
   mission and vision); his words verbatim; the plan's decisions as facts ("this door
-  is closed on purpose"); the range; where the raw test and battery output lies. Never the lead's reasoning, a
+  is closed on purpose"); the range; where the raw test output lies. Never the lead's reasoning, a
   summary, "tests are green", or another auditor's verdict. Its first question: *does this do what he
   asked?*
-- **Its hand:** Sol queries the construction engine itself through its one tool `sql_read`
-  (`scripts/governance/sol-db-mcp.mjs`, role `sol_reader`) — the lead never hands over a count Sol can
-  take. Its sandbox has no network, so the lead runs the database-writing tests and hands their output
+- **Its hand:** Sol's sandbox has no network, so the lead runs the database-writing tests and hands their output
   over whole.
 - **Its findings**, per claim: Claim · Verdict (REFUTED | STANDS AFTER ATTEMPTED REFUTATION |
   UNVERIFIED) · Finding (`file:line`, scenario, impact) · Evidence · Correction required.
@@ -196,17 +192,13 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 - New behaviour is proven by a test written first — red before the code, green after. A test that can
   never go red — one that recomputes its expected value the way the code does — is a defect.
 - After each piece, its own tests. After Sol's fixes, the touched tests again.
-- **Code changed → `pnpm typecheck`, then the battery, before Sol** — Sol reads its output instead of
-  marking it unverified, and reads the engine only after the battery has stopped writing to it
-  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code;
-  and a resident service whose
-  code changed is restarted (`dxb-verify`). The typecheck covers `packages/` and `apps/`, then `tests/` and
-  `db/seed/` (`tsconfig.tests.json`, since 2026-10-06). The battery: `pnpm construction:battery`, the whole suite in
-  both halves against the construction's own engine (port 54422), 1,486 tests, about 6 minutes
-  (2026-10-04). Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
-  its exit wakes the lead; green is the line
-  `BATTERY_GREEN`. It answers the one question no single test can: did this break anything else.
-- **Text only** → no battery. A door, the core or a record: the commit hook's rulers read those on
+- **Code changed → `pnpm foundation:typecheck`, then the suite, before Sol** — Sol reads its output instead of
+  marking it unverified
+  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code.
+  The suite: `pnpm foundation:test`, `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which
+  re-proves every finished piece against its lock. Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
+  its exit wakes the lead. It answers the one question no single test can: did this break anything else.
+- **Text only** → no suite. A door, the core or a record: the commit hook's rulers read those on
   every commit.
 - The commit hook runs by itself on every commit: the secret scan (gitleaks); the records ruler when
   STATE, the board or the ledger change; the opening ruler when the core, a skill or the opening hook
@@ -244,7 +236,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **The context gate** (held by `~/.claude/hooks/dxb-context-gate.py`) and **the clean break**: from
   50 % used, hand over at the first clean break — the piece finished well, the tree committed, no
-  battery running, the report sent — even when reaching it takes the session to about 60 %; never in
+  suite running, the report sent — even when reaching it takes the session to about 60 %; never in
   the middle of a piece. The clean break and the quality decide, not the number; the lead judges it,
   helpers included <!-- CEO-OK: handover-at-the-clean-break-2026-10-06 -->. The gate says its line
   once at 50 % and once at 60 % and refuses nothing — the meter only informs (his word, 2026-11-10).

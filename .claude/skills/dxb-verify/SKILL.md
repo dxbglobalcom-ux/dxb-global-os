@@ -26,7 +26,7 @@ At every size, each row of the table below that the change touches is run — th
 themselves, the author runs the rest by hand. The size changes only how far the tests reach:
 
 - **Small** (the light lane, `dxb-team3` §1): the touched test, §1 above, the traps in §4.
-- **Larger, or code changed:** `pnpm typecheck` then the battery — when and how: `dxb-team3` §5,
+- **Larger, or code changed:** `pnpm foundation:typecheck` then the suite — when and how: `dxb-team3` §5,
   their one owner.
 
 The tests a change needs follow its risk: a targeted test for a local change, an integration test
@@ -34,11 +34,10 @@ at a boundary, a security check wherever authorisation, secrets or isolation mov
 
 | What changed | Its ruler | Who runs it |
 |---|---|---|
-| Code | `pnpm typecheck` · `pnpm construction:battery` (both halves, the construction engine on port 54422; green is `BATTERY_GREEN`) | the author, per job (`dxb-team3` §5) |
-| Records — STATE, the board, the ledger | `node --no-warnings tools/tests/records/records-truth.ts` · `pnpm verify:ledger` (every record agrees with what it claims, the live company database included) · parity (`dxb-close-row`) | the commit hook runs records-truth; `verify:ledger` by the author |
+| Code | `pnpm foundation:typecheck` · `pnpm foundation:test` · `pnpm tools:test` · `pnpm foundation:verify --all --rev HEAD` | the author, per job (`dxb-team3` §5) |
+| Records — STATE, the board, the ledger | `node --no-warnings tools/tests/records/records-truth.ts` · `pnpm verify:ledger` (every record agrees with what it claims) · parity (`dxb-close-row`) | the commit hook runs records-truth; `verify:ledger` by the author |
 | A door, the core, the opening hook | `node --no-warnings tools/tests/hooks/opening-budget.ts` · `bash scripts/governance/sync-codex-mirror.sh` (regenerates the auditor's copy; `--check` must pass) | the hook runs the budget; the mirror by the author |
 | Research engine | `bash scripts/research-ruler.sh` · `tools/tests/research/` · `.claude/skills/dxb-research/scripts/accept.sh` (the live run, before claiming the engine works) | the hook runs the first two |
-| CEO-visible text | `bash scripts/i18n-purity-check.sh` (both locales at parity) | the author |
 | His vitrin or its catalogue (`~/tools/h3/studio`) | `bash scripts/b43/vitrin-register-gate.sh` | the author, by hand — nothing calls it (measured 2026-11-07) |
 | A CEO-visible surface | the design pass, door `dxb-surface` — a human eye, `⚠ UNVERIFIED` until his | the author |
 | Anything | `gitleaks` | the commit hook, every commit |
@@ -70,9 +69,8 @@ verified, what could not be, and what still waits for him.
 
 - **Runtime code is not shipped until a RUNNING resident service is restarted** in the same turn,
   and that restart is part of the evidence: a stale resident once answered the CEO with
-  pre-session code. A stopped service stays stopped — `dxb-scheduler` and the company engine wait
-  for the key turn <!-- CEO-OK: company-engine-stopped-until-the-key-turn-2026-10-14 -->, `dxb-jarvis`
-  is stopped and disabled <!-- CEO-OK: dxb-verify-battery-and-restart-lines-2026-10-03 -->. Check
+  pre-session code. A stopped service stays stopped
+  <!-- CEO-OK: dxb-verify-battery-and-restart-lines-2026-10-03 -->. Check
   `systemctl --user is-active <unit>` first; never start one in order to restart it.
 - **Live-database tests must be state-independent.** A case that books "today" passes until the
   feature actually runs in production, then fails forever. Book a day the company will never live

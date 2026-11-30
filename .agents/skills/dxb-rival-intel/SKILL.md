@@ -88,9 +88,7 @@ and what should **not** be copied, with the reason.
 ## Mechanical discipline
 
 Work is claimed in a ledger **before** it is done, one commit per source, so a crashed session
-redoes exactly one source and never the finished ones. `pnpm test tests/c42` fails the battery if
-a row claims a report that does not exist, if a report is missing a required section, or if a
-reel report's record is a summary instead of a timestamped reading.
+redoes exactly one source and never the finished ones.
 
 ## Boundary
 

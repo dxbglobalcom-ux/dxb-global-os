@@ -37,10 +37,7 @@ seems gone; he does.
 
 The board defines the STATE-versus-EVENT rule; this is how you satisfy it.
 
-- A statement about what is true **now** carries `<!-- STATE: id = value @ date -->`, and its
-  read-only query is registered in `scripts/governance/claims.json`. The gate refuses anything
-  that is not a bare SELECT, and re-measures the value against the live company database on every
-  run — so the number cannot go stale in silence.
+- A statement about what is true **now** carries `<!-- STATE: id = value @ date -->`.
 - A statement about what happened **once** carries its date and `<!-- HISTORY -->`.
 - On a board row, a part that finished is ONE dated note — `✓ <date> — <what finished>`, written with
   `node scripts/board/note-done.mjs <ID> "<note>"` — never a story; the story may stay in the row's own file.

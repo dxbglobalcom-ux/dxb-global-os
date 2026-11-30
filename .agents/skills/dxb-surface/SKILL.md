@@ -14,12 +14,10 @@ QA layer.
 2. **Both locales**, EN and TR
 3. **At least two widths**, and one of them must be the CEO's real windowed class (~1280–1366),
    not only a full-screen baseline — a full-screen photo hides the truncation he actually sees
-4. Walk `references/design-bank/CHECKLIST.md`: overlap, alignment, cut-off, scroll sanity,
+4. Check overlap, alignment, cut-off, scroll sanity,
    language purity, honest zero states, token discipline
-5. Compare against the baselines in `references/design-bank/`
-6. Run `scripts/i18n-purity-check.sh`
-7. Measure horizontal overflow: `scrollWidth === clientWidth` at every tested width
-8. **Open every disclosure on a fixed-height surface** and re-measure — a panel that only
+5. Measure horizontal overflow: `scrollWidth === clientWidth` at every tested width
+6. **Open every disclosure on a fixed-height surface** and re-measure — a panel that only
    overlaps when opened passed every earlier check
 
 **Automatic failures:** a visible "…" truncation · a field that carries no information ·
@@ -79,8 +77,7 @@ Anthropic's Opus 5.5 migration guide ("Frontend design defaults"; written for th
 Fable 5.2 — whoever writes the surface checks its own draft against the list): left without direction, the
 model falls back on a few default looks. None of them is this holding's unless his approved design
 shows it — a cream or off-white page, italic accent words in headlines, numbered "01 / 02 / 03"
-section labels, pill-shaped buttons (the design system keeps full rounding for avatars and status
-dots, `DESIGN_SYSTEM.md:76`). When a draft falls back on another default, add it to this list,
+section labels, pill-shaped buttons. When a draft falls back on another default, add it to this list,
 never to his rulings above.
 
 ## Cleaning up after a design pass

@@ -34,7 +34,7 @@ S="/home/dxb/DxB Global OS/.claude/skills/dxb-research"; export PATH="$S/bin:$PA
 **Both sides, every time** <!-- CEO-OK: research-claude-web-and-toolbox-together-2026-10-15 -->: on either road a
 search uses Claude's own WebSearch/WebFetch AND this toolbox, never one alone, and a number found on one side is
 checked on the other — the official page settles a disagreement. Measured 2026-10-15 on five questions, judged
-blind: both together 23/25, Claude web alone 21, the toolbox alone 21 (`.planning/quick/20261015-arama-testi/`).
+blind: both together 23/25, Claude web alone 21, the toolbox alone 21.
 
 **ChatGPT researches beside us** (his standing word, 2026-11-07 <!-- CEO-OK: research-chatgpt-side-every-time-2026-11-07 -->;
 scoped on his word of 2026-11-16 <!-- CEO-OK: section-e-his-rules-fixed-2026-11-16 -->): on the deep road every time, and on the quick road when the

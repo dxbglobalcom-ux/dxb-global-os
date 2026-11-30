@@ -22,30 +22,26 @@ are already in the opening: never re-read them.
 
 1. The always-on core — `.claude/CLAUDE.md` (already loaded)
 2. **What this holding IS** — the core carries it in short. Open the long form
-   (`MASTER_PLAN.md` §1 · `HOLDING_OS_PRODUCT_SPEC.md` §§2-4 · `00-CEO-DIRECTIVE-BEKLENTILER.md`)
+   (`00-CEO-WISHES.md` §§3-4 · `00-CEO-DIRECTIVE-BEKLENTILER.md`)
    when the work touches what the product is, what it must never resemble, or the CEO's 19 control
    areas.
 3. `HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md` — what is open, and only that; its own first
    lines say which row comes first
 4. The spec that owns the row you are taking — reached from the row itself, not by browsing
-5. `HOLDING-OS-MASTER-PLAN/00-INDEX.md` — **only** when you need the registered-adaptation table
-   (a deferral or deviation), or the corpus map. It is a ledger, not an orientation document.
-6. Only the code, tests, schemas and references that row needs
+5. Only the code, tests, schemas and references that row needs
 
-The whole repository, the archive, other specs, other rows' research and the rival reports are not part
-of the opening read; open them when the job needs them. `.planning/STATE-ARCHIVE.md` is history:
-open it to answer *"why was this decided"*, never to learn the current state.
+The whole repository, other rows' research and the rival reports are not part
+of the opening read; open them when the job needs them.
 
 ## Where things are
 
 | Drawer | What is in it |
 |---|---|
-| `HOLDING-OS-MASTER-PLAN/` | the plan, once — the specs, his directives (`00-CEO-DIRECTIVE-*`), the open-work board |
+| `HOLDING-OS-MASTER-PLAN/` | the plan, once — his wishes (`00-CEO-WISHES.md`), his directives (`00-CEO-DIRECTIVE-*`), the open-work board |
 | `docs/ceo-directives/` | his most recent written orders |
-| `.planning/` | `STATE.md` (today's photo) · `board-rows/` (each row's full record) · `quick/` (each audited job's Sol report and evidence) · `STATE-ARCHIVE.md` (history) |
+| `.planning/` | `STATE.md` (today's photo) · `board-rows/` (each row's full record) · `quick/` (each audited job's Sol report and evidence) |
 | `scripts/governance/` | `ceo-approvals.json` (what he has approved, in his words) · the rulers · `refuter.sh` (Sol's only door) |
-| `apps/` | `dashboard` (his screen) · `jarvis` (voice) |
-| `packages/` | the engine — kernel, orchestrator, gateway, hook, hr, memory-router, observability, outbox-executor (the scheduler), revenue, shared, voice, dxb-mcp (the house bus) |
-| `db/` · `supabase/` | the migrations, the seed and the local stack's set-up; the construction engine is spelled once in `tests/construction-engine.ts` |
-| `tests/` | the battery, run against the construction's own engine, never the company's |
+| `foundation/` | the new foundation (row **B85**) — `bench` · `chain` · `clock` · `lock` · `locks` · `tests`; `pnpm foundation:test` |
+| `db/` | the new foundation's SQL — `schema/` · `functions/` · `reference/` |
+| `tools/` | the construction's own tools — `motion-graphics` · `scrollcraft` · `studio-prompts` · `video-use` · `tests/` (`pnpm tools:test`) |
 | `.claude/` | `CLAUDE.md` (the always-on core) · `CUPBOARD.md` (the tools, printed at the opening) · the doors (`skills/`) · the hooks |

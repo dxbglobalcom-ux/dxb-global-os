@@ -37,7 +37,7 @@ He keeps the two methods apart on purpose, to try both on the same kind of job a
 11. **The code.** Each piece is tried with its own test.
 12. **The second eye.** The other chief engineer reads the change before it is committed.
 13. **The commit.** The lead commits the pieces it verified.
-14. **All the tests.** Typecheck and the whole battery (dxb-team3 §5).
+14. **All the tests.** Typecheck and the whole suite (dxb-team3 §5).
 15. **Sol.** One blind pass: A blocks, B is fixed now, C goes into the report.
 16. **The fixes.** Made, and the tests run again.
 17. **The report.** The lead tells him in a few lines: what waits on him, what changed, what was found.
