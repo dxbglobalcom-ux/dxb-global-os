@@ -28,7 +28,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/guard-connection.test.ts": "59f45f198fed15bb71282831fd5e00db359d2d4c",
-    "foundation/tests/bench/guard-decision.test.ts": "079e1d0cc03db69f00036a8703c1d553628274a7",
+    "foundation/tests/bench/guard-decision.test.ts": "20ce944a9b60ce6f0af95263f7bd2f82f7bcb7d9",
     "foundation/tests/bench/host-lock.test.ts": "5ddd496d588617011861286ffd51a000586df163",
     "foundation/tests/bench/instance-unfinished.test.ts": "f40ecebbc68cf95917edef50e6f55ac9c7212939",
     "foundation/tests/bench/instance.test.ts": "680579f032ca4201896531409d80d110f8050b5f",
@@ -273,22 +273,6 @@
         "decide — an identity is allowed only when the list holds all three of its fields"
       ],
       "name": "does not assemble a match from two listed identities",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "decide — the list is the only authority: a refusal is not-listed or unreadable, and nothing else"
-      ],
-      "name": "RefusalReason is exactly not-listed or unreadable",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "decide — the list is the only authority: a refusal is not-listed or unreadable, and nothing else"
-      ],
-      "name": "decide answers allowed or not-listed — unreadable is said before decide is asked",
       "count": 1
     },
     {
