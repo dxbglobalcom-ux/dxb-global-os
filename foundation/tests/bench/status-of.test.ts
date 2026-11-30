@@ -19,7 +19,6 @@ const KONG = "bbbb2222bbbb";
 const container = (id: string, over: Partial<BenchContainer> = {}): BenchContainer => ({
   id,
   name: `supabase_service_${id}_DxB_Foundation`,
-  project: "DxB_Foundation",
   createdAt: "2026-11-23T00:10:05.000000000Z",
   volumes: [],
   running: true,

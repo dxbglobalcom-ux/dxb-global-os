@@ -4,7 +4,7 @@ import type { Step } from "../../roles/fixtures/the-run.ts";
 import { asTheInstaller, expectChainSaid } from "../../snapshot/fixtures/changes.ts";
 import {
   type RoutineSaid, differing, openDefinersOutsideOn, readAfter, refusalToTheOwner, rootBeforeTheThirdFile, routineAclsOutside,
-  routinesReadOn, saidOf, theInstallersDefaultOnRoutines, thirdFileText,
+  routinesReadOn, saidOf, theInstallersDefaultOnRoutines, theOwnersDefaultsAround, thirdFileText,
 } from "../fixtures/the-routines.ts";
 import { COMMAND_MS, inventoryPrinted, keptAside, printedBy } from "../fixtures/the-outside.ts";
 import type { TheRun } from "./the-build.ts";
@@ -97,6 +97,14 @@ export function beforeTheThirdFile(step: Step, run: TheRun): void {
     expect(await refusalToTheOwner(thirdFileText(), PLANTED_OPEN)).toBe(`${STILL_OPEN}${AN_OPEN_DEFINER}`);
     await expectNothingOutsideSince(run.fresh);
     expect(differing(run.freshAcls, await routineAclsOutside())).toEqual([]);
+  });
+
+  step("B.1f (piece 7b §5 T1.8) the wrong role fails where nothing is open: the third file's text as os_owner, nothing planted, in one transaction rolled back → refused by the server, 42501, at its default-privilege statement; neither os_owner's nor the installer's database-wide default privileges on routines differ from just before, by pg_default_acl read on the same session", 2 * COMMAND_MS, async () => {
+    const around = await theOwnersDefaultsAround(thirdFileText());
+    expect({ code: around.code, message: around.message }).toEqual({ code: "42501", message: "permission denied to change default privileges" });
+    // Before: the installer holds no row of its own; os_owner's is the one 0002 wrote, PUBLIC's EXECUTE already out of it.
+    expect(around.before).toEqual(["os_owner: os_owner EXECUTE option f by os_owner"]);
+    expect(around.after).toEqual(around.before);
   });
 }
 

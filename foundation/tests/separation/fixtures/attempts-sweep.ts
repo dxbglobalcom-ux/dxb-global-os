@@ -8,7 +8,7 @@ import { asLogin } from "../../roles/fixtures/tcp-logins.ts";
 import { type Attempt, type Catalogued, type Predicted, attempted, cataloguedFor, objectsPredicted, predictedFor, said, sentAndUntried } from "./attempts-catalogue.ts";
 import { OUTSIDE } from "./attempts-classes.ts";
 import { EVERYTHING_GRANTED, FIXTURE_SCHEMA } from "./attempts-fixtures.ts";
-import { rolledBack, whoIs } from "./attempts-forms.ts";
+import { answerTo, rolledBack, whoIs } from "./attempts-forms.ts";
 
 export type Swept = {
   role: string;
@@ -30,13 +30,30 @@ export const formsOnTheFixture = async (client: Client, role: string): Promise<A
 export async function sweptAs(role: FoundationLogin, readEarlier?: Catalogued): Promise<Swept> {
   const { predicted, counted } = readEarlier ?? (await cataloguedFor(role, OUTSIDE));
   const { sent, untried } = sentAndUntried(predicted);
-  return asLogin(loginConnectionString(role), async (login) => {
+  const attempts = await afterEveryFormSucceeded(role, (login) => attempted(login, sent));
+  return { role, counted, met: objectsPredicted(predicted), attempts, untried };
+}
+
+/**
+ * Each statement's answer as `role`, as a denial counts (§6.C): on the same connection as the sweep's — the login seen
+ * to be itself, every form first seen to succeed on the fixture, each statement in a savepoint of its own, the login
+ * seen to be itself again — in one transaction rolled back.
+ */
+export const answeredAs = (role: FoundationLogin, statements: readonly string[]): Promise<string[]> =>
+  afterEveryFormSucceeded(role, async (login) => {
+    const answers: string[] = [];
+    for (const statement of statements) answers.push(await answerTo(login, statement));
+    return answers;
+  });
+
+/** `work` on a connection of `role`'s own, inside a transaction rolled back, once every form succeeded on the fixture there; the login seen to be itself before and after. */
+const afterEveryFormSucceeded = <T>(role: FoundationLogin, work: (login: Client) => Promise<T>): Promise<T> =>
+  asLogin(loginConnectionString(role), async (login) => {
     expect(await whoIs(login)).toBe(`${role} ${role}`);
-    const attempts = await rolledBack(login, async () => {
-      expect((await formsOnTheFixture(login, role)).map(said), `${role}: every form on the fixture, before the sweep`).toEqual(EVERYTHING_GRANTED.answers);
-      return attempted(login, sent);
+    const done = await rolledBack(login, async () => {
+      expect((await formsOnTheFixture(login, role)).map(said), `${role}: every form on the fixture, before the attempts`).toEqual(EVERYTHING_GRANTED.answers);
+      return work(login);
     });
     expect(await whoIs(login)).toBe(`${role} ${role}`);
-    return { role, counted, met: objectsPredicted(predicted), attempts, untried };
+    return done;
   });
-}

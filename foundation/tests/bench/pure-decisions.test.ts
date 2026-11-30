@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import {
+  BENCH,
   ExposureRefused,
   InstanceStands,
   RemovalRefused,
@@ -32,7 +33,6 @@ type Published = BenchContainer["published"][number];
 const publishing = (name: string, ...published: Published[]): BenchContainer => ({
   id: `${name}-id`,
   name,
-  project: "DxB_Foundation",
   createdAt: "2026-11-23T00:10:05.000000000Z",
   volumes: [],
   running: true,
@@ -100,6 +100,41 @@ describe("configMismatch — the stack's config must say the bench's project and
     const mismatch = configMismatch(withLine(line, replacement));
     expect(mismatch).toEqual(expect.any(String));
     expect(mismatch).toMatch(named);
+  });
+});
+
+// ---- the bench's own address
+
+/** Every setting a TOML text writes — not one in a comment — as `<section>.<key>` with its value as written. */
+function settingsWritten(toml: string): Map<string, string> {
+  const settings = new Map<string, string>();
+  let section = "";
+  for (const line of toml.split("\n")) {
+    const header = /^\[([^\]]+)\]\s*$/.exec(line);
+    if (header !== null) section = header[1] ?? "";
+    const setting = /^([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$/.exec(line);
+    if (setting !== null) settings.set(section === "" ? (setting[1] ?? "") : `${section}.${setting[1] ?? ""}`, setting[2] ?? "");
+  }
+  return settings;
+}
+
+/** The port settings of a config — `port`, and every `<name>_port` — that are not a number from 54500 to 54599: `<setting> = <value>`. */
+const portsBeyondTheBenchs = (toml: string): string[] =>
+  [...settingsWritten(toml)]
+    .filter(([setting]) => /(^|\.)([a-z0-9_]+_)?port$/.test(setting))
+    .filter(([, value]) => !/^\d+$/.test(value) || Number(value) < 54_500 || Number(value) > 54_599)
+    .map(([setting, value]) => `${setting} = ${value}`);
+
+describe("the bench's own address — what it is called, its two ports and the one address it binds; every port of its config its own, and no seed", () => {
+  it("BENCH names the project DxB_Foundation, the API on 54521, the database on 54522, its network, and 127.0.0.1 as the only address it binds", () => {
+    expect(BENCH).toEqual({ project: "DxB_Foundation", apiPort: 54521, dbPort: 54522, network: "dxb_foundation_bench", bind: "127.0.0.1" });
+  });
+
+  it("the committed config sets every port — port and each *_port, the shadow database's among them — from 54500 to 54599, and seeds nothing", () => {
+    const written = settingsWritten(committed);
+    expect([written.get("api.port"), written.get("db.port"), written.get("db.shadow_port")]).toEqual(["54521", "54522", "54520"]);
+    expect(portsBeyondTheBenchs(committed)).toEqual([]);
+    expect(written.get("db.seed.enabled")).toBe("false");
   });
 });
 

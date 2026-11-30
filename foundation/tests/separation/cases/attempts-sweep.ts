@@ -5,8 +5,8 @@ import { asTheInstaller } from "../../snapshot/fixtures/changes.ts";
 import { NEVER_CALLED, type Predicted, cataloguedFor, mismatches, named, said } from "../fixtures/attempts-catalogue.ts";
 import { heldBy } from "../fixtures/attempts-cells.ts";
 import { OUTSIDE, USABLE_OUTSIDE } from "../fixtures/attempts-classes.ts";
-import { isRefused, isRefusedAtTheObject, refusedAtTheSchema } from "../fixtures/attempts-forms.ts";
-import { sweptAs } from "../fixtures/attempts-sweep.ts";
+import { FORMS, isRefused, isRefusedAtTheObject, refusedAtTheSchema } from "../fixtures/attempts-forms.ts";
+import { answeredAs, sweptAs } from "../fixtures/attempts-sweep.ts";
 
 // Piece 7's SPEC §6.C.2 and §6.C.4: the sweep as each login, held against the catalogue; what the catalogue permits
 // held against what PUBLIC was granted — and both judges seen to go red on one grant the installer plants and takes
@@ -17,14 +17,19 @@ const usable = (one: Predicted): boolean => USABLE_OUTSIDE.includes(one.schema);
 
 /** A table and an invoker function the installer plants in public: born giving a login of the new side nothing. */
 const PLANTED_ON = "public.sep_swept";
-const PLANT = [`create table ${PLANTED_ON} (id integer)`, "create function public.sep_swept_echo(n integer) returns integer language sql as 'select n'"];
-const DROP = [`drop table if exists ${PLANTED_ON}`, "drop function if exists public.sep_swept_echo(integer)"];
+const PLANTED_FUNCTION = "public.sep_swept_echo";
+const PLANT = [`create table ${PLANTED_ON} (id integer)`, `create function ${PLANTED_FUNCTION}(n integer) returns integer language sql as 'select n'`];
+const DROP = [`drop table if exists ${PLANTED_ON}`, `drop function if exists ${PLANTED_FUNCTION}(integer)`];
+
+/** What each login is answered on the two planted, written by hand — not taken from the catalogue: SELECT on the table and EXECUTE on the function refused at the object. */
+const THE_PLANTED_REFUSED = ["42501 permission denied for table sep_swept", "42501 permission denied for function sep_swept_echo"];
 
 export function theSweep(step: Step): void {
-  step(`C.2 the sweep, each login: every relation, sequence and function outside — ${PLANTED_ON} and a function beside it planted in public by the installer among them — each operation: no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it; the plant dropped`, 4 * LOOK_MS, async () => {
+  step(`C.2 the sweep, each login: every relation, sequence and function outside — ${PLANTED_ON} and a function beside it planted in public by the installer among them — each operation: no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it; by the test's own hand besides, each login is refused SELECT on the planted table and EXECUTE on the planted function, 42501, after the same forms succeeded on the fixture on that connection; the plant dropped`, 4 * LOOK_MS, async () => {
     await asTheInstaller(...PLANT);
     try {
       for (const role of THE_FOUR) {
+        expect(await answeredAs(role, [FORMS.select(PLANTED_ON), FORMS.call(PLANTED_FUNCTION, ["integer"])]), role).toEqual(THE_PLANTED_REFUSED);
         const swept = await sweptAs(role);
         expect(mismatches(swept.attempts), role).toEqual([]);
         // Nothing enumerated proves nothing: the sweep met every object the catalogue counts in the classes' schemas.

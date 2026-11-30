@@ -28,6 +28,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/broadcast/cases/delivery-is-not-a-send-that-returned.ts": "ea0ffc252a92a212cfb5c77931db7dad5bb51e6d",
+    "foundation/tests/broadcast/cases/delivery-kept-to-its-own.ts": "3b8f9f6a4d48f03335980a71b0c6f7afd3479289",
     "foundation/tests/broadcast/cases/delivery-not-by-a-clients-own-send.ts": "f51b084db233c759615d370d532343796512e344",
     "foundation/tests/broadcast/cases/delivery-not-on-a-public-channel.ts": "08aac12298b4f00952d2714a0e9ab8d0900e32a6",
     "foundation/tests/broadcast/cases/delivery-not-over-http.ts": "eb39bc87b411cbae1a90a6454bd321e1bad67314",
@@ -47,7 +48,7 @@
     "foundation/tests/broadcast/cases/door-the-row-lands.ts": "572669ff4d062a574d667820384810513d0f345e",
     "foundation/tests/broadcast/cases/door-who-else-writes.ts": "ccbb999d2e229e2c3f4e29067419515ca68df070",
     "foundation/tests/broadcast/cases/door-who-may-call.ts": "f0d5f02205fae00fe72b085f21a9f5f6e789b276",
-    "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts": "78fa86e4f32f8812f4ea654674ce83e7def2fd52",
+    "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts": "92fbdd7f15ae0d014fbf86dd5d31ffe5a42d1f3f",
     "foundation/tests/broadcast/delivery-watch-without-the-bench.test.ts": "45d3becb1458ec26f512722783ad1bf178b0dfad",
     "foundation/tests/broadcast/fixtures/delivery-listeners.ts": "fdd34a53f61b385bea47a3d86eb38f9dd2998c14",
     "foundation/tests/broadcast/fixtures/delivery-scene.ts": "10a0a266e74120a25cf2c2a0791a584eab496875",
@@ -82,7 +83,7 @@
     "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
     "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
     "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
-    "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
     "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
@@ -120,6 +121,14 @@
         "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
       ],
       "name": "T2+ a NAMED fact, not a wall — SPEC §8: the platform's service key speaks on every topic. A private message said over HTTP on an os: topic with the service key as the bearer IS delivered: the request is answered 202, the ready private subscriber receives it whole and with no key added, and no row is written for it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
+      ],
+      "name": "T2+ a listener on os_wake and a listener on a channel of the case's own — two sessions of os_executor's — each hear only their own channel: os_engine's NOTIFY on os_wake is heard by the first, its NOTIFY on the other channel by the second; then each channel is sent a closing notification, after both, and each listener has heard its own two notifications and nothing else",
       "count": 1
     },
     {
@@ -168,6 +177,14 @@
         "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
       ],
       "name": "T2+ the same send by a signed-in client whose channel was joined with the broadcast option self: true still brings the sender nothing, and nobody else anything: it and a second signed-in client are ready on the private os: topic; it says a broadcast on its channel and is answered \"ok\"; the sender, and then the other client, each receive a message of their own through the door, are watched, and hold nothing of what was said; the topic holds those two rows more and no other",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
+      ],
+      "name": "T2+ two signed-in clients, each ready on a private os: topic of its own, receive only their own topic's messages: a message through the door on the first topic arrives at the first, whole and with its row's id, and one on the second at the second; each then receives a closing message of its own on its own topic, is watched, and holds nothing of the other topic — its message, nor any mark of its readiness",
       "count": 1
     },
     {

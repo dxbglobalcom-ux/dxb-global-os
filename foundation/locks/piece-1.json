@@ -32,10 +32,10 @@
     "foundation/tests/bench/host-lock.test.ts": "5ddd496d588617011861286ffd51a000586df163",
     "foundation/tests/bench/instance-unfinished.test.ts": "f40ecebbc68cf95917edef50e6f55ac9c7212939",
     "foundation/tests/bench/instance.test.ts": "680579f032ca4201896531409d80d110f8050b5f",
-    "foundation/tests/bench/pure-decisions.test.ts": "66e56b7d6e1aacdb188289f9897a1f25966dda42",
-    "foundation/tests/bench/removal-authority.test.ts": "7f891b644b2cf46970170b2ceb3e50cc85d8c5e0",
+    "foundation/tests/bench/pure-decisions.test.ts": "13c00a1216a5782056e4b76e56bcd112493a1039",
+    "foundation/tests/bench/removal-authority.test.ts": "f3c5d53f7fe244baa841f450b0602af47b75125c",
     "foundation/tests/bench/state-directory.test.ts": "e9d082ff103162fb722922efe08b3644b10291d8",
-    "foundation/tests/bench/status-of.test.ts": "06d9843ca0111d7606786b8b830e3fe585755a36",
+    "foundation/tests/bench/status-of.test.ts": "384fee32e2cd30ec69ecb85c91ac50b81f11442a",
     "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
@@ -705,6 +705,22 @@
         "exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named"
       ],
       "name": "names each one: a port bound on 127.0.0.1 and also on the LAN, and another container's on every address",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/pure-decisions.test.ts",
+      "suite": [
+        "the bench's own address — what it is called, its two ports and the one address it binds; every port of its config its own, and no seed"
+      ],
+      "name": "BENCH names the project DxB_Foundation, the API on 54521, the database on 54522, its network, and 127.0.0.1 as the only address it binds",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/pure-decisions.test.ts",
+      "suite": [
+        "the bench's own address — what it is called, its two ports and the one address it binds; every port of its config its own, and no seed"
+      ],
+      "name": "the committed config sets every port — port and each *_port, the shadow database's among them — from 54500 to 54599, and seeds nothing",
       "count": 1
     },
     {

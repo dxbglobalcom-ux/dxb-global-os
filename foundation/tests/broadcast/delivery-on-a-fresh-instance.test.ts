@@ -6,6 +6,7 @@ import { command, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { deliveryIsNotASendThatReturned } from "./cases/delivery-is-not-a-send-that-returned.ts";
+import { deliveryKeptToItsOwn } from "./cases/delivery-kept-to-its-own.ts";
 import { deliveryNotByAClientsOwnSend } from "./cases/delivery-not-by-a-clients-own-send.ts";
 import { deliveryNotOnAPublicChannel } from "./cases/delivery-not-on-a-public-channel.ts";
 import { deliveryNotOverHttp } from "./cases/delivery-not-over-http.ts";
@@ -84,6 +85,7 @@ describe("piece 9 — delivery on a fresh instance: what a door of os sends by o
   deliveryNotOverHttp(aCase);
   deliveryOpenSignUp(aCase);
   deliveryWakeByNotify(aCase);
+  deliveryKeptToItsOwn(aCase);
 
   // Not one of §5's six: the figures the bounds of fixtures/delivery-subscriber.ts are weighed against, said by the
   // run itself. The annotation is printed by a reporter that prints annotations (`--reporter=verbose`), and by no other.

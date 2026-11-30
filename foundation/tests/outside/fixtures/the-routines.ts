@@ -115,6 +115,47 @@ export async function theInstallersDefaultOnRoutines(): Promise<string[] | "no r
   return sortedByBytes(rows.flatMap(([item]) => (item === null ? [] : [item])));
 }
 
+// Every role's database-wide row of pg_default_acl for routines (schema 0): one row an item of it, `<role>: <item>`, each
+// item spelled as a routine's is above; a row whose ACL holds no item answers `<role>: no item`.
+const EVERY_ROLES_DEFAULT_ON_ROUTINES = `
+  select pg_catalog.pg_get_userbyid(d.defaclrole)::text || ': ' || coalesce(
+           case when item.grantee = 0 then 'PUBLIC' else pg_catalog.pg_get_userbyid(item.grantee)::text end
+             || ' ' || item.privilege_type || ' option ' || (case when item.is_grantable then 't' else 'f' end)
+             || ' by ' || pg_catalog.pg_get_userbyid(item.grantor)::text,
+           'no item')
+    from pg_catalog.pg_default_acl d
+    left join lateral pg_catalog.aclexplode(d.defaclacl) item on true
+   where d.defaclnamespace = 0 and d.defaclobjtype = 'f'`;
+
+/** Every role's default privileges on the routines it makes in any schema of the database, as `client` reads them from pg_default_acl now; sorted by bytes. */
+async function everyRolesDefaultOnRoutinesOn(client: Client): Promise<string[]> {
+  return sortedByBytes((await client.query({ text: EVERY_ROLES_DEFAULT_ON_ROUTINES, rowMode: "array" })).rows.map(([item]) => item as string));
+}
+
+/** What a text said as os_owner met, and every role's database-wide default privileges on routines on either side of it. */
+export type TheOwnersDefaults = { code: string; message: string; before: string[]; after: string[] };
+
+/**
+ * This text said as os_owner, with nothing planted, in a transaction that is rolled back however it ends: the SQLSTATE
+ * and the message the server refused it with — "none" and "not refused" when it was not — and every role's database-wide
+ * default privileges on routines read on the same session just before the text and just after it, a refusal's
+ * savepoint rolled back first. What a text that passed changed is in the second reading.
+ */
+export const theOwnersDefaultsAround = (sql: string): Promise<TheOwnersDefaults> =>
+  readAfter([], async (client) => {
+    const before = await everyRolesDefaultOnRoutinesOn(client);
+    await client.query("savepoint the_text");
+    let refused = { code: "none", message: "not refused" };
+    try {
+      await client.query("set local role os_owner");
+      await client.query(sql);
+    } catch (failure) {
+      refused = { code: (failure as { code?: string }).code ?? "no code", message: failure instanceof Error ? failure.message : String(failure) };
+      await client.query("rollback to savepoint the_text");
+    }
+    return { ...refused, before, after: await everyRolesDefaultOnRoutinesOn(client) };
+  });
+
 /**
  * These statements said by the installer, then what `read` reads on the same session — in a transaction that is
  * rolled back however it ends, so that nothing of it is left.

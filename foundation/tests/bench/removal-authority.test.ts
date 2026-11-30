@@ -19,7 +19,6 @@ const AUTH = "cccc3333cccc";
 const benchContainer = (id: string, over: Partial<ContainerFacts> = {}): ContainerFacts => ({
   id,
   name: `supabase_service_${id}_DxB_Foundation`,
-  project: "DxB_Foundation",
   createdAt: "2026-11-23T00:10:05.000000000Z",
   volumes: [],
   ...over,
@@ -110,7 +109,7 @@ describe("removal authority — with the record of a made instance", () => {
   });
 
   it("a label and a name of the bench do not make a stranger removable", () => {
-    const lookalike = benchContainer("eeee5555eeee", { name: "supabase_db_DxB_Foundation", project: "DxB_Foundation" });
+    const lookalike = benchContainer("eeee5555eeee", { name: "supabase_db_DxB_Foundation" });
     expect(() => selectRemovalTargets([lookalike], record, [DB_VOLUME])).toThrow(RemovalRefused);
   });
 });
