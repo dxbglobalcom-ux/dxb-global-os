@@ -8,12 +8,12 @@ is the whole evidence set of piece 14.
 This file cuts PLAN.md §6 "stage 0" into pieces a session can finish. It was audited blind twice on 2026-11-22
 (`ASTRA.md`, `fable-audit.md`; the audited draft is `blind/BUILD.md`) and rewritten to both. It designs nothing
 PLAN.md has not decided; a choice PLAN.md left to the build is marked **[choice]**, and the one place where the
-measurements change PLAN.md's wording is marked **[adaptation]**. The bench as it is today: `BENCH-FACTS.md`.
+measurements change PLAN.md's wording is marked **[adaptation]**.
 
 ## 1. The adaptation — the foundation gets a bench of its own [adaptation]
 
 PLAN.md §6 says: the new schema "beside the old one in the construction engine … with the old battery running beside
-it". Two measured facts make that unsound on today's bench:
+it". Two measured facts made that unsound on the old bench:
 
 - **The old battery rewrites privileges for every role in the cluster on each run.** Its host half runs
   `scripts/b36/prove-window-escapes.mjs`, which re-seals with `company-one-way-window.sql`; that file hands grants
@@ -25,14 +25,10 @@ it". Two measured facts make that unsound on today's bench:
   another schema. One old test also pins the exact policy set on `realtime.messages`
   (`tests/phase8/broadcast-triggers.test.ts:106-119`), which the new broadcast must extend.
 
-**What is built instead.** Two construction instances:
+**What is built instead.**
 
-- **The old bench** (`DxB_Build`, port 54422) stays the old system's, whole and untouched. The old battery runs there
-  as today. Nothing of the foundation is installed on it, and no old file, test or installer is edited.
-- **The foundation's bench** — a second local Supabase stack of the same version, made and destroyed by one script.
-  The platform is real (sign-in, broadcast); the old chain is applied to it once, so the old schema stands beside the
-  new one **in the same database** — which is what PLAN.md decision 1 needs and what stage 5's move will meet. It is
-  disposable by construction: a clean install is a new instance, never a removal.
+- **The foundation's bench** — a local Supabase stack, made and destroyed by one script. The platform is real
+  (sign-in, broadcast). It is disposable by construction: a clean install is a new instance, never a removal.
 
 Decision 1 stands as he approved it: one database, the new schema beside the old one, the company untouched until
 stage 5. What changes is one clause of stage 0's text: the old battery does not run against the database that holds
@@ -91,13 +87,11 @@ ownership and is never the authority to remove.
 | The chain's files | `db/schema/` · `db/functions/` (one door function per file) · `db/reference/` (vocabularies the code owns) |
 | The snapshot | `foundation/tests/snapshot/expected/real.snapshot.txt` — written by hand from the piece's contract by a test hand, never by the code under test, and held by piece 6's lock (piece 6's SPEC §7) |
 | The foundation's code | `foundation/*` — a workspace root; each subject a package (`chain`, `bench`, `tests`) |
-| The foundation's bench | its address, its refused identities and its guard live in `foundation/bench`; the list of made instances and the host lock are machine state (piece 1) — nothing is imported from the old `tests/` or `tools/` |
+| The foundation's bench | its address, its refused identities and its guard live in `foundation/bench`; the list of made instances and the host lock are machine state (piece 1) |
 | The test locks | `foundation/locks/` |
 
 His policy data needs no kind of its own in the runner: a seed is a versioned change, applied once.
-Old files touched: `pnpm-workspace.yaml`, root `package.json`, `pnpm-lock.yaml`. No old test, package, migration,
-script or installer is edited. The new battery runs on the host, not inside the old construction sandbox; it carries
-its own guard that no company address or key appears under `foundation/`.
+The new battery runs on the host; it carries its own guard that no company address or key appears under `foundation/`.
 
 ## 5. How a piece is built
 
@@ -449,7 +443,7 @@ before the contract, and what the cut above did not know: the opening is this be
 only, the company's database and the old bench give PUBLIC no definer routine (0 of 96) — the old system's one-way
 window closed them there, and the foundation's bench carries the old chain without it. The file is still the
 chain's: the new system's separation does not rest on a script of the system it replaces. What stands:
-**`db/schema/0003-old-definer-functions-closed.sql`** — EXECUTE on every SECURITY DEFINER routine outside the new
+**`db/schema/0003-definer-functions-closed.sql`** — EXECUTE on every SECURITY DEFINER routine outside the new
 side that PUBLIC may execute is handed by name to every role that holds it at that moment, measured per routine (the
 old window's own rule, and the mistake it made on 2026-08-24 kept out by a matrix of every role against every
 definer routine before and after), a predefined role and a role of the chain excepted, and taken from PUBLIC; what
@@ -617,7 +611,7 @@ PLAN.md §2 A and §2 F:** only a superuser can give the lock functions, so "the
 carried out for `pg_catalog`: on the company its superuser gives three by name — `pg_try_advisory_lock(bigint)` to
 the installer before the chain starts (the chain's OWN lock needs it: older than this piece, found here), and
 `pg_advisory_xact_lock(bigint)` to `os_owner` and to `os_engine` after the chain's first file made them; the chain
-stops at `0006` by itself and goes on after the grant (`foundation/tests/clock/as-on-the-company.test.ts` holds the
+stops at `0006` by itself and goes on after the grant (`foundation/tests/clock/on-a-platform-closed-to-public.test.ts` holds the
 whole path with PUBLIC's taken away). **For piece 11 (the queue) and every later piece:** read this file's Done
 notes for a sentence that names your piece before the contract is written — the lead of this one read only its own
 paragraph. **For every later real file:** the `rows` text reads every table of the foundation's schemas (the

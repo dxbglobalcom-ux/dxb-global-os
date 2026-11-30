@@ -19,7 +19,7 @@ fifteen places and two routers, a gate whose rule table is consulted on one lane
 truth in memory, state changes written apart from their events, and specs whose base texts describe July.
 
 Three root redraws that each touch most tables cannot be bolted on. The target is therefore drawn whole, small, and
-built as a new chain beside the old one — the sound mechanisms carried over, each named.
+built as a new chain — the sound mechanisms carried over, each named.
 
 ## 1. The eight decisions everything hangs on
 
@@ -130,8 +130,7 @@ possible are there. What is built now is the boundary a seat meets (C).
 - **One birth door for every producer** — Hamza, Reception, the clock and a line, the revenue engine: `job_open`
   takes the source's own key, so the same mail or the same discovery never opens two jobs, and the job, its brief and
   its first parts are born together or not at all. **[0b · B64]** `job_open` runs the halal screen on the brief
-  before anything is born; a hit refuses the birth and records the refusal with its source and key (today's
-  behaviour, carried).
+  before anything is born; a hit refuses the birth and records the refusal with its source and key.
 - **What a job starts with is decided from separate inputs** — its type, its value tier, whether a registered pattern
   exists, the door it came through, whether it goes to a client — as A26–A32 say: a simple job runs its pattern; a
   normal one gets a plan; a valuable one two plans and a blind audit, and plans only its difference when its type is
@@ -165,7 +164,7 @@ possible are there. What is built now is the boundary a seat meets (C).
   small payload without content — written by the door that changes the state.
 - **The state rows are the truth; the trail is the record and the wake.** Nothing derives state by tailing events:
   the engine is woken and reads the state; a live surface gets a notification that means "look" and, after a
-  disconnect, reads the current state again — today's rule, kept. No replay and no cursor for a live surface; reading a closed
+  disconnect, reads the current state again. No replay and no cursor for a live surface; reading a closed
   period's trail in order is a report over finished rows (N.2). If a consumer ever has to
   follow the trail itself, it reads in commit-safe order; that is not built now.
 - The engine's own state is rows: open runs, each seat idle or working and on what, when the engine last looked and
@@ -215,8 +214,7 @@ the door that adds a model, with B08.
 
 - **Kept:** the enqueue in the same transaction, the forward-only guard with one decision, the re-check at
   execution.
-- **Repaired — what he approved is what runs.** Today only the status is guarded: the payload and the action type
-  can change after the decision and the executor reads them at execution. Once a row leaves draft every column but
+- **Repaired — what he approved is what runs.** Once a row leaves draft every column but
   the decision fields is frozen; a decision requires the deciding principal; an approved row cannot be removed; the
   row hangs on its job, part and company.
 - **Repaired — the request has an identity of its own.** `action_requests`: one row per act a run asks for, with a
@@ -242,7 +240,7 @@ the door that adds a model, with B08.
   request's key handed to the provider, records the result; bounded retry then an alert; no handler fails at once;
   an act cut mid-way where the provider gives no idempotency is parked for review, never repeated by itself. One
   handler registry; the executor refuses to start when its handlers and the registry differ.
-- The quality and halal gates (the hook library) stay as steps of the seat runner that no flag skips; the halal
+- The quality and halal gates stay as steps of the seat runner that no flag skips; the halal
   screen is not switchable; a failed read refuses.
 - **[0b · B15] Each agent carries an autonomy level** that only his door sets, audited; the classifier reads the
   acting agent's level after the locked rules — a level may relax a class that is not locked, never a locked one.
@@ -255,14 +253,14 @@ the door that adds a model, with B08.
 
 ### I. Context, prompt assembly and memory's door
 
-- **One assembler** (today's `prompt-core`, extended): what never changes first — identity card, standing layer, the
+- **One assembler**: what never changes first — identity card, standing layer, the
   job book, the fixed tool set; then the desk read taken at the start; then conversation, appended only; last what
   changes per turn — recalled memory, new desk entries, the open-items list. No clock in the standing layer.
 - **Memory's write door** stays (the fixed kind-to-store table, quarantine for web, mail and video) and is repaired:
   redaction where the spec says; the row is the truth and the note file is produced from it, again after a crash; a
   recall names its kind, and the time and cost of what remains on the hot path — the query's embedding — are measured;
   every entry carries company and client, and the recall applies the boundary of C.
-- The desk is not memory. At a job's close, lessons are proposed into the book's notes or into memory the existing way.
+- The desk is not memory. At a job's close, lessons are proposed into the book's notes or into memory.
 
 ### J. Money records
 
@@ -607,8 +605,7 @@ is; what touches the holding as a whole or his rules comes to the CEO; nothing i
 it. The assembler is the one place that decides what enters a context, with a budget for each source: the
 book's short part, the slice, a few matched memory entries; nothing is poured in whole. Memory keeps the same rule as
 the desk — written whole, read in slices, each entry knowing its company and client. How well memory recalls is not
-this job's: it is measured when the V2 memory (B87) is built, by its list of business questions (today the company holds 5
-memory rows).
+this job's: it is measured when the V2 memory (B87) is built, by its list of business questions.
 
 **Not measured, and said so.** The slice's budget, the length limit of a result and the handover threshold are
 settings with starting values named as unmeasured; they are set per model from the holding's own work — the same job
@@ -651,9 +648,8 @@ feedback. This section adds no mechanism to them. It records what the evidence g
    seat: what it does, the tools and data it may touch, the skills attached, a model and an effort the owner chooses.
    No character file is written, loaded or shown. Departments stay; what a job needs to know stays, as skills. The
    order of the removal, so that nothing in force is lost with the files:
-   - Section 12 ("Discipline DNA & Islamic conduct", the same in all 213 files, reaching a worker today only inside
-     its persona body — `packages/voice/src/prompt-core.ts`, `personaBlock`) is first delivered, word for word, from
-     one shared source to every agent, and a gate fails when it is missing.
+   - Section 12 ("Discipline DNA & Islamic conduct", the same in all 213 files) is first delivered, word for word,
+     from one shared source to every agent, and a gate fails when it is missing.
    - The files are read once for the lines that rest on his recorded word; each gets its home — the shared layer or
      the job type's skill.
    - Then the files, the persona door, the persona gate, the persona standard of the HR package and the code that
@@ -792,8 +788,7 @@ Each stage ends with something that runs.
 The board's rows ride on these stages in the order he approved on 2026-11-22: `reorder/ORDER.md`.
 
 Stage 0 is cut into pieces in `stage-0/BUILD.md` (audited blind twice, 2026-11-22). It adapts one clause above on what the
-audits measured: the foundation gets a construction bench of its own, with the old chain applied and the new schema
-beside it in one database; the old battery keeps running on the old bench, which the foundation does not touch.
+audits measured: the foundation gets a construction bench of its own.
 
 The scan of the board's open rows is checked at the source (`stage-0/scan/WEIGHED.md`, 2026-11-22): of 66 findings,
 twelve are needs this plan did not carry. Eleven entered it as sentences marked **[0b]** under the sections that own
@@ -856,8 +851,7 @@ the model and the level are not lowered to fit a week.
 
 ## 9. Risks
 
-1. **A rebuild that runs long with nothing new alive.** The thin job first; every stage ends runnable; the old
-   system stays whole meanwhile — it is not running today.
+1. **A rebuild that runs long with nothing new alive.** The thin job first; every stage ends runnable.
 2. **Behaviour the old code carries that no document states.** The carry list, views and RPCs included.
 3. **The design is drawn before the rival synthesis (B22) and the V2 screens (B32).** It is not claimed compatible
    with a text nobody has read: when the synthesis is written, this design is read against it, and what changes comes
