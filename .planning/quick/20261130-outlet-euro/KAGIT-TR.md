@@ -86,7 +86,8 @@ Bu adımların hiçbirinde insan yok.
 | Vestiaire | Başvuru, her ürüne uzman bakışı. **Outlet malını almıyor**, yalnız hiç kullanılmamış iadeyi alıyor | Evet | %17 + %3 |
 | Secret Sales (İngiltere) | Başvuru; yalnız marka ve perakendecilerle çalışıyor, her üründe barkod | Evet | Pazarlıkla |
 | GOAT, KREAM | Davet ya da sözleşme | Seçilmiş satıcı | %5,5–9,5 |
-| Vinted, Poshmark, Mercari ABD | Kişisel eşya yeri. Vinted yeni ve toplu malı yasaklıyor, Poshmark ABD adresi istiyor | Hayır | — |
+| Vinted, Facebook Marketplace, Kleinanzeigen, Leboncoin, Wallapop, Subito, Dubizzle, Mercari | **Yok.** Kişinin kendi eşyası gibi ilan; kararınızla giriliyor. Vinted'in kendi kuralı kişi hesabından yeni ve toplu satışı yasaklıyor, bu yüzden hesap kapanabilir; bunu bilerek giriyoruz | Kişi hesabıyla | Çoğunda satıcıdan ücret yok |
+| Poshmark | ABD adresi istiyor | Hayır | — |
 
 **Satıcıların sesi (38 Reddit konuşmasında 550 farklı satıcı):**
 - **Whatnot:** 292 kişinin 82'si sahte ya da çalıntı mal şüphesinden bahsediyor. Güveni kanıt ve fiş kazandırıyor.
@@ -234,7 +235,7 @@ Yayınların filmi, görseli ve açılış cümlesi medya ofisinden gelir. Heyec
 ## 11. İlkemiz için
 
 - Her ürün kartında ürünün durumu, nereden gönderildiği ve teslim süresi yazar. Kusur varsa fotoğrafı konur; iade edilmiş ürüne "iade edilmiş, kullanılmamış" denir.
-- Kişisel eşya için yapılmış yerlerde (Vinted, Kleinanzeigen, Facebook Marketplace) kişi gibi görünüp binlerce yeni ürün satmak hem o yerlerin kuralına aykırı hem ilkemizdeki "aldatma yok"a dokunur. Bu yüzden önerim, dükkân olduğumuzu saklamadan ama kişi kadar kolay ilan verilen yerleri seçmek. Bu kâğıttaki sıralama böyle yapıldı. Siz başka derseniz ona göre kurarım.
+- Alıcıya ne gösteriliyorsa o gider; kimse aldatılmaz. Vinted, Facebook Marketplace ve Kleinanzeigen gibi kişisel eşya yerlerine sizin kararınızla giriliyor. Vinted'in kendi kuralı yüzünden hesap kapanabilir; bunu bilerek giriyoruz.
 
 ---
 
