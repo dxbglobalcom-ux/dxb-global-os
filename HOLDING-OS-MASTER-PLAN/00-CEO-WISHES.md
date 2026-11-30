@@ -6,6 +6,7 @@ The purpose, the three faces, the Ferrari standard and the aliveness law stand i
 ## 0. It is global
 
 - The holding is an international company: it serves every country and every market in the world, and nothing in it is built for one country. Turkish is his language, never the market. — "Ya biz uluslararası bir firmayız ya. Ya bizim için hani Türkiye falan filan yok. … Ya bu uluslararası dünyanın her yerine hitap eden bir holding ya." (2026-11-08) `holding-is-global-not-turkish-2026-11-08`
+- Day one: from the first day of work, everyone who does work in the holding — employees, masters, whoever carries a job — holds its mission and vision in mind, and the holding is built in that awareness. — "Holdingin içerisinde de bu misyon day one diyoruz biz buna." · "hep çalışanların, ustaların, işi yapan herkesin aklında olacak" (2026-11-30)
 
 ## 1. Purpose and revenue
 
@@ -16,7 +17,6 @@ The purpose, the three faces, the Ferrari standard and the aliveness law stand i
 - Employees do real work with real tools on real platforms: research, suppliers, stores, sites, UGC and ad video, Reddit, Meta, Google, Amazon, eBay, Telegram, Threads, offers, contracts, delivery and measurement. (2026-07-16)
 - A global revenue intelligence runs continuously, comparing markets, demand, competition, prices, logistics, fees, tax, ad cost, margin and time-to-revenue, and it is built with the best real tools. — "THESE CAPABILITIES MUST NOT BE SUPERFICIAL." (2026-07-16)
 - When customers e-mail a request, it reaches Hamza automatically, and the holding makes the advertising that brings those customers. — "WHEN CUSTOMERS EMAIL US AND ASK FOR AN AUTOMATION, THAT REQUEST MUST FLOW TO YOU AUTOMATICALLY." (2026-07-16)
-- The first revenue objectives need no capital, or the least possible. Growth starts free, and paid upgrades are bought from earned profit through the money-out approval. — "THE INITIAL OBJECTIVES SHOULD REQUIRE NO CAPITAL, OR THE MINIMUM POSSIBLE CAPITAL." (2026-07-16; 2026-07-17)
 - No fixed figure is a basis for analysis, planning or sizing. A sum he names to show scale is an illustration, not a target. — "500 bin de olur, 5 milyar euro da olur yani, fark etmez." (2026-11-01) `fifty-euro-objective-void-no-fixed-figure-2026-11-01`
 - Success never comes through fabricated revenue, sales at a loss, deceptive marketing, excessive risk or uncontrolled debt or spending. (2026-07-16)
 - Hamza may propose objectives, but the CEO always decides. Proposals rest on strong research done with advanced tools, never on lazy defaults. (2026-07-17)
@@ -91,7 +91,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 ## 5. Aliveness and design
 
 - Every page and panel is alive. The flows between the parts look like light-filled blood moving through vessels, not literal electricity effects. — "HER PANELIN CANLI OLDUĞU YAŞAYAN BİR HOLDİNG." · "ben bunu söyledim diye de hani elektrik şeyi yapmayın" · "Damar bağlantıları ve içinden akan ışıklı kan akımları gibi." (2026-07-29)
-- The system is 2D/3D and animated: lively and exciting, never unserious. No expense is spared on design and computing. — "3d ve animasyonlu animatik bir sistem olsun animatik derken ciddiyetsiz değil CANLI HEYCANLI ANLAMINDA!" · "KESİNLİKLE HİÇ BİR MASRAFTAN KAÇINILMAMALI" (2026-07-29)
+- The system is 2D/3D and animated: lively and exciting, never unserious. — "3d ve animasyonlu animatik bir sistem olsun animatik derken ciddiyetsiz değil CANLI HEYCANLI ANLAMINDA!" (2026-07-29)
 - Pages connect to each other perfectly and every detail is one click away. Charts appear only where they are tied to the business. — "SADE AMA DETAYLARA BİR TIKLA ULAŞILABİLİNEN, SAYFALARIN BİRBİRİYLE BAĞLANTISI MÜKEMMEL" · "GRAFİKLER … BOŞ SAÇMA SAPAN ALAKIZCA DEĞİL" (2026-07-29)
 - The first impression is the centre of a global AI holding: an ultra-premium executive control room showing power, control, precision and depth, in controlled complexity, dense but clear. (2026-07-10)
 - It never looks like a startup, SaaS, template, crypto, gaming, cyberpunk, demo or KPI-card screen. No fake metrics, dummy widgets, decorative data, flat black, neon, cheap glass, excessive minimalism or functionless luxury. (2026-07-10)
