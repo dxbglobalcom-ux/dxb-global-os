@@ -17,6 +17,8 @@ that the project "advances in a mess and specs stay half-finished".
 
 **A reminder, not a rule** (his word, 2026-11-22 <!-- CEO-OK: row-read-against-the-foundation-when-its-work-starts-reminder-2026-11-22 -->): when a row's work starts, the row is read against the foundation's plan (B85, `.planning/quick/20261117-temel/PLAN.md`), and what contradicts it is revised to the foundation.
 
+**A row about a fault or a screen of the earlier build is a lesson, not a repair order** (his word, 2026-11-30 <!-- CEO-OK: fault-rows-are-lessons-not-repair-orders-2026-11-30 -->): it tells how a broken system was made and how it must be instead. It sends nobody to look at the earlier build; it says what the new build must never repeat, and is read when the part it speaks of is built. Such rows stay on the board.
+
 ## The law of this board
 
 1. **A row is opened only on the CEO's word.** The board holds the holding's special parts — the

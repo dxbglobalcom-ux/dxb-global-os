@@ -4281,5 +4281,21 @@
     "conditions": "His yes to the sentence shown to him in Turkish. The same message's remark about laziness in a research hand was said in passing (\"öylesine söyledim aklınızda olsun diye\") and is not a rule.",
     "session": "Fable 5.2 session a0a520e0 — dictated by him, 2026-11-30, about 21:15.",
     "where": ".claude/CLAUDE.md §2 · .claude/skills/dxb-team3/SKILL.md §1 step 1"
+  },
+  "a-failing-thing-is-tried-not-passed-over-2026-11-30": {
+    "date": "2026-11-30",
+    "what": "A rule for every hand, of any model and level: a tool, a source or a step that does not work is not passed over. The hand finds out why and tries to make it work, another way, twice at least, before it turns to a lesser road; what still fails is reported by name — what failed, what was tried, the cause, whether another try is worth it. Written into dxb-team3 §3 and into the seats of helper, gatherer, easy-writer and scout.",
+    "verbatim": "\"bir şeyde bir bozukluk seziyorsa, çalışmıyorsa, bir şeye sorun varsa onu önce bir iki kere dener yani çalışmasıyla. Çalışmıyorsa o zaman not da gelir yani. Çalışmadı. Bir daha deneyelim mi falan filan, çalışmamasının sebebi şu falan gibi. Böyle hemen baktı girdi olmadı geç. Yani böyle de olmaz yani. … Bunu güzel bir kurala çevirebilirsiniz … Bu konuyu da hallet istersen sen güzel bir yere, böyle benim yazdığım bütün o cümleleri değil de düzgün bir şekilde işlenebilir.\"",
+    "conditions": "Dictated. His example — a research hand on Opus medium that used a shallow tool and left the others because they 'did not work' — is an example. He also said a hand may lift its own effort; a hand cannot change its own level, so the lead reopens the piece at a higher level (the lead's wording, told to him). A tool whose paid credit has truly run out is a separate case, his words.",
+    "session": "Fable 5.2 session a0a520e0 — dictated by him, 2026-11-30, about 21:35.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §3 · ~/.claude/agents/helper.md, gatherer.md, easy-writer.md, scout.md"
+  },
+  "fault-rows-are-lessons-not-repair-orders-2026-11-30": {
+    "date": "2026-11-30",
+    "what": "The board rows that describe a fault or a screen of the earlier build stay on the board: they are his critique of a broken system and his word on how it must be instead. They send nobody to look at the earlier build; they say what the new build must never repeat. Written as a note at the board's head. The lead's proposal to close nineteen such rows is dropped.",
+    "verbatim": "\"O ekranlara gidip görmesine gerek yok. Böyle bir ekran vardı. Kurulurken bir daha öyle o tarz ekran istemiyoruz. Yani o tarz hatalar istemiyoruz demek. … bu tarz satırlar illaki o şeye gidip oraya bakmayı gerektirmiyor. Bozuk bir sistemin yapısını anlatıyor ve eleştirel ve düzen nasıl olması gerektiğini konuştuk yani. Böyle bilinmesi lazım. Bu küçük notlar ve işte tahtanın başına mı yazılıyor, ne yazılıyorsa.\"",
+    "conditions": "Dictated, in answer to the lead's question whether nineteen rows close. The same message: \"Biz o tahtayı kurulacak şeyler diye yaptık. Uğraştık. Dikkatli olun\" — the board's cleaning cuts only addresses of removed files, never what is to be built.",
+    "session": "Fable 5.2 session a0a520e0 — dictated by him, 2026-11-30, about 21:35.",
+    "where": "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md (the head, after the reminder of 2026-11-22)"
   }
 }

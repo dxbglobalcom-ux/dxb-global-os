@@ -213,6 +213,12 @@ one of the four by its own judgement, and tells him in one line which and why. W
 four, not the default.
 
 - Parallel writers never touch the same file.
+- **A thing that does not work is worked on, not passed over**
+  <!-- CEO-OK: a-failing-thing-is-tried-not-passed-over-2026-11-30 -->. A hand of any model and level that meets a tool,
+  a source or a step that fails finds out why and tries to make it work — another way, twice at least — before it
+  turns to a lesser road. What still fails comes back in its report by name: what failed, what was tried, the cause
+  found, whether another try is worth it. A report that silently took the shallow road is a defect. Every hand's
+  seat says so; the lead reopens the piece at a higher level when the hand's level was the reason.
 - A step with exactly one right answer — a mechanical merge, a sort, a count, a comparison against fixed
   criteria — is done by code, never handed to a model or a hand <!-- CEO-OK: team3-one-answer-steps-are-code-handover-done-apart-from-said-2026-11-17 -->; what needs reading or
   judgement goes to the seat the table gives it.
