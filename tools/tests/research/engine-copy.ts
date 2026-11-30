@@ -54,6 +54,9 @@ argv = " ".join(sys.argv)
 
 def tag():
     """The channel this call belongs to, taken from the command the map wrote."""
+    b = os.path.basename(sys.argv[0])
+    if b.endswith("-search.sh"):  # scripts/reddit-search.sh (2026-11-30): the channel is in the file's name
+        return b.split("-")[0]
     for a in sys.argv[1:]:
         if re.fullmatch(r"[a-z][a-z0-9-]{2,}", a):
             return a
@@ -121,7 +124,10 @@ export function makeBench(): Bench {
   }
   // reached by absolute path inside the engine — so it is replaced in the COPY
   writeFileSync(join(engine, "scripts", "mcpx.sh"), STUB);
+  // Reddit's search page through the hidden Chrome (2026-11-30) is the outside world too — replaced in the COPY
+  writeFileSync(join(engine, "scripts", "reddit-search.sh"), STUB);
   chmodSync(join(engine, "scripts", "mcpx.sh"), 0o755);
+  chmodSync(join(engine, "scripts", "reddit-search.sh"), 0o755);
 
   return { engine, bin, root, dispose: () => rmSync(root, { recursive: true, force: true }) };
 }

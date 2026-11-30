@@ -140,7 +140,8 @@ export const RULER = {
   LASTRESORT_BOX: /search\?q=\$\{UKQ\}/,
   TRUNCATE_LEDGER: /^: > "\$OUT\/\.queries"$/m,
   /** a channel line the guard MUST refuse — a writing verb, injected into a copy and fired */
-  GUARD_BAIT: [/^reddit\|core\|opencli reddit search /m, "reddit|core|opencli reddit post "] as const,
+  // the bait moved to the X line on 2026-11-30: Reddit's line now reads its search page through hidden.py
+  GUARD_BAIT: [/^twitter\|core\|opencli twitter search /m, "twitter|core|opencli twitter post "] as const,
 
   /**
    * NO CALL TO THE BRIDGE IN HIS OWN CHROME (2026-09-24). `opencli browser` drives the Browser
