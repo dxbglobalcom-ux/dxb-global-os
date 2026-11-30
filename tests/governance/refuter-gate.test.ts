@@ -27,7 +27,16 @@ describe("refuter.sh holds the gate", () => {
   copyFileSync(join(REPO, "scripts", "governance", "codex-refuter.config.toml"), join(codexHome, "refuter.config.toml"));
   writeFileSync(join(bin, "codex"), `#!/usr/bin/env bash
 case " $* " in
-  *" mcp list "*) echo '[{"name":"dxbdb","enabled":true}]' ;;
+  *" mcp list "*) if [ -n "\${MCP_LIST_FAILS:-}" ]; then echo "mcp list broke" >&2; exit 3; fi
+                  none='[{"name":"memory","enabled":false}]'; echo "\${MCP_LIST:-$none}" ;;
+  *" sandbox "*) cmd="\${@: -1}"
+                 if [ "$cmd" = "echo SANDBOX_ALIVE" ]; then echo SANDBOX_ALIVE; exit 0; fi
+                 case "\${SANDBOX:-refuse}" in
+                   writes) exec bash -c "$cmd" ;;
+                   silent) exit 0 ;;
+                   other) echo "bash: line 1: probe: No space left on device" >&2; exit 1 ;;
+                   *) echo "bash: line 1: probe: Read-only file system" >&2; exit 1 ;;
+                 esac ;;
   *" exec "*) if [ -n "\${QUOTE_THEN_FAIL:-}" ]; then
                 echo "ERROR: Selected model is at capacity — quoted in the answer"; echo "ERROR: connection lost" >&2; exit 42
               fi
@@ -49,7 +58,7 @@ esac
       encoding: "utf8",
       input: "the brief read from stdin",
       env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CODEX_HOME: codexHome, HOME: home,
-             DXB_SOL_PROBE_PORT: "1", DXB_REFUTER_RETRY_WAITS: "0 0 0", ...extra },
+             DXB_REFUTER_RETRY_WAITS: "0 0 0", ...extra },
     });
 
   it("launches at high when no --effort is given, sends the brief alone, and logs the launch", () => {
@@ -201,5 +210,45 @@ esac
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout).toContain('model_reasoning_effort="medium"');
     expect(r.stdout).toContain("the brief read from stdin");
+  });
+
+  it("starts the auditor with no MCP server enabled, and passes Codex no server switch of its own", () => {
+    // An MCP server runs outside the command sandbox; the read-only profile leaves every one off.
+    const profile = readFileSync(join(REPO, "scripts", "governance", "codex-refuter.config.toml"), "utf8");
+    const servers = profile.split(/^(?=\[)/m).filter((s) => /^\[mcp_servers\.[^.\]]+\]/.test(s));
+    expect(servers.length).toBeGreaterThan(0);
+    for (const s of servers) expect(s, s.split("\n")[0]).toMatch(/^enabled = false$/m);
+    const r = run("audit this claim");
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).not.toMatch(/mcp_servers/);
+  });
+
+  it("refuses to launch when Codex reports any MCP server enabled, or cannot report its servers", () => {
+    const on = runWith({ MCP_LIST: '[{"name":"memory","enabled":false},{"name":"anything","enabled":true}]' }, "audit this");
+    expect(on.status).toBe(1);
+    expect(on.stderr).toMatch(/^REFUTER_FAIL: the refuter profile enables \[anything\]; no MCP server may run outside the sandbox\.$/m);
+    expect(on.stdout).not.toMatch(/PROMPT_BEGIN/);
+    const broken = runWith({ MCP_LIST_FAILS: "1" }, "audit this");
+    expect(broken.status).toBe(1);
+    expect(broken.stderr).toMatch(/enables \[<codex mcp list failed>\]/);
+    expect(broken.stdout).not.toMatch(/PROMPT_BEGIN/);
+  });
+
+  it("--proof passes only when the sandbox refuses the write as read-only, and reports an empty inventory", () => {
+    const ok = runWith({}, "--proof");
+    expect(ok.status, ok.stderr).toBe(0);
+    expect(ok.stdout).toMatch(/^REFUTER_READONLY_OK profile=refuter /m);
+    expect(ok.stdout).toMatch(/write refused \(exit 1\): .*Read-only file system/);
+    expect(ok.stdout).toMatch(/^ {2}mcp servers enabled: \[\] · disabled: \[memory\]$/m);
+    expect(ok.stdout.trimEnd().split("\n")).toHaveLength(3);
+    const wrote = runWith({ SANDBOX: "writes" }, "--proof");
+    expect(wrote.status).toBe(1);
+    expect(wrote.stderr).toMatch(/REFUTER_FAIL: the auditor WROTE to the repository/);
+    const silent = runWith({ SANDBOX: "silent" }, "--proof");
+    expect(silent.status).toBe(1);
+    expect(silent.stderr).toMatch(/REFUTER_FAIL: the write attempt exited 0 without a file/);
+    const other = runWith({ SANDBOX: "other" }, "--proof");
+    expect(other.status).toBe(1);
+    expect(other.stderr).toMatch(/REFUTER_FAIL: the write failed for another reason/);
   });
 });

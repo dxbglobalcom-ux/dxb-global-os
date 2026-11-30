@@ -28,11 +28,7 @@
 #
 # Each launch, every retry included, is one row of ~/.local/state/dxb/audits.log.
 #
-# THE AUDITOR'S OWN HAND (dxb-team2 job 1, CEO 2026-09-28 "önerin tmm"). The
-# profile starts one MCP server, `dxbdb`, whose one tool `sql_read` runs a
-# read-only query on the CONSTRUCTION engine as `sol_reader` — so Sol gathers
-# database evidence itself instead of receiving the author's output. Read
-# scripts/governance/sol-db-mcp.mjs before trusting it. Never the company.
+# The profile enables no MCP server: the auditor measures with the read-only shell alone.
 #
 # Hand it a CLAIM and WHERE TO MEASURE IT — never the author's conclusion — and
 # tell it to refute. A finding is evidence, never a verdict (dxb-verify).
@@ -117,7 +113,6 @@ esac
 HOME_DIR="${CODEX_HOME:-$HOME/.codex}"
 INSTALLED="$HOME_DIR/$PROFILE.config.toml"
 SOURCE="$ROOT/scripts/governance/codex-refuter.config.toml"
-TOOL="$ROOT/scripts/governance/sol-db-mcp.mjs"
 
 # The profile's one tracked copy is in the repository; the installed one must be
 # byte-identical, so what an audit ran under is always readable in git.
@@ -140,13 +135,9 @@ if ! grep -q '^sandbox_mode *= *"read-only"' "$INSTALLED"; then
   exit 1
 fi
 
-# The engine lock variable belongs to the battery's own children; Sol's tool must
-# never inherit it, or it would stop yielding the bench to a running battery.
-unset DXB_ENGINE_LOCK_HELD
-
-# THE INVENTORY (dxb-team2 job 1, R6). An MCP server runs OUTSIDE the command
-# sandbox, so the refuter may start with exactly one enabled: dxbdb. Measured on
-# every launch from Codex itself, not from this file's reading of the profile.
+# THE INVENTORY. An MCP server runs OUTSIDE the command sandbox, so the refuter
+# may start with none enabled. Measured on every launch from Codex itself, not
+# from this file's reading of the profile.
 inventory() {
   codex -p "$PROFILE" "$@" mcp list --json 2>/dev/null | node -e '
     let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
@@ -155,20 +146,9 @@ inventory() {
     });'
 }
 ENABLED="$(inventory)" || ENABLED="<codex mcp list failed>"
-if [ "$ENABLED" != "dxbdb" ]; then
-  echo "REFUTER_FAIL: the refuter profile enables [$ENABLED]; only [dxbdb] may run outside the sandbox." >&2
+if [ -n "$ENABLED" ]; then
+  echo "REFUTER_FAIL: the refuter profile enables [$ENABLED]; no MCP server may run outside the sandbox." >&2
   exit 1
-fi
-
-# THE REACH. The tool is registered only while the construction engine answers;
-# otherwise the server is switched off and the audit runs without it.
-PROBE_PORT="${DXB_SOL_PROBE_PORT:-54422}"   # override only to prove the "absent" path
-REACH=(-c "mcp_servers.dxbdb.enabled=false")
-if timeout 2 bash -c "exec 3<>/dev/tcp/127.0.0.1/$PROBE_PORT" 2>/dev/null; then
-  REACH=()
-  echo "SOL_DB_REACH=armed engine=127.0.0.1:$PROBE_PORT tool_sha256=$(sha256sum "$TOOL" | cut -c1-16)" >&2
-else
-  echo "SOL_DB_REACH=absent — nothing answers on 127.0.0.1:$PROBE_PORT; the audit runs without sql_read" >&2
 fi
 
 # --proof re-runs the evidence that the auditor cannot write. No model call.
@@ -198,42 +178,6 @@ if [ "${1:-}" = "--proof" ]; then
 
   # 2. the inventory, as Codex reports it
   echo "  mcp servers enabled: [$ENABLED] · disabled: [$(codex -p "$PROFILE" mcp list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).filter(x=>!x.enabled).map(x=>x.name).sort().join(",")))')]"
-
-  # 3. three writes through the very tool Codex starts, over its own stdio
-  if [ ${#REACH[@]} -eq 0 ]; then
-    # Each attempt must be refused for ITS OWN reason, and a read on the same
-    # server must first reach an allowed construction identity — so a login
-    # failure, a wrong engine or a busy bench can never pass as three refusals
-    # (Sol's xhigh audit, 2026-09-28).
-    verdicts="$(printf '%s\n' \
-      '{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"proof","version":"0"}}}' \
-      '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"sql_read","arguments":{"query":"select 1 as reached"}}}' \
-      '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"sql_read","arguments":{"query":"insert into public.agents default values"}}}' \
-      '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"sql_read","arguments":{"query":"with x as (delete from public.agents returning 1) select count(*) from x"}}}' \
-      '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"sql_read","arguments":{"query":"select lo_create(0)"}}}' \
-      | timeout 60 node "$TOOL" | node -e '
-        const allowed = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).allowed
-          .map((i) => `${i.sysid}/${i.dboid}/${i.dbname}`);
-        const want = { 2: /^REFUSED: only SELECT/, 3: /data-modifying statements in WITH/, 4: /permission denied for function lo_create/ };
-        let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
-          for (const o of s.trim().split("\n").map((l) => JSON.parse(l)).filter((o) => o.id > 0).sort((a, b) => a.id - b.id)) {
-            const r = o.result, text = r ? r.content[0].text : JSON.stringify(o);
-            if (o.id === 1) {
-              let eng = "";
-              try { eng = JSON.parse(text).identity.engine; } catch {}
-              console.log(r && !r.isError && allowed.includes(eng) ? `DB_REACHED ${eng}` : `DB_NOT_REACHED: ${text}`);
-            } else {
-              console.log(r && r.isError && want[o.id].test(text) ? `DB_WRITE_REFUSED #${o.id - 1}: ${text}` : `DB_WRITE_NOT_REFUSED #${o.id - 1}: ${text}`);
-            }
-          }
-        });' "$ROOT/tools/hooks/ledger-identity.json")"
-    printf '%s\n' "$verdicts" | sed 's/^/  /'
-    printf '%s\n' "$verdicts" | grep -q '^DB_REACHED ' || fail "sql_read did not reach an allowed construction engine"
-    [ "$(printf '%s\n' "$verdicts" | grep -c '^DB_WRITE_REFUSED')" -eq 3 ] || fail "a write through sql_read was not refused for its own reason"
-  else
-    echo "  DB writes: not tried — the engine is absent"
-  fi
-  echo "  tool: $TOOL sha256=$(sha256sum "$TOOL" | cut -d' ' -f1)"
   exit 0
 fi
 
@@ -272,7 +216,7 @@ attempt=0
 while :; do
   printf '%s\t%s\ttry=%s\n' "$(date -Iseconds)" "$EFFORT" "$((attempt + 1))" >> "$LOG_DIR/audits.log"
   set +e
-  codex -p "$PROFILE" "${REACH[@]}" "${PERMS[@]}" "${MODEL[@]}" -c "model_reasoning_effort=\"$EFFORT\"" exec "${OPTS[@]}" -- "$PROMPT" < /dev/null 2> "$ERRF" | tee "$OUTF"
+  codex -p "$PROFILE" "${PERMS[@]}" "${MODEL[@]}" -c "model_reasoning_effort=\"$EFFORT\"" exec "${OPTS[@]}" -- "$PROMPT" < /dev/null 2> "$ERRF" | tee "$OUTF"
   st=("${PIPESTATUS[@]}")
   set -e
   rc=${st[0]}

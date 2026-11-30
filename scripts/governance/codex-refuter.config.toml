@@ -29,16 +29,15 @@ approval_policy = "never"
 # `web__run` was in the live tool list until this line).
 web_search = "disabled"
 
-# dxb-team2 job 1 (2026-09-28, plan .planning/quick/20260928-sol-db-reach/PLAN.md
-# R6). Everything below runs OUTSIDE the command sandbox, so everything the base
+# Everything below runs OUTSIDE the command sandbox, so everything the base
 # config switches on is switched off here — a browser, a computer, a Node REPL, a
-# plugin marketplace or a memory server is a hand that can write. `refuter.sh
-# --proof` measures the real inventory of a `codex -p refuter` session and fails
-# when anything but `dxbdb` is enabled.
+# plugin marketplace or a memory server is a hand that can write. refuter.sh
+# measures the real inventory of a `codex -p refuter` session on every launch and
+# refuses to start when any MCP server is enabled.
 #
 # `code_mode_host` stays ON: it is the router every tool call passes through,
 # the shell included. Measured 2026-09-28 with it off: "code-mode host is
-# disabled", and the session had neither sql_read nor a working shell.
+# disabled", and the session had no working shell.
 [features]
 apps = false
 browser_use = false
@@ -81,16 +80,3 @@ enabled = false
 command = "/usr/lib/chatgpt/resources/cua_node/bin/node_repl"
 args = []
 enabled = false
-
-# THE ONE TOOL: a read-only query into the construction engine as `sol_reader`.
-# Approved because it is the only MCP tool this profile leaves on; without the
-# approval Codex refuses the call ("approval policy is never"). refuter.sh turns
-# the server off (-c mcp_servers.dxbdb.enabled=false) when the engine is down.
-[mcp_servers.dxbdb]
-command = "node"
-args = ["/home/dxb/DxB Global OS/scripts/governance/sol-db-mcp.mjs"]
-enabled_tools = ["sql_read"]
-startup_timeout_sec = 20
-
-[mcp_servers.dxbdb.tools.sql_read]
-approval_mode = "approve"
