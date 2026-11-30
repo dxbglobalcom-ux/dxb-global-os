@@ -134,7 +134,7 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
-- The cut, after stage 4, each one word: whether the session memory's search index (74 GB, broken since 2026-11-25, still holding the text deleted on 2026-11-30) is dropped and rebuilt from the cleaned store; whether its three older backups (July, July, 7 November) and the observations filed under the label `dxb` go too.
+- The cut, after stage 4, one word: whether the session memory's notes written before 2026-11-17 under the other labels go too (machine set-up notes, an earlier Codex-built attempt, old probes); the notes of his complaint to Anthropic stay. Asked 2026-11-30 night; the lead's recommendation is yes.
 - His, when he wishes: "Daybreak" access on the OpenAI account (the provider's remedy for the content flag that twice stopped a GPT audit of the foundation's security pieces) — looked into on 2026-11-29: the individual route needs a physical FIDO2 key and changes how the account signs in, the organisation route points to a Business plan; the lead's recommendation is to wait, the audits ran to their end since.
 - Opus 5.5's saved effort in `~/.claude/settings.json` is `high` (changed 2026-11-25 08:02), against his medium default: asked whether to set it back to medium, not answered.
 
