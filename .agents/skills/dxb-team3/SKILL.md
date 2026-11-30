@@ -70,6 +70,9 @@ from the brief alone, what the job needs and what the plan lacks.
 1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
    <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
    job belongs to a business line, that line's mission and vision; then his words verbatim, the scope, the facts measured.
+   Every brief, a hand's and an auditor's alike, carries the boundary in one line: the system is built from zero, and
+   nothing of the earlier build is opened, read, compared with or drawn on (the core, §2)
+   <!-- CEO-OK: built-from-zero-nothing-of-the-earlier-build-2026-11-30 -->.
 2. The lead writes its plan in its scratchpad.
 3. The audit — the auditor, and on an important job Fable beside it (§4), blind, one pass each, from the same brief
    <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 -->. The brief and the plan — no

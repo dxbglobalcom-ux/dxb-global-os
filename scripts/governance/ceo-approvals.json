@@ -4273,5 +4273,13 @@
     "conditions": "Dictated. He named no day; his earlier sentence of the evening says 'her şey kurulunca' — when everything is built. It widens the second cut of the plan he said yes to on 2026-11-22 (the old code leaves at stage 5): the old plans and specs go too. What goes is still shown to him as a list with sizes before anything is deleted. Which files count as 'the new system's' is the engineers' list to draw, his to see. His second word moves the day forward on a condition he left to the engineers ('sağlıklıysa … şimdiden yapılsın'): now, if it is sound; the board — the list of work to do — stays; and it names the danger he sees: the new system taking after the old one. His third and fourth words define the thing: a system built from zero — not the old one read, repaired or tested against; the construction's own tools, skills and what the sessions work with are apart from that and stay; and the work of it belongs to a fresh session with him, the day after, not to the session he said it to. What that session weighs is in the note on his desktop (Sifirdan-Sistem-Yarinki-Calisma-2026-11-30.md), whose proposals are marked as a full session's and bind nobody.",
     "session": "Fable 5.2 session 76178abf — dictated by him, 2026-11-29, about 22:55 (the two earlier sentences about 19:35 and 19:45).",
     "where": ".planning/board-rows/B85.md (leg 2026-11-29, the old system)"
+  },
+  "built-from-zero-nothing-of-the-earlier-build-2026-11-30": {
+    "date": "2026-11-30",
+    "what": "The boundary of the build, written into the core (§2) and, in one line, into every hand's and auditor's brief (dxb-team3 §1): the holding's system is built from zero; the earlier build is gone and nothing of it is opened, read, compared with or drawn on — not in the git history, a memory or an old conversation; his decisions live in the wishes file and the approvals ledger.",
+    "verbatim": "\"Eski sistemle ilgili hiçbir şey bakılmaz. Feyiz alınmaz. Karşılaştırma yapılmaz.\" (dictated earlier the same day, as the stage-3 hand-over quotes it) || \"bu söylediğin şu cümleyi eklemek istiyorum dediğin kısmı kabul ediyorum. Önerini kabul ediyorum.\"",
+    "conditions": "His yes to the sentence shown to him in Turkish. The same message's remark about laziness in a research hand was said in passing (\"öylesine söyledim aklınızda olsun diye\") and is not a rule.",
+    "session": "Fable 5.2 session a0a520e0 — dictated by him, 2026-11-30, about 21:15.",
+    "where": ".claude/CLAUDE.md §2 · .claude/skills/dxb-team3/SKILL.md §1 step 1"
   }
 }

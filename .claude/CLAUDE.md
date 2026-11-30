@@ -29,7 +29,7 @@ intent and approves what the approval gate stops at him; the OS runs the company
 That is the whole product — **anti-baby-sitting**. If everything else fails, intent →
 autonomous, quality-gated execution must still work.
 
-The plan exists **once**: `HOLDING-OS-MASTER-PLAN/` (the specs + the CEO's directives).
+What he wants from the holding exists **once**: `HOLDING-OS-MASTER-PLAN/00-CEO-WISHES.md`, beside his directives.
 What is still open exists **once**: `HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md`.
 Where the work stands today exists **once**: `.planning/STATE.md`.
 
@@ -70,7 +70,7 @@ and set up once the Ferrari-level digital holding is built and running.
 - **His acceptance test:** he opens a screen, touches nothing, and within minutes something changes
   because the company did work.
 
-Long form: `MASTER_PLAN.md` §1 · `HOLDING_OS_PRODUCT_SPEC.md` §§2-4 (his 19 control areas) ·
+Long form: `HOLDING-OS-MASTER-PLAN/00-CEO-WISHES.md` §§3-4 (his 19 control areas) ·
 `00-CEO-DIRECTIVE-BEKLENTILER.md`.
 
 ## 0. YOUR FIRST REPLY IN A SESSION STATES THE POSITION
@@ -91,7 +91,7 @@ waiting for his eye, or really is blocked on him. When there is nothing there, t
 **The position is already in front of you** — the session-start hook carries where we left off,
 what is next and what waits on his approval; this file carries what the holding IS. **Never re-open a file
 to be told what you have already been told.** Measured 2026-08-10: a session re-read
-`MASTER_PLAN.md` §1 to answer "what is this project", and he saw it — *"ne diye tekrar tekrar
+a plan file to answer "what is this project", and he saw it — *"ne diye tekrar tekrar
 okuyorsun"*. Open a file for what the injected text does NOT carry — a count, a row's detail, a
 live measurement — and then measure it rather than quote it.
 
@@ -99,7 +99,7 @@ live measurement — and then measure it rather than quote it.
 
 1. The CEO's order in this conversation
 2. His most recent written directive — `docs/ceo-directives/`
-3. The spec that owns the contract — `HOLDING-OS-MASTER-PLAN/`
+3. The wishes file — `HOLDING-OS-MASTER-PLAN/00-CEO-WISHES.md` — and the plan he approved for the part being built
 4. The open work board
 5. `.planning/STATE.md` — the current state photo
 6. Code, tests and schemas — evidence of what **is**, never of what **should be**
@@ -146,8 +146,12 @@ the date. The battery fails on an unregistered approval claim.
   they never write — and a CHECKER session is bound the same way: it measures, instructs and re-measures,
   it never writes, ruler scripts included (the audit law
   <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->; door: `dxb-verify`).
-- **The plan exists once.** No new spec, no new plan file. A deviation is a registered
-  adaptation inside the spec that already owns the contract.
+- **The plan exists once.** No second plan for the same part. A deviation is a registered
+  adaptation inside the plan that already owns the part.
+- **The holding's system is built from zero.** An earlier build existed and is gone. Nothing of it is
+  opened, read, compared with or drawn on — not in the git history, not in a memory, not in an old
+  conversation. His decisions live in the wishes file and the approvals ledger.
+  <!-- CEO-OK: built-from-zero-nothing-of-the-earlier-build-2026-11-30 -->
 - **What the CEO drops is not written down.** A discussion that ends in *"forget it"* leaves no
   file, no row, no note — **silence is the record.** Only real, ordered, unfinished work is written
   anywhere. The reflex to keep a dropped idea "just in case" is what grew the always-on layer to 27
@@ -179,21 +183,12 @@ locales at parity. Owner: `00-CEO-DIRECTIVE-LANGUAGE.md`.
 | changing anything the CEO looks at | `dxb-surface` |
 | researching anything in the outside world | `dxb-research` |
 | reading a rival system, video or repository | `dxb-rival-intel` |
-| changing what Hamza or an agent knows at runtime | `dxb-hamza-context` |
 
 Doors live in `.claude/skills/<name>/SKILL.md`. A door holds the procedure, this file only
 the boundary; a rule in both means the door is wrong.
 
 ## 5. Gotchas — things the repository will not tell you
 
-- **The test suite writes to its OWN ENGINE, not to a database inside the company's.** The
-  construction site runs its own Supabase stack — `DxB_Build`, port 54422, its own cluster —
-  and the company does not exist there at all. The address is spelled once, in
-  `tests/construction-engine.ts`. Its schema comes from the same `db/migrations` through the
-  same canonical chain (`scripts/bootstrap-db.sh`); its data is GENERATED from the repository's
-  own files by `db/seed/build-seed.ts` and holds not one row of the holding's. A gate that must
-  prove what is true in the *company* reads the company database with SELECT only.
-- **Internal technical identifiers still say `fable-5`** on purpose (live keys, undo chains). Every label the CEO *sees* says Opus 5.
 - **Tools before packages:** `.planning/research/STACK.md` is read before installing,
   upgrading or replacing anything. No Redis, no second job runtime, no second agent
   framework, no raw provider keys.
