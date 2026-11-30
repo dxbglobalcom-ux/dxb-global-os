@@ -1,8 +1,0 @@
-{
-  "commit": "df766e8a4fa3d059cc2153c764b270f96d0ad0c9",
-  "built_at": "2026-11-11T15:23:49+01:00",
-  "synced_by": "scripts/governance/graph-refresh.mjs",
-  "mode": "code-only (local AST — no LLM, no key, no outbound call)",
-  "nodes": 34441,
-  "edges": 59873
-}

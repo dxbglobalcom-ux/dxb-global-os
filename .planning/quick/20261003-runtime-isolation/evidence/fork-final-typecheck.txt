@@ -1,2 +1,0 @@
-$ tsc --build
-typecheck exit=0

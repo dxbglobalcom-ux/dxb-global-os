@@ -1,2 +1,0 @@
-$ tsc --build
-build exit=0
