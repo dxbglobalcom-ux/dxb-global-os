@@ -54,8 +54,16 @@ QUERY="${1:-}"; OUT="${2:-}"; shift 2 2>/dev/null || true
 # every channel is fired in parallel. Narrow it by hand only when a question truly has
 # one home (--tier core), and say so in the answer.
 TIER=max; TMO=180; PAGES=14; WITH_BROWSER=1; NO_READ=0; KISA=""; DRY=0
+# THE CHANNELS FIT THE QUESTION (his word, 2026-11-30: "benim Google haritalarda ne işim var bu soruda?").
+# --set picks the channels a kind of question needs; --only / --skip name channels by hand; --with
+# brings back a set-aside channel. Default `hepsi` keeps every channel the tier opens.
+SET=hepsi; ONLY=""; SKIP=""; WITH=""
 while [ $# -gt 0 ]; do
   case "$1" in
+    --set) SET="$2"; shift 2 ;;
+    --only) ONLY="$2"; shift 2 ;;
+    --skip) SKIP="$2"; shift 2 ;;
+    --with) WITH="$WITH,$2"; shift 2 ;;
     --tier) TIER="$2"; shift 2 ;;
     --timeout) TMO="$2"; shift 2 ;;
     --pages) PAGES="$2"; shift 2 ;;
@@ -81,9 +89,40 @@ while [ $# -gt 0 ]; do
 done
 
 if [ -z "$QUERY" ] || [ -z "$OUT" ]; then
-  echo "kullanim: sweep.sh \"<sorgu>\" <cikti-klasoru> [--tier core|wide|max] [--timeout SN] [--pages N] [--browser]" >&2
+  echo "kullanim: sweep.sh \"<sorgu>\" <cikti-klasoru> [--set pazar|teknik|bilim|hepsi] [--only a,b] [--skip a,b] [--with a] [--tier core|wide|max] [--timeout SN] [--pages N] [--browser]" >&2
   exit 2
 fi
+
+# --- which channels this question needs ---------------------------------------------------
+# The sets name what a kind of question needs; a channel outside the set is not fired. The web
+# engines are in every set: they are each other's equivalents and run together.
+WEB_SET="parallel tavily firecrawl youcom google google-deep duckduckgo duckduckgo2"
+case "$SET" in
+  pazar)  SET_LIST="$WEB_SET reddit twitter youtube tiktok facebook instagram linkedin quora quora-forums bluesky medium substack producthunt hackernews rednote weibo zhihu bilibili" ;;
+  teknik) SET_LIST="$WEB_SET reddit hackernews twitter youtube github-repos github-issues github-trending stackoverflow devto lobsters medium substack producthunt bluesky v2ex linux-do juejin linkedin" ;;
+  bilim)  SET_LIST="$WEB_SET reddit hackernews twitter youtube arxiv crossref europepmc openalex medium substack" ;;
+  hepsi)  SET_LIST="" ;;
+  *) echo "!! bilinmeyen --set: $SET (pazar|teknik|bilim|hepsi)" >&2; exit 2 ;;
+esac
+# SET ASIDE, NOT DELETED. Exa's credit ran out and he set it aside (2026-11-30: "Bitmişse kenara koyun");
+# it may get credit again ("Belki ona kredi yükleriz ileride"), so it comes back with `--with exa`.
+ASIDE="exa"
+# THE THREE KEYLESS FREE TIERS ARE NOT BURNT BY EVERY SWEEP. Tavily (monthly), Firecrawl (daily) and
+# You.com (hourly) ran dry on 2026-11-30 because every sweep fired all three. Without a key file of
+# their own (~/.config/dxb/<name>.env) they stay out of the sweep and are kept for the hands that need
+# them; `--with <name>` fires one anyway.
+for lim in tavily firecrawl youcom; do
+  [ -r "$HOME/.config/dxb/$lim.env" ] || ASIDE="$ASIDE $lim"
+done
+in_list() { case ",$2," in *",$1,"*) return 0 ;; esac; case " $2 " in *" $1 "*) return 0 ;; esac; return 1; }
+want_channel() {
+  local c="$1"
+  if [ -n "$ONLY" ]; then in_list "$c" "$ONLY"; return; fi
+  in_list "$c" "$SKIP" && return 1
+  if in_list "$c" "$ASIDE" && ! in_list "$c" "$WITH"; then return 1; fi
+  [ -z "$SET_LIST" ] && return 0
+  in_list "$c" "$SET_LIST"
+}
 
 # ── THE WALL — A PARAGRAPH NEVER REACHES A SEARCH BOX ────────────────────────────────────
 # HIS OWN DIAGNOSIS, 2026-09-20: *"skill beni boru yaptı"*. He states a COMPLAINT — several
@@ -310,7 +349,9 @@ linkedin|max|python3 "$SKILL/scripts/hidden.py" google "site:linkedin.com/posts 
 tiktok|max|opencli tiktok search "{K}" --limit 20 -f yaml
 zhihu|max|opencli zhihu search "{K}" -f yaml
 linux-do|max|opencli linux-do search "{K}" -f yaml
-weibo|max|opencli weibo search "{K}" -f yaml
+# Weibo signs in by phone, not Google, and he will not do it (2026-11-30). A site-scoped search needs no
+# sign-in and returned Weibo posts the same night; the posts are read by the reading chain.
+weibo|max|opencli duckduckgo search "site:weibo.com {K}" -f yaml
 rednote|max|opencli rednote search "{K}" -f yaml
 bilibili|max|bili search "{K}" --type video -n 8
 juejin|max|opencli duckduckgo search "site:juejin.cn {K}" -f yaml
@@ -369,6 +410,7 @@ while IFS='|' read -r name tier cmd; do
   # coverage table was counting the file's own prose as failed doors.
   case "$name" in \#*) continue ;; esac
   want_tier "$tier" || continue
+  want_channel "$name" || continue
   n=$((n+1))
   # THE QUESTION IS NEVER PASTED INTO A COMMAND STRING. Measured 2026-09-17: a query
   # carrying `"; touch FILE; echo "` executed, and a query containing `$HOME` expanded —
@@ -463,6 +505,7 @@ while IFS='|' read -r name tier cmd; do
   # coverage table was counting the file's own prose as failed doors.
   case "$name" in \#*) continue ;; esac
   want_tier "$tier" || continue
+  want_channel "$name" || continue
   code=$(cat "$OUT/$name.code" 2>/dev/null || echo "?")
   size=$(wc -c < "$OUT/$name.raw" 2>/dev/null || echo 0)
   # A rough hit count across the shapes these channels return: yaml list items, json
@@ -525,6 +568,8 @@ PYEOF
     covered=""
     for sub in $subs; do
       grep -q "^$sub|" <<< "$CHANNELS" || continue
+      # a set-aside channel (Exa, a keyless tier without its key) is no stand-in either
+      if in_list "$sub" "$ASIDE" && ! in_list "$sub" "$WITH"; then continue; fi
       subcmd=$(grep "^$sub|" <<< "$CHANNELS" | head -1 | cut -d'|' -f3)
       [ -z "$subcmd" ] && continue
       # A stand-in only COVERS the hole when it truly answered. Two lies lived here until

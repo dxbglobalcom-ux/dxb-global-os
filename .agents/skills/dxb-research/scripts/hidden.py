@@ -895,22 +895,32 @@ def _results(name: str, env: dict) -> tuple[int, str]:
 def google(query: str, timeout: float = 120.0) -> int:
     q = urllib.parse.quote_plus(query)
     fails: list[str] = []
+    best: tuple[int, str, dict] | None = None   # the richest thin page, kept for the last resort
     for i, (name, tpl) in enumerate(ENGINES):
-        try:
-            # the WHOLE results page: signed in, Google's page runs to ~40 000 chars of markdown and
-            # opencli's default chunk (20 000) would cut the second half of the results away
-            env = read(tpl.format(q=q), timeout=max(20.0, timeout / len(ENGINES)), chunk=200000)
-        except Down as e:
-            print(f"FAIL google-deep: {e}", file=sys.stderr)
-            return 69
-        except Locked:            # Startpage and Brave go through the same locked Chrome
-            raise
-        except Exception as e:
-            fails.append(f"{name}: {str(e)[:120]}")
+        env = None
+        # A FAILING ENGINE IS TRIED TWICE (his word, 2026-11-30: "Deneyecek, 1-2 defa"). Measured that night:
+        # Startpage failed once with "Inspected target navigated or closed", a passing hiccup of the tab.
+        for attempt in (1, 2):
+            try:
+                # the WHOLE results page: signed in, Google's page runs to ~40 000 chars of markdown and
+                # opencli's default chunk (20 000) would cut the second half of the results away
+                env = read(tpl.format(q=q), timeout=max(20.0, timeout / len(ENGINES)), chunk=200000)
+                break
+            except Down as e:
+                print(f"FAIL google-deep: {e}", file=sys.stderr)
+                return 69
+            except Locked:            # Startpage and Brave go through the same locked Chrome
+                raise
+            except Exception as e:
+                if attempt == 2:
+                    fails.append(f"{name}: {str(e)[:120]}")
+        if env is None:
             continue
         n, why = _results(name, env)
         if why:
             fails.append(f"{name}: {why}")
+            if n > 0 and (best is None or n > best[0]):
+                best = (n, name, env)
             continue
         env["engine"] = name
         print(json.dumps(env, ensure_ascii=False, indent=2))
@@ -919,6 +929,16 @@ def google(query: str, timeout: float = 120.0) -> int:
         # Google itself failed: the row must say so by name, while the stand-in's results still
         # reach the page collector through this channel's raw file.
         print(f"FAIL google-deep: {' · '.join(fails)} -> yedek {name} okundu ({n} sonuc baglantisi)",
+              file=sys.stderr)
+        return 4
+    # EVERY ENGINE CAME BACK THIN, BUT A THIN PAGE IS STILL RESULTS. Measured 2026-11-30: Google asked a
+    # captcha, Startpage failed, Brave carried 4 links, and the channel printed nothing. The richest thin
+    # page now reaches the collector; the exit code still says Google failed and a stand-in was read.
+    if best is not None:
+        n, name, env = best
+        env["engine"] = name
+        print(json.dumps(env, ensure_ascii=False, indent=2))
+        print(f"FAIL google-deep: {' · '.join(fails)} -> yedek {name} okundu ({n} sonuc baglantisi, ince)",
               file=sys.stderr)
         return 4
     print("FAIL google-deep: " + " · ".join(fails), file=sys.stderr)

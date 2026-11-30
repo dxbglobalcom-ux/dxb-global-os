@@ -259,7 +259,11 @@ def door_firecrawl(url: str, tmo: int) -> tuple[str, str]:
 
 
 def door_exa(url: str, tmo: int) -> tuple[str, str]:
-    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+    # SET ASIDE, NOT DELETED (his word, 2026-11-30): Exa's credit ran out; the door stays in the chain
+    # and opens again when credit is loaded and DXB_EXA_ON=1 is set.
+    if os.environ.get("DXB_EXA_ON") != "1":
+        return "", "exa kenarda (kredisi bitti; DXB_EXA_ON=1 ile döner)"
+    body =json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                        "params": {"name": "web_fetch_exa", "arguments": {"url": url}}})
     return _mcp("https://mcp.exa.ai/mcp", body, [], tmo)
 

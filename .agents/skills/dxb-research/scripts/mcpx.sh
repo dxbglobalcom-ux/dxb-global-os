@@ -162,6 +162,24 @@ print("\n\n---\n\n".join(entry(r) for r in d["data"].get("results") or []) or "(
 }
 if [ "$DOOR" = octen ]; then call_octen; exit $?; fi
 
+# A KEY OF THE HOLDING'S OWN ACCOUNT, WHEN ONE IS WIRED (2026-11-30). Tavily, Firecrawl and You.com run
+# keyless until ~/.config/dxb/<door>.env (0600, outside the repo) carries <DOOR>_API_KEY; then the key goes
+# to curl as a header FILE, never an argument, a URL or a printed line. Firecrawl names this header in its
+# own refusal text ("Authorization: Bearer"); for Tavily and You.com it is the same form, and it is
+# UNVERIFIED until a key is wired and one search answers.
+KEY_ENV="$HOME/.config/dxb/$DOOR.env"
+case "$DOOR" in
+  tavily|firecrawl|youcom)
+    if [ -r "$KEY_ENV" ]; then
+      VAR="$(printf '%s' "$DOOR" | tr a-z A-Z)_API_KEY"
+      KEY=$(sed -n "s/^$VAR=//p" "$KEY_ENV" | head -1)
+      if [ -n "$KEY" ]; then
+        [ "$DOOR" = youcom ] && URL="https://api.you.com/mcp"
+        call -H @<(printf 'Authorization: Bearer %s\n' "$KEY"); exit $?
+      fi
+    fi ;;
+esac
+
 # THE KEY RUNS OUT (his order 2026-10-13: "exa bitince haber verilsin"). A keyed Exa call that fails
 # on the key or its credit raises a flag the session opening reads (.claude/hooks/spec-bootstrap.sh)
 # and puts one desktop notice on his screen, once; the search itself falls back to the keyless call,

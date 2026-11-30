@@ -1,0 +1,42 @@
+   ✓ fable-audit.sh > lets the brief name the job's blind folder by its own path, also when the job lies inside the repository  416ms
+ ✓ tools/tests/research/gate-has-no-hard-stop.test.ts (12 tests) 1649ms
+   ✓ past the converge point a written GAPS.md waives the work, never the honesty > an untested load-bearing claim refuses the exit until it is labelled UNPROVEN and named in GAPS.md (H12)  314ms
+ ✓ tools/tests/governance/codex-mirror-check.test.ts (6 tests) 1597ms
+   ✓ sync-codex-mirror.sh rewrites only the hook paths it mirrors > a .sh hook and the bare hooks folder move to .codex/hooks/; a .py hook and a home path stay  324ms
+   ✓ sync-codex-mirror.sh leaves home paths alone and moves every hook it copies (B3) > a home path stays exactly as written under every substitution  321ms
+   ✓ sync-codex-mirror.sh leaves home paths alone and moves every hook it copies (B3) > a hook named with '+' or a space moves and is mirrored; a ghost hook and a .bak stay  349ms
+ ✓ tools/tests/hooks/opening-budget.test.ts (8 tests) 1599ms
+ ✓ tools/tests/studio/motion-graphics-blender.host.test.ts (3 tests) 1700ms
+   ✓ B43 dxb-motion-graphics — Blender runs a scene headless > with room, runs the scene headless from factory settings and prints the frames written  1026ms
+   ✓ B43 dxb-motion-graphics — Blender runs a scene headless > a scene that raises is a failure, though Blender itself exits 0 after a script error  393ms
+ ✓ tools/tests/hooks/file-size-ratchet.test.ts (26 tests) 1418ms
+   ✓ file-size ratchet — on real staged changes > stands aside in each replay state, says which, and measures again once the state is gone  336ms
+ ✓ tools/tests/governance/refuter-gate.test.ts (17 tests) 1334ms
+ ✓ tools/tests/research/render-from-rows.test.ts (18 tests) 1079ms
+ ✓ tools/tests/studio/kisayol.test.ts (23 tests) 732ms
+ ✓ tools/tests/hooks/cost-gate.test.ts (17 tests) 598ms
+ ✓ tools/tests/ops/backup-alert.test.ts (14 tests) 518ms
+   ✓ backup-alert.sh — the failure is said on the desktop > keeps trying while the desktop is not up yet, and fails itself when it never comes  356ms
+ ✓ tools/tests/research/maps-places.test.ts (8 tests) 399ms
+ ✓ tools/tests/board/note-done.test.ts (16 tests) 434ms
+ ✓ tools/tests/research/octen-door.test.ts (13 tests) 408ms
+ ✓ tools/tests/research/keep-scrubs-tokens.test.ts (6 tests) 384ms
+ ✓ tools/tests/research/the-number-he-sees.test.ts (8 tests) 389ms
+ ✓ tools/tests/records/records-truth.test.ts (23 tests) 295ms
+ ✓ tools/tests/hooks/session-start-fits.test.ts (4 tests) 291ms
+ ✓ tools/tests/governance/ledger-truth.test.ts (15 tests) 265ms
+ ✓ tools/tests/governance/sol-dump-sweep.test.ts (4 tests) 80ms
+ ✓ tools/tests/governance/usage-cost.test.ts (2 tests) 49ms
+ ✓ tools/tests/studio/motion-graphics-page.test.ts (18 tests) 19ms
+ ✓ tools/tests/governance/no-closure-without-his-word.test.ts (7 tests) 24ms
+ ✓ tools/tests/research/a-hunter-cannot-write.test.ts (7 tests) 3ms
+ ✓ tools/tests/hooks/size-report.test.ts (4 tests) 2ms
+ ✓ tools/tests/ops/search-blindness.test.ts (2 tests) 2ms
+
+ Test Files  52 passed (52)
+      Tests  959 passed (959)
+   Start at  00:19:19
+   Duration  518.48s (transform 584ms, setup 0ms, collect 1.07s, tests 511.72s, environment 5ms, prepare 1.71s)
+
+
+[exited with code 0]
