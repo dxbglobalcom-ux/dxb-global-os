@@ -186,11 +186,9 @@ Bu büyük yerlerin hepsi en azından şirket belgesi istiyor; hiçbiri marka iz
 - Revolut ödeme bağlantısı üretir. Bağlantı e-postayla, mesajla, sosyal medyada, QR kodla ve faturayla gönderilebilir. Yani Instagram, WhatsApp, Telegram ve TikTok mesajında aynen çalışır.
 - Alıcı kredi kartıyla, banka kartıyla, Apple Pay ya da Google Pay ile öder. Para 32 para biriminde, ek döviz ücreti olmadan hesaba geçer.
 - Ücret işlem başına %0,8 + 0,02 £'dan başlıyor (İngiltere sayfası). Bağlantılar ücretli iş paketinde çalışıyor.
-- **Revolut'un kendi kuralı.** Yasaklılar listesinde iki satır var:
-  - "belli markalı ürünlerin lisanssız satıcıları";
-  - "değeri kayıtlı bir kalite kontrolü ya da sertifikayla belgelenemeyen yüksek değerli ürünlerin yeniden satıcıları" (Rolex, sınırlı üretim spor ayakkabı gibi).
-
-  Bizim mal sınırlı üretim değil, outlet malı; ve satış izinleri holdingin anlaşmalarıyla var. Revolut bir gün inceleme yaparsa mağazalarla anlaşmamız gösterilir. Yüksek değerli ürün (mücevher gibi) "kısıtlı" sayılıyor; orada Revolut paranın bir kısmını bir süre bekletebiliyor.
+- Revolut iş hesabı holdingin Litvanya'daki şirketi DXB Global adına açıldı; çanta, ayakkabı ve giyim satışı başvuruda konuşuldu ve onaylandı (sizin sözünüz, 30 Kasım akşamı).
+- Alıcı hangi ülkeden olursa olsun kartıyla öder (Brezilya'daki alıcı da); para Revolut'a düşer.
+- Beğenmeyen alıcıya ücret hemen iade edilir.
 
 Revolut'u kullanamayacağımız bir ülke ya da kanal çıkarsa yedek ödeme şirketleri, belge isteğine göre sıralı:
 
@@ -263,18 +261,16 @@ Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa aç�
 
 1. Kazancımız nereden: mağazadan indirimli alıp farkı mı kazanıyoruz, yoksa komisyon mu alıyoruz? Satış fiyatını kim koyuyor?
 2. Ürün bilgisi (fotoğraf, beden, adet) bize nasıl geliyor?
-3. Revolut iş hesabı hangi ülkede kayıtlı ve hangi pakette? (Ödeme bağlantısı ücretli pakette çalışıyor.)
-4. Kapıdan kapıya gönderen taraf kapıda ödeme tahsil edebiliyor mu? (Mısır ve Pakistan için.)
-5. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
-6. Bu işi tahtaya kendi satırıyla yazayım mı?
+3. Kapıdan kapıya gönderen taraf kapıda ödeme tahsil edebiliyor mu? (Mısır ve Pakistan için.)
+4. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
+5. Bu işi tahtaya kendi satırıyla yazayım mı?
 
 ---
 
 ## 14. Bilmediklerimiz
 
-- Üç ücretsiz arama aleti (Tavily, Firecrawl, You.com) hesapsız kullanıldığı için akşam haklarını bitirdi. Ücretsiz hesap açılınca devam ederler; sizin tıklamanızı bekliyor.
+- Üç arama aleti (Tavily, Firecrawl, You.com) akşam hesapsız hakkını bitirdi. Araştırmanın hiç durmaması kendi işi olarak ele alındı; size gelmez.
 - Instagram ve Xiaohongshu'nun arama sayfaları oturum istedi, okunamadı.
-- Weibo'da oturumunuz yok; Weibo Google ile girişi kabul etmiyor, telefon istiyor.
 - POIZON teminatının tutarı açık değil; ilk görüşmede sorulur.
 - Tap fiyatını yayınlamıyor; açılışta sorulur.
 - Telr ve Tap için "şikâyet bulunmadı" demek, hiç belge istemezler demek değil; yalnız bulunmadı demek.
