@@ -1,2 +1,0 @@
-A = head
-B = fable
