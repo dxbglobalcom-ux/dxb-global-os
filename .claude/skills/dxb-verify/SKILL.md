@@ -35,7 +35,7 @@ at a boundary, a security check wherever authorisation, secrets or isolation mov
 | What changed | Its ruler | Who runs it |
 |---|---|---|
 | Code | `pnpm foundation:typecheck` · `pnpm foundation:test` · `pnpm tools:test` · `pnpm foundation:verify --all --rev HEAD` | the author, per job (`dxb-team3` §5) |
-| Records — STATE, the board, the ledger | `node --no-warnings tools/tests/records/records-truth.ts` · `pnpm verify:ledger` (every record agrees with what it claims) · parity (`dxb-close-row`) | the commit hook runs records-truth; `verify:ledger` by the author |
+| Records — STATE, the board, the ledger | `node --no-warnings tools/tests/records/records-truth.ts` · `pnpm verify:ledger` (markers, registered approvals, rule owners and closures agree) · parity (`dxb-close-row`) | the commit hook runs records-truth; `verify:ledger` by the author |
 | A door, the core, the opening hook | `node --no-warnings tools/tests/hooks/opening-budget.ts` · `bash scripts/governance/sync-codex-mirror.sh` (regenerates the auditor's copy; `--check` must pass) | the hook runs the budget; the mirror by the author |
 | Research engine | `bash scripts/research-ruler.sh` · `tools/tests/research/` · `.claude/skills/dxb-research/scripts/accept.sh` (the live run, before claiming the engine works) | the hook runs the first two |
 | His vitrin or its catalogue (`~/tools/h3/studio`) | `bash scripts/b43/vitrin-register-gate.sh` | the author, by hand — nothing calls it (measured 2026-11-07) |

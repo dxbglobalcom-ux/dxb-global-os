@@ -19,16 +19,16 @@ What follows is the procedure the board does not carry.
 
 ## Closed by the author is not accepted by the CEO
 
-**LAW B.** A row may reach `✓ evidenced` on the author's battery. It becomes **accepted** only
+**LAW B.** A row may reach `✓ evidenced` on the author's suite. It becomes **accepted** only
 when the CEO has looked at it himself. Never write approved / accepted / onaylandı against his
 name without an entry in `scripts/governance/ceo-approvals.json` carrying his own words and the
-date — the battery fails on it.
+date — `pnpm verify:ledger` fails on it.
 
 Rows whose closing evidence has a leg the machine cannot check go to the audit twin first
 (door `dxb-verify`), and then to him.
 
 **The machine enforces it (his order "1-KOY", 2026-08-27).** A board row written `✓ CLOSED`
-carries `<!-- CEO-OK: <id> -->` naming a registered approval, or the battery goes red
+carries `<!-- CEO-OK: <id> -->` naming a registered approval, or the suite goes red
 (`scripts/governance/closure-guard.mjs`, `tools/tests/governance/no-closure-without-his-word.test.ts`).
 There is no "closed on evidence" exemption. You never close a row, including one whose premise
 seems gone; he does.
@@ -51,7 +51,7 @@ The board defines the STATE-versus-EVENT rule; this is how you satisfy it.
 - A claim that the CEO approved something carries `<!-- CEO-OK: <id> -->` and an entry in
   `scripts/governance/ceo-approvals.json`.
 
-An unregistered approval claim fails the battery.
+An unregistered approval claim fails `pnpm verify:ledger`.
 
 ## What a closing entry contains
 

@@ -196,7 +196,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   marking it unverified
   <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code.
   The suite: `pnpm foundation:test`, `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which
-  re-proves every finished piece against its lock. Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
+  re-proves every locked piece against its lock. Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
   its exit wakes the lead. It answers the one question no single test can: did this break anything else.
 - **Text only** → no suite. A door, the core or a record: the commit hook's rulers read those on
   every commit.

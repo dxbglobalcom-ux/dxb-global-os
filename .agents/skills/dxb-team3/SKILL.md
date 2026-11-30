@@ -215,9 +215,10 @@ four, not the default.
 - Parallel writers never touch the same file.
 - **A thing that does not work is worked on, not passed over**
   <!-- CEO-OK: a-failing-thing-is-tried-not-passed-over-2026-11-30 -->. A hand of any model and level that meets a tool,
-  a source or a step that fails finds out why and tries to make it work — another way, twice at least — before it
+  a source or a step that fails finds out why and tries to make it work, once or twice more, before it
   turns to a lesser road. What still fails comes back in its report by name: what failed, what was tried, the cause
-  found, whether another try is worth it. A report that silently took the shallow road is a defect. Every hand's
+  found, whether another try is worth it. A report that silently took the shallow road is a defect; a tool whose paid
+  credit has truly run out is reported at once. Every hand's
   seat says so; the lead reopens the piece at a higher level when the hand's level was the reason.
 - A step with exactly one right answer — a mechanical merge, a sort, a count, a comparison against fixed
   criteria — is done by code, never handed to a model or a hand <!-- CEO-OK: team3-one-answer-steps-are-code-handover-done-apart-from-said-2026-11-17 -->; what needs reading or
@@ -286,7 +287,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   marking it unverified
   <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code.
   The suite: `pnpm foundation:test`, `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which
-  re-proves every finished piece against its lock. Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
+  re-proves every locked piece against its lock. Launch it as the background command itself, from a script that sets its own `oom_score_adj` to 100 —
   its exit wakes the lead. It answers the one question no single test can: did this break anything else.
 - **Text only** → no suite. A door, the core or a record: the commit hook's rulers read those on
   every commit.

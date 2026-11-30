@@ -7,7 +7,7 @@
      who outranks whom, the boundaries that never bend, and which door to open.
      Procedures live behind the doors in §4 and load when the job matches.
      Adding something here means deleting something here.
-     One rule, one owner: scripts/governance/rules.json fails the battery on a
+     One rule, one owner: scripts/governance/rules.json fails `pnpm verify:ledger` on a
      second copy. Written 2026-07-30 under the CEO's context-architecture order. -->
 
 # DXB Global OS
@@ -125,10 +125,10 @@ beside it, not "superseded but retained". The contradicting text goes, and the r
 what went. Keeping both is how a record starts lying.
 
 **LAW B — finished ≠ approved** (CEO, 2026-07-30): *"iş tamamlanınca bitti anlamına gelmez,
-ben bakmam lazım."* A green battery means the AUTHOR's work is done. Only the CEO's own eye
+ben bakmam lazım."* A green suite means the AUTHOR's work is done. Only the CEO's own eye
 makes something **accepted**. No record may say approved / accepted / onaylandı / kabul
 edildi without an entry in `scripts/governance/ceo-approvals.json` carrying his words and
-the date. The battery fails on an unregistered approval claim.
+the date. `pnpm verify:ledger` fails on an unregistered approval claim.
 
 ## 2. The boundaries that never bend
 
