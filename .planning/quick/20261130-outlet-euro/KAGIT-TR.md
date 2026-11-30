@@ -69,6 +69,41 @@ Körfez için tek bulunan iz The Luxury Closet; Türkiye ve Rusya platformları 
 
 ---
 
+## 4-B. Ülke ülke: alıcı bu ürünü almak için nereye giriyor
+
+İki yardımcı 40'a yakın ülkeye baktı. Amazon ve her ülkedeki benzerleri (her şeyi satan büyük mağazalar) sözünüz gereği incelenmedi; yalnız nerede baskın olduklarını bilmek için adları geçiyor.
+
+**Genel tablo:** Büyük "her şey mağazaları" dışında alıcı dört yere gidiyor: sosyal medya (özellikle Körfez, Türkiye, Arap dünyası, Güney Asya, Afrika), ikinci el ve outlet uygulamaları (Avrupa'da Vinted ve eBay), ilan siteleri, ve davetli outlet kulüpleri. Moda pazar yerlerinin çoğu satıcıdan o ülkede kayıtlı şirket istiyor.
+
+| Bölge | Alıcı nereye giriyor | Biz dışarıdan girebiliyor muyuz |
+|---|---|---|
+| BAE, Suudi Arabistan, Körfez | Instagram, Snapchat, TikTok (BAE'de internetten alışveriş yapanların %86'sı sosyal medyadan almış); Namshi; Trendyol | Sosyal medya: evet. Namshi: yurt dışından satıcı alıyor, marka izni istiyor, komisyon %4-27 arası. Trendyol: Körfez'de şirket ya da ortak ister |
+| Mısır, Arap dünyası | Facebook ve Instagram; ilan siteleri; kapıda ödeme baskın | Sosyal medya: evet. İlan siteleri netleşmedi |
+| Türkiye | Trendyol ve Hepsiburada (Amazon tipi); Instagram butikleri (dört alıcıdan üçü sosyal medyadan almış) | Sosyal medya: evet. Trendyol Türk şirketi ister |
+| Almanya | Kleinanzeigen (ilan), eBay, Vinted; Zalando | eBay: evet. Zalando: AB şirketi ve davet ister. Vinted ticari mal almıyor |
+| Fransa | Vinted, Leboncoin (ilan), Veepee (outlet kulübü) | Veepee'nin pazar yeri var, %12-22. Leboncoin Fransız şirketi ister |
+| İngiltere | Vinted, eBay, Secret Sales (indirimli marka sitesi) | eBay: evet. Secret Sales: kurulum ücretsiz, yabancı satıcı alıp almadığı netleşmedi |
+| İtalya, İspanya, Hollanda, Polonya, İskandinavya | eBay, Vinted, Wallapop (İspanya), Zalando, Tradera (İsveç) | eBay: evet. Diğerleri çoğunlukla AB şirketi ister |
+| ABD, Kanada | Amazon ve Walmart baskın; sonra eBay, ikinci el uygulamaları | eBay ve StockX: evet. Farfetch her ülkeden butik alıyor (komisyonu doğrulanmadı) |
+| Meksika, Brazilya, Latin Amerika | Mercado Libre (Amazon tipi); TikTok ve Instagram | Sosyal medya: evet. Yerel moda siteleri yerel şirket ister |
+| Rusya, Orta Asya | Wildberries ve Ozon (Amazon tipi); Lamoda; Instagram ve Telegram | Telegram: evet. Lamoda netleşmedi |
+| Hindistan, Pakistan, Bangladeş | Hindistan'da Meesho, Myntra; Pakistan ve Bangladeş'te Facebook, Instagram, WhatsApp'tan sipariş; kapıda ödeme | Sosyal medya: evet. Hindistan'ın siteleri yerel şirket ister |
+| Güneydoğu Asya | Shopee, Lazada (Amazon tipi), TikTok; Tayland ve Filipinler'de Facebook canlı yayınında yorumla sipariş; Tayland'da LINE, Vietnam'da Zalo | Sosyal medya: evet. Zalora yalnız davetle |
+| Çin | Douyin, Xiaohongshu, WeChat | Yabancı şirket alıyorlar; Douyin ve Xiaohongshu Çin'de ortak şirket de istiyor |
+| Japonya | Mercari, Yahoo ikinci el, BUYMA | BUYMA ve Qoo10 yurt dışından satıcı alıyor; BUYMA'da sabit ücret yok, komisyon %5,5'ten başlıyor |
+| Güney Kore | Musinsa, Ably, KREAM | MUST'IT yurt dışı butiklerini listeliyor; diğerleri yerel şirket ister |
+| Nijerya, Kenya, Güney Afrika | Instagram ve WhatsApp satıcıları (dolandırıcılık yüzünden güven en büyük engel); ilan siteleri | Sosyal medya: evet |
+| Avustralya | eBay, ikinci el uygulamaları | eBay: evet |
+
+**Bundan çıkan üç sonuç:**
+- **Sosyal medya kanallarımız dünyanın yarısında zaten asıl çarşı.** Körfez, Türkiye, Arap dünyası, Güney Asya ve Afrika'da insanlar bu ürünü en çok Instagram, Facebook, TikTok, Snapchat ve WhatsApp'tan alıyor. Kurmak istediğiniz şey bu ülkelerde alıcının zaten gittiği yer.
+- **Avrupa ve Amerika'da alıcı "aratarak" buluyor ve en açık kapı eBay.** Almanya, İngiltere, İtalya, Avustralya ve ABD'de eBay ilk üçte ve dışarıdan satıcıya açık. eBay'i Amazon gibi saymıyorsanız, bu ülkelerde aranınca bulunmanın en kısa yolu o.
+- **Kapıda ödeme bazı ülkelerde şart.** Mısır'da, Pakistan'da (siparişlerin %94'ü) ve Körfez'in bir kısmında alıcı kartla ödemeye güvenmiyor. Kapıdan kapıya gönderen tarafın kapıda tahsilat yapıp yapamadığı sorulmalı.
+
+**Önceki listeye eklenen, ilk girilecek yeni yerler:** eBay (Avrupa, ABD, Avustralya), Namshi (Körfez ve Mısır), BUYMA ve Qoo10 (Japonya), MUST'IT (Kore), Douyin ve Xiaohongshu (Çin), Farfetch (her yerden butik alıyor), Veepee ve Secret Sales (Fransa, İngiltere). Yerel şirket isteyenler (Zalando, Trendyol, Myntra) holdingin o ülkede şirketi ya da ortağı olunca açılır.
+
+---
+
 ## 5. Holdingdeki yeri: Ticaret Ofisi
 
 Önerim tek ofis, iki kol. Adını siz koyarsınız.
@@ -132,8 +167,9 @@ Kayıtlı sözünüz "gelir kolları holding ayağa kalkınca satışa açılır
 2. Ürün bilgisi (fotoğraf, beden, adet) bize nasıl geliyor: liste mi, grup mesajı mı, bir sistem mi?
 3. Tahsilatı yapacak şirketimiz hangi ülkede kayıtlı?
 4. eBay olur mu, yoksa o da Amazon gibi mi?
-5. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
-6. Bu işi tahtaya kendi satırıyla yazayım mı?
+5. Kapıdan kapıya gönderen taraf kapıda ödeme tahsil edebiliyor mu?
+6. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
+7. Bu işi tahtaya kendi satırıyla yazayım mı?
 
 ---
 
@@ -141,5 +177,16 @@ Kayıtlı sözünüz "gelir kolları holding ayağa kalkınca satışa açılır
 
 - Araştırma bugün yapıldı, kaynaklar platformların kendi sayfaları. İkinci göz olarak ChatGPT'ye sorulmadı; yardımcıların tarayıcısı yoktu.
 - Ödeme şirketleri hiç araştırılmadı; en önemli eksik bu.
-- Körfez, Türkiye ve Rusya'daki reseller platformları netleşmedi.
+- İlan sitelerinin (Körfez, Mısır, Almanya, Fransa, İspanya) yabancı şirketten ilan kabul edip etmediği öğrenilemedi.
+- Birçok platform komisyonunu yayınlamıyor (Trendyol, Zalora, Namshi, Farfetch); yazılan oranlar ikinci elden.
+- Ülke taramasında rakamların çoğu tek kaynaktan; ikinci göz yapılmadı.
 - Magicbox ve zincir marketler hiç araştırılmadı.
+
+---
+
+## Bu kâğıdı okuyan oturum için
+
+- Bu kâğıt 30 Kasım 2026'da CEO ile konuşulanların ve o günkü araştırmanın toplamıdır; hiçbir şey kurulmadı, tahtaya satır yazılmadı, hiçbir hesap açılmadı. Devam, CEO'nun yukarıdaki yedi soruya cevabıyla başlar.
+- Onun o günkü sözü: satış izinleri ve kapıdan kapıya kargo ile gümrük holdingin kendi anlaşmalarıdır; araştırılmaz, sorgulanmaz, gündeme getirilmez. Amazon ve benzerleri yok.
+- Araştırmanın kaynaklı dört dosyası: `/home/dxb/DxB Global OS/.planning/quick/20261130-outlet-euro/` (sosyal platformlar, reseller platformları, ülke ülke Batı, ülke ülke Doğu).
+- Yapılmamış olanlar: ödeme şirketi araştırması, Magicbox ve zincir marketler, ChatGPT ile ikinci göz.
