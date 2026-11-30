@@ -22,7 +22,6 @@
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
     "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
@@ -59,13 +58,13 @@
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
     "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
-    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
     "foundation/tests/roles/on-a-fresh-instance.test.ts": "c0409903cdce1dc653cc6763a78bb7e728cdbdcd",
     "foundation/tests/roles/without-the-bench.test.ts": "bea5afd49fa24c89ad5f2976f15d4e173288438a",
-    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
-    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
+    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
   },
   "scripts": {
     "foundation:chain": "node foundation/chain/src/cli.ts",

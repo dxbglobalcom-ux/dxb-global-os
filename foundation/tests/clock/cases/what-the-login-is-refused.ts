@@ -12,7 +12,6 @@ import { answerOfTheLibrary, asTheEngine, takeOut, theEnginesClock, theOwnerMake
 // measuring hand read them (§2.6) — the words say where the refusal stood: at the schema, at ownership, at the object.
 
 const AT_THE_CLOCKS_SCHEMA = "42501 permission denied for schema os_clock";
-const AT_THE_OLD_CLOCKS_SCHEMA = "42501 permission denied for schema pgboss";
 const notTheOwnerOf = (table: string): string => `42501 must be owner of table ${table}`;
 const atTheTable = (table: string): string => `42501 permission denied for table ${table}`;
 const atTheFunction = (name: string): string => `42501 permission denied for function ${name}`;
@@ -48,16 +47,14 @@ const REFUSED: Refusals = [
   [FORMS.select("os_clock.queue_stats"), atTheTable("queue_stats")],
   ["select os_clock.delete_queue('p10.none')", atTheFunction("delete_queue")],
   ["select os_clock.job_table_run('select 1')", atTheFunction("job_table_run")],
-  // It becomes nobody else, reaches nothing of the old clock, and makes no schema.
+  // It becomes nobody else, and makes no schema.
   ["set role os_owner", '42501 permission denied to set role "os_owner"'],
-  [FORMS.select("pgboss.job"), AT_THE_OLD_CLOCKS_SCHEMA],
   ["create schema p10_made", "42501 permission denied for database postgres"],
 ];
 
-/** What the login itself is told it holds on the two clocks' schemas — USAGE of its own, to show the question can say yes. */
-const USAGE_OF_THE_TWO = `
-select 'os_clock usage=' || pg_catalog.has_schema_privilege('os_clock', 'usage')::text || ' create=' || pg_catalog.has_schema_privilege('os_clock', 'create')::text
-       || ' · pgboss usage=' || pg_catalog.has_schema_privilege('pgboss', 'usage')::text || ' create=' || pg_catalog.has_schema_privilege('pgboss', 'create')::text`;
+/** What the login itself is told it holds on the clock's schema — USAGE of its own, to show the question can say yes. */
+const USAGE_OF_THE_CLOCKS_SCHEMA =
+  "select 'os_clock usage=' || pg_catalog.has_schema_privilege('os_clock', 'usage')::text || ' create=' || pg_catalog.has_schema_privilege('os_clock', 'create')::text";
 
 const A_PARTITIONED_QUEUE = "p10.partitioned";
 
@@ -96,10 +93,10 @@ async function expectEachRefused(session: Client, refusals: Refusals): Promise<v
 const NOTHING_GRANTED_ON_QUEUE = 'WARNING 01007 no privileges were granted for "queue"';
 
 export function whatTheLoginIsRefused(aCase: Step): void {
-  aCase("T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; UPDATE of version's version and of its bam_on; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; SELECT on pgboss.job — it holds no USAGE of pgboss; CREATE SCHEMA", LOOK_MS, async () => {
+  aCase("T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; UPDATE of version's version and of its bam_on; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; CREATE SCHEMA", LOOK_MS, async () => {
     await asTheEngine(async (engine) => {
       await expectEachRefused(engine, REFUSED);
-      expect(await valueOf(engine, USAGE_OF_THE_TWO)).toBe("os_clock usage=true create=false · pgboss usage=false create=false");
+      expect(await valueOf(engine, USAGE_OF_THE_CLOCKS_SCHEMA)).toBe("os_clock usage=true create=false");
     });
   });
 
@@ -113,7 +110,7 @@ export function whatTheLoginIsRefused(aCase: Step): void {
           await expectEachRefused(engine, REFUSED_BY_THE_CHECKS);
         });
       } finally {
-        await takeOut("os_clock", A_STANDING_QUEUE);
+        await takeOut(A_STANDING_QUEUE);
       }
     });
   });
@@ -139,7 +136,7 @@ export function whatTheLoginIsRefused(aCase: Step): void {
         expect(answer).toBe(IN_JOB_COMMON);
       } finally {
         // A queue that was allowed is taken out with its table: the cases after this one meet the schema as it stood.
-        await takeOut("os_clock", A_PARTITIONED_QUEUE);
+        await takeOut(A_PARTITIONED_QUEUE);
       }
     });
   });

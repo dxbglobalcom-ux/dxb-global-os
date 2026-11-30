@@ -87,7 +87,7 @@ describe("§10.1 row 3 — a name under the three directories that is not UTF-8 
     expect(readdirSync(empty.into)).toEqual([]);
   });
 
-  it("the same name under db/migrations/, outside the three directories, is no refusal: the one file of the chain", () => {
+  it("the same name under db/notes/, outside the three directories, is no refusal: the one file of the chain", () => {
     const { into } = aPlaceForInto();
     expect(chainAt(bent.repo, "not-utf8-outside", into)).toEqual({ commit: git(bent.repo, "rev-parse", "not-utf8-outside"), files: 1 });
     expect(filesUnder(into)).toEqual({ "reference/r.json": Buffer.from("[]\n") });

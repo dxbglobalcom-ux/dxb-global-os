@@ -13,11 +13,17 @@ import { anAct, asked } from "./text-red-then-equal.ts";
 // own. Who does each act is who may on this bench: where the installer is refused, the case says the server's answer.
 
 export function theKindsThatHadNoCase(step: Step): void {
-  anAct(step, "B.2 grant select on one column of public.agents to os_reader → its grant column line, to a chain role outside; revoked → equal", {
-    given: async () => expect(await asked("select pg_catalog.has_any_column_privilege('os_reader', 'public.agents', 'select')")).toBe(false),
-    act: () => asTheInstaller("grant select (slug) on public.agents to os_reader"),
-    undo: () => asTheInstaller("revoke select (slug) on public.agents from os_reader"),
-    lines: ["grant column public.agents.slug to os_reader SELECT option f by postgres stored"],
+  anAct(step, "B.2 a table planted in public by the installer adds no line; grant select on one column of it to os_reader → its grant column line, to a chain role outside; dropped → equal", {
+    plant: {
+      make: async () => {
+        await asTheInstaller("create table public.sep_text_columns (id integer, slug text)");
+        expect(await asked("select pg_catalog.has_any_column_privilege('os_reader', 'public.sep_text_columns', 'select')")).toBe(false);
+      },
+      lines: [],
+    },
+    act: () => asTheInstaller("grant select (slug) on public.sep_text_columns to os_reader"),
+    undo: () => asTheInstaller("drop table if exists public.sep_text_columns"),
+    lines: ["grant column public.sep_text_columns.slug to os_reader SELECT option f by postgres stored"],
   });
 
   anAct(step, "B.2 grant select on one column of os_chain.ledger to anon (the installer owns the ledger) → its grant column line, on the new side to a role outside; revoked → equal", {

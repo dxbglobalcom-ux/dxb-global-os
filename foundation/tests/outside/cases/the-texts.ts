@@ -2,17 +2,18 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readChain } from "@dxb-foundation/chain";
 import { sortedByBytes } from "../../snapshot/fixtures/the-check.ts";
-import { type RoutineAcls, THE_15, THE_22, differing } from "../fixtures/the-old-definer-functions.ts";
+import { type RoutineAcls, differing } from "../fixtures/the-routines.ts";
 import { inventoryOffencesOf, outsideOffencesOf } from "../fixtures/the-outside-form.ts";
 import { EXPECTED_FIXTURE, EXPECTED_FURTHER, EXPECTED_REAL, FURTHER_FILE, rootFurther } from "../fixtures/the-outside.ts";
 import { THE_FIFTH_FILES_LINES } from "./the-fifth-file.ts";
+import { THE_THIRD_FILES_LINES } from "./the-third-file.ts";
 
 // Piece 6c's SPEC §6 A: the three expected texts obey the outside text's form (§4.3) — green before the code: it
 // judges the hand that wrote them. And they say what §4.1 lets them say: no line for anything inside os, os_chain or
 // of a chain role — a grant to a chain role on an object outside, and an owner outside that is one, are lines.
-// The real chain's text is held to its lines one by one (piece 7b's SPEC §5 T1.4): what its third file does to the
-// ACL of the 22 old definer functions, written in fixtures/the-old-definer-functions.ts by hand, and what its fifth
-// adds — three policies on realtime.messages and the owner of os's item in its ACL (piece 9), written in
+// The real chain's text is held to its lines one by one (piece 7b's SPEC §5 T1.4): what its third file adds — the
+// installer's default privileges on routines, database-wide, written in cases/the-third-file.ts by hand — and what its
+// fifth adds — three policies on realtime.messages and the owner of os's item in its ACL (piece 9), written in
 // cases/the-fifth-file.ts by hand — and no other line.
 
 const D = "d".repeat(64);
@@ -65,12 +66,9 @@ export function theTextsCases(): void {
       expect(inventoryOffencesOf("inventory-format 1\nread pg_class 0\nread pg_class 0\n")).toEqual(["read pg_class said twice"]);
     });
 
-    it("expected/real.outside.txt is the real chain's third file and its fifth, and no other line: for each of the 22, PUBLIC's EXECUTE removed and one of the 15's added — 22 and 330, each an =X by postgres; the fifth file's three policies on realtime.messages, the seventeen rows they depend by and os_owner's INSERT on the table — 21", () => {
-      expect([THE_22.length, new Set(THE_22).size, THE_15.length, new Set(THE_15).size]).toEqual([22, 22, 15, 15]);
-      const removed = THE_22.map((routine) => `removed acl pg_proc function ${routine} has =X/postgres`);
-      const added = THE_22.flatMap((routine) => THE_15.map((role) => `added acl pg_proc function ${routine} has ${role}=X/postgres`));
-      expect([removed.length, added.length, THE_FIFTH_FILES_LINES.length]).toEqual([22, 330, 21]);
-      expect(bodyOf(EXPECTED_REAL)).toEqual(sortedByBytes([...added, ...removed, ...THE_FIFTH_FILES_LINES]));
+    it("expected/real.outside.txt is the real chain's third file and its fifth, and no other line: the installer's default privileges on routines, database-wide — its row and its one item, EXECUTE for itself — 2; the fifth file's three policies on realtime.messages, the seventeen rows they depend by and os_owner's INSERT on the table — 21", () => {
+      expect([THE_THIRD_FILES_LINES.length, THE_FIFTH_FILES_LINES.length]).toEqual([2, 21]);
+      expect(bodyOf(EXPECTED_REAL)).toEqual(sortedByBytes([...THE_THIRD_FILES_LINES, ...THE_FIFTH_FILES_LINES]));
     });
 
     it.each([
@@ -87,7 +85,7 @@ export function theTextsCases(): void {
       expect(objectOf("added owner pg_class table s.owned is os_owner")).toBe("table s.owned");
       expect(objectOf("changed held rows auth.users")).toBe("auth.users");
       expect(["table os.parts", "table column os_chain.ledger.file", "schema os", "role os_owner", "role membership membership of role postgres in role os_owner", "default acl for role os_owner on functions", "policy p on os.parts"].map(isInside)).toEqual([true, true, true, true, true, true, true]);
-      expect(["table public.snap_probe", "schema snap_elsewhere", "role further_role", "trigger owned_touch on snap_elsewhere.owned", "schema os_elsewhere"].map(isInside)).toEqual([false, false, false, false, false]);
+      expect(["table public.snap_probe", "schema snap_elsewhere", "role further_role", "trigger owned_touch on snap_elsewhere.owned", "schema os_elsewhere", "default acl for role postgres on functions"].map(isInside)).toEqual([false, false, false, false, false, false]);
     });
 
     it.each([
@@ -122,7 +120,7 @@ export function theTextsCases(): void {
     it("the further root, assembled, reads with no offence: revision B's ten schema files, then 9006", () => {
       const chain = readChain(rootFurther());
       expect(chain.offences).toEqual([]);
-      expect(chain.files.map((file) => file.name)).toEqual(["0001-roles.sql", "0002-os.sql", "0003-old-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "9003-inside.sql", "9004-outside.sql", "9005-grade-size-notes.sql", FURTHER_FILE]);
+      expect(chain.files.map((file) => file.name)).toEqual(["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "9003-inside.sql", "9004-outside.sql", "9005-grade-size-notes.sql", FURTHER_FILE]);
     });
   });
 }

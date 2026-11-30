@@ -8,7 +8,7 @@ import { putBack, theOwnerSays, theRowKept, theRows } from "../fixtures/the-tabl
 
 // Piece 8's SPEC §5 T1.6 and T1.7: who is refused the door, and the login that may call it and has no row.
 
-/** The old runtime's roles a session of the installer's may become on the bench (`set role`, measured 2026-11-28). */
+/** The platform's API roles a session of the installer's may become on the bench (`set role`, measured 2026-11-28). */
 const BECOME_BY_THE_INSTALLER = ["anon", "authenticated", "service_role"];
 
 /** The server's refusal at the door itself, word for word: what a role that may use os and holds no EXECUTE meets. */

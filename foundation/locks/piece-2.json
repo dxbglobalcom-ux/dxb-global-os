@@ -24,7 +24,7 @@
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
     "foundation/tests/lock/fixtures/expect-green.ts": "f8ce1c0d381ebc7ad12c6b668870ae66fc24a630",
     "foundation/tests/lock/fixtures/expectations.ts": "2db7b2c751bed757dc5a2635c048e85d04206c7d",
-    "foundation/tests/lock/fixtures/fixture-files.ts": "c6bbb11b4a2a0fa834965ed0c96847f971bff9c9",
+    "foundation/tests/lock/fixtures/fixture-files.ts": "41a0b01345e1e7eb40598ac943cac55ffaa0f80f",
     "foundation/tests/lock/fixtures/fixture-repo.ts": "48081fb165058e1cf9f3442e14bb3d9329bf7aed",
     "foundation/tests/lock/judge-run.test.ts": "238d7aa5af1e5e394787a5062ce467e50d5a27ad",
     "foundation/tests/lock/judge-structure.test.ts": "bc1f1478ad159bd2bc7cbd4286365a03a88e006a",
@@ -33,15 +33,15 @@
     "foundation/tests/lock/lock-command.test.ts": "add1b7f79adf3cf46c06e49b720ec1072fe70f5a",
     "foundation/tests/lock/pure-texts.test.ts": "d2beae387dc1f4f9e21deb4b037fdbcedd152652",
     "foundation/tests/lock/verify-all.test.ts": "1de8ab780edbb8ca8a2b2c591c350db95730fdd1",
-    "foundation/tests/lock/verify-copy.test.ts": "8445565487a37f8cea016ccd1116e48df8f4595d",
+    "foundation/tests/lock/verify-copy.test.ts": "0766908e4d6ba23b9274f25e4459cadf6a7907e2",
     "foundation/tests/lock/verify-judge.test.ts": "a594b2a26a3d122ce40271d56262c15a2b4464c3",
     "foundation/tests/lock/verify-run.test.ts": "f0e6a795fce1537ef037ec8e223dc63a97f21ea9",
     "foundation/tests/lock/verify-structure.test.ts": "94a56e9f78c3cb478475d7cbf9c3d10c201465d8",
     "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
-    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
-    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
+    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
   },
   "scripts": {
     "foundation:chain": "node foundation/chain/src/cli.ts",

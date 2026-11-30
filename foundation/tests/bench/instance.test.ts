@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, vi } from "vitest";
@@ -26,7 +26,6 @@ import {
   identityOn,
   listenersOnTheBenchPorts,
   publishedPorts,
-  repositoryRoot,
   tail,
   theRestOfTheHostStandsAsBefore,
   valueOf,
@@ -36,11 +35,7 @@ import { orderedSteps } from "./fixtures/ordered-steps.ts";
 import { refusalOf } from "./fixtures/refusal-of.ts";
 
 // The real thing: one instance of the foundation's bench is made, looked at
-// from outside, and destroyed. The steps are one sequence; nothing here reaches
-// the company's stack or the old bench's — their identifiers are spelled only
-// to say what the made instance must not be.
-const COMPANY_SYSID = "7674907968528752679";
-const OLD_BENCH_SYSID = "7690665340837392423";
+// from outside, and destroyed. The steps are one sequence.
 
 // Measured by the lead: a make takes about a minute, a destroy about a quarter of one.
 const MAKE_MS = 180_000;
@@ -92,7 +87,6 @@ describe("the instance — made, looked at and destroyed, in order", () => {
     expect(fresh.lastLine, tail(fresh.output)).toMatch(/^INSTANCE_UP sysid=\d+ db=127\.0\.0\.1:54522 seconds=\d+(\.\d+)?$/);
     expect(fresh.code).toBe(0);
     printedSysid = /sysid=(\d+)/.exec(fresh.lastLine)?.[1] ?? "";
-    expect([COMPANY_SYSID, OLD_BENCH_SYSID]).not.toContain(printedSysid);
   });
 
   step("the list holds one record of it, and status says INSTANCE_STANDING with the same identifier", LOOK_MS, async () => {
@@ -101,8 +95,6 @@ describe("the instance — made, looked at and destroyed, in order", () => {
     record = listed[0] as InstanceRecord;
     expect(record.sysid).toBe(printedSysid);
     expect(record.project).toBe("DxB_Foundation");
-    // SPEC §5b.3: written once the chain was applied — a moment, and not one before the record was made.
-    expect(Date.parse(record.chainAppliedAt ?? "")).toBeGreaterThanOrEqual(Date.parse(record.madeAt));
 
     // SPEC §2: db, kong, auth, realtime and rest — every one of them is in the record, by its id.
     const standing = await benchContainers();
@@ -143,29 +135,21 @@ describe("the instance — made, looked at and destroyed, in order", () => {
     expect(await askInsideTheContainer(record.dbContainer, database)).toBe(`${record.dboid} ${record.dbname}`);
   });
 
-  step("the old chain stood: the ledger holds one row per file of db/migrations and the old schema is there", LOOK_MS, async () => {
-    const migrations = readdirSync(join(repositoryRoot, "db/migrations")).filter((name) => name.endsWith(".sql"));
-    expect(migrations.length).toBeGreaterThan(100);
+  step("it holds the platform alone: public holds no relation and no routine, and auth.users and realtime.messages stand", LOOK_MS, async () => {
     await withConnection("postgres", async (client) => {
-      const ledger = "select count(*)::int from supabase_migrations.schema_migrations";
-      expect(await valueOf(client, ledger)).toBe(migrations.length);
-      for (const relation of [
-        "public.approvals",
-        "public.task_events",
-        "public.cost_ledger",
-        "public.chat_messages",
-        "auth.users",
-        "realtime.messages",
-      ]) {
+      const relations = "select count(*)::int from pg_class where relnamespace = 'public'::regnamespace";
+      expect(await valueOf(client, relations)).toBe(0);
+      const routines = "select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace";
+      expect(await valueOf(client, routines)).toBe(0);
+      for (const relation of ["auth.users", "realtime.messages"]) {
         expect(await valueOf(client, `select to_regclass('${relation}') is not null`), relation).toBe(true);
       }
-      expect(await valueOf(client, "select count(*)::int from pg_namespace where nspname = 'pgboss'")).toBe(1);
     });
   });
 
-  step("it holds no foundation object: no schema os or os_clock, no role named os_…", LOOK_MS, async () => {
+  step("it holds no foundation object: no schema os, os_chain or os_clock, no role named os_…", LOOK_MS, async () => {
     await withConnection("postgres", async (client) => {
-      const schemas = "select count(*)::int from pg_namespace where nspname in ('os', 'os_clock')";
+      const schemas = "select count(*)::int from pg_namespace where nspname in ('os', 'os_chain', 'os_clock')";
       expect(await valueOf(client, schemas)).toBe(0);
       expect(await valueOf(client, "select count(*)::int from pg_roles where rolname like 'os\\_%'")).toBe(0);
     });

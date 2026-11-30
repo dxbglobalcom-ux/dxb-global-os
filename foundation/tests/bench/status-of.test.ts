@@ -29,8 +29,8 @@ const container = (id: string, over: Partial<BenchContainer> = {}): BenchContain
 
 const DB_VOLUME: VolumeFacts = { name: "supabase_db_DxB_Foundation", createdAt: "2026-11-23T03:10:05+03:00" };
 
-/** The record of a make that wrote its record and has not seen the chain through. */
-const recorded: InstanceRecord = {
+/** The record of a made instance. */
+const made: InstanceRecord = {
   sysid: "7700000000000000001",
   dboid: "5",
   dbname: "postgres",
@@ -40,7 +40,6 @@ const recorded: InstanceRecord = {
   volumes: ["supabase_db_DxB_Foundation"],
   madeAt: "2026-11-23T00:10:30.000Z",
 };
-const made: InstanceRecord = { ...recorded, chainAppliedAt: "2026-11-23T00:10:55.000Z" };
 const pending: PendingRecord = { project: "DxB_Foundation", pending: true, startedAt: "2026-11-23T00:10:00.123Z" };
 
 const bothRunning = [container(DB), container(KONG)];
@@ -60,13 +59,9 @@ describe("statusOf — absent is nothing at all", () => {
   });
 });
 
-describe("statusOf — standing is one record whose chain was applied, every recorded container running", () => {
-  it("says standing, with the record, when the chain was applied and each recorded container runs", () => {
+describe("statusOf — standing is one record that explains everything labelled, every recorded container running", () => {
+  it("says standing, with the record, when the record explains each container and volume and each recorded container runs", () => {
     expect(statusOf(bothRunning, [DB_VOLUME], listOf(made))).toEqual({ state: "standing", record: made });
-  });
-
-  it("says foreign for a record without chainAppliedAt, though everything it names runs — the chain did not finish", () => {
-    expect(whyForeign(statusOf(bothRunning, [DB_VOLUME], listOf(recorded)))).toMatch(/chain/i);
   });
 
   it("says foreign when a recorded container is stopped", () => {

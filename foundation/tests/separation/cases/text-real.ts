@@ -87,7 +87,7 @@ export function theRealTextCases(): void {
 
     it("every grant is §4's (a) or (b): on an object outside to PUBLIC or a chain role, or on a new-side object to a role that is not the chain's", () => {
       const isALine = ({ kind, object, grantee }: Grant): boolean => (isOnTheNewSide(kind, object) ? !isAChainRole(grantee) : grantee === "PUBLIC" || isAChainRole(grantee));
-      expect(isALine({ kind: "relation", object: "public.agents", grantee: "anon", privilege: "SELECT", option: "f", grantor: "postgres", how: "stored" })).toBe(false);
+      expect(isALine({ kind: "relation", object: "public.items", grantee: "anon", privilege: "SELECT", option: "f", grantor: "postgres", how: "stored" })).toBe(false);
       expect(isALine({ kind: "schema", object: "os", grantee: "os_owner", privilege: "USAGE", option: "f", grantor: "os_owner", how: "default" })).toBe(false);
       expect(grantsOf(realText()).filter((grant) => !isALine(grant))).toEqual([]);
     });
@@ -126,10 +126,10 @@ export function theRealTextCases(): void {
       expect(linesOfKind(realText(), "publishes")).toEqual([]);
     });
 
-    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 380 lines it is since the chain's fifth file (piece 9)", () => {
-      expect(offencesOf(`${FIRST_LINE}\ndefiner function public.fn_risk_rank(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
+    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and holds 234 lines on the platform's bare stack", () => {
+      expect(offencesOf(`${FIRST_LINE}\ndefiner function public.ranked(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
       expect(linesOfKind(realText(), "definer")).toEqual([]);
-      expect(realText().split("\n").length - 1).toBe(380);
+      expect(realText().split("\n").length - 1).toBe(234);
     });
 
     it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {

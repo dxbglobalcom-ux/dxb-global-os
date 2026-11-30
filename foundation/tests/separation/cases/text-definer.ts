@@ -13,9 +13,9 @@ import { anAct, asked } from "./text-red-then-equal.ts";
 // The line that says it: `definer <function|procedure> <routine> owner <role>`, one for each SECURITY DEFINER routine
 // that a `grant` line of the text names — the routine as its `grant function` line spells it, the role as every line
 // spells one. Red, then equal again, as text-red-then-equal.ts has it; every line is written down here by hand, before
-// any code for it existed.
+// any code for it existed. A routine of public a case needs, it plants there itself.
 
-const FN_RISK_RANK = "public.fn_risk_rank(text)";
+const AN_INVOKER = "public.sep_text_ranked(text)";
 const OF_OS = "os.sep_text_runs_as_owner()";
 const A_FUNCTION = "public.sep_text_closed()";
 const A_PROCEDURE = "public.sep_text_closes(integer)";
@@ -34,15 +34,15 @@ const routinesAsALineSpells = (): Promise<[string, boolean][]> =>
   );
 
 export function noDefinerLineStandsToday(step: Step): void {
-  step("C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 98 SECURITY DEFINER routines of the database — the real chain's two doors among them (pieces 8 and 9) — none is named by one of the real text's 230 grant function lines — each of which names a routine this reading spells the same way", COMMAND_MS, async () => {
+  step("C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 8 SECURITY DEFINER routines of the database — the real chain's two doors among them (pieces 8 and 9), the platform's six beside them — none is named by one of the real text's 84 grant function lines — each of which names a routine this reading spells the same way", COMMAND_MS, async () => {
     const grants = linesOfKind(realText(), "grant").flatMap((line) => grantOf(line) ?? []);
     const named = new Set(grants.filter((grant) => grant.kind === "function").map((grant) => grant.object));
-    expect(named.size).toBe(230);
+    expect(named.size).toBe(84);
     const routines = await routinesAsALineSpells();
     const spelled = new Set(routines.map(([routine]) => routine));
     expect([...named].filter((routine) => !spelled.has(routine))).toEqual([]);
     const definers = routines.filter(([, definer]) => definer).map(([routine]) => routine);
-    expect(definers.length).toBe(98);
+    expect(definers.length).toBe(8);
     expect(definers).toContain(THE_REAL_CHAINS_DOOR);
     expect(definers).toContain(THE_BROADCAST_DOOR);
     expect(definers.filter((routine) => named.has(routine))).toEqual([]);
@@ -50,13 +50,20 @@ export function noDefinerLineStandsToday(step: Step): void {
 }
 
 export function theDefinerLine(step: Step): void {
-  anAct(step, `C3 alter function ${FN_RISK_RANK} security definer — an invoker function of the old application that PUBLIC may execute by its owner's default → SEPARATION_RED by exactly its definer line; security invoker again → equal`, {
-    given: async () =>
-      expect(await asked(`select not p.prosecdef and p.proacl is null and pg_catalog.has_function_privilege('public', p.oid, 'execute')
-                            from pg_catalog.pg_proc p where p.oid = '${FN_RISK_RANK}'::pg_catalog.regprocedure`)).toBe(true),
-    act: () => asTheInstaller(`alter function ${FN_RISK_RANK} security definer`),
-    undo: () => asTheInstaller(`alter function ${FN_RISK_RANK} security invoker`),
-    lines: [`definer function ${FN_RISK_RANK} owner postgres`],
+  // Born closed by the chain's third file, the planted function is granted to PUBLIC by the installer: it stands by
+  // that grant line alone, and a `grant function` line says nothing of how its routine runs.
+  anAct(step, `C3 an invoker function planted in public by the installer and granted to PUBLIC → its grant line alone; alter function ${AN_INVOKER} security definer → SEPARATION_RED by exactly its definer line beside it; dropped → equal`, {
+    plant: {
+      make: async () => {
+        await asTheInstaller(`create function ${AN_INVOKER} returns integer language sql as 'select 1'`, `grant execute on function ${AN_INVOKER} to public`);
+        expect(await asked(`select not p.prosecdef and pg_catalog.has_function_privilege('public', p.oid, 'execute')
+                              from pg_catalog.pg_proc p where p.oid = '${AN_INVOKER}'::pg_catalog.regprocedure`)).toBe(true);
+      },
+      lines: [`grant function ${AN_INVOKER} to PUBLIC EXECUTE option f by postgres stored`],
+    },
+    act: () => asTheInstaller(`alter function ${AN_INVOKER} security definer`),
+    undo: () => asTheInstaller(`drop function if exists ${AN_INVOKER}`),
+    lines: [`definer function ${AN_INVOKER} owner postgres`],
   });
 
   // The owner's default closes a function of os to PUBLIC, and the owner's own item is no line (§4): nothing names it.
@@ -71,8 +78,9 @@ export function theDefinerLine(step: Step): void {
     ],
   });
 
-  // Both are born closed by the installer's own default privileges. The procedure alone is then granted, to a role of
-  // the chain: the function, a definer routine as much as the procedure, stays a routine no grant line names.
+  // Both are born closed by the default privileges the chain's third file gives the installer. The procedure alone is
+  // then granted, to a role of the chain: the function, a definer routine as much as the procedure, stays a routine no
+  // grant line names.
   anAct(step, "C3 a definer function and a definer procedure made in public by the installer, born closed → no line: no grant line names either; EXECUTE on the procedure granted to os_engine → its grant line and its definer procedure line, and none for the function; dropped → equal", {
     addingNoLine: () =>
       asTheInstaller(

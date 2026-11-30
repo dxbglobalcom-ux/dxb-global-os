@@ -22,7 +22,7 @@
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
     "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/chain/answer.test.ts": "790a9ce00608e90937e12a2a3b99ef5742988e0b",
+    "foundation/tests/chain/answer.test.ts": "48b58760187a3b0271266afcfe6470db6fc23d5d",
     "foundation/tests/chain/cases/bootstrap.ts": "72921760614c02293d4a1afa1dd11c7ce57091be",
     "foundation/tests/chain/cases/built-from-nothing.ts": "b68a56c5dce3498915f6d1a8d73a5f03e1b35d5b",
     "foundation/tests/chain/cases/failing-files.ts": "9940e438f7b80843c7c2a5da8977eeae015bab3d",
@@ -44,10 +44,10 @@
     "foundation/tests/chain/on-the-bench.test.ts": "9904ba8cfab77bef3839af43b3c1893b63d7d4b0",
     "foundation/tests/chain/read-chain.test.ts": "7e77e8412f2c85b265ee097ccec3e70b8449cc16",
     "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
-    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
-    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
+    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
   },
   "scripts": {
     "foundation:chain": "node foundation/chain/src/cli.ts",
@@ -151,23 +151,7 @@
       "suite": [
         "answerOf — a run that was refused"
       ],
-      "name": "the bench's TargetRefused company: CHAIN_REFUSED target-company, exit 2",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/chain/answer.test.ts",
-      "suite": [
-        "answerOf — a run that was refused"
-      ],
       "name": "the bench's TargetRefused not-listed: CHAIN_REFUSED target-not-listed, exit 2",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/chain/answer.test.ts",
-      "suite": [
-        "answerOf — a run that was refused"
-      ],
-      "name": "the bench's TargetRefused old-bench: CHAIN_REFUSED target-old-bench, exit 2",
       "count": 1
     },
     {

@@ -1,8 +1,8 @@
 // What a delivery case sends, and by which way (piece 9's SPEC §5 T2, §4.3). A message carries a mark — a random
 // value made for it — and a subscriber is asked about marks only. Two ways lead into realtime.messages: the trial
 // door — a door of os as every door of os is made, called by os_engine on a session it logged in on itself — and the
-// platform's own realtime.send said by the installer: the old system's way, for the dxb: half and for a public row,
-// which os.broadcast never writes. A send answers what the server said of the statement. That is a fact of SQL, as a
+// platform's own realtime.send said by the installer: the one way to a public row, which os.broadcast never writes,
+// and to a payload os.broadcast refuses. A send answers what the server said of the statement. That is a fact of SQL, as a
 // count of rows is: neither is ever taken for delivery. A third way writes no row and joins no channel: the realtime
 // service's own HTTP door, which answers a status — no more delivery than the others' answers.
 import { randomBytes } from "node:crypto";
@@ -20,7 +20,7 @@ export type Message = { topic: string; event: string; mark: string; payload: unk
 /** Twelve hex digits drawn now: a mark no other message carries, and a text that needs no quoting anywhere. */
 export const aMark = (): string => randomBytes(6).toString("hex");
 
-/** A name for a topic of one case's own: `os:<name>` and `dxb:<name>` are then topics nothing else writes or reads. */
+/** A name for a topic of one case's own: `os:<name>` is then a topic nothing else writes or reads. */
 export const aTopicName = (): string => `delivery-${aMark()}`;
 
 /** A message whose payload is an object: its mark, and the content the case gives it. */

@@ -13,20 +13,19 @@ import { theDefinerFunctions } from "./cases/attempts-definer-functions.ts";
 import { theFormControls, theFormFixtureRemoved } from "./cases/attempts-form-controls.ts";
 import { theNamedExceptions, theNewSidesFixtureRemoved, theOtherDirection } from "./cases/attempts-other-direction.ts";
 import { setRoleOutward } from "./cases/attempts-set-role.ts";
-import { type TheSweeps, theSweep } from "./cases/attempts-sweep.ts";
+import { theSweep } from "./cases/attempts-sweep.ts";
 import { theCatalogueShowsTheNewSide, withoutAPrivilege } from "./cases/attempts-without-a-privilege.ts";
 
 // Piece 7's SPEC §6.C: one module, in order, on an instance made for it — it begins with `fresh` and ends with
 // `down`. No library code stands under these cases: what they judge is the database as the chain and the platform
 // leave it, tried on real connections. Each step stands on what the steps before it left; once one has failed, the
-// later ones fail at once and do nothing. Every grant a case plants it takes back in the same step, and both
-// fixtures are removed by a step of their own. No case runs `alter role all …`, calls a function of `net` — those
-// are judged from the catalogue alone — or advances a sequence the module did not make. No case writes outside the
-// new side: the path of §9.3 is refused since the chain's third file (piece 7b), and its case still removes the old
-// system's row and its broadcast, which a run where the path is open again would write.
+// later ones fail at once and do nothing. Every grant a case plants it takes back in the same step, every object it
+// plants outside the new side it drops there, and both fixtures are removed by a step of their own. No case runs
+// `alter role all …`, calls a function of `net` — those are judged from the catalogue alone — or advances a sequence
+// the module did not make. No case writes outside the new side but into a table it planted there: the path of §9.3,
+// refused since the chain's third file (piece 7b), is shown open once on the case's own objects, and dropped with them.
 
 const step = orderedSteps();
-const sweeps: TheSweeps = new Map();
 
 // Everything of the module's own carries this prefix: asked for by name at the end.
 const OF_THE_MODULE = `
@@ -60,7 +59,7 @@ describe("piece 7 — the attempts on a fresh instance, in order: the separation
 
   theClasses(step);
   theFormControls(step);
-  theSweep(step, sweeps);
+  theSweep(step);
   // Before the fixture goes: a refused call is counted after a call of the fixture's function, on the same connection.
   theDefinerFunctions(step);
   theFormFixtureRemoved(step);

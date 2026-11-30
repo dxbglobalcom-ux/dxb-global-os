@@ -3,18 +3,18 @@ import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { ALLOWED, rolledBack } from "../../separation/fixtures/attempts-forms.ts";
-import { THE_FOUR_POLICIES, aRightRow, aRightRowAsWritten, answerKeepingWhatItDid, become, messagesOn, theMessages, thePoliciesByName, writtenBetween } from "../fixtures/the-door.ts";
+import { THE_THREE_POLICIES, aRightRow, aRightRowAsWritten, answerKeepingWhatItDid, become, messagesOn, theMessages, thePoliciesByName, writtenBetween } from "../fixtures/the-door.ts";
 
 // Piece 9's SPEC §5 T1.6, the restrictive policy's own case (§9, B2): os_broadcast_send lets the row os.broadcast
 // writes in; os_broadcast_send_only lets nothing else in, whatever policy is added beside them later. All of it is the
 // installer's session, in one transaction that is rolled back: another session would not see the policies changed.
 // Each row tried is the right row but for one thing, so the one policy that refuses it refuses it for that thing.
 
-const [A_TOPIC_OF_OS, A_TOPIC_OF_THE_OLD_SYSTEM] = ["os:t1-restrictive", "dxb:t1-restrictive"];
+const [A_TOPIC_OF_OS, A_FOREIGN_TOPIC] = ["os:t1-restrictive", "other:t1-restrictive"];
 
-/** A row of the old system's kind, right in everything but its topic. */
-const A_DXB_ROWS_ID = randomUUID();
-const A_DXB_ROW = aRightRow(A_DXB_ROWS_ID, A_TOPIC_OF_OS, { topic: `'${A_TOPIC_OF_THE_OLD_SYSTEM}'` });
+/** A row on a topic of another prefix, right in everything but its topic. */
+const A_FOREIGN_ROWS_ID = randomUUID();
+const A_FOREIGN_ROW = aRightRow(A_FOREIGN_ROWS_ID, A_TOPIC_OF_OS, { topic: `'${A_FOREIGN_TOPIC}'` });
 
 /** A row on a topic of os, right in everything but its payload — a scalar: one of the terms the second audit added. */
 const A_SCALAR_ROWS_ID = randomUUID();
@@ -29,7 +29,7 @@ const REFUSED_BY_THE_RESTRICTIVE_POLICY = '42501 new row violates row-level secu
 /**
  * With the wide policy added beside the three, `row` is refused to os_owner by os_broadcast_send_only and nothing is
  * written on `topic`; with that policy dropped as well the same row goes in, and is the one row written there,
- * `asWritten`. The transaction rolled back, the four policies stand and no row stays.
+ * `asWritten`. The transaction rolled back, the three policies stand and no row stays.
  */
 async function expectHeldByTheRestrictivePolicyAlone(row: string, topic: string, asWritten: unknown): Promise<void> {
   const before = await theMessages();
@@ -50,16 +50,16 @@ async function expectHeldByTheRestrictivePolicyAlone(row: string, topic: string,
     }),
   );
   expect(writtenBetween(before, inside, topic)).toEqual([asWritten]);
-  expect(await thePoliciesByName()).toEqual(THE_FOUR_POLICIES);
+  expect(await thePoliciesByName()).toEqual(THE_THREE_POLICIES);
   expect(writtenBetween(before, await theMessages(), topic)).toEqual([]);
 }
 
 export function doorTheRestrictivePolicy(aCase: Step): void {
-  aCase("T1.6 the restrictive policy is what holds: with a policy `for insert to public with check (true)` added beside the three, a dxb: row — right in everything but its topic — is still refused to os_owner — 42501, by os_broadcast_send_only, nothing written; with os_broadcast_send_only dropped as well, the same row goes in; the transaction rolled back, the four policies stand and no row stays", LOOK_MS, async () => {
-    await expectHeldByTheRestrictivePolicyAlone(A_DXB_ROW, A_TOPIC_OF_THE_OLD_SYSTEM, aRightRowAsWritten(A_DXB_ROWS_ID, A_TOPIC_OF_THE_OLD_SYSTEM));
+  aCase("T1.6 the restrictive policy is what holds: with a policy `for insert to public with check (true)` added beside the three, an other: row — right in everything but its topic — is still refused to os_owner — 42501, by os_broadcast_send_only, nothing written; with os_broadcast_send_only dropped as well, the same row goes in; the transaction rolled back, the three policies stand and no row stays", LOOK_MS, async () => {
+    await expectHeldByTheRestrictivePolicyAlone(A_FOREIGN_ROW, A_FOREIGN_TOPIC, aRightRowAsWritten(A_FOREIGN_ROWS_ID, A_FOREIGN_TOPIC));
   });
 
-  aCase("T1.6 the restrictive policy holds the payload's kind too: beside the same wide policy, a row on an os: topic — right in everything but its payload, a scalar — is refused to os_owner — 42501, by os_broadcast_send_only, nothing written; with os_broadcast_send_only dropped as well, the same row goes in; the transaction rolled back, the four policies stand and no row stays", LOOK_MS, async () => {
+  aCase("T1.6 the restrictive policy holds the payload's kind too: beside the same wide policy, a row on an os: topic — right in everything but its payload, a scalar — is refused to os_owner — 42501, by os_broadcast_send_only, nothing written; with os_broadcast_send_only dropped as well, the same row goes in; the transaction rolled back, the three policies stand and no row stays", LOOK_MS, async () => {
     await expectHeldByTheRestrictivePolicyAlone(A_SCALAR_ROW, A_TOPIC_OF_OS, aRightRowAsWritten(A_SCALAR_ROWS_ID, A_TOPIC_OF_OS, "t1.6 a scalar"));
   });
 }

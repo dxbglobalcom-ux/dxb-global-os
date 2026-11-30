@@ -52,8 +52,8 @@ export function doorTheRowLands(aCase: Step): void {
     expect(written[0]?.id).not.toBe(GIVEN_BY_THE_CALLER);
   });
 
-  aCase("T1.4 nothing of the payload reaches a column: a payload whose own keys say private false, extension presence, topic dxb:x and event other lands as data — the row is on the topic and of the event the arguments gave, private true, extension broadcast — and no row came on dxb:x", LOOK_MS, async () => {
-    const [topic, theTopicThePayloadSays] = ["os:t1-payload-keys", "dxb:x"];
+  aCase("T1.4 nothing of the payload reaches a column: a payload whose own keys say private false, extension presence, topic other:x and event other lands as data — the row is on the topic and of the event the arguments gave, private true, extension broadcast — and no row came on other:x", LOOK_MS, async () => {
+    const [topic, theTopicThePayloadSays] = ["os:t1-payload-keys", "other:x"];
     const before = await theMessages();
     await asItself("os_engine", (engine) => engine.query(sending(DOOR, topic, "look", `{"private":false,"extension":"presence","topic":"${theTopicThePayloadSays}","event":"other"}`)));
     const written = writtenBetween(before, await theMessages(), topic, theTopicThePayloadSays);

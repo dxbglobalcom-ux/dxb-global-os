@@ -599,9 +599,9 @@ index os_clock.warning valid t replident f clustered f def CREATE UNIQUE INDEX w
 ledger 0 (ledger) ledger 2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0debe74fced00 runner 1
 ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9 runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
-ledger 3 0003-old-definer-functions-closed.sql schema 1715c0fbe63a088172dda1d1846c6a9b0159d6f967f0c6108b8752c9fd7498ce runner 1
+ledger 3 0003-definer-functions-closed.sql schema 89aafb83f8f727edb9da03e4747404587eaa4a078723c6c4ad8868a67c78b05d runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
-ledger 5 0005-broadcast.sql schema 52546add9cc1b4eec84eb5fc5ff37c97c479a69c7868581824137e1f78df99a4 runner 1
+ledger 5 0005-broadcast.sql schema d8a0702b656eaae008a7f9f918e204f3ec240dde7b490d47edea678056a875e8 runner 1
 ledger 6 0006-clock.sql schema 1a51c518b8fd93a47b85232138fb17bf10ad70b4d82cc6aa06877da566d052e5 runner 1
 ledger 7 0007-clock-engine.sql schema 2d3190790fdc0482a0b0dd833655436b3d4368f7bacb0f29d92ae12b0f516965 runner 1
 member os_engine has postgres admin t inherit f set f by supabase_admin
@@ -617,13 +617,11 @@ outside-rowsecurity realtime.messages rowsecurity t force f
 partition-key os_clock.job LIST (name)
 partition-key os_clock.queue_stats RANGE (captured_on)
 partition-of os_clock.job_common os_clock.job DEFAULT
-policy realtime.messages dxb_ceo_broadcast_read cmd r permissive to authenticated
 policy realtime.messages os_broadcast_read cmd r permissive to authenticated
 policy realtime.messages os_broadcast_send cmd a permissive to os_owner
 policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
 policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
 policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
-policy-using realtime.messages dxb_ceo_broadcast_read ((realtime.topic() ~~ 'dxb:%'::text) AND (extension = 'broadcast'::text))
 policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text))
 relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -

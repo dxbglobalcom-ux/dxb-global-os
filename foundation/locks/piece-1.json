@@ -22,28 +22,25 @@
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
     "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
-    "foundation/tests/bench/guard-connection.test.ts": "dde4a1f2476763bd48198b4860bc3c1810f7d3e4",
-    "foundation/tests/bench/guard-decision.test.ts": "7887e6cf667baf5fe21e9a62018c906f79f924b1",
+    "foundation/tests/bench/guard-connection.test.ts": "59f45f198fed15bb71282831fd5e00db359d2d4c",
+    "foundation/tests/bench/guard-decision.test.ts": "079e1d0cc03db69f00036a8703c1d553628274a7",
     "foundation/tests/bench/host-lock.test.ts": "5ddd496d588617011861286ffd51a000586df163",
-    "foundation/tests/bench/instance-unfinished.test.ts": "76029c49f406a72442098f420477e9c496ec4f0b",
-    "foundation/tests/bench/instance.test.ts": "0b331d74836a3390f6ae060e4dd53cb81c2e7e12",
-    "foundation/tests/bench/no-old-address.test.ts": "51e5e902795af512351162cdcd0c2a829919d969",
-    "foundation/tests/bench/pure-decisions.test.ts": "29db1965cf81a4ca1473286029005eaee964dfcc",
-    "foundation/tests/bench/refused-against-the-old-record.test.ts": "b00a5ae353e0d6024975e8050c8d15a6e0a8276e",
-    "foundation/tests/bench/removal-authority.test.ts": "f66cd32f27121c469893a99705a813decaaa5bdc",
+    "foundation/tests/bench/instance-unfinished.test.ts": "f40ecebbc68cf95917edef50e6f55ac9c7212939",
+    "foundation/tests/bench/instance.test.ts": "680579f032ca4201896531409d80d110f8050b5f",
+    "foundation/tests/bench/pure-decisions.test.ts": "66e56b7d6e1aacdb188289f9897a1f25966dda42",
+    "foundation/tests/bench/removal-authority.test.ts": "7f891b644b2cf46970170b2ceb3e50cc85d8c5e0",
     "foundation/tests/bench/state-directory.test.ts": "e9d082ff103162fb722922efe08b3644b10291d8",
-    "foundation/tests/bench/status-of.test.ts": "a68697f6ab4cf3e17b10d7a5cd63b84416137e55",
+    "foundation/tests/bench/status-of.test.ts": "06d9843ca0111d7606786b8b830e3fe585755a36",
     "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
-    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
-    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
+    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
   },
   "scripts": {
     "foundation:chain": "node foundation/chain/src/cli.ts",
@@ -99,22 +96,6 @@
       "suite": [
         "assertFoundationTarget — the identity is read on the connection that will do the work"
       ],
-      "name": "refuses the company by name, even when the list file holds its identity",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-connection.test.ts",
-      "suite": [
-        "assertFoundationTarget — the identity is read on the connection that will do the work"
-      ],
-      "name": "refuses the old-bench by name, even when the list file holds its identity",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-connection.test.ts",
-      "suite": [
-        "assertFoundationTarget — the identity is read on the connection that will do the work"
-      ],
       "name": "sends the connection nothing but the identity queries — it writes nothing before the decision",
       "count": 1
     },
@@ -139,23 +120,7 @@
       "suite": [
         "guarded — the work runs after the guard, on the guarded connection"
       ],
-      "name": "refuses with company and never calls the work",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-connection.test.ts",
-      "suite": [
-        "guarded — the work runs after the guard, on the guarded connection"
-      ],
       "name": "refuses with not-listed and never calls the work",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-connection.test.ts",
-      "suite": [
-        "guarded — the work runs after the guard, on the guarded connection"
-      ],
-      "name": "refuses with old-bench and never calls the work",
       "count": 1
     },
     {
@@ -313,97 +278,17 @@
     {
       "file": "foundation/tests/bench/guard-decision.test.ts",
       "suite": [
-        "decide — the cluster '7674907968528752679' is refused by name: 'company'"
+        "decide — the list is the only authority: a refusal is not-listed or unreadable, and nothing else"
       ],
-      "name": "is refused against an empty list",
+      "name": "RefusalReason is exactly not-listed or unreadable",
       "count": 1
     },
     {
       "file": "foundation/tests/bench/guard-decision.test.ts",
       "suite": [
-        "decide — the cluster '7674907968528752679' is refused by name: 'company'"
+        "decide — the list is the only authority: a refusal is not-listed or unreadable, and nothing else"
       ],
-      "name": "is refused even when the list holds exactly that identity",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "decide — the cluster '7674907968528752679' is refused by name: 'company'"
-      ],
-      "name": "is refused whatever the database — another name, another oid",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "decide — the cluster '7690665340837392423' is refused by name: 'old-bench'"
-      ],
-      "name": "is refused against an empty list",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "decide — the cluster '7690665340837392423' is refused by name: 'old-bench'"
-      ],
-      "name": "is refused even when the list holds exactly that identity",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "decide — the cluster '7690665340837392423' is refused by name: 'old-bench'"
-      ],
-      "name": "is refused whatever the database — another name, another oid",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "refused.json — the committed list of refused identities"
-      ],
-      "name": "is read once: an answer asked after the file is gone is the same answer",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "refused.json — the committed list of refused identities"
-      ],
-      "name": "names the company and the old bench, each with its measured identifier, the date and the reason",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "refused.json — the committed list of refused identities"
-      ],
-      "name": "when the file is absent, deciding throws — it never answers from an empty list",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "refused.json — the committed list of refused identities"
-      ],
-      "name": "when the file is empty, deciding throws",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "refused.json — the committed list of refused identities"
-      ],
-      "name": "when the file is not JSON, deciding throws",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/guard-decision.test.ts",
-      "suite": [
-        "refused.json — the committed list of refused identities"
-      ],
-      "name": "when the file names no identity, deciding throws",
+      "name": "decide answers allowed or not-listed — unreadable is said before decide is asked",
       "count": 1
     },
     {
@@ -611,7 +496,15 @@
       "suite": [
         "the instance — made, looked at and destroyed, in order"
       ],
-      "name": "it holds no foundation object: no schema os or os_clock, no role named os_…",
+      "name": "it holds no foundation object: no schema os, os_chain or os_clock, no role named os_…",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/instance.test.ts",
+      "suite": [
+        "the instance — made, looked at and destroyed, in order"
+      ],
+      "name": "it holds the platform alone: public holds no relation and no routine, and auth.users and realtime.messages stand",
       "count": 1
     },
     {
@@ -651,14 +544,6 @@
       "suite": [
         "the instance — made, looked at and destroyed, in order"
       ],
-      "name": "the old chain stood: the ledger holds one row per file of db/migrations and the old schema is there",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/instance.test.ts",
-      "suite": [
-        "the instance — made, looked at and destroyed, in order"
-      ],
       "name": "the recorded identity is what the server answers on TCP and inside the database container",
       "count": 1
     },
@@ -684,230 +569,6 @@
         "the instance — made, looked at and destroyed, in order"
       ],
       "name": "with the list emptied, status says INSTANCE_FOREIGN and exits 5, down is refused and exits 4, and the instance still stands",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "foundation/** — nothing in it spells an address of the old system"
-      ],
-      "name": "no file spells an old port, a company variable or an env file of the old system, and the environment is read only for the names of SPEC §5b.1",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "foundation/** — nothing in it spells an address of the old system"
-      ],
-      "name": "the scan reaches the foundation's own files and stays out of node_modules",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a bracketed read of one",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a company variable",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a dot-env file with an ending",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a named env file with a hyphen",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a named env file without one",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a read by a computed name",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a read of HOME, which SPEC §5b.1 took from the contract",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a read of XDG_RUNTIME_DIR, taken from it too",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a read of XDG_STATE_HOME, taken from it too",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds a read of a variable the contract does not name",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds another company variable",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds that import from the module's bare name, beside its default",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds that import under another name, its list on several lines",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the company's API port",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the company's database port",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the dot-env file",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the environment asked for in brackets, even for a variable of the contract",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the environment imported by its own name",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the old bench's API port",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the old bench's database port",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "finds the whole environment handed on",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the detector — seen to find each forbidden spelling before its silence is trusted"
-      ],
-      "name": "is silent on the foundation's own address and on the two variables SPEC §5b.1 names",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the foundation's own address — SPEC §3"
-      ],
-      "name": "BENCH names the project, the two ports, the network and the only address it binds",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the foundation's own address — SPEC §3"
-      ],
-      "name": "connectionString() is the bench's database on the loopback address",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the foundation's own address — SPEC §3"
-      ],
-      "name": "every port the stack's config names beside them is in the 545xx range",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/no-old-address.test.ts",
-      "suite": [
-        "the foundation's own address — SPEC §3"
-      ],
-      "name": "the stack's config says project DxB_Foundation, API 54521, database 54522, shadow 54520",
       "count": 1
     },
     {
@@ -939,23 +600,7 @@
       "suite": [
         "answerOf — the line and the exit code of a call that did not end well"
       ],
-      "name": "answers TARGET_REFUSED reason=company and 4 for the guard's refusal",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/pure-decisions.test.ts",
-      "suite": [
-        "answerOf — the line and the exit code of a call that did not end well"
-      ],
       "name": "answers TARGET_REFUSED reason=not-listed and 4 for the guard's refusal",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/pure-decisions.test.ts",
-      "suite": [
-        "answerOf — the line and the exit code of a call that did not end well"
-      ],
-      "name": "answers TARGET_REFUSED reason=old-bench and 4 for the guard's refusal",
       "count": 1
     },
     {
@@ -1076,134 +721,6 @@
         "exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named"
       ],
       "name": "names each one: a port bound on 127.0.0.1 and also on the LAN, and another container's on every address",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/refused-against-the-old-record.test.ts",
-      "suite": [
-        "refused.json — it says what the old system's own record says"
-      ],
-      "name": "names the company's cluster and the old bench's newest one as tools/hooks/ledger-identity.json does",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/refused-against-the-old-record.test.ts",
-      "suite": [
-        "the comparison — seen to find a stale entry before its silence is trusted"
-      ],
-      "name": "finds a company identifier that differs",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/refused-against-the-old-record.test.ts",
-      "suite": [
-        "the comparison — seen to find a stale entry before its silence is trusted"
-      ],
-      "name": "finds an old record that names no cluster — it never passes for want of something to compare",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/refused-against-the-old-record.test.ts",
-      "suite": [
-        "the comparison — seen to find a stale entry before its silence is trusted"
-      ],
-      "name": "finds the old bench rebuilt: a newer allowed entry, written after the old one",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/refused-against-the-old-record.test.ts",
-      "suite": [
-        "the comparison — seen to find a stale entry before its silence is trusted"
-      ],
-      "name": "finds the old bench rebuilt: a newer allowed entry, written before it — the newest is chosen by its moment, not by its place",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/refused-against-the-old-record.test.ts",
-      "suite": [
-        "the comparison — seen to find a stale entry before its silence is trusted"
-      ],
-      "name": "is silent when both identifiers agree",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a container that carries the company's project as its label — even when the record lists its id",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a container that carries the company's project in its name, under the bench's label — even when the record lists its id",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a container that carries the old bench's project as its label — even when the record lists its id",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a container that carries the old bench's project in its name, under the bench's label — even when the record lists its id",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a volume whose name carries a refused project — the company's, carrying the bench's label since the pending make",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a volume whose name carries a refused project — the company's, standing in the record's volumes",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a volume whose name carries a refused project — the old bench's, mounted by a recorded container",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses a volume whose name carries a refused project — the old bench's, standing in the record's volumes",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses it under a pending record, however lately it was created",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/removal-authority.test.ts",
-      "suite": [
-        "removal authority — a refused project is refused before anything else"
-      ],
-      "name": "refuses it with no record for the project it carries — not only because no record explains it",
       "count": 1
     },
     {
@@ -1425,15 +942,7 @@
     {
       "file": "foundation/tests/bench/status-of.test.ts",
       "suite": [
-        "statusOf — standing is one record whose chain was applied, every recorded container running"
-      ],
-      "name": "says foreign for a record without chainAppliedAt, though everything it names runs — the chain did not finish",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench/status-of.test.ts",
-      "suite": [
-        "statusOf — standing is one record whose chain was applied, every recorded container running"
+        "statusOf — standing is one record that explains everything labelled, every recorded container running"
       ],
       "name": "says foreign when a container carries the label and is not in the record",
       "count": 1
@@ -1441,7 +950,7 @@
     {
       "file": "foundation/tests/bench/status-of.test.ts",
       "suite": [
-        "statusOf — standing is one record whose chain was applied, every recorded container running"
+        "statusOf — standing is one record that explains everything labelled, every recorded container running"
       ],
       "name": "says foreign when a recorded container is gone",
       "count": 1
@@ -1449,7 +958,7 @@
     {
       "file": "foundation/tests/bench/status-of.test.ts",
       "suite": [
-        "statusOf — standing is one record whose chain was applied, every recorded container running"
+        "statusOf — standing is one record that explains everything labelled, every recorded container running"
       ],
       "name": "says foreign when a recorded container is stopped",
       "count": 1
@@ -1457,7 +966,7 @@
     {
       "file": "foundation/tests/bench/status-of.test.ts",
       "suite": [
-        "statusOf — standing is one record whose chain was applied, every recorded container running"
+        "statusOf — standing is one record that explains everything labelled, every recorded container running"
       ],
       "name": "says foreign when the list holds more than one record — the bench makes one instance",
       "count": 1
@@ -1465,9 +974,9 @@
     {
       "file": "foundation/tests/bench/status-of.test.ts",
       "suite": [
-        "statusOf — standing is one record whose chain was applied, every recorded container running"
+        "statusOf — standing is one record that explains everything labelled, every recorded container running"
       ],
-      "name": "says standing, with the record, when the chain was applied and each recorded container runs",
+      "name": "says standing, with the record, when the record explains each container and volume and each recorded container runs",
       "count": 1
     }
   ]

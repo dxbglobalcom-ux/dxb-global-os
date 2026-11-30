@@ -8,9 +8,9 @@ import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { expectChainSaid } from "../../snapshot/fixtures/changes.ts";
 import { COMMAND_MS, expectEqual, realText } from "../fixtures/text-check.ts";
 
-// SPEC §6 B.1: the bench as the module's first steps leave it — the old chain, the real chain, the logins given
-// their passwords — reads as the committed real text: by the check, twice by the library, and by the command's own
-// stdout, the same bytes each time.
+// SPEC §6 B.1: the bench as the module's first steps leave it — the platform's stack, the real chain, the logins
+// given their passwords — reads as the committed real text: by the check, twice by the library, and by the command's
+// own stdout, the same bytes each time.
 
 export function clean(step: Step): void {
   step("chain up (the real chain, no --root) → CHAIN_GREEN applied=7 standing=7", COMMAND_MS, async () => {

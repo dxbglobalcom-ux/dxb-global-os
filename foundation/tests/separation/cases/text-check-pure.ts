@@ -11,7 +11,7 @@ const ROLE = "role os_owner super f inherit f createrole f createdb f login f re
 const MEMBER = "member os_owner has postgres admin f inherit f set t by postgres";
 const BECOMES = "becomes postgres os_owner";
 const OWNER = "owner relation os.planted supabase_admin";
-const DEFINER = "definer function public.fn_risk_rank(text) owner postgres";
+const DEFINER = "definer function public.ranked(text) owner postgres";
 const DEFINER_PROCEDURE = "definer procedure os.closes(double precision) owner os_owner";
 const DEPENDS = 'depends rule "_RETURN" on public.window on table column os.parts.id';
 const EVENT_TRIGGER = "event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin";
@@ -26,7 +26,7 @@ const SAMPLE: readonly string[] = [
   DEFINER_PROCEDURE,
   DEPENDS,
   EVENT_TRIGGER,
-  "grant column public.agents.name to os_reader SELECT option f by postgres stored",
+  "grant column public.items.name to os_reader SELECT option f by postgres stored",
   "grant database postgres to PUBLIC CONNECT option f by postgres stored",
   "grant function net.http_delete(text,jsonb,jsonb,integer,jsonb) to PUBLIC EXECUTE option f by supabase_admin default",
   "grant relation os.parts to authenticated SELECT option t by os_owner stored",
@@ -62,7 +62,7 @@ const CHANGED: [string, string, string][] = [
   ["default-acl-none", "default-acl-none for os_owner in os on T", "default-acl-none for os_owner in os on f"],
   ["power", "power postgres reads-all by pg_read_all_data", "power postgres reads-all by superuser"],
   ["becomes", BECOMES, "becomes postgres os_engine"],
-  ["definer", DEFINER, "definer function public.fn_risk_rank(text) owner supabase_admin"],
+  ["definer", DEFINER, "definer function public.ranked(text) owner supabase_admin"],
   ["depends", DEPENDS, 'depends rule "_RETURN" on public.window on table os.parts'],
   ["event-trigger", EVENT_TRIGGER, EVENT_TRIGGER.replace(" enabled O ", " enabled D ")],
   ["publishes", PUBLISHES, "publishes supabase_realtime relation os.ledger"],

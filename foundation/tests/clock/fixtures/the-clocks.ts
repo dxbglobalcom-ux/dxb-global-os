@@ -12,9 +12,6 @@ import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { asLogin } from "../../roles/fixtures/tcp-logins.ts";
 import { whoIs } from "../../separation/fixtures/attempts-forms.ts";
 
-/** The two schemas a clock stands in on the bench: the foundation's, and the old system's as every fresh bench holds it (SPEC §2.8). */
-export type ClockSchema = "os_clock" | "pgboss";
-
 /** The cron of every schedule row a case places: due in every minute. */
 export const EVERY_MINUTE = "* * * * *";
 
@@ -111,33 +108,19 @@ export async function aWorkerOn(clock: PgBoss, queue: string, madeToFail?: strin
 /** A job as a clock's own table holds it: its queue, its state, and the mark it carries — in the library's relay queue, the mark of the routine it relays. */
 export type Job = { queue: string; mark: string | null; state: string };
 
-/**
- * `work` on a session of the hand a clock's schema is its own to: os_owner for os_clock — the installer itself is
- * refused its functions — and the installer for the old pgboss, which is the installer's (SPEC §2.8).
- */
-const asTheSchemasOwner = <T>(schema: ClockSchema, work: (owner: Client) => Promise<T>): Promise<T> =>
-  schema === "os_clock" ? asTheOwner(work) : onTheInstance(work);
-
-/** The library's own queue in every clock's schema: its cron loop puts a due schedule there, and its relay sends it on (SPEC §2.4). */
+/** The library's own queue in the clock's schema: its cron loop puts a due schedule there, and its relay sends it on (SPEC §2.4). */
 export const THE_RELAY = "__pgboss__send-it";
 
-/** Every job of the schema's clock. */
-export const jobsIn = (schema: ClockSchema): Promise<Job[]> =>
-  asTheSchemasOwner(schema, async (owner) => {
-    const read = `select j.name as queue, coalesce(j.data->>'mark', j.data->'data'->>'mark') as mark, j.state::text as state from ${schema}.job j order by 1, 2, 3`;
+/** Every job of the clock, read as os_owner: os_clock is its own, and the installer itself is refused its functions. */
+export const jobsIn = (): Promise<Job[]> =>
+  asTheOwner(async (owner) => {
+    const read = "select j.name as queue, coalesce(j.data->>'mark', j.data->'data'->>'mark') as mark, j.state::text as state from os_clock.job j order by 1, 2, 3";
     return (await owner.query<Job>(read)).rows;
   });
 
 /** The states of the jobs of `queue` that carry `mark`, each said once. */
 export const statesOf = (jobs: readonly Job[], queue: string, mark: string): string[] =>
   [...new Set(jobs.filter((job) => job.queue === queue && job.mark === mark).map((job) => job.state))].sort();
-
-/** The mark each schedule row of `queue` carries. */
-export const marksScheduledIn = (schema: ClockSchema, queue: string): Promise<string[]> =>
-  asTheSchemasOwner(schema, async (owner) => {
-    const { rows } = await owner.query<{ mark: string }>(`select s.data->>'mark' as mark from ${schema}.schedule s where s.name = $1 order by 1`, [queue]);
-    return rows.map((row) => row.mark);
-  });
 
 /**
  * `reading` asked again every half second until `settled` says yes or `withinMs` have passed. Answers the last
@@ -153,9 +136,9 @@ export async function eventually<T>(reading: () => Promise<T>, settled: (read: T
 }
 
 /**
- * What a case put into a clock's schema under `queue`, taken out with the library's own function: the queue, its
+ * What a case put into os_clock under `queue`, taken out by os_owner with the library's own function: the queue, its
  * jobs, a table made for it and — with the queue's row — its schedule rows. A queue that does not stand is left
  * alone, so this can end a case that failed before it placed anything.
  */
-export const takeOut = (schema: ClockSchema, queue: string): Promise<void> =>
-  asTheSchemasOwner(schema, async (owner) => void (await owner.query(`select ${schema}.delete_queue(q.name) from ${schema}.queue q where q.name = $1`, [queue])));
+export const takeOut = (queue: string): Promise<void> =>
+  asTheOwner(async (owner) => void (await owner.query("select os_clock.delete_queue(q.name) from os_clock.queue q where q.name = $1", [queue])));

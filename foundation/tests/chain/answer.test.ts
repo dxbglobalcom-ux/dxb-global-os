@@ -71,8 +71,6 @@ describe("answerOf — a run that was refused", () => {
   });
 
   it.each([
-    ["company", "CHAIN_REFUSED target-company"],
-    ["old-bench", "CHAIN_REFUSED target-old-bench"],
     ["not-listed", "CHAIN_REFUSED target-not-listed"],
     ["unreadable", "CHAIN_REFUSED target-unreadable"],
   ] as const)("the bench's TargetRefused %s: %s, exit 2", (reason, line) => {

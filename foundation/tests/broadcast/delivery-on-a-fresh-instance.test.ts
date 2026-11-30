@@ -10,10 +10,9 @@ import { deliveryNotByAClientsOwnSend } from "./cases/delivery-not-by-a-clients-
 import { deliveryNotOnAPublicChannel } from "./cases/delivery-not-on-a-public-channel.ts";
 import { deliveryNotOverHttp } from "./cases/delivery-not-over-http.ts";
 import { deliveryOpenSignUp } from "./cases/delivery-open-sign-up.ts";
-import { deliveryOsAndDxbApart } from "./cases/delivery-os-and-dxb-apart.ts";
 import { deliveryRefusedToAnAnonymousClient } from "./cases/delivery-refused-to-an-anonymous-client.ts";
 import { deliveryToASignedInClient } from "./cases/delivery-to-a-signed-in-client.ts";
-import { deliveryWakeAndOpsLive } from "./cases/delivery-wake-and-ops-live.ts";
+import { deliveryWakeByNotify } from "./cases/delivery-wake-by-notify.ts";
 import { doorsStanding, theDoorIsMade, theDoorIsRemoved } from "./fixtures/delivery-senders.ts";
 import { theTimes } from "./fixtures/delivery-subscriber.ts";
 import { clientsOpen, everyClientIsClosed, theInstanceIsRead, theTestUserIsMade } from "./fixtures/the-clients.ts";
@@ -25,8 +24,8 @@ import { clientsOpen, everyClientIsClosed, theInstanceIsRead, theTestUserIsMade 
 // at once and do nothing. The cases are in order but are not steps of one another: each runs once the set-up stood,
 // on topics, marks and clients of its own, and closes what it opened. So a case that fails stops no other, and
 // without os.broadcast each case that rests on it is red by itself and says why: the trial door's call fails, no such
-// function. The cases of the old dxb: half and of NOTIFY rest on nothing of the chain's broadcast and are green
-// without it. No case runs `alter role all …` or calls a function of `net`.
+// function. The case of NOTIFY rests on nothing of the chain's broadcast and is green without it. No case runs
+// `alter role all …` or calls a function of `net`.
 
 const step = orderedSteps();
 let theSetUpStood = false;
@@ -79,13 +78,12 @@ describe("piece 9 — delivery on a fresh instance: what a door of os sends by o
 
   deliveryToASignedInClient(aCase);
   deliveryRefusedToAnAnonymousClient(aCase);
-  deliveryOsAndDxbApart(aCase);
   deliveryNotOnAPublicChannel(aCase);
   deliveryIsNotASendThatReturned(aCase);
   deliveryNotByAClientsOwnSend(aCase);
   deliveryNotOverHttp(aCase);
   deliveryOpenSignUp(aCase);
-  deliveryWakeAndOpsLive(aCase);
+  deliveryWakeByNotify(aCase);
 
   // Not one of §5's six: the figures the bounds of fixtures/delivery-subscriber.ts are weighed against, said by the
   // run itself. The annotation is printed by a reporter that prints annotations (`--reporter=verbose`), and by no other.

@@ -16,7 +16,7 @@ export type Scene = {
   anonymous(topic: string, as: Channel): Subscriber;
   /** The trial door, called by os_engine on its own session: the way a door of os sends. */
   throughTheDoor: Send;
-  /** realtime.send said by the installer: the way the old system sends, and the only way to a public row. */
+  /** realtime.send said by the installer: the platform's own sender, and the only way to a public row. */
   byThePlatform(as: Channel): Send;
   /** How many rows realtime.messages holds on the topic. */
   rowsOn(topic: string): Promise<number>;

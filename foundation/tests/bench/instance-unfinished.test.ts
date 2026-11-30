@@ -15,8 +15,7 @@ import { orderedSteps } from "./fixtures/ordered-steps.ts";
 // The real thing, when a make does not finish (SPEC §5b.2, §5b.4): a command
 // killed in the middle of its start, one told to stop, and a labelled volume
 // that no record explains. One sequence, like `instance.test.ts`, and never run
-// beside it — both stand on the one bench. Nothing here reaches the company's
-// stack or the old bench's.
+// beside it — both stand on the one bench.
 
 // Measured by the lead: a make takes about a minute, a destroy about a quarter of one.
 const MAKE_MS = 180_000;

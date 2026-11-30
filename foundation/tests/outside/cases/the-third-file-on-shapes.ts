@@ -7,13 +7,13 @@ import { expectChainSaid } from "../../snapshot/fixtures/changes.ts";
 import { THE_BROADCAST_DOOR_IDENTIFIED, THE_REAL_CHAINS_DOOR } from "../../snapshot/fixtures/the-chains.ts";
 import { sortedByBytes } from "../../snapshot/fixtures/the-check.ts";
 import {
-  THE_22, THIRD_FILE,
+  THIRD_FILE,
   differing, everyRoutine, refusalToTheInstaller, rootBeforeTheThirdFile, saidOf, thirdFileText, type RoutinesRead,
-} from "../fixtures/the-old-definer-functions.ts";
+} from "../fixtures/the-routines.ts";
 import { COMMAND_MS, shown } from "../fixtures/the-outside.ts";
 import {
-  CHANGED_BY_THE_FILE, NOT_THE_INSTALLERS, ONE_NAME_TWICE, ONE_OF_THE_22_CLOSED, ONE_OF_THE_22_OPEN, OPENED_BY_ANOTHER_ROLE, PLANTED,
-  PLANTED_AFTER_THE_FILE, THE_PAIR_THAT_CANNOT_STAND, THE_SEARCH_PATH, plantOneNameTwice, plantTheShapes, type Unclosable,
+  CHANGED_BY_THE_FILE, NOT_THE_INSTALLERS, ONE_NAME_TWICE, OPENED_BY_ANOTHER_ROLE, PLANTED,
+  PLANTED_AFTER_THE_FILE, THE_ARGUMENTS_TYPE, THE_PAIR_THAT_CANNOT_STAND, THE_SEARCH_PATH, plantOneNameTwice, plantTheShapes, type Unclosable,
 } from "../fixtures/the-shapes.ts";
 
 // Piece 7b's SPEC §9.1 C1 and C2 (the audits' B2 and B1/A1): the real chain's third file on shapes the bench does not
@@ -63,25 +63,24 @@ const THE_CLOCKS_FUNCTIONS = [
 
 const ROLES_STANDING = "select r.rolname::text from pg_catalog.pg_roles r where r.rolname = any($1::text[])";
 
-/** Where the name `vector` leads a new session of the installer. */
-const WHERE_VECTOR_LEADS = "select n.nspname::text from pg_catalog.pg_type t join pg_catalog.pg_namespace n on n.oid = t.typnamespace where t.oid = pg_catalog.to_regtype('vector')";
+/** Where the name of the arguments' type leads a new session of the installer. */
+const WHERE_THE_TYPES_NAME_LEADS = `select n.nspname::text from pg_catalog.pg_type t join pg_catalog.pg_namespace n on n.oid = t.typnamespace where t.oid = pg_catalog.to_regtype('${THE_ARGUMENTS_TYPE}')`;
 
 export function theShapesPlanted(step: Step, run: TheShapesRun): void {
-  step("C1 the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; the shapes planted — a quoted schema, a definer procedure with a quoted name, a quoted INOUT and a VARIADIC argument, a procedure with an OUT argument alone, one name with an open form and a form restricted to authenticated, an open function that carries another role's grant option, a quoted role, an open invoker function, an open definer function in os_chain and one in a schema os_owner owns — each read as written down by hand, the 22 beside them; a new session of the installer searches a schema of the test's own alone", 4 * COMMAND_MS, async () => {
+  step("C1 the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; the shapes planted — a quoted schema, a definer procedure with a quoted name, a quoted INOUT and a VARIADIC argument, a procedure with an OUT argument alone, one name with an open form whose argument is a type of the test's own and a form restricted to authenticated, an open function that carries another role's grant option, a quoted role, an open invoker function, an open definer function in os_chain and one in a schema os_owner owns — each read as written down by hand; a new session of the installer searches a schema of the test's own alone, where the type's name leads to a decoy", 4 * COMMAND_MS, async () => {
     expectChainSaid(await chainCommand(["up", "--root", rootBeforeTheThirdFile()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=2", 0);
     await plantTheShapes();
     run.planted = await everyRoutine();
     for (const [routine, state] of Object.entries(PLANTED)) expect(saidOf(run.planted.get(routine)), routine).toEqual(state);
-    for (const routine of THE_22) expect(saidOf(run.planted.get(routine)), routine).toEqual(ONE_OF_THE_22_OPEN);
     expect(await onTheInstance((installer) => valueOf(installer, "select pg_catalog.current_setting('search_path')"))).toBe(THE_SEARCH_PATH);
-    expect(await onTheInstance((installer) => valueOf(installer, WHERE_VECTOR_LEADS))).toBe(THE_SEARCH_PATH);
+    expect(await onTheInstance((installer) => valueOf(installer, WHERE_THE_TYPES_NAME_LEADS))).toBe(THE_SEARCH_PATH);
   });
 }
 
 /**
  * One shape the file cannot close, alone in its step: with it standing the real chain fails by the message written
  * down, whole — so it names that routine and no other —, the ledger holds the first two files with no row written
- * again, and nothing of any routine moved: the 22 and C1's shapes are open as the shapes' step read them. Removed, the
+ * again, and nothing of any routine moved: C1's shapes are open as the shapes' step read them. Removed, the
  * instance reads as that step left it, and the file's text said by the installer is not refused.
  */
 function itFailsTheChain(step: Step, run: TheShapesRun, name: string, shape: Unclosable): void {
@@ -113,14 +112,14 @@ export function whatTheFileCannotClose(step: Step, run: TheShapesRun): void {
   itFailsTheChain(
     step,
     run,
-    "C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-old-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — the 22 and C1's still open; dropped and seen gone, the file's text is not refused",
+    "C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — C1's still open; dropped and seen gone, the file's text is not refused",
     NOT_THE_INSTALLERS,
   );
 
   itFailsTheChain(
     step,
     run,
-    "C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-old-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused",
+    "C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused",
     OPENED_BY_ANOTHER_ROLE,
   );
 
@@ -143,18 +142,17 @@ export function oneNameTwicePlanted(step: Step, run: TheShapesRun): void {
 }
 
 export function theShapesClosed(step: Step, run: TheShapesRun): void {
-  step("C1 chain up (the real chain) → CHAIN_GREEN, its third to seventh files applied and its two doors made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the 16 and the quoted role, the function that was lent keeps authenticated's grant option, each of the 22 is handed to the same 17; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those 28, the two doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the 28 keeping its oid", 4 * COMMAND_MS, async () => {
+  step("C1 chain up (the real chain) → CHAIN_GREEN, its third to seventh files applied and its two doors made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the two doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid", 4 * COMMAND_MS, async () => {
     expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=5 standing=7 functions=2 reference=0", 0);
     const closed = await everyRoutine();
     for (const [routine, state] of Object.entries(PLANTED_AFTER_THE_FILE)) expect(saidOf(closed.get(routine)), routine).toEqual(state);
-    for (const routine of THE_22) expect(saidOf(closed.get(routine)), routine).toEqual(ONE_OF_THE_22_CLOSED);
-    expect(CHANGED_BY_THE_FILE.length).toBe(28);
+    expect(CHANGED_BY_THE_FILE.length).toBe(6);
     // The real chain's two doors (pieces 8 and 9) are made by its functions pass, not by the third file: neither stood in
     // a reading before.
     expect(run.planted.has(THE_REAL_CHAINS_DOOR)).toBe(false);
     expect(run.planted.has(THE_BROADCAST_DOOR_IDENTIFIED)).toBe(false);
     expect(differing(run.planted, closed)).toEqual(sortedByBytes([...CHANGED_BY_THE_FILE, THE_REAL_CHAINS_DOOR, THE_BROADCAST_DOOR_IDENTIFIED, ...THE_CLOCKS_FUNCTIONS]));
-    // Each of the 28 is the routine it was: closed where it stood, not dropped and made again.
+    // Each of the six is the routine it was: closed where it stood, not dropped and made again.
     expect(CHANGED_BY_THE_FILE.filter((routine) => closed.get(routine)?.oid !== run.planted.get(routine)?.oid)).toEqual([]);
   });
 }

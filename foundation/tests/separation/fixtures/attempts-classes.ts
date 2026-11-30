@@ -1,6 +1,8 @@
 // The classes of piece 7's SPEC §6.C: every role and every schema of the bench stands in exactly one. Written here by
-// hand from §3 facts 1 and 3 — the test's own table, never read from the code or from the catalogue — and held against
-// pg_authid and pg_namespace by a case: a name in no class is red, and so is an entry that does not stand.
+// hand from §3 facts 1 and 3 and from the bench as it is, the platform's stack and nothing else (stage 3's
+// `facts-before.txt` and `facts-after.txt`, a1 and b1) — the test's own table, never read from the code or from the
+// catalogue — and held against pg_authid and pg_namespace by a case: a name in no class is red, and so is an entry
+// that does not stand.
 import type { Client } from "pg";
 import { columnOf } from "../../chain/fixtures/looking.ts";
 
@@ -8,7 +10,8 @@ export type Classes = Readonly<Record<string, readonly string[]>>;
 
 export const ROLES = {
   new: ["os_engine", "os_executor", "os_intake", "os_owner", "os_reader"],
-  "old runtime": ["anon", "authenticated", "authenticator", "service_role"],
+  /** The platform's API roles: the login its API comes in as, and the three it sets role to. */
+  api: ["anon", "authenticated", "authenticator", "service_role"],
   platform: [
     "dashboard_user", "pgbouncer", "supabase_admin", "supabase_auth_admin", "supabase_etl_admin", "supabase_functions_admin",
     "supabase_privileged_role", "supabase_read_only_user", "supabase_realtime_admin", "supabase_replication_admin", "supabase_storage_admin",
@@ -23,16 +26,16 @@ export const ROLES = {
 
 export const SCHEMAS = {
   new: ["os", "os_chain", "os_clock"],
-  old: ["dxb_internal", "pgboss", "public", "supabase_migrations"],
-  platform: ["_realtime", "auth", "extensions", "graphql", "graphql_public", "net", "pgbouncer", "realtime", "storage", "supabase_functions", "vault"],
+  // public is the database's own, and stands empty: no relation and no routine is in it.
+  platform: ["_realtime", "auth", "extensions", "graphql", "graphql_public", "net", "pgbouncer", "public", "realtime", "storage", "supabase_functions", "vault"],
   system: ["information_schema", "pg_catalog", "pg_toast"],
 } as const satisfies Classes;
 
 /** Every role of the table, in one list. */
 export const EVERY_ROLE: readonly string[] = Object.values(ROLES).flat();
 
-/** The schemas outside the new side and the system's: what the sweep enumerates, class by class. */
-export const OUTSIDE: readonly string[] = [...SCHEMAS.old, ...SCHEMAS.platform];
+/** The schemas outside the new side and the system's: what the sweep enumerates. */
+export const OUTSIDE: readonly string[] = SCHEMAS.platform;
 
 /** The two schemas outside that PUBLIC may use (§3 fact 4), and so every login of the new side. */
 export const USABLE_OUTSIDE: readonly string[] = ["net", "public"];

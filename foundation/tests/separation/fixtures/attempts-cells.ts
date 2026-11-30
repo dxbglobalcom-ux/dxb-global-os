@@ -6,7 +6,6 @@ import type { Client } from "pg";
 import { columnOf, valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { rolledBack } from "./attempts-forms.ts";
-import { DEFINERS_OF_THE_OLD_APPLICATION } from "./text-measured.ts";
 
 /** One privilege on one object: `kind` is schema, table (a view too), column, sequence or function. */
 export type Cell = { kind: string; schema: string; object: string; privilege: string };
@@ -158,51 +157,31 @@ select ${ROUTINE} || ' returns ' || case when p.prorettype = 'pg_catalog.trigger
 export const definersOpenTo = (role: string, schemas: readonly string[]): Promise<string[]> =>
   read(async (installer) => (await columnOf(installer, DEFINERS, [[...schemas], role])).sort());
 
-/**
- * The 22 definer functions of the old application the chain's third file closed to PUBLIC (piece 7b's SPEC §3 fact 3),
- * as the catalogue spells a function here: `oidvectortypes` puts a space after an argument's comma, a grant line none.
- */
-export const CLOSED_DEFINERS: readonly string[] = DEFINERS_OF_THE_OLD_APPLICATION.map((name) => name.replaceAll(",", ", "));
-
-/**
- * A definer function of the old application the old chain itself restricts (`20260712010000`): closed to PUBLIC and to
- * anon, held by name by others — the one a case opens and closes again.
- */
-export const RESTRICTED_BY_THE_OLD_CHAIN = "public.resolve_setting(text, uuid)";
-
 /** A routine's stored ACL as the server writes it — NULL for one that has none. Its ACL as it was: equal before a plant and after it is taken back. */
 export const storedAclOf = (routine: string): Promise<unknown> =>
   onTheInstance((installer) => valueOf(installer, "select proacl::text from pg_catalog.pg_proc where oid = $1::regprocedure", [routine]));
 
-const DEFINER_ROUTINES = `select ${ROUTINE} from ${ROUTINES} where ${IN_THE_SCHEMAS} and p.prosecdef`;
-
-// A third reading, which looks at no ACL item: has_function_privilege for every role of the cluster, and for PUBLIC —
-// whom the function takes by the name `public` — on every definer routine, whatever its kind. One line a true cell.
-const MAY_EXECUTE = `
-select w.said || ' ' || ${ROUTINE}
-  from ${ROUTINES}
- cross join (select r.rolname::text as said, r.rolname as asked from pg_catalog.pg_roles r union all select 'PUBLIC', 'public') w
- where ${IN_THE_SCHEMAS} and p.prosecdef and pg_catalog.has_function_privilege(w.asked, p.oid, 'EXECUTE')`;
-
-/** Who may execute which definer routine: every role and PUBLIC against every routine, the true cells said `<role> <routine>`; each list sorted by code unit. */
-export type DefinerMatrix = { roles: string[]; routines: string[]; held: string[] };
-
-/** The matrix of the definer routines of `schemas`, read in one snapshot. */
-export const definerMatrixOf = (schemas: readonly string[]): Promise<DefinerMatrix> =>
-  read(async (installer) => ({
-    roles: [...(await columnOf(installer, "select rolname::text from pg_catalog.pg_roles")), "PUBLIC"].sort(),
-    routines: (await columnOf(installer, DEFINER_ROUTINES, [[...schemas]])).sort(),
-    held: (await columnOf(installer, MAY_EXECUTE, [[...schemas]])).sort(),
-  }));
+// Every routine of the schemas, whatever its kind, with its ACL as the server stores it — `default` for one that
+// stores none and is read by its owner's default. One line a routine: `<routine> <acl>`.
+const ROUTINE_ACLS = `select ${ROUTINE} || ' ' || coalesce(p.proacl::text, 'default') from ${ROUTINES} where ${IN_THE_SCHEMAS}`;
 
 /**
- * Pure. Every cell two matrices do not hold alike, sorted: `lost: <role> <routine>` for one only the first holds,
- * `gained: <role> <routine>` for one only the second — none, when nobody lost a call and nobody gained one.
+ * `routineAclsOf`'s reading on a session the caller holds, inside the transaction the caller opened — what it has not
+ * committed is read too — under the same empty search_path, so that both readings spell an argument's type alike.
  */
-export function cellsChanged(before: DefinerMatrix, after: DefinerMatrix): string[] {
-  const [heldBefore, heldAfter] = [new Set(before.held), new Set(after.held)];
-  return [
-    ...before.held.filter((cell) => !heldAfter.has(cell)).map((cell) => `lost: ${cell}`),
-    ...after.held.filter((cell) => !heldBefore.has(cell)).map((cell) => `gained: ${cell}`),
-  ].sort();
+export async function routineAclsOn(client: Client, schemas: readonly string[]): Promise<string[]> {
+  await client.query("select pg_catalog.set_config('search_path', '', true)");
+  return (await columnOf(client, ROUTINE_ACLS, [[...schemas]])).sort();
+}
+
+/** Every routine of `schemas` and its ACL, read in one snapshot, sorted by code unit. */
+export const routineAclsOf = (schemas: readonly string[]): Promise<string[]> => read((installer) => routineAclsOn(installer, schemas));
+
+/**
+ * Pure. Every line two readings do not hold alike, sorted: `lost: <line>` for one only the first holds, `gained:
+ * <line>` for one only the second — none, when no routine came or went and none changed its ACL.
+ */
+export function linesChanged(before: readonly string[], after: readonly string[]): string[] {
+  const [inBefore, inAfter] = [new Set(before), new Set(after)];
+  return [...before.filter((line) => !inAfter.has(line)).map((line) => `lost: ${line}`), ...after.filter((line) => !inBefore.has(line)).map((line) => `gained: ${line}`)].sort();
 }

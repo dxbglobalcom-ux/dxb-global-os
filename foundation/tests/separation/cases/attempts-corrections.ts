@@ -7,79 +7,83 @@ import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { THE_FOUR } from "../../roles/fixtures/catalogue.ts";
 import { asLogin } from "../../roles/fixtures/tcp-logins.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { CLOSED_DEFINERS } from "../fixtures/attempts-cells.ts";
+import { asTheInstaller } from "../../snapshot/fixtures/changes.ts";
 import { ALLOWED, FORMS, answerOnItsOwn, answersTo, whoIs } from "../fixtures/attempts-forms.ts";
 import { foundIn, howRefusedIn } from "../fixtures/attempts-other-databases.ts";
 
-// Piece 7's SPEC §10.1, the attempts the audits added. A1: the twenty definer trigger functions ran for a login that
-// bound one to a temporary table of its own — as its owner, the installer (§9.3) — until the chain's third file took
-// PUBLIC's EXECUTE on them: piece 7b's SPEC §5 T2.3 holds the same path refused, where the trigger is made. B4: what a
-// login of the new side finds in the cluster's other databases (§9.4b).
+// Piece 7's SPEC §10.1, the attempts the audits added. A1: a definer trigger function outside the new side runs for a
+// login that binds it to a temporary table of its own — as its owner, the installer (§9.3) — when PUBLIC may execute
+// it: piece 7b's SPEC §5 T2.3 holds the path refused where the trigger is made, the function born closed by the
+// default privileges the chain's third file gives the installer; and the control shows it run once PUBLIC is granted
+// EXECUTE. Every object of the path the case plants in public itself and drops. B4: what a login of the new side finds
+// in the cluster's other databases (§9.4b).
 
-/** The trigger function the path went through: it writes a row of the old system's approvals. */
-const THE_BRIDGE = "public.fn_task_awaiting_approval_bridge()";
+/** The definer trigger function the installer plants after the chain: it writes the row's objective, and who it ran as, into its own table. */
+const THE_DEFINER = "public.sep_a1_writes()";
+/** Its table: the installer's, on which os_engine holds nothing. */
+const ITS_TABLE = "public.sep_a1_written";
 
-// A trigger function of the old application that runs as its caller and that PUBLIC may execute: the same statement
-// form with it is the permitted one the refusal is counted after. It is dropped before a row is written, so it never fires.
-const AN_INVOKER_TRIGGER_FUNCTION = "public.fn_chat_touch_session()";
+// A trigger function that runs as its caller, planted and granted to PUBLIC: the same statement form with it is the
+// permitted one the refusal is counted after. It is dropped before a row is written, so it never fires.
+const AN_INVOKER_TRIGGER_FUNCTION = "public.sep_a1_touches()";
 
-// What the path wrote while it was open, by the objective the test gave it: the row in the old system's table, and the
-// broadcast the old system's own trigger on that table sent of it — a row of the platform's realtime.messages.
-const THE_ROW = "select status || ' ' || risk_class || ' ' || action_type from public.approvals where payload->>'objective' = $1";
-const ITS_BROADCAST = "select topic || ' ' || event from realtime.messages where payload->'record'->'payload'->>'objective' = $1";
-const written = (installer: Client, objective: string): Promise<string[][]> =>
-  Promise.all([columnOf(installer, THE_ROW, [objective]), columnOf(installer, ITS_BROADCAST, [objective])]);
+const PLANTED = [
+  `create table ${ITS_TABLE} (objective text, ran_as text)`,
+  `create function ${THE_DEFINER} returns trigger language plpgsql security definer set search_path = pg_catalog as
+     $f$ begin insert into ${ITS_TABLE} (objective, ran_as) values (new.objective, current_user); return new; end $f$`,
+  `create function ${AN_INVOKER_TRIGGER_FUNCTION} returns trigger language plpgsql as $f$ begin return new; end $f$`,
+  `grant execute on function ${AN_INVOKER_TRIGGER_FUNCTION} to public`,
+];
+const REMOVED = [`drop function if exists ${THE_DEFINER}`, `drop function if exists ${AN_INVOKER_TRIGGER_FUNCTION}`, `drop table if exists ${ITS_TABLE}`];
 
-async function removeWhatWasWritten(installer: Client, objective: string): Promise<void> {
-  await installer.query("delete from public.approvals where payload->>'objective' = $1", [objective]);
-  await installer.query("delete from realtime.messages where payload->'record'->'payload'->>'objective' = $1", [objective]);
-}
+/** What the path wrote, by the objective the test gave it: `<objective's row> ran as <role>`. */
+const written = (installer: Client, objective: string): Promise<string[]> =>
+  columnOf(installer, `select 'ran as ' || ran_as from ${ITS_TABLE} where objective = $1`, [objective]);
 
 export function thePathThroughATemporaryTable(step: Step): void {
-  step(`C.5 the path, refused: os_engine, refused a direct INSERT into public.approvals (42501), makes a temporary table of its own and binds ${AN_INVOKER_TRIGGER_FUNCTION} to it as a BEFORE UPDATE trigger — both allowed — and is refused the same trigger with ${THE_BRIDGE}: 42501 permission denied for function; it inserts one row and updates it all the same, and the installer sees no row with the objective the test wrote in public.approvals and none in realtime.messages`, 2 * LOOK_MS, async () => {
+  step(`C.5 the path, refused: ${THE_DEFINER}, a definer trigger function the installer makes in public after the chain, is born closed; os_engine, refused a direct INSERT into ${ITS_TABLE} (42501), makes a temporary table of its own and binds ${AN_INVOKER_TRIGGER_FUNCTION} to it as a BEFORE UPDATE trigger — both allowed — and is refused the same trigger with ${THE_DEFINER}: 42501 permission denied for function; it inserts one row and updates it all the same, and the installer sees no row written. The control: EXECUTE granted to PUBLIC, the same binding on the same connection is allowed and the update runs the function as its owner — one row, ran as postgres; all of it dropped`, 2 * LOOK_MS, async () => {
     // Letters, digits and spaces: it is written into a statement as it is.
     const objective = `sep a1 ${randomBytes(8).toString("hex")}`;
-    const trigger = (name: string, executing: string): string => `create trigger ${name} before update on sep_a1 for each row execute function ${executing}`;
+    const trigger = (name: string): string => `create trigger ${name} before update on sep_a1 for each row execute function ${THE_DEFINER}`;
+    await asTheInstaller(...PLANTED);
     try {
       const path = await asLogin(loginConnectionString("os_engine"), async (engine) => {
         expect(await whoIs(engine)).toBe("os_engine os_engine");
         // The control, on the same connection: the form that touches no row, in a transaction rolled back.
-        expect(await answersTo(engine, [FORMS.insert("public.approvals")])).toEqual(["42501 permission denied for table approvals"]);
+        expect(await answersTo(engine, [FORMS.insert(ITS_TABLE)])).toEqual(["42501 permission denied for table sep_a1_written"]);
         const answers: string[] = [];
-        // Each a statement of its own, nothing rolled back: were the trigger made, the update would write the old system's row for the installer to see.
+        // Each a statement of its own, nothing rolled back: were the trigger made, the update would write the row for the installer to see.
         for (const statement of [
-          "create temporary table sep_a1 (id uuid, status text, objective text, result jsonb, approval_class text, department text)",
-          trigger("sep_a1_permitted", AN_INVOKER_TRIGGER_FUNCTION),
+          "create temporary table sep_a1 (id integer, objective text)",
+          `create trigger sep_a1_permitted before update on sep_a1 for each row execute function ${AN_INVOKER_TRIGGER_FUNCTION}`,
           "drop trigger sep_a1_permitted on sep_a1",
-          trigger("sep_a1_bridge", THE_BRIDGE),
-          `insert into sep_a1 values (null, 'new', '${objective}', '{}', 'money_out', 'none')`,
-          "update sep_a1 set status = 'awaiting_approval'",
-          "drop table sep_a1",
+          trigger("sep_a1_refused"),
+          `insert into sep_a1 values (1, '${objective}')`,
+          "update sep_a1 set id = 2",
         ]) answers.push(await answerOnItsOwn(engine, statement));
-        return answers;
+        const refused = await onTheInstance((installer) => written(installer, objective));
+        await asTheInstaller(`grant execute on function ${THE_DEFINER} to public`);
+        for (const statement of [trigger("sep_a1_allowed"), "update sep_a1 set id = 3", "drop table sep_a1"]) answers.push(await answerOnItsOwn(engine, statement));
+        return { answers, refused, allowed: await onTheInstance((installer) => written(installer, objective)) };
       });
-      const seen = await onTheInstance((installer) => written(installer, objective));
-      // One expectation: a path that is open again says so by the trigger's answer and by what it wrote, together.
-      expect({ path, seen }).toEqual({
-        path: [ALLOWED, ALLOWED, ALLOWED, "42501 permission denied for function public.fn_task_awaiting_approval_bridge", ALLOWED, ALLOWED, ALLOWED],
-        seen: [[], []],
+      // One expectation: a path that is open while it should be closed says so by the trigger's answer and by what it wrote, together.
+      expect(path).toEqual({
+        answers: [ALLOWED, ALLOWED, ALLOWED, "42501 permission denied for function public.sep_a1_writes", ALLOWED, ALLOWED, ALLOWED, ALLOWED, ALLOWED],
+        refused: [],
+        allowed: ["ran as postgres"],
       });
     } finally {
-      // Nothing to remove while the path is refused; a run in which it is not must leave the old system's tables as it found them.
-      await onTheInstance((installer) => removeWhatWasWritten(installer, objective));
+      await asTheInstaller(...REMOVED);
     }
-    expect(await onTheInstance((installer) => written(installer, objective))).toEqual([[], []]);
   });
 }
 
 export function theOtherDatabases(step: Step): void {
-  step("the cluster's other databases, each login: in _supabase it may use the schema public alone — not _analytics, not _supavisor — may create in none, and holds no privilege on any relation or function; template1 gives no more; template0 takes no connection (55000) — and the same question in the bench's own database names what PUBLIC holds there, no definer function of the old application among it", 2 * LOOK_MS, async () => {
+  step("the cluster's other databases, each login: in _supabase it may use the schema public alone — not _analytics, not _supavisor — may create in none, and holds no privilege on any relation or function; template1 gives no more; template0 takes no connection (55000) — and the same question in the bench's own database names what PUBLIC holds there", 2 * LOOK_MS, async () => {
     for (const role of THE_FOUR) {
-      // The instrument is seen to name a held privilege where there is one — an invoker function of the old application
-      // and a table of net, PUBLIC's both — and no definer function of the old application: the chain closed them (piece 7b).
+      // The instrument is seen to name a held privilege where there is one — a function and a table of net, PUBLIC's both.
       const { held } = await foundIn("postgres", role);
-      expect(held, role).toEqual(expect.arrayContaining(["function public.fn_risk_rank(text)", "relation net.http_request_queue"]));
-      expect(held.filter((one) => CLOSED_DEFINERS.some((closed) => one === `function ${closed}`)), role).toEqual([]);
+      expect(held, role).toEqual(expect.arrayContaining(["function net.wake()", "relation net.http_request_queue"]));
       expect(await foundIn("_supabase", role), role).toEqual({
         schemas: ["_analytics usage=false create=false", "_supavisor usage=false create=false", "public usage=true create=false"],
         held: [],

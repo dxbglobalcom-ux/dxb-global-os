@@ -9,9 +9,10 @@ import { anAct, asked } from "./text-red-then-equal.ts";
 // `depends` end as `pg_identify_object(classid, objid, objsubid)` said it on the bench — `<type> <identity>` — for
 // the rows of `pg_depend` whose two ends stand in schemas on different sides, read before any code for it existed.
 // The foreign key across the line is the debt piece 7 left for piece 7b's lock (its SPEC §10.3 item 2; 7b's §5 T2.8).
+// What a case needs outside the new side — a table, a trigger function — it plants in public itself.
 
-/** A trigger function of the old application that PUBLIC may execute and that runs as its caller. */
-const AN_OLD_TRIGGER_FUNCTION = "public.fn_chat_touch_session()";
+/** A trigger function the case plants in public: it runs as its caller, and PUBLIC is granted EXECUTE on it. */
+const A_TRIGGER_FUNCTION = "public.sep_text_touch()";
 
 export function theLinesTheAuditsAdded(step: Step): void {
   // The installer is refused ("authenticated" is a reserved role, only superusers can modify it), so the superuser.
@@ -46,40 +47,60 @@ export function theLinesTheAuditsAdded(step: Step): void {
   });
 
   // The reverse, by a view: the owner needs no grant to make it — PUBLIC's USAGE on the schema public is enough to
-  // name the table, and a view's privileges are asked when it is read.
-  anAct(step, "B.2 a view made in os by the owner over a column of public.agents, with no grant → its depends line, the new side built on the old; dropped → equal", {
-    act: () => asTheOwner("create view os.sep_text_looks as select id from public.agents"),
-    undo: () => asTheOwner("drop view if exists os.sep_text_looks"),
-    lines: ['depends rule "_RETURN" on os.sep_text_looks on table column public.agents.id'],
+  // name the table, and a view's privileges are asked when it is read. The table is planted by the installer, whose
+  // default privileges in public give os_owner nothing on it.
+  anAct(step, "B.2 a table planted in public by the installer adds no line; a view made in os by the owner over a column of it, with no grant → its depends line, the new side built on what stands outside; dropped → equal", {
+    plant: { make: () => asTheInstaller("create table public.sep_text_named (id uuid primary key)"), lines: [] },
+    act: () => asTheOwner("create view os.sep_text_looks as select id from public.sep_text_named"),
+    undo: async () => {
+      await asTheOwner("drop view if exists os.sep_text_looks");
+      await asTheInstaller("drop table if exists public.sep_text_named");
+    },
+    lines: ['depends rule "_RETURN" on os.sep_text_looks on table column public.sep_text_named.id'],
   });
 
-  anAct(step, `B.2 a table made in os by the owner adds no line; a trigger on it that executes ${AN_OLD_TRIGGER_FUNCTION} → its depends line; dropped → equal`, {
-    given: async () =>
-      expect(await asked(`select pg_catalog.has_function_privilege('os_owner', p.oid, 'execute') and not p.prosecdef and p.prorettype = 'pg_catalog.trigger'::pg_catalog.regtype
-                            from pg_catalog.pg_proc p where p.oid = '${AN_OLD_TRIGGER_FUNCTION}'::pg_catalog.regprocedure`)).toBe(true),
+  // Born closed by the chain's third file, a function the installer makes is no line until it is granted: so the
+  // planted function stands by its one grant line, to PUBLIC, until it is dropped.
+  anAct(step, `B.2 a trigger function planted in public by the installer and granted to PUBLIC → its grant line alone; a table made in os by the owner adds no line; a trigger on it that executes ${A_TRIGGER_FUNCTION} → its depends line; dropped → equal`, {
+    plant: {
+      make: async () => {
+        await asTheInstaller(`create function ${A_TRIGGER_FUNCTION} returns trigger language plpgsql as 'begin return new; end'`, `grant execute on function ${A_TRIGGER_FUNCTION} to public`);
+        expect(await asked(`select pg_catalog.has_function_privilege('os_owner', p.oid, 'execute') and not p.prosecdef and p.prorettype = 'pg_catalog.trigger'::pg_catalog.regtype
+                              from pg_catalog.pg_proc p where p.oid = '${A_TRIGGER_FUNCTION}'::pg_catalog.regprocedure`)).toBe(true);
+      },
+      lines: [`grant function ${A_TRIGGER_FUNCTION} to PUBLIC EXECUTE option f by postgres stored`],
+    },
     addingNoLine: () => asTheOwner("create table os.sep_text_watched (id integer)"),
     // No row is ever written to the table: the trigger never fires.
-    act: () => asTheOwner(`create trigger sep_text_calls before insert on os.sep_text_watched for each row execute function ${AN_OLD_TRIGGER_FUNCTION}`),
-    undo: () => asTheOwner("drop table if exists os.sep_text_watched"),
-    lines: [`depends trigger sep_text_calls on os.sep_text_watched on function ${AN_OLD_TRIGGER_FUNCTION}`],
+    act: () => asTheOwner(`create trigger sep_text_calls before insert on os.sep_text_watched for each row execute function ${A_TRIGGER_FUNCTION}`),
+    undo: async () => {
+      await asTheOwner("drop table if exists os.sep_text_watched");
+      await asTheInstaller(`drop function if exists ${A_TRIGGER_FUNCTION}`);
+    },
+    lines: [`depends trigger sep_text_calls on os.sep_text_watched on function ${A_TRIGGER_FUNCTION}`],
   });
 
-  // The owner holds no REFERENCES on public.agents and the installer does not own the table, so the superuser adds
+  // The owner holds no REFERENCES on the planted table and the installer does not own os's, so the superuser adds
   // the key. A foreign key is two rows of pg_depend across the line: its constraint on the column it references and
-  // on the unique index that backs that column. The four triggers the server makes for it — two of them on
-  // public.agents — are internal and give no line: the two lines are the whole difference.
-  anAct(step, "T2.8 a table made in os by the owner adds no line; a foreign key from it to public.agents, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal", {
+  // on the unique index that backs that column. The four triggers the server makes for it — two of them on the
+  // planted table — are internal and give no line: the two lines are the whole difference.
+  anAct(step, "T2.8 a table planted in public by the installer and a table made in os by the owner add no line; a foreign key from the second to the first, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal", {
+    plant: { make: () => asTheInstaller("create table public.sep_text_referred (id uuid primary key)"), lines: [] },
     addingNoLine: () => asTheOwner("create table os.sep_text_refers (agent uuid)"),
-    act: () => asTheSuperuser("alter table os.sep_text_refers add constraint sep_text_refers_fk foreign key (agent) references public.agents (id)"),
-    undo: () => asTheOwner("drop table if exists os.sep_text_refers"),
+    act: () => asTheSuperuser("alter table os.sep_text_refers add constraint sep_text_refers_fk foreign key (agent) references public.sep_text_referred (id)"),
+    undo: async () => {
+      await asTheOwner("drop table if exists os.sep_text_refers");
+      await asTheInstaller("drop table if exists public.sep_text_referred");
+    },
     lines: [
-      "depends table constraint sep_text_refers_fk on os.sep_text_refers on index public.agents_pkey",
-      "depends table constraint sep_text_refers_fk on os.sep_text_refers on table column public.agents.id",
+      "depends table constraint sep_text_refers_fk on os.sep_text_refers on index public.sep_text_referred_pkey",
+      "depends table constraint sep_text_refers_fk on os.sep_text_refers on table column public.sep_text_referred.id",
     ],
   });
 
   // The installer may make one on this bench. Its function is the installer's in public, closed to PUBLIC by the
-  // installer's own default privileges: no line. It is bound to a command no case issues, so it never fires.
+  // default privileges the chain's third file gives the installer: no line. It is bound to a command no case issues,
+  // so it never fires.
   anAct(step, "B.2 a function made in public by the installer adds no line; an event trigger made on it by the installer → its event-trigger line; dropped → equal", {
     addingNoLine: () => asTheInstaller("create function public.sep_text_watch() returns event_trigger language plpgsql as 'begin end'"),
     act: () => asTheInstaller("create event trigger sep_text_watches on ddl_command_end when tag in ('CREATE AGGREGATE') execute function public.sep_text_watch()"),

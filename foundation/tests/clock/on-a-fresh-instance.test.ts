@@ -10,13 +10,12 @@ import { anotherVersionIsRefused } from "./cases/another-version-is-refused.ts";
 import { howItIsOpened } from "./cases/how-it-is-opened.ts";
 import { theFileIsTheLibrarys } from "./cases/the-file-is-the-librarys.ts";
 import { theLoginsRights } from "./cases/the-logins-rights.ts";
-import { twoClocksOneDatabase } from "./cases/two-clocks-one-database.ts";
 import { whatTheLoginIsRefused } from "./cases/what-the-login-is-refused.ts";
 import { whoseItIs } from "./cases/whose-it-is.ts";
 
 // Piece 10's SPEC §5 T1: one module on an instance made for it — it begins with `fresh` and ends with `down`. The
 // set-up — the instance, the real chain, the logins — is ordered steps: once one has failed, the later ones fail at
-// once and do nothing. The cases are §5's eight, in its order, and are not steps of one another: each runs once the
+// once and do nothing. The cases are §5's T1.1 to T1.7, in its order, and are not steps of one another: each runs once the
 // set-up stood, reads what it stands on before it acts, and takes out what it put in — so a case that fails stops no
 // other, and without the chain's sixth and seventh files or the clock's module each is red by itself and says why.
 // The clock is run by os_engine's own login over TCP; what is placed, set and read is the installer's, as os_owner
@@ -69,7 +68,6 @@ describe("piece 10 — the clock on a fresh instance: the library's own schema, 
   whatTheLoginIsRefused(aCase);
   anotherVersionIsRefused(aCase);
   howItIsOpened(aLook);
-  twoClocksOneDatabase(aCase);
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);

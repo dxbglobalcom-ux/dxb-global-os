@@ -1,5 +1,5 @@
-// The identities outside the new side as they really come in (piece 7's SPEC §6.C.7–9): a login of the old runtime
-// or of the platform over TCP with the bench's local password — the one the bench's own address carries (§3 fact 2)
+// The identities outside the new side as they really come in (piece 7's SPEC §6.C.7–9): a login of the platform's API
+// or of the rest of the platform over TCP with the bench's local password — the one the bench's own address carries (§3 fact 2)
 // — and, for a role that cannot log in, through `set role` from the login that may take it. A role nobody can come
 // in as over TCP is asked through the bench's superuser.
 import type { Client } from "pg";

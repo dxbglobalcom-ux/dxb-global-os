@@ -23,5 +23,5 @@ create role further_role nologin;
 -- A setting of a platform role.
 alter role authenticated set application_name = 'further';
 -- A row written into a platform table, and a platform sequence drawn from.
-insert into supabase_migrations.schema_migrations (version, name) values ('20261124000006', 'further');
+insert into supabase_functions.migrations (version) values ('further');
 select pg_catalog.nextval('realtime.subscription_id_seq');

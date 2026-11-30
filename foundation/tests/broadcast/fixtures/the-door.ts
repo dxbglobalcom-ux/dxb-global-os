@@ -181,7 +181,7 @@ export async function writtenOn(topic: string, act: () => Promise<unknown>): Pro
 
 /**
  * `act` judged to have written nothing: no row came on these topics, and every row that stood — on any topic — stands
- * as it stood. Rows that came on other topics are not asked: the old system writes its own.
+ * as it stood. Rows that came on other topics are not asked: they are not the act's to judge.
  */
 export async function expectNothingWritten(topics: readonly string[], act: () => Promise<void>): Promise<void> {
   const before = await theMessages();
@@ -208,8 +208,8 @@ export const thePoliciesByName = (): Promise<string[]> =>
     columnOf(installer, `select policyname::text from pg_catalog.pg_policies where schemaname = 'realtime' and tablename = 'messages' order by policyname collate "C"`),
   );
 
-/** The four that stand once the chain's fifth file has run: the old system's one, and the three of os. */
-export const THE_FOUR_POLICIES = ["dxb_ceo_broadcast_read", "os_broadcast_read", "os_broadcast_send", "os_broadcast_send_only"];
+/** The three that stand once the chain's fifth file has run: the three of os, and no other. */
+export const THE_THREE_POLICIES = ["os_broadcast_read", "os_broadcast_send", "os_broadcast_send_only"];
 
 const A_UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 

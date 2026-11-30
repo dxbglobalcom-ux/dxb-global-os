@@ -8,8 +8,8 @@ import {
   type VolumeFacts,
 } from "@dxb-foundation/bench";
 
-// Every container and volume below is invented. The company's and the old bench's names
-// are spelled only as facts handed to a pure function — nothing here reaches Docker.
+// Every container and volume below is invented, handed as facts to a pure function —
+// nothing here reaches Docker.
 
 const DB = "aaaa1111aaaa";
 const KONG = "bbbb2222bbbb";
@@ -56,39 +56,6 @@ function whyRefused(call: () => unknown): string {
   expect(refusal).toBeInstanceOf(RemovalRefused);
   return (refusal as RemovalRefused).message;
 }
-
-describe("removal authority — a refused project is refused before anything else", () => {
-  it.each([
-    ["the company's project as its label", { project: "DxB_Global_OS" }],
-    ["the old bench's project as its label", { project: "DxB_Build" }],
-    ["the company's project in its name, under the bench's label", { name: "supabase_db_DxB_Global_OS" }],
-    ["the old bench's project in its name, under the bench's label", { name: "supabase_db_DxB_Build" }],
-  ])("refuses a container that carries %s — even when the record lists its id", (_what, over) => {
-    const found = [benchContainer(KONG), benchContainer(DB, over)];
-    expect(() => selectRemovalTargets(found, record, [DB_VOLUME])).toThrow(RemovalRefused);
-  });
-
-  it("refuses it under a pending record, however lately it was created", () => {
-    const found = [benchContainer(DB, { name: "supabase_db_DxB_Build", createdAt: "2026-11-23T00:20:00.000000000Z" })];
-    expect(() => selectRemovalTargets(found, pending, [])).toThrow(RemovalRefused);
-  });
-
-  it("refuses it with no record for the project it carries — not only because no record explains it", () => {
-    // Only the label carries the company's project; the name is one the bench gives. With no
-    // record every container is refused, so what tells this rule apart is the project it names.
-    const found = [benchContainer(DB, { project: "DxB_Global_OS" })];
-    expect(whyRefused(() => selectRemovalTargets(found, undefined, []))).toContain("DxB_Global_OS");
-  });
-
-  it.each<[string, ContainerFacts[], InstanceRecord | PendingRecord, VolumeFacts[]]>([
-    ["the company's, standing in the record's volumes", [], { ...record, volumes: ["supabase_db_DxB_Global_OS"] }, []],
-    ["the old bench's, standing in the record's volumes", [], { ...record, volumes: ["supabase_db_DxB_Build"] }, []],
-    ["the old bench's, mounted by a recorded container", [benchContainer(DB, { volumes: ["supabase_db_DxB_Build"] })], record, []],
-    ["the company's, carrying the bench's label since the pending make", [], pending, [labelledVolume("supabase_db_DxB_Global_OS")]],
-  ])("refuses a volume whose name carries a refused project — %s", (_what, found, explainedBy, labelled) => {
-    expect(() => selectRemovalTargets(found, explainedBy, labelled)).toThrow(RemovalRefused);
-  });
-});
 
 describe("removal authority — with the record of a made instance", () => {
   it("answers the found containers' ids, and the volumes that carry the label joined with the found containers' own", () => {

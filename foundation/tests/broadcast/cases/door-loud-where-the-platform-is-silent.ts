@@ -5,7 +5,7 @@ import { ALLOWED, rolledBack } from "../../separation/fixtures/attempts-forms.ts
 import {
   DOOR,
   REFUSED_BY_ROW_SECURITY,
-  THE_FOUR_POLICIES,
+  THE_THREE_POLICIES,
   aPrivateBroadcast,
   answerKeepingWhatItDid,
   become,
@@ -52,7 +52,7 @@ export function doorLoudWhereThePlatformIsSilent(aCase: Step): void {
     // What stands in the transaction is the control's one row: neither the door that failed nor the sender that returned wrote.
     const written = writtenBetween(before, inside, TOPIC);
     expect(written).toEqual([aPrivateBroadcast(TOPIC, EVENT, { mark: "t1.7", id: written[0]?.id })]);
-    expect(await thePoliciesByName()).toEqual(THE_FOUR_POLICIES);
+    expect(await thePoliciesByName()).toEqual(THE_THREE_POLICIES);
     expect(writtenBetween(before, await theMessages(), TOPIC)).toEqual([]);
   });
 }

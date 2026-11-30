@@ -19,7 +19,7 @@ export const EXPECTED_FIXTURE = fileURLToPath(new URL("../expected/fixture.snaps
 export const FIXTURE_FILES = fileURLToPath(new URL("./chain/", import.meta.url));
 
 /** The real chain's seven schema files that open the fixture chain, by name. */
-export const REAL_SCHEMA_FILES = ["0001-roles.sql", "0002-os.sql", "0003-old-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql"] as const;
+export const REAL_SCHEMA_FILES = ["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql"] as const;
 
 /**
  * The real chain's first function, which its functions/ holds and the fixture's does not (piece 8's SPEC §5 T2.3): on

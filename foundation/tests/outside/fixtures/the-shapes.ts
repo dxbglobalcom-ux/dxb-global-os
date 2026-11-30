@@ -1,15 +1,15 @@
-// The shapes the bench does not hold, planted for the real chain's third file (piece 7b's SPEC §9.1 C1, C2): the 22
-// the file meets on a fresh instance are plain functions of `public` with no stored ACL, so a file that read `public`
-// alone, skipped a procedure, misquoted a name or read only NULL ACLs would close them all the same. Every statement
-// here is the test's own, and every state — before the file and after it — is written down by hand, never read from
-// the database and never computed as the file computes it. A routine is named by the identity pg_identify_object
-// gives it; an item is spelled as fixtures/the-old-definer-functions.ts reads one.
+// The shapes the bench does not hold, planted for the real chain's third file (piece 7b's SPEC §9.1 C1, C2): a fresh
+// instance holds no SECURITY DEFINER routine open to PUBLIC outside the new side, so the file closes nothing there —
+// and a file that read `public` alone, skipped a procedure, misquoted a name or read only NULL ACLs would pass it all
+// the same. Every statement here is the test's own, and every state — before the file and after it — is written down
+// by hand, never read from the database and never computed as the file computes it. A routine is named by the
+// identity pg_identify_object gives it; an item is spelled as fixtures/the-routines.ts reads one.
 //
 // C1's shapes are not put back: the module that plants them ends with its instance — the function and the procedure
 // of one name among them, planted last and by a step of their own. Each shape of C2 carries its own removal.
 import { asTheInstaller } from "../../snapshot/fixtures/changes.ts";
 import { asTheSuperuser } from "../../snapshot/fixtures/superuser.ts";
-import { THE_16, THE_22, type RoutineSaid } from "./the-old-definer-functions.ts";
+import type { RoutineSaid } from "./the-routines.ts";
 
 /** A definer function that answers a number, whatever its name and arguments. */
 const DEFINER = "language sql security definer set search_path = pg_catalog";
@@ -20,24 +20,30 @@ const procedureGiving = (argument: string): string => `language plpgsql security
 /** A role whose name the file must quote to hand it anything. */
 const A_QUOTED_ROLE = "Out-Shape Role";
 
-/** The schema the installer's sessions search, and nothing else: no routine the file closes stands in it, and its `vector` is not the argument's. */
+/** The schema the installer's sessions search, and nothing else: no routine the file closes stands in it, and its `out_shape_kind` is not the argument's. */
 export const THE_SEARCH_PATH = "out_shape_first";
 
+/** The type an argument of the shapes is: the test's own, in a schema the installer's sessions do not search, and a decoy of its name in the one they do. */
+export const THE_ARGUMENTS_TYPE = "out_shape_kind";
+
 /**
- * C1's shapes, by the installer — and, in the schema os_owner owns, by os_owner. A function the installer makes is
- * born closed to PUBLIC on this bench (SPEC §3 fact 7), so each open one is opened by a grant: its ACL is stored.
+ * C1's shapes, by the installer — and, in the schema os_owner owns, by os_owner. A function the installer makes before
+ * the third file is born open to PUBLIC by its owner's built-in default; each open one is opened by a grant all the
+ * same, so its ACL is stored, and the form PUBLIC must not hold has PUBLIC's item taken away.
  */
 export const plantTheShapes = (): Promise<void> =>
   asTheInstaller(
     'create schema "Out Shapes"',
+    `create domain public.${THE_ARGUMENTS_TYPE} as integer`,
     `create procedure "Out Shapes"."odd proc"(inout "n x" integer, variadic rest text[]) ${procedureGiving('"n x"')}`,
     'grant execute on procedure "Out Shapes"."odd proc"(integer, text[]) to public',
     `create procedure "Out Shapes".only_out(out answer integer) ${procedureGiving("answer")}`,
     'grant execute on procedure "Out Shapes".only_out(out integer) to public',
-    `create function "Out Shapes"."two forms"(public.vector) returns integer ${DEFINER} as 'select 1'`,
-    'grant execute on function "Out Shapes"."two forms"(public.vector) to public',
+    `create function "Out Shapes"."two forms"(public.${THE_ARGUMENTS_TYPE}) returns integer ${DEFINER} as 'select 1'`,
+    `grant execute on function "Out Shapes"."two forms"(public.${THE_ARGUMENTS_TYPE}) to public`,
     `create function "Out Shapes"."two forms"(text) returns integer ${DEFINER} as 'select 2'`,
     'grant execute on function "Out Shapes"."two forms"(text) to authenticated',
+    'revoke execute on function "Out Shapes"."two forms"(text) from public',
     `create function "Out Shapes".lent(integer) returns integer ${DEFINER} as 'select $1'`,
     'grant execute on function "Out Shapes".lent(integer) to public',
     'grant execute on function "Out Shapes".lent(integer) to authenticated with grant option',
@@ -54,7 +60,7 @@ export const plantTheShapes = (): Promise<void> =>
     `create function os_chain.out_shape_runs_as_installer() returns integer ${DEFINER} as 'select 1'`,
     "grant execute on function os_chain.out_shape_runs_as_installer() to public",
     `create schema ${THE_SEARCH_PATH}`,
-    `create domain ${THE_SEARCH_PATH}.vector as integer`,
+    `create domain ${THE_SEARCH_PATH}.${THE_ARGUMENTS_TYPE} as integer`,
     // The installer's own setting, read by every session it opens from here on — the chain's among them.
     `alter role postgres set search_path = ${THE_SEARCH_PATH}`,
   );
@@ -74,24 +80,42 @@ const NOT_THE_FILES: Readonly<Record<string, RoutineSaid>> = {
 /** Each planted routine before the file. */
 export const PLANTED: Readonly<Record<string, RoutineSaid>> = {
   '"Out Shapes"."odd proc"(integer,pg_catalog.text[])': { what: "definer procedure of postgres", stored: true, items: OPENED_BY_THE_INSTALLER },
-  '"Out Shapes"."two forms"(public.vector)': { what: "definer function of postgres", stored: true, items: OPENED_BY_THE_INSTALLER },
+  [`"Out Shapes"."two forms"(public.${THE_ARGUMENTS_TYPE})`]: { what: "definer function of postgres", stored: true, items: OPENED_BY_THE_INSTALLER },
   '"Out Shapes".lent(integer)': { what: "definer function of postgres", stored: true, items: [`PUBLIC ${BY_THE_INSTALLER}`, "authenticated EXECUTE option t by postgres", `postgres ${BY_THE_INSTALLER}`] },
   '"Out Shapes".only_out()': { what: "definer procedure of postgres", stored: true, items: OPENED_BY_THE_INSTALLER },
   ...NOT_THE_FILES,
 };
 
-/** One of the 22 before the file, as the corrections' reading says it. */
-export const ONE_OF_THE_22_OPEN: RoutineSaid = { what: "definer function of postgres", stored: false, items: OPENED_BY_THE_INSTALLER };
+/**
+ * The platform's roles that hold EXECUTE through PUBLIC on a made instance — every role but the predefined pg_… ones and
+ * the chain's os_… ones, read from the platform's catalogue by the lead before the chain (2026-11-30) and written down
+ * here by hand — in the order of their bytes.
+ */
+const THE_PLATFORMS_ROLES = [
+  "anon",
+  "authenticated",
+  "authenticator",
+  "dashboard_user",
+  "pgbouncer",
+  "postgres",
+  "service_role",
+  "supabase_admin",
+  "supabase_auth_admin",
+  "supabase_etl_admin",
+  "supabase_functions_admin",
+  "supabase_privileged_role",
+  "supabase_read_only_user",
+  "supabase_realtime_admin",
+  "supabase_replication_admin",
+  "supabase_storage_admin",
+] as const;
 
-// The 16 roles of the old system and the quoted one, which held EXECUTE through PUBLIC as they did: 17 items, in the
+// The platform's sixteen roles and the quoted one, which held EXECUTE through PUBLIC as they did: 17 items, in the
 // order of their bytes — a capital before every small letter.
-const HANDED_BY_NAME = [`${A_QUOTED_ROLE} ${BY_THE_INSTALLER}`, ...THE_16.map((role) => `${role} ${BY_THE_INSTALLER}`)];
+const HANDED_BY_NAME = [`${A_QUOTED_ROLE} ${BY_THE_INSTALLER}`, ...THE_PLATFORMS_ROLES.map((role) => `${role} ${BY_THE_INSTALLER}`)];
 
 /** A routine the file closed: no item of PUBLIC, and EXECUTE alone, with no grant option, for each of the 17. */
 const closed = (what: string): RoutineSaid => ({ what, stored: true, items: HANDED_BY_NAME });
-
-/** One of the 22 after the file, on this instance: the quoted role among the roles it is handed to. */
-export const ONE_OF_THE_22_CLOSED = closed("definer function of postgres");
 
 /**
  * A function and a procedure of one name that stand together, both open: f(integer, integer) and a procedure
@@ -116,7 +140,7 @@ export const ONE_NAME_TWICE: Readonly<Record<string, RoutineSaid>> = {
 /** Each planted routine after the file: the six open definer routines outside closed, the rest as they stood. */
 export const PLANTED_AFTER_THE_FILE: Readonly<Record<string, RoutineSaid>> = {
   '"Out Shapes"."odd proc"(integer,pg_catalog.text[])': closed("definer procedure of postgres"),
-  '"Out Shapes"."two forms"(public.vector)': closed("definer function of postgres"),
+  [`"Out Shapes"."two forms"(public.${THE_ARGUMENTS_TYPE})`]: closed("definer function of postgres"),
   // The grant option authenticated held on it is its still: the file grants, it does not write the ACL again.
   '"Out Shapes".lent(integer)': {
     what: "definer function of postgres",
@@ -129,15 +153,14 @@ export const PLANTED_AFTER_THE_FILE: Readonly<Record<string, RoutineSaid>> = {
   ...NOT_THE_FILES,
 };
 
-/** Every routine of the database the file changes on this instance, in the order of their bytes: the six planted, then the 22. */
+/** Every routine of the database the file changes on this instance, in the order of their bytes: the six planted. */
 export const CHANGED_BY_THE_FILE = [
   '"Out Shapes"."odd proc"(integer,pg_catalog.text[])',
-  '"Out Shapes"."two forms"(public.vector)',
+  `"Out Shapes"."two forms"(public.${THE_ARGUMENTS_TYPE})`,
   '"Out Shapes".lent(integer)',
   '"Out Shapes".one_name(integer)',
   '"Out Shapes".one_name(integer,integer)',
   '"Out Shapes".only_out()',
-  ...THE_22,
 ] as const;
 
 /** A shape the file cannot close (SPEC §9.1 C2): planted alone, and removed whole before the next. */
@@ -172,8 +195,8 @@ export const NOT_THE_INSTALLERS: Unclosable = {
 
 /**
  * (b) PUBLIC's item on a function of the installer's, granted by a role that holds the grant option: the installer's
- * own item to PUBLIC is revoked — on this bench it was never born —, so the file's revoke finds nothing of its own to
- * take.
+ * own item to PUBLIC, which its owner's default gave it before the third file, is revoked, so the file's revoke finds
+ * nothing of its own to take.
  */
 export const OPENED_BY_ANOTHER_ROLE: Unclosable = {
   plant: async () => {

@@ -12,9 +12,9 @@ import { asTheSuperuser } from "../snapshot/fixtures/superuser.ts";
 import { inOrder } from "./fixtures/the-catalogue.ts";
 import { aMark, aWorkerOn, answerOfTheLibrary, eventually, jobsIn, statesOf, theEnginesClock, theOwnerPlaces, whileItRuns, type Job } from "./fixtures/the-clocks.ts";
 
-// Piece 10's SPEC §9.4 T1.9: the chain and the clock on an instance made as the company is — PUBLIC holds no EXECUTE
-// on the 21 advisory-lock functions nor on pg_notify() (BUILD.md §6, 7b's Done note). The bench's superuser takes it
-// away before the chain's first file; the path is then the one §9.6.1 names for the company: the chain is refused at
+// Piece 10's SPEC §9.4 T1.9: the chain and the clock on an instance made as a platform closed to PUBLIC — PUBLIC holds
+// no EXECUTE on the 21 advisory-lock functions nor on pg_notify(). The bench's superuser takes it away before the
+// chain's first file; the path is then the one §9.6.1 names for such a platform: the chain is refused at
 // its own lock, goes as far as 0006 once the installer may take that lock, and on once the owner may take the
 // library's; the engine's login is refused its start until it is given the same. Only the superuser can give these.
 // One module on an instance made for it, as ordered steps: once one has failed, the later ones fail at once. PUBLIC's
@@ -46,7 +46,7 @@ const THE_ADVISORY_LOCK_FUNCTIONS = [
   "pg_try_advisory_xact_lock_shared(integer,integer)",
 ];
 
-/** What the company's PUBLIC does not hold: the 21 and pg_notify(text, text). */
+/** What PUBLIC does not hold on a platform closed to it: the 21 and pg_notify(text, text). */
 const THE_22 = [...THE_ADVISORY_LOCK_FUNCTIONS, "pg_notify(text,text)"];
 
 /** The lock the chain takes as the installer (piece 3), and the one the library takes — at its install, at every start, in supervision. */
@@ -75,14 +75,14 @@ const theSuperuserGives = (fn: string, role: string): Promise<void> => asTheSupe
 
 const REFUSED_THE_LIBRARYS_LOCK = "42501 permission denied for function pg_advisory_xact_lock";
 
-const QUEUE = "p10.company";
+const QUEUE = "p10.closed";
 
 /** SPEC §5 T1.4: "within two minutes". */
 const WITHIN_MS = 120_000;
 
 const step = orderedSteps();
 
-describe("piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants", () => {
+describe("piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing — and with it, PUBLIC's rights as they were left.
     await command("down", DESTROY_MS).catch(() => undefined);
@@ -148,13 +148,13 @@ describe("piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 adviso
   step("T1.9 g. the superuser gives pg_advisory_xact_lock(bigint) to os_engine: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine's clock starts, and within two minutes its worker receives the mark's job and that job is completed; the library raised no error event", WITHIN_MS + LOOK_MS, async () => {
     await theSuperuserGives(THE_LIBRARYS_LOCK, "os_engine");
     expect(await whoMayCall(THE_LIBRARYS_LOCK)).toEqual(["public 0", "postgres 0", "os_owner 1", "os_engine 1"]);
-    const mark = aMark("as-on-the-company");
+    const mark = aMark("closed-to-public");
     const { clock, errors } = theEnginesClock();
     // Nothing is taken out after: the instance is destroyed by the next step.
     await theOwnerPlaces(QUEUE, mark);
     const finished = await whileItRuns(clock, async () => {
       const received = await aWorkerOn(clock, QUEUE);
-      const jobs = await eventually(() => jobsIn("os_clock"), (read: readonly Job[]) => statesOf(read, QUEUE, mark).includes("completed"), WITHIN_MS);
+      const jobs = await eventually(() => jobsIn(),(read: readonly Job[]) => statesOf(read, QUEUE, mark).includes("completed"), WITHIN_MS);
       expect(received).toContain(mark);
       return jobs;
     });

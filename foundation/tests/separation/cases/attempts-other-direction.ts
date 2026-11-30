@@ -10,10 +10,10 @@ import { BOTH_ROWS, ON_THE_NEW_SIDE, READ_BOTH_ROWS, makeTheNewSidesFixture, rem
 import { ALLOWED, FORMS, answersTo, becoming, isRefusedAtTheObject, refusedAtTheSchema, refusedToBecome, rolledBack, whoIs } from "../fixtures/attempts-forms.ts";
 import { type Outside, asOutside, nameOf, readsThroughTheSuperuser, roleOf, withTheLocalPassword } from "../fixtures/attempts-outside.ts";
 
-// Piece 7's SPEC §6.C.7 and §6.C.8: the other direction. Every identity of the old runtime and of the platform that
-// comes in over TCP is refused everything on the new side — its fixture, the ledger, the broadcast's view and door
-// (piece 9's SPEC §9), a table of its own there, and each of the five roles; the three that read it whole are each
-// shown reading it, and what they still may not do.
+// Piece 7's SPEC §6.C.7 and §6.C.8: the other direction. Every identity of the platform, its API roles among them,
+// that comes in over TCP is refused everything on the new side — its fixture, the ledger, the broadcast's view and
+// door (piece 9's SPEC §9), a table of its own there, and each of the five roles; the three that read it whole are
+// each shown reading it, and what they still may not do.
 
 /** §6.C.7: refused everything. */
 const REFUSED_EVERYTHING: readonly Outside[] = [

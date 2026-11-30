@@ -14,13 +14,10 @@ import {
 } from "@dxb-foundation/bench";
 import { refusalOf } from "./fixtures/refusal-of.ts";
 
-// The company's and the old bench's clusters, as measured on 2026-11-23 (SPEC §2).
-// Only ever answered by a stub here — no test connects to either.
-const COMPANY: Identity = { sysid: "7674907968528752679", dboid: "5", dbname: "postgres" };
-const OLD_BENCH: Identity = { sysid: "7690665340837392423", dboid: "5", dbname: "postgres" };
-
 // An invented instance of the bench, and the record the list would hold for it.
 const MADE: Identity = { sysid: "7700000000000000001", dboid: "5", dbname: "postgres" };
+// An invented cluster the list never holds.
+const STRANGER: Identity = { sysid: "7700000000000000009", dboid: "5", dbname: "postgres" };
 const recordOf = (identity: Identity): InstanceRecord => ({
   ...identity,
   project: "DxB_Foundation",
@@ -108,23 +105,14 @@ describe("assertFoundationTarget — the identity is read on the connection that
     expect(refused.texts.filter((text) => !onlyReadsTheIdentity(text))).toEqual([]);
   });
 
-  it.each([
-    ["company", COMPANY],
-    ["old-bench", OLD_BENCH],
-  ] as const)("refuses the %s by name, even when the list file holds its identity", async (reason, identity) => {
-    const { conn } = stubConnection(identity);
-    const refusal = await refusalOf(assertFoundationTarget(conn, { statePath: listOf(MADE, identity) }));
-    expect(refusal.reason).toBe(reason);
-  });
-
   it("refuses an identity the list does not hold: not-listed", async () => {
-    const { conn } = stubConnection({ sysid: "7700000000000000009", dboid: "5", dbname: "postgres" });
+    const { conn } = stubConnection(STRANGER);
     const refusal = await refusalOf(assertFoundationTarget(conn, { statePath: listOf(MADE) }));
     expect(refusal.reason).toBe("not-listed");
   });
 
   it("without a statePath it decides against the machine's own list, which holds no invented identity", async () => {
-    const { conn } = stubConnection({ sysid: "7700000000000000009", dboid: "5", dbname: "postgres" });
+    const { conn } = stubConnection(STRANGER);
     const refusal = await refusalOf(assertFoundationTarget(conn));
     expect(refusal.reason).toBe("not-listed");
   });
@@ -159,8 +147,6 @@ describe("guarded — the work runs after the guard, on the guarded connection",
   });
 
   it.each<[RefusalReason, Queryable, () => string]>([
-    ["company", stubConnection(COMPANY).conn, () => listOf(MADE, COMPANY)],
-    ["old-bench", stubConnection(OLD_BENCH).conn, () => listOf(MADE, OLD_BENCH)],
     ["not-listed", stubConnection(MADE).conn, () => listOf()],
     ["unreadable", { query: async () => Promise.reject(new Error("connection lost")) }, () => listOf(MADE)],
   ])("refuses with %s and never calls the work", async (reason, conn, statePath) => {
@@ -171,8 +157,8 @@ describe("guarded — the work runs after the guard, on the guarded connection",
   });
 
   it("sends a refused connection no text of the work", async () => {
-    const { conn, texts } = stubConnection(COMPANY);
-    await refusalOf(guarded(conn, async (given) => given.query(WORK_TEXT), { statePath: listOf(COMPANY) }));
+    const { conn, texts } = stubConnection(STRANGER);
+    await refusalOf(guarded(conn, async (given) => given.query(WORK_TEXT), { statePath: listOf(MADE) }));
     expect(texts).not.toContain(WORK_TEXT);
     expect(texts.filter((text) => !onlyReadsTheIdentity(text))).toEqual([]);
   });

@@ -30,7 +30,7 @@ describe("verify — the install is the whole workspace (SPEC §10 item 1)", { t
   it("a locked test that needs the dependency of a package outside the foundation's scope → LOCK_GREEN", async () => {
     const repo = copyOf(await fixture.ready());
     stage(repo, OUTSIDE_TEST_FILE, OUTSIDE_TEST);
-    await lockAgainAndCommit(repo, "a locked test of the old chain, and the lock made again");
+    await lockAgainAndCommit(repo, "a locked test of the package outside the scope, and the lock made again");
 
     const answer = await command(repo, ["verify", PIECE]);
     expectGreen(answer, git(repo, "write-tree"));

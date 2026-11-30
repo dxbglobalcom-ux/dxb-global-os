@@ -138,8 +138,6 @@ describe("answerOf — the line and the exit code of a call that did not end wel
   });
 
   it.each<[RefusalReason, Queryable]>([
-    ["company", answering("7674907968528752679")],
-    ["old-bench", answering("7690665340837392423")],
     ["not-listed", answering("7700000000000000009")],
     ["unreadable", { query: async () => Promise.reject(new Error("connection lost")) }],
   ])("answers TARGET_REFUSED reason=%s and 4 for the guard's refusal", async (reason, conn) => {

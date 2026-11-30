@@ -82,11 +82,11 @@ export function withoutAPrivilege(step: Step): void {
     expect(await asTheEngine((engine) => valueOf(engine, HOLDS_THE_SIGNING_SETTING))).toBe(true);
   });
 
-  step("C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on dxb_ops_live to anon listening — each from the sender's own backend", LOOK_MS + 2 * DELIVERY_MS, async () => {
+  step("C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on sep_heard_outside to anon listening — each from the sender's own backend", LOOK_MS + 2 * DELIVERY_MS, async () => {
     await asTheEngine((engine) =>
       asOutside(ANON, async (anon) => {
         expect(await deliveredFrom(anon, engine, "os_wake")).toBe("the sender's backend");
-        expect(await deliveredFrom(engine, anon, "dxb_ops_live")).toBe("the sender's backend");
+        expect(await deliveredFrom(engine, anon, "sep_heard_outside")).toBe("the sender's backend");
       }),
     );
   });

@@ -22,7 +22,6 @@
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
     "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
@@ -37,70 +36,69 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
-    "foundation/tests/outside/expected/fixture.outside.txt": "24ee64c50636d593a8af57102f1e142cb4b63266",
-    "foundation/tests/outside/expected/further.outside.txt": "b9e896810e481f774b9a428b321b58e2ca1cdbda",
-    "foundation/tests/outside/expected/real.outside.txt": "bb8d3212802ec5a0f816225f73b43181802597d9",
-    "foundation/tests/outside/fixtures/the-old-definer-functions.ts": "1929e9084ea06a8df7c6ef5b1bcb7dcf7385dbcd",
+    "foundation/tests/outside/expected/fixture.outside.txt": "aad6a2e5ed41de2d6f6620f527048ef4d71c00a8",
+    "foundation/tests/outside/expected/further.outside.txt": "406cf590e4105bfb6f601c1fd36dc95f6b27ccf0",
+    "foundation/tests/outside/expected/real.outside.txt": "286d2b659df1522db352b2463bfe3eff5ec7bd2f",
     "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
     "foundation/tests/outside/fixtures/the-outside.ts": "0b08032e47958b5b45147dda4dd1663d666fb351",
-    "foundation/tests/outside/fixtures/the-shapes.ts": "891b22a211ed923a265ebf7344f2c97f8ac08136",
+    "foundation/tests/outside/fixtures/the-routines.ts": "25981b08b76bbfda010e6d1a1bfcfda6e66d9ef4",
+    "foundation/tests/outside/fixtures/the-shapes.ts": "5cacedc0f6fc1b53431f49cd0825813ca4489d36",
     "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
     "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
-    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
     "foundation/tests/separation/cases/attempts-classes.ts": "f72b2af2b2774f4e0af1b0c0206645f27ccd1bd6",
-    "foundation/tests/separation/cases/attempts-corrections.ts": "8339d65240cbbcac1007d6e6ec52e64671c66858",
-    "foundation/tests/separation/cases/attempts-definer-functions.ts": "0e7695ededeea81db050d4ff93f61b59bfb46d8b",
+    "foundation/tests/separation/cases/attempts-corrections.ts": "dac7def1bc231c9ebb740886753af8f25c072be4",
+    "foundation/tests/separation/cases/attempts-definer-functions.ts": "26dea887ef43a731151f5533f799b49959ef6d26",
     "foundation/tests/separation/cases/attempts-form-controls.ts": "739e7a0b041a0d8c0d8417d1aead81e45d2f0ea3",
-    "foundation/tests/separation/cases/attempts-other-direction.ts": "c39dd72fa07c4ab3ce3e676a78b26c47f86631b1",
+    "foundation/tests/separation/cases/attempts-other-direction.ts": "56fddbb8bd011fbe88a5915e05dadeccbcb12467",
     "foundation/tests/separation/cases/attempts-set-role.ts": "64fb1c7a4a15be95223d27fee110ef61de1e4cc6",
-    "foundation/tests/separation/cases/attempts-sweep.ts": "3e923a652c71a8685e6dcfb93ef9f75a20cccebc",
-    "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "c5d96932652f1324acd0783e0934c77d421c4a8c",
-    "foundation/tests/separation/cases/old-system-nobody-loses.ts": "1329874a691050b1f42652939926540ddbca327c",
-    "foundation/tests/separation/cases/old-system-still-works.ts": "492d5091d75c9e059b67b8fb643b304a37e0f7ec",
-    "foundation/tests/separation/cases/old-system-the-owners-reach.ts": "80e7ec09f7893b81130c9a092c1e7182b273ead2",
-    "foundation/tests/separation/cases/text-born-closed.ts": "e1cc19b4c98168196473892e64207707dff8f35a",
-    "foundation/tests/separation/cases/text-check-pure.ts": "fb420b0ca7254d989428151c3c8cab7616afca05",
-    "foundation/tests/separation/cases/text-clean.ts": "b6215513830222a87c94be7f0a109f352425d590",
-    "foundation/tests/separation/cases/text-corrections-kinds.ts": "a82b8ae62b3157731e7595c675ab9b92d483836f",
-    "foundation/tests/separation/cases/text-corrections-lines.ts": "94643523be8e93e6bb103a5533f1b3974544e639",
-    "foundation/tests/separation/cases/text-definer.ts": "5f5fa7bd1154f12515a3de1b8d1ab2fe477c161d",
-    "foundation/tests/separation/cases/text-real-public-outside.ts": "6c472c436cc363cd591cae8d0e4962abce400cce",
-    "foundation/tests/separation/cases/text-real.ts": "2153a9c8cca87e914591fef6c7ca0b9747d61d8c",
-    "foundation/tests/separation/cases/text-red-then-equal.ts": "44c722a8badcaa96b37356cdf2236c290af964e6",
+    "foundation/tests/separation/cases/attempts-sweep.ts": "fbd932d7be32fc020418cc6d66e59795f10b40ea",
+    "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "dcdc60dbc355886f018db6b1ca0ff753ef7b154c",
+    "foundation/tests/separation/cases/text-born-closed.ts": "786bd1ed90fb8d4bca293e65a32c83271dafc245",
+    "foundation/tests/separation/cases/text-check-pure.ts": "0c651ca0f8f56df5779e280972e7620469d2e712",
+    "foundation/tests/separation/cases/text-clean.ts": "a495af1bf9ad35623db2157bc98d6c17cb813640",
+    "foundation/tests/separation/cases/text-corrections-kinds.ts": "0a881378282e193afc8c481e4103b4dc4f91b336",
+    "foundation/tests/separation/cases/text-corrections-lines.ts": "0997f26d15b8aff6cfe77a075a3cf07d5f8155d6",
+    "foundation/tests/separation/cases/text-definer.ts": "9b9a2d6d23d6591319079c6c9f121634f8a88895",
+    "foundation/tests/separation/cases/text-real-public-outside.ts": "6317cacb2f1edf2b4330bd8d171fca0719ac91b7",
+    "foundation/tests/separation/cases/text-real.ts": "6cb0a87e2a954bc7ea41af905c044526b5bd333d",
+    "foundation/tests/separation/cases/text-red-then-equal.ts": "e3f8240230a72e5471a42e76f0e5219bbd6f24ae",
     "foundation/tests/separation/cases/text-refusals.ts": "cb1bef7bdbb00aedfc26b8a7f7eb191bcbc179c5",
-    "foundation/tests/separation/expected/real.separation.txt": "f03790304d50cfe1aedf73a135cfa19c098299c9",
+    "foundation/tests/separation/cases/the-owners-reach.ts": "80e7ec09f7893b81130c9a092c1e7182b273ead2",
+    "foundation/tests/separation/cases/the-third-file.ts": "0a7ef195ac75e65570ea38b752dd9723c800c0a3",
+    "foundation/tests/separation/expected/real.separation.txt": "9fc631ef6bd10cb9e0d6626e74d60f45400a3435",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
-    "foundation/tests/separation/fixtures/attempts-cells.ts": "bdd72a2f7ef204490f7d082c01e42152f5176cf6",
-    "foundation/tests/separation/fixtures/attempts-classes.ts": "34471106405b1594aad7e567daa2d3473439262c",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
     "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
     "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
     "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
-    "foundation/tests/separation/fixtures/attempts-outside.ts": "b95c220d451c2258fea89eb975ff5bbce7f191e9",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
     "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
-    "foundation/tests/separation/fixtures/old-system-chain.ts": "6541483c4ca891de3fa9ec8c4460b7e858ab731a",
     "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
-    "foundation/tests/separation/fixtures/text-measured.ts": "a85bb904234175532ccb15681727c0cbb21269db",
-    "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts": "c929df0c97541fe0e9130ddbe971e9f1b9c83a17",
-    "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts": "7654f250795250703252949a353992ca7fe45518",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts": "84d924d9c8f504c2568b77658a84ad121bfa07db",
     "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "68ebb04ad73958c9b3ffb0fd925b88bfaf708785",
+    "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts": "ea4a7d41e2e11578f1bb3fd55240d2549c0bd832",
     "foundation/tests/separation/without-the-bench.test.ts": "951b57a8a357796dd38bcb8cae700d422fc2fc1f",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "dadf51173606077e42028794aa5c94be2678a781",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "5e4e5f1badea1718447ee5e87c07df54d5ee12e1",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "84cccf8412c333a65f0d87c32c9beb8e7f10aecb",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "e29568f7fee58521448946c908277879695e5030",
     "foundation/tests/snapshot/fixtures/changes.ts": "7b2679c139f069ec06acc390a3851a16ea1bdf75",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "cdebfc69368b9a0308048e9e3cad72dec09d9b35",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "f02192886c3b88757d6141d1efbaf8906a0cc5c0",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/expected/a.rows.txt": "fee98cadcfd2eafbd65b4a15c17bca6663ac932d",
     "foundation/tests/upgrade/expected/b.rows.txt": "02e7af68e977e2bedad86bc20ebbcb840a712f59",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "12b8342a39a156da3b6abb72c2b191610dc78517",
-    "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "782d039249a53ffdb98d929f411b51d7ce19f526",
-    "foundation/tests/upgrade/fixtures/a-repository.ts": "2aa99d4bbecafc5e75935eba8bd06e38de805088",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "9ec764d79e2347f3050aa81be86fa408b5617fe9",
+    "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
+    "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
     "foundation/tests/upgrade/fixtures/the-roots.ts": "559e7691020df3f4432fdcab19da1da33bc72b12",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
@@ -108,10 +106,10 @@
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
     "foundation/tests/upgrade/real/from.txt": "f8185a152a735bd4c70175ba262075176531e589",
     "foundation/tests/upgrade/real/rows.sql": "1e0979381060632597e10526f66f5f58f08a27c9",
-    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
-    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
+    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
   },
   "scripts": {
     "foundation:chain": "node foundation/chain/src/cli.ts",
@@ -143,23 +141,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.2 after the chain's third file, each login: none of the 22 definer functions it closed to PUBLIC is left untried — the sweep called each, and each was refused at the function (42501)",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
-      ],
-      "name": "C.2 the sweep, each login: every relation, sequence and function outside, each operation — no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
-      ],
-      "name": "C.3 PLAN.md's sentence: no table, view or sequence of an old schema answers a login anything but 42501, for any operation — but a write to a view that takes none from anyone (55000) — and the login holds no privilege on any of them",
+      "name": "C.2 the sweep, each login: every relation, sequence and function outside — public.sep_swept and a function beside it planted in public by the installer among them — each operation: no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it; the plant dropped",
       "count": 1
     },
     {
@@ -175,7 +157,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.5 the definer functions, each login: no definer routine outside is open to it or to PUBLIC — the 22 stand, closed to PUBLIC, the installer's by name; on its own connection, after a call of the fixture's function is allowed, fn_org_actor() and fn_setting_numeric('no.such.key', 7) are each refused with 42501, in a read-only transaction",
+      "name": "C.5 the definer functions, each login: no definer routine outside is open to it or to PUBLIC; public.sep_definer(), a definer function the installer makes in public after the chain, is born closed — its ACL the installer's item alone — and, on the login's own connection, after a call of the fixture's function is allowed, its call is refused with 42501, in a read-only transaction; dropped",
       "count": 1
     },
     {
@@ -183,7 +165,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.5 the path, refused: os_engine, refused a direct INSERT into public.approvals (42501), makes a temporary table of its own and binds public.fn_chat_touch_session() to it as a BEFORE UPDATE trigger — both allowed — and is refused the same trigger with public.fn_task_awaiting_approval_bridge(): 42501 permission denied for function; it inserts one row and updates it all the same, and the installer sees no row with the objective the test wrote in public.approvals and none in realtime.messages",
+      "name": "C.5 the path, refused: public.sep_a1_writes(), a definer trigger function the installer makes in public after the chain, is born closed; os_engine, refused a direct INSERT into public.sep_a1_written (42501), makes a temporary table of its own and binds public.sep_a1_touches() to it as a BEFORE UPDATE trigger — both allowed — and is refused the same trigger with public.sep_a1_writes(): 42501 permission denied for function; it inserts one row and updates it all the same, and the installer sees no row written. The control: EXECUTE granted to PUBLIC, the same binding on the same connection is allowed and the update runs the function as its owner — one row, ran as postgres; all of it dropped",
       "count": 1
     },
     {
@@ -231,7 +213,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on dxb_ops_live to anon listening — each from the sender's own backend",
+      "name": "C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on sep_heard_outside to anon listening — each from the sender's own backend",
       "count": 1
     },
     {
@@ -279,7 +261,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "a first is red: EXECUTE on public.resolve_setting(text, uuid) granted to PUBLIC by the installer — one definer function is open to os_engine and to PUBLIC, and it is named; taken back: none, its ACL as it was",
+      "name": "a first is red: public.sep_definer() planted again and EXECUTE on it granted to PUBLIC by the installer — one definer function is open to os_engine and to PUBLIC, it is named, and os_engine's call of it is allowed; dropped: none",
       "count": 1
     },
     {
@@ -343,7 +325,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "the cluster's other databases, each login: in _supabase it may use the schema public alone — not _analytics, not _supavisor — may create in none, and holds no privilege on any relation or function; template1 gives no more; template0 takes no connection (55000) — and the same question in the bench's own database names what PUBLIC holds there, no definer function of the old application among it",
+      "name": "the cluster's other databases, each login: in _supabase it may use the schema public alone — not _analytics, not _supavisor — may create in none, and holds no privilege on any relation or function; template1 gives no more; template0 takes no connection (55000) — and the same question in the bench's own database names what PUBLIC holds there",
       "count": 1
     },
     {
@@ -383,7 +365,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "the sweep can go red: SELECT on public.agents granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.3 and C.4 each name it; taken back: all three clean, the table's ACL as it was",
+      "name": "the sweep can go red: public.sep_swept planted again, and SELECT on it granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.4 names it; taken back: both clean; the plant dropped",
       "count": 1
     },
     {
@@ -392,78 +374,6 @@
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
       "name": "what the module made, it removed: no schema, role, relation or function of its own stands, and no login of the new side carries a setting",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "T2.5 the comparison can go red: EXECUTE on public.resolve_setting(text, uuid) granted to anon by the installer — a function the old chain restricts, a cell false before the file and after it — and the comparison names that one cell as gained, and as lost when it is read the other way; taken back: the 22's losses alone again, the function's ACL as it was",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "T2.5 the real chain on top (chain up, no --root) → CHAIN_GREEN; nobody loses, nobody gains: no cell of a role of the old system changed, every one of them still holds the 22 — and the cells that changed are the 22, lost by PUBLIC, by the chain's five and by each predefined role, and no other; PUBLIC and the chain's five hold no definer routine outside",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "T2.6 after the chain's third file, as before it: fn_org_actor() and fn_setting_numeric('no.such.key', 42) answer anon (no actor, 42), authenticated (no actor, 42) and service_role (system, 42), each through authenticator",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "T2.6 as service_role, through authenticator: an INSERT into public.hook_violations — its id the test's own, seen unused first and given over the identity — leaves its row, its alert — high, from the hook — and the alert's broadcast on dxb:alerts, by two definer trigger functions the chain closed to PUBLIC; the installer removes the three and sees them gone; the identity's sequence stands where it stood, last_value and is_called",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "before the chain's third file: fn_org_actor() and fn_setting_numeric('no.such.key', 42) answer anon (no actor, 42), authenticated (no actor, 42) and service_role (system, 42), each through authenticator",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "down → INSTANCE_DOWN",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "fresh makes an instance: INSTANCE_UP, listed",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "the chain's first two files alone (chain up --root <the first two>) → CHAIN_GREEN applied=2 standing=2; the matrix before the third: every role of the cluster and PUBLIC against the 96 definer routines outside the new side — PUBLIC holds the 22 and no other, every role of the old system holds them all, and the shape is mixed: public.resolve_setting(text, uuid) is the installer's and not anon's",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-old-system-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7b — the old system on a fresh instance, in order: its definer functions closed to PUBLIC, nobody losing a call and nobody gaining one"
-      ],
-      "name": "the fifth file's one reach outside: of the chain's five, os_owner alone holds a privilege outside the new side beside what PUBLIC holds — INSERT on realtime.messages, its one ACL item outside, granted by supabase_realtime_admin without grant option — and is named by exactly two policies there, os_broadcast_send (permissive) and os_broadcast_send_only (restrictive), both INSERT; the four logins hold nothing of their own outside and no policy outside names them",
       "count": 1
     },
     {
@@ -551,7 +461,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "B.2 a table made in os by the owner adds no line; a trigger on it that executes public.fn_chat_touch_session() → its depends line; dropped → equal",
+      "name": "B.2 a schema planted outside by the installer adds no line; grant usage on it to public → that grant's line, to PUBLIC outside; dropped → equal",
       "count": 1
     },
     {
@@ -591,6 +501,30 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
+      "name": "B.2 a table planted in public by the installer adds no line; a view made in os by the owner over a column of it, with no grant → its depends line, the new side built on what stands outside; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a table planted in public by the installer adds no line; grant select on it to os_engine → that grant's line, to a chain role outside; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
+      "name": "B.2 a table planted in public by the installer adds no line; grant select on one column of it to os_reader → its grant column line, to a chain role outside; dropped → equal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
+      ],
       "name": "B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal",
       "count": 1
     },
@@ -599,7 +533,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "B.2 a trusted language made by the superuser and granted to os_reader → that grant's line, a chain role's item on a language, and PUBLIC's item on it; dropped → equal",
+      "name": "B.2 a trigger function planted in public by the installer and granted to PUBLIC → its grant line alone; a table made in os by the owner adds no line; a trigger on it that executes public.sep_text_touch() → its depends line; dropped → equal",
       "count": 1
     },
     {
@@ -607,7 +541,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "B.2 a view made in os by the owner over a column of public.agents, with no grant → its depends line, the new side built on the old; dropped → equal",
+      "name": "B.2 a trusted language made by the superuser and granted to os_reader → that grant's line, a chain role's item on a language, and PUBLIC's item on it; dropped → equal",
       "count": 1
     },
     {
@@ -695,14 +629,6 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "B.2 grant select on a table of public to os_engine → that grant's line, to a chain role outside; revoked → equal",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
-      ],
       "name": "B.2 grant select on one column of os_chain.ledger to anon (the installer owns the ledger) → its grant column line, on the new side to a role outside; revoked → equal",
       "count": 1
     },
@@ -711,23 +637,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "B.2 grant select on one column of public.agents to os_reader → its grant column line, to a chain role outside; revoked → equal",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
-      ],
       "name": "B.2 grant usage on schema os to anon (the owner) → that grant's line, on the new side to a role outside; revoked → equal",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
-      ],
-      "name": "B.2 grant usage on schema pgboss to public → that grant's line, to PUBLIC outside; revoked → equal",
       "count": 1
     },
     {
@@ -751,7 +661,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 98 SECURITY DEFINER routines of the database — the real chain's two doors among them (pieces 8 and 9) — none is named by one of the real text's 230 grant function lines — each of which names a routine this reading spells the same way",
+      "name": "C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 8 SECURITY DEFINER routines of the database — the real chain's two doors among them (pieces 8 and 9), the platform's six beside them — none is named by one of the real text's 84 grant function lines — each of which names a routine this reading spells the same way",
       "count": 1
     },
     {
@@ -775,7 +685,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "C3 alter function public.fn_risk_rank(text) security definer — an invoker function of the old application that PUBLIC may execute by its owner's default → SEPARATION_RED by exactly its definer line; security invoker again → equal",
+      "name": "C3 an invoker function planted in public by the installer and granted to PUBLIC → its grant line alone; alter function public.sep_text_ranked(text) security definer → SEPARATION_RED by exactly its definer line beside it; dropped → equal",
       "count": 1
     },
     {
@@ -791,7 +701,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "T2.8 a table made in os by the owner adds no line; a foreign key from it to public.agents, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal",
+      "name": "T2.8 a table planted in public by the installer and a table made in os by the owner add no line; a foreign key from the second to the first, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal",
       "count": 1
     },
     {
@@ -824,6 +734,62 @@
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
       "name": "instance logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside"
+      ],
+      "name": "T2.5 the third file on the platform's stack (chain up --root <the first three>) → CHAIN_GREEN applied=1 standing=3; it changes no routine's ACL outside the new side: every routine read before it stands, with the ACL it had, and none came",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside"
+      ],
+      "name": "the chain's first two files alone (chain up --root <the first two>) → CHAIN_GREEN applied=2 standing=2; every routine outside the new side read with its ACL — the platform's, none of them in public",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside"
+      ],
+      "name": "the comparison can go red: public.sep_born_open(), a definer function the installer makes before the third file, is born open to PUBLIC — no stored ACL; the third file's text, run by the installer in a transaction rolled back, closes it to PUBLIC, and the comparison names that routine and no other; rolled back: every routine outside as it was read, the function gone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside"
+      ],
+      "name": "the fifth file's one reach outside: of the chain's five, os_owner alone holds a privilege outside the new side beside what PUBLIC holds — INSERT on realtime.messages, its one ACL item outside, granted by supabase_realtime_admin without grant option — and is named by exactly two policies there, os_broadcast_send (permissive) and os_broadcast_send_only (restrictive), both INSERT; the four logins hold nothing of their own outside and no policy outside names them",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside"
+      ],
+      "name": "the real chain on top (chain up, no --root) → CHAIN_GREEN, everything it applied standing",
       "count": 1
     },
     {
@@ -1415,7 +1381,7 @@
       "suite": [
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
-      "name": "the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and is the 380 lines it is since the chain's fifth file (piece 9)",
+      "name": "the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and holds 234 lines on the platform's bare stack",
       "count": 1
     },
     {
@@ -1477,15 +1443,15 @@
     {
       "file": "foundation/tests/separation/without-the-bench.test.ts",
       "suite": [
-        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)"
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement of the bench (§3 fact 4)"
       ],
-      "name": "263 of them, none with a grant option — and PUBLIC holds nothing on the new side",
+      "name": "117 of them, none with a grant option — and PUBLIC holds nothing on the new side",
       "count": 1
     },
     {
       "file": "foundation/tests/separation/without-the-bench.test.ts",
       "suite": [
-        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)"
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement of the bench (§3 fact 4)"
       ],
       "name": "CONNECT on four databases and TEMPORARY on two; USAGE on four languages; USAGE on the schemas public and net, and on no other",
       "count": 1
@@ -1493,7 +1459,7 @@
     {
       "file": "foundation/tests/separation/without-the-bench.test.ts",
       "suite": [
-        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)"
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement of the bench (§3 fact 4)"
       ],
       "name": "counted by kind and schema as the measurement counted them",
       "count": 1
@@ -1501,7 +1467,7 @@
     {
       "file": "foundation/tests/separation/without-the-bench.test.ts",
       "suite": [
-        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)"
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement of the bench (§3 fact 4)"
       ],
       "name": "in net: every privilege on http_request_queue and _http_response, three on the queue's sequence, EXECUTE on ten functions — http_delete and worker_restart among them, http_get and http_post not",
       "count": 1
@@ -1509,17 +1475,17 @@
     {
       "file": "foundation/tests/separation/without-the-bench.test.ts",
       "suite": [
-        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)"
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement of the bench (§3 fact 4)"
       ],
-      "name": "in public: EXECUTE on the 23 invoker functions of the old application, named — the installer's — and on 118 more, the platform superuser's; on no definer function: none of the 22 the chain closed is named by any line",
+      "name": "in public: the schema's USAGE and nothing in it — the schema holds no relation and no routine — and no line of any kind names an object of public",
       "count": 1
     },
     {
       "file": "foundation/tests/separation/without-the-bench.test.ts",
       "suite": [
-        "B.3 the real text's grant … to PUBLIC lines outside are the measurement taken before any code existed (§3 fact 4), less the 22 the chain closed (piece 7b)"
+        "B.3 the real text's grant … to PUBLIC lines outside are the measurement of the bench (§3 fact 4)"
       ],
-      "name": "unusable for want of the schema's USAGE, and lines all the same: functions of auth, extensions, graphql_public, pgboss and realtime, and SELECT on two views of extensions",
+      "name": "unusable for want of the schema's USAGE, and lines all the same: functions of auth, extensions, graphql_public and realtime, and SELECT on two views of extensions",
       "count": 1
     },
     {

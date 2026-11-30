@@ -1,8 +1,8 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
-// The foundation's own test run. Its root is this directory, so nothing of the
-// old system's battery — its root config, its set-up, its environment — is loaded.
+// The foundation's own test run. Its root is this directory, so no config, set-up
+// or environment of a directory above it is loaded.
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
   // Given inline, so the runner searches no directory — this one or any above it — for a PostCSS

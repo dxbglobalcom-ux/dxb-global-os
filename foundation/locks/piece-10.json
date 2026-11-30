@@ -22,7 +22,6 @@
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
     "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/bench/fixtures/decide-in-package.ts": "ca811d889058e155b96d34449232d1f5fbd4f1cf",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/real-bench.ts": "aff35ec4048c7047ab0ebdc960d8499ae21be921",
@@ -37,46 +36,45 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
-    "foundation/tests/clock/as-on-the-company.test.ts": "28d0ff0d995bde016679d851c4755bfd551aad68",
-    "foundation/tests/clock/cases/a-routine-fires-and-finishes.ts": "89352c8d0c9138683b1fd35acd8b7ae7e95bc1fb",
+    "foundation/tests/clock/cases/a-routine-fires-and-finishes.ts": "6dacc0b18e3c2023a9a454f84b941d29eed05d89",
     "foundation/tests/clock/cases/another-version-is-refused.ts": "1a8df3072655361dc6cab4e5167d11ffda5b9fd7",
     "foundation/tests/clock/cases/how-it-is-opened.ts": "e19ac1ae6aa0bb6011075adc74c27cd7c32ee2d1",
     "foundation/tests/clock/cases/the-file-is-the-librarys.ts": "c03f7424be724b8f0edb7a16e50aa498cc94abd4",
     "foundation/tests/clock/cases/the-logins-rights.ts": "c29005649cdad386e0ef5fbf5448feb382ee6edb",
-    "foundation/tests/clock/cases/two-clocks-one-database.ts": "7c596ae5af7e6755e66cba5bbf2bd5a826298432",
-    "foundation/tests/clock/cases/what-the-login-is-refused.ts": "180043648e1cbfb3b081fd1a009b42cfe16adcde",
+    "foundation/tests/clock/cases/what-the-login-is-refused.ts": "b748ea816eae03de4653ae39c5bfaa5ef4f469a3",
     "foundation/tests/clock/cases/whose-it-is.ts": "c081478cace946295177ea09ef35b66c053cb00c",
     "foundation/tests/clock/fixtures/the-catalogue.ts": "1fabd723fdedd808a04cdeb8dfc812af79ca0eb9",
-    "foundation/tests/clock/fixtures/the-clocks.ts": "5b58dd00ff5fb0aa8a999986094bf68baa60477b",
-    "foundation/tests/clock/on-a-fresh-instance.test.ts": "0e4af78e5df472c432e91966b855356883395c00",
+    "foundation/tests/clock/fixtures/the-clocks.ts": "5589def659a82dd3cf15cb3b4d1c86ec1930ac90",
+    "foundation/tests/clock/on-a-fresh-instance.test.ts": "b222fdfdffddfe1c216a9587e2434da916261476",
+    "foundation/tests/clock/on-a-platform-closed-to-public.test.ts": "5941843023df4c7a76cb427310da139d5999e199",
     "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
     "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
-    "foundation/tests/roles/fixtures/the-run.ts": "795ac994046e8c3d35605aba550095f40087bdff",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
-    "foundation/tests/separation/fixtures/attempts-cells.ts": "bdd72a2f7ef204490f7d082c01e42152f5176cf6",
-    "foundation/tests/separation/fixtures/attempts-classes.ts": "34471106405b1594aad7e567daa2d3473439262c",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
     "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
     "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
     "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
-    "foundation/tests/separation/fixtures/attempts-outside.ts": "b95c220d451c2258fea89eb975ff5bbce7f191e9",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
     "foundation/tests/separation/fixtures/attempts-sweep.ts": "f44bf44c3c37d7c3eff6dc560baecf480175d48e",
-    "foundation/tests/separation/fixtures/old-system-chain.ts": "6541483c4ca891de3fa9ec8c4460b7e858ab731a",
     "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
-    "foundation/tests/separation/fixtures/text-measured.ts": "a85bb904234175532ccb15681727c0cbb21269db",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
     "foundation/tests/snapshot/fixtures/changes.ts": "7b2679c139f069ec06acc390a3851a16ea1bdf75",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "cdebfc69368b9a0308048e9e3cad72dec09d9b35",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "f02192886c3b88757d6141d1efbaf8906a0cc5c0",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
-    "foundation/tests/vitest.config.ts": "c95853266badd11995fc806996a5df94ee4f1198",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "74ebf109b3d603918f2024c3b98d799f023fe25f",
-    "pnpm-workspace.yaml": "edcaf78a424a38a729a461300023ad90bf6bf945"
+    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
+    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
   },
   "scripts": {
     "foundation:chain": "node foundation/chain/src/cli.ts",
@@ -87,78 +85,6 @@
     "foundation:verify": "node foundation/lock/src/cli.ts verify"
   },
   "cases": [
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "T1.9 a. before the chain, the superuser takes PUBLIC's EXECUTE away from the 22: the catalogue's own advisory-lock functions of pg_catalog are the 21 written by hand; before, PUBLIC and the installer may call all 22; after, neither may call one",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "T1.9 b. chain up is refused at its own lock, before any file: exit 1, nothing on stdout, the server's 42501 `permission denied for function pg_try_advisory_lock`; no ledger and no role os_owner stand",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "T1.9 c. the superuser gives pg_try_advisory_lock(bigint) to postgres: chain up applies the first five files and stops at the sixth — FAILED 0006-clock.sql permission denied for function pg_advisory_xact_lock, CHAIN_RED file-failed applied=5, exit 1",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "T1.9 d. the installer cannot give the library's lock to the owner: its own `grant execute on function pg_catalog.pg_advisory_xact_lock(bigint) to os_owner` is refused 42501, and nobody may call it",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=2 standing=7 functions=2 reference=0",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "T1.9 f. the logins set → LOGINS_SET logins=4; os_engine's clock, opened by openClock, is refused its start: 42501 permission denied for function pg_advisory_xact_lock",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "T1.9 g. the superuser gives pg_advisory_xact_lock(bigint) to os_engine: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine's clock starts, and within two minutes its worker receives the mark's job and that job is completed; the library raised no error event",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "down → INSTANCE_DOWN",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/as-on-the-company.test.ts",
-      "suite": [
-        "piece 10 — as on the company: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
-      ],
-      "name": "fresh makes an instance: INSTANCE_UP, listed",
-      "count": 1
-    },
     {
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
@@ -260,7 +186,7 @@
       "suite": [
         "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
-      "name": "T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; UPDATE of version's version and of its bam_on; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; SELECT on pgboss.job — it holds no USAGE of pgboss; CREATE SCHEMA",
+      "name": "T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; UPDATE of version's version and of its bam_on; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; CREATE SCHEMA",
       "count": 1
     },
     {
@@ -292,14 +218,6 @@
       "suite": [
         "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
-      "name": "T1.8 two clocks, one database: the old clock (pgboss, the installer's connection, its cron loop off) and the new (os_engine, openClock) run with the same queue name; a job is sent into each with its own mark, a schedule row stands with the new mark in os_clock and one with the old mark in pgboss; each worker receives its own sent job; the new worker receives the new schedule's job and never a job with an old mark, the old worker never one with a new mark, and neither clock's table holds a job of the other's; what the case put into pgboss it takes out again",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
-      ],
       "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
       "count": 1
     },
@@ -315,6 +233,78 @@
       "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
       "suite": [
         "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 a. before the chain, the superuser takes PUBLIC's EXECUTE away from the 22: the catalogue's own advisory-lock functions of pg_catalog are the 21 written by hand; before, PUBLIC and the installer may call all 22; after, neither may call one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 b. chain up is refused at its own lock, before any file: exit 1, nothing on stdout, the server's 42501 `permission denied for function pg_try_advisory_lock`; no ledger and no role os_owner stand",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 c. the superuser gives pg_try_advisory_lock(bigint) to postgres: chain up applies the first five files and stops at the sixth — FAILED 0006-clock.sql permission denied for function pg_advisory_xact_lock, CHAIN_RED file-failed applied=5, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 d. the installer cannot give the library's lock to the owner: its own `grant execute on function pg_catalog.pg_advisory_xact_lock(bigint) to os_owner` is refused 42501, and nobody may call it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=2 standing=7 functions=2 reference=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 f. the logins set → LOGINS_SET logins=4; os_engine's clock, opened by openClock, is refused its start: 42501 permission denied for function pg_advisory_xact_lock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "T1.9 g. the superuser gives pg_advisory_xact_lock(bigint) to os_engine: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine's clock starts, and within two minutes its worker receives the mark's job and that job is completed; the library raised no error event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-platform-closed-to-public.test.ts",
+      "suite": [
+        "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1

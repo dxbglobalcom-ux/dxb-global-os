@@ -160,7 +160,7 @@ describe("A.4 chainAt refuses, each by its reason", () => {
   });
 
   it("a link outside the three directories is no refusal: the middle commit, answered above, holds two", () => {
-    expect(git(made.repo, "ls-tree", "-r", "middle", "--", "link-outside", "db/migrations/latest.sql").split("\n").map((line) => line.split(" ")[0])).toEqual(["120000", "120000"]);
+    expect(git(made.repo, "ls-tree", "-r", "middle", "--", "link-outside", "db/notes/latest.sql").split("\n").map((line) => line.split(" ")[0])).toEqual(["120000", "120000"]);
   });
 });
 

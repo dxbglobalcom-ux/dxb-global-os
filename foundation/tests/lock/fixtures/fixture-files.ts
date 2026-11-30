@@ -17,7 +17,7 @@ export const PRODUCT_MANIFEST = "foundation/product/package.json";
 export const PRODUCT_LINK = { path: "foundation/product/latest.ts", target: "src/index.ts" };
 
 /** A workspace package outside the foundation's scope, with a dependency no package of the scope has. */
-const OUTSIDE_PACKAGE = "packages/old-chain";
+const OUTSIDE_PACKAGE = "packages/outside-the-scope";
 export const OUTSIDE_DEPENDENCY = "pg";
 /** Committed with its executable bit (mode 100755). */
 export const EXECUTABLE_FILE = `${SUBJECT}/fixtures/runs-by-itself.sh`;
@@ -153,14 +153,14 @@ process.stdout.write(\`DRIVER \${typeof pg.Client}\\n\`);
  * A test no lock of the built fixture holds: a case stages it into SUBJECT and locks again. It passes only
  * when the install gave the package outside the scope its own dependency.
  */
-export const OUTSIDE_TEST_FILE = `${SUBJECT}/old-chain.test.ts`;
+export const OUTSIDE_TEST_FILE = `${SUBJECT}/outside-the-scope.test.ts`;
 export const OUTSIDE_TEST = `import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
 
 const script = fileURLToPath(new URL("../../../${OUTSIDE_PACKAGE}/src/names-its-driver.mjs", import.meta.url));
 
-it("the old chain finds its own dependency", () => {
+it("the package outside the scope finds its own dependency", () => {
   expect(execFileSync(process.execPath, [script], { encoding: "utf8" })).toBe("DRIVER function\\n");
 });
 `;
@@ -234,7 +234,7 @@ export const FIXTURE_FILES: Record<string, string> = {
   }),
   [PRODUCT_FILE]: PRODUCT,
   [`${OUTSIDE_PACKAGE}/package.json`]: json({
-    name: "old-chain",
+    name: "outside-the-scope",
     version: "0.0.0",
     private: true,
     type: "module",

@@ -33,7 +33,7 @@ const entry = (mode: string, type: "blob" | "tree", id: string, name: Buffer | s
  * A.4's repository and, beside it:
  * - `not-utf8`, one commit past the last, whose tree is made from bytes — `db/reference/` holding `r.json` and a file
  *   named NOT_UTF8 (row 3); no file system is asked to hold the name;
- * - `not-utf8-outside`, the same but with that name under `db/migrations/`, outside the chain's three directories;
+ * - `not-utf8-outside`, the same but with that name under `db/notes/`, outside the chain's three directories;
  * - an index holding, beside what A.4 staged, a gitlink to the middle commit at `db/staged-link` (row 4).
  */
 export function withBytesAndAnIndexLink(): Repository {
@@ -51,8 +51,8 @@ export function withBytesAndAnIndexLink(): Repository {
   commitOn("not-utf8", tree(entry("040000", "tree", tree(entry("040000", "tree", reference, "reference")), "db")));
 
   const plainReference = tree(entry("100644", "blob", blob, "r.json"));
-  const migrations = tree(entry("100644", "blob", blob, NOT_UTF8));
-  const db = tree(entry("040000", "tree", migrations, "migrations"), entry("040000", "tree", plainReference, "reference"));
+  const notes = tree(entry("100644", "blob", blob, NOT_UTF8));
+  const db = tree(entry("040000", "tree", notes, "notes"), entry("040000", "tree", plainReference, "reference"));
   commitOn("not-utf8-outside", tree(entry("040000", "tree", db, "db")));
 
   git(repo, "update-index", "--add", "--cacheinfo", `160000,${made.middle},db/staged-link`);

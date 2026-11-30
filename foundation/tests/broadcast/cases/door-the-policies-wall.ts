@@ -44,7 +44,7 @@ const refused = (what: string, theOneThing: SaidOtherwise | ((itsId: string) => 
 };
 
 const OUTSIDE_THE_POLICIES: readonly Attempt[] = [
-  refused("a dxb: topic", { topic: "'dxb:x'" }),
+  refused("an other: topic", { topic: "'other:x'" }),
   refused("os: with nothing after it", { topic: "'os:'" }),
   refused("private false", { private: "false" }),
   refused("private NULL", { private: "null" }),
@@ -62,7 +62,7 @@ const OUTSIDE_THE_POLICIES: readonly Attempt[] = [
 ];
 
 /** Every topic an attempt above names: where a row of theirs would be found. */
-const THE_TOPICS_TRIED = ["dxb:x", "os:", TOPIC];
+const THE_TOPICS_TRIED = ["other:x", "os:", TOPIC];
 
 /** The one row the policies let in: a private broadcast on os: and one character, an event named, the payload an object that carries the row's id. */
 const ITS_ID = randomUUID();
@@ -132,7 +132,7 @@ async function expectEachAnsweredAsWritten(owner: Client, attempts: readonly Att
 }
 
 export function doorThePoliciesWall(aCase: Step): void {
-  aCase("T1.6 behind os.broadcast the policies hold a writer through the view to the row os.broadcast writes, as os_owner itself: a private broadcast on os:x with an event and an object payload that carries the row's id is taken, and it is the one row written; each row that differs from it in one thing is 42501 by row security — a dxb: topic, os: with nothing after it; private false, NULL and left out; another extension; an empty event and event NULL; the payload a JSON string, an array, JSON null and SQL NULL; the payload's id another id, the payload with no id, and the row's id left to the table's default while the payload names one; nothing of it stays", LOOK_MS, async () => {
+  aCase("T1.6 behind os.broadcast the policies hold a writer through the view to the row os.broadcast writes, as os_owner itself: a private broadcast on os:x with an event and an object payload that carries the row's id is taken, and it is the one row written; each row that differs from it in one thing is 42501 by row security — an other: topic, os: with nothing after it; private false, NULL and left out; another extension; an empty event and event NULL; the payload a JSON string, an array, JSON null and SQL NULL; the payload's id another id, the payload with no id, and the row's id left to the table's default while the payload names one; nothing of it stays", LOOK_MS, async () => {
     const before = await theMessages();
     const inside = await asTheOwnerWithItsRow((owner) => expectEachAnsweredAsWritten(owner, OUTSIDE_THE_POLICIES));
     expect(writtenBetween(before, inside, ...THE_TOPICS_TRIED)).toEqual([AS_IT_IS_WRITTEN]);

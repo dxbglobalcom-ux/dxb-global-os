@@ -80,9 +80,9 @@ export const LAST_CHAIN: Readonly<Record<string, Buffer>> = {
 const BESIDE: Readonly<Record<string, string>> = {
   "README.md": "a repository\n",
   "db/README.md": "db holds more than the chain\n",
-  "db/migrations/0001-old.sql": "select 'old';\n",
-  "db/seed/seed.sql": "select 'seed';\n",
-  "db/schema-old/0001-decoy.sql": "select 'decoy';\n",
+  "db/notes/0001-note.sql": "select 'note';\n",
+  "db/samples/sample.sql": "select 'sample';\n",
+  "db/schema-draft/0001-decoy.sql": "select 'decoy';\n",
   "schema/0001-outside.sql": "select 'outside';\n",
 };
 
@@ -106,7 +106,7 @@ export function aRepository(): Repository {
   const first = commitAll(repo, "no chain");
 
   for (const [path, bytes] of Object.entries(MIDDLE_CHAIN)) put(repo, join("db", path), bytes);
-  symlinkSync("0001-old.sql", join(repo, "db/migrations/latest.sql"));
+  symlinkSync("0001-note.sql", join(repo, "db/notes/latest.sql"));
   symlinkSync("README.md", join(repo, "link-outside"));
   const middle = commitAll(repo, "a chain beside other files");
 

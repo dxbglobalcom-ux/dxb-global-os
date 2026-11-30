@@ -16,7 +16,7 @@ const NO_EVENT = "22023 os.broadcast: a message names its event";
 const NOT_AN_OBJECT = "22023 os.broadcast: the payload is an object";
 
 const BY_ITS_TOPIC: readonly Attempt[] = [
-  ["a topic of the old system", sending(DOOR, "dxb:x", "look", AN_OBJECT), notATopicOfOs("'dxb:x'")],
+  ["a topic of another prefix", sending(DOOR, "other:x", "look", AN_OBJECT), notATopicOfOs("'other:x'")],
   ["os: with nothing after it", sending(DOOR, "os:", "look", AN_OBJECT), notATopicOfOs("'os:'")],
   ["OS: in upper case", sending(DOOR, "OS:x", "look", AN_OBJECT), notATopicOfOs("'OS:x'")],
   ["no topic", sending(DOOR, null, "look", AN_OBJECT), notATopicOfOs("NULL")],
@@ -44,8 +44,8 @@ const expectRefusedAsWritten = (refusals: readonly Attempt[], ...topics: string[
 
 export function doorRefusals(aCase: Step): void {
   // A row with no topic cannot stand in the table at all: the three topics that can are the ones watched.
-  aCase("T1.5 os.broadcast refuses a topic that is not of os: dxb:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written", LOOK_MS, async () => {
-    await expectRefusedAsWritten(BY_ITS_TOPIC, "dxb:x", "os:", "OS:x");
+  aCase("T1.5 os.broadcast refuses a topic that is not of os: other:x, os: with nothing after it, OS:x and no topic — each 22023, and no row written", LOOK_MS, async () => {
+    await expectRefusedAsWritten(BY_ITS_TOPIC, "other:x", "os:", "OS:x");
   });
 
   aCase("T1.5 os.broadcast refuses a message without its event: an empty event and no event — each 22023, and no row written", LOOK_MS, async () => {

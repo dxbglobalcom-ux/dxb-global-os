@@ -5,7 +5,7 @@ import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 
 // Piece 9's SPEC §5 T1.2, read through §9: nothing is borrowed. What the owner of os holds outside the foundation's
 // own schemas (os, os_clock) is computed over the catalogue as it stands — every ACL and every policy of the database,
-// the old system's among them — and never from a count of the old system's things. It is read twice: from the ACLs
+// the platform's among them — and never from a count of things known beforehand. It is read twice: from the ACLs
 // themselves, which say the privilege, the grant option and the grantor; and from pg_shdepend, the server's own record
 // of everything that rests on a role.
 

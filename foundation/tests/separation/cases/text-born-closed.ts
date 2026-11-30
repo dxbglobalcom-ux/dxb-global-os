@@ -6,9 +6,10 @@ import { anAct } from "./text-red-then-equal.ts";
 
 // Piece 7b's SPEC §5 T2.7 (§3 fact 7, §8.2): the chain's third file is applied once, and a definer routine made open
 // after it is closed by nothing — the separation text is the standing guard. Red, then equal again, as
-// text-red-then-equal.ts has it: a definer function the installer makes in public is born closed, by the old chain's
-// own default privileges, and is no line; opened to PUBLIC it is a line, written down here by hand — and, since the
-// audit's correction (SPEC §9.1 C3), a second: the `definer` line of a definer routine that a `grant` line names.
+// text-red-then-equal.ts has it: a definer function the installer makes in public is born closed, by the default
+// privileges the chain's third file gives the installer, and is no line; opened to PUBLIC it is a line, written down
+// here by hand — and, since the audit's correction (SPEC §9.1 C3), a second: the `definer` line of a definer routine
+// that a `grant` line names.
 
 const BORN = "public.sep_text_born()";
 

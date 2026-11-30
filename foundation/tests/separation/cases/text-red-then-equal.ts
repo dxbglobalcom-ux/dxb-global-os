@@ -10,7 +10,8 @@ import { EVERY_TABLE_PRIVILEGE } from "../fixtures/text-form.ts";
 // SPEC §6 B.2: red, then equal again. Each act is done by the test itself — as the installer, as the owner of os
 // (the installer may SET its role), or as the bench's superuser where only a superuser may — and undone in its own
 // step. The lines the check must name are written down here, by hand, whole, from §4's table: the database's only,
-// since the real text holds every line that stood before the act. Undone, the check is equal again.
+// since the real text holds every line that stood before the act. Undone, the check is equal again. What an act
+// needs outside the new side — a table, a schema, a function — the case plants there itself, and removes in its undo.
 //
 // Every object a case makes is named `sep_text_…`; none is a chain role's name, and nothing of `net` is touched.
 
@@ -20,7 +21,12 @@ export const asked = (sql: string): Promise<unknown> => onTheInstance((client) =
 export type Act = {
   /** What must hold before the act, for its lines to be the ones written down. */
   given?: () => Promise<void>;
-  /** What is done first and must add no line: the check is still equal after it. */
+  /**
+   * The instrument the case plants outside the new side before anything else, and the lines it adds by itself —
+   * written by hand, none for most: they stand beside every later line until the undo removes the instrument.
+   */
+  plant?: { make: () => Promise<void>; lines: readonly string[] };
+  /** What is done first and must add no line: the check is still equal after it, but for what the plant stands by. */
   addingNoLine?: () => Promise<void>;
   act: () => Promise<void>;
   /** Run however the step went — so it must stand being run when the act never happened. */
@@ -31,16 +37,24 @@ export type Act = {
   gone?: readonly string[];
 };
 
-export function anAct(step: Step, name: string, { given, addingNoLine, act, undo, lines, gone }: Act): void {
+/** Equal, or red by exactly the lines a planted instrument stands by. */
+const expectStanding = (lines: readonly string[]): Promise<void> => (lines.length === 0 ? expectEqual() : expectRedBy({ actualOnly: lines }));
+
+export function anAct(step: Step, name: string, { given, plant, addingNoLine, act, undo, lines, gone }: Act): void {
   step(name, CASE_MS, async () => {
     await given?.();
+    const standing = plant?.lines ?? [];
     try {
+      if (plant !== undefined) {
+        await plant.make();
+        await expectStanding(standing);
+      }
       if (addingNoLine !== undefined) {
         await addingNoLine();
-        await expectEqual();
+        await expectStanding(standing);
       }
       await act();
-      await expectRedBy({ actualOnly: lines, expectedOnly: gone });
+      await expectRedBy({ actualOnly: [...standing, ...lines], expectedOnly: gone });
     } finally {
       await undo();
     }
@@ -49,13 +63,18 @@ export function anAct(step: Step, name: string, { given, addingNoLine, act, undo
 }
 
 export function redThenEqual(step: Step): void {
-  anAct(step, "B.2 grant select on a table of public to os_engine → that grant's line, to a chain role outside; revoked → equal", {
-    // A table whose ACL is stored already: the revoke leaves it as it stood.
-    given: async () =>
-      expect(await asked("select relacl is not null and not pg_catalog.has_table_privilege('os_engine', oid, 'select') from pg_catalog.pg_class where oid = 'public.agents'::pg_catalog.regclass")).toBe(true),
-    act: () => asTheInstaller("grant select on public.agents to os_engine"),
-    undo: () => asTheInstaller("revoke select on public.agents from os_engine"),
-    lines: ["grant relation public.agents to os_engine SELECT option f by postgres stored"],
+  anAct(step, "B.2 a table planted in public by the installer adds no line; grant select on it to os_engine → that grant's line, to a chain role outside; dropped → equal", {
+    // The installer's default privileges in public store the table's ACL at its birth, and give os_engine nothing.
+    plant: {
+      make: async () => {
+        await asTheInstaller("create table public.sep_text_table (id integer)");
+        expect(await asked("select relacl is not null and not pg_catalog.has_table_privilege('os_engine', oid, 'select') from pg_catalog.pg_class where oid = 'public.sep_text_table'::pg_catalog.regclass")).toBe(true);
+      },
+      lines: [],
+    },
+    act: () => asTheInstaller("grant select on public.sep_text_table to os_engine"),
+    undo: () => asTheInstaller("drop table if exists public.sep_text_table"),
+    lines: ["grant relation public.sep_text_table to os_engine SELECT option f by postgres stored"],
   });
 
   anAct(step, "B.2 grant authenticated to os_reader → its member line, and the becomes line of a chain role that may now SET ROLE outward; revoked → equal", {
@@ -90,11 +109,17 @@ export function redThenEqual(step: Step): void {
     lines: ["grant function os.sep_text_open() to PUBLIC EXECUTE option f by os_owner stored"],
   });
 
-  anAct(step, "B.2 grant usage on schema pgboss to public → that grant's line, to PUBLIC outside; revoked → equal", {
-    given: async () => expect(await asked("select pg_catalog.has_schema_privilege('os_engine', 'pgboss', 'usage')")).toBe(false),
-    act: () => asTheInstaller("grant usage on schema pgboss to public"),
-    undo: () => asTheInstaller("revoke usage on schema pgboss from public"),
-    lines: ["grant schema pgboss to PUBLIC USAGE option f by postgres stored"],
+  anAct(step, "B.2 a schema planted outside by the installer adds no line; grant usage on it to public → that grant's line, to PUBLIC outside; dropped → equal", {
+    plant: {
+      make: async () => {
+        await asTheInstaller("create schema sep_text_elsewhere");
+        expect(await asked("select pg_catalog.has_schema_privilege('os_engine', 'sep_text_elsewhere', 'usage')")).toBe(false);
+      },
+      lines: [],
+    },
+    act: () => asTheInstaller("grant usage on schema sep_text_elsewhere to public"),
+    undo: () => asTheInstaller("drop schema if exists sep_text_elsewhere"),
+    lines: ["grant schema sep_text_elsewhere to PUBLIC USAGE option f by postgres stored"],
   });
 
   anAct(step, "B.2 a new role → its role line, and the member line its maker is given with it; dropped → equal", {

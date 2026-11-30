@@ -21,7 +21,7 @@ export type TheRun = {
 
 export const aNewRun = (): TheRun => ({ sysid: "", installer: "", standing: -1, oids: {} });
 
-// Measured by the lead: a make takes about 55 s, the old chain inside it 22 s; a destroy about a quarter of a minute.
+// Measured on 2026-11-30, the bench making a bare platform stack: a make about 30 s, a destroy under 2 s.
 export const MAKE_MS = 180_000;
 export const DESTROY_MS = 60_000;
 export const COMMAND_MS = 60_000;

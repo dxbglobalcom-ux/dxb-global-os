@@ -105,7 +105,7 @@ export function redThenGreen(step: Step, run: TheRun): void {
     againstTheFresh: "equal",
   });
 
-  // A platform table the build did not touch (9006 wrote into supabase_migrations.schema_migrations), with no
+  // A platform table the build did not touch (9006 wrote into supabase_functions.migrations), with no
   // sequence and no trigger, which the installer may write and delete from.
   anAct(step, run, "B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal", {
     act: () => asTheInstaller("insert into realtime.schema_migrations (version) values (99990101000006)"),

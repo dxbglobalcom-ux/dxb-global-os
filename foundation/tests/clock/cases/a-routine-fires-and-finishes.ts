@@ -60,14 +60,14 @@ export function aRoutineFiresAndFinishes(aCase: Step): void {
             const { scheduled, sent, failing } = states(jobs);
             return scheduled.includes("completed") && sent.join() === "completed" && failing.join() === "failed";
           };
-          const jobs = await eventually(() => jobsIn("os_clock"), allThreeEnded, WITHIN_MS);
+          const jobs = await eventually(() => jobsIn(), allThreeEnded, WITHIN_MS);
           expect(received).toContain(marks.scheduled);
           // The schedule is due again in every minute: a second job of it may stand beside the one that ended.
           expect(states(jobs).scheduled).toContain("completed");
           expect(states(jobs)).toMatchObject({ sent: ["completed"], failing: ["failed"] });
         });
       } finally {
-        await takeOut("os_clock", QUEUE);
+        await takeOut(QUEUE);
       }
     });
     expect(errors).toEqual([]);
