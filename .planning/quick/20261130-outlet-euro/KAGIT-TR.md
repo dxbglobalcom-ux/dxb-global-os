@@ -182,7 +182,17 @@ Bu büyük yerlerin hepsi en azından şirket belgesi istiyor; hiçbiri marka iz
 
 ## 8. Para: alıcının parası nasıl geliyor
 
-Ödeme her kanalda bağlantıyla alınıyor. Açık olan iş hesabı bu bağlantıyı üretir. Ama hangi ödeme şirketinde olduğu çok önemli:
+**Holdingin ödeme sistemi Revolut** (sizin sözünüz, 30 Kasım akşamı: hazır, yalnız bağlanacak). Revolut'un kendi sayfasından okunanlar:
+- Revolut ödeme bağlantısı üretir. Bağlantı e-postayla, mesajla, sosyal medyada, QR kodla ve faturayla gönderilebilir. Yani Instagram, WhatsApp, Telegram ve TikTok mesajında aynen çalışır.
+- Alıcı kredi kartıyla, banka kartıyla, Apple Pay ya da Google Pay ile öder. Para 32 para biriminde, ek döviz ücreti olmadan hesaba geçer.
+- Ücret işlem başına %0,8 + 0,02 £'dan başlıyor (İngiltere sayfası). Bağlantılar ücretli iş paketinde çalışıyor.
+- **Revolut'un kendi kuralı.** Yasaklılar listesinde iki satır var:
+  - "belli markalı ürünlerin lisanssız satıcıları";
+  - "değeri kayıtlı bir kalite kontrolü ya da sertifikayla belgelenemeyen yüksek değerli ürünlerin yeniden satıcıları" (Rolex, sınırlı üretim spor ayakkabı gibi).
+
+  Bizim mal sınırlı üretim değil, outlet malı; ve satış izinleri holdingin anlaşmalarıyla var. Revolut bir gün inceleme yaparsa mağazalarla anlaşmamız gösterilir. Yüksek değerli ürün (mücevher gibi) "kısıtlı" sayılıyor; orada Revolut paranın bir kısmını bir süre bekletebiliyor.
+
+Revolut'u kullanamayacağımız bir ülke ya da kanal çıkarsa yedek ödeme şirketleri, belge isteğine göre sıralı:
 
 | Ödeme şirketi | Belge | Satıcıların anlattığı | Ücret (kendi sayfası) |
 |---|---|---|---|
@@ -242,7 +252,7 @@ Yayınların filmi, görseli ve açılış cümlesi medya ofisinden gelir. Heyec
 ## 12. Önerdiğim sıra
 
 1. Bu kâğıdı konuşuruz, aşağıdaki sorulara cevap verirsiniz.
-2. Küçük bir deneme: tek mağaza, 30–50 ürün. Yerler: Instagram, Telegram, eBay ve BUYMA. Ödeme belge istemeyen şirketten bağlantıyla.
+2. Küçük bir deneme: tek mağaza, 30–50 ürün. Yerler: Instagram, Telegram, eBay, Vinted ve BUYMA. Ödeme Revolut bağlantısıyla.
 3. Ofis, holdingin üst katıyla birlikte tam kurulur.
 
 Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa açılır." Deneme ancak siz "şimdi" derseniz öne alınır.
@@ -253,7 +263,7 @@ Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa aç�
 
 1. Kazancımız nereden: mağazadan indirimli alıp farkı mı kazanıyoruz, yoksa komisyon mu alıyoruz? Satış fiyatını kim koyuyor?
 2. Ürün bilgisi (fotoğraf, beden, adet) bize nasıl geliyor?
-3. Açık olan iş hesabı hangi ödeme şirketinde, şirketimiz hangi ülkede kayıtlı? Stripe ya da Shopify'ın kendi ödemesiyse marka yazısı isteyecekler.
+3. Revolut iş hesabı hangi ülkede kayıtlı ve hangi pakette? (Ödeme bağlantısı ücretli pakette çalışıyor.)
 4. Kapıdan kapıya gönderen taraf kapıda ödeme tahsil edebiliyor mu? (Mısır ve Pakistan için.)
 5. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
 6. Bu işi tahtaya kendi satırıyla yazayım mı?
