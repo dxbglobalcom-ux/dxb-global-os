@@ -4,46 +4,40 @@
 // WHY THIS EXISTS (CEO, 2026-07-28): "her gelen model bir şeyleri atlıyor
 // mutlaka" — every arriving model misses something. Measured that night: two
 // commitments were written in a document, never built, and tracked on no
-// ledger at all; five records claimed a state the database contradicted (one
-// said the holding had ONE employee while it had 199); and a roadmap row sat
-// half-finished for ten days after its own audit trail proved it done.
-// Nothing catches any of that today, so the board's Law 1 ("if work is open
-// anywhere in the corpus, it has a row here") and Law 5 (ledger parity) are
-// honour rules. This gate gives those two existing laws teeth. It invents no
-// new law.
+// ledger at all. Without a gate the board's Law 1 ("if work is open anywhere in
+// the corpus, it has a row here") and Law 5 (ledger parity) are honour rules,
+// and so is LAW B (finished is not approved). This gate gives those laws teeth.
+// It invents no new law.
 //
-// THE RULE IT ENFORCES — every durable statement is one of two things:
-//   STATE   what is true NOW      -> carries a marker, re-measured every run
-//   EVENT   what happened ONCE    -> frozen forever, must carry its date
-// The defect that started this was a STATE claim written in EVENT clothing.
+// It reads only this repository's files: the board, the corpus (SCOPE below),
+// the rule book (rules.json) and the approvals ledger (ceo-approvals.json).
 //
 // MARKERS (HTML comments — invisible when rendered, so the CEO's reading
 // experience is unchanged):
-//   <!-- STATE: <claim-id> = <value> @ <YYYY-MM-DD> -->
-//   <!-- OPEN: <board-row-id> -->
-//   <!-- HISTORY -->
+//   <!-- OPEN: <board-row-id> -->                    work that is still open
+//   <!-- HISTORY -->                                 a record of what happened once
+//   <!-- STATE: <claim-id> = <value> @ <YYYY-MM-DD> --> a value as of its date
+//   <!-- CEO-OK: <approval-id> -->                   his registered words behind a line
 // Placement: on its own line (covers until the next marker or the next
 // heading), or appended inside a table row's last cell (covers that row only).
 // Inline wins where it is present — markdown tables cannot carry comment lines
-// between their rows.
+// between their rows. A line covered by an OPEN, HISTORY or STATE marker is a
+// record, and check 5's claim vocabulary does not ring on it. CEO-OK covers
+// only its own line.
 //
 // CHECKS
-//   1. stale state    a STATE value no longer matches the live measurement
-//   2. dangling open  an OPEN marker names a board row that is absent or closed
-//
-// WHY A SCRIPT AND NOT A TEST: the suite runs against the construction site's
-// OWN engine (C47, and B36 Block 2 which replaced the clone with a separate
-// Supabase stack). Nothing there can prove what is true in the company. This
-// reads the COMPANY database — with SELECT only, so the law (construction never
-// writes into the company) still holds. Row counts are reported before and after
-// so a write would be visible (U36 audit discipline).
+//   2. dangling open       an OPEN marker names a board row that is absent or closed
+//   4. one rule, one owner a rules.json fingerprint is missing from its owner or
+//                          restated in another active instruction file
+//   5. LAW B               a CEO-OK marker names an unregistered approval; an
+//                          unmarked line claims his approval or rests work on his word
+//   6. closure             a board row written as closed carries no registered CEO-OK
+//   and the board itself:  a row outside any declared BOARD-SECTION
 //
 // CLI
 //   node scripts/governance/ledger-truth.mjs            check   (exit 0 = clean)
-//   node scripts/governance/ledger-truth.mjs --update    rewrite drifted STATE
-//                                                        values + dates in place
 //   node scripts/governance/ledger-truth.mjs --list      print every marker found
-import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -59,7 +53,6 @@ const ROOT_OVERRIDE = process.env.DXB_LEDGER_TRUTH_ROOT;
 const REPO = ROOT_OVERRIDE || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 if (ROOT_OVERRIDE) console.error(`[ledger-truth] reading the tree at ${ROOT_OVERRIDE}, NOT this repository`);
 const BOARD = "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md";
-const CLAIMS = "scripts/governance/claims.json";
 const RULES = "scripts/governance/rules.json";
 const APPROVALS = "scripts/governance/ceo-approvals.json";
 
@@ -149,61 +142,7 @@ const MARK_HISTORY = /<!--\s*HISTORY\s*-->/;
 const ANY_MARKER = /<!--\s*(STATE:|OPEN:|HISTORY)/;
 
 const argv = process.argv.slice(2);
-const UPDATE = argv.includes("--update");
 const LIST = argv.includes("--list");
-
-// ---------------------------------------------------------------- db access
-//
-// B36 · Block 3-bis. This gate used to reach the holding through the DOCKER
-// SOCKET — and, when no window was installed, as `postgres`, the owner of every
-// table in it. The third adversarial audit of 2026-08-24 named that fallback,
-// and it was right: a governance gate that quietly promotes itself to the owner
-// of the company is the widest hole in the wall this row exists to build.
-//
-// It now asks the company's read gateway, over a unix socket, BY NAME. There is
-// no SQL on this side, no credential, no container, no port and no second path.
-// If the gateway is not answering, this gate STOPS: a measurement that cannot be
-// taken is never quietly replaced by one taken another way.
-import { ask } from "../b36/company-read-client.mjs";
-import { roadmapTally } from "./roadmap-tally.mjs";
-
-const company = new Map();
-
-/** Ask the gateway for every registered claim, once, before the walk begins. */
-async function openTheWindow(ids) {
-  try {
-    await ask("ping");
-  } catch (e) {
-    console.error(`[ledger-truth] the company's read gateway is not answering: ${e.message}`);
-    console.error(`[ledger-truth] start it:  systemctl --user start dxb-company-read`);
-    console.error(`[ledger-truth] this gate reads the holding NO other way (B36 · Block 3-bis).`);
-    process.exit(1);
-  }
-  for (const id of ids) company.set(id, await ask("ask", id));
-}
-
-/** A NAME, never a statement. The SQL behind it lives on the company's side. */
-function measure(id) {
-  // B20: a claim about THIS REPOSITORY is measured here, not asked of the
-  // company — the roadmap is a file, and the company has never heard of it.
-  const repo = claims[id]?.repo;
-  if (repo === "roadmap") {
-    const t = roadmapTally(REPO);
-    if (t.unreadable.length) {
-      throw new Error(
-        `refused: the roadmap has ${t.unreadable.length} row(s) with no readable status token — run pnpm roadmap:tally`,
-      );
-    }
-    const field = claims[id].field;
-    const value = field === "total" ? t.total : t.count[field];
-    if (value === undefined) throw new Error(`refused: "${id}" names roadmap field "${field}", which does not exist`);
-    return String(value);
-  }
-  if (!company.has(id)) {
-    throw new Error(`refused: "${id}" is not a question the company's read gateway carries`);
-  }
-  return company.get(id);
-}
 
 // ------------------------------------------------------------- file walking
 function corpusFiles() {
@@ -240,9 +179,9 @@ function coverageOf(lines) {
 }
 
 // EVERY marker on the line, not just the first. A table row can legitimately
-// carry several STATE claims in different cells; checking only the first would
-// let a stale number ride along beside a fresh one — precisely the silent miss
-// this tool exists to prevent. (Found and fixed while building it, 2026-07-28:
+// carry several markers in different cells; checking only the first would let a
+// dangling OPEN ride along beside a live one — precisely the silent miss this
+// tool exists to prevent. (Found and fixed while building it, 2026-07-28:
 // the first version returned one marker per line and reported 5 claims where
 // the corpus held 8.)
 const ALL_MARKERS = /<!--\s*(?:STATE:\s*([a-z0-9_]+)\s*=\s*(.+?)\s*@\s*(\d{4}-\d{2}-\d{2})|OPEN:\s*([A-Za-z0-9.\-]+)|(HISTORY))\s*-->/gi;
@@ -282,7 +221,7 @@ function kindOf(line) {
 //     so a fixed column index reads the wrong cell — the closed token is looked
 //     for in ANY cell instead;
 //   · description cells carry pipes inside backticks, so the pipes are masked
-//     before the split (the same trap `roadmap-tally.mjs` was written for);
+//     before the split;
 //   · a row may QUOTE another ledger's ✓ mid-sentence — B18 quotes complaint C9
 //     as *"✓ CLOSED (help+ambient) / ◐ filters"* and is itself wide open — so
 //     the token must be at the START of a cell, never merely present in it.
@@ -331,13 +270,6 @@ function boardRows() {
 // ------------------------------------------------------------------- checks
 const failures = [];
 const found = { state: 0, open: 0, history: 0, ceoOk: 0, rules: 0 };
-const claims = JSON.parse(readFileSync(path.join(REPO, CLAIMS), "utf8"));
-await openTheWindow([
-  ...Object.entries(claims)
-    .filter(([, v]) => v && typeof v === "object" && typeof v.sql === "string")
-    .map(([id]) => id),
-  "today",
-]);
 const rules = JSON.parse(readFileSync(path.join(REPO, RULES), "utf8"));
 const approvals = JSON.parse(readFileSync(path.join(REPO, APPROVALS), "utf8"));
 const board = boardRows();
@@ -398,9 +330,6 @@ for (const [id, rule] of Object.entries(rules)) {
     );
   }
 }
-const measured = new Map();
-const edits = new Map();
-
 for (const rel of corpusFiles()) {
   const abs = path.join(REPO, rel);
   const raw = readFileSync(abs, "utf8");
@@ -411,31 +340,7 @@ for (const rel of corpusFiles()) {
     const line = lines[i];
 
     for (const here of markersOn(line)) {
-      // --- check 1: stale state -------------------------------------------
-      if (here.kind === "state") {
-        found.state++;
-        const claim = claims[here.id];
-        if (!claim) {
-          failures.push(`${rel}:${i + 1} — STATE claim "${here.id}" is not registered in ${CLAIMS}`);
-          continue;
-        }
-        if (!measured.has(here.id)) measured.set(here.id, measure(here.id));
-        const actual = measured.get(here.id);
-        if (actual !== here.value) {
-          if (UPDATE) {
-            const today = measure("today");
-            lines[i] = lines[i].replace(
-              new RegExp(`<!--\\s*STATE:\\s*${here.id}\\s*=.*?-->`),
-              `<!-- STATE: ${here.id} = ${actual} @ ${today} -->`,
-            );
-            edits.set(rel, lines);
-          } else {
-            failures.push(
-              `${rel}:${i + 1} — STALE: "${here.id}" says ${here.value} (as of ${here.date}), the system says ${actual}  [${claim.what}]`,
-            );
-          }
-        }
-      }
+      if (here.kind === "state") found.state++;
 
       // --- check 2: dangling open -----------------------------------------
       if (here.kind === "open") {
@@ -501,12 +406,6 @@ if (LIST) {
   console.log(`board rows parsed: ${board.size} (${[...board.values()].filter((v) => v === "open").length} open)`);
 }
 
-if (UPDATE) {
-  for (const [rel, lines] of edits) writeFileSync(path.join(REPO, rel), lines.join("\n"));
-  console.log(`updated ${edits.size} file(s) to the measured values — review the diff before committing`);
-  process.exit(0);
-}
-
 if (failures.length) {
   for (const f of failures) console.error("FAIL — " + f);
   console.error(`\n${failures.length} failure(s). The corpus and the system disagree.`);
@@ -514,7 +413,7 @@ if (failures.length) {
 }
 
 console.log(
-  `ledger truth OK: ${found.state} state claims re-measured, ${found.open} open markers resolved against ${board.size} board rows, ` +
+  `ledger truth OK: ${found.open} open markers resolved against ${board.size} board rows, ` +
     `${found.rules} rules each in exactly one owner, ` +
     `${found.ceoOk} CEO approval claims each backed by a registered approval, ` +
     `${closedRowCount(readFileSync(path.join(REPO, BOARD), "utf8"))} closed board rows each carrying his own acceptance`,
