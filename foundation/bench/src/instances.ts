@@ -10,8 +10,6 @@ export type InstanceRecord = Identity & {
   containers: string[];
   volumes: string[];
   madeAt: string;
-  /** Written only after the ledger was seen whole (SPEC §5b.3). A record without it is not yet a made instance. */
-  chainAppliedAt?: string;
 };
 
 /** The whole list file: the made instances, and the make that has started and not yet written its record. */
@@ -30,8 +28,7 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 function isInstanceRecord(value: unknown): value is InstanceRecord {
   if (!isObject(value)) return false;
   const texts = ["sysid", "dboid", "dbname", "project", "dbContainer", "madeAt"];
-  const chainApplied = value["chainAppliedAt"] === undefined || isText(value["chainAppliedAt"]);
-  return texts.every((field) => isText(value[field])) && isTexts(value["containers"]) && isTexts(value["volumes"]) && chainApplied;
+  return texts.every((field) => isText(value[field])) && isTexts(value["containers"]) && isTexts(value["volumes"]);
 }
 
 function isPendingRecord(value: unknown): value is PendingRecord {

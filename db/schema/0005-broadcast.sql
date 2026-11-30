@@ -1,7 +1,6 @@
 -- The broadcast: a live surface is told "look" and reads the state again. The platform's realtime service sends
 -- each row written into realtime.messages to the clients subscribed to the row's topic. The foundation's topics
--- begin with os: and are private — a signed-in client may read them, an anonymous one may not — beside the old
--- system's dxb: topics, whose policy this file does not touch.
+-- begin with os: and are private — a signed-in client may read them, an anonymous one may not.
 -- Nobody the installer can reach may grant USAGE on the schema realtime (measured), so the owner of os cannot say
 -- the table's name. It does not need to: the table's owner grants it INSERT, and the view os.realtime_messages —
 -- made here by the installer, which may say the name, and handed to the owner — carries the table under a name of
@@ -9,8 +8,7 @@
 -- is said by two policies that name it — one lets a private broadcast on an os: topic in: an event named, a payload
 -- that is an object and carries the row's id —, one lets nothing else in, whatever policy is added beside them
 -- later. A door that wrote through the view without os.broadcast is held to the same row. The platform's own roles
--- that pass row security (the installer among them, which the old system logs in as) write and read there as they
--- always could.
+-- that pass row security (the installer among them) write and read there as they always could.
 -- The view rests on the table: a platform upgrade that drops realtime.messages is refused until the view is.
 create policy os_broadcast_read on realtime.messages for select to authenticated
   using (realtime.topic() like 'os:_%' and extension = 'broadcast');

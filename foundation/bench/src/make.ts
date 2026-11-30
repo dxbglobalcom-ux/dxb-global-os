@@ -1,11 +1,10 @@
-// Making the instance: SPEC §4 "makeInstance", its nine steps in their order.
-import { readFileSync, readdirSync } from "node:fs";
+// Making the instance: SPEC §4 "makeInstance", its steps in their order.
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "pg";
-import { BENCH, benchDirectory, connectionString, repositoryRoot } from "./bench.ts";
+import { BENCH, benchDirectory, connectionString } from "./bench.ts";
 import { benchNetwork, createBenchNetwork, labelledContainers, labelledVolumes, serverInside } from "./docker.ts";
 import type { BenchContainer } from "./docker.ts";
-import { TargetRefused, decide, guarded } from "./guard.ts";
 import { readIdentity, sameIdentity } from "./identity.ts";
 import type { Identity, Queryable } from "./identity.ts";
 import { destroyInstance, statusOf } from "./instance.ts";
@@ -25,9 +24,8 @@ export class ExposureRefused extends Error {
   name = "ExposureRefused";
 }
 
-// Measured by the lead (SPEC §2): the start about 32 s, the old chain about 22 s.
+// Measured by the lead (SPEC §2): the start about 32 s.
 const START_MS = 180_000;
-const OLD_CHAIN_MS = 180_000;
 const CONNECT_MS = 10_000;
 
 /** The CLI is this package's own dependency; it is not on PATH. */
@@ -120,9 +118,8 @@ async function overTcp<T>(work: (client: Client) => Promise<T>): Promise<T> {
 }
 
 /**
- * Step 6. The server says who it is on both paths the old chain will use —
- * inside the database container, and over TCP. The two must be one database,
- * and one the guard knows neither as the company nor as the old bench.
+ * Step 6. The server says who it is on both paths the bench reaches it by —
+ * inside the database container, and over TCP. The two must be one database.
  */
 async function identityOnBothPaths(database: BenchContainer, client: Queryable): Promise<Identity> {
   const inside = await readIdentity(serverInside(database.id));
@@ -132,43 +129,11 @@ async function identityOnBothPaths(database: BenchContainer, client: Queryable):
       `two servers answer: cluster ${inside.sysid} inside ${database.name}, cluster ${identity.sysid} at ${BENCH.bind}:${BENCH.dbPort}`,
     );
   }
-  const decision = decide(identity, []);
-  if (decision.allowed) throw new Error("the guard allowed an identity against an empty list");
-  if (decision.reason !== "not-listed") throw new TargetRefused(decision.reason, identity);
   return identity;
 }
 
-/**
- * Step 7. `bash scripts/bootstrap-db.sh` from the repository root. Its
- * environment is PATH, HOME and the three variables below — `run` hands a child
- * nothing else of the caller's. Both psql commands address the database
- * container by its id. It changes the stack, so it is handed the host lock.
- */
-async function runTheOldChain(databaseContainerId: string, lock: HostLock): Promise<void> {
-  // The chain splits these two commands into words: an id is hexadecimal and nothing else.
-  if (!/^[0-9a-f]{64}$/.test(databaseContainerId)) throw new Error(`not a container id: ${databaseContainerId}`);
-  const psqlAs = (role: string): string => `docker exec -i ${databaseContainerId} psql -U ${role} -d postgres`;
-  await run("bash", [join(repositoryRoot, "scripts/bootstrap-db.sh")], {
-    timeoutMs: OLD_CHAIN_MS,
-    holdingTheLock: theHostLockDescriptor(lock),
-    environment: {
-      DXB_DATABASE_URL: connectionString(),
-      DXB_PSQL: psqlAs("postgres"),
-      DXB_PSQL_ADMIN: psqlAs("supabase_admin"),
-    },
-  });
-}
-
-/** Step 8. The ledger holds exactly as many rows as `db/migrations` has `.sql` files. */
-async function assertTheLedgerIsWhole(conn: Queryable): Promise<void> {
-  const files = readdirSync(join(repositoryRoot, "db/migrations")).filter((name) => name.endsWith(".sql")).length;
-  const { rows } = await conn.query("select count(*)::int as recorded from supabase_migrations.schema_migrations");
-  const recorded = rows[0]?.["recorded"];
-  if (recorded !== files) throw new Error(`the ledger holds ${String(recorded)} rows; db/migrations has ${files} files`);
-}
-
-/** Steps 4 to 8: from the pending record to the old schema standing on the recorded instance. */
-async function startRecordAndBootstrap(lock: HostLock): Promise<InstanceRecord> {
+/** Steps 4 to 7: from the pending record to the record of the made instance. */
+async function startAndRecord(lock: HostLock): Promise<InstanceRecord> {
   const pending: PendingRecord = { project: BENCH.project, pending: true, startedAt: new Date().toISOString() };
   assertTheHostLock(lock);
   writeListFile({ instances: [], pending });
@@ -183,37 +148,27 @@ async function startRecordAndBootstrap(lock: HostLock): Promise<InstanceRecord> 
   // this make started. Anything older that carries the label is refused here — a make adopts nothing.
   const made = selectRemovalTargets(containers, pending, await labelledVolumes());
 
-  const record = await overTcp(async (client) => {
-    const identity = await step("the identity, inside the container and over TCP", () => identityOnBothPaths(database, client));
-    const recorded: InstanceRecord = {
-      ...identity,
-      project: BENCH.project,
-      dbContainer: database.id,
-      containers: made.containers,
-      volumes: made.volumes,
-      madeAt: new Date().toISOString(),
-    };
-    assertTheHostLock(lock);
-    writeListFile({ instances: [recorded] });
+  const identity = await overTcp((client) =>
+    step("the identity, inside the container and over TCP", () => identityOnBothPaths(database, client)),
+  );
 
-    await guarded(client, async (conn) => {
-      assertTheHostLock(lock);
-      await step("the old chain", () => runTheOldChain(database.id, lock));
-      await assertTheLedgerIsWhole(conn);
-    });
-    return recorded;
-  });
-
-  // Only now is it a made instance (SPEC §5b.3). Nothing waits between this and the answer, so a
-  // command told to stop either fails here, and step 9 removes what it made, or had already made it whole.
+  // Step 7. Only now is it a made instance (SPEC §5b.3). Nothing waits between this and the answer, so a
+  // command told to stop either fails here, and step 8 removes what it made, or had already recorded it.
   assertNotToldToStop();
   assertTheHostLock(lock);
-  const whole: InstanceRecord = { ...record, chainAppliedAt: new Date().toISOString() };
-  writeListFile({ instances: [whole] });
-  return whole;
+  const record: InstanceRecord = {
+    ...identity,
+    project: BENCH.project,
+    dbContainer: database.id,
+    containers: made.containers,
+    volumes: made.volumes,
+    madeAt: new Date().toISOString(),
+  };
+  writeListFile({ instances: [record] });
+  return record;
 }
 
-/** Step 9. Removes what this run made, by the same authority as any removal. Its own failure is said and never thrown. */
+/** Step 8. Removes what this run made, by the same authority as any removal. Its own failure is said and never thrown. */
 async function removeWhatThisRunMade(lock: HostLock): Promise<void> {
   try {
     await step("removing what this run made", () => destroyInstance(lock));
@@ -233,7 +188,7 @@ export async function makeInstance(lock: HostLock): Promise<InstanceRecord> {
 
   await step(`the network ${BENCH.network}`, () => standOnTheLoopbackNetwork(lock));
   try {
-    return await startRecordAndBootstrap(lock);
+    return await startAndRecord(lock);
   } catch (firstFailure) {
     await removeWhatThisRunMade(lock);
     throw firstFailure;

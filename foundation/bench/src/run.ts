@@ -6,8 +6,6 @@ import { home, repositoryRoot } from "./bench.ts";
 export type RunOptions = {
   /** Every run is bounded: a program still running after this is stopped and the run is an error. */
   timeoutMs: number;
-  /** Added to PATH and HOME, which are all a child otherwise gets. */
-  environment?: Readonly<Record<string, string>>;
   /**
    * For a child that makes or changes the stack (SPEC §5b.2): the descriptor of
    * the host lock's open file. The child keeps the kernel's lock until it ends —
@@ -48,8 +46,8 @@ function excerptOf(printed: string): string {
 
 /**
  * One program with an argument array — never a shell string — run from the
- * repository root. Its environment is PATH, HOME and what `environment` adds:
- * nothing else of the caller's reaches it, so no variable of the caller's shell
+ * repository root. Its environment is PATH and HOME: nothing else of the
+ * caller's reaches it, so no variable of the caller's shell
  * can point it at another database. Answers what it printed; any ending but
  * exit 0 is an error that carries what it said.
  *
@@ -59,7 +57,7 @@ function excerptOf(printed: string): string {
  * removal of its own, which goes by project name.
  */
 export function run(file: string, args: readonly string[], options: RunOptions): Promise<string> {
-  const env = { PATH: process.env.PATH ?? "", HOME: home, ...options.environment };
+  const env = { PATH: process.env.PATH ?? "", HOME: home };
   const called = `${file} ${args.join(" ")}`;
   const lockDescriptor = options.holdingTheLock;
   return new Promise((resolve, reject) => {

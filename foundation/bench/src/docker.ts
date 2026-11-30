@@ -110,7 +110,7 @@ export async function removeVolume(name: string): Promise<void> {
 
 /**
  * The server inside one container, asked through `docker exec` on the
- * container's id — the path the old chain takes. A `Queryable` for one select
+ * container's id — the path that needs no published port. A `Queryable` for one select
  * at a time: the server answers it as JSON, so the rows keep its column names.
  */
 export function serverInside(containerId: string): Queryable {

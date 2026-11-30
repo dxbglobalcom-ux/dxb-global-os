@@ -11,7 +11,6 @@ import {
   standingVolumes,
 } from "./docker.ts";
 import type { BenchContainer } from "./docker.ts";
-import { decide } from "./guard.ts";
 import { readIdentity, sameIdentity } from "./identity.ts";
 import type { Identity } from "./identity.ts";
 import { readListFile, writeListFile } from "./instances.ts";
@@ -39,10 +38,9 @@ const moreRecordsThanOne = (list: ListFile): string | undefined =>
 
 /**
  * Pure: what the labelled containers, the labelled volumes and the list file
- * say together (SPEC §5b.3, §5b.4). Standing is one record whose chain was
- * applied and that explains every container and every volume, each of its
- * containers running; absent is no container, no volume and an empty list;
- * everything between is foreign.
+ * say together (SPEC §5b.3, §5b.4). Standing is one record that explains every
+ * container and every volume, each of its containers running; absent is no
+ * container, no volume and an empty list; everything between is foreign.
  */
 export function statusOf(containers: readonly BenchContainer[], labelled: readonly VolumeFacts[], list: ListFile): Status {
   const foreign = (detail: string): Status => ({ state: "foreign", detail });
@@ -65,8 +63,6 @@ export function statusOf(containers: readonly BenchContainer[], labelled: readon
   if (running < record.containers.length) {
     return foreign(`of the ${record.containers.length} recorded containers, ${running} are running`);
   }
-  // A record is not yet a made instance: the old chain is seen whole before it says so.
-  if (record.chainAppliedAt === undefined) return foreign(`the chain did not finish on the instance recorded at ${record.madeAt}`);
   return { state: "standing", record };
 }
 
@@ -76,8 +72,7 @@ export async function instanceStatus(): Promise<Status> {
 
 /**
  * While the recorded database container runs, the server inside it — asked by
- * `docker exec` on its id — must be the recorded database, and never a cluster
- * the guard refuses by name, whatever the record says (SPEC §5b.5). Anything
+ * `docker exec` on its id — must be the recorded database (SPEC §5b.5). Anything
  * else, an identity that cannot be read included, refuses the removal.
  */
 async function assertTheRecordedDatabase(containers: readonly BenchContainer[], record: InstanceRecord): Promise<void> {
@@ -88,11 +83,6 @@ async function assertTheRecordedDatabase(containers: readonly BenchContainer[], 
     answered = await readIdentity(serverInside(database.id));
   } catch (cause) {
     throw new RemovalRefused(`the database container ${named(database)} runs and does not say who it is: ${String(cause)}`);
-  }
-  // The refused list is asked before the record: a record that names a refused cluster explains nothing.
-  const byTheGuard = decide(answered, []);
-  if (!byTheGuard.allowed && byTheGuard.reason !== "not-listed") {
-    throw new RemovalRefused(`the database container ${named(database)} answers the cluster of the ${byTheGuard.reason}, ${answered.sysid}`);
   }
   if (!sameIdentity(answered, record)) {
     throw new RemovalRefused(

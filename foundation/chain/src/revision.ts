@@ -5,7 +5,7 @@ import { lstatSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { utf8Of } from "./snapshot/text.ts";
 
-/** The chain's own directories of `db/` (SPEC §3 fact 2): `db/` holds the old system's too. */
+/** The chain's directories (SPEC §3 fact 2): three of `db/`. */
 const THE_CHAINS = ["db/schema/", "db/functions/", "db/reference/"] as const;
 
 /** The same directories as the bytes a path git prints begins with: a path is judged as bytes before it is a name. */

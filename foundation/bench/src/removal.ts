@@ -12,23 +12,6 @@ export class RemovalRefused extends Error {
 /** A make that died before it could write its record. */
 export type PendingRecord = { project: string; pending: true; startedAt: string };
 
-// The company's project and the old bench's. Nothing that carries either is ever removed here.
-const REFUSED_PROJECTS = ["DxB_Global_OS", "DxB_Build"] as const;
-
-const refusedProjectIn = (text: string): string | undefined => REFUSED_PROJECTS.find((project) => text.includes(project));
-
-/** Throws when any of the names carries a refused project — a container's label, its name, or a volume's name. */
-function refuseWhatCarriesARefusedProject(found: readonly ContainerFacts[], volumes: readonly string[]): void {
-  for (const container of found) {
-    const refused = refusedProjectIn(container.project) ?? refusedProjectIn(container.name);
-    if (refused !== undefined) throw new RemovalRefused(`container ${container.name} (${container.id}) carries ${refused}`);
-  }
-  for (const volume of volumes) {
-    const refused = refusedProjectIn(volume);
-    if (refused !== undefined) throw new RemovalRefused(`volume ${volume} carries ${refused}`);
-  }
-}
-
 /** A moment taken to its whole second: Docker gives a volume's creation no finer. */
 const wholeSecondOf = (moment: string): number => Math.floor(Date.parse(moment) / 1_000);
 
@@ -52,11 +35,8 @@ export function selectRemovalTargets(
   record: InstanceRecord | PendingRecord | undefined,
   labelled: readonly VolumeFacts[],
 ): { containers: string[]; volumes: string[] } {
-  const recordedVolumes = record !== undefined && !("pending" in record) ? record.volumes : [];
   const mounted = found.flatMap((container) => container.volumes);
   const carryingTheLabel = labelled.map((volume) => volume.name);
-  // A refused name is refused wherever it stands — also in a record's text, which removes nothing.
-  refuseWhatCarriesARefusedProject(found, [...recordedVolumes, ...mounted, ...carryingTheLabel]);
 
   if (record === undefined) {
     const unexplained = [...found.map((container) => container.name), ...carryingTheLabel.map((name) => `volume ${name}`)];

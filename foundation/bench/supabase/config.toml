@@ -1,14 +1,14 @@
-# The foundation's own bench (B85, stage 0, piece 1) — a local Supabase stack beside the old ones.
+# The foundation's own bench (B85, stage 0, piece 1) — a local Supabase stack.
 #
-# A copy of the old bench's construction/supabase/config.toml with two things changed and nothing else:
+# A Supabase CLI config whose two things are the bench's own:
 #
 #   project_id           DxB_Foundation
 #   every port           545NN
 #
 # The stack is made and destroyed by one command, `pnpm foundation:instance up|down|fresh|status`
 # (foundation/bench/src), which starts it on a Docker network that binds every published port to
-# 127.0.0.1 — the CLI itself would publish them to the whole network. The schema is not built by the
-# CLI: the command applies the old chain once, and the foundation's own chain comes after it.
+# 127.0.0.1 — the CLI itself would publish them to the whole network. The schema is built neither by
+# the CLI nor by the command: the foundation's own chain builds it on the made instance.
 #
 # Not generated: edited by hand, and the command refuses to start when the project id or the two
 # ports here differ from the ones it knows.

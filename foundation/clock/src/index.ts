@@ -14,8 +14,8 @@ export const CLOCK_SCHEMA_VERSION = 36;
 
 /** The library's options for the foundation's clock: exactly these, whoever opens it. */
 export function clockOptions(connectionString: string): ConstructorOptions {
-  // The driver lets a name written in the address win over the option below; the clock's sessions are told from
-  // the old clock's by this name, so an address that brings its own is refused.
+  // The driver lets a name written in the address win over the option below; the clock's sessions are told apart
+  // from every other session by this name, so an address that brings its own is refused.
   if (/[?&]application_name=/i.test(connectionString)) {
     throw new Error("the clock's connection names itself os_clock: the address must not carry application_name");
   }
