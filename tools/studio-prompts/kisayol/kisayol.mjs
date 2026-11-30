@@ -8,7 +8,7 @@
 //   verdict  appends his verdict to verdicts.tsv; never rewrites a row
 //   render   build + the Codex image tool, headless, on the ChatGPT subscription (measured 2026-11-08:
 //            80 s, the reference product kept) → one native PNG; stills only (video: the media lane)
-// The cupboard itself is packages/gateway/plugins/kisayol/skills/kisayol (read by sessions through
+// The cupboard itself is tools/studio-prompts/kisayol/plugin/skills/kisayol (read by sessions through
 // ~/.claude/skills/kisayol and by the studio's seats through their plugin grant). No packages used.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync, appendFileSync, statSync, mkdtempSync, copyFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "..", "..", "..");
-export const SKILL_DIR = join(REPO, "packages/gateway/plugins/kisayol/skills/kisayol");
+export const SKILL_DIR = join(HERE, "plugin/skills/kisayol");
 const APPROVALS = join(REPO, "scripts/governance/ceo-approvals.json");
 const VERDICTS = join(HERE, "verdicts.tsv");
 

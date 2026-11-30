@@ -18,7 +18,7 @@ import {
 } from "../../tools/studio-prompts/kisayol/kisayol.mjs";
 
 const REPO = join(__dirname, "..", "..");
-const SKILL = join(REPO, "packages/gateway/plugins/kisayol/skills/kisayol");
+const SKILL = join(REPO, "tools/studio-prompts/kisayol/plugin/skills/kisayol");
 const APPROVALS = join(REPO, "scripts/governance/ceo-approvals.json");
 
 function recipe(fields: Record<string, string>, prompt: string): string {

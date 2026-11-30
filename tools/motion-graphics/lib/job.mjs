@@ -8,7 +8,7 @@ import vm from "node:vm";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPOSITORY = resolve(HERE, "../../..");
-export const TEMPLATES = resolve(HERE, "../../../packages/gateway/plugins/dxb-motion-graphics/skills/dxb-motion-graphics/templates");
+export const TEMPLATES = resolve(HERE, "../plugin/skills/dxb-motion-graphics/templates");
 
 const FOLDERS = ["assets", "refs", "board", "page", "page/fonts", "page/lib", "sound", "out"];
 // HyperFrames serves the page's own folder and nothing above it: a "../" path is a lint error and a

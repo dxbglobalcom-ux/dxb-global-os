@@ -3488,7 +3488,7 @@
     "what": "He ordered the holding's own motion-graphics skill: the tutorial he sent is learned, then its method — improved where it can be — becomes a skill for the Media Studio, the Web Studio, the agency and the construction's own sessions; what the holding already has is used and not written again, its own studios first, outside material when needed; the result is to make the viewer say 'wow'. The skill ChatGPT wrote the day before is deleted on his word. An ORDER, not an acceptance: no film and no part of the skill is accepted until his eye.",
     "verbatim": "ben bu videoyu senin öğrenmeni istiyorum. Öğren ne diyor falan filan. Daha sonra bizim için bunu bir skill haline getirmeni istiyorum. … bizim onun söylediği hani şu lazım, bu lazım falan bize zaten varsa onu yazmamıza gerek yok. … Ama önce kendi stüdyolarımızı kullanacağız. … Sen kendinkini, siz kendinkini yapın. Onu direkt silin ya.",
     "conditions": "Nothing is accepted by this entry. His whole message is in .planning/quick/20261112-motion-graphics/blind/brief.md.",
-    "where": ".planning/board-rows/B43.md (the motion-graphics leg) · .planning/board-rows/B84.md (pointer) · packages/gateway/plugins/dxb-motion-graphics/ · tools/motion-graphics/"
+    "where": ".planning/board-rows/B43.md (the motion-graphics leg) · .planning/board-rows/B84.md (pointer) · tools/motion-graphics/plugin/ · tools/motion-graphics/"
   },
   "quota-managed-with-the-work-2026-11-12": {
     "date": "2026-11-12",
@@ -3507,7 +3507,7 @@
     "date": "2026-11-13",
     "what": "The motion-graphics skill's bar for a film is what a viewer sees: striking transitions and no error that catches the eye. Its new pixel checks and the Gemini motion reading only point where to look and the eye decides; a difference only a machine finds is not chased and a film is not made over for one. Said when the new same-second check found a small render-to-render difference in film 1's second round that he had not seen, and after a motion reading had called the logo-to-phone growth a warped flaw. The difference was dropped: no work on it.",
     "verbatim": "Ya böyle çok ya incik cincik yapılmasın yani, tamam mı? … Fark küçük dedim bak. Yani o bana gönderdiğin şeyde ben bir şey çok net fark etmedim aslında. Fark ettiğim gözle görünür bir şey varsa onları söylerim. İşte bu skill de yani böyle işi zorlaştırıp berbat hale getirmesin. Mükemmel yani böyle güzelleştirsin, tamam mı? Güzelleştirecek. Ama böyle göze çarpan hataları olmayacak. Ama böyle bilgisayar mekanik böyle birisi durdurup böyle küçücük hataların da şey yapmaya gerek yok bunlara ya. … Önemli olan cool geçişler yani böyle. … Bariz hatalar bizim için önemli.",
-    "where": "packages/gateway/plugins/dxb-motion-graphics/skills/dxb-motion-graphics/SKILL.md (step 7)"
+    "where": "tools/motion-graphics/plugin/skills/dxb-motion-graphics/SKILL.md (step 7)"
   },
   "model-week-read-from-usage-address-2026-11-13": {
     "date": "2026-11-13",

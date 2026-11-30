@@ -12,7 +12,7 @@ import { mg as mgCommand, run } from "../../tools/motion-graphics/mg.mjs";
 
 export const REPO = join(__dirname, "..", "..");
 export const MG = join(REPO, "tools/motion-graphics/mg.mjs");
-export const SKILL = join(REPO, "packages/gateway/plugins/dxb-motion-graphics/skills/dxb-motion-graphics");
+export const SKILL = join(REPO, "tools/motion-graphics/plugin/skills/dxb-motion-graphics");
 export const TEMPLATES = join(SKILL, "templates");
 export const FIRST_GOOD = "0.9.38";
 export const FPS = 30;
