@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""THE LEDGER'S STAND-IN, for the fleet's composition case (tests/b46/fleet-by-platform.test.ts).
+"""THE LEDGER'S STAND-IN, for the fleet's composition case (tools/tests/research/fleet-by-platform.test.ts).
 
 It is copied over scripts/evidence.py INSIDE the bench's copy of the engine, never in the
 repository, and answers the two subcommands the fleet itself calls, in the shapes the contract

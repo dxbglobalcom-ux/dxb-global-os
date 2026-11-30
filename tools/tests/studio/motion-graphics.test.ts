@@ -22,7 +22,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { run, toolSeconds } from "../../tools/motion-graphics/mg.mjs";
+import { run, toolSeconds } from "../../../tools/motion-graphics/mg.mjs";
 import {
   FILM, FPS, MG, REPO, SKILL, TEMPLATES, antiPhase, askForWebGL, blip, cues, ebuReference, editJson, film, initJob,
   makeFilm, mg, missingTools, ownState, plainPage, recorder, sh, sha, shaped, tick, verdict,

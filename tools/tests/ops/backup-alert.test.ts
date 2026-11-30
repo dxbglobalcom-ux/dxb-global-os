@@ -1,5 +1,5 @@
 // B72 — A FAILED NIGHT IS SAID ALOUD, and only about the night that failed. These tests drive the real
-// scripts/backup/backup-alert.sh and scripts/backup/install-units.sh on the fakes of tests/ops/backup-fakes.ts
+// scripts/backup/backup-alert.sh and scripts/backup/install-units.sh on the fakes of tools/tests/ops/backup-fakes.ts
 // (`notify-send`, `sleep`, `systemctl`), and read the two units as they are written. No systemd is touched.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

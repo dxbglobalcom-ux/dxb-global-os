@@ -20,12 +20,12 @@
 // numbers the prose claims against the number the code holds, the cover map, the config file's
 // parseability, the ONE-OWNER rule for the judge, the order of the login guard, and that every
 // script compiles. Behaviour — what the engine DECIDES when a real page arrives — is not guessed
-// here; it is executed in tests/b46/*.test.ts.
+// here; it is executed in tools/tests/research/*.test.ts.
 //
 // Run it:
 //   bash scripts/research-ruler.sh              — the ruler's table
 //   bash scripts/research-ruler.sh --verdicts   — plus one RULER-VERDICT line per rule
-//   npx vitest run tests/b46/research-ruler.test.ts
+//   npx vitest run --config tools/tests/vitest.config.ts tools/tests/research/research-ruler.test.ts
 //
 // Exit: 0 when every rule passes, 1 on any failure.
 
@@ -34,7 +34,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "
 import { dirname, join, relative, resolve } from "node:path";
 
 const HERE = dirname(resolve(import.meta.filename));
-export const REPO = resolve(HERE, "..", "..");
+export const REPO = resolve(HERE, "..", "..", "..");
 
 /** THE CONSTANTS — every threshold and every declared fact of this ruler lives here. */
 export const RULER = {

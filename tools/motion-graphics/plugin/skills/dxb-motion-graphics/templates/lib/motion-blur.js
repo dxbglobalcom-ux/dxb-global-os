@@ -24,7 +24,7 @@
 //   'unorm8'   8 bits, from a browser that does not give half floats. The same steps run and each
 //              one rounds: the same picture comes back up to 2 levels off at 16 samples, 5 at 64.
 // Both were measured on real canvases in HyperFrames' Chrome 152 on 2026-11-13, and
-// tests/b43/motion-graphics-film.host.test.ts measures them again at every run. Nothing is refused on
+// tools/tests/studio/motion-graphics-film.host.test.ts measures them again at every run. Nothing is refused on
 // 8 bits — the blur is still drawn; a film in which that shift would show reads the answer.
 //
 // The picture is still a pure function of t: the sample times depend on nothing else, and the work

@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-const MCPX = resolve(__dirname, "../../.claude/skills/dxb-research/scripts/mcpx.sh");
+const MCPX = resolve(__dirname, "../../../.claude/skills/dxb-research/scripts/mcpx.sh");
 const KEY = "not-a-real-octen-value";
 
 // Octen's answer, in the shape the live door sent on 2026-11-25 (fields the door does not print left out).

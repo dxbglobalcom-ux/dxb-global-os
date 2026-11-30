@@ -290,7 +290,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   every commit.
 - The commit hook runs by itself on every commit: the secret scan (gitleaks); the records ruler when
   STATE, the board or the ledger change; the opening ruler when the core, a skill or the opening hook
-  change; the research ruler and `tests/b46` when the research engine changes.
+  change; the research ruler and `tools/tests/research` when the research engine changes.
 
 ## 6. Commit, tell, record
 

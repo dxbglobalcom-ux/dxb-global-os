@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 
 const HERE = dirname(resolve(import.meta.filename));
-export const REPO = resolve(HERE, "..", "..");
+export const REPO = resolve(HERE, "..", "..", "..");
 export const SKILL = join(REPO, ".claude/skills/dxb-research");
 
 export interface Bench {

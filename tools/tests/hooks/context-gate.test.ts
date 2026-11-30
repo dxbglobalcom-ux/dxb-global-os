@@ -34,7 +34,7 @@ const readable = (h: string) => ["dxb-context-gate.py", "dxb-statusline.js", "..
 });
 const FOUND = process.env.DXB_HOOKS_FORCE_UNREADABLE === "1" ? undefined : CANDIDATES.find(readable);
 const HOOKS_REASON = FOUND ? null : `hooks unreadable as ${userInfo().username} — tried ${CANDIDATES.join(", ")}; ` +
-  `the sandboxed battery cannot read the CEO's home; run "pnpm vitest run tests/hooks" as the host user`;
+  `the sandboxed battery cannot read the CEO's home; run "pnpm vitest run --config tools/tests/vitest.config.ts tools/tests/hooks" as the host user`;
 if (HOOKS_REASON) console.warn(`SKIPPED — ${HOOKS_REASON}`);
 const describe = (title: string, fn: () => void) =>
   HOOKS_REASON ? vdescribe.skip(`[SKIPPED — ${HOOKS_REASON}] ${title}`, fn) : vdescribe(title, fn);
@@ -489,7 +489,7 @@ describe("his numbers stand in one place, and the gate is wired", () => {
 describe("the live hooks equal their tracked copies in scripts/ops", () => {
   for (const [name, live] of [["dxb-context-gate.py", GATE], ["dxb-statusline.js", STATUS_LINE]] as const) {
     it(name, () => {
-      const tracked = join(__dirname, "..", "..", "scripts", "ops", name);
+      const tracked = join(__dirname, "..", "..", "..", "scripts", "ops", name);
       expect(readFileSync(live, "utf8") === readFileSync(tracked, "utf8"),
         `${live} differs from ${tracked} — bring the change into the repository and run install-cost-gate.sh`).toBe(true);
     });

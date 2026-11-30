@@ -1,9 +1,9 @@
 // B72 — THE NIGHT LEAVES THE MACHINE ENCRYPTED, AND IS PROVEN WHERE IT LANDED. The off-site leg of
 // scripts/backup/laptop-pg-dump.sh: the set's three files travel as ONE file, a tar encrypted on this machine to a
 // public key, and land as the one asset of a GitHub release named after the night. These tests drive the real job
-// on the fakes of tests/ops/backup-fakes.ts: `gh` is a fake that keeps its GitHub in a folder, gpg is the real one
+// on the fakes of tools/tests/ops/backup-fakes.ts: `gh` is a fake that keeps its GitHub in a folder, gpg is the real one
 // on a throwaway key pair — so a test opens what was shipped with the private half and looks inside. The local set
-// is in tests/ops/backup-job.test.ts.
+// is in tools/tests/ops/backup-job.test.ts.
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";

@@ -21,9 +21,9 @@ import { describe, expect, it } from "vitest";
 import {
   closuresWithoutHisWord,
   closedRowCount,
-} from "../../scripts/governance/closure-guard.mjs";
+} from "../../../scripts/governance/closure-guard.mjs";
 
-const REPO = join(import.meta.dirname, "..", "..");
+const REPO = join(import.meta.dirname, "..", "..", "..");
 const BOARD = join(REPO, "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md");
 const APPROVALS = join(REPO, "scripts/governance/ceo-approvals.json");
 

@@ -14,7 +14,7 @@
  *
  * A note, not a story: one sentence, no newline, no `|`, at most 140
  * characters. The row must still pass the records ruler's R5 ceiling (1,600
- * bytes, tests/b43/records-truth.ts) after the note — if it would not, nothing
+ * bytes, tools/tests/records/records-truth.ts) after the note — if it would not, nothing
  * is written and the row's detail has to move to its file first.
  *
  * The row file is written before the board. A board that already carries the

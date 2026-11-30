@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll } from "vitest";
 
-const ROOT = resolve(__dirname, "../..");
+const ROOT = resolve(__dirname, "../../..");
 export const DRILL = join(ROOT, "scripts/backup/restore-drill.sh");
 const INVENTORY_SQL = join(ROOT, "scripts/backup/inventory.sql");
 export const COMPANY = "supabase_db_DxB_Global_OS";

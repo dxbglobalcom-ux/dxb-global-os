@@ -7,8 +7,8 @@
 // under the audit law of 2026-09-15; it is RED on the hook as it stood that day and must stay
 // green on every hook after it.
 //
-//   node --no-warnings tests/hooks/session-start-fits.ts        — the table, exit 1 on any failure
-//   npx vitest run tests/hooks/session-start-fits.test.ts       — the same rules under vitest
+//   node --no-warnings tools/tests/hooks/session-start-fits.ts      — the table, exit 1 on any failure
+//   npx vitest run --config tools/tests/vitest.config.ts tools/tests/hooks/session-start-fits.test.ts — the same rules under vitest
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,7 +32,7 @@ export type Verdict = { rule: string; pass: boolean; failures: string[] };
 export type RulerReport = { verdicts: Verdict[]; pass: boolean; bytes: number };
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-export const repoRoot = (root?: string) => root ?? join(here, "..", "..");
+export const repoRoot = (root?: string) => root ?? join(here, "..", "..", "..");
 
 export function runHook(root: string, hookPath?: string): string {
   return execFileSync("bash", [hookPath ?? join(root, C.hook)], {

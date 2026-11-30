@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const SWEEP = resolve(__dirname, "../../scripts/governance/sol-dump-sweep.sh");
+const SWEEP = resolve(__dirname, "../../../scripts/governance/sol-dump-sweep.sh");
 const tmp: string[] = [];
 afterAll(() => { for (const d of tmp) rmSync(d, { recursive: true, force: true }); });
 

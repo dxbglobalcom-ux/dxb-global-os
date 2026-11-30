@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A stand-in for Lane A's kapsama.py — for tests/b46/render-from-rows.test.ts only.
+"""A stand-in for Lane A's kapsama.py — for tools/tests/research/render-from-rows.test.ts only.
 
 It writes the argv it was called with to <run>/kapsama-argv.json (argv[1] is the run folder, by the
 contract), then prints a fixed coverage table. KAPSAMA_STUB_FAIL=1 makes it fail the way a broken

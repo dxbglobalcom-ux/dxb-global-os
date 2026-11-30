@@ -40,11 +40,11 @@
 // names an open row in its scope must change that row's line in the staged board too.
 //
 // Usage:
-//   node --no-warnings tests/b43/records-truth.ts              — the table, exit 1 on any failure
-//   node --no-warnings tests/b43/records-truth.ts --verdicts   — plus one RULER-VERDICT line per rule
-//   node --no-warnings tests/b43/records-truth.ts --stale      — R6 only, one STALE line per row, always exit 0 (session-start hook)
-//   node --no-warnings tests/b43/records-truth.ts --commit-msg <file> — R6 on the commit being made, exit 1 on a refusal (commit-msg hook)
-//   npx vitest run tests/b43/records-truth.test.ts             — the ruler bites, and the tree passes
+//   node --no-warnings tools/tests/records/records-truth.ts              — the table, exit 1 on any failure
+//   node --no-warnings tools/tests/records/records-truth.ts --verdicts   — plus one RULER-VERDICT line per rule
+//   node --no-warnings tools/tests/records/records-truth.ts --stale      — R6 only, one STALE line per row, always exit 0 (session-start hook)
+//   node --no-warnings tools/tests/records/records-truth.ts --commit-msg <file> — R6 on the commit being made, exit 1 on a refusal (commit-msg hook)
+//   npx vitest run --config tools/tests/vitest.config.ts tools/tests/records/records-truth.test.ts — the ruler bites, and the tree passes
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -166,8 +166,8 @@ export type Verdict = { rule: string; pass: boolean; failures: string[] };
 export type RulerReport = { verdicts: Verdict[]; pass: boolean };
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-/** repository root: two levels above tests/b43 — or the root handed in */
-export const repoRoot = (root?: string) => root ?? join(here, "..", "..");
+/** repository root: three levels above tools/tests/records — or the root handed in */
+export const repoRoot = (root?: string) => root ?? join(here, "..", "..", "..");
 
 export function readLedger(root: string): Record<string, unknown> {
   return JSON.parse(readFileSync(join(root, C.ledger), "utf8")) as Record<string, unknown>;

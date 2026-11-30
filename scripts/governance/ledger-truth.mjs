@@ -46,7 +46,7 @@ import path from "node:path";
 import { closuresWithoutHisWord, closedRowCount } from "./closure-guard.mjs";
 
 // THE TREE IT READS. This repository — unless DXB_LEDGER_TRUTH_ROOT names another
-// one, which is how tests/governance/ledger-truth.test.ts runs the real gate on a
+// one, which is how tools/tests/governance/ledger-truth.test.ts runs the real gate on a
 // small tree of its own (added 2026-11-17). A run pointed elsewhere says so on
 // every run, because its green says nothing about this corpus.
 const ROOT_OVERRIDE = process.env.DXB_LEDGER_TRUTH_ROOT;

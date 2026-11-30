@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll } from "vitest";
 
-export const ROOT = resolve(__dirname, "../..");
+export const ROOT = resolve(__dirname, "../../..");
 const JOB = join(ROOT, "scripts/backup/laptop-pg-dump.sh");
 const ALERT = join(ROOT, "scripts/backup/backup-alert.sh");
 const INSTALL = join(ROOT, "scripts/backup/install-units.sh");

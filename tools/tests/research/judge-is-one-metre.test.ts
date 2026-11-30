@@ -17,7 +17,7 @@
 // banner a wall — and nobody carried it down.
 //
 // This case is the metre. It runs the REAL sweep on a copy of the engine with the outside world
-// stubbed (tests/b46/engine-copy.ts), and it asserts the verdict the coverage table prints.
+// stubbed (tools/tests/research/engine-copy.ts), and it asserts the verdict the coverage table prints.
 
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";

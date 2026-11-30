@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""THE CLAIM LEDGER'S STAND-IN FOR THE FLEET'S TAIL (tests/b46/completion-gate.test.ts).
+"""THE CLAIM LEDGER'S STAND-IN FOR THE FLEET'S TAIL (tools/tests/research/completion-gate.test.ts).
 
 Copied over scripts/claims.py INSIDE the gate bench's copy of the engine, never in the repository. It keeps
 real state in <run>/claims*.jsonl and answers what the fleet and its stand-in claim hunters call, in the

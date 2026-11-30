@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""THE MODEL'S STAND-IN — no model is called (tests/b46/completion-gate.test.ts).
+"""THE MODEL'S STAND-IN — no model is called (tools/tests/research/completion-gate.test.ts).
 
 THE HUNTER, when launched as one (`--effort low`), plays what FAKE_HUNTER names and leaves with FAKE_RC:
   exit     leaves at once, reads nothing, and says it is finished — the hunters of 2026-09-26 did

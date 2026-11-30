@@ -1,6 +1,6 @@
 // The file-size guard's report: what it counts from the guard's logs, in plain numbers.
 import { describe, expect, it } from 'vitest';
-import { findings, parse, summarize, within } from '../../scripts/ops/dxb-size-report.mjs';
+import { findings, parse, summarize, within } from '../../../scripts/ops/dxb-size-report.mjs';
 
 const ROOT = '/repo';
 const STOPS = [

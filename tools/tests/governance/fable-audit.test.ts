@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const ROOT = resolve(__dirname, "../..");
+const ROOT = resolve(__dirname, "../../..");
 const TOOL = join(ROOT, "scripts/governance/fable-audit.sh");
 const VERDICT = "A1 the seam leaks.";
 const tmp: string[] = [];

@@ -29,7 +29,7 @@ Rows whose closing evidence has a leg the machine cannot check go to the audit t
 
 **The machine enforces it (his order "1-KOY", 2026-08-27).** A board row written `✓ CLOSED`
 carries `<!-- CEO-OK: <id> -->` naming a registered approval, or the battery goes red
-(`scripts/governance/closure-guard.mjs`, `tests/governance/no-closure-without-his-word.test.ts`).
+(`scripts/governance/closure-guard.mjs`, `tools/tests/governance/no-closure-without-his-word.test.ts`).
 There is no "closed on evidence" exemption. You never close a row, including one whose premise
 seems gone; he does.
 

@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-const SKILL = resolve(__dirname, "../../.claude/skills/dxb-research");
+const SKILL = resolve(__dirname, "../../../.claude/skills/dxb-research");
 const SHIM = join(SKILL, "bin", "opencli");
 const XGATE = join(SKILL, "scripts", "xgate.py");
 

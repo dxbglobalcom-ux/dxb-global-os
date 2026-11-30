@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const REPO = join(import.meta.dirname, "..", "..");
+const REPO = join(import.meta.dirname, "..", "..", "..");
 const REFUTER = join(REPO, "scripts", "governance", "refuter.sh");
 const box = mkdtempSync(join(tmpdir(), "refuter-gate-"));
 afterAll(() => rmSync(box, { recursive: true, force: true }));

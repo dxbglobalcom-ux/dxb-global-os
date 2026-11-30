@@ -8,9 +8,9 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect } from "vitest";
-import { mg as mgCommand, run } from "../../tools/motion-graphics/mg.mjs";
+import { mg as mgCommand, run } from "../../../tools/motion-graphics/mg.mjs";
 
-export const REPO = join(__dirname, "..", "..");
+export const REPO = join(__dirname, "..", "..", "..");
 export const MG = join(REPO, "tools/motion-graphics/mg.mjs");
 export const SKILL = join(REPO, "tools/motion-graphics/plugin/skills/dxb-motion-graphics");
 export const TEMPLATES = join(SKILL, "templates");

@@ -15,8 +15,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { Refusal } from "../../tools/motion-graphics/lib/job.mjs";
-import { NoAnswer, request } from "../../tools/motion-graphics/lib/motion-read.mjs";
+import { Refusal } from "../../../tools/motion-graphics/lib/job.mjs";
+import { NoAnswer, request } from "../../../tools/motion-graphics/lib/motion-read.mjs";
 import { FILM, editJson, film, initJob, makeFilm, mg, missingTools, ownState, sh } from "./motion-graphics-fixtures.js";
 
 // A missing tool is said out loud and the tests that need it are skipped; they never pass in silence.

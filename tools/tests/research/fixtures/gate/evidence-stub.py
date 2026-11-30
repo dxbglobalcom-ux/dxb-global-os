@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""THE LEDGER'S STAND-IN FOR THE COMPLETION GATE (tests/b46/completion-gate.test.ts).
+"""THE LEDGER'S STAND-IN FOR THE COMPLETION GATE (tools/tests/research/completion-gate.test.ts).
 
 Copied over scripts/evidence.py INSIDE the bench's copy of the engine, never in the repository. It keeps
 real state in <run>/evidence.jsonl and answers what the fleet and its stand-in hunter call, in the shapes

@@ -13,7 +13,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } fro
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { run } from "../../tools/motion-graphics/mg.mjs";
+import { run } from "../../../tools/motion-graphics/mg.mjs";
 import {
   FILM, FIRST_GOOD, FPS, ONE_FRAME, REPO, TEMPLATES, askForWebGL, blip, cues, editJson, film, firstSoundAt, initJob, lastSoundAt,
   loudestAt, mg, missingTools, ownState, probe, recorder, samples, sh, sha, shaped, verdict,

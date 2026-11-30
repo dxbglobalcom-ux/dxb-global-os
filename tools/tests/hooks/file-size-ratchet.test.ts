@@ -7,10 +7,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, renameSync, symlinkSync, appendFileSync, copyFileSync, chmodSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { blocks, judged, message, note, parseRaw, tokens, verdicts } from '../../scripts/hooks/file-size-ratchet.mjs';
+import { blocks, judged, message, note, parseRaw, tokens, verdicts } from '../../../scripts/hooks/file-size-ratchet.mjs';
 
-const SCRIPT = resolve(__dirname, '../../scripts/hooks/file-size-ratchet.mjs');
-const PRE_COMMIT = resolve(__dirname, '../../scripts/hooks/pre-commit');
+const SCRIPT = resolve(__dirname, '../../../scripts/hooks/file-size-ratchet.mjs');
+const PRE_COMMIT = resolve(__dirname, '../../../scripts/hooks/pre-commit');
 const TEST_HOME = mkdtempSync(join(tmpdir(), 'ratchet-home-'));
 
 describe('file-size ratchet — what it judges', () => {
@@ -275,7 +275,7 @@ describe('file-size ratchet — on real staged changes', () => {
     writeFileSync(join(dir, 'src/new big.ts'), BIG);
     git(dir, 'add', '-A');
     const via = join(mkdtempSync(join(tmpdir(), 'ratchet-link-')), 'hooks');
-    symlinkSync(resolve(__dirname, '../../scripts/hooks'), via);
+    symlinkSync(resolve(__dirname, '../../../scripts/hooks'), via);
     const out = spawnSync('node', [join(via, 'file-size-ratchet.mjs')], { cwd: dir, encoding: 'utf8', env: { ...process.env, HOME: TEST_HOME } });
     expect(out.status).toBe(1);
   });

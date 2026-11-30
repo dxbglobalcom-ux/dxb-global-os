@@ -13,8 +13,8 @@
 // ruler CALLS it and never measures the hook a second way. The cupboard page (B47 L3) has its
 // rule R5 since 2026-09-19; until the page exists the rule names its absence instead of hiding it.
 //
-//   node --no-warnings tests/hooks/opening-budget.ts        — the table, exit 1 on any failure
-//   npx vitest run tests/hooks/opening-budget.test.ts       — the same rules under vitest, biting on copies
+//   node --no-warnings tools/tests/hooks/opening-budget.ts      — the table, exit 1 on any failure
+//   npx vitest run --config tools/tests/vitest.config.ts tools/tests/hooks/opening-budget.test.ts — the same rules under vitest, biting on copies
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -49,7 +49,7 @@ export type RulerReport = {
 };
 
 const here = fileURLToPath(new URL(".", import.meta.url));
-export const repoRoot = (root?: string) => root ?? join(here, "..", "..");
+export const repoRoot = (root?: string) => root ?? join(here, "..", "..", "..");
 const bytes = (s: string) => Buffer.byteLength(s, "utf8");
 
 /** frontmatter `name:` + `description:` (a description may run over several lines) — what the harness lists at the opening */
@@ -96,7 +96,7 @@ export function measure(inp: Inputs): RulerReport {
     failures: skills <= C.maxSkills ? [] : [`${skills} bytes over ${inp.skills.length} skills — heaviest: ${heaviest.join(", ")}`],
   });
   const hookFailures = inp.hook.verdicts.flatMap((x) => (x.pass ? [] : [`${x.rule}: ${x.failures.join("; ")}`]));
-  v.push({ rule: "R3 the position block passes its own ruler (tests/hooks/session-start-fits.ts)", pass: inp.hook.pass, failures: hookFailures });
+  v.push({ rule: "R3 the position block passes its own ruler (tools/tests/hooks/session-start-fits.ts)", pass: inp.hook.pass, failures: hookFailures });
   v.push({ rule: `R4 the repo-owned opening — core + project skills + position block — is ≤ ${C.maxTotal} bytes`, pass: total <= C.maxTotal, failures: total <= C.maxTotal ? [] : [`${total} bytes`] });
   if (cupboard === null) {
     v.push({ rule: `R5 the cupboard page (${C.cupboard}) is ≤ ${C.maxCupboard} bytes — NOT YET WRITTEN (row B47 L3)`, pass: true, failures: [] });

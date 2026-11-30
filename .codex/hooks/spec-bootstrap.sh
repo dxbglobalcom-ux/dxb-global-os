@@ -18,7 +18,7 @@
 # refuses hook output of that size and hands the session a 2 KB preview and a file path, and the
 # session opens the file by hand, which is the laziness of 2026-08-10 caused by this hook itself.
 # The cut is by BYTES now, at a sentence boundary, inside a budget the harness delivers whole
-# (tests/hooks/session-start-fits.test.ts holds the budget and proves it). HIS LAST ORDER keeps
+# (tools/tests/hooks/session-start-fits.test.ts holds the budget and proves it). HIS LAST ORDER keeps
 # the newest block and counts the older ones out loud; they are history and belong to
 # STATE-ARCHIVE.md.
 #
@@ -26,7 +26,7 @@
 # hepsini bilmesi lazım": a fourth block, THE CUPBOARD, delivers .claude/CUPBOARD.md — one page
 # naming every drawer (doors, plugins, MCP servers, the fleet, the operator) and how it opens. The
 # three budgets above it shrank to make room inside the same 8,000 bytes (3300/2700/1100 →
-# 2500/2200/1000 + 1500, the last equal to ruler R5 so a page the ruler passes arrives whole), measured; tests/hooks/opening-budget.ts R5 keeps the page one page.
+# 2500/2200/1000 + 1500, the last equal to ruler R5 so a page the ruler passes arrives whole), measured; tools/tests/hooks/opening-budget.ts R5 keeps the page one page.
 set -euo pipefail
 ROOT="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 STATE="$ROOT/.planning/STATE.md"
@@ -74,27 +74,10 @@ cupboard=$(cat "$CUPBOARD" 2>/dev/null || true)               # one page: what e
 
 next_budget=2000
 
-# His list item 2 (his yes of 2026-10-04): a locked tool returns only when the repository's manifest
-# carries its new text, and putting it there is the construction's step — a person reads the locked text
-# first (pnpm construction:pins:add). So the opening names the locks that wait for it, read from the
-# company engine with SELECT only. Empty is silent; an engine that does not answer within 3 s is silent
-# too — the opening must never hang on it.
-locks=$(timeout 3 docker exec -i supabase_db_DxB_Global_OS psql -U postgres -d postgres -At -c \
-  "SELECT count(*) || '|' || coalesce(string_agg(coalesce(a.id::text, p.server || '/' || p.tool), ', ' ORDER BY a.id), '')
-     FROM tool_pins p
-     LEFT JOIN LATERAL (SELECT id FROM audit_log WHERE action = 'tool_quarantined'
-                          AND payload->>'server' = p.server AND payload->>'tool' = p.tool
-                        ORDER BY id DESC LIMIT 1) a ON true
-    WHERE p.quarantined" </dev/null 2>/dev/null || true)
-locks_line=""
-if [[ "$locks" =~ ^([1-9][0-9]*)\|(.*)$ ]]; then
-  locks_line="LOCKED TOOLS WAITING FOR THE MANIFEST: ${BASH_REMATCH[1]} (audit ${BASH_REMATCH[2]}) — read each: pnpm construction:pins:add <audit_id>; vouch with --yes; commit."
-fi
-
 # The CEO, 2026-10-09 ("Bana eski şeyleri getirip önüme koymayın artık"): a board row that work has
 # passed — a commit scoped to its id, newer than the row's last edit (the records ruler's R6) — is named
 # here before a session can repeat it as current. Empty is silent; two git calls, ~0.3 s, capped at 3 s.
-stale=$(timeout 3 node --no-warnings "$ROOT/tests/b43/records-truth.ts" --stale 2>/dev/null || true)
+stale=$(timeout 3 node --no-warnings "$ROOT/tools/tests/records/records-truth.ts" --stale 2>/dev/null || true)
 stale_line=""
 if [[ -n "$stale" ]]; then
   # Budgeted (Sol B5, 2026-10-09): at most five rows, each cut to 200 characters, so the position block
@@ -103,7 +86,7 @@ if [[ -n "$stale" ]]; then
   stale_head=$(printf '%s\n' "$stale" | head -5 | cut -c1-200)
   stale_more=""
   (( stale_n > 5 )) && stale_more="
-(+$((stale_n - 5)) more — node --no-warnings tests/b43/records-truth.ts --stale)"
+(+$((stale_n - 5)) more — node --no-warnings tools/tests/records/records-truth.ts --stale)"
   stale_line="BOARD ROWS BEHIND THEIR WORK — measure before you repeat them; the job that moved them rewrites them:
 $stale_head$stale_more"
 fi
@@ -117,13 +100,18 @@ if [[ -s "$exa_flag" ]]; then
   exa_line="EXA KEY OR CREDIT RAN OUT since $(cut -d' ' -f1 "$exa_flag") — tell him in your first reply, in one line: research uses Exa keyless until credit is added (dashboard.exa.ai, Billing); adding credit is money out, his call."
 fi
 
+# The notices above are not in the sections' budgets: while one is raised, the NEXT section gives up its bytes, so
+# the block stays inside the 8,000 the harness delivers whole (measured 2026-11-29: the Exa notice alone put the
+# block at 8,547 and the opening ruler red for every door commit).
+notices="${stale_line}${exa_line}"
+if [[ -n "$notices" ]]; then next_budget=$(( next_budget - ${#notices} - 120 )); (( next_budget < 800 )) && next_budget=800; fi
+
 cat <<EOF
 === DXB — WHERE THE WORK STANDS ===
 Always-on core: AGENTS.md (authority order, the boundaries, the doors).
 Open work: HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md — the single register.
 Asked to learn the holding? dxb-start. A job: dxb-team3.
-${locks_line:+$locks_line
-}${stale_line:+$stale_line
+${stale_line:+$stale_line
 }${exa_line:+$exa_line
 }
 YOUR FIRST REPLY TELLS HIM WHERE THE WORK STANDS, THEN ANSWERS HIM (core §0).

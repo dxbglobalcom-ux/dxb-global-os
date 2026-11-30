@@ -22,7 +22,7 @@ const readable = (h: string) => [join("hooks", "dxb-cost-gate.py"), "settings.js
 });
 const FOUND = process.env.DXB_HOOKS_FORCE_UNREADABLE === "1" ? undefined : CANDIDATES.find(readable);
 const REASON = FOUND ? null : `cost gate unreadable as ${userInfo().username} — tried ${CANDIDATES.join(", ")}; ` +
-  `the sandboxed battery cannot read the CEO's home; run "pnpm vitest run tests/hooks" as the host user`;
+  `the sandboxed battery cannot read the CEO's home; run "pnpm vitest run --config tools/tests/vitest.config.ts tools/tests/hooks" as the host user`;
 if (REASON) console.warn(`SKIPPED — ${REASON}`);
 const describe = (title: string, fn: () => void) =>
   REASON ? vdescribe.skip(`[SKIPPED — ${REASON}] ${title}`, fn) : vdescribe(title, fn);
@@ -230,7 +230,7 @@ describe("dxb-cost-gate.py — GNU grep, a slice not the file, no long wait in a
 // home — Fable's review, 2026-10-06). The two are one text.
 describe("the live cost gate equals scripts/ops/dxb-cost-gate.py", () => {
   it("byte for byte", () => {
-    const tracked = join(__dirname, "..", "..", "scripts", "ops", "dxb-cost-gate.py");
+    const tracked = join(__dirname, "..", "..", "..", "scripts", "ops", "dxb-cost-gate.py");
     expect(readFileSync(GATE, "utf8") === readFileSync(tracked, "utf8"),
       `${GATE} differs from ${tracked} — bring the change into the repository and run install-cost-gate.sh`).toBe(true);
   });

@@ -25,7 +25,7 @@ import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const ROOT = resolve(__dirname, "../..");
+const ROOT = resolve(__dirname, "../../..");
 const HOOK = join(ROOT, ".claude", "hooks", "dxb-effort-warn.py");
 const SETTINGS = join(ROOT, ".claude", "settings.json");
 const SKILLS = join(ROOT, ".claude", "skills");
@@ -362,7 +362,7 @@ const STATUS_LINE = join(homedir(), ".claude", "hooks", "dxb-statusline.js");
 // these cases SKIP there with their reason, as context-gate.test.ts does (they run on the host).
 const STATUS_LINE_READABLE = (() => { try { accessSync(STATUS_LINE, constants.R_OK); return true; } catch { return false; } })();
 const describeStatusLine = STATUS_LINE_READABLE ? describe
-  : (title: string, fn: () => void) => describe.skip(`[SKIPPED — ${STATUS_LINE} unreadable here; run tests/hooks as the host user] ${title}`, fn);
+  : (title: string, fn: () => void) => describe.skip(`[SKIPPED — ${STATUS_LINE} unreadable here; run tools/tests/hooks as the host user] ${title}`, fn);
 
 describeStatusLine("the status line records /effort even when the payload has no context meter (Sol A4)", () => {
   const render = (dir: string, payload: Record<string, unknown>) => {

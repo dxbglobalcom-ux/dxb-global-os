@@ -47,7 +47,7 @@ fi
 #     engine, its tests or the ruler itself are in the staged change, so an ordinary commit
 #     pays nothing. Measured on 2026-09-17, the day it was written: the engine went into that
 #     commit at 10/10 PASS, having been at 4/10 with 18 failures that morning.
-RESEARCH_TOUCHED=$(git diff --cached --name-only | grep -E '^\.claude/skills/dxb-research/|^tests/b46/|^scripts/research-ruler\.sh$' || true)
+RESEARCH_TOUCHED=$(git diff --cached --name-only | grep -E '^\.claude/skills/dxb-research/|^tools/tests/research/|^scripts/research-ruler\.sh$' || true)
 if [ -n "$RESEARCH_TOUCHED" ]; then
   REPO_TOP=$(git rev-parse --show-toplevel)
   if ! bash "$REPO_TOP/scripts/research-ruler.sh"; then
@@ -65,11 +65,11 @@ if [ -n "$RESEARCH_TOUCHED" ]; then
   # only on a commit that touches the engine; skip it deliberately with DXB_SKIP_B46=1 and
   # say so out loud when you do.
   if [ "${DXB_SKIP_B46:-0}" != "1" ]; then
-    if ! npx --prefix "$REPO_TOP" vitest run --root "$REPO_TOP" tests/b46 >/tmp/dxb-b46.log 2>&1; then
+    if ! npx --prefix "$REPO_TOP" vitest run --config "$REPO_TOP/tools/tests/vitest.config.ts" tools/tests/research >/tmp/dxb-b46.log 2>&1; then
       echo "" >&2
       tail -20 /tmp/dxb-b46.log >&2
-      echo "COMMIT DURDURULDU — motorun kendi test takimi kirmizi (tests/b46)." >&2
-      echo "Duzelt, 'npx vitest run tests/b46' yesil yansin, sonra tekrar commit et." >&2
+      echo "COMMIT DURDURULDU — motorun kendi test takimi kirmizi (tools/tests/research)." >&2
+      echo "Duzelt, 'npx vitest run --config tools/tests/vitest.config.ts tools/tests/research' yesil yansin, sonra tekrar commit et." >&2
       exit 1
     fi
   fi
@@ -78,17 +78,17 @@ fi
 # (3b) THE RECORDS RULER RUNS BEFORE THE COMMIT — same ruling, second class. The records
 #      (.planning/STATE.md, the open board, the approvals ledger) have had their ruler since
 #      2026-09-19, on the CEO's order of that day (ceo-approvals.json,
-#      `records-ruler-ordered-on-his-word-2026-09-19`): tests/b43/records-truth.ts (~0.3 s), which
+#      `records-ruler-ordered-on-his-word-2026-09-19`): tools/tests/records/records-truth.ts (~0.3 s), which
 #      rings when a record still says his eye is awaited on something the ledger holds as
 #      accepted. It runs ONLY when a record or the ruler itself is in the staged change. It reads
 #      the working tree, as the research ruler does.
-RECORDS_TOUCHED=$(git diff --cached --name-only | grep -E '^\.planning/STATE\.md$|^HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK\.md$|^scripts/governance/ceo-approvals\.json$|^tests/b43/records-truth' || true)
+RECORDS_TOUCHED=$(git diff --cached --name-only | grep -E '^\.planning/STATE\.md$|^HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK\.md$|^scripts/governance/ceo-approvals\.json$|^tools/tests/records/records-truth' || true)
 if [ -n "$RECORDS_TOUCHED" ]; then
   REPO_TOP=$(git rev-parse --show-toplevel)
-  if ! node --no-warnings "$REPO_TOP/tests/b43/records-truth.ts"; then
+  if ! node --no-warnings "$REPO_TOP/tools/tests/records/records-truth.ts"; then
     echo "" >&2
     echo "COMMIT DURDURULDU — kayit cetveli kirmizi (yukaridaki tablo): bir kayit, defterin kabul dedigine hala 'gozunu bekliyor' diyor, ya da bir kabulun cetvelde satiri yok." >&2
-    echo "Duzelt, 'node --no-warnings tests/b43/records-truth.ts' yesil yansin, sonra tekrar commit et." >&2
+    echo "Duzelt, 'node --no-warnings tools/tests/records/records-truth.ts' yesil yansin, sonra tekrar commit et." >&2
     exit 1
   fi
 fi
@@ -98,16 +98,16 @@ fi
 #      project skills' listed descriptions and the position block the session-start hook
 #      delivers — has had its byte budget since 2026-09-19, on his order of that day (board row
 #      B47, ceo-approvals.json `opening-discipline-ordered-for-construction-and-holding-2026-09-19`):
-#      tests/hooks/opening-budget.ts (~0.3 s), which calls the position block's own ruler and
+#      tools/tests/hooks/opening-budget.ts (~0.3 s), which calls the position block's own ruler and
 #      rings when any piece, or the three together, has grown past its budget. It runs ONLY when
 #      one of those pieces or the rulers themselves are in the staged change.
-OPENING_TOUCHED=$(git diff --cached --name-only | grep -E '^\.claude/CLAUDE\.md$|^\.claude/skills/|^\.claude/hooks/spec-bootstrap\.sh$|^tests/hooks/' || true)
+OPENING_TOUCHED=$(git diff --cached --name-only | grep -E '^\.claude/CLAUDE\.md$|^\.claude/skills/|^\.claude/hooks/spec-bootstrap\.sh$|^tools/tests/hooks/' || true)
 if [ -n "$OPENING_TOUCHED" ]; then
   REPO_TOP=$(git rev-parse --show-toplevel)
-  if ! node --no-warnings "$REPO_TOP/tests/hooks/opening-budget.ts"; then
+  if ! node --no-warnings "$REPO_TOP/tools/tests/hooks/opening-budget.ts"; then
     echo "" >&2
     echo "COMMIT DURDURULDU — acilis butcesi asildi (yukaridaki tablo)." >&2
-    echo "Duzelt, 'node --no-warnings tests/hooks/opening-budget.ts' yesil yansin, sonra tekrar commit et." >&2
+    echo "Duzelt, 'node --no-warnings tools/tests/hooks/opening-budget.ts' yesil yansin, sonra tekrar commit et." >&2
     exit 1
   fi
 fi

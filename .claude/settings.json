@@ -1,7 +1,6 @@
 {
   "env": {
-    "RIPGREP_CONFIG_PATH": "/home/dxb/DxB Global OS/.ripgreprc",
-    "DXB_CONSTRUCTION_DATABASE_URL": "postgresql://postgres:postgres@127.0.0.1:54422/postgres"
+    "RIPGREP_CONFIG_PATH": "/home/dxb/DxB Global OS/.ripgreprc"
   },
   "permissions": {
     "allow": [

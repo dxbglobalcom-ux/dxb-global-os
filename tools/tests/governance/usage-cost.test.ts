@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const ROOT = resolve(__dirname, "../..");
+const ROOT = resolve(__dirname, "../../..");
 const SCRIPT = join(ROOT, ".planning", "quick", "20261003-runtime-isolation", "usage.mjs");
 
 const dir = mkdtempSync(join(tmpdir(), "usagecost"));

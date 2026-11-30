@@ -18,7 +18,7 @@ import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 const REL = join("scripts", "governance", "sync-codex-mirror.sh");
-const SCRIPT = join(import.meta.dirname, "..", "..", REL);
+const SCRIPT = join(import.meta.dirname, "..", "..", "..", REL);
 // Eleven: one more than the old `head -10` let through.
 const PAGES = Array.from({ length: 11 }, (_, i) => `page-${String(i + 1).padStart(2, "0")}.md`);
 

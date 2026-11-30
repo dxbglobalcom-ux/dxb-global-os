@@ -360,7 +360,7 @@ describe("freeze-guard — the editor is never the designated victim", () => {
     // log, with nothing whatever wrong with the guard. The sibling case above
     // learned the same lesson on 2026-08-23. So: build, observe, and if the
     // resident got there first, build again.
-    const REAPER = join(REPO, "tests/ops/fixtures/b24-subreaper.py");
+    const REAPER = join(REPO, "tools/tests/ops/fixtures/b24-subreaper.py");
     const ORPHAN_PID = join(tmpdir(), "dxb-b24-orphan.pid");
     const LIVE_PID = join(tmpdir(), "dxb-b24-live.pid");
     const cleanup: number[] = [];

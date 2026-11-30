@@ -15,9 +15,9 @@ import {
   buildRecipe,
   appendVerdict,
   codexArgs,
-} from "../../tools/studio-prompts/kisayol/kisayol.mjs";
+} from "../../../tools/studio-prompts/kisayol/kisayol.mjs";
 
-const REPO = join(__dirname, "..", "..");
+const REPO = join(__dirname, "..", "..", "..");
 const SKILL = join(REPO, "tools/studio-prompts/kisayol/plugin/skills/kisayol");
 const APPROVALS = join(REPO, "scripts/governance/ceo-approvals.json");
 

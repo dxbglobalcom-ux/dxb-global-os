@@ -1,9 +1,9 @@
 // B72 — THE BACKUP TELLS THE TRUTH. Measured 2026-11-22: the nightly job had exited 0 for 55 nights while its
 // off-site copy failed every one of them (`scp … && echo OFFSITE_OK` under `set -e`), and on the 22nd it left a
 // 0-byte file under a backup's name because it dumped before the database accepted connections. These tests
-// drive the real scripts/backup/laptop-pg-dump.sh on the fakes of tests/ops/backup-fakes.ts. One night's backup
+// drive the real scripts/backup/laptop-pg-dump.sh on the fakes of tools/tests/ops/backup-fakes.ts. One night's backup
 // is a SET of three files (.planning/quick/20261122-b72-yedek/SET-CONTRACT.md). The off-site copy and the far
-// side's prune are in tests/ops/backup-offsite.test.ts, the alert and the units in tests/ops/backup-alert.test.ts.
+// side's prune are in tools/tests/ops/backup-offsite.test.ts, the alert and the units in tools/tests/ops/backup-alert.test.ts.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
