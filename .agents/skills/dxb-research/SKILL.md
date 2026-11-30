@@ -53,21 +53,21 @@ never skip it silently. Nothing of the holding's own names or unreleased work go
 | Platform | Command |
 |---|---|
 | Everything at once (40 channels, seconds) | `bash "$S/scripts/sweep.sh" "<3-6 words>" <outdir> --tier max --pages 8` |
-| Web | WebSearch · `bash "$S/scripts/mcpx.sh" exa\|tavily\|parallel\|youcom\|firecrawl "<q>" 10` · spare, by name only: `octen` (last of four doors in the 2026-11-25 blind trial: 122/200, exa 183) |
+| Web | WebSearch · `bash "$S/scripts/mcpx.sh" tavily\|parallel\|youcom\|firecrawl "<q>" 10` · spare, by name only: `octen` · Exa is set aside on his word, 2026-11-30: "Bitmişse kenara koyun, atın ya. Bir daha da gelmesin önümüze." |
 | Google | `opencli google search "<q>" -f yaml` · `python3 "$S/scripts/hidden.py" google "<q>"` (Google itself is not read signed-in; it falls to Startpage, then Brave, by design) |
 | Google Maps (places, ratings, review counts) | `python3 "$S/scripts/maps.py" "<q>" [--limit N] [--json]` |
 | X | `opencli twitter search "<q>" -f yaml` · a thread: `opencli twitter thread <url> -f yaml` |
 | YouTube | `opencli youtube search "<q>" -f yaml` · `opencli youtube transcript <url> -f plain` · `opencli youtube comments <url> --limit 100 -f yaml` |
 | TikTok | `opencli tiktok search "<q>" --limit 20 -f yaml` |
-| Instagram | accounts: `opencli instagram search "<q>" -f yaml` · an account's post links: `hidden.py read https://www.instagram.com/<user>/ --wait 6` (the envelope carries `/p/…` and `/reel/…`) · a post: `python3 "$S/scripts/hidden.py" read <post-url> --text --wait 4` · find by topic: `mcpx.sh exa "instagram.com <q>" 10` |
+| Instagram | posts on a topic (signed in): `python3 "$S/scripts/hidden.py" read "https://www.instagram.com/explore/search/keyword/?q=<url-encoded q>" --wait 4` (carries `/p/…` links; `opencli instagram search` answers 404 since 2026-11-30) · an account's post links: `hidden.py read https://www.instagram.com/<user>/ --wait 6` (the envelope carries `/p/…` and `/reel/…`) · a post: `python3 "$S/scripts/hidden.py" read <post-url> --text --wait 4` · find by topic: WebSearch "site:instagram.com <q>" |
 | Facebook | `opencli facebook search "<q>" -f yaml` · a post: `hidden.py read <url> --expand 'See more' --text` |
-| LinkedIn | people: `opencli linkedin people-search "<q>" --limit 10 -f yaml` (each call counts against LinkedIn's monthly search limit — few, not a loop) · a profile: `opencli linkedin profile-read --profile-url <url> -f yaml` · a company: `hidden.py read https://www.linkedin.com/company/<name>/ --text` · someone's posts: `hidden.py read https://www.linkedin.com/in/<handle>/recent-activity/all/ --text` · posts on a topic: `mcpx.sh exa "linkedin.com/posts <q>" 10`, read: `hidden.py read <url> --text` · `opencli linkedin company` and `posts` returned nothing on 2026-10-13 (opencli's layout drift; the pages read fine) |
-| Reddit | `opencli reddit search "<q>" -f yaml` · a thread in full: `opencli reddit read <url> --limit 100 --depth 10 --replies 50 --expand-more true --expand-rounds 5 -f yaml` |
+| LinkedIn | people: `opencli linkedin people-search "<q>" --limit 10 -f yaml` (each call counts against LinkedIn's monthly search limit — few, not a loop) · a profile: `opencli linkedin profile-read --profile-url <url> -f yaml` · a company: `hidden.py read https://www.linkedin.com/company/<name>/ --text` · someone's posts: `hidden.py read https://www.linkedin.com/in/<handle>/recent-activity/all/ --text` · posts on a topic: WebSearch "site:linkedin.com/posts <q>", read: `hidden.py read <url> --text` · `opencli linkedin company` and `posts` returned nothing on 2026-10-13 (opencli's layout drift; the pages read fine) |
+| Reddit | search (signed in): `python3 "$S/scripts/hidden.py" read "https://www.reddit.com/search/?q=<words+joined+by+plus>" --text --wait 5` — `opencli reddit search` is closed since 2026-11-30 (Reddit answers its JSON door with "Blocked") · a thread in full: `opencli reddit read <url> --limit 100 --depth 10 --replies 50 --expand-more true --expand-rounds 5 -f yaml` |
 | Reddit, people counted | `bash "$S/scripts/crowd.sh" urls.txt <outdir> --workers 6` — the only real head-count |
 | Hacker News | `opencli hackernews search "<q>" -f yaml` · `opencli hackernews read <url> -f yaml` |
 | Quora | `hidden.py read <url> --text` |
 | GitHub | `gh search issues "<4 words>" --json title,url,state,createdAt` · `gh search repos "<q>"` |
-| Chinese | `opencli zhihu\|weibo\|xiaohongshu\|bilibili search "<q>" -f yaml` |
+| Chinese | `opencli zhihu\|rednote\|bilibili search "<q>" -f yaml` (Xiaohongshu is `rednote`; `xiaohongshu search` returns nothing) · Weibo waits on his own sign-in (it takes a phone, not Google) |
 | A page that refuses | `python3 "$S/scripts/fetch.py" <url>` — tries its fourteen doors in order — Obscura fourth, right after the plain read |
 | A walled site you must act in — its search box, clicks, scrolling, result pages | `camofox open <url>` → the page with `[eN]` refs, then `camofox type\|click\|scroll\|links\|snap\|close <tab> …` (`camofox help`); a hidden browser of its own, not his Chrome. A sign-in: `camofox login <url>` puts the page on his screen and he signs in. What it reads and what refuses it: `.planning/research/study-cards/camofox-browser.md` |
 | Many pages at once, fast, with their JavaScript run — a list of sites, a directory, prices | `obscura fetch --stealth <url> --dump markdown\|text\|links` for one page (`--eval "<js>"` returns a value from it); `obscura scrape --stealth <url> <url> …` for many in parallel (`--concurrency 10`, JSON out). A small browser of its own, no Chrome and no window: 30 pages in about 10 s at `--concurrency 10`, about 750 MB at peak. Measured 2026-11-18: it walks sites without Cloudflare (shops, Zillow, LinkedIn's public pages, Reddit with `--stealth`), and refuses every Cloudflare challenge, Google, G2 and client-rendered apps — those stay camofox's, or `fetch.py`'s for one page. Leg: `.planning/board-rows/B30.md`. |
@@ -91,6 +91,14 @@ python3 "$S/scripts/kapsama.py" <outdir> --answer <outdir>/answer.md        # th
 ```
 
 ## How to work
+- **The hands you open carry the whole toolbox.** A research hand is opened as `general-purpose` (model opus):
+  the `helper` type has no WebSearch/WebFetch, and on 2026-11-30 four hands opened that way left Claude's own web
+  search unused for a whole round — he caught it. Hand them this table and the rule "both sides, every time".
+- **The sweep runs in the session's own background**, never inside a hand: the cost gate stops a hand's wait
+  at 4 minutes (the dxb cost gate in his home hooks, rule 6) and a full sweep can take longer. Start it as the
+  research opens; hand its raw folder to the hands.
+- **A tool that fails is worked on, not passed over** (his word, 2026-11-30): the cause is found, another road
+  tried, and what still fails is named with its cause. Measure the engine with `probe.sh` before the hands start.
 - Go where the subject lives. For what people think: X, Reddit, YouTube, TikTok, LinkedIn, HN and the
   other languages — every one that can hold the answer. What you gather goes into rows, not into memory.
 - Short queries (3–6 words), never his sentence. Many calls in parallel. A tool that answers nothing

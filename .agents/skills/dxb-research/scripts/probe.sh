@@ -55,7 +55,10 @@ run_probe() {
   # So: capture to a file, judge on the EXIT CODE and the CONTENT, never on size alone.
   f=$(mktemp)
   s=$(date +%s%N)
-  timeout "$TMO" bash -c "$cmd" > "$f" 2>&1
+  # The hidden Chrome's reads (reddit, linkedin) take ~10 s alone and queue behind each other when every
+  # channel is probed at once (measured 2026-11-30: both TIMEOUT at 20 s while each answered alone in 10.6 s).
+  local t="$TMO"; case "$name" in reddit|linkedin) (( t < 60 )) && t=60 ;; esac
+  timeout "$t" bash -c "$cmd" > "$f" 2>&1
   rc=$?
   e=$(( ($(date +%s%N) - s) / 1000000 ))
   bytes=$(wc -c < "$f")
@@ -81,22 +84,25 @@ run_probe() {
 }
 
 declare -A P
-P[exa]="mcporter call 'exa.web_search_exa(query: \"site reliability\", numResults: 2)'"
+# Exa is set aside on his word, 2026-11-30 ("Bitmişse kenara koyun, atın ya. Bir daha da gelmesin önümüze.") — not probed.
 P[parallel]="curl -sS -m 15 -X POST https://search.parallel.ai/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
 P[tavily]="curl -sS -m 15 -X POST https://mcp.tavily.com/mcp/ -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'X-Tavily-Access-Mode: keyless' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
 P[firecrawl]="curl -sS -m 15 -X POST https://mcp.firecrawl.dev/v2/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
 P[youcom]="curl -sS -m 15 -X POST 'https://api.you.com/mcp?profile=free' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}'"
 P[google]="opencli google search 'site reliability' -f yaml"
 P[duckduckgo]="opencli duckduckgo search 'site reliability' -f yaml"
-P[reddit]="opencli reddit search 'site reliability' -f yaml"
+# Reddit is probed where the research searches it since 2026-11-30: `opencli reddit search` reads Reddit's
+# search.json, which Reddit now answers with an HTML "Blocked" page (measured 2026-11-30); the signed-in
+# hidden Chrome reads the search page itself, and `opencli reddit read` still reads threads whole.
+P[reddit]="python3 \"$SKILL/scripts/hidden.py\" read 'https://www.reddit.com/search/?q=site+reliability' --text --wait 4 | grep -m1 -i 'r/'"
 P[twitter]="opencli twitter search 'site reliability' -f yaml"
 P[hackernews]="opencli hackernews search 'site reliability' -f yaml"
 P[stackoverflow]="opencli stackoverflow search 'site reliability' -f yaml"
 P[bluesky]="opencli bluesky search 'site reliability' -f yaml"
-# LinkedIn is probed where the research reads it — public posts. `opencli linkedin search` is LinkedIn's
-# JOB search (clis/linkedin/search.js asks voyagerJobsDashJobCards; read 2026-09-26), so a LIVE there
-# said nothing about the posts the pro hunter finds with `mcpx.sh exa "linkedin.com/posts <q>"`.
-P[linkedin]="bash \"$SKILL/scripts/mcpx.sh\" exa 'linkedin.com/posts claude' 3"
+# LinkedIn is probed where the research reads it — a public page through the signed-in hidden Chrome.
+# Until 2026-11-30 it was probed through Exa, so Exa's spent credit showed LinkedIn as FAIL while
+# LinkedIn itself answered (measured that evening: people-search returned profiles). Exa is set aside.
+P[linkedin]="python3 \"$SKILL/scripts/hidden.py\" read 'https://www.linkedin.com/company/linkedin/' --text --wait 4 | grep -m1 -i 'linkedin'"
 P[youtube]="opencli youtube search 'site reliability' -f yaml"
 P[zhihu]="opencli zhihu search '可靠性' -f yaml"
 P[linux-do]="opencli linux-do search 'claude' -f yaml"

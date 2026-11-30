@@ -229,7 +229,9 @@ google|core|opencli google search "{Q}" --limit 50 -f yaml
 # Chrome-level sign-in is kept out by decision - so this row meets Google's consent/sign-in wall,
 # FAILs by name, and Startpage/Brave carry it (measured 16:44 and again 16:54).
 google-deep|browser|python3 "$SKILL/scripts/hidden.py" google "{Q}"
-reddit|core|opencli reddit search "{K}" --limit 50 -f yaml
+# Since 2026-11-30 Reddit answers `opencli reddit search` (its search.json) with an HTML "Blocked" page, so the
+# signed-in hidden Chrome reads Reddit's own search page (scripts/reddit-search.sh makes its relative thread links whole).
+reddit|core|"$SKILL/scripts/reddit-search.sh" "{UK}"
 hackernews|core|opencli hackernews search "{K}" --limit 50 -f yaml
 twitter|core|opencli twitter search "{K}" --limit 50 -f yaml
 github-repos|core|gh search repos "{G}" --limit 15 --json fullName,stargazersCount,description,updatedAt
@@ -302,7 +304,8 @@ instagram|browser|python3 "$SKILL/scripts/hidden.py" read "https://www.instagram
 # rank · title · company · location · listed · salary · url (read 2026-09-26), and on 2026-09-24 it
 # answered 4 bytes in all three grounds of the rejected run. People's posts live at linkedin.com/posts,
 # and the neural engine reaches them by that address (B56, 2026-09-26).
-linkedin|max|"$SKILL/scripts/mcpx.sh" exa "linkedin.com/posts {K}" 10
+# Exa is set aside on his word, 2026-11-30; LinkedIn's public posts are found by a site-scoped search instead.
+linkedin|max|python3 "$SKILL/scripts/hidden.py" google "site:linkedin.com/posts {K}"
 # TIKTOK HAD NO CHANNEL AT ALL until B56 (2026-09-26) — the platform plan v2 counts had no door.
 tiktok|max|opencli tiktok search "{K}" --limit 20 -f yaml
 zhihu|max|opencli zhihu search "{K}" -f yaml
