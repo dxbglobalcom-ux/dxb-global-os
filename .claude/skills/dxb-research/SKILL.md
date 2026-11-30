@@ -53,15 +53,15 @@ never skip it silently. Nothing of the holding's own names or unreleased work go
 | Platform | Command |
 |---|---|
 | Everything at once (40 channels, seconds) | `bash "$S/scripts/sweep.sh" "<3-6 words>" <outdir> --tier max --pages 8` |
-| Web | WebSearch · `bash "$S/scripts/mcpx.sh" exa\|tavily\|parallel\|youcom\|firecrawl "<q>" 10` · spare, by name only: `octen` (last of four doors in the 2026-11-25 blind trial: 122/200, exa 183) |
+| Web | WebSearch · `bash "$S/scripts/mcpx.sh" tavily\|parallel\|youcom\|firecrawl "<q>" 10` · spare, by name only: `octen` · Exa is set aside on his word, 2026-11-30: "Bitmişse kenara koyun, atın ya. Bir daha da gelmesin önümüze." |
 | Google | `opencli google search "<q>" -f yaml` · `python3 "$S/scripts/hidden.py" google "<q>"` (Google itself is not read signed-in; it falls to Startpage, then Brave, by design) |
 | Google Maps (places, ratings, review counts) | `python3 "$S/scripts/maps.py" "<q>" [--limit N] [--json]` |
 | X | `opencli twitter search "<q>" -f yaml` · a thread: `opencli twitter thread <url> -f yaml` |
 | YouTube | `opencli youtube search "<q>" -f yaml` · `opencli youtube transcript <url> -f plain` · `opencli youtube comments <url> --limit 100 -f yaml` |
 | TikTok | `opencli tiktok search "<q>" --limit 20 -f yaml` |
-| Instagram | accounts: `opencli instagram search "<q>" -f yaml` · an account's post links: `hidden.py read https://www.instagram.com/<user>/ --wait 6` (the envelope carries `/p/…` and `/reel/…`) · a post: `python3 "$S/scripts/hidden.py" read <post-url> --text --wait 4` · find by topic: `mcpx.sh exa "instagram.com <q>" 10` |
+| Instagram | accounts: `opencli instagram search "<q>" -f yaml` · an account's post links: `hidden.py read https://www.instagram.com/<user>/ --wait 6` (the envelope carries `/p/…` and `/reel/…`) · a post: `python3 "$S/scripts/hidden.py" read <post-url> --text --wait 4` · find by topic: WebSearch "site:instagram.com <q>" |
 | Facebook | `opencli facebook search "<q>" -f yaml` · a post: `hidden.py read <url> --expand 'See more' --text` |
-| LinkedIn | people: `opencli linkedin people-search "<q>" --limit 10 -f yaml` (each call counts against LinkedIn's monthly search limit — few, not a loop) · a profile: `opencli linkedin profile-read --profile-url <url> -f yaml` · a company: `hidden.py read https://www.linkedin.com/company/<name>/ --text` · someone's posts: `hidden.py read https://www.linkedin.com/in/<handle>/recent-activity/all/ --text` · posts on a topic: `mcpx.sh exa "linkedin.com/posts <q>" 10`, read: `hidden.py read <url> --text` · `opencli linkedin company` and `posts` returned nothing on 2026-10-13 (opencli's layout drift; the pages read fine) |
+| LinkedIn | people: `opencli linkedin people-search "<q>" --limit 10 -f yaml` (each call counts against LinkedIn's monthly search limit — few, not a loop) · a profile: `opencli linkedin profile-read --profile-url <url> -f yaml` · a company: `hidden.py read https://www.linkedin.com/company/<name>/ --text` · someone's posts: `hidden.py read https://www.linkedin.com/in/<handle>/recent-activity/all/ --text` · posts on a topic: WebSearch "site:linkedin.com/posts <q>", read: `hidden.py read <url> --text` · `opencli linkedin company` and `posts` returned nothing on 2026-10-13 (opencli's layout drift; the pages read fine) |
 | Reddit | `opencli reddit search "<q>" -f yaml` · a thread in full: `opencli reddit read <url> --limit 100 --depth 10 --replies 50 --expand-more true --expand-rounds 5 -f yaml` |
 | Reddit, people counted | `bash "$S/scripts/crowd.sh" urls.txt <outdir> --workers 6` — the only real head-count |
 | Hacker News | `opencli hackernews search "<q>" -f yaml` · `opencli hackernews read <url> -f yaml` |

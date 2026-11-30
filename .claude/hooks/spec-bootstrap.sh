@@ -58,6 +58,8 @@ clip() {
     local a="${head%. *}" b="${head% · *}"
     if [ "${#a}" -ge "${#b}" ]; then head="$a."; else head="$b."; fi
   fi
+  # a bullet cut down to its bare dash is no sentence: drop trailing lines that hold nothing but "-" or blanks
+  while [[ "$head" == *$'\n' || "$head" =~ $'\n'[[:space:]]*-?[[:space:]]*$ ]]; do head="${head%$'\n'*}"; done
   kept=$(printf '%s\n' "$head" | wc -l)
   printf '%s\n' "$head"
   rest=$(( total - kept ))
@@ -91,19 +93,11 @@ if [[ -n "$stale" ]]; then
 $stale_head$stale_more"
 fi
 
-# His order, 2026-10-13: "exa bitince haber verilsin". The research door's mcpx.sh raises this flag when a
-# keyed Exa call fails on the key or its credit (and falls back to keyless); it clears itself when a keyed
-# call answers again. Empty is silent.
-exa_line=""
-exa_flag="$HOME/.config/dxb/exa-out.flag"
-if [[ -s "$exa_flag" ]]; then
-  exa_line="EXA KEY OR CREDIT RAN OUT since $(cut -d' ' -f1 "$exa_flag") — tell him in your first reply, in one line: research uses Exa keyless until credit is added (dashboard.exa.ai, Billing); adding credit is money out, his call."
-fi
-
 # The notices above are not in the sections' budgets: while one is raised, the NEXT section gives up its bytes, so
 # the block stays inside the 8,000 the harness delivers whole (measured 2026-11-29: the Exa notice alone put the
-# block at 8,547 and the opening ruler red for every door commit).
-notices="${stale_line}${exa_line}"
+# block at 8,547 and the opening ruler red for every door commit). The Exa notice itself was removed on his word,
+# 2026-11-30: "Bitmişse kenara koyun, atın ya. Bir daha da gelmesin önümüze."
+notices="${stale_line}"
 if [[ -n "$notices" ]]; then next_budget=$(( next_budget - ${#notices} - 120 )); (( next_budget < 800 )) && next_budget=800; fi
 
 cat <<EOF
@@ -112,7 +106,6 @@ Always-on core: .claude/CLAUDE.md (authority order, the boundaries, the doors).
 Open work: HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md — the single register.
 Asked to learn the holding? dxb-start. A job: dxb-team3.
 ${stale_line:+$stale_line
-}${exa_line:+$exa_line
 }
 YOUR FIRST REPLY TELLS HIM WHERE THE WORK STANDS, THEN ANSWERS HIM (core §0).
 Everything below was read from .planning/STATE.md just now —
