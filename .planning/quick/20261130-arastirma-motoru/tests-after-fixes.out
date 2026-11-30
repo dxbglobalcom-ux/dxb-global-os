@@ -1,0 +1,45 @@
+SYNC_OK AGENTS.md + 18 doors + 2 hooks regenerated from .claude/
+
+RULER: 18/18 rules PASS · 0 failures
+   ✓ B43 dxb-motion-graphics — Blender runs a scene headless > with room, runs the scene headless from factory settings and prints the frames written  900ms
+   ✓ B43 dxb-motion-graphics — Blender runs a scene headless > a scene that raises is a failure, though Blender itself exits 0 after a script error  411ms
+ ✓ tools/tests/research/gate-has-no-hard-stop.test.ts (12 tests) 1675ms
+   ✓ past the converge point a written GAPS.md waives the work, never the honesty > an untested load-bearing claim refuses the exit until it is labelled UNPROVEN and named in GAPS.md (H12)  313ms
+ ✓ tools/tests/hooks/opening-budget.test.ts (8 tests) 1597ms
+ ✓ tools/tests/governance/codex-mirror-check.test.ts (6 tests) 1658ms
+   ✓ sync-codex-mirror.sh rewrites only the hook paths it mirrors > a .sh hook and the bare hooks folder move to .codex/hooks/; a .py hook and a home path stay  335ms
+   ✓ sync-codex-mirror.sh leaves home paths alone and moves every hook it copies (B3) > a home path stays exactly as written under every substitution  336ms
+   ✓ sync-codex-mirror.sh leaves home paths alone and moves every hook it copies (B3) > a hook named with '+' or a space moves and is mirrored; a ghost hook and a .bak stay  361ms
+ ✓ tools/tests/hooks/file-size-ratchet.test.ts (26 tests) 1393ms
+   ✓ file-size ratchet — on real staged changes > stands aside in each replay state, says which, and measures again once the state is gone  321ms
+ ✓ tools/tests/governance/refuter-gate.test.ts (17 tests) 1341ms
+ ✓ tools/tests/research/render-from-rows.test.ts (18 tests) 1089ms
+ ✓ tools/tests/research/the-right-tools.test.ts (7 tests) 899ms
+ ✓ tools/tests/studio/kisayol.test.ts (23 tests) 746ms
+ ✓ tools/tests/hooks/cost-gate.test.ts (17 tests) 594ms
+ ✓ tools/tests/ops/backup-alert.test.ts (14 tests) 552ms
+   ✓ backup-alert.sh — the failure is said on the desktop > keeps trying while the desktop is not up yet, and fails itself when it never comes  368ms
+ ✓ tools/tests/board/note-done.test.ts (16 tests) 441ms
+ ✓ tools/tests/research/maps-places.test.ts (8 tests) 428ms
+ ✓ tools/tests/research/octen-door.test.ts (13 tests) 409ms
+ ✓ tools/tests/research/keep-scrubs-tokens.test.ts (6 tests) 380ms
+ ✓ tools/tests/research/the-number-he-sees.test.ts (8 tests) 406ms
+ ✓ tools/tests/records/records-truth.test.ts (23 tests) 295ms
+ ✓ tools/tests/hooks/session-start-fits.test.ts (4 tests) 309ms
+   ✓ the hook as it stands > delivers the position whole: every rule passes  306ms
+ ✓ tools/tests/governance/ledger-truth.test.ts (15 tests) 281ms
+ ✓ tools/tests/governance/sol-dump-sweep.test.ts (4 tests) 77ms
+ ✓ tools/tests/governance/usage-cost.test.ts (2 tests) 51ms
+ ✓ tools/tests/governance/no-closure-without-his-word.test.ts (7 tests) 24ms
+ ✓ tools/tests/studio/motion-graphics-page.test.ts (18 tests) 18ms
+ ✓ tools/tests/research/a-hunter-cannot-write.test.ts (7 tests) 3ms
+ ✓ tools/tests/hooks/size-report.test.ts (4 tests) 2ms
+ ✓ tools/tests/ops/search-blindness.test.ts (2 tests) 2ms
+
+ Test Files  53 passed (53)
+      Tests  966 passed (966)
+   Start at  00:47:26
+   Duration  510.27s (transform 621ms, setup 0ms, collect 1.14s, tests 503.27s, environment 5ms, prepare 1.78s)
+
+
+[exited with code 0]

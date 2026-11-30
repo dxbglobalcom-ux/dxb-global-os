@@ -117,9 +117,11 @@ done
 in_list() { case ",$2," in *",$1,"*) return 0 ;; esac; case " $2 " in *" $1 "*) return 0 ;; esac; return 1; }
 want_channel() {
   local c="$1"
-  if [ -n "$ONLY" ]; then in_list "$c" "$ONLY"; return; fi
+  # --skip always wins; --only names the whole list; --with brings a channel in past the set and the aside list
   in_list "$c" "$SKIP" && return 1
-  if in_list "$c" "$ASIDE" && ! in_list "$c" "$WITH"; then return 1; fi
+  if [ -n "$ONLY" ]; then in_list "$c" "$ONLY"; return; fi
+  in_list "$c" "$WITH" && return 0
+  in_list "$c" "$ASIDE" && return 1
   [ -z "$SET_LIST" ] && return 0
   in_list "$c" "$SET_LIST"
 }
@@ -146,7 +148,7 @@ GATE_RC=$?
 if [ "$GATE_RC" -ne 0 ]; then
   if [ "$GATE_RC" = "3" ]; then
     echo "!! DUR: $GATE_MSG. Arama kutusuna paragraf yazilmaz." >&2
-    echo "   Birkac kelimelik kisa sorgu ver — bir insan kutuya nasil yazarsa (SKILL.md, §0)." >&2
+    echo "   Birkac kelimelik kisa sorgu ver — bir insan kutuya nasil yazarsa (dxb-research SKILL.md §2)." >&2
   else
     echo "!! DUR: kapi calisamadi (kod $GATE_RC): $GATE_MSG" >&2
     echo "   Calisamayan bir kapi, paragrafi disari birakmanin sebebi degildir." >&2
@@ -344,7 +346,7 @@ instagram|browser|python3 "$SKILL/scripts/hidden.py" read "https://www.instagram
 # answered 4 bytes in all three grounds of the rejected run. People's posts live at linkedin.com/posts,
 # and the neural engine reaches them by that address (B56, 2026-09-26).
 # Exa is set aside on his word, 2026-11-30; LinkedIn's public posts are found by a site-scoped search instead.
-linkedin|max|python3 "$SKILL/scripts/hidden.py" google "site:linkedin.com/posts {K}"
+linkedin|max|python3 "$SKILL/scripts/hidden.py" google "site:linkedin.com/posts {K}"; r=$?; [ $r -eq 4 ] && r=0; exit $r
 # TIKTOK HAD NO CHANNEL AT ALL until B56 (2026-09-26) — the platform plan v2 counts had no door.
 tiktok|max|opencli tiktok search "{K}" --limit 20 -f yaml
 zhihu|max|opencli zhihu search "{K}" -f yaml
@@ -382,6 +384,19 @@ want_tier() {  # core ⊂ wide ⊂ max ; `browser` is NEVER in any of them
   esac
 }
 
+# A NAME THAT IS NOT A CHANNEL IS AN ERROR, NOT AN EMPTY SWEEP (Sol, 2026-12-01: `--only duckducko` fired nothing
+# and exited 0). And a choice that leaves nothing to fire says so.
+MAP_NAMES=" $(printf '%s\n' "$CHANNELS" | grep -v '^#' | cut -d'|' -f1 | tr '\n' ' ') "
+for nm in $(printf '%s' "$ONLY,$SKIP,$WITH" | tr ',' ' '); do
+  case "$MAP_NAMES" in *" $nm "*) ;; *) echo "!! bilinmeyen kanal adi: $nm" >&2; exit 2 ;; esac
+done
+CHOSEN=0
+while IFS='|' read -r cn ct _; do
+  [ -z "${cn:-}" ] && continue; case "$cn" in \#*) continue ;; esac
+  want_tier "$ct" && want_channel "$cn" && CHOSEN=$((CHOSEN+1))
+done <<< "$CHANNELS"
+[ "$CHOSEN" -eq 0 ] && { echo "!! secim hicbir kanal birakmadi (--set $SET --only '$ONLY' --skip '$SKIP')" >&2; exit 2; }
+
 echo "sorgu   : $QUERY"
 echo "katman  : $TIER   (zaman asimi ${TMO}s/kanal)"
 echo "klasor  : $OUT"
@@ -391,11 +406,11 @@ echo
 # A GUARD THAT LOOKS AFTER THE SHOT IS A WITNESS, NOT A GUARD. It used to stand below the
 # fan-out loop: every channel had already been launched in the background by the time it
 # looked, so a forbidden command would have run and then been reported. It also knew only
-# the word `login`, while the door's own boundary (SKILL.md section 8) forbids every write
+# the word `login`, while the door's own boundary (dxb-research SKILL.md §1, read only) forbids every write
 # verb — those are the CEO's signature and they stop at him.
 if printf '%s' "$CHANNELS" | grep -qE '(^|[|[:space:]])opencli [a-z0-9-]+ (login|post|comment|like|follow|share|join|message|reply|upvote|vote|dm)($|[[:space:]])'; then
   echo "!! DUR: bir kanal satiri yasak bir fiil cagiriyor (giris ya da yazma)." >&2
-  echo "   Okumak serbest; yazmak CEO'nun imzasidir ve onda durur (SKILL.md 8)." >&2
+  echo "   Okumak serbest; yazmak CEO'nun imzasidir ve onda durur (dxb-research SKILL.md §1)." >&2
   printf '%s' "$CHANNELS" | grep -nE '(^|[|[:space:]])opencli [a-z0-9-]+ (login|post|comment|like|follow|share|join|message|reply|upvote|vote|dm)($|[[:space:]])' >&2
   exit 3
 fi
@@ -568,8 +583,8 @@ PYEOF
     covered=""
     for sub in $subs; do
       grep -q "^$sub|" <<< "$CHANNELS" || continue
-      # a set-aside channel (Exa, a keyless tier without its key) is no stand-in either
-      if in_list "$sub" "$ASIDE" && ! in_list "$sub" "$WITH"; then continue; fi
+      # a stand-in obeys the same choice as the first round: skipped, unnamed or set aside, it does not fire
+      want_channel "$sub" || continue
       subcmd=$(grep "^$sub|" <<< "$CHANNELS" | head -1 | cut -d'|' -f3)
       [ -z "$subcmd" ] && continue
       # A stand-in only COVERS the hole when it truly answered. Two lies lived here until
@@ -629,6 +644,8 @@ PYEOF
     # stand-in that worked — and from `-s` alone, so an 80-byte error text counted as a cover.
     # Measured 2026-09-17: three stand-ins failed with exit 7, the last one left 80 bytes of
     # diagnostics, and the walk to lobsters.rs was never attempted.
+    # LinkedIn's own search page is his account's monthly search allowance and a sign-in wall — never walked to.
+    case "$dead" in linkedin) site="" ;; esac
     if [ -n "$site" ] && [ -z "$covered" ]; then
       echo "   $dead -> son care: $site adresine dogrudan gidiliyor (14 kapili zincir)"
       NB=""; [ "$WITH_BROWSER" = "1" ] || NB="--no-browser"

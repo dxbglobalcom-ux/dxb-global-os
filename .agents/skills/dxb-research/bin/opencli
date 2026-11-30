@@ -83,7 +83,7 @@ def classify(argv: list[str], root: Path) -> tuple[str, str]:
     browser_backed, access = entry
     if access == "write" or cmd == "login":
         return "refuse", (f"'{first} {cmd}' bir yazma/giris fiili: arastirma yalniz okur, yazmak CEO'nun "
-                          "imzasidir (SKILL.md 8)")
+                          "imzasidir (dxb-research SKILL.md §1)")
     if not browser_backed:
         return "plain", ""
     if first not in registered:

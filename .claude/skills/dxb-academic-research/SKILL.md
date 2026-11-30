@@ -1,12 +1,12 @@
 ---
 name: dxb-academic-research
-description: Use only when he asks for an academic or long study, or says "derin" and takes the lead's offer — the seven-layer research: sub-questions, seven platform hunters, evidence rows, counter-evidence and second-source rounds, an audited report page. Ordinary research is dxb-research.
+description: Use when he says "derin araştır" or asks for an academic or long study — the seven-layer research: sub-questions, seven platform hunters, evidence rows, counter-evidence and second-source rounds, an audited report page. Ordinary research is dxb-research.
 ---
 
 
 # DxB Academic Research — the long study
 
-Opened when he asks for an academic or long study, or says "derin" and takes the lead's offer. Ordinary
+Opened when he says "derin araştır" or asks for an academic or long study (his word, 2026-12-01). Ordinary
 research is `Skill("dxb-research")`; its tool list, `.claude/skills/dxb-research/TOOLS.md`, is the same toolbox.
 Every path below is in the dxb-research folder.
 
@@ -39,8 +39,8 @@ checked on the other — the official page settles a disagreement. Measured 2026
 blind: both together 23/25, Claude web alone 21, the toolbox alone 21.
 
 **ChatGPT researches beside us** (his standing word, 2026-11-07 <!-- CEO-OK: research-chatgpt-side-every-time-2026-11-07 -->;
-scoped on his word of 2026-11-16 <!-- CEO-OK: section-e-his-rules-fixed-2026-11-16 -->): on the deep road every time, and on the quick road when the
-fact carries a decision — a price he will pay, a date he will act on; a plain quick fact is checked on both sides of
+scoped on his word of 2026-11-16 <!-- CEO-OK: section-e-his-rules-fixed-2026-11-16 -->): on every academic study, and on an ordinary research when the
+fact carries a decision — a price he will pay, a date he will act on; a plain fact is checked on both sides of
 our own (above) and opens no tab. The session itself asks ChatGPT — his own ChatGPT at chatgpt.com, in his Chrome, through the
 `mcp__claude-in-chrome__*` tools: a new tab of its own, a new chat, the question beginning "Search the web for this."
 and asking for a source URL beside every claim, sent at the start so it searches while we hunt; its answer is read
@@ -50,30 +50,9 @@ stronger, what only one found is checked at its own source, a contradiction is n
 side found what. He never has to ask for it. Chrome closed or the extension not connected → say so in the answer,
 never skip it silently. Nothing of the holding's own names or unreleased work goes into the question.
 
-## Where to look — one command per platform
-
-| Platform | Command |
-|---|---|
-| Everything at once (40 channels, seconds) | `bash "$S/scripts/sweep.sh" "<3-6 words>" <outdir> --tier max --pages 8` |
-| Web | WebSearch · `bash "$S/scripts/mcpx.sh" tavily\|parallel\|youcom\|firecrawl "<q>" 10` · spare, by name only: `octen` · Exa is set aside on his word, 2026-11-30: "Bitmişse kenara koyun, atın ya. Bir daha da gelmesin önümüze." |
-| Google | `opencli google search "<q>" -f yaml` · `python3 "$S/scripts/hidden.py" google "<q>"` (Google itself is not read signed-in; it falls to Startpage, then Brave, by design) |
-| Google Maps (places, ratings, review counts) | `python3 "$S/scripts/maps.py" "<q>" [--limit N] [--json]` |
-| X | `opencli twitter search "<q>" -f yaml` · a thread: `opencli twitter thread <url> -f yaml` |
-| YouTube | `opencli youtube search "<q>" -f yaml` · `opencli youtube transcript <url> -f plain` · `opencli youtube comments <url> --limit 100 -f yaml` |
-| TikTok | `opencli tiktok search "<q>" --limit 20 -f yaml` |
-| Instagram | posts on a topic (signed in): `python3 "$S/scripts/hidden.py" read "https://www.instagram.com/explore/search/keyword/?q=<url-encoded q>" --wait 4` (carries `/p/…` links; `opencli instagram search` answers 404 since 2026-11-30) · an account's post links: `hidden.py read https://www.instagram.com/<user>/ --wait 6` (the envelope carries `/p/…` and `/reel/…`) · a post: `python3 "$S/scripts/hidden.py" read <post-url> --text --wait 4` · find by topic: WebSearch "site:instagram.com <q>" |
-| Facebook | `opencli facebook search "<q>" -f yaml` · a post: `hidden.py read <url> --expand 'See more' --text` |
-| LinkedIn | people: `opencli linkedin people-search "<q>" --limit 10 -f yaml` (each call counts against LinkedIn's monthly search limit — few, not a loop) · a profile: `opencli linkedin profile-read --profile-url <url> -f yaml` · a company: `hidden.py read https://www.linkedin.com/company/<name>/ --text` · someone's posts: `hidden.py read https://www.linkedin.com/in/<handle>/recent-activity/all/ --text` · posts on a topic: WebSearch "site:linkedin.com/posts <q>", read: `hidden.py read <url> --text` · `opencli linkedin company` and `posts` returned nothing on 2026-10-13 (opencli's layout drift; the pages read fine) |
-| Reddit | search (signed in): `python3 "$S/scripts/hidden.py" read "https://www.reddit.com/search/?q=<words+joined+by+plus>" --text --wait 5` — `opencli reddit search` is closed since 2026-11-30 (Reddit answers its JSON door with "Blocked") · a thread in full: `opencli reddit read <url> --limit 100 --depth 10 --replies 50 --expand-more true --expand-rounds 5 -f yaml` |
-| Reddit, people counted | `bash "$S/scripts/crowd.sh" urls.txt <outdir> --workers 6` — the only real head-count |
-| Hacker News | `opencli hackernews search "<q>" -f yaml` · `opencli hackernews read <url> -f yaml` |
-| Quora | `hidden.py read <url> --text` |
-| GitHub | `gh search issues "<4 words>" --json title,url,state,createdAt` · `gh search repos "<q>"` |
-| Chinese | `opencli zhihu\|rednote\|bilibili search "<q>" -f yaml` (Xiaohongshu is `rednote`; `xiaohongshu search` returns nothing) · Weibo waits on his own sign-in (it takes a phone, not Google) |
-| A page that refuses | `python3 "$S/scripts/fetch.py" <url>` — tries its fourteen doors in order — Obscura fourth, right after the plain read |
-| A walled site you must act in — its search box, clicks, scrolling, result pages | `camofox open <url>` → the page with `[eN]` refs, then `camofox type\|click\|scroll\|links\|snap\|close <tab> …` (`camofox help`); a hidden browser of its own, not his Chrome. A sign-in: `camofox login <url>` puts the page on his screen and he signs in. What it reads and what refuses it: `.planning/research/study-cards/camofox-browser.md` |
-| Many pages at once, fast, with their JavaScript run — a list of sites, a directory, prices | `obscura fetch --stealth <url> --dump markdown\|text\|links` for one page (`--eval "<js>"` returns a value from it); `obscura scrape --stealth <url> <url> …` for many in parallel (`--concurrency 10`, JSON out). A small browser of its own, no Chrome and no window: 30 pages in about 10 s at `--concurrency 10`, about 750 MB at peak. Measured 2026-11-18: it walks sites without Cloudflare (shops, Zillow, LinkedIn's public pages, Reddit with `--stealth`), and refuses every Cloudflare challenge, Google, G2 and client-rendered apps — those stay camofox's, or `fetch.py`'s for one page. Leg: `.planning/board-rows/B30.md`. |
-| Video subtitles, PDF | `yt-dlp --write-auto-sub --skip-download <url>` · `pdftotext -layout f.pdf -` |
+## Where to look
+The tools, grouped with their equivalents and today's commands, are in `.claude/skills/dxb-research/TOOLS.md` —
+one list for both skills. The hunters are handed the fleet's own `fleet/ARSENAL.md`.
 
 ## What you find stays — evidence rows, written by the fetcher
 
@@ -81,7 +60,7 @@ Every quote lives in `<outdir>/evidence.jsonl`, one row per quote, with an id `L
 writes the row; you only choose the quote and cite the id — a quote that is not in the fetched body
 cannot become a row, so a quote on the page always comes from a body the fetcher brought (the run
 folder is the hunters' own, so the guarantee is the interface, not a wall). A post whose body the sweep
-already brought carries it from the start (X, Reddit); `fetch` opens the thread and its replies.
+already brought carries it from the start (X); Reddit's search gives addresses, and `fetch` opens each thread and its replies.
 
 ```bash
 python3 "$S/scripts/evidence.py" from-ground <outdir>                      # the sweep's raw files -> rows

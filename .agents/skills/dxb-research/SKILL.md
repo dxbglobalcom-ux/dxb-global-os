@@ -15,8 +15,8 @@ holding's own names, unreleased work or a secret into a search box.
 
 ## 2. From his word to the brief
 - **His depth decides the size.** "Kısaca araştır" → you, a few searches, a short answer. "Araştır" or
-  "orta" → you plus one to three researchers. "Derin araştır" → several researchers, and you tell him in one
-  line that DxB Academic Research is there if he wants the long study (§6). "Araştırma raporu" → a page.
+  "orta" or "güzel" → you plus one to three researchers, with this skill. "Derin araştır" → DxB Academic
+  Research (§6). "Araştırma raporu" → a page.
 - **Write the brief as if you would search yourself:** what exactly to find, the short queries to type
   (3–6 words each, never his sentence), the tools by name from `TOOLS.md`, how long the return is, and what
   to bring back. A tool the question does not need is not named — a sales question opens no map reader.
@@ -37,11 +37,12 @@ S="/home/dxb/DxB Global OS/.agents/skills/dxb-research"; R="$S/scripts"; export 
   a decision — a price he will pay, a date he will act on <!-- CEO-OK: research-chatgpt-side-every-time-2026-11-07 --> <!-- CEO-OK: section-e-his-rules-fixed-2026-11-16 -->;
   Chrome closed or the extension not connected is said in the answer, never skipped in silence.
 - **Whenever the tools are used, the sweep runs** in your own background as the research opens —
-  40 channels at once, fitted to the question: `bash "$R/sweep.sh" "<3-6 words>" <outdir> --set pazar|teknik|bilim|hepsi`
+  40 channels at once, fitted to the question: `bash "$R/sweep.sh" "<3-6 words>" <outdir> --kisa "<3-6 words>" --set pazar|teknik|bilim|hepsi`
   (`--only` / `--skip` name channels by hand). It runs in the session, never inside a hand (a hand's wait
   stops at 4 minutes). Its raw folder goes to the researchers.
 - Before researchers start, `bash "$R/probe.sh"` says which tools answer today, with a real search each;
-  SPENT means a free allowance ran out — the tool is fine and its equivalents carry the work.
+  SPENT means an allowance ran out and STANDIN that Google was walled and a stand-in answered — the tool is
+  fine and its equivalents carry the work.
 
 ## 4. A tool that fails
 A researcher tries it once or twice and looks for the cause; then uses its equivalent from the same group;
@@ -57,8 +58,8 @@ end, one line: which tools ran. A file is saved to the repository only when he s
 
 ## 6. DxB Academic Research
 The long study — sub-questions, seven platform hunters, evidence rows, counter-evidence rounds, the
-audited report page: `Skill("dxb-academic-research")`. It opens when he asks for it, or when he says
-"derin" and takes your one-line offer.
+audited report page: `Skill("dxb-academic-research")`. It opens when he says "derin araştır" or asks for an
+academic study (his word, 2026-12-01).
 
 ## 7. Standing words
 - **Licences are settled** (his standing rule, 2026-11-07 <!-- CEO-OK: licence-word-standing-rule-2026-11-07 -->):

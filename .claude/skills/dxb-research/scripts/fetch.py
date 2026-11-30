@@ -252,10 +252,9 @@ def door_tavily(url: str, tmo: int) -> tuple[str, str]:
 
 
 def door_firecrawl(url: str, tmo: int) -> tuple[str, str]:
-    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                       "params": {"name": "firecrawl_scrape",
-                                  "arguments": {"url": url, "formats": ["markdown"]}}})
-    return _mcp("https://mcp.firecrawl.dev/v2/mcp", body, [], tmo)
+    # through mcpx.sh, so the holding's key (when wired) is used and never sits in an argument
+    rc, out, err = _sh(f'{shlex.quote(str(MCPX))} fetch-firecrawl {shlex.quote(url)}', tmo)
+    return out, ("" if rc == 0 else f"rc={rc} {err}")
 
 
 def door_exa(url: str, tmo: int) -> tuple[str, str]:

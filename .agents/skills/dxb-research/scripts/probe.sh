@@ -63,18 +63,23 @@ run_probe() {
   e=$(( ($(date +%s%N) - s) / 1000000 ))
   bytes=$(wc -c < "$f")
   local head8; head8=$(head -c 4000 "$f")
-  if printf '%s' "$head8" | grep -qiE 'MCP ERROR [(]quota[)]|was reached|limit reached|free tier limit|limit exceeded'; then
+  # SPENT is read only from a refusal (non-zero exit): a live result may itself say "limit exceeded".
+  if [ "$rc" -ne 0 ] && [ "$rc" -ne 124 ] && printf '%s' "$head8" | grep -qiE 'MCP ERROR [(]quota[)]|was reached|limit reached|free tier limit|limit exceeded'; then
     state=SPENT
+  elif printf '%s' "$head8" | grep -qiE 'MCP ERROR [(]aside[)]'; then
+    state=ASIDE
   elif printf '%s' "$head8" | grep -qiE 'AUTH_REQUIRED|please (open|log ?in)|login required|not authenticated'; then
     state=AUTH
   elif [ "$rc" -eq 124 ]; then
     state=TIMEOUT
   elif [ "$rc" -ne 0 ]; then
     state=FAIL
-  elif [ "$bytes" -eq 0 ]; then
+  elif [ "$bytes" -eq 0 ] || printf '%s' "$head8" | grep -qx '(empty)'; then
     state=EMPTY
   elif printf '%s' "$head8" | grep -qiE '^ok: false|"error"[[:space:]]*:|^error:|COMMAND_EXEC|EMPTY_RESULT'; then
     state=FAIL
+  elif printf '%s' "$head8" | grep -qx 'STANDIN'; then
+    state=STANDIN
   else
     state=LIVE
   fi
@@ -90,12 +95,18 @@ declare -A P
 # THE FOUR SEARCH SERVICES ARE PROBED WITH A REAL SEARCH. Until 2026-11-30 they were asked `tools/list`,
 # which a door whose free allowance is spent still answers, so Tavily, Firecrawl and You.com printed LIVE
 # the same minute each refused a search. A spent allowance now reads SPENT.
-P[parallel]="bash \"$SKILL/scripts/mcpx.sh\" parallel 'site reliability' 2 | grep -m1 -E 'https?://'"
-P[tavily]="bash \"$SKILL/scripts/mcpx.sh\" tavily 'site reliability' 2"
-P[firecrawl]="bash \"$SKILL/scripts/mcpx.sh\" firecrawl 'site reliability' 2"
-P[youcom]="bash \"$SKILL/scripts/mcpx.sh\" youcom 'site reliability' 2"
+P[parallel]="bash \"$SKILL/scripts/mcpx.sh\" parallel 'site reliability' 2"
+# Tavily, Firecrawl and You.com run on the holding's own accounts since 2026-12-01. Without a key file
+# they are not probed: a keyless probe would spend the free allowance the research needs.
+for lim in tavily firecrawl youcom; do
+  if [ -r "${DXB_KEY_DIR:-$HOME/.config/dxb}/$lim.env" ]; then
+    P[$lim]="bash \"$SKILL/scripts/mcpx.sh\" $lim 'site reliability' 2"
+  else
+    P[$lim]="echo 'MCP ERROR (aside): $lim has no key file'; exit 1"
+  fi
+done
 # Google through the hidden Chrome: Google itself, else Startpage, else Brave; counted on result links.
-P[google]="python3 \"$SKILL/scripts/hidden.py\" google 'site reliability' | grep -oE 'https?://[^ )\\\"]+' | wc -l | awk '\$1>=5{print}' | grep ."
+P[google]="out=\$(python3 \"$SKILL/scripts/hidden.py\" google 'site reliability' 2>/dev/null); rc=\$?; n=\$(printf '%s' \"\$out\" | grep -oE 'https?://[^ )\\\"]+' | wc -l); [ \$n -ge 5 ] || exit 1; [ \$rc -eq 4 ] && echo STANDIN; echo \$n"
 P[duckduckgo]="opencli duckduckgo search 'site reliability' -f yaml"
 # Reddit is probed where the research searches it since 2026-11-30: `opencli reddit search` reads Reddit's
 # search.json, which Reddit now answers with an HTML "Blocked" page (measured 2026-11-30); the signed-in

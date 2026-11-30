@@ -7,7 +7,7 @@ the research runs it. Read only, always: nothing is liked, posted, followed or m
 ```bash
 S="/home/dxb/DxB Global OS/.agents/skills/dxb-research"; R="$S/scripts"; export PATH="$S/bin:$PATH"
 ```
-Which answer today: `bash "$R/probe.sh"` — LIVE · SPENT (free allowance ran out; the tool is fine) · FAIL · AUTH.
+Which answer today: `bash "$R/probe.sh"` — LIVE · STANDIN (Google walled, a stand-in engine answered) · SPENT (an allowance ran out; the tool is fine) · ASIDE · FAIL · AUTH.
 
 ## 1. Web search — equivalents, run together
 | Tool | How | Good for · character |
@@ -16,9 +16,9 @@ Which answer today: `bash "$R/probe.sh"` — LIVE · SPENT (free allowance ran o
 | Google | `python3 "$R/hidden.py" google "<q>"` | widest results; when Google asks a captcha (never solved) it reads Startpage, then Brave, and says so |
 | DuckDuckGo | `opencli duckduckgo search "<q>" -f yaml` | Google's equivalent; site-scoped search: `"site:weibo.com <q>"` |
 | Parallel | `bash "$R/mcpx.sh" parallel "<q>" 8` | AI search, keyless, answered all of 2026-11-30 |
-| Tavily · Firecrawl · You.com | `bash "$R/mcpx.sh" tavily\|firecrawl\|youcom "<q>" 8` | AI search; keyless free allowance (monthly · daily · hourly); with a key file `~/.config/dxb/<name>.env` they run on the holding's account |
+| Tavily · Firecrawl · You.com | `bash "$R/mcpx.sh" tavily\|firecrawl\|youcom "<q>" 8` | AI search on the holding's own free accounts (keys wired 2026-12-01, each answered a real search); without a key file they fall back to the small keyless allowance |
 | ChatGPT — **lead** | his ChatGPT in his Chrome: new tab, new chat, "Search the web for this." | researches on its own and summarises; writes long — the brief says *"çok uzatmadan, çok yüzeysel olmadan, CEO'nun anlayacağı netlikte"* |
-| The sweep — **lead** | `bash "$R/sweep.sh" "<q>" <outdir> --set pazar\|teknik\|bilim\|hepsi` | 40 channels at once in minutes, raw results in one folder |
+| The sweep — **lead** | `bash "$R/sweep.sh" "<q>" <outdir> --set pazar\|teknik\|bilim\|hepsi` | the map holds 40 channels (Exa aside); the set fires what the question needs, in minutes, raw results in one folder |
 | Set aside | Exa (credit ran out; `--with exa` / `DXB_EXA_ON=1` when credit is loaded) · Octen (paid spare, `mcpx.sh octen`, by name only) | |
 
 ## 2. Platforms — where people talk
@@ -52,7 +52,7 @@ Which answer today: `bash "$R/probe.sh"` — LIVE · SPENT (free allowance ran o
 | Reddit head count | `bash "$R/crowd.sh" urls.txt <outdir> --workers 6` — the only real count of people |
 | Google Maps | `python3 "$R/maps.py" "<q>"` — places, ratings, review counts |
 | YouTube subtitles | `yt-dlp --write-auto-sub --skip-download <url>` (works; `opencli youtube transcript` fails since 2026-11-30) |
-| A video watched | the Gemini API (free key in `.env.daemon`) — a generated description, marked as such |
+| A video watched | the Gemini API, through the lead — a generated description, marked as such, never a transcript |
 | PDF | `pdftotext -layout f.pdf -` |
 
 ## 5. The long study — lead

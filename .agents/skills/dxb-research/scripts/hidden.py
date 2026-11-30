@@ -896,24 +896,33 @@ def google(query: str, timeout: float = 120.0) -> int:
     q = urllib.parse.quote_plus(query)
     fails: list[str] = []
     best: tuple[int, str, dict] | None = None   # the richest thin page, kept for the last resort
+    deadline = time.monotonic() + timeout   # ONE clock for the whole walk, shared by every engine and retry
     for i, (name, tpl) in enumerate(ENGINES):
         env = None
-        # A FAILING ENGINE IS TRIED TWICE (his word, 2026-11-30: "Deneyecek, 1-2 defa"). Measured that night:
-        # Startpage failed once with "Inspected target navigated or closed", a passing hiccup of the tab.
+        # A FAILING ENGINE IS TRIED TWICE (his word, 2026-11-30: "Deneyecek, 1-2 defa") — but only a FAST failure
+        # (a passing hiccup of the tab, measured that night on Startpage: "Inspected target navigated or closed").
+        # A slow failure is not retried: the time belongs to the engines still waiting their turn.
         for attempt in (1, 2):
+            left = deadline - time.monotonic()
+            share = max(10.0, left / (len(ENGINES) - i))
+            started = time.monotonic()
             try:
                 # the WHOLE results page: signed in, Google's page runs to ~40 000 chars of markdown and
                 # opencli's default chunk (20 000) would cut the second half of the results away
-                env = read(tpl.format(q=q), timeout=max(20.0, timeout / len(ENGINES)), chunk=200000)
+                env = read(tpl.format(q=q), timeout=share, chunk=200000)
                 break
             except Down as e:
+                if best is not None:      # the Chrome went down after a stand-in already answered: keep it
+                    break
                 print(f"FAIL google-deep: {e}", file=sys.stderr)
                 return 69
             except Locked:            # Startpage and Brave go through the same locked Chrome
                 raise
             except Exception as e:
-                if attempt == 2:
+                fast = time.monotonic() - started < 10.0
+                if attempt == 2 or not fast or deadline - time.monotonic() < 15.0:
                     fails.append(f"{name}: {str(e)[:120]}")
+                    break
         if env is None:
             continue
         n, why = _results(name, env)

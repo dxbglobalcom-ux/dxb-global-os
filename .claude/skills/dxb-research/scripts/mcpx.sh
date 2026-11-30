@@ -15,6 +15,7 @@
 #   mcpx.sh youcom    "<query>" [n]
 #   mcpx.sh octen     "<query>" [n]      (the spare)
 #   mcpx.sh fetch-tavily <url>
+#   mcpx.sh fetch-firecrawl <url>
 #
 # The endpoints owe us nothing and none of them publishes its keyless rate limit.
 # That is why there are five and why every one of them has a fallback chain in
@@ -22,10 +23,17 @@
 
 set -uo pipefail
 DOOR="${1:-}"; Q="${2:-}"; N="${3:-8}"
-[ -z "$DOOR" ] || [ -z "$Q" ] && { echo "usage: mcpx.sh <exa|parallel|tavily|firecrawl|youcom|octen|fetch-tavily> \"<query|url>\" [n]" >&2; exit 2; }
+[ -z "$DOOR" ] || [ -z "$Q" ] && { echo "usage: mcpx.sh <exa|parallel|tavily|firecrawl|youcom|octen|fetch-tavily|fetch-firecrawl> \"<query|url>\" [n]" >&2; exit 2; }
 
 jq_esc() { python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$1"; }
 QJ=$(jq_esc "$Q")
+
+# EXA IS SET ASIDE, NOT DELETED (his word, 2026-11-30): its credit ran out. Every caller — the sweep, the
+# reading chain, a hunter — reaches Exa through this file, so the one switch is here: DXB_EXA_ON=1 once
+# credit is loaded.
+if [ "$DOOR" = exa ] && [ "${DXB_EXA_ON:-}" != "1" ]; then
+  echo "MCP ERROR (aside): exa kenarda — kredisi bitti; kredi yuklenince DXB_EXA_ON=1"; exit 1
+fi
 
 case "$DOOR" in
   exa)
@@ -36,7 +44,7 @@ case "$DOOR" in
     EXA_ENV="${DXB_EXA_ENV:-$HOME/.config/dxb/exa.env}"
     if [ -r "$EXA_ENV" ]; then
       EXA_API_KEY=$(sed -n 's/^EXA_API_KEY=//p' "$EXA_ENV" | head -1)
-      [ -n "$EXA_API_KEY" ] && HDR=(-H "x-api-key: $EXA_API_KEY")
+      # the key is sent as a header FILE below, never an argument
     fi
     BODY="{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"web_search_exa\",\"arguments\":{\"query\":$QJ,\"numResults\":$N}}}" ;;
   parallel)
@@ -48,6 +56,9 @@ case "$DOOR" in
   fetch-tavily)
     URL="https://mcp.tavily.com/mcp/"; HDR=(-H "X-Tavily-Access-Mode: keyless")
     BODY="{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"tavily_extract\",\"arguments\":{\"urls\":[$QJ],\"format\":\"markdown\"}}}" ;;
+  fetch-firecrawl)
+    URL="https://mcp.firecrawl.dev/v2/mcp"; HDR=()
+    BODY="{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"firecrawl_scrape\",\"arguments\":{\"url\":$QJ,\"formats\":[\"markdown\"]}}}" ;;
   firecrawl)
     URL="https://mcp.firecrawl.dev/v2/mcp"; HDR=()
     BODY="{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"firecrawl_search\",\"arguments\":{\"query\":$QJ,\"limit\":$N}}}" ;;
@@ -165,17 +176,22 @@ if [ "$DOOR" = octen ]; then call_octen; exit $?; fi
 # A KEY OF THE HOLDING'S OWN ACCOUNT, WHEN ONE IS WIRED (2026-11-30). Tavily, Firecrawl and You.com run
 # keyless until ~/.config/dxb/<door>.env (0600, outside the repo) carries <DOOR>_API_KEY; then the key goes
 # to curl as a header FILE, never an argument, a URL or a printed line. Firecrawl names this header in its
-# own refusal text ("Authorization: Bearer"); for Tavily and You.com it is the same form, and it is
-# UNVERIFIED until a key is wired and one search answers.
-KEY_ENV="$HOME/.config/dxb/$DOOR.env"
+# own refusal text ("Authorization: Bearer"); Tavily and You.com take the same form — all three answered a
+# real search this way on 2026-12-01.
+KEYNAME="${DOOR#fetch-}"
+KEY_ENV="${DXB_KEY_DIR:-$HOME/.config/dxb}/$KEYNAME.env"
 case "$DOOR" in
-  tavily|firecrawl|youcom)
+  tavily|firecrawl|youcom|fetch-tavily|fetch-firecrawl)
     if [ -r "$KEY_ENV" ]; then
-      VAR="$(printf '%s' "$DOOR" | tr a-z A-Z)_API_KEY"
+      VAR="$(printf '%s' "$KEYNAME" | tr a-z A-Z)_API_KEY"
       KEY=$(sed -n "s/^$VAR=//p" "$KEY_ENV" | head -1)
       if [ -n "$KEY" ]; then
         [ "$DOOR" = youcom ] && URL="https://api.you.com/mcp"
-        call -H @<(printf 'Authorization: Bearer %s\n' "$KEY"); exit $?
+        # A provider may echo the key back in an error: the answer is scrubbed of it before it is printed.
+        # The key reaches the scrubber through the environment, never an argument.
+        OUT=$(call -H @<(printf 'Authorization: Bearer %s\n' "$KEY")); RC=$?
+        MCPX_SECRET="$KEY" python3 -c 'import os,sys; k=os.environ["MCPX_SECRET"]; sys.stdout.write(sys.stdin.read().replace(k, "[anahtar]"))' <<< "$OUT"
+        exit $RC
       fi
     fi ;;
 esac
@@ -188,8 +204,8 @@ esac
 # 401/402/403 or the words credit, balance, insufficient, payment, billing, invalid api key. A rate
 # limit or a timeout is not the key running out and raises nothing.
 EXA_FLAG="${DXB_EXA_FLAG:-$HOME/.config/dxb/exa-out.flag}"
-if [ "$DOOR" = exa ] && [ ${#HDR[@]} -gt 0 ]; then
-  OUT=$(call "${HDR[@]}"); RC=$?
+if [ "$DOOR" = exa ] && [ -n "${EXA_API_KEY:-}" ]; then
+  OUT=$(call -H @<(printf 'x-api-key: %s\n' "$EXA_API_KEY")); RC=$?
   if [ $RC -eq 0 ]; then
     rm -f "$EXA_FLAG"; printf '%s\n' "$OUT"; exit 0
   fi

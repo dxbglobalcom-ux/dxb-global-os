@@ -103,16 +103,16 @@ python3 "$R/fetch.py" <url>                  |  python3 "$R/fetch.py" --batch ur
 # the platforms, through the HIDDEN signed-in copy of the CEO's Chrome (READ ONLY)
 #   `opencli` here is the research door (bin/opencli, first on your PATH): every browser-backed
 #   call gets its own window in the hidden Chrome on a virtual screen and nothing reaches his.
-opencli youtube transcript <url> -f plain    # 18 965 B of what was actually SAID
+yt-dlp --write-auto-sub --skip-download <url>   # what was actually SAID (opencli youtube transcript fails since 2026-11-30)
 opencli youtube comments <url> --limit 100 -f yaml
 opencli twitter search "<q>" -f yaml         # full post text + urls
-opencli facebook search "<q>" -f yaml        # groups, pages, posts
+python3 "$R/hidden.py" read "https://www.facebook.com/search/posts/?q=<q>" --text --wait 6 --expand 'See more'   # posts
 opencli twitter thread <tweet-id> -f yaml    # an X post with its replies
 opencli bluesky thread <uri> -f yaml         # a Bluesky post with its replies
 opencli tiktok search "<q>" --limit 20 -f yaml
 opencli bilibili search "<q>" -f yaml        # and a video's comments: opencli bilibili comments <bvid>
 opencli substack search "<q>" -f yaml        # opencli medium search "<q>" -f yaml
-bash "$R/mcpx.sh" exa "linkedin.com/posts <q>" 10   # LinkedIn and Instagram posts are FOUND this way, read with fetch
+python3 "$R/hidden.py" google "site:linkedin.com/posts <q>"   # LinkedIn posts are FOUND this way (Instagram: its keyword page below), read with fetch. Exa is set aside.
 python3 "$R/hidden.py" read <url> [--wait S] [--expand 'See more'] [--text]
 #   ^ the universal key: a page that needs his session or defeats every other reader (Quora
 #     19 739 B · a Facebook group's post bodies · an Instagram caption). X, Facebook, Instagram,
@@ -127,7 +127,7 @@ yt-dlp --write-auto-sub --skip-download <url>
 pdftotext file.pdf -                          # the only door that reads a PDF
 python3 "$R/fetch.py" <url>                   # FOURTEEN doors, in order, until one opens —
 #     subtitles, PDF text, scrapling, obscura, scrapling STEALTH, the platform's own reader, the
-#     hidden signed-in browser, tavily, firecrawl, exa, Playwright in the hidden browser, jina, curl. Use this and
+#     hidden signed-in browser, tavily, firecrawl, exa (set aside), Playwright in the hidden browser, jina, curl. Use this and
 #     never a single fetcher: a page is unread only when every door has failed, and then the
 #     log names each one and what it answered. (An MCP tool is not available to you — a hunter
 #     runs with the MCP servers switched off and the repository bound READ-ONLY, so it can read
