@@ -156,6 +156,8 @@ Ofiste bu hedefin bir sahibi olur: **sıralama sorumlusu.** Her platformda ürü
 
 ## 8. Ofisin kadrosu (öneri)
 
+**Sözünüz (1 Aralık):** Birbirine bağlı iş parçalanmaz. İşi ustası baştan sona yapar; yalnız gerçekten ayrı bir parça varsa onu bir uzmana ya da yardımcıya verir, koordinasyon ustadadır. Aşağıdaki liste bu yüzden bir görev listesi değil, işin içinde neler olduğunun listesidir; Fable ile konuşulacak.
+
 - **Tedarik sorumlusu:** Mağazalardan ürün ve adet bilgisini alır.
 - **Ürün kartçısı ve kart denetçisi:** Kartı yazar, doğruluğuna bakar.
 - **Fiyatçı:** Platforma ve ülkeye göre fiyatı koyar, en ucuz teklifi izler.
