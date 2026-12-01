@@ -27,6 +27,7 @@ and sponsors, the OS itself. Every judgement of what is worth doing starts from 
 - **Misyon:** "DxB Global, söyleneni eksiksiz ve söylendiği gibi bitmiş işe çeviren dijital holdingtir. Yapay zekâ çalışanlarından kurulu şirketleri ve ofisleri işi baştan sona kendileri yürütür, her gün bir öncekinden daha iyi çalışır, yerel işletmeden dünyanın en büyük markasına her müşteriye ölçülmüş iş teslim eder ve helal yoldan kesintisiz gelir üretir."
 - **Vizyon:** "Dünyada kendi alanında birinciliğe aday, Ferrari seviyesinde bir dijital holding: ileri teknolojiyi kendisi üreten, büyük şirketler kuran ve gelirini hiç durmayan bir makineyle kazanan."
 - **İlke:** "Hakkıyla iş, helal kazanç. Aldatma, faiz, kumar ve bunlara benzeyen hiçbir şey bu holdingde yoktur; yapamayacağımız işin sözünü vermeyiz." <!-- CEO-OK: core-ceiling-raised-for-the-mission-sentences-2026-11-23 -->
+- **Every country as if there** (his, 2026-12-01): what the holding offers must be real; how it does it is its own business. An online technology company, it works in every country as if it were there, without a company there. <!-- CEO-OK: every-country-as-if-there-what-we-offer-is-real-2026-12-01 -->
 
 An AI-native operating system for one holding company. One human in it: the CEO. He states
 intent and approves what the approval gate stops at him; the OS runs the company end to end.

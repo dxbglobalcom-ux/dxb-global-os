@@ -19,6 +19,7 @@ The purpose, the three faces, the Ferrari standard and the aliveness law stand i
 - When customers e-mail a request, it reaches Hamza automatically, and the holding makes the advertising that brings those customers.
 - No fixed figure is a basis for analysis, planning or sizing. A sum he names to show scale is an illustration, not a target.
 - Success never comes through fabricated revenue, sales at a loss, deceptive marketing, excessive risk or uncontrolled debt or spending.
+- What the holding offers must be real; how it does it is its own business. It is an online technology company: to sell in a country it needs no company there. It works in every country as if it were there — its accounts opened and run in that country, so that country's people see it. This holds for every service it offers anywhere in the world. <!-- CEO-OK: every-country-as-if-there-what-we-offer-is-real-2026-12-01 -->
 - Hamza may propose objectives, but the CEO always decides. Proposals rest on strong research done with advanced tools, never on lazy defaults.
 - A missing capability is never an excuse. The holding finds the gap, trains or creates the employee, finds or builds the tool, tests it, limits its permissions and continues, inside the approval and security boundaries.
 - He wants to know what a digital company can earn that a physical one cannot. The holding also markets its own services, with visible results.

@@ -4,7 +4,7 @@
 
 Muhittin Bey, bu ikinci sürüm. İlki masaüstünüzde "v1" adıyla duruyor.
 - Her platform tek tek kontrol edildi, emin olunmayanlar platformların kendi sayfalarından doğrulandı.
-- Sonra sizin 1 Aralık öğlenki sözlerinizle yeniden düzenlendi. Hesaplar Almanya'dan ve ortakların kendi ülkelerinden açılacak, kuralcı yaklaşılmayacak.
+- Sonra sizin 1 Aralık sözlerinizle yeniden düzenlendi: her ülkede oradaymış gibi, ayrı ayrı hesaplarla, kuralcı yaklaşmadan.
 - Kargo ve gönderim bu kâğıtta yok. Hiçbir şey kurulmadı, hiçbir hesap açılmadı.
 
 ---
@@ -21,9 +21,9 @@ Muhittin Bey, bu ikinci sürüm. İlki masaüstünüzde "v1" adıyla duruyor.
 ## 2. Sizden anladığım
 
 - **Mal:** Dünya markalarının outlet ürünleri (Louis Vuitton, Gucci, Nike…). Üç çeşit: sezonu geçmiş, ufak kusurlu yeni, bedeni ya da rengi beğenilmediği için iade edilmiş kullanılmamış. Mallar çok kaliteli; numune gönderilen herkes beğendi. Ürünler Çin, Malezya, BAE ve Rusya'daki anlaşmalı mağazalarda duruyor. Her ürünün binlerce adedi var.
-- **Hesaplar iki yerden açılır:**
-  - **Almanya'dan:** Kişi adına ya da başka bir şirket adına. Telefonla muhatap biziz.
-  - **Ortakların ülkesinden:** Ortaklar (örneğin Shinzu) kendi adlarına hesap açmamız için yazılı yetki verdi. Malezya'da, BAE'de, Çin'de hesap o ülkenin içinde açılır ve o ülkenin insanının önüne çıkacak şekilde kurulur.
+- **Her ülkede oradaymış gibi** (sözünüz): Holding online bir teknoloji şirketi; bir ülkede satmak için orada şirketi olması gerekmez. O ülkenin insanına görünmek için hesaplar o ülkede açılır ve o ülkeden yönetiliyormuş gibi çalışır: Dubai'deki hesap Dubai'deki evden yönetiliyormuş gibi. Önemli olan sunduğumuz şeyin gerçek olması; nasıl yaptığımız değil.
+  - **Ayrı ayrı hesaplar:** Her ülke ve her platform için ayrı hesap, ayrı e-posta. Alt hesap ya da ekip hesabı yok. Bütün hesaplar tek bir sistem üzerinden yönetilir.
+  - **Ortakların ülkesinde:** Ortaklar (örneğin Shinzu) kendi adlarına hesap açmamız için yetki verdi; hesaplar bizim adımıza da açılabilir. Malezya'da, BAE'de, Çin'de, Hindistan'da hesap o ülkenin içinde açılır ve o ülkenin insanının önüne çıkacak şekilde kurulur.
 - **Satan şirket Litvanya şirketi değil.** Ödeme Revolut kanalından alınır.
 - **İlanda açıkça yazılan:** "Ürünlerimiz Almanya merkezli. 7–10 gün içinde elinizde. Ürün resimlerde ve açıklamada olduğu gibidir. Beğenmezseniz 14 gün içinde iade kesindir."
 - **Para iadesi:** Beğenmeyen alıcıya para hemen geri verilir. Ayakkabının numarası ya da rengi tutmadıysa "gönder" denir. Hiçbir alıcının ödeme şirketine şikâyet etmesini istemiyoruz.
@@ -65,7 +65,7 @@ Kuracağımız şey ikincisinin daha iyisi:
 
 Satış mesajla ve ödeme bağlantısıyla kapanır. Aynı ülkelerdeki hesaplar ortakların ülkesinden de açılabilir (4c).
 
-### 4b. Almanya'dan açılan hesaplar
+### 4b. Avrupa'daki yerler
 
 | Tür | Yerler |
 |---|---|
@@ -74,7 +74,6 @@ Satış mesajla ve ödeme bağlantısıyla kapanır. Aynı ülkelerdeki hesaplar
 
 - **StockX nedir:** Bir "ürün borsası". Her ürünün tek sayfası var ve en ucuz teklif önce satılır. Yalnız yeni ürün alır. Ürünün gerçek olduğuna StockX kendisi bakar.
 - **eBay ile Amazon'un farkı:** eBay'de herkes kendi ilanını koyar, fiyatı kendisi belirler. Amazon ise bir mağaza gibi çalışır: tek ürün sayfası, onay programları, belgeler.
-- **Bir öneri, bir kez:** Almanya'da şahıs şirketi kaydı aynı gün ve az ücretle yapılıyor. Bununla Vinted'de ve Kleinanzeigen'de iş hesabı açılır, hesabın kapanma riski düşer. Karar sizin.
 - **Diğer Avrupa ülkelerinin ilan siteleri** (Leboncoin Fransa, Wallapop İspanya, Subito İtalya, Marktplaats Hollanda, OLX Polonya) o ülkenin telefonunu ve adresini istiyor. Oralarda hesabı açacak bir kişi ya da ortak olursa onlar da açılır.
 
 ### 4c. Ortakların ülkesinden açılan hesaplar
@@ -86,19 +85,7 @@ Satış mesajla ve ödeme bağlantısıyla kapanır. Aynı ülkelerdeki hesaplar
 | **Çin** | Xianyu · Taobao · Douyin'in mağazası · Xiaohongshu'nun mağazası · POIZON |
 | **Çin ortağının şirketiyle, yurt dışına** | Shopee ve Lazada'nın yurt dışı programı (Güneydoğu Asya) · Mercado Libre (Latin Amerika) · Jumia (Afrika) · Daraz (Pakistan, Bangladeş) |
 
-**Hesap nasıl yönetilir.**
-- Platformların çoğunda kendi "ekip hesabı" düzeni var. Shopee'de "Ekibim", Lazada'da ve Noon'da "Kullanıcı ekle", TikTok'ta sekiz ayrı rol, Taobao'da ve Douyin'de alt hesap.
-- Hesabın sahibi ortaktır; telefonu ve bankası onun adınadır. Bizim her çalışanımız kendi kullanıcısıyla girer.
-- Günlük iş (ilan, fiyat, mesaj) platformun izin verdiği bağlantı programlarıyla yapılır. Bu programlar ortağın şifresini hiç kullanmaz.
-
-**Sunucu (VPS) konusu.**
-- Hiçbir platform, yurt dışından girişe ya da sunucu adresinden girişe dair bir kural yayımlamıyor. Bu konudaki iddiaların hepsi "gizli tarayıcı" satan firmalardan geliyor.
-- En sağlam yol yukarıdaki ekip hesabı düzeni; buna sunucu gerekmiyor.
-- Bir platform girişte ortağın telefonuna kod gönderirse, onayı ortak verir.
-
-**Bir zor kapı.** Taobao'da her alt hesabın sahibi yüzüyle kimlik doğrulaması yapıyor. Çin kimliği olmayan çalışanın bunu geçip geçemediği belli değil. Taobao'yu ortağın kendi çalışanı yönetebilir.
-
-**Yerelin ilk sırada gelip gelmediği.** Yurt dışından gelen ürüne platformlar "yurt dışından" etiketi ve süzgeci koyuyor. Yerel mağazanın açıkça öne alındığını söyleyen resmi bir kural bulunmadı. Yerel mağaza ise bu etiketi taşımaz ve bu süzgece takılmaz.
+**Görünmek için:** Instagram, TikTok ve Facebook hesabı açıldığı ülkenin insanına daha çok gösterilir; TikTok'ta bu çok belirgin. Bu yüzden her ülkenin sosyal hesapları o ülkede açılır ve o ülkeden yönetiliyormuş gibi çalışır: o ülkenin dili, saati, etiketleri, konum etiketi ve o ülkeye hedeflenmiş reklam. Kurulumun ayrıntısını Fable ile ofisin tasarımında yapacağız. *(Benim bilgim; ölçmedim. Sizin gördüğünüz kirbycoco örneği ölçülebilir, 12. bölüm.)*
 
 ### 4d. Hindistan — varlıklı alıcı
 
@@ -159,10 +146,9 @@ Ofiste bu hedefin bir sahibi olur: **sıralama sorumlusu.** Her platformda ürü
 
 ## 7. Para
 
-- **Kendi kanallarımızda** (sosyal medya, mağaza sitesi) ödeme Revolut bağlantısıyla alınır: kart, Apple Pay, Google Pay. Ücret %0,8'den başlıyor.
-- **Platformların içinde** parayı platform toplar ve **hesabın sahibine** öder. Almanya hesaplarında bize öder.
-- **Ortakların hesaplarında** para ortağın hesabına gider. 13 platformun hiçbiri parayı hesap sahibinden başkasına ödemiyor. Para ortaktan bize, yazılı bir anlaşmayla gelir. Noon gibi bazıları ortağa yurt dışı hesabına da ödüyor (Payoneer, WorldFirst).
-- **Çin'deki mağazalarda** para yalnız Alipay'e ya da Çin bankasına, yuan olarak gelir.
+- **Kendi kanallarımızda** (sosyal medya, mağaza sitesi) ödeme Revolut ya da Wise bağlantısıyla alınır. Dünyanın her yerinden kart, Apple Pay, Google Pay; para doğrudan bize gelir.
+- **Platformların içinde** parayı platform toplar ve hesabın sahibine öder. Hesap bizim adımıza açıldıysa bize; ortağın adına açıldıysa ortağa, oradan anlaşmayla bize.
+- **Çin'deki platformlar** parayı yalnız Alipay'e ya da Çin bankasına, yuan olarak öder.
 - **Stripe ve Shopify'ın kendi ödemesi uygun değil.** Marka ürününde markadan yazılı izin istiyorlar; 8–9 satıcının hesabı kapanmış.
 
 ---
@@ -209,17 +195,16 @@ Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa aç�
 
 1. Kazancımız nereden: mağazadan indirimli alıp farkı mı kazanıyoruz, yoksa komisyon mu alıyoruz? Satış fiyatını kim koyuyor?
 2. Ürün bilgisi (fotoğraf, beden, adet) bize nasıl geliyor?
-3. Almanya hesapları kimin adına açılacak: sizin adınıza mı, yeni bir şahıs şirketi adına mı, başka bir şirket adına mı?
-4. Ortak hesaplarına gelen para bize nasıl geçecek? (Yazılı anlaşma gerekiyor.)
-5. Hindistan'da ürünlerimizi listeleyecek Hint sahipli bir ortak var mı, ya da aranacak mı?
-6. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
-7. Bu işi tahtaya kendi satırıyla yazayım mı?
+3. Ortağın adına açılan hesaplara gelen para bize nasıl geçecek?
+4. Hindistan'da ürünlerimizi listeleyecek Hint sahipli bir ortak var mı, ya da aranacak mı?
+5. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
+6. Bu işi tahtaya kendi satırıyla yazayım mı?
 
 ---
 
 ## 12. Bilmediklerimiz
 
-- Taobao'da Çin kimliği olmayan çalışanın alt hesapla girip giremediği.
+- kirbycoco Çin'de ama size Almanya'da çıktı. Reklam mı verdi, hangi ülkeleri hedefledi? Meta'nın reklam kütüphanesi Avrupa'da bunu gösteriyor; ölçülebilir.
 - Darveys'in yurt dışı butiklere nasıl başvuru aldığı (sayfası okunamadı).
 - Culture Circle'ın Orta Doğu ve Asya'dan satıcı alıp almadığı (planlanmış, doğrulanmadı).
 - Yerel mağazanın platform aramasında açıkça öne alınıp alınmadığı (resmi kural bulunamadı).
@@ -237,5 +222,5 @@ Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa aç�
   - Satan şirket Litvanya şirketi değil; ödeme Revolut kanalından.
   - İlanda açık yazı; 14 gün kesin iade; para hemen iade.
   - Rusya'daki 300 avro yaptırımı ve "yeni ürüne kullanılmış yazılmaz" satırı onun sözüyle çıktı.
-  - Çok hesap konusu sonra konuşulacak.
+  - Öğleden sonra: ayrı ayrı hesaplar, ayrı e-postalar, alt hesap yok; hepsi tek sistemden. Her ülkede oradaymış gibi; sunduğumuz şeyin gerçek olması önemli, nasıl yaptığımız değil. Almanya'nın vergisi konuşulmaz. Ödeme Revolut ve Wise. Ofis Fable ile yeniden geçilecek.
 - Araştırma, kaynak adresleriyle: `yeniden-2026-12-01/` (beş rapor). 30 Kasım'ınki: `yeniden-2026-11-30-aksam/`. 1. sürüm git'te, 2a7cf929.

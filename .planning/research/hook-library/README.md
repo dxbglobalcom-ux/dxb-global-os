@@ -17,6 +17,8 @@ So 2,422 gathered rows became **1,536** (25 November, 22:20): 798 left (184 weak
 `left-out.jsonl`; 89 told the same opening from another source (`also`). A row of the hands `ad*`, `to*`, `sek*`, `mb*` enters only after a second eye has seen it (`shelve.py`). One word rule can misfire: a row
 with 'retire' or 'broker' in it is taken for the excluded subjects; `keep` in `decisions.json` brings it back (done for a retiring jeweller).
 
+**2026-12-01:** the films of the measuring pairs (`hook-lab/ciftfilm*`, 11.4 GB) were deleted on his word; the pair lists and results stay in `trials/`, and `collect/filmpairs_*.py` fetch them again if a measurement is repeated.
+
 ## What is in it (counts of 2026-11-25, 22:20; `shelve.py` prints them)
 | | |
 |---|---|
