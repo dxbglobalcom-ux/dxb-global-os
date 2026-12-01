@@ -4337,5 +4337,21 @@
     "conditions": "Dictated (\"Facebook\" in the dictation is Fable). The lead's first writing of it was wrong in four places (a product count, a narrow country list, an order 'social media first', 'staff') and angered him; corrected the same evening. Nothing is built until the office's plan is talked with him.",
     "session": "Opus 5.5 session 594d0a2a — dictated by him, 2026-12-01, about 17:30.",
     "where": ".planning/quick/20261130-outlet-euro/KAGIT-TR.md (its head) · .planning/STATE.md"
+  },
+  "trade-office-row-opened-kirbycoco-stockx-teardown-2026-12-01": {
+    "date": "2026-12-01",
+    "what": "The Trade Office is opened as a row on the board (B88), a to-do row. Inside it, his order: kirbycoco and StockX are taken apart with reverse engineering — how each site gets ahead, its tactics, its whole commercial and technical side — so that we enter the field the same way and better. Its order on Saturday is talked with Fable that day; a legal study may come before the Trade Office.",
+    "verbatim": "\"Bu ticaret ofisi satırı açıldı mı? Bu satır açılsın. Tahtada yapılacaklar satırı olarak. Aynı zamanda. Oraya da bu Kirbay Koko konsun. StockX konsun. Onun da şeyleri o parçalanmalı, incelenmeli ticari iş olarak site nasıl ön plana çıkıyor vesaire falan. Bu ikisi tersine mühendislik şeyleriyle paramparça yapılıp bütün her şeyi, taktikleri, incelemeleri hepsi öğrenilmeli. Biz de aynısını yapalım ki biz de sahaya girelim en güzel şekilde. Hatta daha iyisini yapabiliriz.\" … \"Bu Fable'ın cumartesi sırası. O gün konuşulur Fable'la. Yani ticaret ofisinden önce hukuk çalışması gelebilir.\"",
+    "conditions": "Dictated. Earlier the same evening he had said the review results are not written onto the board yet; this row is his own later, explicit word. Nothing is built until the office's plan is talked with him.",
+    "session": "Opus 5.5 session 32600db6 — dictated by him, 2026-12-01, about 20:30.",
+    "where": "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md B88 · .planning/board-rows/B88.md"
+  },
+  "skills-installed-on-both-sides-2026-12-01": {
+    "date": "2026-12-01",
+    "what": "Skills and tools that are taken go on both sides: the construction's shelf now, and the holding's own library when it is built — both are needed, while building and in the finished holding. He said yes to the lead's recommendation to put reanimate, cloudflare/security-audit-skill and youtube-agent-skill on the shelf after a scan.",
+    "verbatim": "\"Bu rafa kuracağım dediğin hani inşaatın rafına mı, şeye mi, holding'e mi? Çünkü ikisine birlikte kurulması lazım. Bütün şeylerin iki tarafında. Çünkü kurulurken de lazım, kurarken de bu tarz şeyler lazım oluyor bize. Skill'ler önemli yani.\" … \"Reanimate güvenliklerini ve yani evetimi beklediğin şeyler, önerin evetse evet diyorum.\"",
+    "conditions": "The holding's library does not exist yet (built from zero); its side is done when that library is built (B41).",
+    "session": "Opus 5.5 session 32600db6 — dictated by him, 2026-12-01, about 20:30.",
+    "where": ".planning/board-rows/B41.md · ~/.local/share/dxb/skills/goose-growth/README.md"
   }
 }
