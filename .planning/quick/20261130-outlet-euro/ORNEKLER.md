@@ -17,3 +17,8 @@ Where their bio links lead (read 2026-12-01): hauteholdbags' Linktree holds no s
 photos by category (bags, shoes, watches…); orders go by Instagram message. kirbycoco's Taplink leads to WhatsApp,
 Telegram, Discord, TikTok, a Chinese photo-album catalogue (a.wsxc.cn) and its own website kbcoco.vip — a real
 shop (categories, product pages, "-70%" prices, variants; PHP).
+
+His word after seeing them (2026-12-01): "biz daha mükemmel bir sistem kuracağız … İkincisi gibi … dünyanın her
+yerinde mükemmel herkesin alışveriş yapabileceği bir hem UGC hem tanıtım vesaire … mükemmel bir sistem kurmamız
+lazım. … Bu da onlardan biri. Ben bir örnek olarak verdim." — the second (its own shop site) is the model, built
+better; these are examples among the platforms the research already found, not the plan.
