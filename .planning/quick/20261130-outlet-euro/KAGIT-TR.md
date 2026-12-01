@@ -15,6 +15,7 @@
 - **Başında bir beyin:** Bütün bu platformlardan sorumlu, stratejiyi kuran ve yürüten bir sistem. Bu ofise özgü, Ferrari seviyesinde bir strateji kurulur; vakti gelince.
 - **Fable'dan beklenen:** İşi kimin ya da neyin yapacağı (belki hiç kadro olmaz: tek bir çalışan ya da bir iş akışı), aletleri, becerileri ve bağlantıları. Birbirine bağlı iş parçalanmaz; yalnız birbirinden bağımsız işler paralel yürür.
 - **Bu kâğıttaki araştırma** boş durmamak için yapıldı; Fable'ın tasarımına malzemedir.
+- **Kirbycoco baştan sona sökülecek** (sizin sözünüz, 1 Aralık akşamı: "çok önemli"). Ticaret Ofisi kurulurken yapılır, şimdi değil: tersine mühendislikle her şeyi, yani teknik altyapısı, Google'da nasıl öne çıktığı, reklamları, müşterinin önüne nasıl düştüğü, satışı ve ödemesi. 1 Aralık'taki kısa bakışın bulguları 12. bölümde.
 
 Muhittin Bey, bu ikinci sürüm. İlki masaüstünüzde "v1" adıyla duruyor.
 - Her platform tek tek kontrol edildi, emin olunmayanlar platformların kendi sayfalarından doğrulandı.
@@ -221,7 +222,7 @@ Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa aç�
 
 ## 12. Bilmediklerimiz
 
-- kirbycoco Çin'de ama size Almanya'da çıktı. Reklam mı verdi, hangi ülkeleri hedefledi? Meta'nın reklam kütüphanesi Avrupa'da bunu gösteriyor; ölçülebilir.
+- kirbycoco: 1 Aralık akşamı kısa bakıldı. Aynı satıcının iki mağazası var. Instagram'daki link Taplink sayfasına, oradaki "SHOP NOW" düğmesi kbcoco.vip'e gidiyor; ikinci mağaza kirbycoco.net. İkisi de WordPress ve WooCommerce ile kurulmuş. Satılan mal lüks markaların taklidi. Alan adı Çin'in Guangdong bölgesinden alınmış, WhatsApp hatları Çin numaralı. Meta'da Almanya'ya giden reklamı yok; hesap 1.899 paylaşımlı, 465 takipçili bir hesap ağının parçası. Tam söküm Ticaret Ofisi kurulurken yapılacak.
 - Darveys'in yurt dışı butiklere nasıl başvuru aldığı (sayfası okunamadı).
 - Culture Circle'ın Orta Doğu ve Asya'dan satıcı alıp almadığı (planlanmış, doğrulanmadı).
 - Yerel mağazanın platform aramasında açıkça öne alınıp alınmadığı (resmi kural bulunamadı).
