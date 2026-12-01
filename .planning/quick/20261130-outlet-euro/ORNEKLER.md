@@ -22,3 +22,11 @@ His word after seeing them (2026-12-01): "biz daha mükemmel bir sistem kuracağ
 yerinde mükemmel herkesin alışveriş yapabileceği bir hem UGC hem tanıtım vesaire … mükemmel bir sistem kurmamız
 lazım. … Bu da onlardan biri. Ben bir örnek olarak verdim." — the second (its own shop site) is the model, built
 better; these are examples among the platforms the research already found, not the plan.
+
+His word right after (2026-12-01), for the revenue-kinds talk: "sadece UGC tanıtımda değil, reklam zaten kendi
+reklam ajansımız yani her şey. Yani bir bütün olarak çalışacak holding. Her firma, her holding, her ofisin kendi
+birbiriyle çalışacağı, işlerini birbirine yapacağı bir sistem … Bu gelir kapısından … bir tanesi … O türden bahsettik
+ya, tür Fable'la. İşte bu da bir tür … bu gerçek ürünlerinde her yerde satılması … Bir ofis diğer ofisi destekleyecek."
+Read: Outlet Euro is one KIND of revenue door — real goods sold everywhere. Its pages, ads, UGC and posts are made by
+the holding's own offices (the ad agency and the others), each office doing work for the others; the holding runs as
+one whole.
