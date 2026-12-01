@@ -29,7 +29,7 @@ The purpose, the three faces, the Ferrari standard and the aliveness law stand i
 - Every revenue path found is written into the holding and built together with the part it stands on. It is tested with that part on the bench and opened for sale when the holding goes live, strategically and properly.
 - Earnings flow from YouTube, Instagram and TikTok, and are shown per platform.
 - For now no AI label appears anywhere. That the work is made with AI stays the CEO's and the company's own; the holding adds it itself when asked or when a job requires it.
-- For now the holding sells no goods it does not hold (no dropshipping). Affiliate selling covers only products he approves one by one as halal.
+- Goods the holding does not hold itself may be sold — partner stores' stock and dropshipping alike <!-- CEO-OK: dropshipping-allowed-the-no-held-goods-line-deleted-2026-12-01 -->. Affiliate selling covers only products he approves one by one as halal.
 - Appointment-setting is sold as a package: a fixed fee plus a fee per appointment, with what counts as an appointment written in the contract.
 
 ## 3. What the holding is, and is not
