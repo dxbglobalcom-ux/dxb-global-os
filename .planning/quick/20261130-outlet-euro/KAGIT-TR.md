@@ -14,6 +14,7 @@ Muhittin Bey, bu ikinci sürüm. İlki masaüstünüzde "v1" adıyla duruyor.
 - **Ticaret Ofisi** holdingin ofislerinden biri. Sözünüz: *"Ticaret ofisi olabilir, öneri olarak."*
 - **Outlet Euro** bu ofisin içindeki bir marka, kendisi ofis değil. İkinci kol **Magicbox**: zincir marketlere toptan satış.
 - **Tür:** Fable 30 Kasım'da, gelir yollarının sayısının değil türünün sistemi zorladığını söyledi. Şimdiye kadarki işlerimiz dijitaldi: müşteriye iş yapmak, kendi varlığımızdan kazanmak, abonelik. Outlet Euro yeni bir tür getiriyor: **gerçek ürün ticareti** (stok adedi, sipariş, iade, platform hesapları). Holdingin üst katı bu türü baştan bilerek kurulmalı.
+- **Temelin planındaki yeri** (22 Kasım planı; kurulmamış kısmı cumartesi yeniden yazılacak): Holding kökte; altında her biri kendi müşterisi, kanalı ve parası olan birimler (şirket ya da marka). Outlet Euro bir **marka** satırıdır. Her hesabı (Dubai Instagram'ı, Vinted…) onun bir **kanalıdır**; her kanalı sürekli bir sahibi yürütür, her yürütüşü bir iştir; satış geliri markaya, kanala ve siparişe yazılır. Ticaret Ofisi kurulursa bir **dolaptır**: uzmanları, kontrol listeleri, örnekleri ve iş türleri; işin yolunda müdür yoktur. 8. bölümdeki kadro bu kâğıdın önerisidir, planın değil.
 - **Ofisler birbirine iş yapar.** Filmi ve fotoğrafı medya ofisi, reklamı ve müşteri videolarını reklam ajansı, mağaza sitesini web ofisi yapar. Ticaret Ofisi satışı kapatır.
 
 ---
