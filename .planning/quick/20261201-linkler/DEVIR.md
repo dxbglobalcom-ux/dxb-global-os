@@ -44,8 +44,7 @@ Watch the quotas (week 68 %, Fable 92 %, resets Sat 2026-12-05 09:00): no Fable 
   Cloudflare subscription cancelled at his click. STATE Next 000a carries what was measured from his Gmail
   (Pro Plan yearly, 240 USD on 7 Jul 2026, 0.00 since; the 350 euro is not Cloudflare's — look at Hetzner).
   The Cloudflare login page is left open in his Chrome; never sign in for him.
-- **Free roads only** where a free road does the job; we build the free road (B84 leg: AI distribution without
-  DataForSEO; B88 leg: FewChat reverse-engineered onto Meta's free API, the shop's bot protection without
+- **Free roads only** where a free road does the job; we build the free road (B88 leg: FewChat reverse-engineered onto Meta's free API, the shop's bot protection without
   Cloudflare talked with Fable). Ledger `free-roads-only-fewchat-rebuilt-cloudflare-cancelled-2026-12-01`.
 - **Name every drawing by its source** — "the folder tree drawn by Archify", never "the drawing". He was
   annoyed that "çizimdeki" told him nothing (there are many drawings).
