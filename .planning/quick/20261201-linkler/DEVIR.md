@@ -42,8 +42,8 @@ Watch the quotas (week 68 %, Fable 92 %, resets Sat 2026-12-05 09:00): no Fable 
 ## Added at 21:00 — his last words before the hand-over
 - **First job of 2026-12-02:** Cloudflare / WooCommerce / WordPress / the server of the outleteuro shop; the
   Cloudflare subscription cancelled at his click. STATE Next 000a carries what was measured from his Gmail
-  (Pro Plan yearly, 240 USD on 7 Jul 2026, 0.00 since; he wants it never repeated; the cancel steps went to
-  his phone that night — check it shows 'Ending on').
+  (Pro Plan yearly, 240 USD on 7 Jul 2026, 0.00 since; he wants it never repeated — DONE 21:25: he tapped Confirm
+  on his phone, the page shows 'Plan changes on Jul 7, 2027'; left: R2 Paid and Images Basic, 0.00 so far).
   The Cloudflare login page is left open in his Chrome; never sign in for him.
 - **Free roads only** where a free road does the job; we build the free road (B88 leg: FewChat reverse-engineered onto Meta's free API, the shop's bot protection without
   Cloudflare talked with Fable). Ledger `free-roads-only-fewchat-rebuilt-cloudflare-cancelled-2026-12-01`.
