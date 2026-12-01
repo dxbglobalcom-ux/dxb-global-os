@@ -49,3 +49,6 @@ Watch the quotas (week 68 %, Fable 92 %, resets Sat 2026-12-05 09:00): no Fable 
   Cloudflare talked with Fable). Ledger `free-roads-only-fewchat-rebuilt-cloudflare-cancelled-2026-12-01`.
 - **Name every drawing by its source** — "the folder tree drawn by Archify", never "the drawing". He was
   annoyed that "çizimdeki" told him nothing (there are many drawings).
+- **21:05, his later word (replaces "without DataForSEO" for this loop):** the AI-distribution loop is built
+  whole for the Web Studio, the link exchange included under our own name; DataForSEO credit may be loaded for
+  such work (each purchase his click). Ledger `ai-distribution-link-exchange-and-dataforseo-yes-2026-12-01`.

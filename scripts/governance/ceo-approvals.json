@@ -4356,10 +4356,18 @@
   },
   "free-roads-only-fewchat-rebuilt-cloudflare-cancelled-2026-12-01": {
     "date": "2026-12-01",
-    "what": "No paid road where a free one does the job: the free road is built by us (the AI-distribution loop for the Web Studio without DataForSEO; FewChat is not run on Cloudflare's 5 $ plan — its comment-to-DM flow is reverse-engineered and written into our own system on Meta's free official API, for the Trade Office's design). The Cloudflare subscription is to be cancelled — he does not want to pay it; the shop outleteuro's protection (bots, scrapers, headless browsers, brand bots) may be built without Cloudflare, to be talked with Fable. Cloudflare, WooCommerce, WordPress and the server are the first job of 2026-12-02.",
+    "what": "No paid road where a free one does the job: the free road is built by us (FewChat is not run on Cloudflare's 5 $ plan — its comment-to-DM flow is reverse-engineered and written into our own system on Meta's free official API, for the Trade Office's design). The Cloudflare subscription is to be cancelled — he does not want to pay it; the shop outleteuro's protection (bots, scrapers, headless browsers, brand bots) may be built without Cloudflare, to be talked with Fable. Cloudflare, WooCommerce, WordPress and the server are the first job of 2026-12-02.",
     "verbatim": "\"Ücretli yola gerek yok. Biz ücretsiz yolla her şeyi yaparız o konularla. Ücretsiz yolu da siz kurun lütfen.\" … \"Kesinlikle iptal ettirmek istiyorum. … Cloudflare, WooCommerce, WordPress ve sunucu, bu şeyi bir çözmemiz lazım. … İlk iş yarın.\" … \"Cloudflare'a ihtiyacı olmadan belki, bilmiyoruz. Fable'la bu konuyu da konuşmak lazım.\" … \"Yok $5 falan istemiyorum. … Meta'nın ücretsiz resmi bağlantısıyla kendi sistemimize yazarız. Aynen. Fivchat'i örnek al. Yani onu tersine mühendislikle söküp yapın, yani aynısını lütfen. Evet, ticaret odasının tasarımına girsin.\"",
     "conditions": "Measured the same evening from his Gmail: Cloudflare Pro Plan, yearly, renewed 2026-07-07, invoice IN-70759923 240.00 USD; the monthly invoices Aug-Nov 2026 are 0.00. The 350 euro he says was charged now does not appear in Cloudflare's mails — to be found (Hetzner, the server, sent invoices and a failed card charge in Nov). Cancelling is done at his click; the shop's DNS and site must keep working.",
     "session": "Opus 5.5 session 32600db6 — dictated by him, 2026-12-01, about 21:00.",
     "where": ".planning/board-rows/B88.md · .planning/board-rows/B84.md · .planning/STATE.md (Next)"
+  },
+  "ai-distribution-link-exchange-and-dataforseo-yes-2026-12-01": {
+    "date": "2026-12-01",
+    "what": "The AI-distribution loop for the Web Studio (from Borja Obeso's reel) is built whole, the link-exchange part included, under our own name; DataForSEO may be loaded with credit for such work. Run first on our own channels, sold to clients when it works. This replaces, for this loop, the same evening's 'no DataForSEO'.",
+    "verbatim": "\"Yo, biz o link takası ağını başka bir isimle yapabiliriz. Sorun değil yani. Google yani bizim arkadaşlar yapıyor. Google buna izin vermiş, onlara mesaj atmış. O yüzden biz de yapabiliriz. … O parçayı da alabilirsin yani. Evet, ona kredi yükleyebiliriz Dataforce UI'ye. Böyle işlerimizde kullanılsın diye. Aynen dediğin gibi. Tutarsa müşterilere satarız. Önce kendi kanallarımızda.\"",
+    "conditions": "The risk named to him once, the same minute: Google's written spam policy lists excessive link exchanges as a link scheme; the exchange is started measured, on our own sites first. Each DataForSEO credit purchase is money out, at his click.",
+    "session": "Opus 5.5 session 32600db6 — dictated by him, 2026-12-01, about 21:05.",
+    "where": ".planning/board-rows/B84.md (leg 2026-12-01 night)"
   }
 }
