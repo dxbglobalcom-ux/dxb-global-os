@@ -1,256 +1,260 @@
-# Outlet Euro ve Ticaret Ofisi
+# Ticaret Ofisi — Outlet Euro
 
-Muhittin Bey, anlattıklarınızı topladım ve araştırmayı akşam iki tur yaptırdım.
-- Birinci turda dört araştırmacı alet dolabıyla çalıştı; ChatGPT de aynı dört soruyu ayrıca araştırdı.
-- İkinci turda dört araştırmacı Claude'un kendi web aramasıyla, Reddit'te kişi sayarak ve TikTok, X, YouTube, LinkedIn, Zhihu ile çalıştı. 40 kanallı taramayı ben koşturdum.
+**Hedef (sizin sözünüz, 1 Aralık):** Ürünlerimizi koyduğumuz her ülkenin, her platformun insanı bizi neredeyse ilk sırada görsün.
 
-Hiçbir şey kurulmadı, hiçbir hesap açılmadı. Bu yalnız konuşacağımız kâğıt.
+Muhittin Bey, kâğıdı 1 Aralık'ta baştan yazdım. Önce kendi bilgimle her platformu tek tek kontrol ettim, emin olmadığım yerleri üç araştırmacıya platformların kendi kurallarından doğrulattım.
 
-**Tek cümleyle sonuç:** Bu iş yapılır ve holdingde kendi ofisi olmayı hak eder. Ürünler üç çeşit yerde aynı anda satılır: sosyal medya, reseller platformları ve her ülkenin insanının alışveriş yaptığı platformlar. Önce belge istemeyen yerlere girilir.
+**Eski kâğıtta yanlış olanlar:**
+- **Vinted bize kapalı.** Kişi hesabı yalnız kendi eşyasını satan kişi içindir. Şirket hesabı 11 ülkeye açık ve Litvanya o listede yok. Ayrıca ürün, hesabın kayıtlı olduğu ülkeden Vinted'in kendi etiketiyle gönderilmek zorunda. Eski kâğıt "belge yok" diyordu.
+- **Yerel ilan siteleri de kapalı.** Kleinanzeigen, Leboncoin, Wallapop, Gumtree, Dubizzle ve Facebook Marketplace ya o ülkenin telefonunu istiyor ya da malın o ülkede durmasını. Eski kâğıt bunları da "belge yok" diye yazmıştı.
+- **Shopee, Lazada ve Mercado Libre'nin yurt dışı programları** yalnız Çin, Hong Kong ya da ABD şirketine açık. Eski kâğıt "evet" diyordu.
+- **Kapananlar:** Restocks 2023'te iflas etti, Rebelle 2024'te kapandı. Poshmark yalnız ABD ve Kanada'da kaldı.
 
-**Bu kâğıtta işaretler:** Rakamların çoğu platformun kendi sayfasından okundu. Bir rakam tek kaynakta bulunduysa yanında *(tek kaynak)* yazar. İki kaynağın çeliştiği yerde ikisi de yazar.
-
----
-
-## 1. Sizden anladığım
-
-- Mal bizim değil ve bizde durmuyor. Çin, Malezya, Rusya gibi ülkelerde, dünya markalarının outlet ürünlerini satan resmi mağazalarla anlaşmamız var.
-- "Outlet" üç şey demek: sezonu geçmiş ürün, ufak kusurlu yeni ürün, müşterinin geri gönderdiği kullanılmamış ürün.
-- Her ürünün binlerce adedi var; örneğin bir ayakkabıdan 10.000 çift. Ürün satıldıkça her yerde yerinde kalır, yalnız adedi düşer.
-- Her ürün bütün platformlarda aynı anda yayınlanır. Kimden satış gelirse para bize gelir. Pazar bütün dünya.
-- Satılacağı yerler üç çeşit:
-  - **Sosyal medya platformları**
-  - **Reseller platformları**
-  - **Her ülkenin insanının alışveriş yaptığı platformlar.** Yalnız Amazon yok.
-- Holding belgeyle uğraşmaz. Marka izin yazısı, fatura isteme ya da onay programı isteyen yerler sona kalır. İlan vermek, bir kişinin kendi eşyasını satması kadar kolay olmalı.
-- Satış izinleri holdingin kendi anlaşmalarıyla alınmış, bütün dünyaya satılabiliyor. Kargo ve gümrük gönderenin işi; mal kapıdan kapıya gider. Bu konular bu kâğıdın dışında.
-- Şirketin internetten ödeme alan bir iş hesabı açık.
-- Ayrı bir iş: kendi ürünümüz Magicbox'ın zincir marketlere satılması.
+Kargo, gönderim ve gümrük bu kâğıttan tamamen çıktı (sözünüz). Hiçbir şey kurulmadı, hiçbir hesap açılmadı.
 
 ---
 
-## 2. Bir alıcının hikâyesiyle nasıl çalışır
+## 1. Holdingdeki yeri
 
-Dubai'de yaşayan Ayşe Hanım Instagram'da kanalımızda bir çanta görür ve "istiyorum" yazar.
+- **Ticaret Ofisi** holdingin ofislerinden biridir. Sözünüz (1 Aralık): *"Ticaret ofisi olabilir, öneri olarak."*
+- **Outlet Euro** bu ofisin içindeki bir markadır, kendisi ofis değildir. Yarın aynı ofisin içinde başka markalar da olabilir.
+- **Magicbox**, ofisin ikinci koludur: zincir marketlere toptan satış.
 
-1. Satış karşılayıcımız ona özel mesajdan döner. Gönderdiği bilgiler: gerçek fotoğraflar, varsa kusurun fotoğrafı, Dubai'ye kapıda teslim fiyatı, teslim süresi.
-2. Ayşe Hanım "alıyorum" der, ödeme bağlantısıyla kartından öder. Instagram kendi içinde ödeme almayı Eylül 2025'te bıraktı; ödeme artık her yerde bağlantıyla alınıyor *(iki kaynak)*.
-3. O çantanın adedi bütün kanallarımızda birlikte bir düşer. Satış sürer; ürün yalnız stok bitince her yerden kalkar.
-4. Sipariş mağazaya geçer, mağaza kapıdan kapıya gönderir. Takip numarası Ayşe Hanım'a gider.
-5. Beğenmezse iade yolu baştan söylenmiştir; iadeyi iade sorumlumuz yürütür.
+**Tür meselesi.** Fable 30 Kasım'da şunu söyledi: gelir yollarının sayısı sistemi zorlamaz, türü zorlar. O güne kadar konuştuğumuz bütün işler dijitaldi:
+- müşteriye iş yapmak (web ofisi, medya ofisi);
+- kendi varlığımızdan kazanmak (kendi sitelerimiz, kanallarımız, dijital ürünler);
+- aylık abonelik.
 
-Bu adımların hiçbirinde insan yok.
+Outlet Euro yeni bir tür getiriyor: **gerçek ürün ticareti.** Bu türün başka hiçbir işte olmayan ihtiyaçları var: aynı ürünün adedinin her yerde birlikte düşmesi, sipariş, iade ve platform hesapları. Holdingin üst katı, yani ofisler, ustalar ve paranın kaydı, bu türü baştan bilerek kurulmalı.
 
-**Bu model sahada zaten çalışıyor.** Suudi Arabistan'da TikTok'ta Arapça "indirimli orijinal marka çanta" araması 20 sonuç getirdi. Bunların 14'ü outlet çantası satan satıcılardı. En büyüğü Amerika'daki Tory Burch ve Michael Kors outlet mağazalarını çekip Suudi siparişi alıyor; videoları 1.500–2.800 beğeni topluyor. Alıcılar taksitli ödeme bekliyor.
+**Ofisler birbirine iş yapar** (sözünüz, 1 Aralık gecesi). Outlet Euro dışarıdan reklamcı ya da içerik üreticisi tutmaz:
+- Ürün filmini ve fotoğrafını medya ofisi çeker.
+- Reklamı ve müşteri videolarını reklam ajansımız yapar.
+- Mağaza sitesini web ofisi kurar.
+- Ticaret Ofisi satışı kapatır.
+
+Holding tek bir bütün olarak çalışır.
 
 ---
 
-## 3. Sosyal medya: nerede, nasıl satılır, ne belge ister
+## 2. Sizden anladığım
 
-| Platform | Satış nasıl kapanıyor | Belge ister mi |
+- Mal bizim değil ve bizde durmuyor. Çin, Malezya ve Rusya'da dünya markalarının outlet ürünlerini satan resmi mağazalarla anlaşmamız var.
+- "Outlet" üç şey demek: sezonu geçmiş ürün, ufak kusurlu yeni ürün ve müşterinin geri gönderdiği kullanılmamış ürün (örneğin bedeni olmadığı için iade edilen).
+- Her ürünün binlerce adedi var. Satıldıkça ürün her yerde yerinde kalır, yalnız adedi düşer.
+- Her ürün bütün platformlarda aynı anda yayınlanır. Pazar bütün dünya. Yalnız Amazon yok.
+- Holding belgeyle uğraşmaz. Yerel şirket, yerel vergi temsilcisi, marka izin yazısı ya da Amazon gibi onay programı isteyen yer istemiyoruz.
+- Ödeme hesabı hazır: Revolut, Litvanya'daki şirketimiz DXB Global adına.
+
+---
+
+## 3. Örnek aldığınız iki dükkân
+
+| Dükkân | Ne yapıyor |
+|---|---|
+| hauteholdbags (Dubai, Instagram) | Instagram vitrin. Bağlantı, kategorilere ayrılmış fotoğraf klasörlerine gidiyor. Sipariş mesajla alınıyor. PayPal, kolay iade. |
+| kirbycoco (Instagram) | Instagram'ın yanında WhatsApp, Telegram, Discord ve TikTok'u var. Kendi mağaza sitesi de var: kategoriler, ürün sayfaları, "%70 indirim" fiyatları. |
+
+Sözünüz: *"İkincisi gibi… dünyanın her yerinde herkesin alışveriş yapabileceği, hem UGC hem tanıtım… mükemmel bir sistem."* Kuracağımız şey bunun daha iyisi:
+- Kendi alan adımızda bir mağaza sitesi.
+- Her ürünün kendi sayfası. Sayfada fiyat, adet ve ödeme bağlantısı var.
+- Bütün kanallar aynı stoktan beslenir.
+
+Bu site ayrıca iki büyük kapıyı açıyor. Google'ın ücretsiz ürün listeleri ve Pinterest'in ürün kataloğu, kendi sitesi olan satıcıyı kabul ediyor. İkisi de Litvanya şirketine açık; ilki yaklaşık 100 ülkede görünüyor.
+
+---
+
+## 4. Platformlar, türüne göre
+
+Aşağıda 100 yer var. Hepsi beş türe ayrıldı. Her yer için tek soru soruldu: **Litvanya şirketimiz, malı Asya'da dururken, belge yükü olmadan oraya girebilir mi?**
+
+### 4a. Sosyal medya ve mesajlaşma — 18 yer, belge yok
+
+Vitrin burası; satış mesajla ve ödeme bağlantısıyla kapanır.
+
+| Yer | Nerede güçlü |
+|---|---|
+| Instagram, Facebook (sayfa ve gruplar), Threads | Bütün dünya |
+| WhatsApp (katalog ve kanal) | Körfez, Hindistan, Afrika, Latin Amerika, Türkiye |
+| Telegram (kanal ve bot) | Rusya ve Doğu Avrupa, Orta Asya, İran, Körfez. Telegram komisyon almıyor |
+| TikTok (video ve canlı yayın; kendi mağazası olmadan) | Bütün dünya |
+| YouTube (kısa video ve canlı yayın) | Bütün dünya |
+| Pinterest (ürün kataloğu) | ABD, Avrupa. Litvanya listede |
+| Snapchat | Suudi Arabistan, Körfez, ABD |
+| X | Japonya, Körfez, ABD |
+| Discord | Gençler; ayakkabı ve sokak modası toplulukları |
+| Lemon8 | ABD, Japonya, Güneydoğu Asya |
+| LINE | Japonya, Tayland, Tayvan |
+| KakaoTalk | Kore |
+| Zalo | Vietnam |
+| Viber | Doğu Avrupa, Filipinler, Orta Doğu |
+
+LINE, KakaoTalk, Zalo ve Viber'in iş hesabını yabancı şirkete açıp açmadığını doğrulamadım; ötekiler herkese açık.
+| VK, Odnoklassniki | Rusya (ama aşağıdaki Rusya notuna bakın) |
+
+- Facebook'un ve Instagram'ın kendi mağaza bölümü Litvanya'ya açık değil. Bu satışı engellemez, çünkü satış mesajla ve bağlantıyla kapanıyor.
+- Çin'in uygulamaları (WeChat, Douyin, Xiaohongshu) Çin şirketi istiyor. Oraya Çin'deki ortak mağaza girer (bkz. 5. bölüm).
+
+### 4b. Kendi vitrinimiz ve keşif kanalları — 2 yer, ikisi de açık
+
+| Yer | Durum |
+|---|---|
+| Kendi mağaza sitemiz | Bizim. Bütün kanalların bağlantısı buraya gelir |
+| Google ücretsiz ürün listeleri | Açık. Kendi sitemiz, ödeme sayfası ve iade kuralı yeter. Ücretsiz, yaklaşık 100 ülke |
+
+Pinterest'in ücretsiz ürün kataloğu da aynı siteyle açılır (4a'da sayıldı).
+
+### 4c. Reseller ve ikinci el uygulamaları — 27 yer
+
+**eBay ile Amazon'un farkı:** eBay'de herkes, kişi de şirket de, kendi ilanını koyar ve fiyatını kendisi belirler. Amazon ise mağaza gibi çalışır: tek ürün sayfası, onay programları, belge. eBay bize açık, Amazon'u siz zaten çıkardınız.
+
+**StockX nedir:** Bir "ürün borsası". Her ürünün tek bir sayfası var. Satıcı "şu fiyata satarım" der, en ucuz teklif önce satılır. Yalnız yeni, kullanılmamış ürün alır: ayakkabı, çanta, giyim, saat. Satıcı ürünü StockX'in kontrol merkezine gönderir. StockX ürünün gerçek olduğuna bakar ve alıcıya yollar. Yani güven StockX'ten gelir; satıcıdan belge istenmez.
+
+| Durum | Yerler |
+|---|---|
+| **Bize açık** (5) | eBay (şirket hesabı; marka yazısı yok, yalnız marka şikâyet ederse ilan kalkar) · Depop (bütün ülkeler; Avrupa'da %10) · Grailed (bütün ülkeler; 120 doların altında %6, üstünde %9) · Vestiaire Collective'in şirket satıcı programı (Litvanya listede; şirket kaydı ve vergi numarası) · POIZON (Çin'deki alıcı kitlesi; şirket kaydı ve banka belgesi) |
+| **Açık, ama ürün hesabın ülkesinden gönderilir** (5) | StockX · GOAT ve onun satıcı uygulaması alias (davetle) · Laced (mal Avrupa'da olmalı) · Hypeboost · KREAM (Kore, sözleşmeyle). Malezya ya da Çin'deki ortak mağaza kendi hesabıyla girerse açılır |
+| **Bize kapalı** (14) | Vinted (yukarıda) · Poshmark (ABD ve Kanada) · Mercari ABD · Mercari Japonya · Whatnot (Litvanya listede yok) · Shpock · Bunjang · Dolap · Gardrops · Carousell (yalnız o ülkenin satıcısı; Malezya'daki ortak mağaza girebilir) · Danggeun, Xianyu, Jimoty ve Yahoo Japonya Açık Artırma (bu dördü benim bilgim: hepsi o ülkenin telefonunu ya da ödeme hesabını istiyor) |
+| **Kapandı** (3) | Restocks (2023 iflas) · Rebelle (2024) · Tradesy (Vestiaire'e katıldı) |
+
+**Vinted için ayrıca.** Siz "iade edilmiş kullanılmamış ürünler Vinted'e uyar" dediniz. Ürün olarak doğru, ama kapı şirketimize kapalı.
+- Açılmasının tek yolu şu: Vinted'in şirkete açık olduğu 11 ülkeden birinde (Almanya, Fransa, İtalya, İspanya, Hollanda, Belçika, Lüksemburg, Portekiz, İngiltere, İrlanda, Avusturya) malı o ülkede tutan bir ortak, kendi şirket hesabıyla girer.
+- Yeni ürünü ilanda "kullanılmış" diye yazmak ilkemize aykırı. İade ürüne "iade edilmiş, kullanılmamış" denir.
+- Çok hesap konusunu sonra konuşacağımızı söylemiştiniz; bu kâğıtta açmadım.
+
+### 4d. Yerel ilan siteleri — 20 yer, hepsi bize kapalı
+
+Kleinanzeigen (Almanya), Leboncoin (Fransa), Wallapop (İspanya), Subito (İtalya), Marktplaats ve 2dehands (Hollanda, Belçika; yurt dışı konumu seçilebiliyor, şirkete açık mı doğrulanmadı), OLX (Polonya, Romanya, Portekiz), Avito (Rusya), Dubizzle (BAE, Mısır), OpenSooq (Körfez), Haraj (Suudi Arabistan), Jiji (Nijerya), Gumtree (İngiltere, Avustralya), Facebook Marketplace, Craigslist, OfferUp, Kijiji (Kanada), Tradera ve Blocket (İsveç), Finn (Norveç), Tori (Finlandiya), DBA (Danimarka).
+
+Hepsinin kuralı aynı: ilan, malın durduğu yerden verilir; çoğu o ülkenin telefonunu ister. Gumtree açıkça "satıcı İngiltere'de olmalı, ürün elde olmalı" diyor. Malı o ülkede tutan bir ortak olmadan girilmez. Kleinanzeigen, Leboncoin, Wallapop, Gumtree, Dubizzle ve Facebook Marketplace'in kuralı kendi sayfalarından okundu. Subito, OLX, Avito, OpenSooq, Haraj ve Jiji'de yerel telefon şartı yalnız başka kaynaklarda geçiyor. Craigslist, OfferUp, Kijiji ve İskandinav siteleri benim bilgim.
+
+### 4e. Ülkelerin büyük alışveriş platformları (Amazon hariç) — 33 yer
+
+| Durum | Yerler |
+|---|---|
+| **Açık; yalnız şirketimizin kaydı ve vergi numarası** (8) | Fruugo (40'tan fazla ülkeye satıyor; Litvanya şirketine açık; %20; Fransa, Almanya ve İrlanda'ya satışta ambalaj kayıt numarası da istiyor) · OnBuy (İngiltere ve 20 pazar) · Allegro (Polonya, Çekya, Slovakya, Macaristan) · eMAG (Romanya, Bulgaristan, Macaristan) · Joom · Noon (BAE, Suudi Arabistan; modada ek onay var mı belli değil) · Qoo10 (Japonya, Singapur; Japon şirketi gerekmiyor) · Coupang (Kore; Kore şirketi gerekmiyor) |
+| **Açık, ama ayrıca kayıt ister** (2) | Kaufland (9 Avrupa ülkesi; Avrupa ortak vergi kaydı) · Cdiscount (Fransa; Fransız ambalaj kaydı) |
+| **Davet ya da onayla** (6) | Zalando · bol.com · Wish · Farfetch · Lyst · Naver (Kore; inceleme var) |
+| **Yalnız Çin, Hong Kong ya da ABD şirketine** (6) | Shopee · Lazada · Mercado Libre · Daraz · Jumia · Walmart |
+| **Yerel şirket ya da vergi temsilcisi ister** (10) | Trendyol · Hepsiburada · Rakuten Japonya · Takealot · Wildberries · Namshi · TikTok'un kendi mağazası · Myntra · AJIO · Meesho |
+| **Yaptırım yüzünden kapalı** (1) | Ozon (Rusya; aşağıdaki Rusya notu) |
+
+**Myntra, AJIO, Meesho (sorduğunuz Hindistan platformları):** Üçü de Hindistan şirketi ve Hindistan vergi numarası istiyor. Hint alıcıya Instagram ve WhatsApp'tan ulaşılır; orada bu tür mağazalar zaten çok.
+
+### 4f. Toplam
+
+| Tür | Yer | Bize açık |
 |---|---|---|
-| Instagram, Facebook | Özel mesaj, canlı yayında "SOLD" yorumu, sonra ödeme bağlantısı | **Hayır.** Yalnız bir marka şikâyet ederse gönderi kaldırılabiliyor |
-| WhatsApp | Katalog, sohbet, ödeme bağlantısı | **Hayır** |
-| Telegram | Kanal ve bot; sohbette fatura ve ödeme düğmesi, Telegram komisyon almıyor | **Hayır** |
-| Snapchat | Mağaza sekmesi (deneme sürümünde), ödeme kendi sitemizde | **Hayır.** Doğrulanmış iş profili ister |
-| X, YouTube, Pinterest | Tanıtım; satış bağlantıyla kapanır | **Hayır** |
-| VK (Rusya), LINE (Tayland, Japonya) | Topluluk mağazası ya da sohbet, ödeme bağlantıyla | **Hayır** |
-| TikTok videoları ve mesajları | Video ya da canlı yayın, sonra mesaj ve bağlantı | **Hayır** |
-| TikTok'un kendi mağazası | Uygulama içi ödeme | **Evet:** yerel şirket ve marka izin yazısı ya da alış faturası. Outlet faturasıyla gelen Nike ve Adidas'ın reddedildiği anlatılıyor *(TikTok'un kendi sayfası ve 7 konuşmada 30 satıcı)* |
-| Xiaohongshu, WeChat (Çin), Zalo (Vietnam) | Uygulama içi mağaza | **Evet:** Çin'de ortak ya da Vietnam şirketi |
-
-**Çalışanlarımız neyi yapabilir:** Gelen mesaja cevap verir, yoruma özel cevap yazar, gönderileri ve videoları her kanala koyar. Kural her yerde aynı: alıcı önce yazar, biz döneriz.
-
-**Hesap neden kapanıyor (17 Reddit konuşmasında 66 satıcı):**
-- WhatsApp'ta gayriresmî toplu mesaj aletleri neredeyse anında kapanıyor.
-- Aynı kopyala-yapıştır cevapla yazanın numarası da kapanabiliyor.
-- Instagram'da resmi aletle bile, ilk mesajda bağlantı atan ve aynı cevabı tekrarlayan hesaba 3, 7 ya da 30 gün mesaj yasağı geliyor *(iki kaynak)*.
-
-**Bundan çıkan kural:** Her alıcıya kendi sorusuna göre yazılmış cevap. İlk mesajda bağlantı yok. Mesajlar resmi kapıdan.
-
-**Alıcı güveni:** El çantası topluluklarında alıcılar "sosyal medya satıcısından uzak durun" diyor (bir konuşmada 6 kişi). Ürün kartındaki açıklık ve gerçek fotoğraf burada satışın kendisi.
+| Sosyal medya ve mesajlaşma | 18 | 18 (4'ü doğrulanmadı) |
+| Kendi vitrinimiz ve keşif | 2 | 2 |
+| Reseller ve ikinci el | 27 | 5 (+5 ortak mağazayla) |
+| Yerel ilan siteleri | 20 | 0 |
+| Ülkelerin büyük platformları | 33 | 8 (+2 ek kayıtla, +6 ortak mağazayla) |
+| **Toplam** | **100** | **33 bugün açık** |
 
 ---
 
-## 4. Reseller platformları, en az belge isteyenden başlayarak
+## 5. Kapıyı malın durduğu ülke açar
 
-| Platform | Belge | Dışarıdan şirket | Bedeli |
+Araştırmanın en önemli bulgusu bu. Kapalı kapıların büyük kısmı şirketimize "hayır" demiyor, malın nerede durduğuna bakıyor:
+- Shopee, Lazada, Mercado Libre, Jumia, Daraz ve Walmart'ın yurt dışı programları **Çin ve Hong Kong şirketlerine** açık.
+- StockX, GOAT, Hypeboost ve Laced, ürünün **hesabın ülkesinden** gönderilmesini istiyor.
+- Carousell ve Shopee Malezya'nın yerel tarafı **Malezya'daki satıcıya** açık.
+
+**Önerim:** Ortak mağaza, malın durduğu ülkede kendi adıyla hesabı açar. Hesabı Ticaret Ofisi yönetir: ilanı, fotoğrafı, mesajı, reklamı. Böylece bizden tek belge çıkmadan 15'e yakın kapı daha açılır. Bu ortaklarla konuşulacak bir şey; karar sizin.
+
+**Rusya için bir not:** Avrupa yaptırımları, Avrupa şirketinin 300 avrodan pahalı giyim, ayakkabı ve çantayı Rusya'ya satmasını yasaklıyor. Bu, Litvanya şirketimizin Rusya'ya bu ürünleri satamayacağı anlamına geliyor. Rusya'daki ortak mağaza kendi ülkesinde kendi adıyla satabilir.
+
+---
+
+## 6. Hedef: ilk sırada görünmek
+
+Her platformun sıralamayı neye göre yaptığını, platformların kendi sayfalarından okuduk.
+
+| Yer | Sırayı ne belirliyor | Ücretsiz ne yapılır | Ücretli ne var |
 |---|---|---|---|
-| Grailed | **Yok.** İlan kişi gibi verilir, kontrol sonra | Evet | %6–9 + ödeme ücreti. Kargo ücretinden de alınıyor; Paris'ten 300 satış yapan bir satıcı "hepsi dahil yaklaşık %25" diyor |
-| Depop | **Yok** | Evet | İngiltere, ABD, Avustralya'da %0; başka yerde %10 *(tek kaynak)* |
-| eBay | **Yok.** Yalnız bir marka şikâyet ederse fatura istenir | Evet | ABD'de çanta %15, ayakkabı %8 + sipariş başı 0,30–0,40 $ + yurt dışı %1,65 |
-| StockX | **Yok.** Her ürünü kendisi kontrol eder. Kimlik doğrulaması yapılınca ilan sınırı 25'ten 70.000'e çıkar | Evet | %7–9 + %3 ödeme ücreti (Mart 2026'dan beri) |
-| POIZON (Çin'deki alıcı) | Marka yazısı **yok**, her ürünü kendisi kontrol eder. Sözleşme ve iade edilen bir teminat ister. Teminatın tutarı açık değil; ABD programı 5–10 bin dolar diyor | Evet | %5 + %1 + ürün başı 20–38 yuan |
-| BUYMA (Japonya'daki alıcı) | Davetle ve incelemeyle; belge adı geçmiyor | Evet. Çin, Malezya, Rusya listede | %5,5–7,7 + ürün başı 55–220 yen. Aylık ücret yok |
-| Whatnot (canlı açık artırma) | Başvuru; lüks satıcıdan stok göstermesi isteniyor | Yalnız ABD, Kanada, İngiltere, Avustralya, 5 AB ülkesinden | %4,5–8 + ödeme ücreti |
-| Vestiaire | Başvuru, her ürüne uzman bakışı. **Outlet malını almıyor**, yalnız hiç kullanılmamış iadeyi alıyor | Evet | %17 + %3 |
-| Secret Sales (İngiltere) | Başvuru; yalnız marka ve perakendecilerle çalışıyor, her üründe barkod | Evet | Pazarlıkla |
-| GOAT, KREAM | Davet ya da sözleşme | Seçilmiş satıcı | %5,5–9,5 |
-| Vinted, Facebook Marketplace, Kleinanzeigen, Leboncoin, Wallapop, Subito, Dubizzle, Mercari | **Yok.** Kişinin kendi eşyası gibi ilan; kararınızla giriliyor. Vinted'in kendi kuralı kişi hesabından yeni ve toplu satışı yasaklıyor, bu yüzden hesap kapanabilir; bunu bilerek giriyoruz | Kişi hesabıyla | Çoğunda satıcıdan ücret yok |
-| Poshmark | ABD adresi istiyor | Hayır | — |
+| eBay | Aramaya uygunluk, fiyat, ilanın eksiksizliği, iade, satıcının sicili | Marka, beden, renk, model alanlarının hepsini doldurmak; iyi fiyat; kolay iade | Satışta ödenen reklam (satış olmazsa bedeli yok). En üst reklam yeri artık tıklama başı ödenen reklama ayrılmış |
+| StockX, POIZON | **Yalnız fiyat.** En ucuz teklif önce satılır | Fiyatı en ucuzla eşitlemek | StockX'te öne çıkarılan teklif (Şubat 2026'dan beri) |
+| Depop | Aramaya uygunluk, beğeni, görüntülenme | Açıklama, marka, renk alanları | Öne çıkarma: Avrupa'da satıştan %8 |
+| Grailed | İlanın tazeliği | İlk 30 günde 7 günde bir öne çıkarma; sonra %10 indirim ilanı öne çıkarır | — |
+| Google ürün listeleri | Aramaya uygunluk, puan, fiyat | Ürün kodu, marka, 10 fotoğraf | Alışveriş reklamı |
+| Instagram, TikTok, YouTube | Sonuna kadar izlenme, paylaşılma, kaydedilme | **Kendi çektiğimiz, filigransız video.** Başkasının videosu ya da filigranlı video gösterilmiyor | Reklam |
+| Pinterest | Kaydedilme | Başlıkta marka, renk, beden; 80 harften uzun açıklama | Alışveriş reklamı |
+| Telegram | Kanal adında ve adresinde aranan kelime | Kanal adına "outlet", marka, "çanta" gibi kelimeler | Telegram reklamı |
+| Allegro, Noon, Fruugo | Doldurulmuş alanlar, fiyat, satıcının sicili | Bütün alanlar, hızlı cevap | Platform reklamı |
 
-**Satıcıların sesi (38 Reddit konuşmasında 550 farklı satıcı):**
-- **Whatnot:** 292 kişinin 82'si sahte ya da çalıntı mal şüphesinden bahsediyor. Güveni kanıt ve fiş kazandırıyor.
-- **StockX:** İlan "birkaç tuşla" veriliyor, fotoğraf gerekmiyor. Ama ücretler üst üste biniyor. Toplu gönderide 2 çift kaybolan bir satıcı var.
-- **Vestiaire:** AB'de iş satıcısı 14 gün iade kabul etmek zorunda; bir satıcı ötekine "iş hesabına geçme" diyor.
-- **Japonya:** BUYMA'da yüzlerce marka siparişi veren alıcılar var. Yurt dışındaki satıcıya BUYMA öğreten kanallar dolu.
+**Her yerde geçerli olanlar:**
+1. **Marka ve model adı, ilanda tam yazılır.** Gerçek marka ürününde en ucuz kaldıraç bu.
+2. **Fiyat sıralamanın kendisidir.** StockX ve POIZON'da her şey fiyattır, ötekilerde ağır bir etkendir. Outlet fiyatı bizim en büyük gücümüz.
+3. **Satıcı sicili her ilanı yukarı taşır.** Az iptal, hızlı cevap ve iyi puan bunu sağlar.
+4. **Silip yeniden koymak artık cezalı.** Vinted ve Mercari bunu cezalandırıyor. İlan yerinde güncellenir.
+5. **Ücretli öne çıkarmada satışta ödenen tür riskli değildir;** tıklama başı ödenen tür, kârı az üründe para kaybettiriyor. Satıcıların anlattığı: eBay'de bir satıcı 137 tıklamaya 24 avro ödemiş, satış sıfır.
+6. **Sosyal medyada video bizim olmalı.** Medya ofisinin işi tam burada başlıyor.
 
----
-
-## 5. Her ülkenin insanının alışveriş yaptığı platformlar (Amazon hariç)
-
-| Platform | Ülkeler | Dışarıdan şirket | Belge | Bedeli |
-|---|---|---|---|---|
-| Wildberries, Ozon | Rusya | **Evet.** Wildberries Aralık 2024'ten beri sınır ötesi satıcılara açık; Ozon'un yurt dışı programı var | Şirket belgesi | Ozon'da moda ücreti ve kargo ile toplam %42–55 *(tek kaynak)* |
-| Mercado Libre | Brezilya, Meksika, Latin Amerika | **Evet**, yurt dışı programıyla. Çin'de dağıtım merkezi açtı | Şirket belgesi | %11–20 |
-| Shopee | Güneydoğu Asya | **Evet**, yurt dışı programıyla | Şirket belgesi | Malezya'da moda %14–17 + %5 teknik ücret |
-| Lazada | Güneydoğu Asya | Evet, ama yalnız Çin, Hong Kong, Kore, Japonya şirketlerine | Kısıtlı markalarda **marka izin yazısı** | %1–4 + %2 *(tek kaynak)* |
-| Noon (Namshi'nin sahibi) | BAE, Suudi Arabistan, Körfez | **Evet.** Çin'deki satıcı için sınır ötesi programı var | Şirket belgesi, marka onayı | %4–27 (çanta %12, ayakkabı %15, giyim %20) |
-| Allegro | Polonya, Orta Avrupa | **Evet**, AB dışından da. Çin için ofisi var | Şirket belgesi ve kimlik doğrulaması | Moda %11,5 |
-| Zalando | Avrupa | Evet, AB dışından da | Onay ve her ülkede ambalaj kaydı | %5–25 *(kaynaklar farklı)* |
-| Rakuten, Qoo10 | Japonya | **Evet** | Şirket belgesi | Rakuten %2–4,5 + %1,1 |
-| Coupang | Kore | Evet, yurt dışı programıyla | Şirket belgesi | %4–11 *(tek kaynak)* |
-| Takealot | Güney Afrika | **Evet**, yeni yurt dışı birimiyle | Şirket belgesi | %14–16 + aylık 400 rand *(kaynaklar farklı)* |
-| Jumia | Afrika | Evet, Çin'den satıcıları var | Şirket belgesi | Giyim %15–20 |
-| Trendyol, Hepsiburada | Türkiye | Türk vergi temsilcisi ya da şirketi ister | Yerel şirket | — |
-| Zalora | Güneydoğu Asya | Davetle | Onay | — |
-| Myntra, Meesho, Flipkart | Hindistan | Hayır, yurt dışı satıcı yolu yok | — | — |
-| Tokopedia | Endonezya | Yalnız ürün başı 100 dolar ve üstü (marka çanta bunu geçer) | — | — |
-
-Bu büyük yerlerin hepsi en azından şirket belgesi istiyor; hiçbiri marka izin yazısı istemiyor (Lazada'nın kısıtlı markaları hariç). Sosyal medya ve reseller platformlarından sonra gelirler.
+Bu hedefin ofiste bir sahibi olur: **sıralama sorumlusu.** Her platformda ürünlerimizin kaçıncı sırada çıktığını her gün ölçer ve düşeni düzeltir.
 
 ---
 
-## 6. Ülke ülke: alıcı nereye giriyor
+## 7. Bir ürün, her yerde aynı anda
 
-| Ülke | Alıcı nereye giriyor | Bizim girebileceğimiz yer | Nasıl ödüyor |
-|---|---|---|---|
-| ABD | eBay; ikinci el uygulamaları; Facebook ve TikTok canlı satış | eBay, StockX, Grailed, Depop | Kart |
-| Kanada | Facebook Marketplace (76 %, 1. *(iki kaynak)*); Kijiji; eBay | eBay | Kart |
-| İngiltere | Vinted; eBay; TikTok; Secret Sales | eBay, Depop, Grailed | Kart, cüzdan |
-| Almanya | Kleinanzeigen (1., üç ayrı ankette); eBay; Vinted | eBay, Zalando | PayPal, faturayla |
-| Fransa, İtalya, İspanya | Vinted; Leboncoin; Subito; Wallapop; Veepee | eBay | Kart |
-| Hollanda, Polonya, İskandinavya | Vinted; Marktplaats; Allegro; OLX; Tradera | Allegro, eBay | Banka, Swish |
-| BAE | Instagram, Facebook, TikTok + WhatsApp; Namshi, Noon; The Luxury Closet; Brands For Less | Sosyal medya, Noon | Cüzdan, kart. Kapıda ödeme parayla ölçülünce %7 |
-| Suudi Arabistan | TikTok, Snapchat, Instagram; Namshi, Noon; Haraj | Sosyal medya, Noon | Cüzdan %40, kart; taksitli ödeme bekleniyor. Kapıda ödeme parayla %8 |
-| Mısır | Facebook, Instagram; Namshi; Dubizzle | Sosyal medya | Kapıda ödeme %60–70 *(iki kaynak)* |
-| Türkiye | Instagram butikleri (mesaj ve WhatsApp); Dolap; Gardrops | Sosyal medya | Kart, taksit |
-| Rusya | Wildberries, Ozon; Lamoda; Avito; Telegram | Wildberries, Ozon, Telegram, VK | Kart, hızlı ödeme |
-| Hindistan | Myntra, AJIO, Meesho; Instagram mesaj mağazaları | Sosyal medya | UPI. Kapıda ödeme siparişlerin yarısı ama paranın %6'sı |
-| Pakistan | Daraz (%52); Facebook, Instagram, WhatsApp | Sosyal medya | Kapıda ödeme |
-| Endonezya, Tayland, Filipinler, Vietnam | Shopee, Lazada, TikTok; Facebook canlı; LINE (Tay.), Zalo (Vie.) | Shopee, Lazada, sosyal medya | Cüzdan; Vietnam'da kapıda ödeme |
-| Malezya | Shopee, Lazada, TikTok; Carousell | Shopee, sosyal medya (mağaza zaten orada) | Banka, DuitNow |
-| Çin | Xianyu; Douyin; Xiaohongshu; POIZON | POIZON | Alipay, WeChat |
-| Japonya | Mercari; Yahoo; BUYMA; Rakuten; Qoo10 | **BUYMA, Rakuten, Qoo10** | Kart |
-| Güney Kore | Danggeun; Bunjang; KREAM; Musinsa; Ably; Coupang | Coupang | Kart |
-| Avustralya | Facebook Marketplace; eBay; Depop | eBay, Depop | Kart, cüzdan |
-| Brezilya, Meksika | Mercado Libre; Instagram, TikTok, WhatsApp | Mercado Libre, sosyal medya | Pix (Br.); kart ve nakit (Mek.) |
-| Nijerya, Güney Afrika | Instagram ve WhatsApp satıcıları; Jiji; Jumia; Takealot | Sosyal medya, Jumia, Takealot | Banka havalesi (Nij.), kart (G. Af.) |
-
-**Alıcıların kendi sesi:**
-- **ABD**, 7 Reddit konuşmasında 148 kişi. En çok anılan eBay (22 kişi). Hemen ardından eBay'deki Japon satıcılar geliyor (21 kişi). Amerikalı alıcı marka çantayı yurt dışındaki satıcıdan eBay'de zaten alıyor; bu bizim kuracağımız yolun aynısı.
-- **BAE**, Reddit'te 50 kişi. Outlet AVM'si, Brands For Less ("perakendesi 7 bin olan Gucci 3 bine") ve The Luxury Closet anılıyor. Reddit'te çoğunluk yabancı çalışanlar; asıl satış sosyal medyada.
-- **Almanya:** Alıcı sahteye çok duyarlı. Sahte çantayla dalga geçen bir video 1,5 milyon kez izlenmiş.
-
-**Dünkü kâğıttan düzeltilenler:**
-- Suudi Arabistan'da ve Hindistan'da kapıda ödemenin çelişkisi çözüldü. Siparişlerin bir kısmı kapıda ödeniyor, ama parayla ölçülünce payı %6–8.
-- Zalando ve Allegro AB dışından şirkete açık.
-- Vinted'in iş hesabı yalnız 7 AB ülkesine açık.
-- Kore'de MUST'IT'in kullanıcısı 86 bine düşmüş; listeden çıktı.
-- BUYMA'nın sayıları: 12,2 milyon üye, 185 ülkeden 240 binden fazla satıcı.
+Ürün adediyle ve bedenleriyle tek bir stok kaydına bir kez girilir. Oradan bütün vitrinlere gider ve her satışta adet her yerde birlikte düşer.
+- **Stok kaydı (Shopify):** Ayda yaklaşık 27–289 €. Ürünü sosyal kanallara ve eBay'e gönderir, adedi eşitler.
+- **Paylaşım dağıtıcısı (Postiz):** Ücretsiz. Gönderiyi bütün sosyal kanallara aynı anda koyar.
+- **Satıcıların anlattığı aksaklıklar:** Eşitleme bazen bir saat gecikiyor, bir kanal ürünü yanlışlıkla "stokta yok" gösterebiliyor.
+- **Çare:** Her beden için ayrı ürün kodu, her kanalda küçük bir adet payı ve eşitleme koparsa çalışanlarımızı uyaran bir alarm.
 
 ---
 
-## 7. Bir ürün, bütün platformlarda aynı anda
+## 8. Para
 
-Ürün adediyle ve bedenleriyle tek bir stok kaydına bir kez girilir. Oradan bütün vitrinlere gider. Her satışta adet her yerde birlikte düşer.
-
-| Ne | Ne yapar | Bedeli |
-|---|---|---|
-| Tek stok kaydı (Shopify) | Facebook, Instagram, TikTok, Pinterest, Snapchat ve eBay'e aynı anda gönderir, adedi eşitler. eBay'de adet tamponu koyulabiliyor (5 varsa eBay'de 3 gösterir) | Ayda yaklaşık 27–289 € |
-| Paylaşım dağıtıcısı (Postiz) | Aynı gönderiyi ve videoyu bütün sosyal kanallara aynı anda koyar | Açık kaynak, ücretsiz |
-| Reseller platformlarının kendi bağlantı kapıları | StockX, eBay, POIZON, BUYMA ve Vestiaire'e toplu ilan | Ücretsiz; Vestiaire'inki ayda 1.000 ilan isteyene açık |
-
-**Satıcıların anlattığı aksaklıklar *(üç Reddit konuşması ve Shopify'ın kendi forumu)*:**
-- Eşitleme bazen bir saat gecikiyor.
-- Facebook'ta bütün ürünler iki gün "stokta yok" görünmüş, kimse uyarılmamış.
-- eBay'de satılan ürün geri açılmış.
-
-**Çare:** Her beden için ayrı ürün kodu, her kanalda küçük bir adet tamponu ve eşitleme koptuğunda çalışanlarımızı uyaran bir alarm. Bunlar kurulurken baştan konur.
+- Ödeme Revolut bağlantısıyla alınır. Bağlantı her mesajda, sosyal medyada ve QR kodla çalışır. Alıcı kartla, Apple Pay ya da Google Pay ile öder. Ücret işlem başına %0,8'den başlıyor.
+- **Stripe ve Shopify'ın kendi ödemesi uygun değil.** Marka ürünü satışında markadan yazılı izin istiyorlar; 8–9 marka satıcısının hesabı kapanmış. Stok kaydı Shopify'da durabilir, ama ödeme Revolut'la alınır.
+- Revolut'un olmadığı bir yer çıkarsa yedekler: Airwallex, PayPal, BAE'de Telr ve Tap.
+- Platformların içinde satılanlarda (eBay, Depop, Grailed, Fruugo…) parayı platform toplar ve bize öder.
 
 ---
 
-## 8. Para: alıcının parası nasıl geliyor
+## 9. Ofisin kadrosu (öneri)
 
-**Holdingin ödeme sistemi Revolut** (sizin sözünüz, 30 Kasım akşamı: hazır, yalnız bağlanacak). Revolut'un kendi sayfasından okunanlar:
-- Revolut ödeme bağlantısı üretir. Bağlantı e-postayla, mesajla, sosyal medyada, QR kodla ve faturayla gönderilebilir. Yani Instagram, WhatsApp, Telegram ve TikTok mesajında aynen çalışır.
-- Alıcı kredi kartıyla, banka kartıyla, Apple Pay ya da Google Pay ile öder. Para 32 para biriminde, ek döviz ücreti olmadan hesaba geçer.
-- Ücret işlem başına %0,8 + 0,02 £'dan başlıyor (İngiltere sayfası). Bağlantılar ücretli iş paketinde çalışıyor.
-- Revolut iş hesabı holdingin Litvanya'daki şirketi DXB Global adına açıldı; çanta, ayakkabı ve giyim satışı başvuruda konuşuldu ve onaylandı (sizin sözünüz, 30 Kasım akşamı).
-- Alıcı hangi ülkeden olursa olsun kartıyla öder (Brezilya'daki alıcı da); para Revolut'a düşer.
-- Beğenmeyen alıcıya ücret hemen iade edilir.
-
-Revolut'u kullanamayacağımız bir ülke ya da kanal çıkarsa yedek ödeme şirketleri, belge isteğine göre sıralı:
-
-| Ödeme şirketi | Belge | Satıcıların anlattığı | Ücret (kendi sayfası) |
-|---|---|---|---|
-| Telr (BAE) | Açılışta yalnız ticaret ruhsatı, kimlik, banka. **Marka belgesi yok** | Şikâyet bulunmadı | Satışa göre: ayda 249 dirhem ve %0'dan başlayıp, ayda 50 bin dirhem üstünde 0 dirhem ve %2,25 + 0,50'ye iner. Yabancı kart +%0,5 |
-| Tap (BAE) | Açılışta ruhsat, kimlik, banka, açık bir site | Şikâyet bulunmadı | Yaklaşık %2,75 + 1 dirhem *(yalnız başkalarının sayfası; Tap fiyat yayınlamıyor)* |
-| Airwallex | Marka maddesi yok; incelemede fatura | 1 dondurma, marka ile ilgisi yok | %2,8–4,3 + 0,30 $ |
-| PayPal | İncelemede tedarikçi faturası | 2 marka satıcısı | Bağlantıyla %2,99 + sabit, yurt dışı +%1,5 |
-| **Stripe ve Shopify'ın ödemesi** | "İzinsiz marka ürünü satışı" **yasaklı işler** listesinde. İncelemede **markadan yazılı izin** istiyor; fatura yetmiyor | **8–9 marka satıcısının hesabı kapanmış** | Avrupa kartı %1,5 + 0,25 €; yabancı kart %3,15 |
-
-**Bundan çıkan:** Holding belge istemiyorsa Stripe ve Shopify'ın kendi ödemesi uygun değil; ilk incelemede markanın yazısını istiyorlar. Şirket BAE'deyse Telr ya da Tap; değilse Airwallex. Tek stok kaydı Shopify'da durabilir, ama ödemesi Shopify'ın kendi ödemesiyle değil, bu şirketlerden biriyle alınır.
-
-**Kanal kanal:**
-- **WhatsApp'ın kendi ödemesi:** Yalnız Hindistan ve Brezilya'da kesin. Başka her yerde bağlantı kullanılıyor.
-- **Telegram:** Komisyon almıyor, 20'den fazla ödeme şirketiyle çalışıyor. Telr de listede görünüyor *(tek kaynak)*.
-- **TikTok'un kendi mağazası:** Kendi ödemesini kullanıyor ve belge istiyor. Bu yüzden TikTok'ta video ve mesajla, bağlantıyla satılır.
-
-**Kapıda ödeme:** Körfez'de çok azalmış. Parayla ölçülünce BAE'de %7, Suudi Arabistan'da %8. Mısır ve Pakistan'da hâlâ baskın.
-
----
-
-## 9. Holdingdeki yeri: Ticaret Ofisi
-
-Önerim tek ofis, iki kol. Adını siz koyarsınız.
-
-**Birinci kol, tüketiciye satış (Outlet Euro):**
+**Outlet Euro kolu:**
 - **Tedarik sorumlusu:** Mağazalardan ürün ve adet bilgisini alır.
-- **Ürün kartçısı ve kart denetçisi:** Her ürünün kartını yazar ve doğruluğuna bakar.
-- **Fiyatçı:** Ülkeye göre kapıda teslim fiyatını hesaplar.
-- **Yayın dağıtıcısı:** Ürünü tek stok kaydından bütün kanallara çıkarır, adedi eşit tutar, eşitleme koparsa alarm verir.
+- **Ürün kartçısı ve kart denetçisi:** Her ürünün kartını yazar, doğruluğuna bakar.
+- **Fiyatçı:** Platforma ve ülkeye göre fiyatı koyar, en ucuz teklifi izler.
+- **Yayın dağıtıcısı:** Ürünü bütün kanallara çıkarır, adedi eşit tutar, eşitleme koparsa alarm verir.
+- **Sıralama sorumlusu:** Ürünlerimizin her platformdaki sırasını izler ve yukarı taşır.
 - **Kanal yayıncıları:** Her kanalın kendi yayıncısı.
-- **Satış karşılayıcı:** Yazan alıcıya kendi sorusuna göre cevap verir, bağlantıyı gönderir.
-- **Sipariş ve kargo takipçisi, iade sorumlusu, kasa görevlisi.**
+- **Satış karşılayıcı:** Yazan alıcıya kendi sorusuna göre cevap verir ve ödeme bağlantısını gönderir.
+- **Sipariş takipçisi, iade sorumlusu, kasa görevlisi.**
 
-Yayınların filmi, görseli ve açılış cümlesi medya ofisinden gelir. Heyecanı sınırlı süreli fiyat, saatli yayın ve canlı satış yaratır. Çekiliş yok, ilkemiz gereği.
+**Magicbox kolu:** Zincir marketlere teklif, numune ve sözleşme. Ne ürettiğimizi öğrenince araştırılacak.
 
-**İkinci kol, toptan satış (Magicbox):** Zincir marketlere teklif, numune ve sözleşme. Bu kol ne ürettiğimizi öğrenince araştırılacak.
+**Ofislerden gelen:** Filmi ve fotoğrafı medya ofisi, reklamı ve müşteri videolarını reklam ajansı, mağaza sitesini web ofisi yapar.
+
+**Kullanılacak bilgi:** Gönderdiğiniz pazarlama beceri setinde (`marketingskills`, 52 beceri) yaklaşık 17 beceri bu ofisin işine doğrudan yarar: reklam görseli, reklam, sosyal medya, etkileyici iş birliği, teklif, fiyatlama, müşteri araştırması, rakip profili, e-posta, SMS, video ve diğerleri. Geri kalanı daha çok yazılım satan firmalara göre yazılmış (abonelik sayfası, kayıt akışı gibi). Platform içinde ilk sıraya çıkmayı anlatan bir becerisi yok; o bilgi bu kâğıdın 6. bölümünde. Set holdinge henüz kurulmadı; Fable'ın cumartesi yenilenen haftasında, reklam kancaları çalışmasıyla birlikte incelenecek.
 
 ---
 
 ## 10. Sizin önünüze gelecekler
 
-- **Alıcıdan tahsilat:** Para girişi; size gelmez.
-- **Mağazaya ödeme:** Her satışta mağazaya ödeme çıkar. Önerim bir kez onaylayacağınız tek kural: "Parası tahsil edilmiş ürünün anlaşmalı bedeli mağazaya ödenir." Bunun dışındaki her ödeme size gelir.
-- **Geri ödeme:** Belli bir tutara kadar iadeyi iade sorumlusu kendisi yapar, üstü size gelir.
-- **Teminat ve aylık ücretler** (POIZON teminatı, stok kaydının aylık ücreti): Size gelir.
+- **Alıcıdan tahsilat:** Para girişi, size gelmez.
+- **Mağazaya ödeme:** Önerim, bir kez onaylayacağınız tek kural: "Parası tahsil edilmiş ürünün anlaşmalı bedeli mağazaya ödenir." Bunun dışındaki her ödeme size gelir.
+- **Geri ödeme:** Belli bir tutara kadar iade sorumlusu yapar, üstü size gelir.
+- **Aylık ücretler ve teminatlar** (stok kaydı, POIZON teminatı, ücretli öne çıkarma bütçesi): size gelir.
 - **Hesap açmak:** Kimlik adımı. Biz düğmeye kadar getiririz, siz tıklarsınız.
 
 ---
 
 ## 11. İlkemiz için
 
-- Her ürün kartında ürünün durumu, nereden gönderildiği ve teslim süresi yazar. Kusur varsa fotoğrafı konur; iade edilmiş ürüne "iade edilmiş, kullanılmamış" denir.
-- Alıcıya ne gösteriliyorsa o gider; kimse aldatılmaz. Vinted, Facebook Marketplace ve Kleinanzeigen gibi kişisel eşya yerlerine sizin kararınızla giriliyor. Vinted'in kendi kuralı yüzünden hesap kapanabilir; bunu bilerek giriyoruz.
+- Her ürün kartında ürünün durumu yazar. Kusur varsa fotoğrafı konur. İade edilmiş ürüne "iade edilmiş, kullanılmamış" denir; yeni ürüne "kullanılmış" denmez.
+- Alıcıya ne gösteriliyorsa o gider. Çekiliş yok. Heyecanı sınırlı süreli fiyat, saatli yayın ve canlı satış yaratır.
 
 ---
 
 ## 12. Önerdiğim sıra
 
-1. Bu kâğıdı konuşuruz, aşağıdaki sorulara cevap verirsiniz.
-2. Küçük bir deneme: tek mağaza, 30–50 ürün. Yerler: Instagram, Telegram, eBay, Vinted ve BUYMA. Ödeme Revolut bağlantısıyla.
+1. Bu kâğıdı konuşuruz ve aşağıdaki sorulara cevap verirsiniz.
+2. Küçük bir deneme: tek mağaza, 30–50 ürün. Yerler: Instagram, Telegram, WhatsApp, eBay, Depop, Grailed, Google ürün listeleri. Ödeme Revolut bağlantısıyla.
 3. Ofis, holdingin üst katıyla birlikte tam kurulur.
 
 Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa açılır." Deneme ancak siz "şimdi" derseniz öne alınır.
@@ -261,7 +265,7 @@ Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa aç�
 
 1. Kazancımız nereden: mağazadan indirimli alıp farkı mı kazanıyoruz, yoksa komisyon mu alıyoruz? Satış fiyatını kim koyuyor?
 2. Ürün bilgisi (fotoğraf, beden, adet) bize nasıl geliyor?
-3. Kapıdan kapıya gönderen taraf kapıda ödeme tahsil edebiliyor mu? (Mısır ve Pakistan için.)
+3. Ortak mağazalar, kendi ülkelerinde kendi adlarıyla açılan hesapları bizim yönetmemize razı olur mu? (5. bölüm)
 4. Magicbox: üreticisi biz miyiz, hangi ülkede, ayda kaç adet verebiliriz?
 5. Bu işi tahtaya kendi satırıyla yazayım mı?
 
@@ -269,22 +273,20 @@ Kayıtlı sözünüz şu: "Gelir kolları holding ayağa kalkınca satışa aç�
 
 ## 14. Bilmediklerimiz
 
-- Üç arama aleti (Tavily, Firecrawl, You.com) akşam hesapsız hakkını bitirdi. Araştırmanın hiç durmaması kendi işi olarak ele alındı; size gelmez.
-- Instagram ve Xiaohongshu'nun arama sayfaları oturum istedi, okunamadı.
+- Noon'da moda markaları için ek onay var mı, belli değil.
+- eBay'in "orijinallik garantisi" Litvanya'dan satılan çantaya verilmiyor. Pahalı ayakkabı ilanının garanti olmadan geçip geçmediği belli değil.
 - POIZON teminatının tutarı açık değil; ilk görüşmede sorulur.
-- Tap fiyatını yayınlamıyor; açılışta sorulur.
-- Telr ve Tap için "şikâyet bulunmadı" demek, hiç belge istemezler demek değil; yalnız bulunmadı demek.
-- Magicbox ve zincir marketler araştırılmadı; cevabınızı bekliyor.
+- OpenSooq, Haraj ve Jiji'nin yabancı telefonu kabul edip etmediği doğrulanamadı. Kapalı saydım.
 
 ---
 
 ## Bu kâğıdı okuyan oturum için
 
-- 30 Kasım 2026'da CEO ile konuşulanların ve o akşam iki tur yapılan araştırmanın toplamıdır. Hiçbir şey kurulmadı, tahtaya satır yazılmadı, hiçbir hesap açılmadı.
-- Onun o akşamki sözleri:
-  - Yalnız Amazon dışarıda; her ülkenin insanının alışveriş yaptığı platformlar dahil.
-  - Holding belgeyle uğraşmaz (marka izin yazısı, fatura, onay programı); ilan kişinin kendi eşyasını satması kadar kolay olmalı.
-  - Her ürünün binlerce adedi var; ürün satıldıkça yerinde kalır.
-  - Şirketin iş ödeme hesabı açık.
-  - Satış izinleri, kargo ve gümrük araştırılmaz, gündeme getirilmez. ChatGPT'nin marka hukuku uyarıları bu söz gereği alınmadı.
-- Raporlar kaynak adresleriyle `/home/dxb/DxB Global OS/.planning/quick/20261130-outlet-euro/yeniden-2026-11-30-aksam/` içinde: birinci tur `q1`–`q4`, ChatGPT `chatgpt-dort-soru.md`, ikinci tur `tur2-*`.
+- 30 Kasım'da yazıldı, 1 Aralık'ta CEO'nun okumasından sonra baştan yazıldı. Hiçbir şey kurulmadı, hesap açılmadı, tahtaya satır yazılmadı.
+- 1 Aralık'taki sözleri:
+  - Kargo ve gönderim hiç konuşulmaz.
+  - Yerel şirket, vergi temsilcisi ya da belge isteyen yer istenmez.
+  - Ticaret Ofisi "öneri olarak" evet; Outlet Euro bir markadır, ofis değildir.
+  - Hedef: her platformda ilk sıra.
+  - Çok hesap konusu sonra konuşulacak.
+- 1 Aralık araştırması (üç Opus araştırmacı, kaynak adresleriyle): `yeniden-2026-12-01/`. 30 Kasım'ınki: `yeniden-2026-11-30-aksam/`.
