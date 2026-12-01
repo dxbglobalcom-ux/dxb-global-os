@@ -2,6 +2,23 @@
 
 **Hedef (sizin sözünüz):** Ürünlerimizi koyduğumuz her ülkenin, her platformun insanı bizi neredeyse ilk sırada görsün.
 
+## Fable ile kurulacak — sizin sözünüz (1 Aralık)
+
+- **Bu yapı holdingde henüz yok.** Holdingin sistemi sıfırdan kuruluyor. Bu kâğıttaki kanal, hesap ve kadro sözleri plan değil, konuşma malzemesi. Ticaret Ofisi'nin planını, tasarımını ve mimarisini Fable yapar; sizinle birlikte konuşulur.
+- **Ürünler:** Yalnız çanta, gözlük ve ayakkabı; yaklaşık 100 çeşit.
+- **Ülkeler:** Varlıklı ülkeler: Almanya, Fransa, İtalya ve Avrupa; BAE ve Körfez; Türkiye; Hindistan'ın varlıklı alıcısı. Yoksul ülkelerle işimiz yok (örneğin Filipinler).
+- **Önce sosyal medya:** Instagram, WhatsApp, Telegram, Snapchat, TikTok, WeChat ve diğerleri.
+  - Hesap açıp bırakmak yok. Ürünler öne çıkarılır ve satılır.
+  - Ürünlerin, mağazanın ve markanın (Outlet Euro) reklamları yapılır. Elimizdeki Outlet Euro reklam filmi ve UGC'ler öne itilir.
+  - Takipçi toplanır ki sipariş gelsin.
+  - Hepsi aynı anda, tek sistemden, düzenli yönetilir.
+- **Sonra reseller platformları:** Hesaplar düzgünce açılır, ürünler yerleştirilir, reklamlarımız orada da görünür.
+- **Olmayacaklar:** Belge ya da vergi numarası isteyen, Amazon tipi yerler yok. Shopify yok.
+- **Hesap yapısı:** Marka → ülke → platform. Örneğin Outlet Euro → BAE → Instagram. Her ülkenin her platformda kendi hesabı olur.
+- **Başında bir beyin:** Bütün bu platformlardan sorumlu, stratejiyi kuran ve yürüten bir sistem. Bu ofise özgü, Ferrari seviyesinde bir strateji kurulur; vakti gelince.
+- **Fable'dan beklenen:** Ofisin kadrosu, aletleri, becerileri ve bağlantıları. Birbirine bağlı iş parçalanmaz; yalnız birbirinden bağımsız işler paralel ve ayrı uzmanlarla yürür.
+- **Bu kâğıttaki araştırma** boş durmamak için yapıldı; Fable'ın tasarımına malzemedir.
+
 Muhittin Bey, bu ikinci sürüm. İlki masaüstünüzde "v1" adıyla duruyor.
 - Her platform tek tek kontrol edildi, emin olunmayanlar platformların kendi sayfalarından doğrulandı.
 - Sonra sizin 1 Aralık sözlerinizle yeniden düzenlendi: her ülkede oradaymış gibi, ayrı ayrı hesaplarla, kuralcı yaklaşmadan.
@@ -54,14 +71,14 @@ Kuracağımız şey ikincisinin daha iyisi:
 | Yer | Nerede güçlü |
 |---|---|
 | Instagram, Facebook, Threads | Bütün dünya |
-| WhatsApp (katalog ve kanal) | Körfez, Hindistan, Afrika, Latin Amerika, Türkiye |
+| WhatsApp (katalog ve kanal) | Körfez, Hindistan, Türkiye, Avrupa |
 | Telegram (kanal ve bot) | Rusya, Doğu Avrupa, Orta Asya, Körfez |
 | TikTok (video ve canlı yayın) | Bütün dünya |
 | YouTube (kısa video ve canlı yayın) | Bütün dünya |
 | Pinterest (ürün kataloğu) | ABD, Avrupa |
 | Snapchat | Suudi Arabistan, Körfez |
 | X · Discord · Lemon8 | Japonya ve Körfez · ayakkabı ve sokak modası toplulukları · ABD, Japonya |
-| LINE · KakaoTalk · Zalo · Viber | Japonya, Tayland · Kore · Vietnam · Doğu Avrupa |
+| LINE · KakaoTalk | Japonya · Kore |
 | VK, Odnoklassniki | Rusya |
 
 Satış mesajla ve ödeme bağlantısıyla kapanır. Aynı ülkelerdeki hesaplar ortakların ülkesinden de açılabilir (4c).
@@ -84,7 +101,7 @@ Satış mesajla ve ödeme bağlantısıyla kapanır. Aynı ülkelerdeki hesaplar
 | **Malezya** | Shopee · Lazada · Carousell · TikTok'un mağazası · Zalora |
 | **BAE** | Noon · Namshi · Dubizzle |
 | **Çin** | Xianyu · Taobao · Douyin'in mağazası · Xiaohongshu'nun mağazası · POIZON |
-| **Çin ortağının şirketiyle, yurt dışına** | Shopee ve Lazada'nın yurt dışı programı (Güneydoğu Asya) · Mercado Libre (Latin Amerika) · Jumia (Afrika) · Daraz (Pakistan, Bangladeş) |
+| **Çin ortağının şirketiyle, yurt dışına** | Shopee ve Lazada'nın yurt dışı programı (Singapur, Malezya) |
 
 **Görünmek için:** Instagram, TikTok ve Facebook hesabı açıldığı ülkenin insanına daha çok gösterilir; TikTok'ta bu çok belirgin. Bu yüzden her ülkenin sosyal hesapları o ülkede açılır ve o ülkeden yönetiliyormuş gibi çalışır: o ülkenin dili, saati, etiketleri, konum etiketi ve o ülkeye hedeflenmiş reklam. Kurulumun ayrıntısını Fable ile ofisin tasarımında yapacağız. *(Benim bilgim; ölçmedim. Sizin gördüğünüz kirbycoco örneği ölçülebilir, 12. bölüm.)*
 
