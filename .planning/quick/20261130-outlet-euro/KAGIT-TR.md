@@ -5,18 +5,15 @@
 ## Fable ile kurulacak — sizin sözünüz (1 Aralık)
 
 - **Bu yapı holdingde henüz yok.** Holdingin sistemi sıfırdan kuruluyor. Bu kâğıttaki kanal, hesap ve kadro sözleri plan değil, konuşma malzemesi. Ticaret Ofisi'nin planını, tasarımını ve mimarisini Fable yapar; sizinle birlikte konuşulur.
-- **Ürünler:** Yalnız çanta, gözlük ve ayakkabı; yaklaşık 100 çeşit.
-- **Ülkeler:** Varlıklı ülkeler: Almanya, Fransa, İtalya ve Avrupa; BAE ve Körfez; Türkiye; Hindistan'ın varlıklı alıcısı. Yoksul ülkelerle işimiz yok (örneğin Filipinler).
-- **Önce sosyal medya:** Instagram, WhatsApp, Telegram, Snapchat, TikTok, WeChat ve diğerleri.
-  - Hesap açıp bırakmak yok. Ürünler öne çıkarılır ve satılır.
-  - Ürünlerin, mağazanın ve markanın (Outlet Euro) reklamları yapılır. Elimizdeki Outlet Euro reklam filmi ve UGC'ler öne itilir.
-  - Takipçi toplanır ki sipariş gelsin.
-  - Hepsi aynı anda, tek sistemden, düzenli yönetilir.
-- **Sonra reseller platformları:** Hesaplar düzgünce açılır, ürünler yerleştirilir, reklamlarımız orada da görünür.
+- **Ürünler:** Yalnız çanta, gözlük ve ayakkabı. Sayısı sınırsız: yüz de olur, bin de, üç bin de.
+- **Ülkeler:** Bütün dünya, bütün kıtalar, Amerika dahil: zengin ve gelişmekte olan ülkeler. Yoksul ülkelerle işimiz yok (örneğin Filipinler).
+- **Her yerde aynı anda:** Sosyal medya (Instagram, WhatsApp, Telegram, Snapchat, TikTok, WeChat…) ve reseller platformları birlikte. Ürünler dünyanın her yerinde aynı anda yayınlanır, her yerde öne itilir, her yerde satılır. Sıra yok.
+  - Hesap açıp bırakmak yok. Ürünlerin, mağazanın ve markanın (Outlet Euro) reklamları yapılır; elimizdeki Outlet Euro reklam filmi ve UGC'ler öne itilir; takipçi toplanır ki sipariş gelsin.
+  - Hepsi tek sistemden, düzenli yönetilir. Üstünkörü değil; mükemmel bir sistem.
 - **Olmayacaklar:** Belge ya da vergi numarası isteyen, Amazon tipi yerler yok. Shopify yok.
 - **Hesap yapısı:** Marka → ülke → platform. Örneğin Outlet Euro → BAE → Instagram. Her ülkenin her platformda kendi hesabı olur.
 - **Başında bir beyin:** Bütün bu platformlardan sorumlu, stratejiyi kuran ve yürüten bir sistem. Bu ofise özgü, Ferrari seviyesinde bir strateji kurulur; vakti gelince.
-- **Fable'dan beklenen:** Ofisin kadrosu, aletleri, becerileri ve bağlantıları. Birbirine bağlı iş parçalanmaz; yalnız birbirinden bağımsız işler paralel ve ayrı uzmanlarla yürür.
+- **Fable'dan beklenen:** İşi kimin ya da neyin yapacağı (belki hiç kadro olmaz: tek bir çalışan ya da bir iş akışı), aletleri, becerileri ve bağlantıları. Birbirine bağlı iş parçalanmaz; yalnız birbirinden bağımsız işler paralel yürür.
 - **Bu kâğıttaki araştırma** boş durmamak için yapıldı; Fable'ın tasarımına malzemedir.
 
 Muhittin Bey, bu ikinci sürüm. İlki masaüstünüzde "v1" adıyla duruyor.
