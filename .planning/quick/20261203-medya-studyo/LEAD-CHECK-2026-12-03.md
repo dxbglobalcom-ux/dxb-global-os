@@ -49,3 +49,12 @@ checked by the lead):
 - `unsloth/Minimax-h3-Singularity-ref2va-v2-Pruned-Q4_K_M.gguf` — 11,564,180,576 B, 3ea569ae…
 - `comfyorg/loras/minimax-h3-facial-realism-closeup-cp2000.safetensors` — 74,570,624 B, df2e588d…
 (paths under `/home/dxb/tools/ComfyUI-models/`). Nothing has been run with them: RAM is 30 GB.
+
+**The GGUF can now load (22:35).** The ComfyUI-GGUF node pack (city96, commit 6ea2651) is in
+`/home/dxb/tools/ComfyUI/custom_nodes/`; its two packages were added to ComfyUI's venv (`gguf 0.19.0`, `protobuf 7.36.2`;
+the dry run showed no other package changed). ComfyUI was restarted with an empty queue; every node pack imports, and
+`/object_info` shows `UnetLoaderGGUF` listing `Minimax-h3-Singularity-ref2va-v2-Pruned-Q4_K_M.gguf`, and `CLIPLoaderGGUF`
+(type `minimax`) listing the H3 text encoder as `qwen3vl_32b_minimax_h3-Q4_K_M.gguf` (18.2 GB, already on disk since
+2026-08-30). That is the low-memory road for this 30 GB machine: an 11.6 GB model and an 18.2 GB encoder instead of
+21 GB + 27 GB in int8. Whether it fits is a measurement still to be made — only when RAM + free swap is ≥ 30 GB, never
+by stopping a process.
