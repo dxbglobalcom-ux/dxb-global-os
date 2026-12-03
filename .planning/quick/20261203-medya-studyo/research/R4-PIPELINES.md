@@ -508,7 +508,7 @@ Where the seams show:
 **3. AI Video Bootcamp (Daniel Riley, Mateo Starcevic Filipovic)**
 - $9/mo or $55/yr; "25,000+ members".
 - Phases (verbatim): 01 Initiate · 02 AI Images · 03 AI Videos · 04 Sound Effects & Editing · 05 Character Consistency · 06 AI Video Ads · 07 Social Media AI Content · 08 AI Filmmaking · 09 Cloning & Automation.
-- Respected for size, not ad-craft depth.
+- Seen: the largest membership; the phase list shows breadth rather than ad-craft depth.
 
 **4. Ad Creators Lab (Camilo Castañeda)**
 - $99/mo; 1.2k members. The agency claims "1,000+ ads/month" and "$150M+" ad spend (vendor claims).
@@ -522,13 +522,13 @@ Where the seams show:
   2. Claude "shotlist director" skill, at most 3–4 cuts per 15 s generation.
   3. Seedance at 1080p, scene by scene.
 
-**Rejected candidates and the reason for each:**
+**Other courses found (not written up in depth here; each with what was seen). Kept as sources; whether one is used is decided per job by the holding (CEO, 2026-12-03):**
 - Runway Academy "AI for Advertising" is free, 10 modules: Build a Campaign Moodboard · Explore a Creative Concept · Creating a Brand Manifesto · Build a Storyboard · Previs Your Spot · Generate Endless Product Shots · Plan a Content Calendar · Cast and Edit Talent · Generating B-Roll and Special Effects · Placing Talent and Product into Scenes.
 - Higgsfield Academy is free.
 - PJ Accetturo has no paid course (UNVERIFIED that none exists).
 - AI Filmmaker Academy covers film, not ads.
 - Dan Kieft's community is free; his paid course is unconfirmed.
-- Domestika: €25.99, small.
+- Domestika: €25.99, a short course.
 - Others are listed in the helper's notes (`pages/courses/`).
 
 **What the syllabi agree are the necessary skills:**

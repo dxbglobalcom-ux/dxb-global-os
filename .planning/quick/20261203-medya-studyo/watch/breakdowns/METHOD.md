@@ -433,6 +433,7 @@ what makes "fix the draft, then render" work.
   exclusion the Higgsfield pitch is not evaluated; her method is. The "full breakdown / prompts + Blender
   file" sits on a Higgsfield blog page (`higgsfield.ai/s/blogpost-kaye.creatives-…`) — **not opened**: the
   prompts that matter were read on screen, and the page is the excluded sponsor's.
+- 2026-12-03 (CEO's order to obtain free material): the page is public (no sign-up); its full text (character-sheet prompt, 8 asset images listed, every scene's video prompt, comments) saved to `obtained/kaye-higgsfield-blogpost/`. No Blender file is on the page — two readers ask for it in the comments (29.09 and 04.10.2026).
 
 ### What was done (evidence statement)
 - Transcript read in full. 232 scene-cut frames on 20 sheets read (`frames/zZ1bgIaoPas-cuts/`).
@@ -647,8 +648,8 @@ assets; the final total is shown only as a yellow counter, not legible as a figu
   "SOINCKK" on the helmet (00:32), "s(ue:Uqcr" on a rival car and "HIAS" for Haas (00:34), "NtCISHIRY" on
   hoardings (00:39). Her own COUNT/BANS ("zero readable text") did not stop it in the generated race shots.
   The bull is heavy CG-fur-looking at full frame (00:36–00:40); fine as fantasy, not as filmed.
-- Real trademarks (Red Bull, Honda, Oracle, Mobil 1, Haas, Pirelli-like tyres) appear without licence — a
-  spec piece, not something a studio can deliver.
+- Real trademarks (Red Bull, Honda, Oracle, Mobil 1, Haas, Pirelli-like tyres) appear without licence; she made it as a
+  spec piece. Kept as a method; whether it is used is decided per job by the holding (CEO, 2026-12-03).
 
 ### CLAIM ONLY
 - "$1M commercial" / "$50,000 production look" / "one evening" — no cost total legible.
@@ -1508,6 +1509,7 @@ Footer: "BOTH MODELS · Same sampler · er_sde | 12 steps | 720p | 15 seconds". 
 - **Test 6 (middle):** two full-scene stills, the FIRST FRAME (low angle, rider through a puddle, crowd, neon) and the LAST FRAME (rider standing beside the scooter under the pink neon arch, pizza box on his palm). Same alley, same lens, same light, so the model only has to invent the path between them.
 - **Test 7 (right):** three in-situ portraits lit by the same candlelight as the scene (HOST holding the glass; LADY in the blue gown at a candlelit table; GUEST in the navy coat). The references are made in the scene's own light, not on a neutral background.
 - **Tests 1, 2, 3, 5:** one photoreal FIRST FRAME still each (the fisherman close-up, the boxing corner, the bridesmaid at the bus shelter, the dune caravan). The tool that made the stills is never named. He says "every image I used" is on Gumroad (not opened: e-mail checkout).
+  2026-12-03: the pack is https://shahzaib632.gumroad.com/l/ksowhr ("$0+", 1 ZIP, 16.5 MB: both workflows, all 7 prompts and images); not obtained — the $0 checkout needs the e-mail address, which the session's privacy guard refused to send.
 - **Size and how they are attached:** not shown. In the first wave's graph of this channel, references entered a Ref2VA node with `ref_image_size = max`.
 - **Audio references:** none. Voices are generated from the written description, e.g. "(S1), with a low, rough, salt-cracked voice".
 
@@ -1804,7 +1806,7 @@ Dialogue: @jinx: <d>[English] You get one shot.</d>
 - Turbo LoRAs "affect the quality".
 - 30 steps give better quality than 20.
 - Euler + simple is the best combination "in my test". No comparison is shown.
-- The model "already has Jinx's audio data set built in". Not shown, and a likeness and IP concern.
+- The model "already has Jinx's audio data set built in". Not shown. Method as he uses it: drop the custom voice tag and let the model's built-in voice for a known character speak; the voice belongs to a real IP. Kept as a method; whether it is used is decided per job by the holding (CEO, 2026-12-03).
 - The voice stays consistent "from start to finish".
 
 #### Tools named, looked up (2026-12-03)
@@ -2061,6 +2063,7 @@ So the sign-off map below is mostly built from what each maker shows *himself* a
 - Gated material not opened: Lundström's prompts and skills (Skool), Jack's "Cinematic Prompt Engine.md"
   (Skool), Lume's agents and sheet prompts (Skool), kaye's prompt blog post and Blender file (on the excluded
   sponsor's site; the prompts that matter were read on screen).
+- 2026-12-03: kaye's page obtained (`obtained/kaye-higgsfield-blogpost/`, no Blender file on it). The four Skool communities (Lundström, Jack, Lume, Kieft) and The AI Brief's Gumroad pack were not obtained: Skool's sign-up demands a password; the Gumroad $0 checkout needs the e-mail address, which the session's privacy guard refused to send. See `../../research/TAKEN-ALL-2026-12-03.md`.
 - Audio was not listened to in any of the eight: Lundström's Seedance-vs-music A/B, Lume's invented-language
   voices and "underwater" failure, The AI Brief's voice consistency are reported from transcript and screen
   only.

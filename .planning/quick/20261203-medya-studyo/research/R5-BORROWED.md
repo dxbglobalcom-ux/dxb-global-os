@@ -401,8 +401,9 @@ for length; "Sensitive Use" banned without a Premium License; "We only have mode
 indicated on the Item Page." Storyblocks EULA 2024 bars use "in machine learning, AI, or biometric technology" (search
 summary only, page not opened). Shutterstock, Getty EULA and Artlist licence pages refused every reader (403 / bot
 wall) — not read. Practical reading of these facts: footage the holding films itself with signed performer releases
-that name AI alteration is the only driver with no third-party licence question; licensed stock is safest through a
-local model (no upload to a tool that takes rights) and only with model releases shown on the item page.
+that name AI alteration is the only driver with no third-party licence question; licensed stock raises the fewest questions through a
+local model (no upload to a tool that takes rights) and with model releases shown on the item page. Every driver
+above stays a method; which is used is decided per job by the holding (CEO, 2026-12-03).
 
 ---
 

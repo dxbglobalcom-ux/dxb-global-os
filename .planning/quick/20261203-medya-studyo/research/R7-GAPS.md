@@ -526,8 +526,8 @@ Strength: SHOWN, my own eye on two independent tests.
 ### Gap 5 table
 | Method | Exact tool and settings | Evidence | Strength | Cost / where | What it can damage |
 |---|---|---|---|---|---|
-| Pick the model for bearded close-ups | Kling 4.0 1080p or Wan 3.0; avoid H3 at 720–768p for beards | zeMp7rLUdRM 4:34–5:00 and HT22GIMGZrg 4:10/4:54 — my crops: H3 painted mass + jaw outline + speckle shimmer; Wan/Kling strands; Seedance soft | SHOWN (my eye, 2 tests) | Kling $0.21–0.23/s, Wan $0.14/s (wave 1) | Kling skin smoother elsewhere; Wan over-sharp halos |
-| Full steps, single pass, face large | no 4-step turbo for finals; head-to-chest framing | R2 M8, M11; our liked trial | SHOWN once + our trial | local GPU time | slower |
+| Pick the model for bearded close-ups | Kling 4.0 1080p or Wan 3.0; H3 at 720–768p drew beards as a painted mass in both tests (H3 stays a method; the holding picks per job) | zeMp7rLUdRM 4:34–5:00 and HT22GIMGZrg 4:10/4:54 — my crops: H3 painted mass + jaw outline + speckle shimmer; Wan/Kling strands; Seedance soft | SHOWN (my eye, 2 tests) | Kling $0.21–0.23/s, Wan $0.14/s (wave 1) | Kling skin smoother elsewhere; Wan over-sharp halos |
+| Full steps, single pass, face large | 8 steps for finals (4-step turbo measured oily); head-to-chest framing | R2 M8, M11; our liked trial | SHOWN once + our trial | local GPU time | slower |
 | Pre-blur + temporal upscaler | light blur → Starlight Precise 2.6 (4K, BOOST) | R2 D6 + VIDEO LAB (wave 1, seen) | SHOWN by >1 source | Topaz credits | amplifies generator mesh without pre-blur |
 | RelayVSR with lower detail level | details level 0.65, denoise 1, CFG 1 (+ DLSS 5 native) | LJ-jddmGXfk (transcript) | CLAIM | local, 2×/4× models | keyframe pulse (wave 1) |
 | Image SR on hero frames | Kandinsky ImageSR 2.0, Creativity 0–4 | r/StableDiffusion 1y6ic85 (stills) | SHOWN once (stills) | ~6× time | per-frame shimmer on video |

@@ -152,10 +152,12 @@ up to that line so long as you don't cross it" (claim, consistent).
   real UGC for framing, light, background, sensor noise and pores; regenerate the person in Nano Banana Pro with *one* edit
   prompt ("you need to one-shot the prompt… when you change something, it… works as like an overlay and then it feathers the
   edges"). Shown only as finished ads, no controlled before/after. **CLAIM with result shown, no ablation.**
-  **Legal/ethical flag for the studio:** both creators take stills from other people's TikTok videos and swap the person
-  ("it is illegal to deepfake someone, so you have to change the avatar"). Under the holding's principle (no deception) and
-  copyright, the studio's version of this method is: **reference stills the studio owns or licenses** (own phone shoots with
-  consenting people, licensed stock), and a synthetic spokesperson never presented as a real customer.
+  **How they source the base still:** both creators take a frame from another person's real TikTok video (the real
+  camera's light, noise and pores come with it) and replace the person in it with a new one; their stated reason for
+  always changing the person: "it is illegal to deepfake someone, so you have to change the avatar". The same method
+  also runs on stills the studio owns or licenses (own phone shoots, licensed stock). Fact beside it: the source frame
+  belongs to its maker (copyright), and the person shown is a real person. Kept as a method; whether it is used is
+  decided per job by the holding (CEO, 2026-12-03).
 - Nano Banana Pro / Gemini edits for start frames, Luma's advice to edit the start frame externally (earlier transcript
   YlVi6tjJZnw 2:23): CLAIM ONLY.
 
@@ -260,7 +262,7 @@ rank 32, 1500 steps; 176 live-action clips at 24.000 fps; scale 1.0, 0.6–0.8 l
 Seki measured it as "a beauty filter in disguise" — fine detail lost vs no LoRA: Realism 0.5 → 8%, Realism 0.75 → 12%,
 +Facial 0.6 → 22%, +Facial 0.6·0.75 → 32% (chart I saw at 5:30); shine unchanged (0.100 with and without); blind reviewers
 split exactly by it. I saw the 5:12 pair: with Facial LoRA the skin is smoother, cheeks rounder, lips glossier.
-**Do not use. SHOWN, measured, one independent source.** (Note it was trained at 480×832 — consistent with fal's "training
+**Measured loss: SHOWN, one independent source.** Kept as a method; whether it is used is decided per job by the holding (CEO, 2026-12-03). (Note it was trained at 480×832 — consistent with fal's "training
 resolution matters most".)
 RunningHub "rh-minimax-h3-digicam-realism-improve-lora" ("Camera simulation Real noise", 2026-10-02): no examples found — CLAIM.
 Wan: no Wan 3.0 / Wan 3.0 Prime skin LoRA found (search 2026-12-03); Wan 2.2 skin LoRAs exist, a commenter says "not a total
@@ -269,10 +271,13 @@ game-changer anymore". Gap.
 ### 3.3 Image-to-video vs reference-to-video vs text-to-video
 - i2v copies the still's defects (D1 mechanism) — so i2v is only as good as the still; that is why §2.2 matters.
 - r2v with a still + a **real motion video** (Seedance 2.5, Ads with Cami 3:19–7:47): claim, finished result shown, no ablation;
-  same legal flag as §2.4 if the motion video is someone else's.
+  the same rights fact as above applies when the motion video is someone else's; kept as a method, used per job as the
+  holding decides (CEO, 2026-12-03).
 - T2V: ZerOne82 (r/StableDiffusion 1vzfwl9, H3 T2V, same settings, only the actor's name changed) — "some characters look
   noticeably less plastic, even at close range… At a distance, all of them look good" — the prior the model has of a face
-  matters. (Do not use celebrity names in production; the finding just says face identity changes skin quality.)
+  matters. Method: put a known actor's name in the prompt to borrow the model's prior for that face (it changed skin
+  quality in his test). Fact beside it: the name is a real person's identity. Kept as a method; whether it is used is
+  decided per job by the holding (CEO, 2026-12-03).
 - r2v body parts not in the reference come out plastic (Reddit 1wbq3bk): "When it creates body parts that are not in the
   reference, it always ends up making plastic skin" — claim; answer given: turnaround character sheet.
 - Seedance 2.5 vs H3 on skin: community consensus (1y8zwma, 1w4bxn8, 1wbq3bk) is that Seedance 2.5 is better on skin; claim.
@@ -469,13 +474,13 @@ Cost/where: API · L24 = local ComfyUI on a 24–32 GB card · BIG = 48–80 GB+
 | M1 | Start frame | Moving wet sheen | De-shine filter: face-mesh skin mask (minus eyes, brows, lips, nostrils), subtract colourless glints + broad sheen, pull colour to surrounding skin, **strength 0.9 (full)** | ZadT8iNcP1Q 2:44–3:30; forehead −29%, clip 0.169→0.123; seen BEFORE/AFTER 3:05 | S1 (measured) + mechanism echoed by kvf2lRSGixg 11:25 | free, CPU | Nothing measured; over-strength untested |
 | M2 | Start frame | CG look from wording | Drop "photorealistic"; name the medium ("an image of", "UGC iPhone footage", "a movie still") | Reddit 1xndpzm image (seen); pixlstash rev 2 | S2+ | free | — |
 | M3 | Start + generation prompt | Sheen, blank face | Use "dry matte skin, visible pores, peach-fuzz, faint freckles, slight unevenness"; ban flawless, dewy, glow, shimmer, highlighter, wet skin, "clean smooth skin"; H3: no negations | wtHrJ4qb_Wc 11:30 (list read); ZadT8iNcP1Q 5:53 | S1 (Seki tested only with LoRA) + C | free | Too many blemishes → "yucky" skin |
-| M4 | Start frame | Which model | Nano Banana 2.1 / GPT Image 2.5 (Flare, Sunburst) / Nano Banana 2 top; avoid FLUX 3 for faces | getimg 25-model test (8 images seen) | S1 | API | Strong specular highlights in all → needs M1 |
-| M5 | Start frame | Real sensor noise & pores | Owned/licensed real phone still as base; one-shot person edit in Nano Banana Pro | kvf2lRSGixg 8:28–20:36; 6zeremfeank 5:10 | C (results shown, no pair) | API | Legal/likeness if not owned; stacked edits add AI artefacts |
+| M4 | Start frame | Which model | Nano Banana 2.1 / GPT Image 2.5 (Flare, Sunburst) / Nano Banana 2 top; FLUX 3 ranked lower for faces in that test | getimg 25-model test (8 images seen) | S1 | API | Strong specular highlights in all → needs M1 |
+| M5 | Start frame | Real sensor noise & pores | Real phone still as base (as shown: a frame from someone else's TikTok; or owned/licensed); one-shot person edit in Nano Banana Pro | kvf2lRSGixg 8:28–20:36; 6zeremfeank 5:10 | C (results shown, no pair) | API | Legal/likeness if not owned; stacked edits add AI artefacts |
 | M6 | Start frame (H3 Image) | Crunchy skin, wiry hair | SamplerLCM s_noise 1.10→0.90, simple, 6 steps, CFG 1; EmptyImage 32×32 step 1 only | pixlstash rev 2 (tables read) | S1 (measured) | L24 | Euler keeps crisper pores; blank on all steps collapses variety |
-| M7 | Start frame (stills) | Plastic still | SeedVR (image) for pores; avoid Topaz image for faces | fal blog; my crops | S1 | API/L24 | SeedVR gritty; Recraft edge serration |
-| M8 | Generation | Oily skin from distillation | 8 steps, never 4-step turbo for finals; one speed LoRA; single pass, no latent second pass; 1.2–1.4 MP | wtHrJ4qb_Wc 2:22–4:40, note 4:50 | S1 + our own trial | L24 | Tier 1 (EMA-600) "model becomes dumb", soft backgrounds |
+| M7 | Start frame (stills) | Plastic still | SeedVR (image) for pores; Topaz image softened freckles and added glare on faces in the fal test | fal blog; my crops | S1 | API/L24 | SeedVR gritty; Recraft edge serration |
+| M8 | Generation | Oily skin from distillation | 8 steps for finals (4-step turbo measured oily skin in the source); one speed LoRA; single pass, no latent second pass; 1.2–1.4 MP | wtHrJ4qb_Wc 2:22–4:40, note 4:50 | S1 + our own trial | L24 | Tier 1 (EMA-600) "model becomes dumb", soft backgrounds |
 | M9 | Generation | Commercial-AI look, sheen | fal Realism People LoRA, trigger `r34l1sm` first, 0.5 normal light / 0.75 flash (Seki) or 1.0 (fal) | HF card + D2 pairs seen; Seki 3:53–4:42; a7yomfeSEH8 3:04 seen | S2+ (effect mixed) | L24 / fal API | −8–12% fine detail, softer, camera pushes in, darker/redder |
-| M10 | Generation | — (anti-method) | **Do not** use Facial-Realism-CloseUp LoRA | Seki 5:06–5:30, chart seen | S1 (measured, blind) | — | −15–32% detail, beauty filter |
+| M10 | Generation | Beauty look on purpose | Facial-Realism-CloseUp LoRA (trigger `Facial Realism`), measured smoothing; kept as a method, used per job as the holding decides (CEO, 2026-12-03) | Seki 5:06–5:30, chart seen | S1 (measured, blind) | — | −15–32% detail, beauty filter |
 | M11 | Generation | Face big enough to render | Head-to-chest or closer for skin shots; keep camera still, only the person moves | wtHrJ4qb_Wc list; FaceRefine README | S1 + C | free | Limits shot design |
 | M12 | Generation / repair | Melted small faces | ComfyUI-H3-FaceRefine: track, crop to fill, H3 regenerate LOW denoise, composite (per shot, PySceneDetect cuts) | GitHub README stills seen; Reddit 1vn4uho (457) | S1 | L24 | Box jitter → "face boils"; returns sheen |
 | M13 | Finish | Generator mesh / dots amplified by upscaler | Light pre-blur (tested values, not one number) before diffusion upscaler | qWHQKZHOy_A (seen); M1PT3KICSfg 2:57 (C); Comfy "cleanup first" | S1 + 2 C | free | Too much blur loses real detail |
@@ -483,11 +488,11 @@ Cost/where: API · L24 = local ComfyUI on a 24–32 GB card · BIG = 48–80 GB+
 | M15 | Finish | Faithful upscale without invention | ReCaVSR with **Wavelet** colour fix (closest to ground truth); RTX VSR for 1080p→4K last mile | D5 (seen); 1x6jx3m | S2+ | L16+, seconds | Softer; RTX adds no detail |
 | M16 | Finish | Filmic refine | LTX-2.5 Refine Details strength 1.0, 8 sigmas | D4 card + insets | S1 | BIG (39.7 GB, 100 min/15 s) | "Refined" grade, regenerates (consistency) |
 | M17 | Finish | Paid upscale of AI drafts | Topaz Starlight Precise 2.6 (4K, BOOST) after pre-blur; Fast 3 for speed | D6 crops seen; qWHQKZHOy_A | S2+ (two creators) | API/desktop, credits | Amplifies source mesh; Topaz image model softens freckles |
-| M18 | Finish | Small faces after the fact | **Not** CodeFormer/GAN per-frame; use M12 | yrmNQR1NAZU sheet seen | S1 | — | flicker, seams, identity drift |
+| M18 | Finish | Small faces after the fact | CodeFormer/GAN per-frame (fidelity 0.7, 60 % blend seen) — "useful polish, not a rescue tool"; temporal alternative M12 | yrmNQR1NAZU sheet seen | S1 | — | flicker, seams, identity drift |
 | M19 | Finish | Digital "AI colour", too-crisp texture | DWG CST; look LUT; raise black offset; muted look; texture EQ: finest zone ≈ −0.2, zones 2–3 ≈ +0.1; 35 mm grain at delivery res; vignette + slight radial blur | 2MfHGhqzMN4 12:28–16:54 (seen; panel read) | S1 (colourist, real ad, car not face) | Resolve + Diachromie/Diaphanie (paid plugins) | Over-soft; banding on 8-bit AI clips |
 | M20 | Finish order | Grain mush, grade reinterpreted | cleanup → upscale → grade → texture/grain last at delivery res | Comfy blog; invideo FAQ; Frenchie | C (consistent, not A/B) | — | — |
 | M21 | Light | Wrong light on generated shot | Relight the still with an image model + reference, then v2v (Seedance 2.5) with the relit frame | 19ngvIWpK_U 2:42–9:24 (seen) | S1 | API | Exposure drift, diagonal banding, 1080p cap |
-| M22 | Finish | Interpolation | Do not interpolate faces; deliver 24p | blogs only | C | — | rubbery lips/hands |
+| M22 | Finish | Interpolation | Frame interpolation on faces (blogs report rubbery lips/hands); native 24p delivery as the alternative | blogs only | C | — | rubbery lips/hands |
 | M23 | QC | AI-blindness | Compare with real reference footage; mirror; re-look after a break; blind ranking (Seki) | 1vzfwl9; ZadT8iNcP1Q 7:03 | C / S1 (blind ranking used) | free | — |
 
 ---
@@ -495,7 +500,7 @@ Cost/where: API · L24 = local ComfyUI on a 24–32 GB card · BIG = 48–80 GB+
 ## 9. Default finishing chains — only as far as the evidence goes
 
 ### (a) Phone-style UGC
-1. Still: owned/licensed real phone reference for framing/light (M5) **or** Nano Banana 2.1 / GPT Image 2.5 with medium words
+1. Still: real phone reference for framing/light (M5; source chosen per job by the holding) **or** Nano Banana 2.1 / GPT Image 2.5 with medium words
    ("UGC iPhone footage", no "photorealistic") (M2, M4). No blown highlights on skin.
 2. De-shine the still at 0.9 (M1).
 3. Generation: phone faults + ban list written at length (our liked trial); one continuous take at full steps (M8); face

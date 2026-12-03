@@ -257,9 +257,12 @@ Aşağıdakiler koşullu reçetelerdir; her rakam ölçüldüğü örneğe aitti
    çekilir; gren en son.
 7. **Bizim ölçmemiz gereken:** aynı yüz ve aynı ışıkla yerel H3, hedef motor ve gerçek çekim **hareket içinde yan yana**;
    başlangıç karesinin, LoRA'nın ve büyütmenin etkisi ayrı ayrı. En iyi duran tek kareyle karar verilmez.
-8. **Kullanılmayacaklar:** "yakın çekim yüz gerçekçiliği" LoRA'sı (ölçümde ince ayrıntıyı %15–32 kaybettirdi), kare kare
-   yüz onarımı. **Gerçekçilik LoRA'sı:** ölçüldüğü dozda ve örnekte ince ayrıntıyı %8–12 kaybettirdi, farklı yüzlerde
-   farklı sonuç verdi; çift örnekleme konusunda kaynaklar çelişiyor. İkisi de Dilim 0'da ayrı değişken olarak ölçülür.
+8. **Ölçülen kayıplarıyla duran yöntemler:** "yakın çekim yüz gerçekçiliği" LoRA'sı ölçümde ince ayrıntıyı %15–32
+   kaybettirdi, cildi düzleştirdi (güzellik filtresi etkisi). Kare kare yüz onarımı (CodeFormer) küçük kusuru azalttı,
+   ağızda ve gözde titreme, hareketli yüzlerde dikiş bıraktı. **Gerçekçilik LoRA'sı:** ölçüldüğü dozda ve örnekte ince
+   ayrıntıyı %8–12 kaybettirdi, farklı yüzlerde farklı sonuç verdi; çift örnekleme konusunda kaynaklar çelişiyor. Üçü de
+   stüdyonun yöntemi olarak durur; hangi işte kullanılacağına holding iş bazında karar verir (CEO, 3 Aralık 2026).
+   İki LoRA Dilim 0'da ayrı değişken olarak ölçülür.
 
 **Kanıtı olmayan:** sakal titremesi için sınanmış bir düzeltme; telefon kusurlarını sonradan ekleme.
 

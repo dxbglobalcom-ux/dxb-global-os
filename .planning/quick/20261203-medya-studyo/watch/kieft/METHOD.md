@@ -530,6 +530,7 @@ The CEO excluded **Higgsfield as a sponsor** from evaluation. The method below i
 | **Wispr Flow** | Voice dictation (named on his page only) | — | — |
 | claude-and-blender.vercel.app | His prompt page | Free | https://claude-and-blender.vercel.app/ |
 | skool.com/nextgenai | His community | Free now | https://www.skool.com/nextgenai |
+| ↳ 2026-12-03 | not joined | — | Skool's sign-up demands a password (checked on a sibling Skool community the same day) |
 
 ---
 

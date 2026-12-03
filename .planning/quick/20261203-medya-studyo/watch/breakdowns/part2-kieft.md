@@ -152,6 +152,7 @@ Exclusions applied: the Higgsfield sponsor pitch (Zo8K 01:56–02:10, FJfM 00:00
 - **seedance-emotion-direction.vercel.app.** Exists, fetched in full: 25 emotions.
 - **aicameracontrol.com.** Only the title "Camera Control" was returned; contents not verified.
 - **Skool "NextGen AI".** Behind sign-up; it holds his prompts; not opened.
+  2026-12-03: not obtained — Skool's sign-up form demands a password (checked on Lundström's community: First name, Last name, Email, Password).
 
 **Skill-ready lines for a studio whose films must read as filmed**
 - Write the portrait prompt with skin damage, one flaw, worn wardrobe with a reason, a lived place, flat named light, a narrow palette, a lens and a capture medium (03:56).

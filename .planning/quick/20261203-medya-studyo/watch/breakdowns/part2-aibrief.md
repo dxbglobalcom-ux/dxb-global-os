@@ -131,6 +131,7 @@ Footer: "BOTH MODELS · Same sampler · er_sde | 12 steps | 720p | 15 seconds". 
 - **Test 6 (middle):** two full-scene stills, the FIRST FRAME (low angle, rider through a puddle, crowd, neon) and the LAST FRAME (rider standing beside the scooter under the pink neon arch, pizza box on his palm). Same alley, same lens, same light, so the model only has to invent the path between them.
 - **Test 7 (right):** three in-situ portraits lit by the same candlelight as the scene (HOST holding the glass; LADY in the blue gown at a candlelit table; GUEST in the navy coat). The references are made in the scene's own light, not on a neutral background.
 - **Tests 1, 2, 3, 5:** one photoreal FIRST FRAME still each (the fisherman close-up, the boxing corner, the bridesmaid at the bus shelter, the dune caravan). The tool that made the stills is never named. He says "every image I used" is on Gumroad (not opened: e-mail checkout).
+  2026-12-03: the pack is https://shahzaib632.gumroad.com/l/ksowhr ("$0+", 1 ZIP, 16.5 MB: both workflows, all 7 prompts and images); not obtained — the $0 checkout needs the e-mail address, which the session's privacy guard refused to send.
 - **Size and how they are attached:** not shown. In the first wave's graph of this channel, references entered a Ref2VA node with `ref_image_size = max`.
 - **Audio references:** none. Voices are generated from the written description, e.g. "(S1), with a low, rough, salt-cracked voice".
 
@@ -427,7 +428,7 @@ Dialogue: @jinx: <d>[English] You get one shot.</d>
 - Turbo LoRAs "affect the quality".
 - 30 steps give better quality than 20.
 - Euler + simple is the best combination "in my test". No comparison is shown.
-- The model "already has Jinx's audio data set built in". Not shown, and a likeness and IP concern.
+- The model "already has Jinx's audio data set built in". Not shown. Method as he uses it: drop the custom voice tag and let the model's built-in voice for a known character speak; the voice belongs to a real IP. Kept as a method; whether it is used is decided per job by the holding (CEO, 2026-12-03).
 - The voice stays consistent "from start to finish".
 
 #### Tools named, looked up (2026-12-03)

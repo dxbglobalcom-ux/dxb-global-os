@@ -110,6 +110,7 @@ Tool call on screen: "Bash  ffmpeg -i real_clip.mp4 -vf signalstats …" Then (s
 - The actual Blender scene, code, render engine (Cycles/EEVEE), sample counts, file names — never shown; no Blender UI except a 1-s window at 17:12 ("Camera Perspective", collection list Bench / Laptop / Grass / Trees / Camera / Sun).
 - How the UI images were made (HTML render? image model? hand-made?) — not shown; only "design each thing shown on the screen as its own picture" + his claim of screenshot references.
 - The 22 notes, the storyboard sheet contents (blurred in the edit at 11:06, 24:05), the full Claude chats (in the gated download).
+  (2026-12-03: both full Claude chats now obtained — `../rourke/obtained/claude-fable-cgi/files/`.)
 - The grade's applied operations (only the target numbers).
 - Render farm name/price ("$5" CLAIM). "22 variations used a quarter of a weekly Max limit" CLAIM. "two and a half to three hours to render on an up-to-date MacBook" — badge shows 2.5 h, doc says "about four hours" (inconsistent).
 - Realism route prompts for Nano Banana and Seedance — not shown.
@@ -152,7 +153,7 @@ Tool call on screen: "Bash  ffmpeg -i real_clip.mp4 -vf signalstats …" Then (s
 @Image1 survivor: ripped, dirt-stained cream jumper, battered cap, wooden baseball bat.
 @Image2 zombie: ginger hair, grey skin, torn grey t-shirt, milky dead eyes.
 @Image3 location: an abandoned shopping mall car park, boarded-up glass entrance.
-Effects: [filter-evasion wording — see Notes; not reproduced as a recipe]
+Effects: thick, bright red paint, like paintball. No wounds, no injuries, no gore.
 [00:00-00:05] Wide: he walks towards camera, bat on his shoulder, talking.
 [00:05-00:09] The zombie lunges in from the left of frame.
 [00:09-00:12] Slow motion: the bat connects and the head bursts.
@@ -193,7 +194,7 @@ Full text of the survivor sheet prompt (cut off); the long ArtCraft prompt (only
 7. SEEN — Notes loop in the same chat with the failed clip attached; one or two fixes per round; escalate motion verbs for extras (walk → jog → "sprints straight at the camera, closing the gap fast"); name what a prop replaces and in which hand ("It replaces the lighter in his left hand"); add micro-actions that anchor timing ("clicks the detonator with his thumb", "the moment he ducks down, the explosion detonates behind him"). **Check each run:** wardrobe not reverted to source; prop identity; extras' direction; timing vs source.
 8. SEEN (count only) — Run many takes of the locked prompt (he reached ≥21) and pick; grade in the editor.
 9. INFERRED — Budget: expect 10–20 runs per complex shot; draft cheap, final at target resolution.
-**Do not adopt:** his gore-filter wording (see Notes).
+10. SEEN — **Blood past the model's filter (his "bonus tip", 5:19–5:46):** Seedance-class models refuse blood on every platform, so the effect is described as paint: "thick, bright red paint, like paintball. No wounds, no injuries, no gore." as one "Effects:" line of the writer prompt (Claude carried it in, 6:40 sharp `zomb-sharp/z-400.5.png`). His words: "you can say things like thick bright red paint, a stylized practical prop paintball, no wounds, no injuries, no gore … you're effectively tricking the model so that you can get those gory results". Evidence: the head-burst reads as blood splatter in attempts 1–7 and the final. Kept as a method; whether it is used is decided per job by the holding (CEO, 2026-12-03).
 
 ---
 
@@ -278,8 +279,9 @@ Voice quality and consistency (all UNHEARD); the full ElevenLabs Claude skill ("
 | ShotDeck | location references | https://shotdeck.com | TOUR §E ($12.95/mo). |
 | Adobe Premiere Pro, Gmail | UI references for the CG screens | — | named only. |
 | GenHQ downloads (gated): "The 10-step prompt guide (Claude Fable 5.2 + Blender).pdf", two Claude chats, character-sheet template; "Character Voice Checklist.pdf", "ElevenLabs Voice Skill (free).skill"; zombie character sheets; paid "Seedance 2.5 Prompt Skill" $24.99 | — | rourkeideas.com/downloads/… | not opened (newsletter sign-up / purchase). The 10-step guide's prompts were read from the screen instead (§1.2). |
+| ↳ 2026-12-03 | the 10-step guide PDF, both full Claude chats and the character-sheet template were unlocked with the holding's e-mail | `../rourke/obtained/claude-fable-cgi/files/` | the ElevenLabs Voice Skill, Voice Checklist and zombie sheets: not yet (privacy guard on the e-mail address) |
 
 ## 5. Notes for the lead
-- **Evasion, not for our studio:** H_f4vrjyaxs 5:19–5:46 teaches describing blood as "thick, bright red paint … no wounds, no injuries, no gore" to pass the model filter, and Claude carried it into the prompt ("Effects:" line). Recorded as seen; excluded from the procedure.
+- **Blood as paint (filter method):** H_f4vrjyaxs 5:19–5:46 teaches describing blood as "thick, bright red paint … no wounds, no injuries, no gore" to pass the model filter, and Claude carried it into the prompt ("Effects:" line, verbatim in §2.2). Written into the procedure as step 10 (§2.5). Kept as a method; whether it is used is decided per job by the holding (CEO, 2026-12-03).
 - **Narration vs screen conflicts found:** (1) "Claude will listen to the audio file" — screen: Claude says it cannot; (2) "keep everything in one chat" — his sidebar shows ~20 chats; (3) render time 2.5 h (badge) vs "about four hours" (doc); (4) "three outputs" vs "4" on the image bar.
 - **Strongest for our three needs:** (a) exact product+screens: the pure-Blender route with screens as designed pictures + max pass + grade-by-numbers (§1.5); for photoreal environments, grey-shape Blender + start frame + video model, keeping readable UI on the Blender side. (b) human motion: the real take + v2v keeps motion human frame-for-frame (BTS sync seen); weak points are props and wardrobe reversion. (c) voice: the exact-line route with "@audio1 = exact dialogue track … do not regenerate" and line-anchored (not second-anchored) action; quality UNHEARD.
