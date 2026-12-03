@@ -31,6 +31,8 @@ grey video failed; Simone's and Jennings' realism rests on the reference). Prepa
 (Artlist tip 3: doubling the prompt made it weirder; Jennings: over-directed prompts get worse). A lone talking head
 needs no Blender. So: the reference is prepared in full; the prompt stays focused.
 
+**His words of 2026-12-04, 00:50 (this conversation, session dd62f4dc), on what the reports are for:** "yöntemi söyleyen kişiler videoları oluşturuyorlarsa onların yöntemi ve videoları tutarlılıklı olmalı ve biz de yöntem ve stratejilerini workflow'sal şekilde sokmalıyız ki … mükemmel bir stüdyo oluşturalım … yaratıcılığı creativity, taste falan, bunlar hep böyle açık kalmalı." The design takes a maker's method where the maker's own videos show it working, turns it into the fixed line of its job kind, and leaves the idea, the style and the taste open.
+
 ## Our own three Halde clips (`~/Desktop/Suluk-UGC-Halde/`) — what really separates them (lead, 23:15)
 His eye tonight: 1 (tek-1) and 2 (ekip-1) were fine, "mimikler gerçekçiydi"; 3 (ekip-1-solo, the swaying parked car) was
 bad. A session's "seven prompt differences make tek-1 better" was checked against the delivered prompts
