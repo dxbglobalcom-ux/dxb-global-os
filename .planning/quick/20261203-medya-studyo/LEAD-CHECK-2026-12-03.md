@@ -3,6 +3,22 @@
 The CEO gave this session the management of the job tonight while Fable's week is at 99 % ("yönetim sende,
 yönetirken xhigh" — a session order). The design itself stays Fable's, Saturday (hand-over note, 22:10 addition).
 
+## His words to this session at 23:05 (verbatim, this conversation) — read before writing the design
+> "Biz ne yapmak istiyoruz? Biz bu stüdyo ile bir DxB Medya'nın içerisinde stüdyo dünyası. Şeyden korkuyorum yani
+> tabii ki. Böyle sürekli bir şey yaptığımızda hani düzgün yapabilecek miyiz, yapamayacak mıyız? … Bu yöntemler mesela
+> videoların nasıl oluşturulduğu falan. Sizin eğitiminizde bunlar en mükemmel şekilde var mı? Bu yani birçok reklam
+> çeşidi, birçok video çeşidi, Çok senaryo, farklı senaryolar falan, farklı tarzlar düşünmek, çeşitli şeyler yapmak
+> bunlar. engel yapacağımız şey engel olmasın yani. Creativity'ye, işte imagination'a, mükemmel mükemmel tasarımlara
+> engel olmasın yani istiyorum."
+
+What the lead answered him, as a proposal for the design and not his decision: **two layers** — the idea layer (script,
+story, style, characters, ad kind) is free and new on every job, with no template; the production layer (what makes it
+read as filmed: character sheet, light, phone-camera feel, a locked voice, the eye's check before delivery) is fixed, so
+quality does not vary. "Deterministic" belongs to the second layer only. Film language, advertising and storytelling
+are deep in the models' training; how the newest engines (Seedance 2.5, Wan 3.0 — released after Opus 5.5's training)
+obey a prompt is learned only by measuring and from practitioners. A clip whose maker shared no method is still a
+target: its frames are read for light, camera and what was put in the scene.
+
 ## What a lead has now read, and how far it was checked at the source
 
 | File | Read by the lead | Checked at the source |
