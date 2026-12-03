@@ -588,3 +588,5 @@ A 9:16 outdoor selfie with the same character: when the prompt did not name the 
 | 8 | timing 6 min 51 sec (5090, 1.5 MP) / 13 min 10 sec (3060, Q3, 1.0 MP) | `c-timing.png` (6:01) | match |
 | 9 | VHS crf 10, 24 fps, h264-mp4, yuv420p | `c-1m04-vhs.png` + JSON 169 | match |
 | 10 | GGUF dropdown `Minimax-h3-Singularity-ref2va-v2-Pruned-Q3_K_M.gguf`, with flux-2-klein and qwen-image-edit entries | `c-543.png` (9:03) | match |
+
+(2026-12-03, download done: `Minimax-h3_Singularity_ref2va_v2_pruned_int8.safetensors` 20,967,647,456 B in /home/dxb/tools/ComfyUI-models/comfyorg/diffusion_models/ (WarmBloodAban rev 1259cf16); `Minimax-h3-Singularity-ref2va-v2-Pruned-Q4_K_M.gguf` 11,564,180,576 B in /home/dxb/tools/ComfyUI-models/unsloth/ (Abiray rev 8aaf218a); `minimax-h3-facial-realism-closeup-cp2000.safetensors` 74,570,624 B in /home/dxb/tools/ComfyUI-models/comfyorg/loras/ (prithivMLmods rev c89656bd); size and sha256 matched the Hugging Face API for all three; aiseek workflow.json, prompts.txt/.html (plus post1.json, comments.json) copied unchanged to workflow-v2/. ComfyUI-GGUF node pack is not installed, so the GGUF cannot load yet; nothing was loaded or run.)
