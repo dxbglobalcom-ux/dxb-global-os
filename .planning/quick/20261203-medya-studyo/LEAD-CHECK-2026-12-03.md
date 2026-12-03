@@ -14,6 +14,21 @@ yönetirken xhigh" — a session order). The design itself stays Fable's, Saturd
 | `watch/h3-luma/SINGULARITY-V2.md` | helper's report | an Opus · medium helper checked 13 decisive claims against the subtitles, the Patreon API, the workflow JSON and Hugging Face: all hold. Two cautions: the Singularity repo is tagged apache-2.0 on Hugging Face, so "the H3 licence covers it" is the file's reading of "Model Derivatives"; the saved run is a RunningHub cloud run, which weakens the "26th–29th run" inference |
 | `watch/breakdowns/LlhTEttKcwQ.md` | helper's report + the 17:28 frame by the lead | claims hold except one: the 19 s three-reference prompt is the drawing-room reel, not the jet clip — corrected in the file (C6), its "TOP PRIORITY" opening block quoted there. Ignore the file's "few retakes" guess: he says the Ultra plan shows "over a hundred videos" (8:37) |
 
+## Engine question: four more same-prompt comparisons watched tonight (Opus · medium reader; verdict quotes checked by the lead in the transcripts)
+
+| Video | Channel interest | Same inputs | Result |
+|---|---|---|---|
+| SbBaAsgvSIY, Magic Hour AI, 2026-11-21 — 5 models, 30 s UGC (unboxing, coming home, acne patch), one take each | platform selling its tool | yes (one 4-view creator sheet + product refs, 9:16, 720p, audio on) | Wan 3.0 wins two scenes ("completed every action", 7:21; "most natural day in the life", 9:40); Seedance 2.5 wins the patch ("real selfie video", 16:29); stock H3 repeats the script three times in every scene (5:34, 11:29, 17:28). Credits per 30 s clip: Seedance 10,080, Wan 2,880, Kling 2,400, H3 1,440 (19:35) |
+| xHWy8HbB5yA, DarensV, 2026-10-31 — 8 models, 10 s selfie talking head, his own face and voice | made on Higgsfield, a campaign link (inferred) | yes | Seedance 2.5 "comes out on top… wins on every single metric" (8:58–9:08); Wan 3.0 A tier for price (5:55); Omni **Flash** 1.1 B tier: wrong face but "washed out like a real video would" (7:38); stock H3 D tier, "face is completely wrong" (3:59) |
+| Cfy3nuVW9ys, Dzine, 2026-09-01 — Seedance 2.5 / 2.0 / stock H3, same start frame + text, first take | platform | yes (resolutions differ) | Seedance 2.5 wins 2 of 3 ("softer… more believable"); H3 harsher colour and audio, product drawn too large |
+| pUWvcEJJqd0, 2026-10-31 — 8 models, text only, ski-trip phone clip | Higgsfield sponsor (7:41) | text yes, settings not | maker's favourite Flux 3; not a talking-head test |
+
+**What this adds:** for phone-style UGC, Wan 3.0 (standard) and Seedance 2.5 stay on top and stock H3 last — the same as
+R1 §2.4–2.5, now with three more same-prompt tests. **Still no evidence** for (a) full Gemini Omni (only Omni Flash 1.1 was
+tested), (b) Wan 3.0 Prime on a same-prompt UGC test (only the pair S10/W7, where the maker kept Seedance), (c) a
+fine-tuned H3 such as Singularity against the closed engines. (c) can only be closed by our own run on the same scene.
+Three of the four channels sell the platform they test on.
+
 ## A finding for the connection design (checked by the lead at the source)
 Higgsfield's own pricing page (`higgsfield.ai/pricing.md`, "Last updated: 2026-12-03", line 38): **"Unlimited access and
 free generations are not available in MCP/CLI, Canvas, or Supercomputer."** A subscription driven over MCP spends
