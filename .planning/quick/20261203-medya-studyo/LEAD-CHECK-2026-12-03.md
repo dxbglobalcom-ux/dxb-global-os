@@ -33,6 +33,8 @@ needs no Blender. So: the reference is prepared in full; the prompt stays focuse
 
 **His words of 2026-12-04, 00:50 (this conversation, session dd62f4dc), on what the reports are for:** "yöntemi söyleyen kişiler videoları oluşturuyorlarsa onların yöntemi ve videoları tutarlılıklı olmalı ve biz de yöntem ve stratejilerini workflow'sal şekilde sokmalıyız ki … mükemmel bir stüdyo oluşturalım … yaratıcılığı creativity, taste falan, bunlar hep böyle açık kalmalı." At 00:55 he rejected the lead's reading of it as "fixed lines per job kind": "Kurulacak düzen öyle değil … biz boğmak istemiyoruz … Burası bir creativity dünyası … En önemli nokta Her çeşit video üretiminin en kaliteli şekilde çıkmasını sağlamak."
 
+**His words of 2026-12-04, 01:05, on the studio's place (this conversation):** "Koskoca zaten bir holding kuruyoruz. Sadece gelir kapılarından bir tanesi olacak. Yani bir ofis olacak. Bu medya ofisi. İçinde de ajans reklam ajansı olacak. Ama başka şeyler için de bu video üretimleri olacak. Web stüdyomuz var. … orayla da ortak kullanılacaktı."
+
 ## Our own three Halde clips (`~/Desktop/Suluk-UGC-Halde/`) — what really separates them (lead, 23:15)
 His eye tonight: 1 (tek-1) and 2 (ekip-1) were fine, "mimikler gerçekçiydi"; 3 (ekip-1-solo, the swaying parked car) was
 bad. A session's "seven prompt differences make tek-1 better" was checked against the delivered prompts
