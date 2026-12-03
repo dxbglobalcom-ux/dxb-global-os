@@ -1,0 +1,13 @@
+# only the written records are tracked; media, frames, raw captures and his verbatim words stay on disk
+*
+!*/
+!*.md
+!*.tsv
+!.gitignore
+chat/
+briefs/
+sweep/
+blind/*.raw
+blind/*BRIEF*
+**/pages/
+**/transcripts*/
