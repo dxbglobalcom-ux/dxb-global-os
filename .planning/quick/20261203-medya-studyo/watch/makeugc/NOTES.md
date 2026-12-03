@@ -21,3 +21,31 @@ tools (affiliate links, partner deals) or from libraries and courses, not from b
 for $59 a month; what it cannot rent is the work around them — the script and hook, the many variants, the eye that
 throws away the weak ones, running the ad and reading what sold. That is the agency seat (B28); MakeUGC's own top tier
 is a managed service for the same reason.
+
+## Real users, not promoters (Opus · medium researcher, 2026-12-03 23:50; the lead checked the sources' shape, not every quote)
+**Verdict:** independent users do not describe client-quality ads from one prompt; billing complaints dominate.
+- Trustpilot, 196 reviews, 54 % 1-star and 42 % 5-star. Several search sources quote the page as saying the rating is
+  "unavailable due to a breach of our guidelines" and that Trustpilot "removed a number of fake reviews". The lead's own
+  fetch of the page did not reach that line, so it is UNVERIFIED by the lead.
+- Quoted 1-star reviews:
+  - "They only do a mouth replacement that matches your script on an actor that they have filmed… The videos are very
+    bad and not believable" (15 Dec 2025);
+  - "The 'hold the product' feature is broken—it duplicates the product… the voice never syncs" (24 Jun 2025);
+  - "video generation failed — even though 1 credit was deducted" (5 Jan 2026);
+  - "I HAVE PROOF of cancelling my $150 plan… still subscribed" (9 Oct 2026).
+- Strongest praise: "All my winning ads is because I used this platform. Very realistic material." (27 Oct 2026, no
+  figures).
+- Reddit:
+  - r/SaaS: "$1… I only got 1 credit"; "I cancelled twice and they kept charging me";
+  - r/FacebookAds: "makeugc and arcads outputs are kinda meh. they might pass if you're targeting an older audience";
+  - r/AI_UGC_Marketing: "$112 every third video clip", later moved to calling the model through the Kie API.
+- Nobody independent measured generations per usable ad; no brand published ROAS, CPA or spend made with it. Product
+  Hunt's only review is the founder's.
+- Promoters, not counted above:
+  - X accounts posting word-for-word copy with "comment GENZO/UGC" funnels (FynCas, georgesttock, spwfeijen,
+    Alexneyef, YourAlphaMom);
+  - YouTube "experiments" with discount links;
+  - comparison blogs that sell rival tools.
+- Ad Remake: no independent step-by-step account. The vendor and promoters describe three inputs (a reference ad, a
+  product photo, a prompt), and MakeUGC "rebuilds the same hook, pacing and style".
+- Raw notes: `/tmp/claude-1000/s/939596822377/scratchpad/mugc/me/` (scratch, may be cleared).
