@@ -19,6 +19,21 @@ are deep in the models' training; how the newest engines (Seedance 2.5, Wan 3.0 
 obey a prompt is learned only by measuring and from practitioners. A clip whose maker shared no method is still a
 target: its frames are read for light, camera and what was put in the scene.
 
+## Our own three Halde clips (`~/Desktop/Suluk-UGC-Halde/`) — what really separates them (lead, 23:15)
+His eye tonight: 1 (tek-1) and 2 (ekip-1) were fine, "mimikler gerçekçiydi"; 3 (ekip-1-solo, the swaying parked car) was
+bad. A session's "seven prompt differences make tek-1 better" was checked against the delivered prompts
+(`local/STUDIO-STANDING.md` §Part 2) and the frames (lead, six stills each):
+- The seven differences are real in the prompts, with two errors: "His face stays relaxed and still" is in the retired
+  takes D2/D3 (`/home/dxb/deneme-2/kosu/ekip-1/calisma/prompt-D2.txt`, `prompt-D3.txt`, `mkprompt.py`), not in the
+  delivered H/C1/E2/E3; and ekip-1's pieces are 2.3 + 3 + 3.75 + 4.46 s, not four of 3 s.
+- The conclusion does not fit his verdict: ekip-1 lacks most of the seven and still passed his eye. What the two good
+  clips share and the bad one lacks: **8 sampling steps against 4**, and **no moving-vehicle setting** (the prompt put the
+  man in a parked car; the car sways as he talks).
+- Three clips with many variables changed at once prove no single cause. The ablation prepared today
+  (`local/ablation/`, A–D) is the measurement; it waits for RAM. Outside evidence supports writing concrete
+  micro-behaviour (Simone's and Tilbury's prompts do it), so it stays a strong candidate, not a proven cause.
+- All three were stock H3 at 640×1152 on the office card — the engine the public comparisons rank last.
+
 ## What a lead has now read, and how far it was checked at the source
 
 | File | Read by the lead | Checked at the source |
