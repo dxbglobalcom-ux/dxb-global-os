@@ -19,6 +19,17 @@ are deep in the models' training; how the newest engines (Seedance 2.5, Wan 3.0 
 obey a prompt is learned only by measuring and from practitioners. A clip whose maker shared no method is still a
 target: its frames are read for light, camera and what was put in the scene.
 
+## His words at 23:58 on the Blender video (verbatim) and what the record says
+> "O hani Blender'da önce yapıyor … hazırlıyor her şeyi önceden … Her şeyi önceden hazırlayıp vermek netleştirir. … Ama
+> onda bile 2-3 defa mı ne denemiş?"
+
+The video is Artlist's b5RI-tdtyE0; every frame was read, see `watch/artlist/METHOD.md` §3.3–4. The scene took one
+30 s generation plus three short fixes (~6 s) run twice: 42,000 credits on his slide. The grey-box blocking took four
+or five rounds, all in free Blender. The same prompt without the grey video went wrong in camera, positions and
+timing. Lead's reading for the design: the motion comes from a reference we make — a phone clip for people and
+talk (Simone), a Blender grey-box for cars, camera paths and many moving parts (Artlist) — and the engine only
+paints it. That is how "right the first take" is reached.
+
 ## Our own three Halde clips (`~/Desktop/Suluk-UGC-Halde/`) — what really separates them (lead, 23:15)
 His eye tonight: 1 (tek-1) and 2 (ekip-1) were fine, "mimikler gerçekçiydi"; 3 (ekip-1-solo, the swaying parked car) was
 bad. A session's "seven prompt differences make tek-1 better" was checked against the delivered prompts
