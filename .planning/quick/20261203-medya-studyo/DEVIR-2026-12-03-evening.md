@@ -74,5 +74,29 @@ Saturday 2026-12-05 09:00; the design is written then, by Fable at xhigh, not by
 - He stopped background hands twice when he wanted an answer rather than more reading: answer him first, then open hands.
 - His anger this evening ended when answers were measured and shown at the source. Stay calm, answer the substance.
 
+## Added at 22:10 — his last message of the evening (verbatim; he asked that the hand-over carry it)
+- The work is Fable's: "Fable'cığım. O yüzden işi sana vereceğim yani, veriyorum. Her şeyin aslında senin tarafından
+  yapılmasını istiyorum." · the methods found are weighed together with Fable's own knowledge: "alınan yöntemler … sizin
+  kendi size yüklenmiş olan bilgide varsa zaten onlarla birlikte değerlendirilmeli … Bu bilgilerle birlikte …
+  mükemmelleştirilmeli." · on the published prompts and the strongest clips' common points: "senin bilginle ortak
+  noktalarına mükemmelleştiren" — the design states, per job kind, the common points of the best clips and how the line
+  betters them.
+- Kristian Jennings' other videos (music techniques, storyboarding winning ads, "100% real because I don't use
+  Seedance", the "100% real AI UGC workflow" part 2): "şunlara bakılmalı … oradaki yöntemler falan da alınmalı." — an
+  Opus · high hand is writing `watch/jennings/METHOD.md`; the same hand looks for how Simone Canciello's Wan 3.0 street
+  interview was made (`watch/jennings/WAN3-STREET-INTERVIEW.md`). Neither read by a lead yet.
+- Singularity v2: "Onu indir ya, tamam alalım bir deneyelim … elimizde cephaneler, her zaman olsun … GPU'da kiralarız."
+  — an Opus · medium hand downloads v2 pruned int8, the Q4_K_M GGUF and the facial-realism LoRA with sha256
+  verification (log: `/tmp/claude-1000/s/445568313710/scratchpad/aibrief-install/download-v2.log`; a dated line goes
+  to the end of `watch/h3-luma/SINGULARITY-V2.md`). Check both before telling him it is there.
+- The H3 licence finding: he said "Yok biz yaptık ya, onu hallettik, ciddi bulguyu." — he holds that this was dealt with
+  earlier. Look for the record (B43's row, the ledger) before raising it again; if no record exists, read the licence
+  text and tell him in one line what it says. Do not treat his sentence as proof either way.
+- Engines: "Seedance belki çok kullanmayız ama Wan 3'ü kullanırız … bakarız duruma göre." — a leaning of this evening, not
+  a rule. Turkish output is not always needed ("Türkçe'ye gerek yok ya her zaman").
+- He liked: the Seedance sunscreen clip ("çok mükemmel") and the Wan 3.0 clips.
+- Blender mock-up before generation (talked through with ChatGPT): he hopes it is in the reports — it is: PLAN.md §3.3
+  branch D and §15 (b5RI-tdtyE0, 09:12–09:48), `watch/artlist/`, R4. The design gives it its place.
+
 If anything here is unclear, read the part you need in this session's conversation:
 `~/.claude/projects/-home-dxb-DxB-Global-OS/c5a7cf03-6378-4bec-a47e-b7d51f3e3824.jsonl`
