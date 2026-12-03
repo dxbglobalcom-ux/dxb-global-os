@@ -19,13 +19,17 @@ are deep in the models' training; how the newest engines (Seedance 2.5, Wan 3.0 
 obey a prompt is learned only by measuring and from practitioners. A clip whose maker shared no method is still a
 target: its frames are read for light, camera and what was put in the scene.
 
-## His words at 23:58 on the Blender video (verbatim) and what the record says
+## His question at 23:58 on the Blender video (verbatim) — raw material, weighed below; his later word: "benim vurgum önemli değil … doğru mu değil mi bilmiyorum. Sizin bilginiz önemli."
 > "O hani Blender'da önce yapıyor … hazırlıyor her şeyi önceden … Her şeyi önceden hazırlayıp vermek netleştirir. … Ama
 > onda bile 2-3 defa mı ne denemiş?"
 
 The video and its tries are in `watch/artlist/METHOD.md` §3.3–4 (and PLAN.md §3.3 branch D); not repeated here.
 The one new point (lead's reading): the motion comes from a reference we make — a phone clip for people and talk
 (Simone), a Blender grey-box for cars, camera paths and many moving parts (Artlist) — and the engine only paints it.
+Weighed against the evidence: preparing the REFERENCE first is measured to work (Artlist's same prompt without the
+grey video failed; Simone's and Jennings' realism rests on the reference). Preparing MORE PROMPT is measured not to
+(Artlist tip 3: doubling the prompt made it weirder; Jennings: over-directed prompts get worse). A lone talking head
+needs no Blender. So: the reference is prepared in full; the prompt stays focused.
 
 ## Our own three Halde clips (`~/Desktop/Suluk-UGC-Halde/`) — what really separates them (lead, 23:15)
 His eye tonight: 1 (tek-1) and 2 (ekip-1) were fine, "mimikler gerçekçiydi"; 3 (ekip-1-solo, the swaying parked car) was
