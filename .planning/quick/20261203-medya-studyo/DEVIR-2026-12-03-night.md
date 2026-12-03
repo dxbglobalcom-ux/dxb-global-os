@@ -39,9 +39,8 @@ read `DEVIR-2026-12-03-evening.md`, the second lead's note.
 ## Said (told to him, not yet done)
 - MakeUGC's real-user reviews: arrived, told to him, filed in `watch/makeugc/NOTES.md` (independent users: not
   client-quality from one prompt; billing complaints dominate; nobody measured retakes).
-- YourAlphaMom's prompts and method (how she makes her clips — his question "Nasıl yapıyor bunları?"): a hand was
-  running at hand-over. If `watch/alphamom/METHOD.md` does not exist, run it again (the brief is in this session's
-  transcript, the Agent call at about 23:31) and tell him the answer first.
+- YourAlphaMom's method: arrived, told to him, filed in `watch/alphamom/METHOD.md` (a long AI-written shooting script
+  in fixed sections, one named camera with its faults, seconds per shot, Seedance 2.5 on MakeUGC, few takes).
 - The reverse-engineering of makeugc.ai with every tool: not started.
   - The shelf: `~/.local/share/dxb/skills/reverse-engineer-anything/` (REA) and `craft-anything/`.
   - The research door: sweep, fetch.py, opencli.
