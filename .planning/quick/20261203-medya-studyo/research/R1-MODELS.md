@@ -56,7 +56,7 @@ The page shows no "last updated" date. It says "9 models added in the last 30 da
 | Dreamina Seedance 2.5 | ByteDance Seed | 5 · 1154 | **2 · 1161** | Jul 2026 | $34.12 → $0.569 |
 | Gemini Omni Flash 1.2 | Google | 6 · 1153 | 19 · 1086 | Nov 2026 | $6.26 → $0.104 |
 | FLUX 3 Max | Fal | 7 · 1152 | 21 · 1065 | Oct 2026 | $8.70 |
-| MAGI-2 | Sand.ai | 8 · 1151 | 1 · 1163 | Nov 2026 | excluded by the CEO |
+| MAGI-2 | Sand.ai | 8 · 1151 | 1 · 1163 | Nov 2026 | to be evaluated in the design (his word 2026-12-04) |
 | HeyGen Video 1 | HeyGen | 9 · 1150 | 10 · 1123 | Oct 2026 | $2.40 |
 | MiniMax H3 Max | (listed as Fal) | 10 · 1148 | 15 · 1116 | Aug 2026 | $9.60 |
 | Kling 4.0 | KlingAI | 11 · 1146 | 6 · 1136 | Oct 2026 | $12.60 → $0.21 |
@@ -91,7 +91,7 @@ Four things the arena shows:
 
 None of these four appeared in a people-focused side-by-side I could watch.
 
-**Excluded:** MAGI-2 (Sand.ai), excluded by the CEO; it is listed once here and not evaluated.
+**MAGI-2** (Sand.ai) is evaluated in the design (his word, 2026-12-04 evening, replacing his exclusion of 2026-12-03): judged mainly as the cheap road for UGC, and kept *plugged in* — a connector ready so a trial runs at a press, like every other engine; account and credit at his click.
 
 **Wan 3.0 vs Prime, unresolved:** Alibaba Model Studio calls `wan3.0-video-prime` the speed-optimised edition and notes that "When resources are constrained, some tasks may be served by wan3.0-video". Testers and resellers call Prime "the bigger, pricier version" (T6, T13). The HF card cites a WROP preprint (arXiv 2609.28654, 2026-09-23) where "Wan 3.0 Prime and MiniMax H3 tied at the highest overall human-preference score" on object permanence. I did not open the preprint, so that is CLAIM ONLY here.
 
