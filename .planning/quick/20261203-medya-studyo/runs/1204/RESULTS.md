@@ -70,3 +70,27 @@ opened in his Chrome 11:27. Not accepted until he looks (LAW B).
   DualSampling (DxB)"): `easy float` → core `PrimitiveFloat` (Resolution Multiplier 1.25); the video VAE's Windows path
   `Minimax\…` → `minimax_h3_video_vae_fp16.safetensors`. Every model file it names is on disk; the only node types not in
   `/object_info` are `SetNode`/`GetNode` (KJNodes' front-end nodes) and `MarkdownNote`. Not run yet.
+
+## Afternoon, his second order (17:40): two more MakeUGC ads, sheets from ChatGPT (no Flux), the 21 GB model
+His words: "Flux'ı kullanmayacaksınız… ChatGPT'ye yaptırın… Karakter kartını… 2 tane daha video… 15 saniyelik… Make
+UGC'den… hazır… çalışanlardan… 2 tane güzel reklam… Bu 21 GB'lık… Belki çalışır. Çalışmazsa tek tek… onların hazır
+promptlarına bakalım… gerçekten çıkartıyor mu?" and later "mükemmelleştirmek için bir şeyler koymak istiyorsan onları da
+ekleyebilirsin". No street-interview prompt is among the 75 collected.
+Images: ChatGPT (his Chrome, four chats), aiseek's sheet recipe — `refs/dxb1204-coffee-sheet.png`,
+`refs/dxb1204-espresso-product.png`, `refs/dxb1204-burger-sheet.png`, `refs/dxb1204-burger-product.png` (1536×1024 each).
+Model: `Minimax-h3_Singularity_ref2va_v2_pruned_int8.safetensors` (21 GB, UNETLoader), 1248×704, 362 frames, same LoRAs
+and sampler as the morning. It runs on the 16 GB card, holding 25 GB of RAM (peak 25.6 GB + 4.9 GB swap).
+
+### Run 3 — Burger Night (Just_sharon7, status 2112510453436084719, 24 k views), `p3-burger.txt`, `p3-CHANGES.md`
+Theirs: `theirs/2112510031614939136.mp4` (1280×720, 15.1 s). Ours: `p3-burger-int8_00001-audio.mp4`, ≈ 32 min (17:55–18:27).
+Lines (whisper): theirs "Burger night!" 0.6 · "Mmm, okay, that's incredible." 7.8 · "You need this." 14.2;
+ours "Burger night." 0.0 · "Okay, that's incredible." 4.3 · "You need this." 11.3 · then a garbled reading of the
+overlay text at 12.7.
+Beats: selfie with the box, box opened, burger close-up, both hands lift it with the cheese running, the bite, the
+reaction line, fries b-roll, the toast "You need this", the end card "burger cravings = solved" — all present in order.
+Defects: captions burned in that the prompt never asked for; the overlay sentence spoken aloud as nonsense; a strawberry
+in place of the 🍔; at 0 s the burger is already in her hand before the box is opened. Hands, cheese, light and the face
+read as filmed. Theirs: a pink-wigged doll-like character, very long decorated nails, its fries shot shows two
+bear-shaped buns the prompt never asked for.
+ComfyUI aborted (core dump) right after this run, while loading the next queued job; systemd restarted it and the two
+queued coffee jobs were lost. The coffee parts now run one at a time with `/free` before each (`coffee-seq.sh`).

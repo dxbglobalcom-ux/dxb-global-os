@@ -1,0 +1,53 @@
+# The UGC ad recipe on our own machine — MiniMax H3 Singularity v2 (21 GB) + ChatGPT reference images
+
+The way the burger ad of 2026-12-04 was made. He passed it on his phone the same evening ("Bu burger … gerçekten kabul
+edilebilir seviyede … okeyliyorum … bu yöntemi ve bu sistemi … bir kenara yazın, koyun"); his look on the big screen is
+still to come. Ledger: `ugc-burger-h3-int8-passed-on-phone-2026-12-04`. Measured results: `RESULTS.md` (this folder).
+
+## 1. The prompt
+- Start from a prompt that already made a published ad (the 75 MakeUGC prompts with their videos:
+  `watch/makeugc/x-prompts-made-on-makeugc.jsonl`). Keep it word for word; the only change is the reference tokens:
+  the person → `@[Image 1]`, the product → `@[Image 2]`.
+- Under 15 s per pass (the engine's trained range is 124–362 frames at 24 fps). A longer ad is cut into 15 s parts on its
+  own shot boundaries, each part keeping the prompt's header, voice, audio and negative sections, and joined afterwards.
+- From aiseek's method, added when the prompt lacks it: the first line `Create a photorealistic … video with an f/16
+  aperture look and deep depth of field.` and one sentence binding Image 1 to face, hair **and the outfit by name**.
+  No skin-texture words.
+- Seen on the burger: the engine burns captions and reads on-screen text aloud unless told otherwise — add
+  `No subtitles or captions; the end card text is shown, never spoken.` when the prompt has an end card.
+
+## 2. The reference images — ChatGPT, never Flux (his word, 2026-12-04)
+In his ChatGPT (Chrome), one chat per image, then downloaded at full size (1536×1024 PNG):
+- Character sheet, aiseek's wording: *"a three-panel character sheet in one landscape image, aspect ratio exactly 3:2 …
+  one close-up from the neck up, one full-body back view, and one full-body front view. In the front view, the head must
+  be completely excluded. Character: … Outfit: … The image must be photorealistic, with detailed, matte skin. Apply a
+  Kodak Portra film look. The skin should have no shine and should include subtle natural imperfections."*
+  The outfit covers arms and body (the holding's principle).
+- Product: *"a photorealistic product photograph, landscape, aspect ratio exactly 3:2 … No text, no logo, no brand name
+  anywhere."*
+
+## 3. The engine (ComfyUI v0.47.2 on the office RTX 5060 Ti 16 GB, 30 GB RAM)
+Runner: `run_h3.py` (this folder, on disk). The graph, aiseek's one pass:
+`UNETLoader Minimax-h3_Singularity_ref2va_v2_pruned_int8.safetensors` → `LoraLoaderModelOnly
+minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16` @ 1.0 → `LoraLoaderModelOnly minimax-h3-facial-realism-closeup-cp2000`
+@ 1.0 → `SamplerCustomAdvanced` (RandomNoise · `BasicGuider` cfg 1 · `KSamplerSelect euler` · `BasicScheduler beta`, 10
+steps, denoise 1.0); text encoder `qwen3vl_32b_minimax_h3_nvfp4_awq` (type `minimax`); `MiniMaxH3ReferenceToVideo`
+with `ref_image_size max`, Image 1 = sheet, Image 2 = product; 1248×704; `VAEDecode` + `VAEDecodeAudio` →
+`VHS_VideoCombine` 24 fps, h264, crf 10. The voice is H3's own.
+Example: `run_h3.py --prompt p3-burger.txt --ref refs/…-sheet.png --ref refs/…-product.png --unet
+Minimax-h3_Singularity_ref2va_v2_pruned_int8.safetensors --w 1248 --h 704 --seconds 15`.
+Cost on this card: ≈ 32 min per 15 s; ComfyUI holds ≈ 25 GB RAM. Start only at RAM + free swap ≥ 30 GB.
+
+## 4. Traps met on this machine (2026-12-04)
+- One job per ComfyUI process: the next job in the same process died with a CUDA illegal memory access out of
+  comfy-aimdo 0.6.0 — restart the service before each job (`coffee-seq.sh` does it).
+- A long prompt (≈ 6,600 characters) crashed sage attention (Triton illegal memory access) at the first step: add
+  `--attn 'pytorch attention'` (core `ModelAttentionBackend`, per run; the server's sage default stays). Slower:
+  ≈ 6 min for the first step.
+- Claude Code may stop a waiting background command under memory pressure; the ComfyUI job itself goes on — check
+  `/queue` and `/history` before re-queueing.
+
+## 5. Checking a take before it goes to him
+One frame per second in a sheet, full-size frames where a beat happens, whisper word timings against the prompt's
+lines, ffprobe scene cuts against the prompt's shots; their published video beside ours, the beat table, the defects
+named. Shown as a page he opens on his phone (an artifact), clips re-encoded for the phone.
