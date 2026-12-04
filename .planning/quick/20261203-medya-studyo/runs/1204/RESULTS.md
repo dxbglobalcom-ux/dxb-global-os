@@ -58,3 +58,15 @@ continuity slip a careful eye catches.
 
 Shown to him: `~/Desktop/Stüdyo Denemeleri 2026-12-04/index.html` (both clips, theirs behind a click, the beat tables),
 opened in his Chrome 11:27. Not accepted until he looks (LAW B).
+
+## ComfyUI updated on his word (11:45, "Config niye güncellenmedi? Onu güncelleyin")
+- 0.34.0 (commit 8a33128) → **v0.47.2** (99f408ea), `uv pip install -r requirements.txt` in its venv: frontend 1.51.9 → 1.59.15,
+  comfy-kitchen 0.2.31 → 0.2.42, comfy-aimdo 0.4.15 → 0.6.0, templates and docs; torch 2.13.0+cu130 untouched.
+  Rollback: `/home/dxb/tools/h3/rollback-2026-12-04/` (the old commit, the venv's package list, the five node packs' commits).
+- `/object_info` now has `BlockSparseAttention` (The AI Brief's board needs it), and still `UnetLoaderGGUF`,
+  `CLIPLoaderGGUF`, `MiniMaxH3ReferenceToVideo`, `VHS_VideoCombine`, `PrimitiveFloat`, `ComfyMathExpression`.
+- The H3 set-up still runs: a 3 s smoke clip (Q4 GGUF, 640×384, 6 steps) in 1.3 min, picture clean, line heard as written.
+- The AI Brief's board, copy `watch/h3-luma/workflow/…_EN-dxb.json` (also in ComfyUI's workflow list as "The AI Brief H3
+  DualSampling (DxB)"): `easy float` → core `PrimitiveFloat` (Resolution Multiplier 1.25); the video VAE's Windows path
+  `Minimax\…` → `minimax_h3_video_vae_fp16.safetensors`. Every model file it names is on disk; the only node types not in
+  `/object_info` are `SetNode`/`GetNode` (KJNodes' front-end nodes) and `MarkdownNote`. Not run yet.
