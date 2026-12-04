@@ -109,3 +109,16 @@ water poured, button pressed, espresso macro with crema, first sip, leaning with
 taking the cup, cup and machine in hand with a nod. The join at 15 s falls on the prompt's own cut (button → pour).
 Defect seen: the machine's shape drifts between shots, most when she holds it in the last shot.
 Shown: the same phone page, section 4 (theirs behind a click: a low-cut top), 20:40.
+
+### Blind watch of the coffee ad (his order, 21:10: an Opus at high, told nothing of the faults he found, no original)
+Opus 5.5 · high helper, 121 frames (4 fps) in order, 18 at full size, whisper, audio levels; 12 faults with a marked
+frame each (page section "Kahve reklamı — kör kontrol"; images in the session scratch `blind/marked/`):
+clear — cup already full 0–6 s before anything is made; one product as three machines (4.25 / 24.5 / 28.5 s); the "hot
+water" amber and the water chamber already brown (8–9 s); she sips at 14.75 s, then the espresso is first poured from
+15 s (the join of the two parts); coffee keeps pouring with no cup under it (14.5 s); dripping onto the empty tray beside
+the full cup (25 s); the kitchen changes after 22 s; a black coffee chamber that belongs to no machine (7 s).
+likely — grounds heap in half a second (6.75–7.5 s); a frown that reads as disgust on the sip (19.5 s); white bars
+through the cup (19–20, 27, 30 s); silent brewing 11.5–16 s (from levels, not listened to).
+Of the faults he named: the full cup and the water into coffee are found; the rushed use is found in part (the
+half-second fill); the third arm he saw in the last shots is NOT in its list — it checked hands at full size only at
+7.75–11.75 s. Verdict: "would a careful viewer accept it as filmed? No."
