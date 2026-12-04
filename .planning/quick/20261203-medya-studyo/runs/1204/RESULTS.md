@@ -1,0 +1,60 @@
+# 2026-12-04 — his two runs on the local Singularity v2 (Opus 5.5 lead at high, session c9cf7581)
+
+Graph: aiseek's "Super Realistic" workflow (`watch/h3-luma/SINGULARITY-V2.md` §3.1) sized for the office card —
+`Minimax-h3-Singularity-ref2va-v2-Pruned-Q4_K_M.gguf` (UnetLoaderGGUF) → turbo ref2v 4-step v0.1 @ 1.0 →
+facial-realism close-up cp2000 @ 1.0; text encoder `qwen3vl_32b_minimax_h3_nvfp4_awq`; one SamplerCustomAdvanced pass,
+euler, beta, 10 steps, denoise 1.0, BasicGuider (cfg 1); ref_image_size max; 1120×640 (0.72 MP, 16:9); VHS 24 fps crf 10.
+Runner: `run_h3.py` (this folder). Outputs: `/home/dxb/tools/ComfyUI/output/dxb-1204/`.
+RAM before the first run: 19 GB available + 15 GB free swap = 34 GB (the floor is 30).
+
+## Run 1 — MakeUGC's published prompt, unchanged except two sentences (`p1-makeugc-jumprope.txt`, `p1-CHANGES.md`)
+Source: YourAlphaMom, x.com status 2122401762636132653, "Made with Seedance 2.5 on @makeugc (native 15-second video,
+no editing)". Their file: `theirs/2122399972817559553.mp4` (1920×1080, 60 fps, 15.09 s).
+Ours: `p1-jumprope-s20261204_00001-audio.mp4`, text only (no reference image), seed 20261204, 362 frames (15.08 s),
+**28.7 minutes** on the RTX 5060 Ti 16 GB.
+
+Spoken lines (whisper small, word timing):
+
+| Line in the prompt | Prompt's time | Theirs | Ours |
+|---|---|---|---|
+| "This looks easy." | 0–2 s | 0.0–1.1 | 0.0–0.9 |
+| "Okay. Rude." | 7–9 s | 7.8–9.1 | 7.1–8.5 |
+| "Still counts." | 11.5–15 s | 14.1–14.8 | 14.2–14.7 |
+
+Shots (hard cuts by ffprobe scene > 0.2 — theirs 1.57 / 4.65 / 6.23 / 11.28; ours 3.29 / 5.25 / 6.83):
+
+| # | The prompt asks | Theirs | Ours |
+|---|---|---|---|
+| 1 | 0–2 s arm's-length selfie, both rope handles in the free hand, "This looks easy." | yes (0–1.6) | yes (0–3.3); a handle-pair held up to the lens |
+| 2 | 2–5 s propped camera, full body, small two-foot hops, bottle at the frame edge | yes | yes (3.3–5.25); bottle at the edge; she hops on alternate feet, not two-foot |
+| 3 | 5–7 s crop on lower legs, socks, rope under the feet | yes | yes (5.25–6.8); rope beside her feet rather than under them |
+| 4 | 7–9 s rope catches the toes, stops, "Okay. Rude." | yes | yes (6.8–); she stops, slack rope, line said |
+| 5 | 9–11.5 s jump cut, crouched by the bench, rope down, picks the bottle, flips the spout | yes (cut at 11.3) | partly: no cut — one continuous move; she bends over standing, rope handles still in hand, then sits by the bench and opens the cap |
+| 6 | 11.5–15 s one sip, swallow, "Still counts.", half-smile | yes (as a selfie, which the prompt did not ask) | yes, camera stays propped as asked |
+
+The lead's eye on ours at full size: the order of every beat and all three lines hold; the asked DV-tape softness is
+missing (sharp, clean digital — theirs misses it too); skin glossy with heavy glam make-up (the prompt asks for "glowing
+skin with a light sweat sheen, glossy lips, soft glam makeup"); the face drifts between shots (text only, no reference);
+hands, rope handles and the bottle hold shape; no extra limbs seen in the 1-per-second sheet.
+**Reading for his question:** the published prompt is real — on another engine (H3, not Seedance) it plays the same
+beats in the same order with the same words on the clock.
+
+## Run 2 — our ad in aiseek's method (`p2-ad-tumbler.txt`, reference `ref-sheet-s13-headless.png`)
+Character sheet: Flux Krea dev, local, three seeds (11, 12, 13) of `sheet-prompt.txt`; seed 13 chosen (the most natural
+face, front and close-up agree); the head in the front panel painted out, as aiseek's recipe asks ("In the front view,
+the head must be completely excluded").
+Ours: `p2-tumbler-s20261204_00001-audio.mp4`, seed 20261204, 243 frames (10.13 s), **17.7 minutes**.
+
+| The prompt asks | Ours |
+|---|---|
+| 0–2 s lifts the empty tumbler beside her face, "Okay, this is my new favourite thing." | yes, words 0.0–2.0 |
+| 2–6 s pours tea into the tumbler, steam, lid on with a click, "It keeps my tea hot until lunch. Actually hot." | yes, words 3.6–6.8; the stream lands in the tumbler, the lid goes on; the teapot's level does not drop after the pour |
+| 6–10 s sip with both hands, satisfied breath, "Yeah. Worth it." | yes, sip ≈ 8 s, words 8.6–9.8; the nod does not fit before the end |
+| one continuous take, no logo or text, no extra hands | holds (no cut found by ffprobe scene > 0.2) |
+
+The lead's eye at full size: kitchen, light, the knit and the hands read as filmed; identity and outfit follow the sheet;
+freckles render as dark dots up close; the open-mouthed surprise at 6.4 s is over-played; the teapot level is the one
+continuity slip a careful eye catches.
+
+Shown to him: `~/Desktop/Stüdyo Denemeleri 2026-12-04/index.html` (both clips, theirs behind a click, the beat tables),
+opened in his Chrome 11:27. Not accepted until he looks (LAW B).
