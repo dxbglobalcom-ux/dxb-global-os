@@ -50,8 +50,10 @@ Cost on this card: ≈ 32 min per 15 s; ComfyUI holds ≈ 25 GB RAM. Start only 
 ## 5. Checking a take before it goes to him
 **The logic check comes first, and nothing reaches him without it** (missed on 2026-12-04: water poured into a cup that
 already held coffee, espresso running into a cup already full, a third arm for a moment in the last shots, the product's
-use rushed — he found them, the lead had checked only lines and shot order). For every shot, ours beside theirs at full
-size, at the shot's start, middle and end:
+use rushed — he found them, the lead had checked only lines and shot order). Watch it as a viewer first, with or without an original
+(his word: "karşılaştırma olmasa bile … kendiniz görsel olarak izlemeniz lazım"): four frames a second at full size, each
+action's start, middle and end seen — one frame per 1.5 s is not watching; and a second eye in motion, the Gemini API at
+fps 10 (key in `~/.config/dxb/.env.daemon`). Then, where an original exists, every shot ours beside theirs:
 - **State before and after:** what each container holds before the action and after it (empty → full, closed → open);
   an action that finds its result already there is a fault.
 - **Bodies and objects:** two arms, five fingers, one product, one cup; nothing appears, doubles or vanishes.
