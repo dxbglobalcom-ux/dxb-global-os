@@ -48,6 +48,16 @@ Cost on this card: ≈ 32 min per 15 s; ComfyUI holds ≈ 25 GB RAM. Start only 
   `/queue` and `/history` before re-queueing.
 
 ## 5. Checking a take before it goes to him
+**The logic check comes first, and nothing reaches him without it** (missed on 2026-12-04: water poured into a cup that
+already held coffee, espresso running into a cup already full, a third arm for a moment in the last shots, the product's
+use rushed — he found them, the lead had checked only lines and shot order). For every shot, ours beside theirs at full
+size, at the shot's start, middle and end:
+- **State before and after:** what each container holds before the action and after it (empty → full, closed → open);
+  an action that finds its result already there is a fault.
+- **Bodies and objects:** two arms, five fingers, one product, one cup; nothing appears, doubles or vanishes.
+- **Product and its use:** the same product shape from shot to shot; it is used the way theirs is used.
+- **Pace:** each action's seconds measured on both videos; ours markedly shorter = rushed, the shot is redone.
+Faults found go to him named with their second, before he finds them.
 One frame per second in a sheet, full-size frames where a beat happens, whisper word timings against the prompt's
 lines, ffprobe scene cuts against the prompt's shots; their published video beside ours, the beat table, the defects
 named. Shown as a page he opens on his phone (an artifact), clips re-encoded for the phone.
