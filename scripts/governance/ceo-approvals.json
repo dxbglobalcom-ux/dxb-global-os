@@ -4401,5 +4401,13 @@
     "conditions": "Weighed in the design; nothing installed tonight. Installing the strong candidates waits for the design's place for them.",
     "session": "Opus 5.5 session c813441e — dictated by him, 2026-12-04, about 23:30.",
     "where": ".planning/quick/20261203-medya-studyo/watch/ozguratillay/NOTES.md · .planning/board-rows/B43.md · .planning/STATE.md (000h)"
+  },
+  "fable-designs-a-better-way-and-a-better-than-singularity-2026-12-04": {
+    "date": "2026-12-04",
+    "what": "In Saturday's design Fable weighs all the ways to make a shot exact (previs, mannequin, green screen, still-to-motion, reference video), looks with its own knowledge and experience for a more perfect way and designs it as the architecture; and, taking Singularity v2's settings and features as the base, builds something better and tests it.",
+    "verbatim": "\"Yani bu yöntemlerin şimdi Fable şunu da ölçmesi lazım, tasarlaması lazım. Şimdi bu yöntemlerden daha mükemmel bir yöntem var mı? Kendisi bunu hem bilgisiyle hem tecrübesiyle tartması lazım. Ayarlaması lazım veya tasarlaması lazım mimari olarak. Bir de mesela hani şu Singularity'de işte hani belli ayarlar, özellikler yapıyor ya, o özellikler, tasarım vesaire aynı kalabilir ama kendisi ondan daha iyi bir şey oluşturabilir mi acaba? Ki olsun. Daha güzel bir şey ortaya çıkarsın ve test etsin.\"",
+    "conditions": "Tested, not claimed: same prompts, blind side by side against Singularity v2. A rented GPU for a tune is money out and stops at his click.",
+    "session": "Opus 5.5 session c813441e — dictated by him, 2026-12-04, about 23:50.",
+    "where": ".planning/STATE.md (000h)"
   }
 }
