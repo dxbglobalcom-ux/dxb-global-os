@@ -94,3 +94,18 @@ read as filmed. Theirs: a pink-wigged doll-like character, very long decorated n
 bear-shaped buns the prompt never asked for.
 ComfyUI aborted (core dump) right after this run, while loading the next queued job; systemd restarted it and the two
 queued coffee jobs were lost. The coffee parts now run one at a time with `/free` before each (`coffee-seq.sh`).
+
+### Run 4 — The Morning Coffee Fix, 30 s (Just_sharon7, status 2114344359600566303, 58.7 k views), `p4-CHANGES.md`
+Theirs: `theirs/2114320710311251968.mp4` (1280×720, 30.1 s). Ours: `p4a-coffee-int8_00001-audio.mp4` +
+`p4b-coffee-int8_00001-audio.mp4` joined end to end with ffmpeg → `p4-coffee-int8-joined.mp4` (30.17 s); 62.0 + 62.3 min
+(pytorch attention, each in a fresh ComfyUI process).
+Lines (whisper small), theirs · ours: "Okay, I seriously need coffee." 0.6 · 0.0 — "But honestly, this little thing" 2.8 ·
+2.7 — "it's been saving my mornings" 5.1 · 4.3 — "Just add your coffee, super easy" 6.5 · 6.0 — "A little hot water, and
+that's pretty much it" 9.4 · 9.4 — "Okay, watch this" 12.1 · 10.4 — "Oh, look at that" 15.7 · 16.2 — "Mm, that's actually
+so good" 19.6 · 19.8 — "And I don't even have to leave my kitchen" 21.9 · 22.1 — "Yeah, I'm keeping this" 24.4 · 25.0 —
+"Morning officially saved" 27.5 · 27.6.
+Shots (one frame per 1.5 s): all ten in order — sleepy hand through hair, product picked up and shown, grounds added,
+water poured, button pressed, espresso macro with crema, first sip, leaning with the cup, product close-up with her hand
+taking the cup, cup and machine in hand with a nod. The join at 15 s falls on the prompt's own cut (button → pour).
+Defect seen: the machine's shape drifts between shots, most when she holds it in the last shot.
+Shown: the same phone page, section 4 (theirs behind a click: a low-cut top), 20:40.

@@ -4374,7 +4374,7 @@
       "date": "2026-12-04",
       "what": "The Burger Night UGC ad made on our own machine (MakeUGC's published prompt, Singularity v2 int8 21 GB, ChatGPT character sheet and product photo) passed his eye on the phone as acceptable; the method is written down as the recipe. His look on the big screen is still to come.",
       "verbatim": "\"Bu burger çok yani gerçekten hani kabul edilebilir seviyede. Baktım. Hani okeyliyorum bunu ben. Bu yöntemi ve bu sistemi nasıl yapıldıysanız hani bu sistemi bir kenara yazın, koyun. Hani göz olarak ben gözüm büyük ekranda da bakacağım ama telefonda okey.\"",
-      "conditions": "Accepted on the phone only; the big-screen look is his, pending. 'Okey' accepts this take — it does not make it a model example.",
+      "conditions": "Acceptable, not perfect — his words the same evening: \"kabul edilebilir seviyede diyebiliriz. Mükemmel değil\"; small faults to fix at the eye (the fries shot among them). Accepted on the phone only; the big-screen look is his, pending. 'Okey' accepts this take — it does not make it a model example.",
       "session": "Opus 5.5 session c9cf7581 — dictated by him, 2026-12-04, about 19:30.",
       "where": ".planning/quick/20261203-medya-studyo/runs/1204/RECIPE-UGC-AD-H3-SINGULARITY-V2.md · RESULTS.md (run 3)"
   }
