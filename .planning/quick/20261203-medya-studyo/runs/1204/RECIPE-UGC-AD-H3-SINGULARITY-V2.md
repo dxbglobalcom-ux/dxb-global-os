@@ -60,6 +60,12 @@ fps 10 (key in `~/.config/dxb/.env.daemon`). Then, where an original exists, eve
 - **Product and its use:** the same product shape from shot to shot; it is used the way theirs is used.
 - **Pace:** each action's seconds measured on both videos; ours markedly shorter = rushed, the shot is redone.
 Faults found go to him named with their second, before he finds them.
+The check delivers its findings as a page he opens on the phone: one frame per fault with a red box on it and the
+second written, most serious first (he liked this form, 2026-12-04: "bu şekilde bulmak, kırmızıya alma falan
+beğendim. Gerçekten önemli."). The first blind run (an Opus at high, told nothing of his faults) found the full cup and
+the water into coffee but missed the third arm in the last shots — it had opened hands at full size only at 7.75–11.75 s:
+**count arms and hands on every second, the last shots included.** Facial expression notes (a frown on a sip) are not
+faults he counts.
 One frame per second in a sheet, full-size frames where a beat happens, whisper word timings against the prompt's
 lines, ffprobe scene cuts against the prompt's shots; their published video beside ours, the beat table, the defects
 named. Shown as a page he opens on his phone (an artifact), clips re-encoded for the phone.
