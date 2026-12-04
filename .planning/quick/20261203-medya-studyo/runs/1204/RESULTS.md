@@ -122,3 +122,36 @@ through the cup (19–20, 27, 30 s); silent brewing 11.5–16 s (from levels, no
 Of the faults he named: the full cup and the water into coffee are found; the rushed use is found in part (the
 half-second fill); the third arm he saw in the last shots is NOT in its list — it checked hands at full size only at
 7.75–11.75 s. Verdict: "would a careful viewer accept it as filmed? No."
+
+## Run 5 — a 10 s product ad by @traqscales' kit (his word, 21:40), the FL2VA road (`traq/`)
+
+The kit's own worked example, a folding phone desk stand; 9:16 at 704×1248. Four stills from ChatGPT in his Chrome
+(`traq/s1…s4-*.txt` → `traq/stills/`, 941×1672): product; presenter (a fictional man, long sleeves); the cutaway's first
+frame (hand holding the phone above the stand) and last frame (phone seated, hand letting go, an edit in the same chat).
+Each looked at full size before motion. Engine: `/home/dxb/tools/h3/workflow.py` build() through `traq/run_fl2va.py` —
+fl2va fp8, the fl2v 4-step 768p turbo LoRA at 8 steps, SigmaShift 12/3, euler/simple, cfg 1, one job per process.
+
+| Take | First / last frame | Seconds | Minutes | Result |
+|---|---|---|---|---|
+| A (seed 20261204) | presenter / same | 10.125 | 14.8 | picture clean; an unscripted mumble 5.46–6.90 s ("I don't know garming from in our region") |
+| A2 (seed 77) | same | 10.125 | 14.8 | picture clean; 5.0–6.9 s filled with undecoded voice at the same place |
+| A3 (`clipA3-presenter.txt`) | same | 10.125 | 15.0 | **clean**: every word in order, breaths only between phrases |
+| B (seed 20261204) | held above / seated | 4.458 | 5.3 | lands at 1.5 s, five fingers every second; a face reflection on the black screen 1.5–1.9 s while the phone is still |
+| B2 (seed 78, "no person reflected") | same | 4.458 | 5.3 | the reflection moved to 0.7–1.5 s, longer — B kept |
+
+Cause of the mumble, measured on two seeds: the spoken line's "stand... and" — the model fills the ellipsis with voice.
+A3 removed it and lengthened the line to fill 10 s, plus "only these words, no filler sounds".
+
+Edit `traq/edit/edit-v3.sh` → `traq/out/traq-desk-stand-v3.mp4` (10.125 s): B 0.2–1.2 as the visual hook (the phone
+coming down, cut before it lands) | A3 1.0–3.8 | B 1.2–4.45 | A3 7.05–10.125; A3's sound uncut (lips in sync); captions
+placed off the product and face; "AI-generated ad" label (the kit's rule); −14 LUFS.
+
+Check (recipe §5): 4 fps frames with hands counted every second; whisper (its word times run 0.3–0.5 s early on H3's
+voice — cut points taken from loudness); Gemini 3.8 Flash at fps 10 (`traq/gemini_watch.py`, `traq/check/gemini-v3.txt`),
+every claim tried on frames: four refuted (hand "inverted", phone "hovering" = the hook, thumb "vanishing", neck "rubbery").
+Faults left, most serious first (marked frames on his phone page, section 5): (1) the hook line says the phone is flat
+on the desk, the picture never shows it; (2) a face reflection appears and vanishes on the still black screen
+4.1–4.5 s; (3) "right at eye level" — the lead's own wording, untrue for a desk stand of this height; (4) fingertips fade
+at the release 5.8–6.1 s; (5) the thumb hooked back over the edge 4.3–5.4 s; (6) teeth too uniform 9.2–9.6 s; the
+setting-down on its cue lasts 0.3 s. Next take, one change each: an opening still of the phone flat on the desk; a true
+line; the product composited for the reflection.

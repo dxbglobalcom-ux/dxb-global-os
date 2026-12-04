@@ -1,0 +1,22 @@
+[model gemini-3.8-flash]
+Here is the second-by-second quality review of the ad:
+
+### 1. Bodies
+* **00:00.0 – 00:01.0 (Certain):** Hand anatomy error. The sleeve and arm enter from the right side of the frame, but the hand has the thumb on the right pointing upward and fingers wrapping from the left, presenting an inverted/impossible hand orientation for an arm coming from that angle.
+* **00:04.2 – 00:05.2 (Likely):** The thumb resting against the right side of the phone deforms, showing unnatural joint warping as it grips the edge.
+* **00:05.5 – 00:06.5 (Certain):** When releasing the phone, the fingertips that were visible wrapping around the left edge instantly disappear/melt rather than physically letting go, and the hand pulls back with an unnaturally stiff, floating posture.
+
+### 2. Objects
+* **00:00.0 – 00:01.0 (Certain):** The phone hovers suspended in mid-air a few centimeters above the cradle lip of the stand rather than being set down or resting on it.
+
+### 3. Physical logic and order of events
+* **00:00.0 – 00:01.0 (Certain):** The hook asks *"Phone flat on the desk again?"*, but the phone is never shown flat on a desk; it starts already upright above the stand.
+* **00:03.8 – 00:05.5 (Certain):** On the voiceover cue *"Just set it on the stand"*, the action of setting the phone down is missing. The cut directly shows the phone already seated in the stand, with the hand merely resting on it before pulling away.
+
+### 4. Continuity between shots
+* **00:01.0 vs 00:03.8 (Certain):** In Shot 1 (00:00.0 – 00:01.0), the phone is elevated above the stand's bottom support shelf. When returning to the product shot at 00:03.8, the phone is already fully lowered onto the shelf without continuity of the downward placement motion.
+* *Presenter/room continuity (00:01.0–00:03.8 and 00:07.0–00:10.0):* None seen (lighting, clothing, background remain consistent).
+
+### 5. Anything else a viewer would notice as fake
+* **00:01.0 – 00:03.8 & 00:07.0 – 00:10.0 (Likely):** The presenter displays typical synthetic AI characteristics, including slightly unnatural mouth shapes around plosives/fricatives and overly smoothed skin textures.
+* **00:08.5 – 00:09.2 (Likely):** The presenter's neck/head tilt exhibits a slight rubbery wobble during the pause before saying "That's it."

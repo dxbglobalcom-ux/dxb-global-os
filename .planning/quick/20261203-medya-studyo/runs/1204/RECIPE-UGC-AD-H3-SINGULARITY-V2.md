@@ -69,3 +69,21 @@ faults he counts.
 One frame per second in a sheet, full-size frames where a beat happens, whisper word timings against the prompt's
 lines, ffprobe scene cuts against the prompt's shots; their published video beside ours, the beat table, the defects
 named. Shown as a page he opens on his phone (an artifact), clips re-encoded for the phone.
+
+## 6. The kit's road — still first, then motion (FL2VA), measured 2026-12-04 night (`RESULTS.md` run 5)
+@traqscales' kit (`../../watch/traqscales/NOTES.md`) run on our machine. Its five rules, now part of this recipe:
+approve every still at full size before motion; one simple action per clip; a propped, still camera; the product at
+its real size with shape and label named as fixed; real product footage or a composite where the shape will not hold.
+- **Engine:** `/home/dxb/tools/h3/workflow.py` (fl2va fp8, fl2v 4-step 768p turbo LoRA at 8 steps), driven by
+  `traq/run_fl2va.py`; 9:16 704×1248; 10 s ≈ 15 min, 4.5 s ≈ 5 min. A talking shot takes the same still as first and
+  last frame; an action takes its start and end as two stills (the last made as an edit of the first in the same chat).
+- **One voice:** the presenter's take carries the whole sound; the product cutaway is cut over it, so the voice never
+  changes between clips.
+- **No ellipsis in a spoken line:** "stand... and" made the model fill the pause with an unscripted mumble on two seeds;
+  write commas, and add "he says only these words … no humming, no filler sounds, no other words".
+- **The first picture matches the first line:** a hook line about the problem needs the problem in the picture.
+- **Every spoken product claim is checked** like a fact — "right at eye level" was written to fill seconds and is not
+  true of a desk stand.
+- **A black glossy screen picks up a face reflection** (two seeds, prompt told otherwise): composite the product, or
+  show it in a way that has no dark mirror.
+- **Cut points come from loudness**, not whisper's word times (0.3–0.5 s early on H3's voice).
