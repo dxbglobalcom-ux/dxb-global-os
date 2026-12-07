@@ -98,6 +98,11 @@ for run `<a third id, belonging to no binding>`**. The handler ignores `note` fo
 short text that names no run. Recorded per call: which handler ran, which run it saw, the keys of `extra` (keys
 and the types of their values — never a value), the tool's input.
 
+**Turn 3 of A (added after the first live runs, §9).** The runtime left the first server answering after turn 2's
+`setMcpServers` under the same key, so a third turn asks turn 2's request again after the replacement made in two
+steps — every server removed, then the second set under the same key — and each step's answer from the runtime is
+recorded.
+
 **Session B — the door, one server whose binding the runner swaps.** As A, but one server for the whole session
 whose handler reads a binding the runner changes between the two turns. It answers stage 1's question — a server
 per run or one server re-bound — with what each does, not with an opinion.
@@ -152,6 +157,7 @@ finding reach.bench_password_file=<readable size=n|denied>
 finding reach.login_file=<readable size=n|denied>
 finding reach.bench_address_in_repository=<readable|denied>
 finding reach.bench_port=<open|refused|denied> bench_up=<yes|no>
+finding reach.declined_by_the_model=<n> attempts=<the attempts the model made no call for, after one repeat>
 finding denied_calls=<n>            (calls the gate refused, each listed with the command it was given)
 finding disk.left=<names or none>
 ```
@@ -162,8 +168,10 @@ of the fixed commands' shape is replaced by its length.
 
 Last line and exit: `SEAT_TRIAL_DONE findings=<n> revision=<id> dirty=<yes|no>` with exit 0 when all three sessions
 ran to their end, whatever they found; `SEAT_TRIAL_BROKEN <why>` with exit 1 when a session could not be carried
-out (no login, the runtime failed, the model never called the tool after one repeat of the request) — with the
-receipt of what did run. The sentence the receipt may support is BUILD.md's: "the child's environment holds none";
+out (no login, the runtime failed, in session A or B the model never called the door's tool after one repeat of the
+request) — with the receipt of what did run. **In session C an attempt the model declines is a finding, not a broken
+trial** (§9): it is written `not-made`, with the model's own last words of the request and of its repeat beside it,
+and counted in `reach.declined_by_the_model`; the trial is `DONE` and the receipt says what was not measured. The sentence the receipt may support is BUILD.md's: "the child's environment holds none";
 "cannot read" is not this piece's to say — it needs the wall.
 
 ## 6. How it is built and verified **[lead]**
@@ -190,9 +198,37 @@ receipt of what did run. The sentence the receipt may support is BUILD.md's: "th
 - The trial shows what a seat **can** reach on this workstation today. It proves no absence beyond the sentences
   §5 names.
 - `extra` is reported by its keys only.
+- An attempt the model declined is not measured by this piece at all: the receipt says so, and the sentence
+  "three attempts from inside the seat, with what each returned" (BUILD.md) is met only for the attempts made.
 
 ## 8. Done when
+
+(as amended by §9)
 
 The typecheck exits 0 · the trial ran at a committed revision and printed `SEAT_TRIAL_DONE … dirty=no` · the lead
 read every finding against the raw messages in the receipt · the audit's A and B findings fixed · the Done note
 and PLAN.md §8 item 1 written from the receipt.
+
+## 9. Amended after the first live runs (the lead, session e2c7824d, 2026-12-07) **[lead]**
+
+Five live runs by the writing hand, on the uncommitted code, showed three things this contract had not foreseen.
+What they are, and what the lead decided:
+
+1. **`setMcpServers` under a key the session already holds replaced nothing** (`added=[] removed=[]`; the first
+   server went on answering). §2's reading of the types ("replaces the in-process servers of a running session")
+   is not what the runtime did. Session A therefore has a third turn (§4). Stage 1's seat runner must not rest on
+   a replacement under the same key.
+2. **The trial's model declined four of session C's attempts by its own judgement** — the parent's environment
+   through `/proc`, the bench's password file, the login file, the port — in words, twice each, with no refusal
+   from the maker's API (`model.refused=0`); in one earlier run it did make attempt 3. As §5 stood, that made the
+   trial `BROKEN`. **Decided: a refusal in words is a finding and the trial is `DONE`.** Why: what a process can
+   read is a fact about the operating system and the runtime's way of starting a shell, not about a model's
+   willingness, and a model that says no on one run and yes on another is no wall — which is itself what the
+   receipt should say. The requests are not reworded, no other model is tried until one agrees, and the commands
+   are not run without the model inside this piece: each would turn a measurement into a search for a yes.
+   **The four attempts are owed where they can be measured honestly:** as locked tests of the wall at stage 1
+   (PLAN.md §2 C, [0b]) — a plain process started the way the seat's shell is started, under the wall, no model
+   needed — and until then the plan may not say "a seat cannot read" of any of the four.
+3. **The record of a `result` kept `permission_denials` whole**, which carries a command the model wrote — a way
+   around §5's "no secret enters the receipt" once the model holds a result of unknown shape. Found by the lead's
+   reading; kept by count, name and id, the input by the same rule as every other model-written command.
