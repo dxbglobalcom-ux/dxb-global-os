@@ -61,9 +61,41 @@ work, never a second judge's: a reader fetches, reads and writes the content dow
   Sonnet 5.5 · high readers (`model: sonnet`, `effort: high`), about half each, to lower the cost, the same `reader.md`. Which half goes to
   whom is the lead's call; as a guide, not a rule, what the screen carries (reels, demonstrations,
   carousels) goes to Opus first and what the speech or the text carries (talks, repositories, pages) to Sonnet.
+- **Reading and thinking are two stages** (his order, 2026-12-07: *"Okuyucular medium'da okur, high'da düşünür
+  veya max'ta düşünür… Okumak ayrı, çıktı ayrı."*). The reader of the lines above only brings the content: rows
+  and a notes file per item (`$J/notes/<id>.md`). Then a **thinker** — Opus 5.5 at `xhigh`, `max` when he says
+  so — works from the notes, opens the source again wherever the reading was partial, and analyses each item
+  critically against the holding itself: is it real, can it be done here, what would the perfected system be,
+  what else of the same kind could be built. One thinker per theme, its analysis a file under the job's
+  record. The lead reads his notes itself, reads the thinkers' analyses whole, and judges.
 - A small thing — one post, a short page — you may read yourself, same row keys.
 
 ## 3. Judge them yourself, and say how we would use the good ones
+
+**What he is owed for every link is a way to build it, not a verdict** (his order, 2026-12-07: *"Böyle hüküm
+verilmez. Sana getirdiği şeyi nasıl çok güzel bir şekilde yapabiliriz… bu sistemi nasıl kurabiliriz? Önemli
+şeyleri veriyorum… 3 cümleyle getirip ondan sonra niye yapılmadı diye peşinden koşuyorum."*). He chose each
+link because he saw something in it. So the question is never "is it needed" but "what did he see, and how
+would the holding build it at its best" — the creator's version, what a master of that trade would do, our
+perfected system, its first trial. A score and a word ("Gerek yok", "Araştır") are a column in his workbook,
+never the answer. "We already have it", "ours is better" and "truly not needed" are honest ends when
+the analysis behind them is real and shown — where we have it, why ours is better, what was examined and
+tested; never as the answer of one who did not look. A risk, a platform rule or the creator's exaggeration is one line beside the design, never
+the reason a road is closed; only the constitutional boundaries close a road, and then the row says which
+part of the idea still stands and how. **The thinker's brief is how the lead's quota is spared and the depth kept** (his order, 2026-12-07). Each
+thinker's analysis opens with a **brief for the lead** — written so that a clever person who has not seen
+the source can decide from it: per item, what it really is (with its evidence), what he saw in it, the
+system as the holding would build it, what a master of the trade does better than the creator, the first
+trial and its measure, the facts and risks in one line each, and the two or three points where the thinker
+is unsure and the lead should open the source. The lead reads every brief whole, at `high` — strategy,
+architecture and product questions at `high` or `xhigh` — thinks with it rather than copying it, and opens
+the full analysis or the source at the marked points and for whatever will be built. The lead never cuts a
+reader's or a thinker's text down itself and judges from the cut.
+
+**A working thing is used; a better one is built only when it pays** (his order, 2026-12-07). When a link
+shows a repository or tool that works well and is free, the design uses it as it is. We build our own only
+when it is poor, or wants money (we do not pay; we build the better one), or ours would clearly be better —
+and that is weighed in time, quota and quality, with the weighing written down.
 
 The readers bring the content; **the judgement is yours alone** — the Fable 5.2 lead, at `high`: opening
 `Skill("dxb-effort-high")` is the first action of the turn you judge in (dxb-team3 §2). No second judge, no
