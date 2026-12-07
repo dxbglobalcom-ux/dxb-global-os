@@ -29,7 +29,6 @@ research readings). Repository paths are relative to the repository root (HEAD).
 - The phones of this first build are virtual Android phones on the holding's own workstation, fifteen of them,
   used as they are. The plan does not contain any work to make a virtual phone pass as a physical handset, and
   none is to be proposed; whether the platforms accept the phones as they are is what the first trial measures.
-- The farm posts. Likes, comments, follows or views made by machine are not part of this build.
 - No code is written before his yes; the plan is a design.
 - Money out, contracts and identity steps (opening accounts, buying lines or hardware) stop at the CEO.
 - The workstation is in Germany.

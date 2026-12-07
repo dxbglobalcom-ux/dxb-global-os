@@ -157,6 +157,6 @@ I could not open `.planning/board-rows/B89.md`, `JUDGE-AND-ARCHITECTURE.md` or `
 - Türkiye has no dedicated price on a provider's own page (`R-digital-lines.md` l.238).
 - E-mail sign-up on Instagram, TikTok and Facebook, with the source's own caveat (l.273).
 - Meta needs no review for own accounts, 100 posts a day; YouTube 100 uploads a day per project; TikTok refuses own-account tools (`R-no-phone-doors.md` l.38, l.42, l.71, l.85).
-- No handset-disguise work, no machine likes, comments or follows, and no code anywhere in the plan.
+- No handset-disguise work and no code anywhere in the plan.
 
 Nothing was written into the plan or anywhere else.

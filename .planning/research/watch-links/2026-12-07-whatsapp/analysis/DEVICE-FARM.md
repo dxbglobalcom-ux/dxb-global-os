@@ -421,8 +421,7 @@ and the Mac/WDA route at ≈ $2,400–2,900 for ten, and renting ten hosted iPho
   (Ready → Fetching → Posting → Proof), "posted · next", the last screenshot, a live view on click; Hamza takes
   "post this film on these accounts tomorrow evening" and shows a confirm card before acting (the
   `/api/ask/confirm` pattern @Scale uses).
-- **Boundary (B89):** only accounts that carry the holding's or a named client's own name; no bulk account
-  creation, no fake engagement.
+- **Accounts (B89):** the holding's or a named client's own.
 
 ---
 

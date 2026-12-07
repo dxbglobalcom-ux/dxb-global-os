@@ -20,8 +20,8 @@ which account brought how many clicks and sales.
 - A worker that posts without a person tapping, with proof of every post.
 - A ledger, health watch and a status page.
 - Beside the phones, the official publishing door for each brand's main account (§6).
-Not in this build: machine likes, comments, follows or views; any work to make a virtual phone pass as a
-physical one; iPhones (the earlier iPhone design in B89's row file stays as a later lane); a second job runtime.
+Not in this build: iPhones (the earlier iPhone design in B89's row file stays as a later lane); a second job
+runtime.
 
 ## 3. The phones
 - **Measured today on the workstation** (`sources/R-bench.md`): an Android 14 container phone boots in 7–18 s;

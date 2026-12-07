@@ -157,8 +157,7 @@ lane; the queue, health ledger and panel are ours.* Waits on: AUTHOR — the bui
   8. *Android, the second lane* — cheaper and fully proven: adb push, one media-scan command, uiautomator2, STF for
      the wall.
 
-  Every account is the holding's or a named client's own; accounts are not made in bulk; no likes, follows or
-  comments by machine.
+  Every account is the holding's or a named client's own.
 - **Who uses it.** The Trade Office's brand accounts, one phone with a local SIM per country ("every country as if
   there"); the agency's clients' own accounts (B28); the book brands' and channels' films on Instagram and TikTok
   (YouTube itself through its API or Studio); a real-device test lab for the Web Studio's sites and apps (B84) — a

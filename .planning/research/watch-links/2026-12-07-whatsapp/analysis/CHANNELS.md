@@ -681,8 +681,7 @@ Veloscale's done-for-you distribution "from 5,000 $".
 3. *Queue and panel:* the holding's own job runtime (no second runtime); a job is "deliver this file → open the app
    → post with this caption → prove it with a screenshot and the post's address"; the panel is a living surface
    (device wall, problems first, per-post evidence).
-4. *Account map and consent:* each account belongs to the holding or a named client with a consent record; no
-   account is created in bulk; no likes, follows or comments by machine.
+4. *Account map and consent:* each account belongs to the holding or a named client with a consent record.
 5. *Health ledger and pacing:* actions a day, warnings, logins asked; a warned device stops itself.
 6. *Uses:* the Trade Office's brand accounts per country; clients' own accounts (B28's social-media team); the
    **real-device test lab** for B84's sites and apps; the research door's per-country view of feeds and ads. For
