@@ -95,6 +95,18 @@ short. The lead reads every brief whole, at `high` — strategy, architecture an
 trial and its measure. It opens the notes or the source at the marked points and for whatever will be built. The
 lead never cuts a reader's text down itself and judges from the cut.
 
+**Before a link is analysed, two things are known — and the lead finds them without being told** (his order,
+2026-12-07 <!-- CEO-OK: link-review-knows-the-holdings-system-and-the-boards-rows-first-2026-12-07 -->: *"bir link
+incelenirken bizim holding sistemi nasıl kurulacak ve ikincisi o konuyla ilgili holdingin satırlarında ne var…
+Bunu benim size söylememem lazım."*). (1) How the holding's system is built: his rulings on how the holding works —
+wishes §7, the approved foundation plan's worker section, the ledger — so that no design is told to him in a shape
+his own rulings have closed (on 2026-12-07 a studio of "five directors" was told to him against one master per
+office). (2) What the board's rows already hold on the link's subject, across the whole board and not only the row
+the link lands in: what is built, what is decided, what two rows own twice, what no row owns. The fetcher brings
+both lists for the whole batch before the telling starts, not link by link while he waits; the lead reads the
+decisive passages at their place, and every item is told with them — each gap with its fix. The turn that analyses
+or tells a link runs at `high`.
+
 **A working thing is used; a better one is built only when it pays** (his order, 2026-12-07). When a link
 shows a repository or tool that works well and is free, the design uses it as it is. We build our own only
 when it is poor, or wants money (we do not pay; we build the better one), or ours would clearly be better —
