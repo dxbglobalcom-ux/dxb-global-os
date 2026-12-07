@@ -26,14 +26,18 @@
     "foundation/tests/additions/command-exits.test.ts": "c006b8cdc9dcef37bc20bf238bc8bd1bb10d2482",
     "foundation/tests/additions/command-order-and-no-git.test.ts": "40c2439ca52c07e89e6b65fdb4ee26bba956addf",
     "foundation/tests/additions/command-reads-only-commits.test.ts": "d1ac554fb06d902f54996a7a6e2a768f5baa8aa0",
+    "foundation/tests/additions/commit-graph-not-obeyed.test.ts": "ed80b5dab034f29930b7b1ca93897a0980924000",
     "foundation/tests/additions/fixtures/scenarios.ts": "ac5f05db12151c3b153ede0c92033525f880fd1f",
     "foundation/tests/additions/fixtures/the-caller.ts": "01ca9e6c6cca85482bca390cf3c92980bbf99455",
     "foundation/tests/additions/fixtures/the-office.ts": "28df1460d1719fcad8998612b94370892a15a24a",
     "foundation/tests/additions/fixtures/throwaway.ts": "14b2ed22e85be7225919f8fae66e405d21881c07",
     "foundation/tests/additions/git-failures.test.ts": "55d1d9be063d24f2fed617745988970269645bb1",
     "foundation/tests/additions/history-not-whole.test.ts": "45360991d74c66aa1437b79a9c8e89f7f8b687ec",
+    "foundation/tests/additions/index-not-read.test.ts": "d51417384bcef5b1b06f0e3a2939987d1fa7b666",
+    "foundation/tests/additions/negated-side.test.ts": "2e2c0d8962edd4c427709b4174ace0821f4757b3",
     "foundation/tests/additions/office-words.test.ts": "077682ddab71ebe9a7ac313890982c25a3e4d883",
     "foundation/tests/additions/place-of-a-path.test.ts": "0125b691372708aa826ccff065fdaafab408331f",
+    "foundation/tests/additions/reader-gone.test.ts": "cdfd622c787234f6f174ac962881acc2f8b7ca3c",
     "foundation/tests/additions/report-kinds-and-places.test.ts": "59afe1bd3d446a436abd67642cb9a4d70c95e0c6",
     "foundation/tests/additions/report-octopus-and-gitlink.test.ts": "6d649ac4f6c6d2de8e4fa9e0acabf46c65493661",
     "foundation/tests/additions/report-range.test.ts": "af17712a54b48568bb13d3cfe6a01b17a0090865",
@@ -481,6 +485,30 @@
       "count": 1
     },
     {
+      "file": "foundation/tests/additions/commit-graph-not-obeyed.test.ts",
+      "suite": [
+        "a commit-graph file that does not say what the commits say"
+      ],
+      "name": "reportOf gives the same text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/commit-graph-not-obeyed.test.ts",
+      "suite": [
+        "a commit-graph file that does not say what the commits say"
+      ],
+      "name": "the command reads the commits themselves: both commits of the range, each with its path",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/commit-graph-not-obeyed.test.ts",
+      "suite": [
+        "a commit-graph file that does not say what the commits say"
+      ],
+      "name": "the control: git itself, asked in that repository for the base's parents, names the tip",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/additions/git-failures.test.ts",
       "suite": [
         "a failure of git is not a refusal and not a report"
@@ -638,6 +666,134 @@
         "the command"
       ],
       "name": "the same range on the clone's source, whole, is reported: what refuses is the history, not the range",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a program the repository's configuration names for its index is not run"
+      ],
+      "name": "a side that names a path of the index is refused, and the program is never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a program the repository's configuration names for its index is not run"
+      ],
+      "name": "reportOf gives the same text, and the program is never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a program the repository's configuration names for its index is not run"
+      ],
+      "name": "reportOf on a side that names a path of the index throws Refused, and the program is never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a program the repository's configuration names for its index is not run"
+      ],
+      "name": "the command reports the range, and the program is never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a program the repository's configuration names for its index is not run"
+      ],
+      "name": "the control: git status on the same repository does run the program",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a split index is not touched"
+      ],
+      "name": "after reportOf, no file at the top of the git directory has another time",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a split index is not touched"
+      ],
+      "name": "after the command, no file at the top of the git directory has another time",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a split index is not touched"
+      ],
+      "name": "the control: git ls-files on the same repository does move the shared file's time",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "a split index is not touched"
+      ],
+      "name": "the fixture holds a shared index file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "an index git cannot read does not stop the report"
+      ],
+      "name": "reportOf gives the same text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "an index git cannot read does not stop the report"
+      ],
+      "name": "the command reports the range",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/index-not-read.test.ts",
+      "suite": [
+        "an index git cannot read does not stop the report"
+      ],
+      "name": "the control: git ls-files on the same repository fails on those bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/negated-side.test.ts",
+      "suite": [
+        "a side of the range written as a revision negated"
+      ],
+      "name": "reportOf, a negated from: Refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/negated-side.test.ts",
+      "suite": [
+        "a side of the range written as a revision negated"
+      ],
+      "name": "reportOf, a negated to: Refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/negated-side.test.ts",
+      "suite": [
+        "a side of the range written as a revision negated"
+      ],
+      "name": "the command, a negated from: refused with exit 1, nothing reported, nothing on stderr",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/negated-side.test.ts",
+      "suite": [
+        "a side of the range written as a revision negated"
+      ],
+      "name": "the command, a negated to: refused with exit 1, nothing reported, nothing on stderr",
       "count": 1
     },
     {
@@ -1526,6 +1682,30 @@
         "the order of the places"
       ],
       "name": "the lockfile is the folder's when the folder is its path",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/reader-gone.test.ts",
+      "suite": [
+        "a standard output whose reader has gone"
+      ],
+      "name": "a refusal that cannot be written is a failure: exit 70, the reason on stderr",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/reader-gone.test.ts",
+      "suite": [
+        "a standard output whose reader has gone"
+      ],
+      "name": "a report that cannot be written is a failure: exit 70, the reason on stderr",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/reader-gone.test.ts",
+      "suite": [
+        "a standard output whose reader has gone"
+      ],
+      "name": "the usage line that cannot be written is a failure: exit 70, the reason on stderr",
       "count": 1
     },
     {
