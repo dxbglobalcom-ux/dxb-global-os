@@ -4553,5 +4553,13 @@
     "conditions": null,
     "session": "Fable 5.2 session 6c5512de (the B85 lead) — dictated by him in the conversation, 2026-12-07 evening.",
     "where": ".claude/skills/dxb-warm-wait/SKILL.md, step 6"
+  },
+  "higgsfield-and-topview-connected-over-mcp-kept-in-hand-2026-12-05": {
+    "date": "2026-12-05",
+    "what": "Higgsfield and TopView are connected over MCP and kept in hand for the studio. This is later than his order of 2026-11-18 ('Higgsfield is not used for any job or any money') and replaces that sentence: the platforms are connected and at hand; their system is still also built inside our own studio; buying a plan on either is money out and stops at him.",
+    "verbatim": "mcp ile higgsfield e baglan ayruca topview e de baglan. elinde olsun. bu adam bana sosu verdi galiba ama senin incelemen lazm",
+    "conditions": "Connecting is free; a paid plan is his to buy.",
+    "session": "His written note in the WhatsApp group 'Claude Code' beside the link A07 (items.tsv of the 2026-12-07 watch-links job); placed in the record by the Fable 5.2 lead on 2026-12-07 evening when the board was read for the studio subject.",
+    "where": ".planning/board-rows/B43.md, the leg of 2026-11-18 (its opening sentence) and the leg of 2026-12-07 (A07)"
   }
 }
