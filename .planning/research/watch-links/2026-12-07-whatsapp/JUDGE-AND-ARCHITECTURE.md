@@ -597,3 +597,50 @@ Depth: `.planning/research/watch-links/2026-12-07-whatsapp/analysis/ENGINEERING.
   and made ready.
 - Two of B41's changes touch what he keeps: moving `dxb-team2` (kept on his word) and turning off the claude-mem
   plugin's 37 skill listings.
+
+---
+
+## 10. The evening's talk with him, 2026-12-07 — gathered on his word ("buraya kadar konuştuklarımızı toparlayıp güzelce…")
+
+He is being told the 28 items one at a time, each with an example; the next is told only after his "anladım". Told so
+far: 1 (the book line), 2 (the customer desk), 3 (the affiliate line). Item 4 (the device farm) is set aside by him.
+Next: item 5 (A27, the whole system of earning from YouTube).
+
+**Two rules he ordered written (both in his global instructions, both in the approvals ledger):** what is ethical,
+lawful or risky is his to decide — a risk is said once, in one line, then the work is built; and every revenue method
+is built in the form expected to earn — what demonstrably earns for someone is built the same or better.
+
+**Item 1 — the book line.** No books for other religions' festivals. Sales open when the holding starts; until then
+the system is built and made ready (§9).
+
+**Item 2 — the customer desk (B83 H7).** Already on the board; the link added the lesson from every edit and the
+weekly reading. Built by ourselves: what is given free is used as given (the open-source inbox and theme tools), what
+is sold is taken apart and written by us, only the missing is added. Solvias was taken apart from its public surface
+(`analysis/SOLVIAS-TEARDOWN.md`): one web app with Claude behind every writing step; it stores each edit but nothing
+shows an edit changing the next draft. Later the usable parts of our own system go out as open source and users
+become members.
+
+**Item 3 — the affiliate line.** The form is UGC from accounts the holding opens; the profile says "AI-generated
+profile", the advertisement carries no AI line. His ruling: commission on others' products pays too little — a spare
+income, set aside, talked about another day. The presenters' first work is the holding's own things: the Trade
+Office's goods, each character matched to goods that suit it, and the holding's own digital products and services
+(the 27 lines of `.planning/research/REVENUE-OPPORTUNITIES.md`, not books alone). What the research brought
+(`analysis/UGC-AFFILIATE.md`, a helper's reading unless marked): TikTok Shop is the door that pays (the buy button in
+the video; category averages 9.6–17.5 %; 86.8 % of selling videos carried the seller's own ad money; real filmed
+footage carries 89.4 % of sales, fully AI video 1 %; the money sits in a few hit videos). For a seller registered in
+Germany: one registration, then a shop per country through "Sell Across EU" (DE, FR, IT, ES, IE, PL, NL, BE; the UK
+apart); TikTok takes 9 % (7 % electronics); books only in DE and FR. Services: TikTok's list of unsupported products,
+read at its source by the lead, names "memberships, services, warranties, or subscriptions" and "services claiming to
+increase online traffic"; building a website is not among its examples — a grey area, settled by asking seller
+support when the shop opens. **The lead's recommendation, not yet his decision:** do it as the SELLER, as the Trade
+Office's sales arm — the shop in Germany, the studio joining the product's real footage with the AI presenter, ten
+character accounts first, outside creators on commission, ad money on the videos that already sell (each spend at
+his gate); services and digital products through the accounts' links. He wants a day of its own for this subject.
+
+**His idea — the spoken order** (B83's file, last section): the link opens a page where the client says what he
+wants by voice or in writing, a reference site is always asked for, and a sample comes back.
+
+**Item 4 — the device farm (B89), set aside by him for now.** What stands: `.planning/board-rows/B89.md` (his words
+of the evening) and `.planning/quick/20261207-cihaz-ciftligi/DEVIR-2026-12-07.md`. Fifteen virtual phones for
+advertising and sales; a virtual phone was measured on the workstation; no plan has his yes; no account was opened.
+
