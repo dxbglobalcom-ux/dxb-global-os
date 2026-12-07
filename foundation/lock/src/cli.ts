@@ -1,6 +1,6 @@
 // node foundation/lock/src/cli.ts <lock|verify> …
 //
-//   lock <piece> [<dir>…] [--keep]
+//   lock <piece> [<dir>…] [--anew <reason>] [--keep]
 //   verify <piece> [--rev <commit>] [--keep]
 //   verify --all [--rev <commit>] [--keep]
 //
@@ -11,7 +11,10 @@ import { lockPiece } from "./lock.ts";
 import { Refused, refusalOf, stopTheWork } from "./run.ts";
 import { EXTRACTED_INTO, verifyAll, verifyPiece } from "./verify.ts";
 
-const USAGE = "usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]";
+const USAGE = "usage: cli.ts lock <piece> [<dir>…] [--anew <reason>] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]";
+
+/** `lock`'s argument for a lock made anew on purpose (piece 13 SPEC §5.3): its value is the reason. */
+const ANEW = "--anew";
 
 /** The arguments after the call's name: the words, and what each `--` argument says. A spelling that is not known is a refusal. */
 function readArguments(args: readonly string[]): { words: string[]; flags: Set<string>; values: Map<string, string> } {
@@ -21,9 +24,12 @@ function readArguments(args: readonly string[]): { words: string[]; flags: Set<s
   for (let at = 0; at < args.length; at += 1) {
     const arg = args[at] ?? "";
     if (arg === "--keep" || arg === "--all") flags.add(arg);
-    else if (arg === "--rev" || arg === EXTRACTED_INTO) {
+    else if (arg === "--rev" || arg === EXTRACTED_INTO || arg === ANEW) {
+      // The next argument is the value, whatever it spells.
       const value = args[(at += 1)];
       if (value === undefined) throw new Refused(`${arg} names nothing — ${USAGE}`);
+      // One lock made anew, one reason: a second would leave one of them unsaid.
+      if (arg === ANEW && values.has(arg)) throw new Refused(`${arg} is given twice: a lock is made anew for one reason — ${USAGE}`);
       values.set(arg, value);
     } else if (arg.startsWith("--")) throw new Refused(`${arg} is not known — ${USAGE}`);
     else words.push(arg);
@@ -35,8 +41,13 @@ async function answer(call: string | undefined, args: readonly string[]): Promis
   const { words, flags, values } = readArguments(args);
   const [piece, ...dirs] = words;
   const keep = flags.has("--keep");
+  const anew = values.get(ANEW);
+  // Only `lock` makes a lock, so only `lock` makes one anew (piece 13 SPEC §5.3 item 5).
+  if (call === "verify" && anew !== undefined) throw new Refused(`${ANEW} is lock's alone: verify makes no lock — ${USAGE}`);
   const root = repositoryRoot();
-  if (call === "lock" && piece !== undefined && !flags.has("--all") && values.size === 0) return lockPiece(root, piece, dirs, keep);
+  // `lock` takes no value but the reason of a lock made anew.
+  const noValueButTheReason = [...values.keys()].every((name) => name === ANEW);
+  if (call === "lock" && piece !== undefined && !flags.has("--all") && noValueButTheReason) return lockPiece(root, piece, dirs, keep, anew);
   if (call === "verify" && dirs.length === 0 && flags.has("--all") !== (piece !== undefined)) {
     const rev = values.get("--rev");
     const candidate = candidateOf(root, rev);

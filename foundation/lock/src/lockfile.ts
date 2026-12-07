@@ -34,9 +34,14 @@ const sortedByKey = (record: Readonly<Record<string, string>>): Record<string, s
 /**
  * Pure. Deterministic text of a lock file: the fields in SPEC §4's order, every
  * list and every map of paths or names sorted, two-space JSON, one final newline.
+ * Last, the record of a lock made anew (piece 13 SPEC §5.2): its reasons in the
+ * order they were given — the one list whose order is its meaning — and no key
+ * at all while it holds none, so a lock never made anew has the bytes it had
+ * before the record was known.
  */
 export function serializeLock(lock: LockFile): string {
   const orderOf = (locked: LockedCase): string => JSON.stringify([locked.file, locked.suite, locked.name, locked.count]);
+  const remade = lock.remade ?? [];
   const ordered: LockFile = {
     format: lock.format,
     piece: lock.piece,
@@ -47,6 +52,7 @@ export function serializeLock(lock: LockFile): string {
     cases: lock.cases
       .map(({ file, suite, name, count }) => ({ file, suite, name, count }))
       .sort((a, b) => inOrder(orderOf(a), orderOf(b))),
+    ...(remade.length === 0 ? {} : { remade }),
   };
   return `${JSON.stringify(ordered, null, 2)}\n`;
 }
@@ -56,15 +62,35 @@ const isTextMap = (value: unknown): value is Record<string, string> => isObject(
 const isLockedCase = (value: Record<string, unknown>): boolean =>
   isText(value["file"]) && isTexts(value["suite"]) && isText(value["name"]) && Number.isInteger(value["count"]);
 
+/**
+ * Pure. True when `value` is a reason a lock made anew may record (piece 13
+ * SPEC §5.2): a text of 1 to 200 characters, counted as code points, that holds
+ * no control character — Unicode's: C0, DEL and C1 — and no line or paragraph
+ * separator, so no line break of any kind, and neither begins nor ends with
+ * white space. The one rule: where a reason is given, and where a lock file is read.
+ */
+export function isReason(value: unknown): value is string {
+  if (!isText(value)) return false;
+  const characters = [...value].length;
+  // `\s` is white space as the language trims it: the no-break space is among it.
+  return characters >= 1 && characters <= 200 && !/[\p{Cc}\p{Zl}\p{Zp}]/u.test(value) && !/^\s|\s$/u.test(value);
+}
+
+/** What a lock made anew records: reasons, one at least. A lock never made anew has no record, never an empty one. */
+const isListOfReasons = (value: unknown): value is string[] => Array.isArray(value) && value.length > 0 && value.every(isReason);
+
 /** The lock a text spells, or undefined when the text is not a lock file whole. */
 export function parseLock(text: string): LockFile | undefined {
   const read = readJson(text);
   if (!isObject(read) || read["format"] !== 1 || !isText(read["piece"]) || !isTexts(read["dirs"]) || !isText(read["config"])) {
     return undefined;
   }
-  const { protected: protectedPaths, scripts, cases } = read;
+  const { protected: protectedPaths, scripts, cases, remade } = read;
   if (!isTextMap(protectedPaths) || !isTextMap(scripts) || !isListOf(cases, isLockedCase)) return undefined;
-  return { format: 1, piece: read["piece"], dirs: read["dirs"], config: read["config"], protected: protectedPaths, scripts, cases: cases as LockedCase[] };
+  // A record that is not reasons makes the whole text no lock file (piece 13 SPEC §5.2): it is never dropped to read the rest.
+  if (remade !== undefined && !isListOfReasons(remade)) return undefined;
+  const record = remade === undefined ? {} : { remade };
+  return { format: 1, piece: read["piece"], dirs: read["dirs"], config: read["config"], protected: protectedPaths, scripts, cases: cases as LockedCase[], ...record };
 }
 
 /** One row of the inventory (SPEC §4): a piece, and whether it must have a lock. */

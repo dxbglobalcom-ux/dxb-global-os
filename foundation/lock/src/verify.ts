@@ -30,8 +30,15 @@ export const EXTRACTED_INTO = "--extracted-judge-in";
 
 const sayOffence = ({ kind, detail }: Offence): void => console.log(`OFFENCE ${kind} ${oneLine(detail)}`);
 
-/** Says every offence, then the last line of SPEC §5's table; answers the exit code beside it. */
+/**
+ * Says every offence, then the last line of SPEC §5's table; answers the exit
+ * code beside it. Before them, for a lock made anew, the note of piece 13 SPEC
+ * §5.4 item 2 — said with a verdict alone, so a refusal never carries it.
+ */
 function sayVerdict({ lock, lockCommit, candidate }: Judged, offences: readonly Offence[]): number {
+  // A note, never an offence: whoever reads the verdict sees that the lock was made anew on purpose, and why — the reason as the record holds it, never folded.
+  const reasons = lock.remade ?? [];
+  if (reasons.length > 0) console.log(`NOTE lock-remade ${reasons.length} ${reasons[reasons.length - 1]}`);
   offences.forEach(sayOffence);
   const judged = `piece=${lock.piece} lock=${lockCommit} candidate=${candidate.tree}`;
   if (offences.length > 0) console.log(`LOCK_RED ${judged} offences=${offences.length}`);
