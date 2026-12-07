@@ -1,0 +1,33 @@
+== HEAD bd689384bfcc52bf09b6ba9cef0dde5ac23aaf74
+verify piece-11 exit=0
+JUDGE extracted lock=4191ee246494f9cf0fd507d54b12c152b12f392d
+LOCK_GREEN piece=piece-11 lock=4191ee246494f9cf0fd507d54b12c152b12f392d candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=220
+verify --all exit=1
+LOCK_GREEN piece=piece-1 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=116
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a lock commit that removes a locked test — the test gone and the lock made again, in one commit → no lock-commit-impure, LOCK_GREEN  2285ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a later commit that adds another piece's lock alone → LOCK_GREEN by the first piece's own lock commit  2274ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > an unstaged edit of a locked test is not in the candidate → no offence from it, LOCK_GREEN  1215ms
+   ✓ verify — the candidate as it was locked > the untouched candidate → LOCK_GREEN, exit 0, naming the lock commit and the tree id of the index  2986ms
+   ✓ verify — the candidate as it was locked > a staged .gitattributes that marks a locked test export-ignore and the product export-subst → still LOCK_GREEN  1229ms
+   ✓ verify — the candidate as it was locked > the same two attributes committed, verified with --rev — where an archive of the commit would expand the placeholder → still LOCK_GREEN  1234ms
+   ✓ verify — the search for the runner's names: a note, never an offence > a product line that spells the runner's name → NOTE runner-name <path>:<line>, and the verdict stays LOCK_GREEN  1292ms
+   ✓ verify — a work directory an earlier run left standing (SPEC §10 item 9) > is said once — NOTE stale-work-directory <path> — and still stands afterwards, with what was in it; the verdict stays LOCK_GREEN  1285ms
+   ✓ verify — the install is the whole workspace (SPEC §10 item 1) > a locked test that needs the dependency of a package outside the foundation's scope → LOCK_GREEN  4034ms
+   ✓ verify — a staged change that makes the candidate's own tool say LOCK_GREEN for everything > staged, the working tree's tool as it was locked, started through the fixture's own entry → still LOCK_RED, protected-changed  1895ms
+   ✓ verify — which tool judges > an unstaged edit that breaks the reporter → the run is judged by the lock commit's reporter, not by the edited one: LOCK_GREEN  1217ms
+   ✓ verify --all — every piece the inventory says is locked > one piece, present and green → LOCKS_GREEN pieces=1, exit 0  2961ms
+   ✓ verify --all — every piece the inventory says is locked > two pieces present and green, and one the inventory says is not locked → LOCKS_GREEN, each verified in the inventory's order  3461ms
+   ✓ verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, LOCKS_RED, exit 1  1270ms
+LOCK_GREEN piece=piece-2 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=163
+LOCK_GREEN piece=piece-3 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=131
+LOCK_GREEN piece=piece-4 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=219
+LOCK_GREEN piece=piece-5 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=55
+LOCK_GREEN piece=piece-6 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=462
+LOCK_GREEN piece=piece-7 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=175
+LOCK_GREEN piece=piece-8 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=30
+LOCK_GREEN piece=piece-9 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=77
+LOCK_GREEN piece=piece-10 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=28
+LOCK_GREEN piece=piece-11 lock=4191ee246494f9cf0fd507d54b12c152b12f392d candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=220
+LOCKS_RED pieces=11 red=0 owed=1
+
+[exited with code 0]

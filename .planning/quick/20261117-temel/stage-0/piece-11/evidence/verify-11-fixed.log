@@ -1,0 +1,38 @@
+JUDGE extracted lock=4191ee246494f9cf0fd507d54b12c152b12f392d
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 52m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 531ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-lcnNDj/candidate/foundation/tests
+
+ ✓ additions/git-failures.test.ts (13 tests) 694ms
+ ✓ additions/report-kinds-and-places.test.ts (7 tests) 258ms
+ ✓ additions/report-range.test.ts (17 tests) 381ms
+ ✓ additions/command-reads-only-commits.test.ts (7 tests) 609ms
+ ✓ additions/report-text.test.ts (6 tests) 214ms
+ ✓ additions/place-of-a-path.test.ts (74 tests) 6ms
+ ✓ additions/command-order-and-no-git.test.ts (11 tests) 596ms
+ ✓ additions/command-exits.test.ts (18 tests) 1150ms
+ ✓ additions/caller-environment.test.ts (17 tests) 1172ms
+ ✓ additions/history-not-whole.test.ts (7 tests) 519ms
+ ✓ additions/report-octopus-and-gitlink.test.ts (2 tests) 138ms
+ ✓ additions/the-throwaway-repository.test.ts (4 tests) 99ms
+ ✓ additions/office-words.test.ts (37 tests) 6ms
+
+ Test Files  13 passed (13)
+      Tests  220 passed (220)
+   Start at  13:38:34
+   Duration  7.30s (transform 82ms, setup 0ms, collect 184ms, tests 5.84s, environment 1ms, prepare 391ms)
+
+LOCK_GREEN piece=piece-11 lock=4191ee246494f9cf0fd507d54b12c152b12f392d candidate=e18158713a5afb8e6f3104ba046a4840560cc073 cases=220
