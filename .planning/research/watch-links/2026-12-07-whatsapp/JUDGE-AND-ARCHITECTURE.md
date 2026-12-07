@@ -703,7 +703,10 @@ reading") — **his yes the same night** (ledger `three-links-additions-and-the-
 foundation's lead writes them into the plan as one adaptation. Told to him and found clear: one master per office, the same at every sitting; a
 job of days or weeks lives on its desk; every client's own place and card; the one memory and its levels (B87's
 file, with the lead's proposal for the card's form). The board lists for the remaining items' subjects were fetched
-again by a gatherer and live in that session's conversation. Still open with him, said once: thinning the revenue row's board line. Next, on his word: item 14 (A11).
+again by a gatherer and live in that session's conversation. Item 28's three functions without a row were written as legs on his word, after the check was repeated in the
+rows' text (B05, B64 with B67 as its proof, B88; ledger `three-functions-without-a-row-written-as-legs-2026-12-07`).
+Still open with him, said once: thinning the revenue row's board line. His plan for 2026-12-08: two sessions — the
+foundation's bench and this job, finished that day; hand-over `DEVIR-2026-12-07-d.md`. Next, on his word: item 14 (A11).
 
 **Item 4 — the device farm (B89), set aside by him for now.** What stands: `.planning/board-rows/B89.md` (his words
 of the evening) and `.planning/quick/20261207-cihaz-ciftligi/DEVIR-2026-12-07.md`. Fifteen virtual phones for
