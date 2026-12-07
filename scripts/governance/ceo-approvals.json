@@ -4457,5 +4457,13 @@
     "conditions": "Four messages dictated from his phone, about 13:35 to 13:45, joined with '…'. The lead restated its reading to him twice and he confirmed ('Aynen öyle yani'). How each closed row is tied to a part of the new system, and which rows describe something that still stands today (a machine set-up, a decision of his), is the lead's reading of each row — not his words. Nothing is accepted by this (LAW B); no row is moved, reopened or deleted by this entry.",
     "session": "Fable 5.2 session 18af3688 (the B85 lead) — dictated by him from his phone, 2026-12-07.",
     "where": ".planning/quick/20261130-kesim/stage-5/TREE.md (panel B)"
+  },
+  "he-is-spoken-to-as-the-ceo-never-as-an-engineer-2026-12-07": {
+    "date": "2026-12-07",
+    "what": "A rule for every session, on his explicit word: he is spoken to as the CEO, never as an engineer. News goes straight in plain language with no technical version first — what we tried, what came out, what it means for him — short, with one picture from the holding's own life. Written into his global instructions for all projects (~/.claude/CLAUDE.md, 'Talking to the CEO').",
+    "verbatim": "Bana teknik de konuşmayın ya. Teknik konuşmayın benimle. … Vereceğiniz şeyler CEO'ya veriyorsunuz. CEO'ya konuşuyorsunuz. Teknik adama değil, küfür ettirmeyin bana. Nezaketimi korumaya çalışıyorum sizinle lütfen. … İşte bak böyle konuşacaktın. Böyle konuşun. Bunu kural haline getir, tamam mı? Bak bu şekilde konuşun benimle. Ne denedik? Uzatmayın da böyle bir uzun, önce teknik sonra bunun örneklerle benim anlayacağım. Hayır, direkt bu şekilde. … Bak ne güzel anladım şimdi. … Bunun bu şekilde kural haline gelmesi lazım. Böyle konuşsun bütün session'lar benimle.",
+    "conditions": "Two messages dictated from his phone, about 15:25 and 15:30, joined with '…'. 'Make it a rule' is his own explicit word, as the core's §2 requires before anything becomes a rule. The three-part shape and the list of engineer's words to avoid are the lead's wording of what he praised, not his words; the example quoted in the rule is the answer he said he understood.",
+    "session": "Fable 5.2 session 18af3688 (the B85 lead, after its hand-over) — dictated by him from his phone, 2026-12-07.",
+    "where": "~/.claude/CLAUDE.md ('Talking to the CEO')"
   }
 }
