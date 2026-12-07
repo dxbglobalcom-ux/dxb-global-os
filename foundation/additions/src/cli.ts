@@ -22,6 +22,16 @@ function optionsOf(words: string[]): Map<string, string> | undefined {
   return given.has("--folder") && given.has("--subject") && given.has("--range") ? given : undefined;
 }
 
+/** A failure that is no refusal: its reason to stderr, exit 70. */
+function failed(thrown: unknown): void {
+  process.stderr.write(`${thrown instanceof Error ? thrown.message : String(thrown)}\n`);
+  process.exitCode = 70;
+}
+
+// A text that cannot be written — stdout's reader gone — is such a failure: left unanswered, Node ends
+// with its own exit for an error nobody caught, 1, which is the refusal's.
+process.stdout.on("error", failed);
+
 const given = optionsOf(process.argv.slice(2));
 if (given === undefined) {
   process.stdout.write(`${USAGE}\n`);
@@ -35,9 +45,6 @@ if (given === undefined) {
     if (thrown instanceof Refused) {
       process.stdout.write(`ADDITIONS_REFUSED ${thrown.message}\n`);
       process.exitCode = 1;
-    } else {
-      process.stderr.write(`${thrown instanceof Error ? thrown.message : String(thrown)}\n`);
-      process.exitCode = 70;
-    }
+    } else failed(thrown);
   }
 }

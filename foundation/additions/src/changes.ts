@@ -13,17 +13,28 @@ export type ReadCommit = { id: string; changes: { path: string; kind: Kind }[] }
 /** A range as git resolved it: the full ids of its two ends, and its commits oldest first. */
 export type ReadRange = { from: string; to: string; commits: ReadCommit[] };
 
-/** Before every command: no pager, no replaced objects, no index refresh, paths as their own bytes. */
-const BLIND = ["--no-pager", "--no-replace-objects", "--no-optional-locks", "-c", "core.quotePath=false"];
+/**
+ * Before every command: no pager, no replaced objects, no index refresh, paths as their own bytes. The two
+ * words after them stand above the repository's own configuration: no program it names for its index is
+ * run (git runs one even over an index that is not there), and a commit's parents and tree are read from
+ * the commit itself, never from a commit-graph file, which git does not check against the commits.
+ */
+const BLIND = [
+  "--no-pager", "--no-replace-objects", "--no-optional-locks", "-c", "core.quotePath=false",
+  "-c", "core.fsmonitor=false", "-c", "core.commitGraph=false",
+];
 
 /**
  * git's whole environment, made from nothing for each call: of the caller's only PATH, so no GIT_DIR,
  * GIT_GRAFT_FILE, GIT_SHALLOW_FILE, GIT_TRACE* or GIT_CONFIG_* of the caller's reaches git. LC_ALL=C keeps
- * the one message of git that is read (`refuseUnlessWhole`) untranslated.
+ * the one message of git that is read (`refuseUnlessWhole`) untranslated. The index is named as no file:
+ * git then reads none — `diff-tree` reads the repository's before any tree — so only commits are read
+ * (SPEC §4), and a split index's shared file keeps its time.
  */
 const environmentOfGit = (): Record<string, string> => ({
   ...(process.env.PATH === undefined ? {} : { PATH: process.env.PATH }),
   LC_ALL: "C",
+  GIT_INDEX_FILE: "",
   GIT_CONFIG_GLOBAL: "/dev/null",
   GIT_CONFIG_NOSYSTEM: "1",
   GIT_NO_REPLACE_OBJECTS: "1",
@@ -52,14 +63,15 @@ export function readRange(repository: string, range: string): ReadRange {
   return { from, to, commits };
 }
 
-/** The two sides of a range of exactly one `..`, neither empty nor read as an option — or a refusal. */
+/** The two sides of a range of exactly one `..`, neither empty, nor read as an option, nor negated — or a refusal. */
 function sidesOf(range: string): [string, string] {
   const at = range.indexOf("..");
   if (at === -1 || at !== range.lastIndexOf("..")) throw new Refused(`the range is not <from>..<to>: ${JSON.stringify(range)}`);
   const sides: [string, string] = [range.slice(0, at), range.slice(at + 2)];
   for (const side of sides) {
     if (side === "") throw new Refused(`the range has a side missing: ${JSON.stringify(range)}`);
-    if (side.startsWith("-") || side.includes("\0")) throw new Refused(`a side of the range is not a revision: ${JSON.stringify(side)}`);
+    // A side written `^<revision>` is answered by `rev-parse --verify` with exit 0 and `^<id>`: no commit's name.
+    if (side.startsWith("-") || side.startsWith("^") || side.includes("\0")) throw new Refused(`a side of the range is not a revision: ${JSON.stringify(side)}`);
   }
   return sides;
 }

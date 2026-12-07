@@ -152,6 +152,11 @@ repository by default.
   changes that ends in the middle of a record.
 - **A path that is not valid UTF-8 stops the report** — exit 70, the commit named — because two different names
   could no longer be told apart in a text. (This replaces §8's "listed with a replacement character".)
+- **After the owner's read (§10) — binding, held by cases:** a commit's parents and tree are read from the commit
+  itself, never from a commit-graph file (git does not check that file against the commits); no program the
+  repository names for its index is run; the index is not read at all — git is given no index file; a side of the
+  range that begins with `^` is refused; a text that cannot be written because stdout's reader is gone is a
+  failure (exit 70), never the refusal's exit.
 - The options may come in any order and give the same text.
 - A side of the range that reads like an option is refused **before any git call is made**.
 
@@ -212,6 +217,12 @@ One blind audit pass follows (the construction door); its fixes are tested.
 - A boxed third-party product an office runs (PLAN.md §2 M, [0b · B84]) is named by the report only as far as its
   files lie in the repository.
 - A merge shows a side line's path twice (§4).
+- **`PATH` is trusted.** A stand-in for git that fails, prints garbage or never stops gives exit 70; one that
+  answers in git's own shapes and lies cannot be told apart.
+- **Measured on git 2.53 only.** The code leans on `rev-parse --path-format=absolute`, `GIT_NO_LAZY_FETCH` and an
+  empty `GIT_INDEX_FILE` reading as "no index"; the cases go red on a git that treats the last otherwise. A minimum
+  git is not named and not checked — for piece 13's bench command to weigh.
+- A ref that points at a missing commit object would be answered "names no commit" (exit 1) — read, not run.
 - A path that is not valid UTF-8 stops the report (§5, after the audit): such a history gets no report until the
   name is dealt with by hand.
 - **What the lead checks on every run** (the audit's point; the tool cannot): that the folder is the office's own
@@ -254,3 +265,10 @@ is no repository" is told by git's one untranslated message under `LC_ALL=C`, "t
 changes cut in mid-record — the code hand showed it with a stand-in git that damaged the list three ways (exit 70,
 nothing on stdout, each time) and the lead read the check in the code. **Not measured:** a repository git rejects
 for its owner would come out as a failure, not a refusal.
+
+**The owner's read (2026-12-07, after his word that the measure is the quality of what comes out):** the lead had
+given this piece's tests, code and corrections to Opus hands, judging it light; a Fable 5.2 hand at high then read
+the package line by line and reproduced five more defects by hand — the commit-graph, the index's program, the
+index itself, the negated side, the reader gone — each closed tests-first (twenty-two cases, lock 11 made a third
+time; §5). What it tried and what held is in its report, kept as `evidence/owners-read.md`. The audit and the
+read together: one pass each, no second round.
