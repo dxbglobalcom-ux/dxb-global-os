@@ -589,7 +589,7 @@ Depth: `.planning/research/watch-links/2026-12-07-whatsapp/analysis/ENGINEERING.
 ## 9. Open with him
 
 - Not heard: his 13-second voice note of 2026-12-06 17:48 (with A25).
-- ANSWERED by him 2026-12-07 evening (this conversation): books for other religions' festivals are not made —
+- ANSWERED by him 2026-12-07 evening (this conversation) <!-- CEO-OK: book-line-no-other-faiths-festivals-sales-open-with-the-holding-2026-12-07 -->: books for other religions' festivals are not made —
   *"Yok, başka dinlere biz karışmıyoruz."* The radar keeps them out for good. Quranic verses on goods: still open.
 - ANSWERED by him 2026-12-07 evening: the book line does not go on sale ahead of the holding — *"Şu an şirket tam
   kurulmadı. Holding tam başlayınca satışa başlayacağız. Sistemin kurulmasını, her şeyin hazır olmasını

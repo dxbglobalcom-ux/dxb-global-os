@@ -64,3 +64,7 @@ and keep their own editions selling. A children's channel that sells its own boo
 ## What is needed to start (nothing bought)
 The publishing account (the company's people), the first series' bible, the compiler and the first two
 generators (word-search/mystery grids; mazes and tracing) — a dxb-team3 job under B83 H3.
+
+## His two rulings, 2026-12-07 evening <!-- CEO-OK: book-line-no-other-faiths-festivals-sales-open-with-the-holding-2026-12-07 -->
+
+No books are made for other religions' festivals (*"Yok, başka dinlere biz karışmıyoruz"*) — the radar leaves those shelves out <!-- CEO-OK: book-line-no-other-faiths-festivals-sales-open-with-the-holding-2026-12-07 -->. The line does not go on sale ahead of the holding: the system is built and made ready, and sales start when the holding fully starts; the 2026-12-28 Ramadan date is a fact of the calendar, not a deadline that is chased.
