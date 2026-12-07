@@ -31,7 +31,7 @@ Versions are pinned in the catalogue of `pnpm-workspace.yaml`; all ten foundatio
 |---|---|---|
 | One database per instance, the application in the schema `os` | PLAN §1, decision 1 | — (it stands on the bench) |
 | The company's platform stack, on his workstation | the same self-hosted platform as the bench, its version pinned, its secrets made new (PLAN §6, stage 5) | every point measured on a disposable twin first (PLAN §8, item 17) |
-| The session runtimes of the two model companies, Anthropic and OpenAI | a seat on a subscription runs through its maker's session runtime (PLAN §2 G; wishes §10) | the tool door served in the runner's process and per-turn usage: piece 12 (PLAN §8, item 1); the second maker's runtime: item 19 |
+| The session runtimes of the model companies in use — Anthropic and OpenAI today | a seat on a subscription runs through its maker's session runtime (PLAN §2 G; wishes §10) | the tool door served in the runner's process and per-turn usage: piece 12 (PLAN §8, item 1); the second maker's runtime: item 19 |
 | One key-holding proxy, on the loopback only | whatever needs a provider key passes it; it alone holds the keys; prepaid balance, automatic top-up off (PLAN §2 G) | **the tool is not chosen yet.** It is chosen, pinned and named here when the model door is built; the unit of its recorded spend is measured then (PLAN §8, item 4) |
 | The work queue | parts, the outbox and the clock — nothing beyond them (PLAN §9, risk 7) | — |
 | The broadcast | a private `os:` topic through the broadcast's own door (PLAN §0) | the "look" window and what can be lost (PLAN §8, item 12) |
@@ -40,10 +40,12 @@ Versions are pinned in the catalogue of `pnpm-workspace.yaml`; all ten foundatio
 | Hermes — the holding's hands and eyes | B09–B11; his decision of 2026-10-14 <!-- CEO-OK: b64-decision15-hermes-holding-hands-and-eyes-2026-10-14 --> | a pinned release at install; where a browser seat's credentials live is designed with it (PLAN §2 H) |
 | The backup | B72's: database, artifact store, configuration and the list of secrets together (PLAN §6, stage 5) | — |
 
-**One conflict, his to settle at the model door's stage** (PLAN §10 n): on 2026-10-13 he approved a small sorting
-model reached through a third gateway <!-- CEO-OK: b64-decision7-jev-first-sonnet-on-doubt-2026-10-13 -->; his
-wishes say the holding works with two model companies. Until he says, the two-company rule is what is built, and
-no third gateway is installed.
+**The model companies are not a closed list** (his word of 2026-12-07 <!-- CEO-OK: model-companies-not-limited-to-two-others-may-be-added-2026-12-07 -->): Anthropic and
+OpenAI today; another company's model may be added as a brain or as a helper worker — Google's Gemini is named as
+one that may come. The small sorting model reached through a third gateway, which he approved on 2026-10-13
+<!-- CEO-OK: b64-decision7-jev-first-sonnet-on-doubt-2026-10-13 -->, stands and is installed with the model door.
+Every added company or gateway enters through the model register and the one key-holding proxy, is measured for
+the seat it is meant for, and is named in this file with its version before it is installed.
 
 ## 3. Not used
 

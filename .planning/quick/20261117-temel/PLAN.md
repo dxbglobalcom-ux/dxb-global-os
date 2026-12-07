@@ -251,13 +251,15 @@ master's choice of brain and effort per part with its reason; the per-employee f
 own `run_attempts` row with its model, outcome, tokens and cost, so a failed primary's spend and the reason for the
 switch are never lost; a model with no price is "cost unknown", never 0 (wishes §10). `is_error` is a failure. The
 backup pair is written by role, never a weaker model; both down, a checker's fall-back and Hermes waiting are three
-distinct outcomes. The holding works with two model companies, Anthropic and OpenAI (wishes §10): a seat on a
+distinct outcomes. The holding works with Anthropic's and OpenAI's models today and is not bound to two — other model companies may be
+added, as a brain or as a helper worker, each through the model register (wishes §10; his word of 2026-12-07
+<!-- CEO-OK: model-companies-not-limited-to-two-others-may-be-added-2026-12-07 -->): a seat on a
 subscription runs through the session runtime, and whatever needs a provider key runs through one proxy that alone
 holds the keys and listens on the loopback only — installed new with the door; the stack file names the tool once
 that file is rewritten to what stands (`zero/RECORDS.md`). A provider key spends from a prepaid balance with
 automatic top-up off: a seat that loops on a key route stops at the balance, and a top-up is money out at his
-click (N.6). The door's contract holds on both makers' runtimes — a run bound in code, isolation, usage, handover —
-because a failed model's work moves to the other maker's (§8). A ruler in the battery fails when a model is called anywhere else.
+click (N.6). The door's contract holds on every maker's runtime in use — a run bound in code, isolation, usage, handover —
+because a failed model's work moves to another maker's (§8). A ruler in the battery fails when a model is called anywhere else.
 
 **[0b · B08] One model register.** The router chooses only from it — his policy reference data (§2 A): each model's
 status (testing, active, banned, retired) and its tier floor. Routing rules, the per-employee choice and every
@@ -1107,7 +1109,7 @@ the model and the level are not lowered to fit a week.
 14. That every paid route in use can state an enforceable maximum per call.
 15. Which process can carry B43's remote submit and poll without the agents' host holding a spend-capable token.
 16. What the halal screen catches, what it wrongly refuses and how often it raises a doubt (§2 H).
-19. The model door's contract on the second maker's runtime — a run bound in code, isolation, usage, handover.
+19. The model door's contract on each further maker's runtime, the second first — a run bound in code, isolation, usage, handover.
 20. How a reader is bound to its source at a trading office's number of accounts (N.5).
 17. Every point of the company's platform that stage 5 names, on a disposable copy of that stack.
 18. What a trading office asks of the foundation at volume — rows, accounts, readers (§2 M; from B88's plan).
@@ -1168,7 +1170,7 @@ later order contradicts the earlier yes, the earlier text is gone (LAW A).
 **What this rewrite adds or changes beyond the wording — the lead's, for his one yes:**
 
 His yes to this rewrite, a to m and k, was given on 2026-12-07 <!-- CEO-OK: b85-plan-from-zero-his-yes-and-board-law-3-reworded-2026-12-07 -->. Item n he asked about
-and did not decide: it stays his to settle at the model door's stage.
+and settled the same day: see n.
 
 - a. **Stage 5 is the first install and the key turn.** Nothing is moved; there is no archive and no earlier system
   to fall back to — the way back from a bad change is the backup's restore, reconciled with the outside before
@@ -1199,9 +1201,11 @@ and did not decide: it stays his to settle at the model door's stage.
 - m. **The company's platform is closed to every login by default** — the lock functions, the notify function and
   temporary objects are given by name to the roles that need them, as stage 0 proved on the bench; this makes the
   first install three steps (§6).
-- n. **One conflict is his to settle, at the model door's stage:** a third gateway for one small sorting model
-  (his decision of 2026-10-13, B64) beside "two model companies" (wishes §10). Until he says, the two-company rule
-  is what is built.
+- n. **Settled by him on 2026-12-07** <!-- CEO-OK: model-companies-not-limited-to-two-others-may-be-added-2026-12-07 -->: "two model companies" was an earlier word of
+  his and is gone — other model companies may be added, as a brain or as a helper worker (Google's Gemini named as
+  one that may come). So the gateway for the small sorting model (his decision of 2026-10-13, B64) stands and is
+  installed with the model door; every added company or gateway enters through the model register and the one
+  key-holding proxy (§2 G).
 - k. **The board's law 3 names a spec that no longer exists.** Proposed wording, his to decide: "New design goes
   into the plan and the contract text that own the part, as a registered adaptation — never into a second plan."
 
