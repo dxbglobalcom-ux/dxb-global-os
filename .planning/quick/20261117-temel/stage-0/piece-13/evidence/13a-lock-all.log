@@ -1,0 +1,532 @@
+== HEAD 7678e4c774222da2276f0eb47c11f0b6c58a76f3
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 577ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-CHGIHn/candidate/foundation/tests
+
+ ↓ bench/instance.test.ts (17 tests | 17 skipped)
+ ↓ bench/pure-decisions.test.ts (21 tests | 21 skipped)
+ ↓ bench/guard-connection.test.ts (20 tests | 20 skipped)
+ ↓ bench/removal-authority.test.ts (17 tests | 17 skipped)
+ ↓ bench/host-lock.test.ts (12 tests | 12 skipped)
+ ↓ bench/instance-unfinished.test.ts (6 tests | 6 skipped)
+ ↓ bench/status-of.test.ts (9 tests | 9 skipped)
+ ↓ bench/state-directory.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-decision.test.ts (8 tests | 8 skipped)
+
+ Test Files  9 skipped (9)
+      Tests  116 skipped (116)
+   Start at  17:05:19
+   Duration  1.23s (transform 96ms, setup 0ms, collect 301ms, tests 0ms, environment 1ms, prepare 294ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-1 cases=116 protected=35
+== lock piece-1 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 574ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-jKKJfz/candidate/foundation/tests
+
+ ↓ lock/lock-anew.test.ts (19 tests | 19 skipped)
+ ↓ lock/verify-structure.test.ts (19 tests | 19 skipped)
+ ↓ lock/verify-anew.test.ts (16 tests | 16 skipped)
+ ↓ lock/verify-run.test.ts (14 tests | 14 skipped)
+ ↓ lock/pure-texts.test.ts (25 tests | 25 skipped)
+ ↓ lock/judge-structure.test.ts (28 tests | 28 skipped)
+ ↓ lock/lock-command.test.ts (27 tests | 27 skipped)
+ ↓ lock/judge-run.test.ts (20 tests | 20 skipped)
+ ↓ lock/verify-copy.test.ts (6 tests | 6 skipped)
+ ↓ lock/lock-anew-refusals.test.ts (25 tests | 25 skipped)
+ ↓ lock/lock-closure.test.ts (10 tests | 10 skipped)
+ ↓ lock/verify-anew-reading.test.ts (27 tests | 27 skipped)
+ ↓ lock/verify-judge.test.ts (6 tests | 6 skipped)
+ ↓ lock/lock-baseline.test.ts (8 tests | 8 skipped)
+ ↓ lock/verify-all.test.ts (5 tests | 5 skipped)
+
+ Test Files  15 skipped (15)
+      Tests  255 skipped (255)
+   Start at  17:05:22
+   Duration  1.92s (transform 124ms, setup 0ms, collect 242ms, tests 0ms, environment 1ms, prepare 477ms)
+
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./a.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/b.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./types.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./side-effect.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./c.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./d.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./many.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/refusal-of.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/ordered-steps.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./later.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./x.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./y.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./z.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/late.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second.js
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/third.mjs
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/fourth
+NOTE unresolved-import foundation/tests/lock/fixtures/fixture-files.ts ../shared/doubled.ts
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew with no value → refused: it names nothing (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text of no character> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text of 201 characters> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a line break> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a carriage return> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a tab — a control character that is white space too> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding an escape — a control character of C0> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a delete — the control character after printable ASCII> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a next-line — a control character of C1, and a line break> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a line separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a paragraph separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text beginning with a space> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text ending with a space> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text ending with a no-break space — white space that is no control character> → refused: it is no reason (SPEC §5.2) (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew given twice → refused: twice (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > a lock made anew and not yet committed, then --anew given a text that is no reason → refused; the lock made anew stands as it was written (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > no lock of the piece anywhere, its directory given → refused: no lock; no lock file is written (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > a first lock written and standing uncommitted in the working tree, its directory given → refused: no lock; the standing file as it stood (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > HEAD's lock file holding an empty record is no lock: --anew, its directory given → refused: no lock; the file as it stood (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > the same HEAD, lock <piece> without --anew and without a directory → refused as a first lock is: it names its directories (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a locked test that declares a retry, staged → refused: retry (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > the index holding a lock file of the piece that is not HEAD's — a record staged by hand → refused: HEAD; the staged file as it stood (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a running tool that differs from foundation/lock/ in the index → refused: differs (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > --anew beside verify (SPEC §5.3 item 5) > verify <piece> --anew <reason> → LOCK_REFUSED, exit 2, its reason naming --anew; nothing installed, the lock file as it stood (count 1)
+CASE added foundation/tests/lock/lock-anew-refusals.test.ts > --anew beside verify (SPEC §5.3 item 5) > verify --all --anew <reason> → LOCK_REFUSED, exit 2, its reason naming --anew; nothing installed, the lock file as it stood (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew ends with: piece=piece-a cases=12 protected=<n> (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > says REMADE 1 <reason>, once, as the line before LOCK_WRITTEN — and no difference, for there is none (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > writes HEAD's bytes with the record added as the last key, after cases — format 1, nothing else changed (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > stages nothing and commits nothing: the lock file stands changed in the working tree alone (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > records the test with the blob id the index gives it, and the reason as the record (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > says the difference against HEAD's lock first — PROTECTED changed <the test> — then REMADE 1 <reason>, then LOCK_WRITTEN (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding no record → the same bytes both times, the reason once; REMADE 1 both times (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > a lock made anew and not committed, then lock <piece> without --anew → HEAD's bytes again: the record carried is HEAD's (SPEC §5.3 item 1) (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding one reason, another given twice → both times HEAD's reason, then the other; REMADE 2 both times (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > a locked test changed and staged, lock <piece> → the change taken, the record carried as HEAD holds it, in its order; no REMADE line (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > on an index that is HEAD's, lock <piece> and lock <piece> <dir> → HEAD's bytes, git status empty, no REMADE line (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > a lock never made anew (SPEC §5.2, §5.3 item 4) > the fixture's lock holds no record: the seven keys of piece 2, cases last, its text ending where its cases close (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > a lock never made anew (SPEC §5.2, §5.3 item 4) > lock <piece> again without --anew → no REMADE line, and the same bytes, with no record (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock <piece> <dir>… --anew <reason> (SPEC §5.3) > a second directory given beside --anew → DIRS added <it>, then REMADE 1 <reason>; the lock made on both, with the record (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of one character → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 letters beyond ASCII — 400 bytes, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text with inner spaces, quotes and a colon, said as given → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it (count 1)
+CASE added foundation/tests/lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a reason holding quotes → the line says them as given; the lock's text holds the reason as JSON spells it (count 1)
+CASE added foundation/tests/lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > a lock without the record → no remade key: the very text the tool wrote before piece 13 (count 1)
+CASE added foundation/tests/lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > a lock made anew twice, its reasons not in sorted order → remade the last key, after cases, the reasons in the order given (count 1)
+CASE added foundation/tests/lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > the record given before every other key → still written last (count 1)
+CASE added foundation/tests/lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > the same reasons in the other order → other bytes: the one list of a lock whose order is its meaning is never sorted (count 1)
+CASE added foundation/tests/lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > a reason given twice stands twice: the reasons are kept as given, not made a set (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an empty list — a lock never made anew has no record at all, one spelling per state → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a text, not a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: null → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an object → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding a number after a reason → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list whose first text is of no character, a reason after it → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text of no character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text of 201 characters → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a carriage return → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a tab — a control character that is white space too → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding an escape — a control character of C0 → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a delete — the control character after printable ASCII → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a next-line — a control character of C1, and a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a line separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a paragraph separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text beginning with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text ending with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text ending with a no-break space — white space that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of one character → NOTE lock-remade <n> <the last reason>, LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 letters beyond ASCII — 400 bytes, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason with inner spaces, quotes and a colon, said as given → NOTE lock-remade <n> <the last reason>, LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason given twice — kept as given, not made a set → NOTE lock-remade <n> <the last reason>, LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > a record of one reason → that lock protects the new test: the commit is pure, this piece LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew-reading.test.ts > a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > an empty record → that file is no lock and protects nothing: lock-commit-impure <that commit> <the new test>, nothing installed (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > verify → lock-commit-impure <the commit> <the path>, LOCK_RED, exit 1 — nothing installed, and no lock-remade note (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > lock <piece> after it → HEAD's bytes, git status empty — and the piece still red by the same offence (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > lock said REMADE 1 <reason> as the line before LOCK_WRITTEN (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > verify → NOTE lock-remade 1 <reason>, and LOCK_GREEN, exit 0 — judged from the commit that made it anew (SPEC §5.4 items 2 and 3) (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > the lock at HEAD holds "remade": ["<reason>"] as its last key, and format 1 (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > a second time (SPEC §5.5): --anew <another>, committed alone > lock said REMADE 2 <another> (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > a second time (SPEC §5.5): --anew <another>, committed alone > verify → NOTE lock-remade 2 <another>, and LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > a second time (SPEC §5.5): --anew <another>, committed alone > the lock at HEAD holds both reasons, the first first, as its last key (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a locked test changed and staged after the heal → the note, then protected-changed alone; LOCK_RED offences=1, nothing installed (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > product staged so that a locked case fails, after the heal → the note before the run's offences; LOCK_RED (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a lock never made anew → no lock-remade note: the fixture as built, LOCK_GREEN (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > a lock made anew is a lock commit like any other: committed with a path no lock protects, it is impure in its turn (SPEC §5.4 item 3) > → lock-commit-impure <that commit> <its path>, the note before it; the trap's commit is no longer in the range (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > it heals one piece, not its neighbours (SPEC §5.5) > both lock commits at or before the impure commit → both red by the same offence (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > it heals one piece, not its neighbours (SPEC §5.5) > one made anew → it is green with its note; the other still red by the same offence, with no note (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > it heals one piece, not its neighbours (SPEC §5.5) > the other made anew too → it is green with its own note; verify --all → LOCKS_GREEN pieces=2, a note for each (count 1)
+CASE added foundation/tests/lock/verify-anew.test.ts > it heals one piece, not its neighbours (SPEC §5.5) > both made anew and committed in one commit of the two lock files alone — such a commit is pure → both green, each with its note (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/tests/lock/fixtures/anew.ts
+PROTECTED added foundation/tests/lock/lock-anew-refusals.test.ts
+PROTECTED added foundation/tests/lock/lock-anew.test.ts
+PROTECTED changed foundation/tests/lock/pure-texts.test.ts
+PROTECTED added foundation/tests/lock/verify-anew-reading.test.ts
+PROTECTED added foundation/tests/lock/verify-anew.test.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-2 cases=255 protected=41
+== lock piece-2 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 540ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-QuM11b/candidate/foundation/tests
+
+ ↓ chain/read-chain.test.ts (33 tests | 33 skipped)
+ ↓ chain/compare.test.ts (13 tests | 13 skipped)
+ ↓ chain/on-the-bench.test.ts (72 tests | 72 skipped)
+ ↓ chain/answer.test.ts (13 tests | 13 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  131 skipped (131)
+   Start at  17:05:26
+   Duration  770ms (transform 186ms, setup 0ms, collect 364ms, tests 0ms, environment 0ms, prepare 122ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-3 cases=131 protected=42
+== lock piece-3 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 575ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-UdiLKa/candidate/foundation/tests
+
+ ↓ passes/read-passes.test.ts (92 tests | 92 skipped)
+ ↓ passes/answer.test.ts (10 tests | 10 skipped)
+ ↓ passes/on-the-bench.test.ts (117 tests | 117 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  219 skipped (219)
+   Start at  17:05:29
+   Duration  724ms (transform 232ms, setup 0ms, collect 399ms, tests 0ms, environment 0ms, prepare 97ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-4 cases=219 protected=53
+== lock piece-4 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 569ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-om1dr2/candidate/foundation/tests
+
+ ↓ roles/without-the-bench.test.ts (20 tests | 20 skipped)
+ ↓ roles/on-a-fresh-instance.test.ts (35 tests | 35 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  55 skipped (55)
+   Start at  17:05:31
+   Duration  564ms (transform 214ms, setup 0ms, collect 341ms, tests 0ms, environment 0ms, prepare 66ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-5 cases=55 protected=59
+== lock piece-5 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 550ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-RYm5P0/candidate/foundation/tests
+
+ ↓ snapshot/without-the-bench.test.ts (45 tests | 45 skipped)
+ ↓ upgrade/upgraded.test.ts (13 tests | 13 skipped)
+ ↓ upgrade/chain-at-bent.test.ts (18 tests | 18 skipped)
+ ↓ upgrade/chain-at.test.ts (24 tests | 24 skipped)
+ ↓ snapshot/a-file-left-out.test.ts (6 tests | 6 skipped)
+ ↓ upgrade/clean.test.ts (5 tests | 5 skipped)
+ ↓ snapshot/on-a-fresh-instance.test.ts (68 tests | 68 skipped)
+ ↓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests | 8 skipped)
+ ↓ outside/on-a-fresh-instance.test.ts (27 tests | 27 skipped)
+ ↓ upgrade/without-the-bench.test.ts (102 tests | 102 skipped)
+ ↓ outside/without-the-bench.test.ts (146 tests | 146 skipped)
+
+ Test Files  11 skipped (11)
+      Tests  462 skipped (462)
+   Start at  17:05:34
+   Duration  2.11s (transform 315ms, setup 0ms, collect 874ms, tests 0ms, environment 1ms, prepare 357ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-6 cases=462 protected=117
+== lock piece-6 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 553ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-P4h3D4/candidate/foundation/tests
+
+ ↓ separation/the-attempts-on-a-fresh-instance.test.ts (32 tests | 32 skipped)
+ ↓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests | 7 skipped)
+ ↓ separation/the-text-on-a-fresh-instance.test.ts (45 tests | 45 skipped)
+ ↓ separation/without-the-bench.test.ts (91 tests | 91 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  175 skipped (175)
+   Start at  17:05:38
+   Duration  880ms (transform 259ms, setup 0ms, collect 456ms, tests 0ms, environment 0ms, prepare 130ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-7 cases=175 protected=104
+== lock piece-7 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 588ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-H3xTso/candidate/foundation/tests
+
+ ↓ liveness/on-a-fresh-instance.test.ts (30 tests | 30 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  30 skipped (30)
+   Start at  17:05:41
+   Duration  274ms (transform 115ms, setup 0ms, collect 159ms, tests 0ms, environment 0ms, prepare 36ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-8 cases=30 protected=78
+== lock piece-8 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 662ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-KABB2B/candidate/foundation/tests
+
+ ↓ broadcast/delivery-watch-without-the-bench.test.ts (14 tests | 14 skipped)
+ ↓ broadcast/delivery-on-a-fresh-instance.test.ts (22 tests | 22 skipped)
+ ↓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests | 41 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  77 skipped (77)
+   Start at  17:05:43
+   Duration  622ms (transform 154ms, setup 0ms, collect 297ms, tests 0ms, environment 0ms, prepare 98ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-9 cases=77 protected=91
+== lock piece-9 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 588ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-a9UojC/candidate/foundation/tests
+
+ ↓ clock/on-a-platform-closed-to-public.test.ts (9 tests | 9 skipped)
+ ↓ clock/on-a-fresh-instance.test.ts (19 tests | 19 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  28 skipped (28)
+   Start at  17:05:46
+   Duration  434ms (transform 113ms, setup 0ms, collect 216ms, tests 0ms, environment 0ms, prepare 68ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-10 cases=28 protected=69
+== lock piece-10 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 546ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Kpm7t7/candidate/foundation/tests
+
+ ↓ additions/git-failures.test.ts (13 tests | 13 skipped)
+ ↓ additions/index-not-read.test.ts (12 tests | 12 skipped)
+ ↓ additions/report-kinds-and-places.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-range.test.ts (17 tests | 17 skipped)
+ ↓ additions/command-reads-only-commits.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-text.test.ts (6 tests | 6 skipped)
+ ↓ additions/place-of-a-path.test.ts (74 tests | 74 skipped)
+ ↓ additions/command-order-and-no-git.test.ts (11 tests | 11 skipped)
+ ↓ additions/command-exits.test.ts (18 tests | 18 skipped)
+ ↓ additions/caller-environment.test.ts (17 tests | 17 skipped)
+ ↓ additions/commit-graph-not-obeyed.test.ts (3 tests | 3 skipped)
+ ↓ additions/history-not-whole.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-octopus-and-gitlink.test.ts (2 tests | 2 skipped)
+ ↓ additions/the-throwaway-repository.test.ts (4 tests | 4 skipped)
+ ↓ additions/office-words.test.ts (37 tests | 37 skipped)
+ ↓ additions/reader-gone.test.ts (3 tests | 3 skipped)
+ ↓ additions/negated-side.test.ts (4 tests | 4 skipped)
+
+ Test Files  17 skipped (17)
+      Tests  242 skipped (242)
+   Start at  17:05:48
+   Duration  1.92s (transform 94ms, setup 0ms, collect 226ms, tests 0ms, environment 2ms, prepare 534ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/index.ts
+PROTECTED changed foundation/lock/src/lock.ts
+PROTECTED changed foundation/lock/src/lockfile.ts
+PROTECTED changed foundation/lock/src/verify.ts
+SCRIPT added foundation:bench
+LOCK_WRITTEN piece=piece-11 cases=242 protected=42
+== lock piece-11 exit=0

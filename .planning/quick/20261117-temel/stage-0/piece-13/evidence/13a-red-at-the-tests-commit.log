@@ -1,0 +1,1973 @@
+== HEAD 1258f62980cf96533855db735a4b13a665b7bd7a
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ lock/verify-anew-reading.test.ts (27 tests | 26 failed) 19509ms
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an empty list — a lock never made anew has no record at all, one spelling per state → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 2226ms
+     → JUDGE extracted lock=a918d9c675407f4394d8ba212c11a0ae8db4e87a
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=a918d9c675407f4394d8ba212c11a0ae8db4e87a candidate=063187425e71a00672ae8d6c239dd0e363fc0f67 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=a918d9c67…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a text, not a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 214ms
+     → JUDGE extracted lock=ed4d8c1b8b978281f8478200a1007ba9d377eae6
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=ed4d8c1b8b978281f8478200a1007ba9d377eae6 candidate=3934e486c382f8b7df3aa3af435c5dc3af9ad469 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=ed4d8c1b8…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: null → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 204ms
+     → JUDGE extracted lock=fe73366308c6a3cba5db91bd01b24271153a6316
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=fe73366308c6a3cba5db91bd01b24271153a6316 candidate=7d7b9d499a09d0cf88c54ac67bc51d8af1afdbd7 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=fe7336630…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an object → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 211ms
+     → JUDGE extracted lock=71b418e52d6ae234c1c66cc1c1e4b4c2e860c75a
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=71b418e52d6ae234c1c66cc1c1e4b4c2e860c75a candidate=f016fe8806fa82945f4802ad228deab083b79fc2 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=71b418e52…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding a number after a reason → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 210ms
+     → JUDGE extracted lock=7c7567c79391e0c6d0fc7c063699f50aa9e2de82
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=7c7567c79391e0c6d0fc7c063699f50aa9e2de82 candidate=cb717ee4889e24e97aa255b6d5ce39653df85fe5 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=7c7567c79…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 216ms
+     → JUDGE extracted lock=4f556fd278214acf72a67cf5a8b004077bc576ad
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=4f556fd278214acf72a67cf5a8b004077bc576ad candidate=fe888c402bbb79efa6a7f0cd6bb0979d1b52adbf offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=4f556fd27…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list whose first text is of no character, a reason after it → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 232ms
+     → JUDGE extracted lock=40b34544aa8fc81788d3db7960ac395f73c806f9
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=40b34544aa8fc81788d3db7960ac395f73c806f9 candidate=c57bd079490f2ebf1c66236ace4f4e3c7fa0e52d offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=40b34544a…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text of no character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 210ms
+     → JUDGE extracted lock=b2f0157b8de9d0103f21caf3c8ad0cb4ae5879d0
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=b2f0157b8de9d0103f21caf3c8ad0cb4ae5879d0 candidate=304f1e3b60dc395621bc55ea1f517e6e815065e2 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=b2f0157b8…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text of 201 characters → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 216ms
+     → JUDGE extracted lock=103c13024f30373a3be90cdaf45abf508914a126
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=103c13024f30373a3be90cdaf45abf508914a126 candidate=6cef3daaa55ca2ac9e9ea90c23902829e7a26b10 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=103c13024…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 204ms
+     → JUDGE extracted lock=b6f675525b9c3dd4a01cb1b30639d3a4bc060c78
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=b6f675525b9c3dd4a01cb1b30639d3a4bc060c78 candidate=aaa2b44830014e2add6ee30c0196a964dc6ed507 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=b6f675525…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a carriage return → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 230ms
+     → JUDGE extracted lock=5e4befbaa8135d0601cf99b1f2ef8c18d501779f
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5e4befbaa8135d0601cf99b1f2ef8c18d501779f candidate=68e4f29d2b39ee8d977b216a43f5e74d90aab828 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=5e4befbaa…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a tab — a control character that is white space too → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 219ms
+     → JUDGE extracted lock=cca11b5780848b46acf00909e4d50be8df65a5a6
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=cca11b5780848b46acf00909e4d50be8df65a5a6 candidate=e39dd0ea2c76ea1ddbea20b305a779d6de19f5fc offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=cca11b578…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding an escape — a control character of C0 → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 198ms
+     → JUDGE extracted lock=11ea1f700294cc78e0a068b8e0ab16c743c2a46c
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=11ea1f700294cc78e0a068b8e0ab16c743c2a46c candidate=af1749f75abee59865d203102d99bbbb9baf345b offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=11ea1f700…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a delete — the control character after printable ASCII → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 285ms
+     → JUDGE extracted lock=9bc73bae4e004e957e1e2e41b9d05daff48c5c2b
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=9bc73bae4e004e957e1e2e41b9d05daff48c5c2b candidate=8f36a52348a826e35c9f02e70f7389e42236a44c offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=9bc73bae4…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a next-line — a control character of C1, and a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 217ms
+     → JUDGE extracted lock=8f57eb511be44b3e73604217972c5681c83567b5
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=8f57eb511be44b3e73604217972c5681c83567b5 candidate=53eaa5b40453d2c8b909c3e6f54692de92ba9939 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=8f57eb511…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a line separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 206ms
+     → JUDGE extracted lock=422babc832ed2e72fbe69d58bbf04b967d6bab3e
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=422babc832ed2e72fbe69d58bbf04b967d6bab3e candidate=dcdb5d22795d7afa8949b0f955e623fd2281272a offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=422babc83…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a paragraph separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 213ms
+     → JUDGE extracted lock=adc79096ec09d9e34af1845441b98173bdf54da3
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=adc79096ec09d9e34af1845441b98173bdf54da3 candidate=1a5cacb3103e967c7ff1f1db9ea3b6888540f337 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=adc79096e…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text beginning with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 225ms
+     → JUDGE extracted lock=67e22c76e903c3c5682474b948600fe126e6a2a9
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=67e22c76e903c3c5682474b948600fe126e6a2a9 candidate=53fada121802d36b770538e2519355c1da3a87e4 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=67e22c76e…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text ending with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 222ms
+     → JUDGE extracted lock=d7cd4fde6fe7af97e2963f27d056350fd3760426
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=d7cd4fde6fe7af97e2963f27d056350fd3760426 candidate=04357a53f230156ede543f30c333377bb534b7f7 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=d7cd4fde6…' to match /^LOCK_REFUSED \S/
+   × verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text ending with a no-break space — white space that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood 210ms
+     → JUDGE extracted lock=6d0f28696ad131fc42279ce86a20580022c6c168
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=6d0f28696ad131fc42279ce86a20580022c6c168 candidate=84fc17c7c40864ca946f02fc4a85ee34c0402bd4 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=6d0f28696…' to match /^LOCK_REFUSED \S/
+   × verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of one character → NOTE lock-remade <n> <the last reason>, LOCK_GREEN 1363ms
+     → JUDGE extracted lock=bcc94aea2484ff215016885d4c246b019d772058
+LOCK_GREEN piece=piece-a lock=bcc94aea2484ff215016885d4c246b019d772058 candidate=a829c277b0038785e611d774a6594d69402434e3 cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 509ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-KhYxOM/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 4ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 43ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:33
+   Duration  263ms (transform 54ms, setup 0ms, collect 71ms, tests 53ms, environment 1ms, prepare 329ms)
+
+: expected [] to deeply equal [ 'NOTE lock-remade 1 x' ]
+   × verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN 1534ms
+     → JUDGE extracted lock=924a19680a28898bf35c64279027b447644e60eb
+LOCK_GREEN piece=piece-a lock=924a19680a28898bf35c64279027b447644e60eb candidate=725172517107c9358525bd1697560833752fb05a cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 439ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-OrVgTU/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 6ms
+ ✓ subject/states.test.ts (2 tests) 7ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:34
+   Duration  509ms (transform 115ms, setup 0ms, collect 193ms, tests 53ms, environment 1ms, prepare 700ms)
+
+: expected [] to deeply equal [ Array(1) ]
+   × verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 letters beyond ASCII — 400 bytes, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN 1237ms
+     → JUDGE extracted lock=e2811f329216952c0b66b54d8d9030dc73d35351
+LOCK_GREEN piece=piece-a lock=e2811f329216952c0b66b54d8d9030dc73d35351 candidate=238afc36de59718e42df681b6865abba3b7754dd cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 9s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 428ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-4i8wtL/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 3ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 45ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:36
+   Duration  252ms (transform 49ms, setup 0ms, collect 85ms, tests 53ms, environment 1ms, prepare 361ms)
+
+: expected [] to deeply equal [ Array(1) ]
+   × verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason with inner spaces, quotes and a colon, said as given → NOTE lock-remade <n> <the last reason>, LOCK_GREEN 1294ms
+     → JUDGE extracted lock=77df7ab022f0341401479369fe887b045e84265c
+LOCK_GREEN piece=piece-a lock=77df7ab022f0341401479369fe887b045e84265c candidate=89194e884119fc410a44dcc4a126535459323da5 cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 10s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 453ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-B36mPr/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 37ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:37
+   Duration  263ms (transform 55ms, setup 0ms, collect 74ms, tests 44ms, environment 1ms, prepare 345ms)
+
+: expected [] to deeply equal [ Array(1) ]
+   × verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason given twice — kept as given, not made a set → NOTE lock-remade <n> <the last reason>, LOCK_GREEN 1315ms
+     → JUDGE extracted lock=a7a8dc321fdbc9742cee131513c4ad67271ba3ed
+LOCK_GREEN piece=piece-a lock=a7a8dc321fdbc9742cee131513c4ad67271ba3ed candidate=d8b1a6873a9e0853353cbd91da6d3bf0a44a5cd9 cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 467ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-8FigVp/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 42ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:38
+   Duration  266ms (transform 103ms, setup 0ms, collect 158ms, tests 50ms, environment 1ms, prepare 317ms)
+
+: expected [] to deeply equal [ Array(1) ]
+   ✓ a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > a record of one reason → that lock protects the new test: the commit is pure, this piece LOCK_GREEN  3678ms
+   × a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > an empty record → that file is no lock and protects nothing: lock-commit-impure <that commit> <the new test>, nothing installed 2650ms
+     → JUDGE extracted lock=11d64bfb187a9fb448d5c2b6ef241da83fce485b
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=11d64bfb187a9fb448d5c2b6ef241da83fce485b candidate=f8b80100f8a1846917519d1cb0741998c21ddcb4 offences=1
+
+: expected [ 'install-failed' ] to deeply equal [ 'lock-commit-impure' ]
+ ❯ lock/verify-anew.test.ts (16 tests | 12 failed) 8792ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > verify → lock-commit-impure <the commit> <the path>, LOCK_RED, exit 1 — nothing installed, and no lock-remade note  3125ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > lock <piece> after it → HEAD's bytes, git status empty — and the piece still red by the same offence  1360ms
+   × the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > lock said REMADE 1 <reason> as the line before LOCK_WRITTEN 64ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > verify → NOTE lock-remade 1 <reason>, and LOCK_GREEN, exit 0 — judged from the commit that made it anew (SPEC §5.4 items 2 and 3) 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > the lock at HEAD holds "remade": ["<reason>"] as its last key, and format 1 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × a second time (SPEC §5.5): --anew <another>, committed alone > lock said REMADE 2 <another> 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × a second time (SPEC §5.5): --anew <another>, committed alone > verify → NOTE lock-remade 2 <another>, and LOCK_GREEN 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × a second time (SPEC §5.5): --anew <another>, committed alone > the lock at HEAD holds both reasons, the first first, as its last key 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a locked test changed and staged after the heal → the note, then protected-changed alone; LOCK_RED offences=1, nothing installed 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > product staged so that a locked case fails, after the heal → the note before the run's offences; LOCK_RED 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   ✓ the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a lock never made anew → no lock-remade note: the fixture as built, LOCK_GREEN  1306ms
+   × a lock made anew is a lock commit like any other: committed with a path no lock protects, it is impure in its turn (SPEC §5.4 item 3) > → lock-commit-impure <that commit> <its path>, the note before it; the trap's commit is no longer in the range 63ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > both lock commits at or before the impure commit → both red by the same offence  2720ms
+   × it heals one piece, not its neighbours (SPEC §5.5) > one made anew → it is green with its note; the other still red by the same offence, with no note 62ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × it heals one piece, not its neighbours (SPEC §5.5) > the other made anew too → it is green with its own note; verify --all → LOCKS_GREEN pieces=2, a note for each 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × it heals one piece, not its neighbours (SPEC §5.5) > both made anew and committed in one commit of the two lock files alone — such a commit is pure → both green, each with its note 62ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ lock/lock-anew-refusals.test.ts (25 tests | 23 failed) 5769ms
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew with no value → refused: it names nothing 1905ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'nothing'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text of no character> → refused: it is no reason (SPEC §5.2) 64ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text of 201 characters> → refused: it is no reason (SPEC §5.2) 65ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a line break> → refused: it is no reason (SPEC §5.2) 67ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a carriage return> → refused: it is no reason (SPEC §5.2) 62ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a tab — a control character that is white space too> → refused: it is no reason (SPEC §5.2) 61ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding an escape — a control character of C0> → refused: it is no reason (SPEC §5.2) 63ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a delete — the control character after printable ASCII> → refused: it is no reason (SPEC §5.2) 62ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a next-line — a control character of C1, and a line break> → refused: it is no reason (SPEC §5.2) 63ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a line separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2) 62ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a paragraph separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2) 65ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text beginning with a space> → refused: it is no reason (SPEC §5.2) 63ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text ending with a space> → refused: it is no reason (SPEC §5.2) 62ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew <a text ending with a no-break space — white space that is no control character> → refused: it is no reason (SPEC §5.2) 64ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+   × lock --anew — refused (SPEC §5.3 item 5) > --anew given twice → refused: twice 60ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'twice'
+   × lock --anew — refused (SPEC §5.3 item 5) > a lock made anew and not yet committed, then --anew given a text that is no reason → refused; the lock made anew stands as it was written 59ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected 2 to be +0 // Object.is equality
+   × lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > no lock of the piece anywhere, its directory given → refused: no lock; no lock file is written 61ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'no lock'
+   × lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > a first lock written and standing uncommitted in the working tree, its directory given → refused: no lock; the standing file as it stood 1114ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'no lock'
+   × lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > HEAD's lock file holding an empty record is no lock: --anew, its directory given → refused: no lock; the file as it stood 87ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'no lock'
+   × lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > the same HEAD, lock <piece> without --anew and without a directory → refused as a first lock is: it names its directories 1282ms
+     → LOCK_WRITTEN piece=piece-a cases=12 protected=30
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 453ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-UtOJgi/candidate/foundation/tests
+
+ ↓ subject/copied.test.ts (2 tests | 2 skipped)
+ ↓ subject/rows.test.ts (3 tests | 3 skipped)
+ ↓ subject/states.test.ts (2 tests | 2 skipped)
+ ↓ subject/started.test.ts (1 test | 1 skipped)
+ ↓ subject/value.test.ts (4 tests | 4 skipped)
+
+ Test Files  5 skipped (5)
+      Tests  12 skipped (12)
+   Start at  16:43:59
+   Duration  219ms (transform 70ms, setup 0ms, collect 109ms, tests 0ms, environment 1ms, prepare 278ms)
+
+: expected 'LOCK_WRITTEN piece=piece-a cases=12 p…' to match /^LOCK_REFUSED \S/
+   × lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a locked test that declares a retry, staged → refused: retry 63ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'retry'
+   × lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > the index holding a lock file of the piece that is not HEAD's — a record staged by hand → refused: HEAD; the staged file as it stood 67ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'HEAD'
+   × lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a running tool that differs from foundation/lock/ in the index → refused: differs 62ms
+     → expected 'LOCK_REFUSED --anew is not known — us…' to contain 'differs'
+   ✓ --anew beside verify (SPEC §5.3 item 5) > verify <piece> --anew <reason> → LOCK_REFUSED, exit 2, its reason naming --anew; nothing installed, the lock file as it stood 58ms
+   ✓ --anew beside verify (SPEC §5.3 item 5) > verify --all --anew <reason> → LOCK_REFUSED, exit 2, its reason naming --anew; nothing installed, the lock file as it stood 65ms
+ ❯ lock/lock-anew.test.ts (19 tests | 17 failed) 4031ms
+   × lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew ends with: piece=piece-a cases=12 protected=<n> 2048ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected 'LOCK_REFUSED --anew is not known — us…' to be 'LOCK_WRITTEN piece=piece-a cases=12 p…' // Object.is equality
+   × lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > says REMADE 1 <reason>, once, as the line before LOCK_WRITTEN — and no difference, for there is none 1ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [] to deeply equal [ Array(1) ]
+   × lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > writes HEAD's bytes with the record added as the last key, after cases — format 1, nothing else changed 3ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+   × lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > stages nothing and commits nothing: the lock file stands changed in the working tree alone 3ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected '' to be 'M foundation/locks/piece-a.json' // Object.is equality
+   × lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > records the test with the blob id the index gives it, and the reason as the record 67ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected 'e0f9733d0dd027884a46b51845d3fc8f24c08…' to be '7e25365ca0e83c3c698a4466099ae3c3ecf31…' // Object.is equality
+   × lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > says the difference against HEAD's lock first — PROTECTED changed <the test> — then REMADE 1 <reason>, then LOCK_WRITTEN 0ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [] to deeply equal [ Array(1) ]
+   × lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding no record → the same bytes both times, the reason once; REMADE 1 both times 119ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected undefined to deeply equal [ Array(1) ]
+   × lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > a lock made anew and not committed, then lock <piece> without --anew → HEAD's bytes again: the record carried is HEAD's (SPEC §5.3 item 1) 61ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding one reason, another given twice → both times HEAD's reason, then the other; REMADE 2 both times 61ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > a locked test changed and staged, lock <piece> → the change taken, the record carried as HEAD holds it, in its order; no REMADE line 60ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   × lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > on an index that is HEAD's, lock <piece> and lock <piece> <dir> → HEAD's bytes, git status empty, no REMADE line 0ms
+     → lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+   ✓ a lock never made anew (SPEC §5.2, §5.3 item 4) > the fixture's lock holds no record: the seven keys of piece 2, cases last, its text ending where its cases close 1ms
+   ✓ a lock never made anew (SPEC §5.2, §5.3 item 4) > lock <piece> again without --anew → no REMADE line, and the same bytes, with no record  1178ms
+   × lock <piece> <dir>… --anew <reason> (SPEC §5.3) > a second directory given beside --anew → DIRS added <it>, then REMADE 1 <reason>; the lock made on both, with the record 62ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ …(2) ]
+   × lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of one character → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it 67ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ 'REMADE 1 x', …(1) ]
+   × lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it 66ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ …(2) ]
+   × lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 letters beyond ASCII — 400 bytes, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it 66ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ …(2) ]
+   × lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text with inner spaces, quotes and a colon, said as given → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it 68ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ …(2) ]
+   × lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a reason holding quotes → the line says them as given; the lock's text holds the reason as JSON spells it 63ms
+     → LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected undefined to be 'REMADE 1 the logs "a.log" and "b.log"…' // Object.is equality
+ ❯ lock/pure-texts.test.ts (25 tests | 4 failed) 11ms
+   ✓ relativeImports — the relative specifiers of one source text > a static import is reached 1ms
+   ✓ relativeImports — the relative specifiers of one source text > a default import in single quotes is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a type import is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > an import for its effect alone is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > an export of everything is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > an export of names is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a dynamic import of a literal is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > an import spread over lines is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a module mocked by its path is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a module mocked later, in single quotes is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a dynamic import with a comment before its literal is reached 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a package is not a relative import 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a scoped package — the code under test is not a relative import 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a built-in is not a relative import 0ms
+   ✓ relativeImports — the relative specifiers of one source text > a dynamic import of a package is not a relative import 0ms
+   ✓ relativeImports — the relative specifiers of one source text > every relative specifier of a whole file is found, and nothing else 0ms
+   ✓ serializeLock — the same lock gives the same bytes > does not depend on the order its keys and lists were given in 0ms
+   ✓ serializeLock — the same lock gives the same bytes > is JSON of the same lock, indented by two spaces, ending in exactly one newline 1ms
+   ✓ serializeLock — the same lock gives the same bytes > writes the protected paths and the directories in order 0ms
+   ✓ serializeLock — the same lock gives the same bytes > a different lock gives different bytes 0ms
+   ✓ serializeLock — the record of a lock made anew > a lock without the record → no remade key: the very text the tool wrote before piece 13 0ms
+   × serializeLock — the record of a lock made anew > a lock made anew twice, its reasons not in sorted order → remade the last key, after cases, the reasons in the order given 4ms
+     → expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+   × serializeLock — the record of a lock made anew > the record given before every other key → still written last 1ms
+     → expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+   × serializeLock — the record of a lock made anew > the same reasons in the other order → other bytes: the one list of a lock whose order is its meaning is never sorted 0ms
+     → expected '{\n  "format": 1,\n  "piece": "piece-…' not to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+   × serializeLock — the record of a lock made anew > a reason given twice stands twice: the reasons are kept as given, not made a set 1ms
+     → expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 82 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew with no value → refused: it names nothing
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'nothing'
+
+Expected: [32m"nothing"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ expectLockRefused lock/lock-anew-refusals.test.ts:31:3
+ ❯ lock/lock-anew-refusals.test.ts:44:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text of no character> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text of 201 characters> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a line break> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a carriage return> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a tab — a control character that is white space too> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding an escape — a control character of C0> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a delete — the control character after printable ASCII> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a next-line — a control character of C1, and a line break> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a line separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a paragraph separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text beginning with a space> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text ending with a space> → refused: it is no reason (SPEC §5.2)
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text ending with a no-break space — white space that is no control character> → refused: it is no reason (SPEC §5.2)
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'reason'
+
+Expected: [32m"reason"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ expectLockRefused lock/lock-anew-refusals.test.ts:31:3
+ ❯ lock/lock-anew-refusals.test.ts:48:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew given twice → refused: twice
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'twice'
+
+Expected: [32m"twice"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ expectLockRefused lock/lock-anew-refusals.test.ts:31:3
+ ❯ lock/lock-anew-refusals.test.ts:52:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > a lock made anew and not yet committed, then --anew given a text that is no reason → refused; the lock made anew stands as it was written
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected 2 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 2[39m
+
+ ❯ lock/lock-anew-refusals.test.ts:58:43
+     56|     const repo = copyOf(await fixture.ready());
+     57|     const madeAnew = await lockAnew(repo, PIECE, REASON);
+     58|     expect(madeAnew.code, tail(madeAnew)).toBe(0);
+       |                                           ^
+     59|     const standing = read(repo, LOCK_PATH);
+     60|     expectAnewRefused(await lockAnew(repo, PIECE, "ends with a space "…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > no lock of the piece anywhere, its directory given → refused: no lock; no lock file is written
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'no lock'
+
+Expected: [32m"no lock"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ lock/lock-anew-refusals.test.ts:68:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > a first lock written and standing uncommitted in the working tree, its directory given → refused: no lock; the standing file as it stood
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'no lock'
+
+Expected: [32m"no lock"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ lock/lock-anew-refusals.test.ts:77:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > HEAD's lock file holding an empty record is no lock: --anew, its directory given → refused: no lock; the file as it stood
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'no lock'
+
+Expected: [32m"no lock"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ lock/lock-anew-refusals.test.ts:86:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > the same HEAD, lock <piece> without --anew and without a directory → refused as a first lock is: it names its directories
+AssertionError: LOCK_WRITTEN piece=piece-a cases=12 protected=30
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 453ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-UtOJgi/candidate/foundation/tests
+
+ ↓ subject/copied.test.ts (2 tests | 2 skipped)
+ ↓ subject/rows.test.ts (3 tests | 3 skipped)
+ ↓ subject/states.test.ts (2 tests | 2 skipped)
+ ↓ subject/started.test.ts (1 test | 1 skipped)
+ ↓ subject/value.test.ts (4 tests | 4 skipped)
+
+ Test Files  5 skipped (5)
+      Tests  12 skipped (12)
+   Start at  16:43:59
+   Duration  219ms (transform 70ms, setup 0ms, collect 109ms, tests 0ms, environment 1ms, prepare 278ms)
+
+: expected 'LOCK_WRITTEN piece=piece-a cases=12 p…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_WRITTEN piece=piece-a cases=12 protected=30"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/lock-anew-refusals.test.ts:94:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a locked test that declares a retry, staged → refused: retry
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'retry'
+
+Expected: [32m"retry"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ expectLockRefused lock/lock-anew-refusals.test.ts:31:3
+ ❯ lock/lock-anew-refusals.test.ts:101:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > the index holding a lock file of the piece that is not HEAD's — a record staged by hand → refused: HEAD; the staged file as it stood
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'HEAD'
+
+Expected: [32m"HEAD"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ expectLockRefused lock/lock-anew-refusals.test.ts:31:3
+ ❯ lock/lock-anew-refusals.test.ts:107:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/82]⎯
+
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a running tool that differs from foundation/lock/ in the index → refused: differs
+AssertionError: expected 'LOCK_REFUSED --anew is not known — us…' to contain 'differs'
+
+Expected: [32m"differs"[39m
+Received: [31m"LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ expectAnewRefused lock/lock-anew-refusals.test.ts:22:3
+ ❯ expectLockRefused lock/lock-anew-refusals.test.ts:31:3
+ ❯ lock/lock-anew-refusals.test.ts:113:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew ends with: piece=piece-a cases=12 protected=<n>
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected 'LOCK_REFUSED --anew is not known — us…' to be 'LOCK_WRITTEN piece=piece-a cases=12 p…' // Object.is equality
+
+Expected: [32m"LOCK_[7mWRITTEN piece=piece-a cases=12 protected=30[27m"[39m
+Received: [31m"LOCK_[7mREFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep][27m"[39m
+
+ ❯ lock/lock-anew.test.ts:57:47
+     55|   it("ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew …
+     56|     const { answer } = await madeAnew();
+     57|     expect(answer.lines.at(-1), tail(answer)).toBe(await lockWrittenLi…
+       |                                               ^
+     58|     expect(answer.code).toBe(0);
+     59|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > says REMADE 1 <reason>, once, as the line before LOCK_WRITTEN — and no difference, for there is none
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "REMADE 1 made anew on purpose: the lock commit was pushed with an evidence log",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ lock/lock-anew.test.ts:63:49
+     61|   it("says REMADE 1 <reason>, once, as the line before LOCK_WRITTEN — …
+     62|     const { answer } = await madeAnew();
+     63|     expect(remadeLinesOf(answer), tail(answer)).toEqual(["REMADE 1 mad…
+       |                                                 ^
+     64|     expect(answer.lines.at(-2)).toBe("REMADE 1 made anew on purpose: t…
+     65|     expect(differenceOf(answer)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > writes HEAD's bytes with the record added as the last key, after cases — format 1, nothing else changed
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -124,11 +124,8 @@[39m
+[2m          "the value"[22m
+[2m        ],[22m
+[2m        "name": "is doubled by the helper",[22m
+[2m        "count": 1[22m
+[2m      }[22m
+[32m-   ],[39m
+[32m-   "remade": [[39m
+[32m-     "made anew on purpose: the lock commit was pushed with an evidence log"[39m
+[2m    ][22m
+[2m  }[22m
+
+
+ ❯ lock/lock-anew.test.ts:74:35
+     72|     const record = ["  ],", '  "remade": [', '    "made anew on purpos…
+     73|     const written = read(repo, LOCK_PATH);
+     74|     expect(written, tail(answer)).toBe(`${atHead.slice(0, -CASES_CLOSE…
+       |                                   ^
+     75|     expect(keysOf(written)).toEqual(KEYS_MADE_ANEW);
+     76|     expect((JSON.parse(written) as LockFile).format).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > stages nothing and commits nothing: the lock file stands changed in the working tree alone
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected '' to be 'M foundation/locks/piece-a.json' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- M foundation/locks/piece-a.json[39m
+
+ ❯ lock/lock-anew.test.ts:82:62
+     80|     const { repo, answer } = await madeAnew();
+     81|     // Trimmed by the helper: " M <path>" — changed in the working tre…
+     82|     expect(git(repo, "status", "--porcelain"), tail(answer)).toBe(`M $…
+       |                                                              ^
+     83|     expect(git(repo, "diff", "--cached", "--name-only")).toBe("");
+     84|     expect(git(repo, "rev-parse", "HEAD")).toBe((await fixture.ready()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > records the test with the blob id the index gives it, and the reason as the record
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected 'e0f9733d0dd027884a46b51845d3fc8f24c08…' to be '7e25365ca0e83c3c698a4466099ae3c3ecf31…' // Object.is equality
+
+Expected: [32m"7e25365ca0e83c3c698a4466099ae3c3ecf31132"[39m
+Received: [31m"e0f9733d0dd027884a46b51845d3fc8f24c08439"[39m
+
+ ❯ lock/lock-anew.test.ts:98:54
+     96|     const { repo, answer } = await madeAnew();
+     97|     const lock = JSON.parse(read(repo, LOCK_PATH)) as LockFile;
+     98|     expect(lock.protected[VALUE_TEST], tail(answer)).toBe(git(repo, "r…
+       |                                                      ^
+     99|     expect(lock.remade).toEqual([REASON]);
+    100|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > says the difference against HEAD's lock first — PROTECTED changed <the test> — then REMADE 1 <reason>, then LOCK_WRITTEN
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "PROTECTED changed foundation/tests/subject/value.test.ts",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ lock/lock-anew.test.ts:104:48
+    102|   it("says the difference against HEAD's lock first — PROTECTED change…
+    103|     const { answer } = await madeAnew();
+    104|     expect(differenceOf(answer), tail(answer)).toEqual(["PROTECTED cha…
+       |                                                ^
+    105|     expect(answer.lines.indexOf("PROTECTED changed foundation/tests/su…
+    106|     expect(answer.lines.slice(-2)).toEqual(["REMADE 1 made anew on pur…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding no record → the same bytes both times, the reason once; REMADE 1 both times
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected undefined to deeply equal [ Array(1) ]
+
+[32m- Expected:[39m 
+[
+  "made anew on purpose: the lock commit was pushed with an evidence log",
+]
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ lock/lock-anew.test.ts:121:62
+    119|   it("HEAD holding no record → the same bytes both times, the reason o…
+    120|     const ran = await twice(copyOf(await fixture.ready()), REASON);
+    121|     expect(remadeOf(ran.afterSecond), tail(ran.answers[1]!)).toEqual([…
+       |                                                              ^
+    122|     expect(ran.afterSecond).toBe(ran.afterFirst);
+    123|     for (const answer of ran.answers) expect(answer.lines.at(-2)).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > a lock made anew and not committed, then lock <piece> without --anew → HEAD's bytes again: the record carried is HEAD's (SPEC §5.3 item 1)
+Error: lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ writeLockAnew lock/fixtures/anew.ts:108:32
+    106| export async function writeLockAnew(repo: string, piece: string, reaso…
+    107|   const answer = await lockAnew(repo, piece, reason, ...dirs);
+    108|   if (answer.code !== 0) throw new Error(`lock ${piece} --anew ended w…
+       |                                ^
+    109|   return answer;
+    110| }
+ ❯ lock/lock-anew.test.ts:129:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding one reason, another given twice → both times HEAD's reason, then the other; REMADE 2 both times
+Error: lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ writeLockAnew lock/fixtures/anew.ts:108:32
+    106| export async function writeLockAnew(repo: string, piece: string, reaso…
+    107|   const answer = await lockAnew(repo, piece, reason, ...dirs);
+    108|   if (answer.code !== 0) throw new Error(`lock ${piece} --anew ended w…
+       |                                ^
+    109|   return answer;
+    110| }
+ ❯ lock/lock-anew.test.ts:139:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > a locked test changed and staged, lock <piece> → the change taken, the record carried as HEAD holds it, in its order; no REMADE line
+ FAIL  lock/lock-anew.test.ts > lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > on an index that is HEAD's, lock <piece> and lock <piece> <dir> → HEAD's bytes, git status empty, no REMADE line
+Error: lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ writeLockAnew lock/fixtures/anew.ts:108:32
+    106| export async function writeLockAnew(repo: string, piece: string, reaso…
+    107|   const answer = await lockAnew(repo, piece, reason, ...dirs);
+    108|   if (answer.code !== 0) throw new Error(`lock ${piece} --anew ended w…
+       |                                ^
+    109|   return answer;
+    110| }
+ ❯ lock/lock-anew.test.ts:160:5
+ ❯ lock/lock-anew.test.ts:168:58
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock <piece> <dir>… --anew <reason> (SPEC §5.3) > a second directory given beside --anew → DIRS added <it>, then REMADE 1 <reason>; the lock made on both, with the record
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "REMADE 1 made anew on purpose: the lock commit was pushed with an evidence log",[39m
+[32m-   "LOCK_WRITTEN piece=piece-a cases=13 protected=31",[39m
+[31m+   "LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]",[39m
+[2m  ][22m
+
+ ❯ lock/lock-anew.test.ts:217:50
+    215|     const repo = copyOf(await fixture.ready());
+    216|     const answer = await lockAnew(repo, PIECE, REASON, SUBJECT, OTHER_…
+    217|     expect(answer.lines.slice(-2), tail(answer)).toEqual(["REMADE 1 ma…
+       |                                                  ^
+    218|     expect(differenceOf(answer)).toContain("DIRS added foundation/test…
+    219|     const lock = JSON.parse(read(repo, LOCK_PATH)) as LockFile;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of one character → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ 'REMADE 1 x', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "REMADE 1 x",[39m
+[32m-   "LOCK_WRITTEN piece=piece-a cases=12 protected=30",[39m
+[31m+   "LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]",[39m
+[2m  ][22m
+
+ ❯ lock/lock-anew.test.ts:229:50
+    227|     const repo = copyOf(await fixture.ready());
+    228|     const answer = await lockAnew(repo, PIECE, reason);
+    229|     expect(answer.lines.slice(-2), tail(answer)).toEqual([`REMADE 1 ${…
+       |                                                  ^
+    230|     expect(remadeOf(read(repo, LOCK_PATH))).toEqual([reason]);
+    231|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it
+ FAIL  lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 letters beyond ASCII — 400 bytes, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it
+ FAIL  lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text with inner spaces, quotes and a colon, said as given → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "REMADE 1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",[39m
+[32m-   "LOCK_WRITTEN piece=piece-a cases=12 protected=30",[39m
+[31m+   "LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]",[39m
+[2m  ][22m
+
+ ❯ lock/lock-anew.test.ts:229:50
+    227|     const repo = copyOf(await fixture.ready());
+    228|     const answer = await lockAnew(repo, PIECE, reason);
+    229|     expect(answer.lines.slice(-2), tail(answer)).toEqual([`REMADE 1 ${…
+       |                                                  ^
+    230|     expect(remadeOf(read(repo, LOCK_PATH))).toEqual([reason]);
+    231|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/82]⎯
+
+ FAIL  lock/lock-anew.test.ts > lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a reason holding quotes → the line says them as given; the lock's text holds the reason as JSON spells it
+AssertionError: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+: expected undefined to be 'REMADE 1 the logs "a.log" and "b.log"…' // Object.is equality
+
+[32m- Expected:[39m 
+"REMADE 1 the logs \"a.log\" and \"b.log\" went in with the lock"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ lock/lock-anew.test.ts:236:47
+    234|     const repo = copyOf(await fixture.ready());
+    235|     const answer = await lockAnew(repo, PIECE, 'the logs "a.log" and "…
+    236|     expect(answer.lines.at(-2), tail(answer)).toBe('REMADE 1 the logs …
+       |                                               ^
+    237|     expectLastLines(read(repo, LOCK_PATH), ["  ],", '  "remade": [', '…
+    238|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/82]⎯
+
+ FAIL  lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > a lock made anew twice, its reasons not in sorted order → remade the last key, after cases, the reasons in the order given
+AssertionError: expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -18,12 +18,8 @@[39m
+[2m          "outer"[22m
+[2m        ],[22m
+[2m        "name": "first",[22m
+[2m        "count": 1[22m
+[2m      }[22m
+[32m-   ],[39m
+[32m-   "remade": [[39m
+[32m-     "the lock commit was pushed with an evidence log",[39m
+[32m-     "again: made anew a second time"[39m
+[2m    ][22m
+[2m  }[22m
+
+
+ ❯ lock/pure-texts.test.ts:173:66
+    171| 
+    172|   it("a lock made anew twice, its reasons not in sorted order → remade…
+    173|     expect(serializeLock({ ...small, remade: [FIRST, SECOND] })).toBe(…
+       |                                                                  ^
+    174|   });
+    175| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/82]⎯
+
+ FAIL  lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > the record given before every other key → still written last
+AssertionError: expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -18,12 +18,8 @@[39m
+[2m          "outer"[22m
+[2m        ],[22m
+[2m        "name": "first",[22m
+[2m        "count": 1[22m
+[2m      }[22m
+[32m-   ],[39m
+[32m-   "remade": [[39m
+[32m-     "the lock commit was pushed with an evidence log",[39m
+[32m-     "again: made anew a second time"[39m
+[2m    ][22m
+[2m  }[22m
+
+
+ ❯ lock/pure-texts.test.ts:187:40
+    185|       format: 1,
+    186|     };
+    187|     expect(serializeLock(recordFirst)).toBe(MADE_ANEW_TWICE);
+       |                                        ^
+    188|   });
+    189| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/82]⎯
+
+ FAIL  lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > the same reasons in the other order → other bytes: the one list of a lock whose order is its meaning is never sorted
+AssertionError: expected '{\n  "format": 1,\n  "piece": "piece-…' not to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+ ❯ lock/pure-texts.test.ts:191:70
+    189| 
+    190|   it("the same reasons in the other order → other bytes: the one list …
+    191|     expect(serializeLock({ ...small, remade: [SECOND, FIRST] })).not.t…
+       |                                                                      ^
+    192|   });
+    193| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/82]⎯
+
+ FAIL  lock/pure-texts.test.ts > serializeLock — the record of a lock made anew > a reason given twice stands twice: the reasons are kept as given, not made a set
+AssertionError: expected '{\n  "format": 1,\n  "piece": "piece-…' to be '{\n  "format": 1,\n  "piece": "piece-…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -18,12 +18,8 @@[39m
+[2m          "outer"[22m
+[2m        ],[22m
+[2m        "name": "first",[22m
+[2m        "count": 1[22m
+[2m      }[22m
+[32m-   ],[39m
+[32m-   "remade": [[39m
+[32m-     "the same reason",[39m
+[32m-     "the same reason"[39m
+[2m    ][22m
+[2m  }[22m
+
+
+ ❯ lock/pure-texts.test.ts:196:89
+    194|   it("a reason given twice stands twice: the reasons are kept as given…
+    195|     const tail = ["  ],", '  "remade": [', '    "the same reason",', '…
+    196|     expect(serializeLock({ ...small, remade: ["the same reason", "the …
+       |                                                                                         ^
+    197|   });
+    198| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an empty list — a lock never made anew has no record at all, one spelling per state → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=a918d9c675407f4394d8ba212c11a0ae8db4e87a
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=a918d9c675407f4394d8ba212c11a0ae8db4e87a candidate=063187425e71a00672ae8d6c239dd0e363fc0f67 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=a918d9c67…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=a918d9c675407f4394d8ba212c11a0ae8db4e87a candidate=063187425e71a00672ae8d6c239dd0e363fc0f67 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a text, not a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=ed4d8c1b8b978281f8478200a1007ba9d377eae6
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=ed4d8c1b8b978281f8478200a1007ba9d377eae6 candidate=3934e486c382f8b7df3aa3af435c5dc3af9ad469 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=ed4d8c1b8…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=ed4d8c1b8b978281f8478200a1007ba9d377eae6 candidate=3934e486c382f8b7df3aa3af435c5dc3af9ad469 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: null → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=fe73366308c6a3cba5db91bd01b24271153a6316
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=fe73366308c6a3cba5db91bd01b24271153a6316 candidate=7d7b9d499a09d0cf88c54ac67bc51d8af1afdbd7 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=fe7336630…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=fe73366308c6a3cba5db91bd01b24271153a6316 candidate=7d7b9d499a09d0cf88c54ac67bc51d8af1afdbd7 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an object → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=71b418e52d6ae234c1c66cc1c1e4b4c2e860c75a
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=71b418e52d6ae234c1c66cc1c1e4b4c2e860c75a candidate=f016fe8806fa82945f4802ad228deab083b79fc2 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=71b418e52…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=71b418e52d6ae234c1c66cc1c1e4b4c2e860c75a candidate=f016fe8806fa82945f4802ad228deab083b79fc2 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding a number after a reason → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=7c7567c79391e0c6d0fc7c063699f50aa9e2de82
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=7c7567c79391e0c6d0fc7c063699f50aa9e2de82 candidate=cb717ee4889e24e97aa255b6d5ce39653df85fe5 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=7c7567c79…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=7c7567c79391e0c6d0fc7c063699f50aa9e2de82 candidate=cb717ee4889e24e97aa255b6d5ce39653df85fe5 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=4f556fd278214acf72a67cf5a8b004077bc576ad
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=4f556fd278214acf72a67cf5a8b004077bc576ad candidate=fe888c402bbb79efa6a7f0cd6bb0979d1b52adbf offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=4f556fd27…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=4f556fd278214acf72a67cf5a8b004077bc576ad candidate=fe888c402bbb79efa6a7f0cd6bb0979d1b52adbf offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list whose first text is of no character, a reason after it → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=40b34544aa8fc81788d3db7960ac395f73c806f9
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=40b34544aa8fc81788d3db7960ac395f73c806f9 candidate=c57bd079490f2ebf1c66236ace4f4e3c7fa0e52d offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=40b34544a…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=40b34544aa8fc81788d3db7960ac395f73c806f9 candidate=c57bd079490f2ebf1c66236ace4f4e3c7fa0e52d offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text of no character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=b2f0157b8de9d0103f21caf3c8ad0cb4ae5879d0
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=b2f0157b8de9d0103f21caf3c8ad0cb4ae5879d0 candidate=304f1e3b60dc395621bc55ea1f517e6e815065e2 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=b2f0157b8…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=b2f0157b8de9d0103f21caf3c8ad0cb4ae5879d0 candidate=304f1e3b60dc395621bc55ea1f517e6e815065e2 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text of 201 characters → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=103c13024f30373a3be90cdaf45abf508914a126
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=103c13024f30373a3be90cdaf45abf508914a126 candidate=6cef3daaa55ca2ac9e9ea90c23902829e7a26b10 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=103c13024…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=103c13024f30373a3be90cdaf45abf508914a126 candidate=6cef3daaa55ca2ac9e9ea90c23902829e7a26b10 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=b6f675525b9c3dd4a01cb1b30639d3a4bc060c78
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=b6f675525b9c3dd4a01cb1b30639d3a4bc060c78 candidate=aaa2b44830014e2add6ee30c0196a964dc6ed507 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=b6f675525…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=b6f675525b9c3dd4a01cb1b30639d3a4bc060c78 candidate=aaa2b44830014e2add6ee30c0196a964dc6ed507 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a carriage return → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=5e4befbaa8135d0601cf99b1f2ef8c18d501779f
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5e4befbaa8135d0601cf99b1f2ef8c18d501779f candidate=68e4f29d2b39ee8d977b216a43f5e74d90aab828 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=5e4befbaa…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=5e4befbaa8135d0601cf99b1f2ef8c18d501779f candidate=68e4f29d2b39ee8d977b216a43f5e74d90aab828 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a tab — a control character that is white space too → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=cca11b5780848b46acf00909e4d50be8df65a5a6
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=cca11b5780848b46acf00909e4d50be8df65a5a6 candidate=e39dd0ea2c76ea1ddbea20b305a779d6de19f5fc offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=cca11b578…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=cca11b5780848b46acf00909e4d50be8df65a5a6 candidate=e39dd0ea2c76ea1ddbea20b305a779d6de19f5fc offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding an escape — a control character of C0 → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=11ea1f700294cc78e0a068b8e0ab16c743c2a46c
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=11ea1f700294cc78e0a068b8e0ab16c743c2a46c candidate=af1749f75abee59865d203102d99bbbb9baf345b offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=11ea1f700…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=11ea1f700294cc78e0a068b8e0ab16c743c2a46c candidate=af1749f75abee59865d203102d99bbbb9baf345b offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a delete — the control character after printable ASCII → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=9bc73bae4e004e957e1e2e41b9d05daff48c5c2b
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=9bc73bae4e004e957e1e2e41b9d05daff48c5c2b candidate=8f36a52348a826e35c9f02e70f7389e42236a44c offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=9bc73bae4…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=9bc73bae4e004e957e1e2e41b9d05daff48c5c2b candidate=8f36a52348a826e35c9f02e70f7389e42236a44c offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a next-line — a control character of C1, and a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=8f57eb511be44b3e73604217972c5681c83567b5
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=8f57eb511be44b3e73604217972c5681c83567b5 candidate=53eaa5b40453d2c8b909c3e6f54692de92ba9939 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=8f57eb511…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=8f57eb511be44b3e73604217972c5681c83567b5 candidate=53eaa5b40453d2c8b909c3e6f54692de92ba9939 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a line separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=422babc832ed2e72fbe69d58bbf04b967d6bab3e
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=422babc832ed2e72fbe69d58bbf04b967d6bab3e candidate=dcdb5d22795d7afa8949b0f955e623fd2281272a offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=422babc83…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=422babc832ed2e72fbe69d58bbf04b967d6bab3e candidate=dcdb5d22795d7afa8949b0f955e623fd2281272a offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a paragraph separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=adc79096ec09d9e34af1845441b98173bdf54da3
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=adc79096ec09d9e34af1845441b98173bdf54da3 candidate=1a5cacb3103e967c7ff1f1db9ea3b6888540f337 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=adc79096e…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=adc79096ec09d9e34af1845441b98173bdf54da3 candidate=1a5cacb3103e967c7ff1f1db9ea3b6888540f337 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text beginning with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=67e22c76e903c3c5682474b948600fe126e6a2a9
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=67e22c76e903c3c5682474b948600fe126e6a2a9 candidate=53fada121802d36b770538e2519355c1da3a87e4 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=67e22c76e…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=67e22c76e903c3c5682474b948600fe126e6a2a9 candidate=53fada121802d36b770538e2519355c1da3a87e4 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text ending with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=d7cd4fde6fe7af97e2963f27d056350fd3760426
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=d7cd4fde6fe7af97e2963f27d056350fd3760426 candidate=04357a53f230156ede543f30c333377bb534b7f7 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=d7cd4fde6…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=d7cd4fde6fe7af97e2963f27d056350fd3760426 candidate=04357a53f230156ede543f30c333377bb534b7f7 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text ending with a no-break space — white space that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood
+AssertionError: JUDGE extracted lock=6d0f28696ad131fc42279ce86a20580022c6c168
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=6d0f28696ad131fc42279ce86a20580022c6c168 candidate=84fc17c7c40864ca946f02fc4a85ee34c0402bd4 offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=6d0f28696…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=6d0f28696ad131fc42279ce86a20580022c6c168 candidate=84fc17c7c40864ca946f02fc4a85ee34c0402bd4 offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-anew-reading.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of one character → NOTE lock-remade <n> <the last reason>, LOCK_GREEN
+AssertionError: JUDGE extracted lock=bcc94aea2484ff215016885d4c246b019d772058
+LOCK_GREEN piece=piece-a lock=bcc94aea2484ff215016885d4c246b019d772058 candidate=a829c277b0038785e611d774a6594d69402434e3 cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 509ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-KhYxOM/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 4ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 43ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:33
+   Duration  263ms (transform 54ms, setup 0ms, collect 71ms, tests 53ms, environment 1ms, prepare 329ms)
+
+: expected [] to deeply equal [ 'NOTE lock-remade 1 x' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "NOTE lock-remade 1 x",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ expectTheNote lock/fixtures/anew.ts:173:47
+    171| /** `note` said once, before every offence and before the verdict (SPE…
+    172| export function expectTheNote(answer: Answer, note: string): void {
+    173|   expect(remadeNotesOf(answer), tail(answer)).toEqual([note]);
+       |                                               ^
+    174|   const said = answer.lines.indexOf(note);
+    175|   const offences = answer.lines.flatMap((line, at) => (line.startsWith…
+ ❯ lock/verify-anew-reading.test.ts:70:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN
+AssertionError: JUDGE extracted lock=924a19680a28898bf35c64279027b447644e60eb
+LOCK_GREEN piece=piece-a lock=924a19680a28898bf35c64279027b447644e60eb candidate=725172517107c9358525bd1697560833752fb05a cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 439ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-OrVgTU/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 6ms
+ ✓ subject/states.test.ts (2 tests) 7ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:34
+   Duration  509ms (transform 115ms, setup 0ms, collect 193ms, tests 53ms, environment 1ms, prepare 700ms)
+
+: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "NOTE lock-remade 1 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ expectTheNote lock/fixtures/anew.ts:173:47
+    171| /** `note` said once, before every offence and before the verdict (SPE…
+    172| export function expectTheNote(answer: Answer, note: string): void {
+    173|   expect(remadeNotesOf(answer), tail(answer)).toEqual([note]);
+       |                                               ^
+    174|   const said = answer.lines.indexOf(note);
+    175|   const offences = answer.lines.flatMap((line, at) => (line.startsWith…
+ ❯ lock/verify-anew-reading.test.ts:70:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 letters beyond ASCII — 400 bytes, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN
+AssertionError: JUDGE extracted lock=e2811f329216952c0b66b54d8d9030dc73d35351
+LOCK_GREEN piece=piece-a lock=e2811f329216952c0b66b54d8d9030dc73d35351 candidate=238afc36de59718e42df681b6865abba3b7754dd cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 9s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 428ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-4i8wtL/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 3ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 45ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:36
+   Duration  252ms (transform 49ms, setup 0ms, collect 85ms, tests 53ms, environment 1ms, prepare 361ms)
+
+: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "NOTE lock-remade 1 ğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğğ",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ expectTheNote lock/fixtures/anew.ts:173:47
+    171| /** `note` said once, before every offence and before the verdict (SPE…
+    172| export function expectTheNote(answer: Answer, note: string): void {
+    173|   expect(remadeNotesOf(answer), tail(answer)).toEqual([note]);
+       |                                               ^
+    174|   const said = answer.lines.indexOf(note);
+    175|   const offences = answer.lines.flatMap((line, at) => (line.startsWith…
+ ❯ lock/verify-anew-reading.test.ts:70:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason with inner spaces, quotes and a colon, said as given → NOTE lock-remade <n> <the last reason>, LOCK_GREEN
+AssertionError: JUDGE extracted lock=77df7ab022f0341401479369fe887b045e84265c
+LOCK_GREEN piece=piece-a lock=77df7ab022f0341401479369fe887b045e84265c candidate=89194e884119fc410a44dcc4a126535459323da5 cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 10s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 453ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-B36mPr/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 37ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:37
+   Duration  263ms (transform 55ms, setup 0ms, collect 74ms, tests 44ms, environment 1ms, prepare 345ms)
+
+: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "NOTE lock-remade 1 kept  as given: the logs \"a.log\" and \"b.log\"",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ expectTheNote lock/fixtures/anew.ts:173:47
+    171| /** `note` said once, before every offence and before the verdict (SPE…
+    172| export function expectTheNote(answer: Answer, note: string): void {
+    173|   expect(remadeNotesOf(answer), tail(answer)).toEqual([note]);
+       |                                               ^
+    174|   const said = answer.lines.indexOf(note);
+    175|   const offences = answer.lines.flatMap((line, at) => (line.startsWith…
+ ❯ lock/verify-anew-reading.test.ts:70:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason given twice — kept as given, not made a set → NOTE lock-remade <n> <the last reason>, LOCK_GREEN
+AssertionError: JUDGE extracted lock=a7a8dc321fdbc9742cee131513c4ad67271ba3ed
+LOCK_GREEN piece=piece-a lock=a7a8dc321fdbc9742cee131513c4ad67271ba3ed candidate=d8b1a6873a9e0853353cbd91da6d3bf0a44a5cd9 cases=12
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 467ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-8FigVp/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 42ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  16:43:38
+   Duration  266ms (transform 103ms, setup 0ms, collect 158ms, tests 50ms, environment 1ms, prepare 317ms)
+
+: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "NOTE lock-remade 2 the same reason",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ expectTheNote lock/fixtures/anew.ts:173:47
+    171| /** `note` said once, before every offence and before the verdict (SPE…
+    172| export function expectTheNote(answer: Answer, note: string): void {
+    173|   expect(remadeNotesOf(answer), tail(answer)).toEqual([note]);
+       |                                               ^
+    174|   const said = answer.lines.indexOf(note);
+    175|   const offences = answer.lines.flatMap((line, at) => (line.startsWith…
+ ❯ lock/verify-anew-reading.test.ts:70:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/82]⎯
+
+ FAIL  lock/verify-anew-reading.test.ts > a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > an empty record → that file is no lock and protects nothing: lock-commit-impure <that commit> <the new test>, nothing installed
+AssertionError: JUDGE extracted lock=11d64bfb187a9fb448d5c2b6ef241da83fce485b
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=11d64bfb187a9fb448d5c2b6ef241da83fce485b candidate=f8b80100f8a1846917519d1cb0741998c21ddcb4 offences=1
+
+: expected [ 'install-failed' ] to deeply equal [ 'lock-commit-impure' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "lock-commit-impure",[39m
+[31m+   "install-failed",[39m
+[2m  ][22m
+
+ ❯ expectImpureBy lock/fixtures/anew.ts:190:65
+    188| export function expectImpureBy(answer: Answer, piece: string, impure: …
+    189|   const offences = offencesOf(answer);
+    190|   expect(offences.map((offence) => offence.kind), tail(answer)).toEqua…
+       |                                                                 ^
+    191|   const [named, ...said] = offences[0]?.detail.split(" ") ?? [];
+    192|   expect(namesCommit(named, impure), `${named} does not name ${impure}…
+ ❯ lock/verify-anew-reading.test.ts:102:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/82]⎯
+
+ FAIL  lock/verify-anew.test.ts > the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > lock said REMADE 1 <reason> as the line before LOCK_WRITTEN
+ FAIL  lock/verify-anew.test.ts > the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > verify → NOTE lock-remade 1 <reason>, and LOCK_GREEN, exit 0 — judged from the commit that made it anew (SPEC §5.4 items 2 and 3)
+ FAIL  lock/verify-anew.test.ts > the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > the lock at HEAD holds "remade": ["<reason>"] as its last key, and format 1
+ FAIL  lock/verify-anew.test.ts > a second time (SPEC §5.5): --anew <another>, committed alone > lock said REMADE 2 <another>
+ FAIL  lock/verify-anew.test.ts > a second time (SPEC §5.5): --anew <another>, committed alone > verify → NOTE lock-remade 2 <another>, and LOCK_GREEN
+ FAIL  lock/verify-anew.test.ts > a second time (SPEC §5.5): --anew <another>, committed alone > the lock at HEAD holds both reasons, the first first, as its last key
+ FAIL  lock/verify-anew.test.ts > the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a locked test changed and staged after the heal → the note, then protected-changed alone; LOCK_RED offences=1, nothing installed
+ FAIL  lock/verify-anew.test.ts > the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > product staged so that a locked case fails, after the heal → the note before the run's offences; LOCK_RED
+Error: lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ writeLockAnew lock/fixtures/anew.ts:108:32
+    106| export async function writeLockAnew(repo: string, piece: string, reaso…
+    107|   const answer = await lockAnew(repo, piece, reason, ...dirs);
+    108|   if (answer.code !== 0) throw new Error(`lock ${piece} --anew ended w…
+       |                                ^
+    109|   return answer;
+    110| }
+ ❯ lock/verify-anew.test.ts:50:18
+ ❯ lock/verify-anew.test.ts:85:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/82]⎯
+
+ FAIL  lock/verify-anew.test.ts > a lock made anew is a lock commit like any other: committed with a path no lock protects, it is impure in its turn (SPEC §5.4 item 3) > → lock-commit-impure <that commit> <its path>, the note before it; the trap's commit is no longer in the range
+Error: lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ writeLockAnew lock/fixtures/anew.ts:108:32
+    106| export async function writeLockAnew(repo: string, piece: string, reaso…
+    107|   const answer = await lockAnew(repo, piece, reason, ...dirs);
+    108|   if (answer.code !== 0) throw new Error(`lock ${piece} --anew ended w…
+       |                                ^
+    109|   return answer;
+    110| }
+ ❯ lock/verify-anew.test.ts:168:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/82]⎯
+
+ FAIL  lock/verify-anew.test.ts > it heals one piece, not its neighbours (SPEC §5.5) > one made anew → it is green with its note; the other still red by the same offence, with no note
+ FAIL  lock/verify-anew.test.ts > it heals one piece, not its neighbours (SPEC §5.5) > the other made anew too → it is green with its own note; verify --all → LOCKS_GREEN pieces=2, a note for each
+Error: lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ writeLockAnew lock/fixtures/anew.ts:108:32
+    106| export async function writeLockAnew(repo: string, piece: string, reaso…
+    107|   const answer = await lockAnew(repo, piece, reason, ...dirs);
+    108|   if (answer.code !== 0) throw new Error(`lock ${piece} --anew ended w…
+       |                                ^
+    109|   return answer;
+    110| }
+ ❯ lock/verify-anew.test.ts:190:5
+ ❯ lock/verify-anew.test.ts:203:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/82]⎯
+
+ FAIL  lock/verify-anew.test.ts > it heals one piece, not its neighbours (SPEC §5.5) > both made anew and committed in one commit of the two lock files alone — such a commit is pure → both green, each with its note
+Error: lock piece-a --anew ended with 2: LOCK_REFUSED --anew is not known — usage: cli.ts lock <piece> [<dir>…] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]
+
+
+ ❯ writeLockAnew lock/fixtures/anew.ts:108:32
+    106| export async function writeLockAnew(repo: string, piece: string, reaso…
+    107|   const answer = await lockAnew(repo, piece, reason, ...dirs);
+    108|   if (answer.code !== 0) throw new Error(`lock ${piece} --anew ended w…
+       |                                ^
+    109|   return answer;
+    110| }
+ ❯ lock/verify-anew.test.ts:228:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/82]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  82 failed | 30 passed (112)
+   Start at  16:43:26
+   Duration  38.79s (transform 98ms, setup 0ms, collect 142ms, tests 38.11s, environment 0ms, prepare 162ms)
+

@@ -716,6 +716,25 @@ audit: a bench-only role that reads `os` whole and writes nothing, proved so. It
 bench modules' cleanup after a failure, the bench's own connections freed of the driver's environment variables, and
 a way to make a lock anew on purpose.
 
+*Done, part 13a of five (2026-12-07; the cut and the contract: `piece-13/SPEC.md` §2, §5) — a lock made anew on
+purpose. `lock <piece> --anew <reason>` adds the reason to the lock's record `remade` (last key, oldest first, never
+sorted, carried by every later lock; `format` stays 1), so a lock's bytes change when nothing else does and a lock
+commit can be moved past an impure one that was pushed; `verify` says `NOTE lock-remade <n> <the last reason>`
+before any offence; a record that is not a non-empty list of reasons makes the text no lock file wherever it is
+read. The root script `foundation:bench` stands as a stub (`BENCH_NOT_BUILT`, exit 1) at its final path,
+`foundation/bench/src/command/cli.ts`. Commits: `0a0b4ccf` the frame · `1258f629` the tests (92 new cases, 82 red
+before the code and 10 that pin what must not move — `piece-13/evidence/13a-red-at-the-tests-commit.log`) ·
+`7678e4c7` the code (four files of `foundation/lock/src/`, +72 −13; the tests untouched) · `516f6428` locks 1–11
+made again once, nothing removed from any. `verify --all` at `516f6428`: the typecheck 0, eleven locks green
+(lock 2 now 255 cases), piece 13 owed (`piece-13/evidence/13a-verify-all.log`). **The order departed from the
+door's on purpose** (SPEC §5.7): the tool's files are protected in every lock, so the tests were committed alone
+before the code and the locks made after it — one round instead of two; the code's hand could not touch the tests
+(`git diff 1258f629 7678e4c7 -- foundation/tests/` is empty). Not taken, with reasons: SPEC §5.6. Known and left:
+a reason may hold a format character or, written by hand into a lock file, a lone surrogate; `--rev` given twice
+still keeps the last. No audit yet: piece 13 has one blind pass after part 13d. Costs: one lead session; two
+Opus 5.5 hands at max (387k the tests, 260k the code). **For 13b:** it touches locked test fixtures — locks 1 and
+5–10 are made again after it, by the same order (tests alone, code, locks).*
+
 **14 — the stage's verdict.** All of: `BENCH_GREEN` at the final revision; pieces 9, 10 and 12 passed, or each open
 finding named as an open condition; one blind audit pass by two auditors over the stage's commits — its GPT auditor's
 pass is the one pieces 1 and 2 are owed, and it answers what piece 8 left open (whether the functions pass strips a
