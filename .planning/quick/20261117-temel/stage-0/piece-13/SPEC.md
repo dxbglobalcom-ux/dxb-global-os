@@ -116,8 +116,15 @@ The lock file gains one optional field, last in the text, after `cases`:
 - `format` stays `1`. **[lead]** The tool of an older lock commit reads the lock files of later commits when it
   judges purity (`structure.ts` 13–17) and takes a text of another format for no lock at all; it ignores a key it does
   not know. A new format would turn older judges blind; a new optional key does not.
-- **A reason** is a text of 1 to 200 characters that holds no control character (so no line break) and neither
-  begins nor ends with white space. Anything else is refused where it is given, and is not a lock file where it is read.
+- **A reason** is a text of 1 to 200 characters (counted as code points) that holds no control character — Unicode's:
+  C0, DEL and C1 — and no line or paragraph separator (U+2028, U+2029), so no line break of any kind, and neither
+  begins nor ends with white space (the no-break space is white space). A reason given twice stands twice. Anything
+  else is refused where it is given, and is not a lock file where it is read — by `verify` of its own piece, by `lock`
+  reading HEAD's (such a HEAD holds no lock of the piece), and when another piece's purity is judged (it protects nothing).
+- **Said as given.** `REMADE` and `NOTE lock-remade` say the reason exactly as it stands in the record, never
+  folded or shortened. `--anew` takes the next argument as its value, whatever it spells. `serializeLock` given an
+  empty list writes no key. The note stands after the `JUDGE` line; a `LOCK_REFUSED` is not a verdict and carries no
+  note. Where several refusals apply, which is said is not fixed. (Settled after the tests' hand asked, 2026-12-07.)
 
 ### 5.3 `lock <piece> [<dir>…] [--anew <reason>]`
 

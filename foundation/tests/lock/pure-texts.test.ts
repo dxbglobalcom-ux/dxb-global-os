@@ -109,3 +109,90 @@ describe("serializeLock — the same lock gives the same bytes", () => {
     expect(serializeLock(other)).not.toBe(serializeLock(written));
   });
 });
+
+// Piece 13 SPEC §5.2 and §5.5 "The pure text": the record of a lock made anew
+// on purpose. A lock small enough that its whole text is spelled here.
+describe("serializeLock — the record of a lock made anew", () => {
+  const TEST = "foundation/tests/subject/a.test.ts";
+  const ID = "0123456789abcdef0123456789abcdef01234567";
+  const FIRST = "the lock commit was pushed with an evidence log";
+  const SECOND = "again: made anew a second time";
+
+  const small: LockFile = {
+    format: 1,
+    piece: "piece-a",
+    dirs: ["foundation/tests/subject"],
+    config: "foundation/tests/vitest.config.ts",
+    protected: { [TEST]: ID },
+    scripts: { "foundation:lock": "node lock" },
+    cases: [{ file: TEST, suite: ["outer"], name: "first", count: 1 }],
+  };
+
+  /** Its text up to the last case: the same whether it was made anew or not. */
+  const UP_TO_THE_LAST_CASE = [
+    "{",
+    '  "format": 1,',
+    '  "piece": "piece-a",',
+    '  "dirs": [',
+    '    "foundation/tests/subject"',
+    "  ],",
+    '  "config": "foundation/tests/vitest.config.ts",',
+    '  "protected": {',
+    '    "foundation/tests/subject/a.test.ts": "0123456789abcdef0123456789abcdef01234567"',
+    "  },",
+    '  "scripts": {',
+    '    "foundation:lock": "node lock"',
+    "  },",
+    '  "cases": [',
+    "    {",
+    '      "file": "foundation/tests/subject/a.test.ts",',
+    '      "suite": [',
+    '        "outer"',
+    "      ],",
+    '      "name": "first",',
+    '      "count": 1',
+    "    }",
+  ];
+  const NEVER_MADE_ANEW = [...UP_TO_THE_LAST_CASE, "  ]", "}", ""].join("\n");
+  const MADE_ANEW_TWICE = [
+    ...UP_TO_THE_LAST_CASE,
+    "  ],",
+    '  "remade": [',
+    '    "the lock commit was pushed with an evidence log",',
+    '    "again: made anew a second time"',
+    "  ]",
+    "}",
+    "",
+  ].join("\n");
+
+  it("a lock without the record → no remade key: the very text the tool wrote before piece 13", () => {
+    expect(serializeLock(small)).toBe(NEVER_MADE_ANEW);
+  });
+
+  it("a lock made anew twice, its reasons not in sorted order → remade the last key, after cases, the reasons in the order given", () => {
+    expect(serializeLock({ ...small, remade: [FIRST, SECOND] })).toBe(MADE_ANEW_TWICE);
+  });
+
+  it("the record given before every other key → still written last", () => {
+    const recordFirst: LockFile = {
+      remade: [FIRST, SECOND],
+      cases: small.cases,
+      scripts: small.scripts,
+      protected: small.protected,
+      config: small.config,
+      dirs: small.dirs,
+      piece: small.piece,
+      format: 1,
+    };
+    expect(serializeLock(recordFirst)).toBe(MADE_ANEW_TWICE);
+  });
+
+  it("the same reasons in the other order → other bytes: the one list of a lock whose order is its meaning is never sorted", () => {
+    expect(serializeLock({ ...small, remade: [SECOND, FIRST] })).not.toBe(serializeLock({ ...small, remade: [FIRST, SECOND] }));
+  });
+
+  it("a reason given twice stands twice: the reasons are kept as given, not made a set", () => {
+    const tail = ["  ],", '  "remade": [', '    "the same reason",', '    "the same reason"', "  ]", "}", ""].join("\n");
+    expect(serializeLock({ ...small, remade: ["the same reason", "the same reason"] })).toBe(`${UP_TO_THE_LAST_CASE.join("\n")}\n${tail}`);
+  });
+});
