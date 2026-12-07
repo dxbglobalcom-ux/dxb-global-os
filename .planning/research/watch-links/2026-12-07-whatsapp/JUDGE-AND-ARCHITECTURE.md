@@ -410,7 +410,12 @@ His caution governs the reading: *"bunlarınki yüzde elli, yüzde elli… sen o
 - **The affiliate line (A13) — built, with a test ledger.** His word of the evening of 2026-12-07: the form is the one that
   earns — UGC videos from the accounts the holding opens, as the man in the reel does (*"Biz kimiz ki daha? Bizi kim
   tanıyor ki?… hesaplar oluşturulacak, güzel UGC şeyleri oluşturulacak"*); "the presenter speaks for the holding's
-  studio" below was the earlier lead's form and yields to it (rule: every revenue method in the form that earns). His ruling of 2026-12-07: a product we used and tested,
+  studio" below was the earlier lead's form and yields to it (rule: every revenue method in the form that earns).
+  His word on the label: separate Instagram accounts are opened for the AI-made UGC presenters; the profile says
+  "AI-generated profile", the advertisement itself carries no AI line (*"reklama yazmayız ama hesaba AI generated
+  profile deriz"*) — the form Mark Tilbury's three test accounts show (B43's leg, video LlhTEttKcwQ). He named that
+  test as the same method with one difference: there the product is the seller's own. His order: find the most
+  profitable form of this method. His ruling of 2026-12-07: a product we used and tested,
   advertised by our own presenter, is not deception. The flow: a product or tool enters the holding's real work →
   the test ledger records the use (who, which job, dates, measures, defects, footage) → only then is a video
   scripted → a claim checker matches every sentence to the ledger, and the presenter says what the ledger holds,
