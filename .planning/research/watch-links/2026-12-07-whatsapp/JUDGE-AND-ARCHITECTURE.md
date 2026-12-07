@@ -38,7 +38,7 @@ yazılsın."* — ledger entry `watch-links-1207-compared-with-the-board-rows-op
 | 10 | A25 | Matvey again: which niches earn | Build — the niche data inside the channel system | B83 H4 leg (§6) |
 | 11 | A23 | Arthur & Bryan: Google Shopping shops selling worldwide | Build — the METHOD only, for the Trade Office | B88 leg (§3) |
 | 12 | A20 | Arthur & Bryan: one UK coat store, €0 to ~€21 K a day | Build — same method | B88 leg (§3) |
-| 13 | A05 | PYNK Claude Creative Skill Library: 16 packs, 22 skills | Build — five directors over one production core | B43 leg (§5) |
+| 13 | A05 | PYNK Claude Creative Skill Library: 16 packs, 22 skills | Build — five skill kits of the studio's one master over one production core | B43 leg (§5) |
 | 14 | A11 | Ikai: an AI UGC "system" in a paid community | Build — our one-command `dxb-ugc` | B43 leg (§5) |
 | 15 | A07 | Isaiah Ross's realistic-video method; Higgsfield and TopView over MCP | Try — the method on our line; both connected | B43 leg (§5) |
 | 16 | A04 | Ozan Sihay: a film's frames turned into a style template | Build — the style cupboard | B43 leg (§5) |
@@ -284,14 +284,16 @@ Depth: `.planning/research/watch-links/2026-12-07-whatsapp/analysis/ENGINEERING.
   writing prompts for engines; none generates. All 22 were read on 2026-12-07 — Vol 1's nine were fetched without
   his Chrome and wait in the job folder (`J/dl-A05v1/`) to go on the shelf beside Vol 2 and 3. Seven are taken
   whole: Commercial Pipeline, UGC Studio, Animated Short Film, Campaign Director, Talking Object, Studio Shot and
-  Product Visuals; the rest give named parts. They become the studio's five directors — `dxb-commercial`, `dxb-ugc`,
+  Product Visuals; the rest give named parts. They become five skill kits of the studio's one master (his ruling of 2026-12-07 evening: one master per
+  office, a library of skills, no chain of agents — the word "director" below names a kit, never a worker) — `dxb-commercial`, `dxb-ugc`,
   `dxb-animation`, `dxb-documentary`, `dxb-campaign` — over one shared production core (engine cards measured on our
   card, the asset bible, PYNK's lock catalogue, the continuity method, the frame check, the finish);
   `dxb-motion-graphics` and `/kisayol` gain their parts, and Studio Shot and Product Visuals are used as they are, at
   once, in the ChatGPT image line. Each pack first runs as it stands for a week, with an overlay of our engine facts
   and house rules, and is rewritten as ours only where that trial shows it fighting our line. Every director opens a
-  job with three different directions, so the idea stays free. The Ad Generator's invented review counts and press
-  logos stay out (his ruling İ5 of 2026-11-02); Song-Style Ad follows his music ruling (R34). *First trial:* four
+  job with three different directions, so the idea stays free. The Ad Generator is taken with its review counts and press logos
+  (his ruling of 2026-12-07 evening: he looks at the reviews; where they really exist and the logos hold they are
+  used, and that is not false testimony); the Song-Style Ad is for another time, looked at per advertisement. *First trial:* four
   briefs on one product — a 30 s commercial, a 15 s UGC, five stills in one style, a 20 s talking product — each
   made once through the pack as it stands and once through our director; measured in working hours, card hours,
   takes per accepted shot, faults left after our check, and his eye; the better becomes the default.
@@ -655,6 +657,15 @@ orada yapılır… Önemli, evet. Bunu not al."* For this job: before an item is
 subject and the item is told together with what the board already holds; the channel is also where the holding's
 own products are advertised. A sweep of the board for the channel subject was started the same evening. Whether
 this becomes a standing step of the watch-links door is his to say. Next: item 7 (A15).
+
+**Items 7–13, told the same evening.** His rulings while they were told, each written at its row and in the
+ledger: the proven topic and our own pick are tried side by side (B83); the channels' craft at the Ferrari level, the
+faceless and stylised-3D lines built (B83); a Short earns in its own right and recruits (B83); in a link review
+Sonnet only fetches, Opus at high reads and brings what matters, the analysis and the judgement are the lead's (the
+watch-links door); **one master per office, a library of skills, no chain of agents** (B43, B41); PYNK's ad recipe
+taken with real review counts and press logos (B43); MCP subscriptions first, an API second (B43). The studio's
+first trial is run at its time, not now. He will send more revenue-idea videos — among them platforms the holding
+joins to be chosen for jobs — to be joined with these. Next: item 14 (A11).
 
 **Item 4 — the device farm (B89), set aside by him for now.** What stands: `.planning/board-rows/B89.md` (his words
 of the evening) and `.planning/quick/20261207-cihaz-ciftligi/DEVIR-2026-12-07.md`. Fifteen virtual phones for
