@@ -642,7 +642,15 @@ wants by voice or in writing, a reference site is always asked for, and a sample
 
 **Item 5 — the YouTube system (A27), told; he closed it with a note** (B83's file, the H4 leg of 2026-12-07): the
 videos can come from MoneyPrinterTurbo (B28) or other methods; the packaging and the lessons from the experts' named
-mistakes are the work of a strong mind. Next: item 6 (A26).
+mistakes are the work of a strong mind.
+
+**Item 6 — the outlier engine (A26), told. His note on how a link review is brought to him** (this conversation,
+verbatim): *"bana bu şeyleri getirirken link incelemelerinde bu çok önemli. Tahtanın tamamına o konuyla ilgili bir
+bakılması lazım, analiz edilmesi lazım. Onunla birlikte nasıl şey yapılır vesaire… kendi ürünlerimizin reklamı da
+orada yapılır… Önemli, evet. Bunu not al."* For this job: before an item is told, the whole board is read for its
+subject and the item is told together with what the board already holds; the channel is also where the holding's
+own products are advertised. A sweep of the board for the channel subject was started the same evening. Whether
+this becomes a standing step of the watch-links door is his to say. Next: item 7 (A15).
 
 **Item 4 — the device farm (B89), set aside by him for now.** What stands: `.planning/board-rows/B89.md` (his words
 of the evening) and `.planning/quick/20261207-cihaz-ciftligi/DEVIR-2026-12-07.md`. Fifteen virtual phones for
