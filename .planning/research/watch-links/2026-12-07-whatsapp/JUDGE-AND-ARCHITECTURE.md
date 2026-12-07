@@ -570,10 +570,11 @@ Depth: `.planning/research/watch-links/2026-12-07-whatsapp/analysis/ENGINEERING.
 ## 9. Open with him
 
 - Not heard: his 13-second voice note of 2026-12-06 17:48 (with A25).
-- Two boundary questions the book line meets when its radar proposes them: books for other religions' festivals
-  (Christmas, Easter, Halloween — large seasonal shelves) and Quranic verses on goods. The Islamic boundaries are
-  his; until he rules, the radar keeps them out.
-- The Ramadan window: the first two Ramadan books must be submitted by about 2026-12-28, while B83 opens a line for
-  sale when the key is turned — whether the book line goes ahead of that is his word.
+- ANSWERED by him 2026-12-07 evening (this conversation): books for other religions' festivals are not made —
+  *"Yok, başka dinlere biz karışmıyoruz."* The radar keeps them out for good. Quranic verses on goods: still open.
+- ANSWERED by him 2026-12-07 evening: the book line does not go on sale ahead of the holding — *"Şu an şirket tam
+  kurulmadı. Holding tam başlayınca satışa başlayacağız. Sistemin kurulmasını, her şeyin hazır olmasını
+  istiyoruz."* The 2026-12-28 Ramadan date is a fact of the calendar, not a deadline we chase; the system is built
+  and made ready.
 - Two of B41's changes touch what he keeps: moving `dxb-team2` (kept on his word) and turning off the claude-mem
   plugin's 37 skill listings.
