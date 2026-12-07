@@ -93,4 +93,4 @@ redoes exactly one source and never the finished ones.
 ## Boundary
 
 Reading is not building. The programme that turns findings into work lives on the open work board
-(row **C42**), and each project lands in the spec that already owns its contract.
+(row **C42**), and each project lands in the plan and the contract text that own the part.

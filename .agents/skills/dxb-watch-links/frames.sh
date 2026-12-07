@@ -6,7 +6,7 @@ J="$1"; v="$2"; shift 2
 d="$J/frames/$(basename "${v%.*}")"; mkdir -p "$d"
 files=()
 for s in "$@"; do ffmpeg -v error -y -ss "$s" -i "$v" -frames:v 1 -q:v 2 "$d/t$s.jpg" < /dev/null && files+=("$d/t$s.jpg"); done
-python3 -I - "$d/sheet-$(date +%s).jpg" "${files[@]}" <<'EOF'
+python3 -I - "$(mktemp --suffix=.jpg "$d/sheet-$(date +%s)-XXXX")" "${files[@]}" <<'EOF'
 import sys
 from PIL import Image
 out, fs = sys.argv[1], sys.argv[2:]

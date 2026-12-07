@@ -58,7 +58,7 @@ An unregistered approval claim fails `pnpm verify:ledger`.
 - what changed, and why
 - the command and the decisive output line
 - what could **not** be machine-checked, labelled and listed apart
-- the registered adaptation written into the owning spec
+- the registered adaptation written into the plan and the contract text that own the part
 - the boundary: what this row deliberately did **not** do
 
 ## A skipped contract

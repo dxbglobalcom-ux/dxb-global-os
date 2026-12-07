@@ -10,7 +10,14 @@ This file cuts PLAN.md §6 "stage 0" into pieces a session can finish. It was au
 PLAN.md has not decided; a choice PLAN.md left to the build is marked **[choice]**, and the one place where the
 measurements change PLAN.md's wording is marked **[adaptation]**.
 
+*2026-12-07:* the Done notes below stay as records; their "For stage 1", "For stage 5", "For piece 13" and "For piece
+14" sentences are instructions, and what binds for each is PLAN.md §12 — a note written when a company database still
+stood is read as a duty of the company's first install.
+
 ## 1. The adaptation — the foundation gets a bench of its own [adaptation]
+
+*2026-12-07:* since the cut of 2026-11-30 the bench makes the platform alone; there is no earlier schema beside `os`,
+no company database and no move (PLAN.md §1, §6).
 
 PLAN.md §6 says: the new schema "beside the old one in the construction engine … with the old battery running beside
 it". Two measured facts made that unsound on the old bench:
@@ -39,8 +46,8 @@ so the move reads that installer before the foundation's roles are created there
 
 ## 2. What stage 0 must leave standing (PLAN.md §6, §2 A, §2 K, §2 C, §2 M, N.1, §8)
 
-The chain's runner · the roles and the new schema beside the old one · the clean-install, failed-file and upgrade
-proofs · the test lock · the measured separation of tables, roles, clock and broadcast targets · the in-process tool
+The chain's runner · the roles and the schema `os` · the clean-install, failed-file and upgrade
+proofs · the test lock · the separation text of what crosses between `os` and the platform · the in-process tool
 door and per-turn usage, tried · the liveness table · the report of what an addition changed outside its own place ·
 and, before it, the folder's first cut and the scan of the board's open rows.
 
@@ -95,8 +102,8 @@ The new battery runs on the host; it carries its own guard that no company addre
 
 ## 5. How a piece is built
 
-1. **The carry list** (PLAN.md §2 K): before a piece's tests are signed, the old part it replaces is read once — its
-   tests, functions, views and RPCs — and each contract is kept, moved, rewritten or dropped with its reason.
+1. **The contract** (PLAN.md §2 K): the piece's SPEC is written from PLAN.md, his wishes and the notes earlier pieces
+   left for it; nothing of an earlier build is read.
 2. **What is unmeasured is measured first**; a contract is not signed on a guess.
 3. **The tests**, written from the contract by a hand that will not write the code; the lead reads them, sees them
    red for the right reason, commits them with their lock.
@@ -465,8 +472,8 @@ one name — for which the file itself was corrected in place, `on procedure` or
 named with reasons (§9.3). 443 cases in piece 6's lock, 178 in piece 7's. **For every later piece that adds a
 file to the real chain:** it writes the file first — the real snapshot's ledger line carries its hash — keeps it
 out of the tree while the tests are seen red, and commits it after the lock commit; the fixture's expected texts
-change by the ledger's positions alone. **For the pieces that use them (9 the broadcast, 10 the clock, 11 the
-queue):** on the company PUBLIC holds no EXECUTE on the 21 advisory-lock functions nor on `pg_notify()`, no
+change by the ledger's positions alone. **For the pieces that use them (9 the broadcast, 10 the clock, the
+stage-1 piece that builds the claim of parts and the wake):** on the company PUBLIC holds no EXECUTE on the 21 advisory-lock functions nor on `pg_notify()`, no
 TEMPORARY on the database and USAGE on `public` alone — what a new login needs of these the chain grants it by
 name, and it is tried on this bench with PUBLIC's taken away first. **For stage 5** (SPEC §9.4, each measured on
 the company on 2026-11-28 and measured again there, never assumed): the file's own selection is run before the
@@ -612,7 +619,7 @@ carried out for `pg_catalog`: on the company its superuser gives three by name �
 the installer before the chain starts (the chain's OWN lock needs it: older than this piece, found here), and
 `pg_advisory_xact_lock(bigint)` to `os_owner` and to `os_engine` after the chain's first file made them; the chain
 stops at `0006` by itself and goes on after the grant (`foundation/tests/clock/on-a-platform-closed-to-public.test.ts` holds the
-whole path with PUBLIC's taken away). **For piece 11 (the queue) and every later piece:** read this file's Done
+whole path with PUBLIC's taken away). **For the stage-1 piece that builds the claim of parts and the wake, and every later piece:** read this file's Done
 notes for a sentence that names your piece before the contract is written — the lead of this one read only its own
 paragraph. **For every later real file:** the `rows` text reads every table of the foundation's schemas (the
 clock's version row is in it; with an engine running its timestamps move — a rows proof is taken with the engine
@@ -639,22 +646,25 @@ environment holds none"; "cannot read" needs the wall of 0b.
 
 **13 — the bench command and the auditor's reach.** `pnpm foundation:bench`: the foundation's typecheck, a new
 instance, the proofs of piece 6, the whole new battery, every lock → `BENCH_GREEN`. A read connection for the stage's
-audit: a bench-only role that reads `os` whole and writes nothing, proved so.
+audit: a bench-only role that reads `os` whole and writes nothing, proved so. It takes what the pieces left it
+(PLAN.md §12): the intermittent connection timeout of a full run (its cause found, or named with what was tried), the
+bench modules' cleanup after a failure, the bench's own connections freed of the driver's environment variables, and
+a way to make a lock anew on purpose.
 
-**14 — the stage's verdict.** All of: `BENCH_GREEN` at the final revision; the old battery on the old bench compared
-case by case with its result of 2026-11-22 — no failure that was not there (PLAN.md §7's "stays green" is corrected
-to say this); pieces 9, 10 and 12 passed, or each open finding named as an open condition; one blind audit pass by two
-auditors over the stage's commits; the fixes; the bench command again on the fixed revision. Then the records:
-DATA_MODEL's change discipline in place, PLAN.md §6 and §8, the board row, STATE.
+**14 — the stage's verdict.** All of: `BENCH_GREEN` at the final revision; pieces 9, 10 and 12 passed, or each open
+finding named as an open condition; one blind audit pass by two auditors over the stage's commits — its GPT auditor's
+pass is the one pieces 1 and 2 are owed, and it answers what piece 8 left open (whether the functions pass strips a
+function's grants before its file runs); the fixes; the bench command again on the fixed revision. Then the records:
+the chain's contract text (PLAN.md §2 L), PLAN.md §8, the board row, STATE.
 
 ## 7. Order
 
-`0a` → `0b` (what touches stage 0) → `1` → `2` → `3` → `4` → `5` → `6` → `7` → `7b` → `8` → `9` → `10` → `13` → `14`;
-`11` and `12` beside, after `2`.
+`0a` → `0b` (what touches stage 0) → `1` → `2` → `3` → `4` → `5` → `6` → `7` → `7b` → `8` → `9` → `10`; then
+`11` and `12`, which may run beside each other; then `13`; then `14` (PLAN.md §6).
 
 ## 8. Risks
 
-1. **A second stack.** Memory and start time are measured in piece 1; if it cannot be afforded the cut returns here.
+1. **The bench's stack.** Measured in piece 1: it starts in 32 s and holds about 425 MiB.
 2. **The installer is not a superuser.** Measured in pieces 5, 9 and 10 before anything rests on it; a wall is
    brought back, never worked around.
 3. **The lock is a tool, not a judge.** It closes the routes both audits found; the lead's reading stays.
