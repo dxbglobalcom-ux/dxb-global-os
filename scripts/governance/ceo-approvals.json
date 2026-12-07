@@ -4593,5 +4593,13 @@
     "conditions": "CONFIRMED by him the same evening, asked whether it was written into the watch-links door: \"Watch link'e mi yazdın bu arada?… Evet, çok önemli.\"",
     "session": "Fable 5.2 session (the watch-links second successor) — dictated by him in the conversation, 2026-12-07 evening.",
     "where": ".claude/skills/dxb-watch-links/SKILL.md §3"
+  },
+  "stale-persona-text-removed-from-the-board-c41-closed-2026-12-07": {
+    "date": "2026-12-07",
+    "what": "Board text that still spoke of personas as existing, or as work still to do, is removed; the old row about the personas (C41) is closed with it — its subject went with his order of 2026-11-22. The holding's mission, vision and principle sentences kept in C41's file stay.",
+    "verbatim": "O tahtada bir satır alet personel, o ta eski ya, onları kaldırın. Silinsin öyle şeyler.",
+    "conditions": "Said after the lead proposed correcting the row that still read 'every persona rewritten'. Dated done-notes and his own quoted words were left as history.",
+    "session": "Fable 5.2 session (the watch-links second successor) — dictated by him in the conversation, 2026-12-07 evening.",
+    "where": "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md (C41, B74) · .planning/board-rows/{B74,B08,B84,B28,B30,B41,C37,C41}.md · .planning/STATE.md"
   }
 }
