@@ -21,8 +21,10 @@ only then installed. A paid thing is his click.
 | supabase (CLI) | 2.109.0 | the bench: a disposable local platform stack — Postgres with the real sign-in and broadcast (PLAN §0, §1) |
 | @supabase/supabase-js | 2.110.0 | the tests' client for sign-in and broadcast; no service of the system uses it yet |
 | pg-boss | 12.25.1 | the clock, in its own schema `os_clock`: **system routines only** — never the queue of work (PLAN §2 F) |
+| @anthropic-ai/claude-agent-sdk | 0.3.337 (its runtime binary: `claude` 2.1.337) | Anthropic's session runtime — a seat on that subscription runs through it (PLAN §2 G); installed 2026-12-07 for the seat's trial (stage 0, piece 12), in `foundation/seat` |
+| zod | 4.6.7 | the session runtime's peer: the shape of a tool's input at the tool door |
 
-Versions are pinned in the catalogue of `pnpm-workspace.yaml`; all ten foundation locks hash that file and
+Versions are pinned in the catalogue of `pnpm-workspace.yaml`; every foundation lock hashes that file and
 `pnpm-lock.yaml`, so a version changes only as a piece of its own, with its locks made again on purpose.
 
 ## 2. Fixed by the plan — installed with the part that needs it, measured then

@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@dxb-foundation/additions": "workspace:*",
     "@dxb-foundation/bench": "workspace:*",
     "@dxb-foundation/chain": "workspace:*",
     "@dxb-foundation/clock": "workspace:*",
