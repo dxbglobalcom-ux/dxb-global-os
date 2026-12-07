@@ -128,6 +128,15 @@ code:
 The command's git calls do not lean on the user's or the repository's configuration for what they print: paths are
 read NUL-separated, rename detection is switched off by flag, and no pager, colour or external diff takes part.
 
+**Settled by the tests' hand where the lines above left a question, and taken by the lead (2026-12-07):** a commit
+is written in the text with its full id, in the `range` line and in every sighting; each chain path is named once;
+a refusal prints `ADDITIONS_REFUSED <reason>` as its last line and never `ADDITIONS_REPORTED`; the options may come
+in any order; a side of the range that reads like an option (`--output=…`) is refused before git is given it, and
+nothing is written; `db/reference/<S>` with neither an extension nor a rest is nobody's subject; "by code unit" is
+the order of UTF-16 code units, which is neither the order of code points nor of git's bytes; the command's own
+file reaches its package by a relative import, so a copy of the package placed in another repository reads that
+repository by default.
+
 ## 6. The tests, written before the code is committed
 
 In `foundation/tests/additions/`, by a hand that will not write the code, from this contract alone. Every
@@ -185,6 +194,11 @@ One blind audit pass follows (the construction door); its fixes are tested.
 - A boxed third-party product an office runs (PLAN.md §2 M, [0b · B84]) is named by the report only as far as its
   files lie in the repository.
 - A merge shows a side line's path twice (§4).
+- A path is read as UTF-8: a file name that is not valid UTF-8 is listed with a replacement character.
+- A failure that is no refusal — git missing, git failing on a range it had accepted — is written to standard
+  error with exit 70, so that it is never taken for one of §5's three exits (the code hand's choice, taken).
+- The words of the environment that would send git to another repository, index or object store (`GIT_DIR` and its
+  kind) are cleared for every git call; the user's other git variables are not.
 
 ## 9. Done when
 
