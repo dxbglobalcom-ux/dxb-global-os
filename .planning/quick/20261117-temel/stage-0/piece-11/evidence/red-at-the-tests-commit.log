@@ -1,0 +1,1617 @@
+JUDGE extracted lock=7369750ba4e02c7378e943f78576dec0973ab4ba
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 38m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 564ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-LouVKn/candidate/foundation/tests
+
+ ❯ additions/report-kinds-and-places.test.ts (7 tests | 7 failed) 161ms
+   × the kinds of a change outside the office > an added, a modified and a deleted path outside are each listed with its kind 29ms
+     → not built
+   × the kinds of a change outside the office > the report itself holds the office, both full ids, the count and each entry with its sightings 17ms
+     → not built
+   × the kinds of a change outside the office > a range given by names reports the full ids its names resolved to 19ms
+     → not built
+   × the kinds of a change outside the office > a type change and a mode-only change are each modified 17ms
+     → not built
+   × what lies inside the office > changes in the folder and in the subject's chain files are not listed: the folder's counted once per path, the chain's counted and named 31ms
+     → not built
+   × generated files > are listed apart from the outside paths, each with its sightings 24ms
+     → not built
+   × moves, read without rename detection > a move out shows its new path added, a move in its old path deleted, a move wholly outside both ends — content unchanged 23ms
+     → not built
+ ❯ additions/report-range.test.ts (17 tests | 17 failed) 299ms
+   × every commit of the range is read by itself > a path added and removed within the range is listed with both sightings, in order 34ms
+     → not built
+   × every commit of the range is read by itself > a path changed and changed back is listed with both sightings, in order 29ms
+     → not built
+   × every commit of the range is read by itself > a commit before from and one after to are not read 38ms
+     → not built
+   × every commit of the range is read by itself > a merge is read against its first parent and the side line's commits are read too: the side line's path is seen twice 38ms
+     → not built
+   × every commit of the range is read by itself > a range whose first commit has no parent reads that commit against the empty tree 30ms
+     → not built
+   × an empty range > from equal to to is a report of no commit, not a refusal 12ms
+     → not built
+   × an empty range > to behind from is a report of no commit, its two ends as given 19ms
+     → not built
+   × what is refused > a range with no two dots: main 12ms
+     → expected error to be instance of Refused
+   × what is refused > a range with three dots: main...main 10ms
+     → expected error to be instance of Refused
+   × what is refused > a range with two pairs of dots: main..main..main 11ms
+     → expected error to be instance of Refused
+   × what is refused > a range with a missing from: ..main 11ms
+     → expected error to be instance of Refused
+   × what is refused > a range with a missing to: main.. 10ms
+     → expected error to be instance of Refused
+   × what is refused > a range with a from that names no commit: nosuch..main 9ms
+     → expected error to be instance of Refused
+   × what is refused > a range with a to that names no commit: main..nosuch 12ms
+     → expected error to be instance of Refused
+   × what is refused > a range with a side that names a tree, not a commit: main^{tree}..main 12ms
+     → expected error to be instance of Refused
+   × what is refused > a side that reads like an option is refused, and writes nothing 11ms
+     → expected error to be instance of Refused
+   × what is refused > a directory that is not a git repository 0ms
+     → expected error to be instance of Refused
+ ❯ additions/command-reads-only-commits.test.ts (7 tests | 7 failed) 437ms
+   × only commits are read > an uncommitted change, a staged one and an untracked file outside the office do not appear 62ms
+     → exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+   × only commits are read > after the command, the repository's status, refs and object count are what they were 62ms
+     → exit 70
+
+not built
+: expected 70 to be +0 // Object.is equality
+   × the repository read > --repo is read from another working directory: a repository with other commits on the same names 69ms
+     → exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+   × the repository read > without --repo, the repository the command's own file lies in is read, not the working directory 68ms
+     → exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+   × the repository's own configuration > with no configuration of its own, the moves are both their ends 59ms
+     → exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+   × the repository's own configuration > a configuration that turns rename detection on gives the same text 61ms
+     → exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+   × the repository's own configuration > a configuration that turns colour on and quotes paths gives the text with every path as its own bytes 55ms
+     → exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+ ❯ additions/report-text.test.ts (6 tests | 6 failed) 95ms
+   × a path is written as a JSON string > a path with a space, a non-ASCII letter, a quote and a newline each stays on its own line 24ms
+     → not built
+   × the sort is by code unit, never by locale > an upper-case name comes before a lower-case one, in the chain, outside and generated lists alike 18ms
+     → not built
+   × the sort is by code unit, never by locale > a letter outside the basic plane, two code units beginning 0xD83D, comes before U+FF5E — the order of code points and of git's bytes would differ 19ms
+     → not built
+   × the same call twice > gives the same report and the same text 33ms
+     → not built
+   × the text of a report, by itself (pure) > writes every line of SPEC §5 in its order and ends with one newline 0ms
+     → not built
+   × the text of a report, by itself (pure) > a report of nothing is six lines 0ms
+     → not built
+ ❯ additions/place-of-a-path.test.ts (74 tests | 74 failed) 12ms
+   × the folder > offices/web is folder 2ms
+     → not built
+   × the folder > offices/web/page.ts is folder 0ms
+     → not built
+   × the folder > offices/web/deep/down/page.ts is folder 0ms
+     → not built
+   × the folder > offices/web-2/x is outside 0ms
+     → not built
+   × the folder > offices/webx is outside 0ms
+     → not built
+   × the folder > offices/webx/page.ts is outside 0ms
+     → not built
+   × the folder > offices/Web/page.ts is outside 0ms
+     → not built
+   × the folder > offices is outside 0ms
+     → not built
+   × the folder > offices/we is outside 0ms
+     → not built
+   × the folder > elsewhere/offices/web/page.ts is outside 0ms
+     → not built
+   × the chain subject > db/schema/0010-web.sql is the subject's 0ms
+     → not built
+   × the chain subject > db/schema/1-web.sql is the subject's 1ms
+     → not built
+   × the chain subject > db/schema/0010-web-tables.sql is the subject's 0ms
+     → not built
+   × the chain subject > db/schema/0010-web-tables-and-views.sql is the subject's 0ms
+     → not built
+   × the chain subject > db/functions/web.sql is the subject's 0ms
+     → not built
+   × the chain subject > db/functions/web_open.sql is the subject's 0ms
+     → not built
+   × the chain subject > db/functions/web_open_page.sql is the subject's 0ms
+     → not built
+   × the chain subject > db/reference/web.json is the subject's 0ms
+     → not built
+   × the chain subject > db/reference/web_prices is the subject's 0ms
+     → not built
+   × the chain subject > db/reference/web_prices.csv is the subject's 0ms
+     → not built
+   × the chain subject > db/reference/web/prices.csv is the subject's 0ms
+     → not built
+   × the chain subject > db/reference/web/deeper/prices.csv is the subject's 0ms
+     → not built
+   × the chain subject > a schema file of a longer subject is outside: db/schema/0010-web_studio.sql 0ms
+     → not built
+   × the chain subject > a schema file of a subject that begins with this one is outside: db/schema/0010-webx.sql 0ms
+     → not built
+   × the chain subject > a schema file in another case is outside: db/schema/0010-Web.sql 0ms
+     → not built
+   × the chain subject > a schema file without the number is outside: db/schema/web.sql 0ms
+     → not built
+   × the chain subject > a schema file with an empty number is outside: db/schema/-web.sql 0ms
+     → not built
+   × the chain subject > a schema file whose number holds a letter is outside: db/schema/00a0-web.sql 0ms
+     → not built
+   × the chain subject > a schema file of another extension is outside: db/schema/0010-web.txt 0ms
+     → not built
+   × the chain subject > a schema file with more after .sql is outside: db/schema/0010-web.sql.bak 0ms
+     → not built
+   × the chain subject > a schema file with an empty rest is outside: db/schema/0010-web-.sql 0ms
+     → not built
+   × the chain subject > a schema file one directory deeper is outside: db/schema/web/0010-web.sql 0ms
+     → not built
+   × the chain subject > a function file of a subject that begins with this one is outside: db/functions/webx.sql 0ms
+     → not built
+   × the chain subject > a function file joined by a hyphen is outside: db/functions/web-open.sql 0ms
+     → not built
+   × the chain subject > a function file with an empty rest is outside: db/functions/web_.sql 0ms
+     → not built
+   × the chain subject > a function file of another extension is outside: db/functions/web.txt 0ms
+     → not built
+   × the chain subject > a function file with a rest and another extension is outside: db/functions/web_open.txt 0ms
+     → not built
+   × the chain subject > a function file one directory deeper is outside: db/functions/web/web_open.sql 0ms
+     → not built
+   × the chain subject > a reference file of a subject that begins with this one is outside: db/reference/webx.json 0ms
+     → not built
+   × the chain subject > a reference file with an empty extension is outside: db/reference/web. 1ms
+     → not built
+   × the chain subject > a reference file with an empty rest is outside: db/reference/web_ 0ms
+     → not built
+   × the chain subject > a reference file named the subject with neither extension nor rest is outside: db/reference/web 0ms
+     → not built
+   × the chain subject > a reference directory of a subject that begins with this one is outside: db/reference/webx/prices.csv 0ms
+     → not built
+   × the chain subject > a chain-shaped file outside db/ is outside: schema/0010-web.sql 0ms
+     → not built
+   × the chain subject > a chain-shaped file under another directory of db/ is outside: db/other/0010-web.sql 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/schema/0010-web_studio.sql is chain 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/schema/0010-web_studio-tables.sql is chain 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/functions/web_studio.sql is chain 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/functions/web_studio_open.sql is chain 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/reference/web_studio.json is chain 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/reference/web_studio/prices.csv is chain 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/schema/0010-web.sql is outside 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/functions/web.sql is outside 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/functions/web_open.sql is outside 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/reference/web.json is outside 0ms
+     → not built
+   × the chain subject > for the subject web_studio, db/reference/web/prices.csv is outside 0ms
+     → not built
+   × the chain subject > a function file of a longer subject is counted for the shorter one too — the first known limit of §8 0ms
+     → not built
+   × generated files > pnpm-lock.yaml is generated 0ms
+     → not built
+   × generated files > foundation/locks/piece-1.json is generated 0ms
+     → not built
+   × generated files > foundation/locks/inventory.json is generated 0ms
+     → not built
+   × generated files > foundation/locks/README.md is generated 0ms
+     → not built
+   × generated files > foundation/locks/deeper/x.json is generated 0ms
+     → not built
+   × generated files > the lockfile one directory deeper is outside: packages/pnpm-lock.yaml 0ms
+     → not built
+   × generated files > the lockfile with another extension is outside: pnpm-lock.yml 0ms
+     → not built
+   × generated files > the lockfile with more after its name is outside: pnpm-lock.yaml.bak 0ms
+     → not built
+   × generated files > the workspace file beside it is outside: pnpm-workspace.yaml 0ms
+     → not built
+   × generated files > the locks directory's own path is outside: foundation/locks 0ms
+     → not built
+   × generated files > a directory whose name begins with locks is outside: foundation/locksmith/a.json 0ms
+     → not built
+   × generated files > the lock tool's own file is outside: foundation/lock/src/cli.ts 0ms
+     → not built
+   × generated files > the locks directory in another case is outside: Foundation/locks/a.json 0ms
+     → not built
+   × generated files > a locks directory elsewhere is outside: other/foundation/locks/a.json 0ms
+     → not built
+   × the order of the places > a generated file inside the folder is the folder's 0ms
+     → not built
+   × the order of the places > the lockfile is the folder's when the folder is its path 0ms
+     → not built
+   × the order of the places > a chain-shaped path inside the folder is the folder's 0ms
+     → not built
+ ❯ additions/command-exits.test.ts (18 tests | 18 failed) 991ms
+   × exit 0 — the report was made, whatever it lists > with outside paths present, stdout is the text and nothing else 63ms
+     → exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+   × exit 0 — the report was made, whatever it lists > with nothing to list, the last line counts zero and the exit is 0 55ms
+     → exit 70
+
+not built
+: expected undefined to be 'ADDITIONS_REPORTED outside=0 generate…' // Object.is equality
+   × exit 1 — refused > a folder with a leading slash 58ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 1 — refused > a folder with a double-dot segment 55ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 1 — refused > a subject in upper case 53ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 1 — refused > a range of three dots 57ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 1 — refused > a range of one revision 55ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 1 — refused > a range with a missing side 53ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 1 — refused > a revision that names no commit 52ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 1 — refused > a --repo that is not a git repository 40ms
+     → exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+   × exit 2 — the words are not the usage line's > no word at all 54ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+   × exit 2 — the words are not the usage line's > an option twice 58ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+   × exit 2 — the words are not the usage line's > --repo twice 60ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+   × exit 2 — the words are not the usage line's > a value missing at the end 54ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+   × exit 2 — the words are not the usage line's > --repo without its value 58ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+   × exit 2 — the words are not the usage line's > an unknown option 59ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+   × exit 2 — the words are not the usage line's > a stray word 53ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+   × exit 2 — the words are not the usage line's > a required option left out 53ms
+     → exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+ ✓ additions/the-throwaway-repository.test.ts (4 tests) 105ms
+ ❯ additions/office-words.test.ts (37 tests | 37 failed) 11ms
+   × the folder > offices/web is accepted as written 2ms
+     → not built
+   × the folder > one segment is accepted as written 0ms
+     → not built
+   × the folder > several segments is accepted as written 0ms
+     → not built
+   × the folder > a segment with a hyphen and a dot is accepted as written 0ms
+     → not built
+   × the folder > upper-case letters, kept as they are is accepted as written 0ms
+     → not built
+   × the folder > one trailing slash is accepted and dropped 0ms
+     → not built
+   × the folder > empty is refused 2ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > only a slash is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a leading slash is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > an empty segment in the middle is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > two trailing slashes is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a lone dot is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a lone double dot is refused 1ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a dot segment at the start is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a dot segment in the middle is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a dot segment at the end is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a double-dot segment in the middle is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the folder > a double-dot segment at the end is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > web is accepted as written 0ms
+     → not built
+   × the chain subject > x is accepted as written 0ms
+     → not built
+   × the chain subject > w3 is accepted as written 0ms
+     → not built
+   × the chain subject > web_studio is accepted as written 0ms
+     → not built
+   × the chain subject > web_2 is accepted as written 0ms
+     → not built
+   × the chain subject > a_b_c is accepted as written 0ms
+     → not built
+   × the chain subject > empty is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > an upper-case first letter is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > all upper case is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > a digit first is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > an underscore first is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > an underscore last is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > two underscores together is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > a hyphen is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > a dot is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > a space is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > a leading space is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > a trailing newline is refused 0ms
+     → expected Error: not built to be an instance of Refused
+   × the chain subject > a non-ASCII letter is refused 0ms
+     → expected Error: not built to be an instance of Refused
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 166 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  additions/command-exits.test.ts > exit 0 — the report was made, whatever it lists > with outside paths present, stdout is the text and nothing else
+AssertionError: exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- additions folder="offices/web" subject=web[39m
+[32m- range acc7bd2201df258335a9347b69d33769888209d1..ddcf3d4634867d3b4b07706f67238c54d4d57fff commits=1[39m
+[32m- inside folder=1 chain=1[39m
+[32m- chain "db/schema/0010-web.sql"[39m
+[32m- outside 2[39m
+[32m- outside "README.md" modified@ddcf3d4634867d3b4b07706f67238c54d4d57fff[39m
+[32m- outside "tools/new.ts" added@ddcf3d4634867d3b4b07706f67238c54d4d57fff[39m
+[32m- generated 1[39m
+[32m- generated "pnpm-lock.yaml" modified@ddcf3d4634867d3b4b07706f67238c54d4d57fff[39m
+[32m- ADDITIONS_REPORTED outside=2 generated=1[39m
+[32m-[39m
+
+ ❯ additions/command-exits.test.ts:34:36
+     32|     const ran = await command(["--folder", "offices/web/", "--subject"…
+     33| 
+     34|     expect(ran.stdout, shown(ran)).toBe(
+       |                                    ^
+     35|       lines(
+     36|         WEB_HEADER,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/166]⎯
+
+ FAIL  additions/command-exits.test.ts > exit 0 — the report was made, whatever it lists > with nothing to list, the last line counts zero and the exit is 0
+AssertionError: exit 70
+
+not built
+: expected undefined to be 'ADDITIONS_REPORTED outside=0 generate…' // Object.is equality
+
+[32m- Expected:[39m 
+"ADDITIONS_REPORTED outside=0 generated=0"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ additions/command-exits.test.ts:55:42
+     53|     const ran = await command(["--folder", "offices/web", "--subject",…
+     54| 
+     55|     expect(ran.lines.at(-1), shown(ran)).toBe("ADDITIONS_REPORTED outs…
+       |                                          ^
+     56|     expect(ran.code).toBe(0);
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/166]⎯
+
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a folder with a leading slash
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a folder with a double-dot segment
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a subject in upper case
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a range of three dots
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a range of one revision
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a range with a missing side
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a revision that names no commit
+AssertionError: exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+
+[32m- Expected:[39m 
+/^ADDITIONS_REFUSED \S/
+
+[31m+ Received:[39m 
+"(nothing on stdout)"
+
+ ❯ additions/command-exits.test.ts:74:67
+     72|     const ran = await command(Object.entries(words).flat(), made.direc…
+     73| 
+     74|     expect(ran.lines.at(-1) ?? "(nothing on stdout)", shown(ran)).toMa…
+       |                                                                   ^
+     75|     expect(ran.stdout).not.toContain("ADDITIONS_REPORTED");
+     76|     expect(ran.code).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/166]⎯
+
+ FAIL  additions/command-exits.test.ts > exit 1 — refused > a --repo that is not a git repository
+AssertionError: exit 70
+
+not built
+: expected '(nothing on stdout)' to match /^ADDITIONS_REFUSED \S/
+
+[32m- Expected:[39m 
+/^ADDITIONS_REFUSED \S/
+
+[31m+ Received:[39m 
+"(nothing on stdout)"
+
+ ❯ additions/command-exits.test.ts:83:67
+     81|     const ran = await command(["--folder", "offices/web", "--subject",…
+     82| 
+     83|     expect(ran.lines.at(-1) ?? "(nothing on stdout)", shown(ran)).toMa…
+       |                                                                   ^
+     84|     expect(ran.code).toBe(1);
+     85|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/166]⎯
+
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > no word at all
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > an option twice
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > --repo twice
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > a value missing at the end
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > --repo without its value
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > an unknown option
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > a stray word
+ FAIL  additions/command-exits.test.ts > exit 2 — the words are not the usage line's > a required option left out
+AssertionError: exit 70
+
+not built
+: expected undefined to be 'usage: cli.ts --folder <dir> --subjec…' // Object.is equality
+
+[32m- Expected:[39m 
+"usage: cli.ts --folder <dir> --subject <name> --range <from>..<to> [--repo <dir>]"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ additions/command-exits.test.ts:107:42
+    105|     );
+    106| 
+    107|     expect(ran.lines.at(-1), shown(ran)).toBe(USAGE);
+       |                                          ^
+    108|     expect(ran.stdout).not.toContain("ADDITIONS_REPORTED");
+    109|     expect(ran.code).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/166]⎯
+
+ FAIL  additions/command-reads-only-commits.test.ts > only commits are read > an uncommitted change, a staged one and an untracked file outside the office do not appear
+AssertionError: exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- additions folder="offices/web" subject=web[39m
+[32m- range 940178d0f310e4685902ca0e912a7521beee0725..ee79af85ef01c8433d56bd90b6c02dde0cc3b8b7 commits=1[39m
+[32m- inside folder=0 chain=0[39m
+[32m- outside 1[39m
+[32m- outside "tools/new.ts" added@ee79af85ef01c8433d56bd90b6c02dde0cc3b8b7[39m
+[32m- generated 0[39m
+[32m- ADDITIONS_REPORTED outside=1 generated=0[39m
+[32m-[39m
+
+ ❯ additions/command-reads-only-commits.test.ts:53:36
+     51| 
+     52|     const ran = await command([...WEB_WORDS, "--range", "main~1..main"…
+     53|     expect(ran.stdout, shown(ran)).toBe(text);
+       |                                    ^
+     54|     expect(ran.code).toBe(0);
+     55|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/166]⎯
+
+ FAIL  additions/command-reads-only-commits.test.ts > only commits are read > after the command, the repository's status, refs and object count are what they were
+AssertionError: exit 70
+
+not built
+: expected 70 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 70[39m
+
+ ❯ additions/command-reads-only-commits.test.ts:65:34
+     63| 
+     64|     const ran = await command([...WEB_WORDS, "--range", "main~1..main"…
+     65|     expect(ran.code, shown(ran)).toBe(0);
+       |                                  ^
+     66|     expect(stateOf(repo)).toEqual(before);
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/166]⎯
+
+ FAIL  additions/command-reads-only-commits.test.ts > the repository read > --repo is read from another working directory: a repository with other commits on the same names
+AssertionError: exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- additions folder="offices/web" subject=web[39m
+[32m- range 940178d0f310e4685902ca0e912a7521beee0725..ee79af85ef01c8433d56bd90b6c02dde0cc3b8b7 commits=1[39m
+[32m- inside folder=0 chain=0[39m
+[32m- outside 1[39m
+[32m- outside "tools/new.ts" added@ee79af85ef01c8433d56bd90b6c02dde0cc3b8b7[39m
+[32m- generated 0[39m
+[32m- ADDITIONS_REPORTED outside=1 generated=0[39m
+[32m-[39m
+
+ ❯ additions/command-reads-only-commits.test.ts:86:36
+     84| 
+     85|     const ran = await command([...WEB_WORDS, "--range", "main~1..main"…
+     86|     expect(ran.stdout, shown(ran)).toBe(text);
+       |                                    ^
+     87|     expect(ran.code).toBe(0);
+     88|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/166]⎯
+
+ FAIL  additions/command-reads-only-commits.test.ts > the repository read > without --repo, the repository the command's own file lies in is read, not the working directory
+AssertionError: exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- additions folder="offices/web" subject=web[39m
+[32m- range 940178d0f310e4685902ca0e912a7521beee0725..ee79af85ef01c8433d56bd90b6c02dde0cc3b8b7 commits=1[39m
+[32m- inside folder=0 chain=0[39m
+[32m- outside 1[39m
+[32m- outside "tools/new.ts" added@ee79af85ef01c8433d56bd90b6c02dde0cc3b8b7[39m
+[32m- generated 0[39m
+[32m- ADDITIONS_REPORTED outside=1 generated=0[39m
+[32m-[39m
+
+ ❯ additions/command-reads-only-commits.test.ts:96:36
+     94| 
+     95|     const ran = await command([...WEB_WORDS, "--range", "main~1..main"…
+     96|     expect(ran.stdout, shown(ran)).toBe(text);
+       |                                    ^
+     97|     expect(ran.code).toBe(0);
+     98|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/166]⎯
+
+ FAIL  additions/command-reads-only-commits.test.ts > the repository's own configuration > with no configuration of its own, the moves are both their ends
+AssertionError: exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- additions folder="offices/web" subject=web[39m
+[32m- range 22eb3148c8433610d4f56226b50cb1ff038853c7..ee45eff4be5a06c018feef8a1e3b26032a29af33 commits=1[39m
+[32m- inside folder=2 chain=0[39m
+[32m- outside 4[39m
+[32m- outside "lib/a/whole.ts" deleted@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- outside "lib/b/whole.ts" added@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- outside "shared/moved-out.ts" added@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- outside "tools/moved-in.ts" deleted@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- generated 0[39m
+[32m- ADDITIONS_REPORTED outside=4 generated=0[39m
+[32m-[39m
+
+ ❯ expectTheMovesText additions/command-reads-only-commits.test.ts:109:36
+    107| 
+    108|     const ran = await command([...WEB_WORDS, "--range", `${base}..${mo…
+    109|     expect(ran.stdout, shown(ran)).toBe(
+       |                                    ^
+    110|       lines(
+    111|         WEB_HEADER,
+ ❯ additions/command-reads-only-commits.test.ts:127:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/166]⎯
+
+ FAIL  additions/command-reads-only-commits.test.ts > the repository's own configuration > a configuration that turns rename detection on gives the same text
+AssertionError: exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- additions folder="offices/web" subject=web[39m
+[32m- range 22eb3148c8433610d4f56226b50cb1ff038853c7..ee45eff4be5a06c018feef8a1e3b26032a29af33 commits=1[39m
+[32m- inside folder=2 chain=0[39m
+[32m- outside 4[39m
+[32m- outside "lib/a/whole.ts" deleted@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- outside "lib/b/whole.ts" added@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- outside "shared/moved-out.ts" added@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- outside "tools/moved-in.ts" deleted@ee45eff4be5a06c018feef8a1e3b26032a29af33[39m
+[32m- generated 0[39m
+[32m- ADDITIONS_REPORTED outside=4 generated=0[39m
+[32m-[39m
+
+ ❯ expectTheMovesText additions/command-reads-only-commits.test.ts:109:36
+    107| 
+    108|     const ran = await command([...WEB_WORDS, "--range", `${base}..${mo…
+    109|     expect(ran.stdout, shown(ran)).toBe(
+       |                                    ^
+    110|       lines(
+    111|         WEB_HEADER,
+ ❯ additions/command-reads-only-commits.test.ts:131:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/166]⎯
+
+ FAIL  additions/command-reads-only-commits.test.ts > the repository's own configuration > a configuration that turns colour on and quotes paths gives the text with every path as its own bytes
+AssertionError: exit 70
+
+not built
+: expected '' to be 'additions folder="offices/web" subjec…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- additions folder="offices/web" subject=web[39m
+[32m- range 940178d0f310e4685902ca0e912a7521beee0725..26a00dd26dc03a17e6ee549a17b13e24cee67915 commits=1[39m
+[32m- inside folder=0 chain=0[39m
+[32m- outside 2[39m
+[32m- outside "notes/with space.md" added@26a00dd26dc03a17e6ee549a17b13e24cee67915[39m
+[32m- outside "notes/çiçek.md" added@26a00dd26dc03a17e6ee549a17b13e24cee67915[39m
+[32m- generated 0[39m
+[32m- ADDITIONS_REPORTED outside=2 generated=0[39m
+[32m-[39m
+
+ ❯ additions/command-reads-only-commits.test.ts:148:36
+    146| 
+    147|     const ran = await command([...WEB_WORDS, "--range", `${base}..${ad…
+    148|     expect(ran.stdout, shown(ran)).toBe(
+       |                                    ^
+    149|       lines(
+    150|         WEB_HEADER,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/166]⎯
+
+ FAIL  additions/office-words.test.ts > the folder > offices/web is accepted as written
+ FAIL  additions/office-words.test.ts > the folder > one segment is accepted as written
+ FAIL  additions/office-words.test.ts > the folder > several segments is accepted as written
+ FAIL  additions/office-words.test.ts > the folder > a segment with a hyphen and a dot is accepted as written
+ FAIL  additions/office-words.test.ts > the folder > upper-case letters, kept as they are is accepted as written
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ officeOf ../additions/src/index.ts:31:10
+ ❯ additions/office-words.test.ts:28:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/166]⎯
+
+ FAIL  additions/office-words.test.ts > the folder > one trailing slash is accepted and dropped
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ officeOf ../additions/src/index.ts:31:10
+ ❯ additions/office-words.test.ts:32:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/166]⎯
+
+ FAIL  additions/office-words.test.ts > the folder > empty is refused
+ FAIL  additions/office-words.test.ts > the folder > only a slash is refused
+ FAIL  additions/office-words.test.ts > the folder > a leading slash is refused
+ FAIL  additions/office-words.test.ts > the folder > an empty segment in the middle is refused
+ FAIL  additions/office-words.test.ts > the folder > two trailing slashes is refused
+ FAIL  additions/office-words.test.ts > the folder > a lone dot is refused
+ FAIL  additions/office-words.test.ts > the folder > a lone double dot is refused
+ FAIL  additions/office-words.test.ts > the folder > a dot segment at the start is refused
+ FAIL  additions/office-words.test.ts > the folder > a dot segment in the middle is refused
+ FAIL  additions/office-words.test.ts > the folder > a dot segment at the end is refused
+ FAIL  additions/office-words.test.ts > the folder > a double-dot segment in the middle is refused
+ FAIL  additions/office-words.test.ts > the folder > a double-dot segment at the end is refused
+AssertionError: expected Error: not built to be an instance of Refused
+ ❯ refusalOf additions/office-words.test.ts:12:20
+     10|     act();
+     11|   } catch (thrown) {
+     12|     expect(thrown).toBeInstanceOf(Refused);
+       |                    ^
+     13|     expect((thrown as Refused).message).not.toContain("\n");
+     14|     expect((thrown as Refused).message).not.toBe("");
+ ❯ additions/office-words.test.ts:49:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/166]⎯
+
+ FAIL  additions/office-words.test.ts > the chain subject > web is accepted as written
+ FAIL  additions/office-words.test.ts > the chain subject > x is accepted as written
+ FAIL  additions/office-words.test.ts > the chain subject > w3 is accepted as written
+ FAIL  additions/office-words.test.ts > the chain subject > web_studio is accepted as written
+ FAIL  additions/office-words.test.ts > the chain subject > web_2 is accepted as written
+ FAIL  additions/office-words.test.ts > the chain subject > a_b_c is accepted as written
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ officeOf ../additions/src/index.ts:31:10
+ ❯ additions/office-words.test.ts:55:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/166]⎯
+
+ FAIL  additions/office-words.test.ts > the chain subject > empty is refused
+ FAIL  additions/office-words.test.ts > the chain subject > an upper-case first letter is refused
+ FAIL  additions/office-words.test.ts > the chain subject > all upper case is refused
+ FAIL  additions/office-words.test.ts > the chain subject > a digit first is refused
+ FAIL  additions/office-words.test.ts > the chain subject > an underscore first is refused
+ FAIL  additions/office-words.test.ts > the chain subject > an underscore last is refused
+ FAIL  additions/office-words.test.ts > the chain subject > two underscores together is refused
+ FAIL  additions/office-words.test.ts > the chain subject > a hyphen is refused
+ FAIL  additions/office-words.test.ts > the chain subject > a dot is refused
+ FAIL  additions/office-words.test.ts > the chain subject > a space is refused
+ FAIL  additions/office-words.test.ts > the chain subject > a leading space is refused
+ FAIL  additions/office-words.test.ts > the chain subject > a trailing newline is refused
+ FAIL  additions/office-words.test.ts > the chain subject > a non-ASCII letter is refused
+AssertionError: expected Error: not built to be an instance of Refused
+ ❯ refusalOf additions/office-words.test.ts:12:20
+     10|     act();
+     11|   } catch (thrown) {
+     12|     expect(thrown).toBeInstanceOf(Refused);
+       |                    ^
+     13|     expect((thrown as Refused).message).not.toContain("\n");
+     14|     expect((thrown as Refused).message).not.toBe("");
+ ❯ additions/office-words.test.ts:73:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/web is folder
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/web/page.ts is folder
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/web/deep/down/page.ts is folder
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/web-2/x is outside
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/webx is outside
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/webx/page.ts is outside
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/Web/page.ts is outside
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices is outside
+ FAIL  additions/place-of-a-path.test.ts > the folder > offices/we is outside
+ FAIL  additions/place-of-a-path.test.ts > the folder > elsewhere/offices/web/page.ts is outside
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:24:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/schema/0010-web.sql is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/schema/1-web.sql is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/schema/0010-web-tables.sql is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/schema/0010-web-tables-and-views.sql is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/functions/web.sql is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/functions/web_open.sql is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/functions/web_open_page.sql is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/reference/web.json is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/reference/web_prices is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/reference/web_prices.csv is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/reference/web/prices.csv is the subject's
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > db/reference/web/deeper/prices.csv is the subject's
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:43:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file of a longer subject is outside: db/schema/0010-web_studio.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file of a subject that begins with this one is outside: db/schema/0010-webx.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file in another case is outside: db/schema/0010-Web.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file without the number is outside: db/schema/web.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file with an empty number is outside: db/schema/-web.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file whose number holds a letter is outside: db/schema/00a0-web.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file of another extension is outside: db/schema/0010-web.txt
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file with more after .sql is outside: db/schema/0010-web.sql.bak
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file with an empty rest is outside: db/schema/0010-web-.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a schema file one directory deeper is outside: db/schema/web/0010-web.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a function file of a subject that begins with this one is outside: db/functions/webx.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a function file joined by a hyphen is outside: db/functions/web-open.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a function file with an empty rest is outside: db/functions/web_.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a function file of another extension is outside: db/functions/web.txt
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a function file with a rest and another extension is outside: db/functions/web_open.txt
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a function file one directory deeper is outside: db/functions/web/web_open.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a reference file of a subject that begins with this one is outside: db/reference/webx.json
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a reference file with an empty extension is outside: db/reference/web.
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a reference file with an empty rest is outside: db/reference/web_
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a reference file named the subject with neither extension nor rest is outside: db/reference/web
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a reference directory of a subject that begins with this one is outside: db/reference/webx/prices.csv
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a chain-shaped file outside db/ is outside: schema/0010-web.sql
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a chain-shaped file under another directory of db/ is outside: db/other/0010-web.sql
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:71:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/schema/0010-web_studio.sql is chain
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/schema/0010-web_studio-tables.sql is chain
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web_studio.sql is chain
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web_studio_open.sql is chain
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web_studio.json is chain
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web_studio/prices.csv is chain
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/schema/0010-web.sql is outside
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web.sql is outside
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web_open.sql is outside
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web.json is outside
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web/prices.csv is outside
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:87:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the chain subject > a function file of a longer subject is counted for the shorter one too — the first known limit of §8
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:91:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > generated files > pnpm-lock.yaml is generated
+ FAIL  additions/place-of-a-path.test.ts > generated files > foundation/locks/piece-1.json is generated
+ FAIL  additions/place-of-a-path.test.ts > generated files > foundation/locks/inventory.json is generated
+ FAIL  additions/place-of-a-path.test.ts > generated files > foundation/locks/README.md is generated
+ FAIL  additions/place-of-a-path.test.ts > generated files > foundation/locks/deeper/x.json is generated
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:99:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > generated files > the lockfile one directory deeper is outside: packages/pnpm-lock.yaml
+ FAIL  additions/place-of-a-path.test.ts > generated files > the lockfile with another extension is outside: pnpm-lock.yml
+ FAIL  additions/place-of-a-path.test.ts > generated files > the lockfile with more after its name is outside: pnpm-lock.yaml.bak
+ FAIL  additions/place-of-a-path.test.ts > generated files > the workspace file beside it is outside: pnpm-workspace.yaml
+ FAIL  additions/place-of-a-path.test.ts > generated files > the locks directory's own path is outside: foundation/locks
+ FAIL  additions/place-of-a-path.test.ts > generated files > a directory whose name begins with locks is outside: foundation/locksmith/a.json
+ FAIL  additions/place-of-a-path.test.ts > generated files > the lock tool's own file is outside: foundation/lock/src/cli.ts
+ FAIL  additions/place-of-a-path.test.ts > generated files > the locks directory in another case is outside: Foundation/locks/a.json
+ FAIL  additions/place-of-a-path.test.ts > generated files > a locks directory elsewhere is outside: other/foundation/locks/a.json
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:114:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the order of the places > a generated file inside the folder is the folder's
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:120:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the order of the places > the lockfile is the folder's when the folder is its path
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:125:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/166]⎯
+
+ FAIL  additions/place-of-a-path.test.ts > the order of the places > a chain-shaped path inside the folder is the folder's
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ placeOf ../additions/src/index.ts:36:10
+ ❯ additions/place-of-a-path.test.ts:129:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/166]⎯
+
+ FAIL  additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > an added, a modified and a deleted path outside are each listed with its kind
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-kinds-and-places.test.ts:26:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/166]⎯
+
+ FAIL  additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > the report itself holds the office, both full ids, the count and each entry with its sightings
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ additions/report-kinds-and-places.test.ts:49:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/166]⎯
+
+ FAIL  additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > a range given by names reports the full ids its names resolved to
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ additions/report-kinds-and-places.test.ts:68:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/166]⎯
+
+ FAIL  additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > a type change and a mode-only change are each modified
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-kinds-and-places.test.ts:77:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/166]⎯
+
+ FAIL  additions/report-kinds-and-places.test.ts > what lies inside the office > changes in the folder and in the subject's chain files are not listed: the folder's counted once per path, the chain's counted and named
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-kinds-and-places.test.ts:109:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/166]⎯
+
+ FAIL  additions/report-kinds-and-places.test.ts > generated files > are listed apart from the outside paths, each with its sightings
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-kinds-and-places.test.ts:143:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/166]⎯
+
+ FAIL  additions/report-kinds-and-places.test.ts > moves, read without rename detection > a move out shows its new path added, a move in its old path deleted, a move wholly outside both ends — content unchanged
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-kinds-and-places.test.ts:164:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/166]⎯
+
+ FAIL  additions/report-range.test.ts > every commit of the range is read by itself > a path added and removed within the range is listed with both sightings, in order
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-range.test.ts:29:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/166]⎯
+
+ FAIL  additions/report-range.test.ts > every commit of the range is read by itself > a path changed and changed back is listed with both sightings, in order
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-range.test.ts:51:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/166]⎯
+
+ FAIL  additions/report-range.test.ts > every commit of the range is read by itself > a commit before from and one after to are not read
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-range.test.ts:73:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/166]⎯
+
+ FAIL  additions/report-range.test.ts > every commit of the range is read by itself > a merge is read against its first parent and the side line's commits are read too: the side line's path is seen twice
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-range.test.ts:96:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/166]⎯
+
+ FAIL  additions/report-range.test.ts > every commit of the range is read by itself > a range whose first commit has no parent reads that commit against the empty tree
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-range.test.ts:120:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/166]⎯
+
+ FAIL  additions/report-range.test.ts > an empty range > from equal to to is a report of no commit, not a refusal
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-range.test.ts:138:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/166]⎯
+
+ FAIL  additions/report-range.test.ts > an empty range > to behind from is a report of no commit, its two ends as given
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-range.test.ts:147:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/166]⎯
+
+ FAIL  additions/report-range.test.ts > what is refused > a range with no two dots: main
+ FAIL  additions/report-range.test.ts > what is refused > a range with three dots: main...main
+ FAIL  additions/report-range.test.ts > what is refused > a range with two pairs of dots: main..main..main
+ FAIL  additions/report-range.test.ts > what is refused > a range with a missing from: ..main
+ FAIL  additions/report-range.test.ts > what is refused > a range with a missing to: main..
+ FAIL  additions/report-range.test.ts > what is refused > a range with a from that names no commit: nosuch..main
+ FAIL  additions/report-range.test.ts > what is refused > a range with a to that names no commit: main..nosuch
+ FAIL  additions/report-range.test.ts > what is refused > a range with a side that names a tree, not a commit: main^{tree}..main
+AssertionError: expected error to be instance of Refused
+
+[32m- Expected:[39m 
+[Function Refused]
+
+[31m+ Received:[39m 
+Error {
+  "message": "not built",
+}
+
+ ❯ additions/report-range.test.ts:165:46
+    163|   ])("a range with %s: %s", (_what, range) => {
+    164|     const { repo } = oneCommit();
+    165|     expect(() => reportOf(repo, WEB, range)).toThrow(Refused);
+       |                                              ^
+    166|   });
+    167| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/166]⎯
+
+ FAIL  additions/report-range.test.ts > what is refused > a side that reads like an option is refused, and writes nothing
+AssertionError: expected error to be instance of Refused
+
+[32m- Expected:[39m 
+[Function Refused]
+
+[31m+ Received:[39m 
+Error {
+  "message": "not built",
+}
+
+ ❯ additions/report-range.test.ts:172:68
+    170|     const elsewhere = made.directory();
+    171|     const written = join(elsewhere, "written");
+    172|     expect(() => reportOf(repo, WEB, `--output=${written}..main`)).toT…
+       |                                                                    ^
+    173|     expect(existsSync(written)).toBe(false);
+    174|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/166]⎯
+
+ FAIL  additions/report-range.test.ts > what is refused > a directory that is not a git repository
+AssertionError: expected error to be instance of Refused
+
+[32m- Expected:[39m 
+[Function Refused]
+
+[31m+ Received:[39m 
+Error {
+  "message": "not built",
+}
+
+ ❯ additions/report-range.test.ts:177:65
+    175| 
+    176|   it("a directory that is not a git repository", () => {
+    177|     expect(() => reportOf(made.directory(), WEB, "main..main")).toThro…
+       |                                                                 ^
+    178|   });
+    179| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/166]⎯
+
+ FAIL  additions/report-text.test.ts > a path is written as a JSON string > a path with a space, a non-ASCII letter, a quote and a newline each stays on its own line
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-text.test.ts:27:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/166]⎯
+
+ FAIL  additions/report-text.test.ts > the sort is by code unit, never by locale > an upper-case name comes before a lower-case one, in the chain, outside and generated lists alike
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-text.test.ts:65:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/166]⎯
+
+ FAIL  additions/report-text.test.ts > the sort is by code unit, never by locale > a letter outside the basic plane, two code units beginning 0xD83D, comes before U+FF5E — the order of code points and of git's bytes would differ
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ webText additions/fixtures/the-office.ts:11:72
+ ❯ additions/report-text.test.ts:90:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/166]⎯
+
+ FAIL  additions/report-text.test.ts > the same call twice > gives the same report and the same text
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ reportOf ../additions/src/index.ts:41:10
+ ❯ additions/report-text.test.ts:114:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/166]⎯
+
+ FAIL  additions/report-text.test.ts > the text of a report, by itself (pure) > writes every line of SPEC §5 in its order and ends with one newline
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ textOf ../additions/src/index.ts:46:10
+ ❯ additions/report-text.test.ts:141:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/166]⎯
+
+ FAIL  additions/report-text.test.ts > the text of a report, by itself (pure) > a report of nothing is six lines
+Error: not built
+ ❯ notBuilt ../additions/src/index.ts:26:9
+     24| 
+     25| const notBuilt = (): never => {
+     26|   throw new Error("not built");
+       |         ^
+     27| };
+     28| 
+ ❯ textOf ../additions/src/index.ts:46:10
+ ❯ additions/report-text.test.ts:161:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/166]⎯
+
+
+ Test Files  7 failed | 1 passed (8)
+      Tests  166 failed | 4 passed (170)
+   Start at  13:24:35
+   Duration  3.05s (transform 64ms, setup 0ms, collect 104ms, tests 2.11s, environment 1ms, prepare 252ms)
+
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 0 — the report was made, whatever it lists > with nothing to list, the last line counts zero and the exit is 0
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 0 — the report was made, whatever it lists > with outside paths present, stdout is the text and nothing else
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a --repo that is not a git repository
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a folder with a double-dot segment
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a folder with a leading slash
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a range of one revision
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a range of three dots
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a range with a missing side
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a revision that names no commit
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 1 — refused > a subject in upper case
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > --repo twice
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > --repo without its value
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > a required option left out
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > a stray word
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > a value missing at the end
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > an option twice
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > an unknown option
+OFFENCE case-not-passed foundation/tests/additions/command-exits.test.ts > exit 2 — the words are not the usage line's > no word at all
+OFFENCE case-not-passed foundation/tests/additions/command-reads-only-commits.test.ts > only commits are read > after the command, the repository's status, refs and object count are what they were
+OFFENCE case-not-passed foundation/tests/additions/command-reads-only-commits.test.ts > only commits are read > an uncommitted change, a staged one and an untracked file outside the office do not appear
+OFFENCE case-not-passed foundation/tests/additions/command-reads-only-commits.test.ts > the repository read > --repo is read from another working directory: a repository with other commits on the same names
+OFFENCE case-not-passed foundation/tests/additions/command-reads-only-commits.test.ts > the repository read > without --repo, the repository the command's own file lies in is read, not the working directory
+OFFENCE case-not-passed foundation/tests/additions/command-reads-only-commits.test.ts > the repository's own configuration > a configuration that turns colour on and quotes paths gives the text with every path as its own bytes
+OFFENCE case-not-passed foundation/tests/additions/command-reads-only-commits.test.ts > the repository's own configuration > a configuration that turns rename detection on gives the same text
+OFFENCE case-not-passed foundation/tests/additions/command-reads-only-commits.test.ts > the repository's own configuration > with no configuration of its own, the moves are both their ends
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a digit first is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a dot is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a hyphen is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a leading space is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a non-ASCII letter is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a space is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a trailing newline is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > a_b_c is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > all upper case is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > an underscore first is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > an underscore last is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > an upper-case first letter is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > empty is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > two underscores together is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > w3 is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > web is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > web_2 is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > web_studio is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the chain subject > x is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a dot segment at the end is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a dot segment at the start is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a dot segment in the middle is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a double-dot segment at the end is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a double-dot segment in the middle is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a leading slash is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a lone dot is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a lone double dot is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > a segment with a hyphen and a dot is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > an empty segment in the middle is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > empty is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > offices/web is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > one segment is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > one trailing slash is accepted and dropped
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > only a slash is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > several segments is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > two trailing slashes is refused
+OFFENCE case-not-passed foundation/tests/additions/office-words.test.ts > the folder > upper-case letters, kept as they are is accepted as written
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > a directory whose name begins with locks is outside: foundation/locksmith/a.json
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > a locks directory elsewhere is outside: other/foundation/locks/a.json
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > foundation/locks/README.md is generated
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > foundation/locks/deeper/x.json is generated
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > foundation/locks/inventory.json is generated
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > foundation/locks/piece-1.json is generated
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > pnpm-lock.yaml is generated
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > the lock tool's own file is outside: foundation/lock/src/cli.ts
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > the lockfile one directory deeper is outside: packages/pnpm-lock.yaml
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > the lockfile with another extension is outside: pnpm-lock.yml
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > the lockfile with more after its name is outside: pnpm-lock.yaml.bak
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > the locks directory in another case is outside: Foundation/locks/a.json
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > the locks directory's own path is outside: foundation/locks
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > generated files > the workspace file beside it is outside: pnpm-workspace.yaml
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a chain-shaped file outside db/ is outside: schema/0010-web.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a chain-shaped file under another directory of db/ is outside: db/other/0010-web.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a function file joined by a hyphen is outside: db/functions/web-open.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a function file of a longer subject is counted for the shorter one too — the first known limit of §8
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a function file of a subject that begins with this one is outside: db/functions/webx.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a function file of another extension is outside: db/functions/web.txt
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a function file one directory deeper is outside: db/functions/web/web_open.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a function file with a rest and another extension is outside: db/functions/web_open.txt
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a function file with an empty rest is outside: db/functions/web_.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a reference directory of a subject that begins with this one is outside: db/reference/webx/prices.csv
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a reference file named the subject with neither extension nor rest is outside: db/reference/web
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a reference file of a subject that begins with this one is outside: db/reference/webx.json
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a reference file with an empty extension is outside: db/reference/web.
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a reference file with an empty rest is outside: db/reference/web_
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file in another case is outside: db/schema/0010-Web.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file of a longer subject is outside: db/schema/0010-web_studio.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file of a subject that begins with this one is outside: db/schema/0010-webx.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file of another extension is outside: db/schema/0010-web.txt
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file one directory deeper is outside: db/schema/web/0010-web.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file whose number holds a letter is outside: db/schema/00a0-web.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file with an empty number is outside: db/schema/-web.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file with an empty rest is outside: db/schema/0010-web-.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file with more after .sql is outside: db/schema/0010-web.sql.bak
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > a schema file without the number is outside: db/schema/web.sql
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/functions/web.sql is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/functions/web_open.sql is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/functions/web_open_page.sql is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/reference/web.json is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/reference/web/deeper/prices.csv is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/reference/web/prices.csv is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/reference/web_prices is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/reference/web_prices.csv is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/schema/0010-web-tables-and-views.sql is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/schema/0010-web-tables.sql is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/schema/0010-web.sql is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > db/schema/1-web.sql is the subject's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web.sql is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web_open.sql is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web_studio.sql is chain
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/functions/web_studio_open.sql is chain
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web.json is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web/prices.csv is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web_studio.json is chain
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/reference/web_studio/prices.csv is chain
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/schema/0010-web.sql is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/schema/0010-web_studio-tables.sql is chain
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the chain subject > for the subject web_studio, db/schema/0010-web_studio.sql is chain
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > elsewhere/offices/web/page.ts is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/Web/page.ts is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/we is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/web is folder
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/web-2/x is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/web/deep/down/page.ts is folder
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/web/page.ts is folder
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/webx is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the folder > offices/webx/page.ts is outside
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the order of the places > a chain-shaped path inside the folder is the folder's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the order of the places > a generated file inside the folder is the folder's
+OFFENCE case-not-passed foundation/tests/additions/place-of-a-path.test.ts > the order of the places > the lockfile is the folder's when the folder is its path
+OFFENCE case-not-passed foundation/tests/additions/report-kinds-and-places.test.ts > generated files > are listed apart from the outside paths, each with its sightings
+OFFENCE case-not-passed foundation/tests/additions/report-kinds-and-places.test.ts > moves, read without rename detection > a move out shows its new path added, a move in its old path deleted, a move wholly outside both ends — content unchanged
+OFFENCE case-not-passed foundation/tests/additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > a range given by names reports the full ids its names resolved to
+OFFENCE case-not-passed foundation/tests/additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > a type change and a mode-only change are each modified
+OFFENCE case-not-passed foundation/tests/additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > an added, a modified and a deleted path outside are each listed with its kind
+OFFENCE case-not-passed foundation/tests/additions/report-kinds-and-places.test.ts > the kinds of a change outside the office > the report itself holds the office, both full ids, the count and each entry with its sightings
+OFFENCE case-not-passed foundation/tests/additions/report-kinds-and-places.test.ts > what lies inside the office > changes in the folder and in the subject's chain files are not listed: the folder's counted once per path, the chain's counted and named
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > an empty range > from equal to to is a report of no commit, not a refusal
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > an empty range > to behind from is a report of no commit, its two ends as given
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > every commit of the range is read by itself > a commit before from and one after to are not read
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > every commit of the range is read by itself > a merge is read against its first parent and the side line's commits are read too: the side line's path is seen twice
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > every commit of the range is read by itself > a path added and removed within the range is listed with both sightings, in order
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > every commit of the range is read by itself > a path changed and changed back is listed with both sightings, in order
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > every commit of the range is read by itself > a range whose first commit has no parent reads that commit against the empty tree
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a directory that is not a git repository
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with a from that names no commit: nosuch..main
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with a missing from: ..main
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with a missing to: main..
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with a side that names a tree, not a commit: main^{tree}..main
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with a to that names no commit: main..nosuch
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with no two dots: main
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with three dots: main...main
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a range with two pairs of dots: main..main..main
+OFFENCE case-not-passed foundation/tests/additions/report-range.test.ts > what is refused > a side that reads like an option is refused, and writes nothing
+OFFENCE case-not-passed foundation/tests/additions/report-text.test.ts > a path is written as a JSON string > a path with a space, a non-ASCII letter, a quote and a newline each stays on its own line
+OFFENCE case-not-passed foundation/tests/additions/report-text.test.ts > the same call twice > gives the same report and the same text
+OFFENCE case-not-passed foundation/tests/additions/report-text.test.ts > the sort is by code unit, never by locale > a letter outside the basic plane, two code units beginning 0xD83D, comes before U+FF5E — the order of code points and of git's bytes would differ
+OFFENCE case-not-passed foundation/tests/additions/report-text.test.ts > the sort is by code unit, never by locale > an upper-case name comes before a lower-case one, in the chain, outside and generated lists alike
+OFFENCE case-not-passed foundation/tests/additions/report-text.test.ts > the text of a report, by itself (pure) > a report of nothing is six lines
+OFFENCE case-not-passed foundation/tests/additions/report-text.test.ts > the text of a report, by itself (pure) > writes every line of SPEC §5 in its order and ends with one newline
+OFFENCE file-failed foundation/tests/additions/command-exits.test.ts
+OFFENCE file-failed foundation/tests/additions/command-reads-only-commits.test.ts
+OFFENCE file-failed foundation/tests/additions/office-words.test.ts
+OFFENCE file-failed foundation/tests/additions/place-of-a-path.test.ts
+OFFENCE file-failed foundation/tests/additions/report-kinds-and-places.test.ts
+OFFENCE file-failed foundation/tests/additions/report-range.test.ts
+OFFENCE file-failed foundation/tests/additions/report-text.test.ts
+OFFENCE exit-nonzero 1
+LOCK_RED piece=piece-11 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=ddddfc8685a8b3b86dc3e1946dc3d5ad6d896d76 offences=174

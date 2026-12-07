@@ -67,7 +67,11 @@ model door is signed, and comes to him if it does not.
 ## 3. Where it lives **[choice]**
 
 Package `@dxb-foundation/seat` in `foundation/seat/` — stage 1's seat runner will live here; this piece leaves only
-the trial. `src/trial.ts` is the command: `pnpm foundation:seat-trial [--receipt <file>] [--model <id>]`. The
+the trial. **The trial draws no shape for the seat:** it tries one maker's runtime, and nothing it leaves is an
+interface a second maker must fit — makers are rows and the door's code names no company (PLAN.md §2 G, his wish of
+2026-12-07, ledger `models-added-easily-by-him-or-hamza-and-folder-tree-his-yes-2026-12-07`); what every maker's
+connector must hold is the door's contract — a run bound in code, isolation, usage, handover — and this receipt
+says how the first one holds the first three. `src/trial.ts` is the command: `pnpm foundation:seat-trial [--receipt <file>] [--model <id>]`. The
 runtime is pinned exactly in the workspace's catalogue (`@anthropic-ai/claude-agent-sdk` 0.3.337, `zod` 4.6.7) and
 named in `.planning/research/STACK.md` §1.
 

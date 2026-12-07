@@ -137,6 +137,24 @@ the order of UTF-16 code units, which is neither the order of code points nor of
 file reaches its package by a relative import, so a copy of the package placed in another repository reads that
 repository by default.
 
+**After the blind audit (§10) — binding, and held by cases T4:**
+
+- **Git runs in an environment of the command's own**, not the caller's: `PATH` and nothing else of the caller's,
+  with the user's and the system's configuration switched off, replaced objects off, optional locks off, no
+  terminal prompt and no fetching of a missing object. So a caller's `GIT_GRAFT_FILE`, `GIT_SHALLOW_FILE`,
+  `GIT_TRACE*`, `GIT_CONFIG_COUNT`, `GIT_DIR` and their kind reach no git call: the same report with and without
+  them, and no file written at a trace target.
+- **A history that is not whole is refused**, exit 1: a shallow repository, or one that holds a grafts file
+  (`info/grafts` in its git directory) — a range read there could print a clean text over commits it never saw.
+- **A failure of git that is not the caller's word is never a refusal and never a report:** exit 70, the reason on
+  standard error, nothing on stdout. That is: any git call that fails other than "this directory is no repository"
+  and "this revision names no commit" (a broken configuration in the repository, an object missing), and a list of
+  changes that ends in the middle of a record.
+- **A path that is not valid UTF-8 stops the report** — exit 70, the commit named — because two different names
+  could no longer be told apart in a text. (This replaces §8's "listed with a replacement character".)
+- The options may come in any order and give the same text.
+- A side of the range that reads like an option is refused **before any git call is made**.
+
 ## 6. The tests, written before the code is committed
 
 In `foundation/tests/additions/`, by a hand that will not write the code, from this contract alone. Every
@@ -194,7 +212,13 @@ One blind audit pass follows (the construction door); its fixes are tested.
 - A boxed third-party product an office runs (PLAN.md §2 M, [0b · B84]) is named by the report only as far as its
   files lie in the repository.
 - A merge shows a side line's path twice (§4).
-- A path is read as UTF-8: a file name that is not valid UTF-8 is listed with a replacement character.
+- A path that is not valid UTF-8 stops the report (§5, after the audit): such a history gets no report until the
+  name is dealt with by hand.
+- **What the lead checks on every run** (the audit's point; the tool cannot): that the folder is the office's own
+  root and not a wider one (a wide folder swallows what it should show — `inside folder=<n>` is the only trace); that
+  the range's two ends are the delivery's (reversed ends give `commits=0` and exit 0); every `chain` line; and every
+  `generated` line — the rule takes everything under `foundation/locks/`, so a hand-written file put there is
+  listed as generated, not hidden.
 - A failure that is no refusal — git missing, git failing on a range it had accepted — is written to standard
   error with exit 70, so that it is never taken for one of §5's three exits (the code hand's choice, taken).
 - The words of the environment that would send git to another repository, index or object store (`GIT_DIR` and its
@@ -206,3 +230,19 @@ The typecheck exits 0 · T1–T3 pass whole, and were red before the code for th
 locks 1–10 green at the code's commit (`verify --all --rev HEAD`) · the command run on this repository for a made-up
 office (`--folder foundation/additions --subject additions`, the range of this piece's own commits) prints a text
 the lead reads line by line against the commits · the blind audit's A and B findings fixed and tested.
+
+## 10. The blind audit (2026-12-07, GPT-6.2 Sol at high, one pass; `SOL.raw`) — weighed by the lead
+
+Sol's verdict was A on six claims. Each was run or read at its source by the lead; a finding is evidence, and what
+is done with it is below.
+
+| Sol found | Weighed | Done |
+|---|---|---|
+| A caller's `GIT_GRAFT_FILE` makes the range's commits vanish — `commits=0 outside=0`, exit 0 — and `GIT_SHALLOW_FILE` cuts the walk | real: a clean text over unseen commits is the one thing this piece may not print | git's environment is the command's own; a history not whole is refused (§5) — tests first |
+| `GIT_TRACE` makes the read-only command write to a target | real | the same environment closes it; a case holds it |
+| Two names that are not UTF-8 fold into one line | real, rare | such a path stops the report with exit 70 (§5) |
+| A broken git configuration is answered "not a git repository"; a list of changes cut in mid-record is read as if whole | real | failures of git are told apart from refusals; an incomplete record is a failure (§5) |
+| The folder, the subject, the range's direction and the `generated` rule are trusted | the contract's own choices at the thin scope; nothing is hidden that the text does not count or name | no code; §8 says what the lead checks on every run |
+| No case for the options in another order; the option-like side is not shown to be refused before git; the no-write case does not look at the index's bytes or new files in the git directory; cases that call the function directly run under the caller's environment | real gaps in the tests | cases T4 by a test hand, lock 11 made again |
+| At one tree lock 8 was red (`timeout expired`) while lock 11 was green; no typecheck or suite output for that tree; the red run before the code not in evidence | lock 8 alone at the next revision is green (`evidence/verify-8-again.log`): the intermittent timeout PLAN.md §12 gives to piece 13 — said, not proven, to be that | every lock, the typecheck and the suite at the fixed revision, kept in `evidence/`; the red run at the tests' commit kept |
+| An octopus merge, a gitlink and a partial clone were not tried (its sandbox could make no repository) | fair | a case for an octopus merge and one for a gitlink in T4; a missing object is a failure, not fetched |

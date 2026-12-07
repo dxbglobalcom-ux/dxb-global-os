@@ -1,0 +1,33 @@
+JUDGE extracted lock=7369750ba4e02c7378e943f78576dec0973ab4ba
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 12m ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 565ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-NCtina/candidate/foundation/tests
+
+ ✓ additions/report-kinds-and-places.test.ts (7 tests) 262ms
+ ✓ additions/report-range.test.ts (17 tests) 414ms
+ ✓ additions/command-reads-only-commits.test.ts (7 tests) 581ms
+ ✓ additions/report-text.test.ts (6 tests) 172ms
+ ✓ additions/place-of-a-path.test.ts (74 tests) 5ms
+ ✓ additions/command-exits.test.ts (18 tests) 1203ms
+ ✓ additions/the-throwaway-repository.test.ts (4 tests) 79ms
+ ✓ additions/office-words.test.ts (37 tests) 6ms
+
+ Test Files  8 passed (8)
+      Tests  170 passed (170)
+   Start at  12:58:16
+   Duration  3.70s (transform 69ms, setup 0ms, collect 128ms, tests 2.72s, environment 1ms, prepare 268ms)
+
+LOCK_GREEN piece=piece-11 lock=7369750ba4e02c7378e943f78576dec0973ab4ba candidate=0d6034d87e226bcaadfe7e5de7560cd3d4365e34 cases=170
