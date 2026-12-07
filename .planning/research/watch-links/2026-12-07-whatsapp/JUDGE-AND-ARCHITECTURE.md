@@ -68,7 +68,13 @@ from them — per office or one pool — and that could itself be sold.
   platform only, Claude underneath. Each question type gets a path defined once; the AI drafts from the e-mail and
   the order; a person approves or edits; a question it cannot answer goes onto a Gaps list. Priced per answered
   ticket: 50 free, then €29 for 100 up to €299 for 1,500 a month. "It learns from the edits" is spoken in the reel and
-  documented nowhere; its terms say customer data trains no model, so its learning is tone and the Gaps list.
+  documented nowhere; its terms say customer data trains no model. Whether it learns was NOT tried — the product was
+  read, not installed (his question, 2026-12-07 evening); "its learning is tone and the Gaps list" is a reading. His
+  word the same evening: their product is not trialled — "Biz kendimiz kurarız bunu"; and the usable parts of our
+  own system are given out as open source so that those who use them become members ("ayda 10 euro, 5 euro, 7 euro"
+  — figures said for scale, not a price list). His order on how it is built: *"bunlardaki her şeyi tersine
+  mühendislikle alın, sökün. Sadece eksik kalan yerleri siz tamamlayın… Alın aynısını siz yazın."* — Solvias is
+  taken apart first; we write the same and add only what it lacks.
 - **What he saw.** The holding learning from every customer and turning it into training and benefit — and the
   system itself as a product. **His idea, tested:** the learning lives in each office, because an office's customers
   ask the same kinds of things (the Trade Office's: parcel, size, return; the Web Studio's: changes, speed, hosting);
