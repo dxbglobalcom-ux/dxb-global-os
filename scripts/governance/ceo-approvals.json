@@ -4497,5 +4497,13 @@
     "conditions": "One message, said while the affiliate line (watch-links 2026-12-07, item 3) was told to him. 'Kural bu' and 'Bunu kurala yaz' are his explicit words. The rule's English wording is the lead's.",
     "session": "Fable 5.2 session 53ceaff8 (the watch-links successor) — dictated by him in the conversation, 2026-12-07 evening.",
     "where": "~/.claude/CLAUDE.md ('The holding earns') — the project core is at its size ceiling"
+  },
+  "spoken-order-intake-with-reference-site-and-sample-back-2026-12-07": {
+    "date": "2026-12-07",
+    "what": "His idea for how a client orders a service (a website and the like) from the holding's accounts and pages: the link opens a page that takes a voice recording — the client says what he wants, or writes it; a microphone check is shown; the client's wish reaches the holding exactly; a sample comes back to the client; a reference site is always asked for.",
+    "verbatim": "Basar oraya, bir platform çıkar. Ses kaydı alır. Anlatın ne istiyorsunuz. Tamam mı? O ses kaydı müşterinin ne istediği tam olarak size gelir. Ve müşteriye geri nasıl bir şey örnekleme çıkar. … Müşteri yazarak falan uğraşmaz ne istediğini. Lütfen ne istediğinizi tam olarak ses kaydıyla veya yazıyla gönderebilirsiniz. Mikrofonunuzu kontrol edin diye bir şey çıkar. … Mutlaka referans site isteriz yani.",
+    "conditions": "Two messages of one evening, joined with '…'. An idea stated by him and developed in the talk; not a plan's approval and not an order to build now. The read-back of the transcript, the short follow-up questions and taking the contact before the recording are the lead's additions.",
+    "session": "Fable 5.2 session 53ceaff8 (the watch-links successor) — dictated by him in the conversation, 2026-12-07 evening.",
+    "where": ".planning/board-rows/B83.md (his idea 2026-12-07 — the spoken order)"
   }
 }
