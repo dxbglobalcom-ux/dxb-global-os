@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import { AUDITOR, expectExported, theLook, type Texts } from "./fixtures/the-package.ts";
+import { FURTHER, PLANTS, TOGETHER, aNameWithAnEscape, type Pair, type Plant } from "./fixtures/the-plants.ts";
+import { AUDITED, CLEAN, MEASURED_DIGESTS, digestOf, measured } from "./fixtures/the-texts.ts";
+
+// Piece 13's SPEC §8.5 and §8.7 A.11: `theLook(committed, looked, auditor)` — pure — answers the lines that break §8.5,
+// none when the look is explained. The measured pair of 2026-12-07 (copies in fixtures/measured/, never the live texts)
+// is explained; each fault of A.11's list, planted alone by one named edit (fixtures/the-plants.ts), is red by its own
+// line — a line of the answer holds what the fault is; several planted together are each said: the look is never cut
+// short. A name is carried as the text spells it.
+
+const thePair = (): Pair => ({ committed: CLEAN(), looked: AUDITED() });
+
+/** The look of a pair, and the plain facts every answer holds: a list of one-line texts. */
+function lookedAt({ committed, looked }: Pair, auditor = AUDITOR): string[] {
+  const lines = theLook()(committed, looked, auditor);
+  expect(Array.isArray(lines), "theLook answers a list of lines").toBe(true);
+  expect(lines.filter((line) => typeof line !== "string" || line.includes("\n") || line === ""), "every answer is one line, not empty").toEqual([]);
+  return lines;
+}
+
+/** Red by the plant's own line: some line of the answer holds every one of its keys. */
+function expectRedBy(lines: readonly string[], plant: Plant): void {
+  expect(lines.length, `the look of "${plant.name}" is red`).toBeGreaterThan(0);
+  expect(lines.some((line) => plant.keys.every((key) => line.includes(key))), `a line holding ${JSON.stringify(plant.keys)} among:\n${lines.join("\n")}`).toBe(true);
+}
+
+describe("piece 13d — the last look (SPEC §8.5, §8.7 A.11)", () => {
+  it("the package exports what this file uses: theLook", () => {
+    expectExported(["theLook"]);
+  });
+
+  it("the measured pair is explained — the three committed texts and the three looks of 2026-12-07, the copies byte for byte as measured — theLook answers no line", () => {
+    const look = theLook();
+    for (const [name, digest] of Object.entries(MEASURED_DIGESTS)) expect(digestOf(measured(name as Parameters<typeof measured>[0])), name).toBe(digest);
+    const { committed, looked } = thePair();
+    expect(look(committed, looked, AUDITOR)).toEqual([]);
+  });
+
+  it("the role's name is the one given: the measured pair looked at for another auditor (someone_else) is not explained — every line naming dxb_bench_auditor names another role", () => {
+    const lines = lookedAt(thePair(), "someone_else");
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.some((line) => line.includes("dxb_bench_auditor"))).toBe(true);
+  });
+
+  it("the committed texts against themselves (no auditor made) are not explained: the auditor's lines of §8.5 item 2 are owed, none missing", () => {
+    const committed: Texts = CLEAN();
+    const lines = lookedAt({ committed, looked: committed });
+    expect(lines.length).toBeGreaterThan(0);
+  });
+
+  describe("A.11 each fault planted alone is red by its own line", () => {
+    it.each(PLANTS.map((plant) => [plant.name, plant] as const))("%s", (_name, plant) => {
+      expectRedBy(lookedAt(plant.edit(thePair())), plant);
+    });
+  });
+
+  describe("§8.5 items 3, 5 and 6, beyond the list: each planted alone is red by its own line", () => {
+    it.each(FURTHER.map((plant) => [plant.name, plant] as const))("%s", (_name, plant) => {
+      expectRedBy(lookedAt(plant.edit(thePair())), plant);
+    });
+  });
+
+  it(`never cut short: ${TOGETHER.length} faults of the list planted together are each said`, () => {
+    expect(TOGETHER.length).toBe(7);
+    const together = TOGETHER.reduce((pair, plant) => plant.edit(pair), thePair());
+    const lines = lookedAt(together);
+    for (const plant of TOGETHER) expectRedBy(lines, plant);
+  });
+
+  it("a name is carried as the text spells it, never unescaped and spelled again: a relation whose name holds a backslash (written \\\\ by the form), its auditor's line spelled the same — explained", () => {
+    expect(lookedAt(aNameWithAnEscape(thePair()))).toEqual([]);
+  });
+
+  it("the look reads the texts it is given, and only them: the same pair given twice answers the same, and the texts are not changed", () => {
+    const pair = thePair();
+    const before = JSON.stringify(pair);
+    expect(lookedAt(pair)).toEqual(lookedAt(pair));
+    expect(JSON.stringify(pair)).toBe(before);
+  });
+});
