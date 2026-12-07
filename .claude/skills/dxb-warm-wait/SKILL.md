@@ -24,3 +24,6 @@ findings, no measurements; git keeps those.
    new work is opened; the pings go on to the reset, so the work continues warm.
 5. He says he is back ("geldim", "kapat"), or the job is handed over to a successor that armed its own clock
    <!-- CEO-OK: away-closed-by-the-session-that-handed-over-2026-11-23 --> → `--away off`.
+6. **The quiet rhythm** <!-- CEO-OK: warm-wait-quiet-rhythm-three-lines-2026-12-07 -->. While he is away the session writes to him only three times: at the ping, one
+   batched report in his language; when a part closes; when something is needed of him. Background jobs are chained
+   so the session wakes once, not once per job. Reading, testing and verifying turns are never cut; the next hand-over note says this in one line.
