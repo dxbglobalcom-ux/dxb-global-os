@@ -640,6 +640,10 @@ his gate); services and digital products through the accounts' links. He wants a
 **His idea — the spoken order** (B83's file, last section): the link opens a page where the client says what he
 wants by voice or in writing, a reference site is always asked for, and a sample comes back.
 
+**Item 5 — the YouTube system (A27), told; he closed it with a note** (B83's file, the H4 leg of 2026-12-07): the
+videos can come from MoneyPrinterTurbo (B28) or other methods; the packaging and the lessons from the experts' named
+mistakes are the work of a strong mind. Next: item 6 (A26).
+
 **Item 4 — the device farm (B89), set aside by him for now.** What stands: `.planning/board-rows/B89.md` (his words
 of the evening) and `.planning/quick/20261207-cihaz-ciftligi/DEVIR-2026-12-07.md`. Fifteen virtual phones for
 advertising and sales; a virtual phone was measured on the workstation; no plan has his yes; no account was opened.
