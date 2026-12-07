@@ -7,32 +7,37 @@
   "config": "foundation/tests/vitest.config.ts",
   "protected": {
     "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
-    "foundation/lock/src/cli.ts": "0372864db69a2d80bf7f20964cbd01b0a6295885",
+    "foundation/lock/src/cli.ts": "2ef4730fa838b60e462ddf29b807bc3798d61632",
     "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
     "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
-    "foundation/lock/src/index.ts": "464e170e1dfccb08b2860f954c1b6c5b933c83ac",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
     "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
-    "foundation/lock/src/lock.ts": "e182237198d754a7687d9546ccd6e49445dcbdf3",
-    "foundation/lock/src/lockfile.ts": "20c1a49c6911fdd73fcb93a44bfe403cab32a0bd",
+    "foundation/lock/src/lock.ts": "d589a54c58b117d0ba64cdc840c1e98abad781ce",
+    "foundation/lock/src/lockfile.ts": "0e108c30237dd1e2cc45ce146fece58270122be4",
     "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
     "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
     "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
     "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
     "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
-    "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
+    "foundation/lock/src/verify.ts": "ba7fbe37b0f563a78305afe39d6f0264823af2c8",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/lock/fixtures/anew.ts": "6477273b6d886e4c132f98bcac769b37ece400d0",
     "foundation/tests/lock/fixtures/expect-green.ts": "f8ce1c0d381ebc7ad12c6b668870ae66fc24a630",
     "foundation/tests/lock/fixtures/expectations.ts": "2db7b2c751bed757dc5a2635c048e85d04206c7d",
     "foundation/tests/lock/fixtures/fixture-files.ts": "41a0b01345e1e7eb40598ac943cac55ffaa0f80f",
     "foundation/tests/lock/fixtures/fixture-repo.ts": "48081fb165058e1cf9f3442e14bb3d9329bf7aed",
     "foundation/tests/lock/judge-run.test.ts": "238d7aa5af1e5e394787a5062ce467e50d5a27ad",
     "foundation/tests/lock/judge-structure.test.ts": "bc1f1478ad159bd2bc7cbd4286365a03a88e006a",
+    "foundation/tests/lock/lock-anew-refusals.test.ts": "6071760ef26cc16eddda8e6e0d5c4886d4c0413d",
+    "foundation/tests/lock/lock-anew.test.ts": "133281ab79b87d38d2070c18d9300affeaf610da",
     "foundation/tests/lock/lock-baseline.test.ts": "093e4aae23e5c7184bd6c187b9631e35a84c6fbd",
     "foundation/tests/lock/lock-closure.test.ts": "04131e554aa5c8f807b3ed7bd21ebd38dd13c9bb",
     "foundation/tests/lock/lock-command.test.ts": "add1b7f79adf3cf46c06e49b720ec1072fe70f5a",
-    "foundation/tests/lock/pure-texts.test.ts": "d2beae387dc1f4f9e21deb4b037fdbcedd152652",
+    "foundation/tests/lock/pure-texts.test.ts": "f329b6e4fa9cf811acdae9c9870f63924d841ce4",
     "foundation/tests/lock/verify-all.test.ts": "1de8ab780edbb8ca8a2b2c591c350db95730fdd1",
+    "foundation/tests/lock/verify-anew-reading.test.ts": "790d4f36a802a3fba3c88395bc7ee5a251ab3bdc",
+    "foundation/tests/lock/verify-anew.test.ts": "1ac1599a4fc0772cd391e87d9ee84e64f3f95575",
     "foundation/tests/lock/verify-copy.test.ts": "0766908e4d6ba23b9274f25e4459cadf6a7907e2",
     "foundation/tests/lock/verify-judge.test.ts": "a594b2a26a3d122ce40271d56262c15a2b4464c3",
     "foundation/tests/lock/verify-run.test.ts": "f0e6a795fce1537ef037ec8e223dc63a97f21ea9",
@@ -45,6 +50,7 @@
   },
   "scripts": {
     "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench/src/command/cli.ts",
     "foundation:chain": "node foundation/chain/src/cli.ts",
     "foundation:instance": "node foundation/bench/src/cli.ts",
     "foundation:lock": "node foundation/lock/src/cli.ts lock",
@@ -436,6 +442,358 @@
         "judgeStructure — the root's install settings (SPEC §10 item 3)"
       ],
       "name": "one the lock holds, with the same id → no offence",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "--anew beside verify (SPEC §5.3 item 5)"
+      ],
+      "name": "verify --all --anew <reason> → LOCK_REFUSED, exit 2, its reason naming --anew; nothing installed, the lock file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "--anew beside verify (SPEC §5.3 item 5)"
+      ],
+      "name": "verify <piece> --anew <reason> → LOCK_REFUSED, exit 2, its reason naming --anew; nothing installed, the lock file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5)"
+      ],
+      "name": "HEAD's lock file holding an empty record is no lock: --anew, its directory given → refused: no lock; the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5)"
+      ],
+      "name": "a first lock written and standing uncommitted in the working tree, its directory given → refused: no lock; the standing file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5)"
+      ],
+      "name": "no lock of the piece anywhere, its directory given → refused: no lock; no lock file is written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5)"
+      ],
+      "name": "the same HEAD, lock <piece> without --anew and without a directory → refused as a first lock is: it names its directories",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2)"
+      ],
+      "name": "a locked test that declares a retry, staged → refused: retry",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2)"
+      ],
+      "name": "a running tool that differs from foundation/lock/ in the index → refused: differs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2)"
+      ],
+      "name": "the index holding a lock file of the piece that is not HEAD's — a record staged by hand → refused: HEAD; the staged file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text beginning with a space> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text ending with a no-break space — white space that is no control character> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text ending with a space> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding a carriage return> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding a delete — the control character after printable ASCII> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding a line break> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding a line separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding a next-line — a control character of C1, and a line break> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding a paragraph separator — a line break that is no control character> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding a tab — a control character that is white space too> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text holding an escape — a control character of C0> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text of 201 characters> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew <a text of no character> → refused: it is no reason (SPEC §5.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew given twice → refused: twice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "--anew with no value → refused: it names nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew-refusals.test.ts",
+      "suite": [
+        "lock --anew — refused (SPEC §5.3 item 5)"
+      ],
+      "name": "a lock made anew and not yet committed, then --anew given a text that is no reason → refused; the lock made anew stands as it was written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "a lock never made anew (SPEC §5.2, §5.3 item 4)"
+      ],
+      "name": "lock <piece> again without --anew → no REMADE line, and the same bytes, with no record",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "a lock never made anew (SPEC §5.2, §5.3 item 4)"
+      ],
+      "name": "the fixture's lock holds no record: the seven keys of piece 2, cases last, its text ending where its cases close",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4)"
+      ],
+      "name": "ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew ends with: piece=piece-a cases=12 protected=<n>",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4)"
+      ],
+      "name": "says REMADE 1 <reason>, once, as the line before LOCK_WRITTEN — and no difference, for there is none",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4)"
+      ],
+      "name": "stages nothing and commits nothing: the lock file stands changed in the working tree alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4)"
+      ],
+      "name": "writes HEAD's bytes with the record added as the last key, after cases — format 1, nothing else changed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4)"
+      ],
+      "name": "records the test with the blob id the index gives it, and the reason as the record",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4)"
+      ],
+      "name": "says the difference against HEAD's lock first — PROTECTED changed <the test> — then REMADE 1 <reason>, then LOCK_WRITTEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3)"
+      ],
+      "name": "HEAD holding no record → the same bytes both times, the reason once; REMADE 1 both times",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3)"
+      ],
+      "name": "HEAD holding one reason, another given twice → both times HEAD's reason, then the other; REMADE 2 both times",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3)"
+      ],
+      "name": "a lock made anew and not committed, then lock <piece> without --anew → HEAD's bytes again: the record carried is HEAD's (SPEC §5.3 item 1)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given"
+      ],
+      "name": "a reason holding quotes → the line says them as given; the lock's text holds the reason as JSON spells it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given"
+      ],
+      "name": "a text of 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given"
+      ],
+      "name": "a text of 200 letters beyond ASCII — 400 bytes, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given"
+      ],
+      "name": "a text of one character → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given"
+      ],
+      "name": "a text with inner spaces, quotes and a colon, said as given → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock <piece> <dir>… --anew <reason> (SPEC §5.3)"
+      ],
+      "name": "a second directory given beside --anew → DIRS added <it>, then REMADE 1 <reason>; the lock made on both, with the record",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried)"
+      ],
+      "name": "a locked test changed and staged, lock <piece> → the change taken, the record carried as HEAD holds it, in its order; no REMADE line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/lock-anew.test.ts",
+      "suite": [
+        "lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried)"
+      ],
+      "name": "on an index that is HEAD's, lock <piece> and lock <piece> <dir> → HEAD's bytes, git status empty, no REMADE line",
       "count": 1
     },
     {
@@ -929,6 +1287,46 @@
     {
       "file": "foundation/tests/lock/pure-texts.test.ts",
       "suite": [
+        "serializeLock — the record of a lock made anew"
+      ],
+      "name": "a lock made anew twice, its reasons not in sorted order → remade the last key, after cases, the reasons in the order given",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "serializeLock — the record of a lock made anew"
+      ],
+      "name": "a lock without the record → no remade key: the very text the tool wrote before piece 13",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "serializeLock — the record of a lock made anew"
+      ],
+      "name": "a reason given twice stands twice: the reasons are kept as given, not made a set",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "serializeLock — the record of a lock made anew"
+      ],
+      "name": "the record given before every other key → still written last",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
+        "serializeLock — the record of a lock made anew"
+      ],
+      "name": "the same reasons in the other order → other bytes: the one list of a lock whose order is its meaning is never sorted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/pure-texts.test.ts",
+      "suite": [
         "serializeLock — the same lock gives the same bytes"
       ],
       "name": "a different lock gives different bytes",
@@ -996,6 +1394,350 @@
         "verify --all — every piece the inventory says is locked"
       ],
       "name": "two pieces present and green, and one the inventory says is not locked → LOCKS_GREEN, each verified in the inventory's order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3)"
+      ],
+      "name": "a record of one reason → that lock protects the new test: the commit is pure, this piece LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3)"
+      ],
+      "name": "an empty record → that file is no lock and protects nothing: lock-commit-impure <that commit> <the new test>, nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding a number after a reason → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text beginning with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text ending with a no-break space — white space that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text ending with a space → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding a carriage return → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding a delete — the control character after printable ASCII → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding a line separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding a next-line — a control character of C1, and a line break → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding a paragraph separator — a line break that is no control character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding a tab — a control character that is white space too → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text holding an escape — a control character of C0 → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text of 201 characters → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list holding, after a reason, a text of no character → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a list whose first text is of no character, a reason after it → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: a text, not a list → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: an empty list — a lock never made anew has no record at all, one spelling per state → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: an object → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)"
+      ],
+      "name": "remade: null → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a record of reasons at the bounds of SPEC §5.2 is a lock's"
+      ],
+      "name": "remade: one reason given twice — kept as given, not made a set → NOTE lock-remade <n> <the last reason>, LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a record of reasons at the bounds of SPEC §5.2 is a lock's"
+      ],
+      "name": "remade: one reason of 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a record of reasons at the bounds of SPEC §5.2 is a lock's"
+      ],
+      "name": "remade: one reason of 200 letters beyond ASCII — 400 bytes, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a record of reasons at the bounds of SPEC §5.2 is a lock's"
+      ],
+      "name": "remade: one reason of one character → NOTE lock-remade <n> <the last reason>, LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew-reading.test.ts",
+      "suite": [
+        "verify — a record of reasons at the bounds of SPEC §5.2 is a lock's"
+      ],
+      "name": "remade: one reason with inner spaces, quotes and a colon, said as given → NOTE lock-remade <n> <the last reason>, LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "a lock made anew is a lock commit like any other: committed with a path no lock protects, it is impure in its turn (SPEC §5.4 item 3)"
+      ],
+      "name": "→ lock-commit-impure <that commit> <its path>, the note before it; the trap's commit is no longer in the range",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "a second time (SPEC §5.5): --anew <another>, committed alone"
+      ],
+      "name": "lock said REMADE 2 <another>",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "a second time (SPEC §5.5): --anew <another>, committed alone"
+      ],
+      "name": "the lock at HEAD holds both reasons, the first first, as its last key",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "a second time (SPEC §5.5): --anew <another>, committed alone"
+      ],
+      "name": "verify → NOTE lock-remade 2 <another>, and LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "it heals one piece, not its neighbours (SPEC §5.5)"
+      ],
+      "name": "both lock commits at or before the impure commit → both red by the same offence",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "it heals one piece, not its neighbours (SPEC §5.5)"
+      ],
+      "name": "both made anew and committed in one commit of the two lock files alone — such a commit is pure → both green, each with its note",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "it heals one piece, not its neighbours (SPEC §5.5)"
+      ],
+      "name": "one made anew → it is green with its note; the other still red by the same offence, with no note",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "it heals one piece, not its neighbours (SPEC §5.5)"
+      ],
+      "name": "the other made anew too → it is green with its own note; verify --all → LOCKS_GREEN pieces=2, a note for each",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone"
+      ],
+      "name": "lock said REMADE 1 <reason> as the line before LOCK_WRITTEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone"
+      ],
+      "name": "the lock at HEAD holds \"remade\": [\"<reason>\"] as its last key, and format 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone"
+      ],
+      "name": "verify → NOTE lock-remade 1 <reason>, and LOCK_GREEN, exit 0 — judged from the commit that made it anew (SPEC §5.4 items 2 and 3)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2)"
+      ],
+      "name": "a lock never made anew → no lock-remade note: the fixture as built, LOCK_GREEN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2)"
+      ],
+      "name": "a locked test changed and staged after the heal → the note, then protected-changed alone; LOCK_RED offences=1, nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2)"
+      ],
+      "name": "product staged so that a locked case fails, after the heal → the note before the run's offences; LOCK_RED",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects"
+      ],
+      "name": "lock <piece> after it → HEAD's bytes, git status empty — and the piece still red by the same offence",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-anew.test.ts",
+      "suite": [
+        "the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects"
+      ],
+      "name": "verify → lock-commit-impure <the commit> <the path>, LOCK_RED, exit 1 — nothing installed, and no lock-remade note",
       "count": 1
     },
     {
