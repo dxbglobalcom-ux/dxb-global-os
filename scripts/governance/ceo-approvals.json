@@ -4532,8 +4532,8 @@
   },
   "watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07": {
     "date": "2026-12-07",
-    "what": "Who does what in a link review, written into the watch-links door on his word: Sonnet fetches — downloads, reads and brings the material; Opus prepares it — the analysis; the lead makes the dish — the judgement. Where Sonnet cannot use a tool well, Opus steps in. Board look-ups go to Sonnet too; the expensive model is not used for fetching.",
-    "verbatim": "Sonnet'i kullanın ya. Bir şeyleri indirme, okuma falan filan, sizlere getirme. O indirsin, o okusun, o şey hazırlasın… Malzemeleri bakkaldan, ekmeği, turşuyu bilmem ne almaya gönderdiğin küçük çocuk gibi. Onların kesmesini, doğramasını falan filan Opus, en sonunda yemeğin yapışı sen. Bu örnekleme şeye de girsin. Watch link'e girsin yani… Bazen ama o aletleri güzel kullanamıyor. Zekice. Yapamıyor. Kullanamadığı yerde Opus devreye girsin.",
+    "what": "Who does what in a link review, written into the watch-links door on his word, as he corrected it the same evening: Sonnet only downloads and brings the material; Opus at high reads it to the Ferrari standard and brings what matters — not a summary; the analysis and the judgement are the lead's. Where Sonnet cannot use a tool well, Opus steps in. Board look-ups go to Sonnet too.",
+    "verbatim": "Sonnet'i kullanın ya. Bir şeyleri indirme, okuma falan filan, sizlere getirme. O indirsin, o okusun, o şey hazırlasın… Malzemeleri bakkaldan, ekmeği, turşuyu bilmem ne almaya gönderdiğin küçük çocuk gibi. Onların kesmesini, doğramasını falan filan Opus, en sonunda yemeğin yapışı sen. Bu örnekleme şeye de girsin. Watch link'e girsin yani… Bazen ama o aletleri güzel kullanamıyor. Zekice. Yapamıyor. Kullanamadığı yerde Opus devreye girsin. — corrected by him minutes later: \"Hayır ya, şöyle. Sonnet sadece indirir, getirir. Malzemeleri getirir. Opus High, tamam mı? Ferrari seviyesinde analiz eder. Bu önemli. Yani Opus High Ferrari seviyesinde özet falan çıkarmaz… Ferrari seviyesinde önemli şeyleri getirir. Hüküm, analiz sende.\"",
     "conditions": "Where Sonnet cannot use a tool well, Opus takes that link.",
     "session": "Fable 5.2 session (the watch-links second successor) — dictated by him in the conversation, 2026-12-07 evening.",
     "where": ".claude/skills/dxb-watch-links/SKILL.md §2 'Who reads'"
@@ -4545,5 +4545,13 @@
     "conditions": null,
     "session": "Fable 5.2 session (the watch-links second successor) — dictated by him in the conversation, 2026-12-07 evening.",
     "where": ".planning/board-rows/B83.md, the H4 leg of 2026-12-07"
+  },
+  "warm-wait-quiet-rhythm-three-lines-2026-12-07": {
+    "date": "2026-12-07",
+    "what": "While he is away on a long job the session writes to him only at the warm ping (one batched report), when a part closes, or when something is needed of him; background jobs are chained so the session wakes once; reading, testing and verifying turns are never cut. Written as three lines into the warm-wait door, and one line into the hand-over note.",
+    "verbatim": "Gerekli olmadığı sürece buraya şey yapma, yazma. Bekle… 55 dakikada bir hem session sıcak tutulur bu sayede hem de bilgi verirsin… Sakın kaliteden ödün verme. Yani kaçınılmaz olanı kalsın. Tasarruf yapabildiğin yeri de yap… Bunu sürekli hale nasıl getirebiliriz?… Tamam yaz. Yani 3 satır evet.",
+    "conditions": null,
+    "session": "Fable 5.2 session 6c5512de (the B85 lead) — dictated by him in the conversation, 2026-12-07 evening.",
+    "where": ".claude/skills/dxb-warm-wait/SKILL.md, step 6"
   }
 }

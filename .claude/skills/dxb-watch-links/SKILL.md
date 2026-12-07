@@ -53,23 +53,23 @@ never guessed.
 
 **Who reads** <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->. The reading is a hand's
 work, never a second judge's: a reader fetches, reads and writes the content down; it does not decide.
-- **Sonnet fetches, Opus prepares, the lead cooks** (his order, 2026-12-07 <!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->:
-  *"Malzemeleri bakkaldan… almaya gönderdiğin küçük çocuk gibi. Onların kesmesini, doğramasını… Opus, en sonunda
-  yemeğin yapışı sen."*). The reader is a Sonnet 5.5 · high reader (`Agent`, `general-purpose`, `model: sonnet`,
-  `effort: high`) with `$K/reader.md` filled ({IDS}, {JOB}, {OUTFILE}): it downloads, reads and brings the
-  material — `$J/rows/<n>.jsonl`, the whole transcript read, the frames picked itself: no moment where a name, a
-  repo, code, a number or a table stands on the screen may be missed. Nobody watches the same video twice. A board
-  look-up for a link's subject is the same hand's work.
-- **Where Sonnet cannot use a tool well, Opus steps in** (the same order): a link whose reading came back partial,
-  or whose tool the reader could not drive, goes to an Opus 5.5 · medium reader (`model: opus`, `effort: medium`),
-  the same `reader.md` — that link only, and the report names it.
-- **Reading and thinking are two stages** (his order, 2026-12-07: *"Okuyucular medium'da okur, high'da düşünür
-  veya max'ta düşünür… Okumak ayrı, çıktı ayrı."*). The reader of the lines above only brings the content: rows
-  and a notes file per item (`$J/notes/<id>.md`). Then a **thinker** — Opus 5.5 at `xhigh`, `max` when he says
-  so — works from the notes, opens the source again wherever the reading was partial, and analyses each item
-  critically against the holding itself: is it real, can it be done here, what would the perfected system be,
-  what else of the same kind could be built. One thinker per theme, its analysis a file under the job's
-  record. The lead reads his notes itself, reads the thinkers' analyses whole, and judges.
+- **Sonnet fetches, Opus High brings what matters, the lead analyses and judges** (his order, 2026-12-07
+  <!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->: *"Sonnet sadece indirir, getirir.
+  Malzemeleri getirir. Opus High… Ferrari seviyesinde önemli şeyleri getirir… özet falan çıkarmaz… Hüküm, analiz
+  sende."*).
+  - **The fetcher — Sonnet 5.5** (`Agent`, `general-purpose`, `model: sonnet`): downloads and brings the material
+    only — the video, the transcript, the frames, the pages, the repository, the board's rows on the link's
+    subject — into the job folder. It does not read for meaning, summarise or score.
+  - **The reader — Opus 5.5 · high** (`model: opus`, `effort: high`) with `$K/reader.md` filled ({IDS}, {JOB},
+    {OUTFILE}): reads the material at its source to the Ferrari standard and brings what matters, never a summary —
+    `$J/rows/<n>.jsonl` and a notes file per item (`$J/notes/<id>.md`); the whole transcript read, the frames picked
+    itself: no moment where a name, a repo, code, a number or a table stands on the screen may be missed. Nobody
+    watches the same video twice.
+  - **The analysis and the judgement are the lead's.** The lead reads his notes and the readers' notes whole,
+    opens the source again wherever a reading was partial, and analyses each item against the holding itself: is it
+    real, can it be done here, what would the perfected system be, what else of the same kind could be built.
+  - **Where Sonnet cannot use a tool well, Opus steps in** (the same order): that fetch goes to an Opus 5.5 hand,
+    that link only, and the report names it.
 - A small thing — one post, a short page — you may read yourself, same row keys.
 
 ## 3. Judge them yourself, and say how we would use the good ones
@@ -84,15 +84,16 @@ never the answer. "We already have it", "ours is better" and "truly not needed" 
 the analysis behind them is real and shown — where we have it, why ours is better, what was examined and
 tested; never as the answer of one who did not look. A risk, a platform rule or the creator's exaggeration is one line beside the design, never
 the reason a road is closed; only the constitutional boundaries close a road, and then the row says which
-part of the idea still stands and how. **The thinker's brief is how the lead's quota is spared and the depth kept** (his order, 2026-12-07). Each
-thinker's analysis opens with a **brief for the lead** — written so that a clever person who has not seen
-the source can decide from it: per item, what it really is (with its evidence), what he saw in it, the
-system as the holding would build it, what a master of the trade does better than the creator, the first
-trial and its measure, the facts and risks in one line each, and the two or three points where the thinker
-is unsure and the lead should open the source. The lead reads every brief whole, at `high` — strategy,
-architecture and product questions at `high` or `xhigh` — thinks with it rather than copying it, and opens
-the full analysis or the source at the marked points and for whatever will be built. The lead never cuts a
-reader's or a thinker's text down itself and judges from the cut.
+part of the idea still stands and how. **The reader's brief is how the lead's quota is spared and the depth kept** (his orders, 2026-12-07). Each
+reader's notes open with a **brief for the lead** — written so that a clever person who has not seen
+the source can analyse from it: per item, what it really is (with its evidence), what stands on the screen and in
+the speech that matters — the method step by step, the names, the numbers, the tools — what a master of the trade
+does that the creator does not, the facts and risks in one line each, and the two or three points where the reader
+is unsure and the lead should open the source. It is not a summary: nothing that matters is left out to make it
+short. The lead reads every brief whole, at `high` — strategy, architecture and product questions at `high` or
+`xhigh` — and the analysis is its own: what he saw in the link, the system as the holding would build it, the first
+trial and its measure. It opens the notes or the source at the marked points and for whatever will be built. The
+lead never cuts a reader's text down itself and judges from the cut.
 
 **A working thing is used; a better one is built only when it pays** (his order, 2026-12-07). When a link
 shows a repository or tool that works well and is free, the design uses it as it is. We build our own only
