@@ -76,6 +76,8 @@ Panel A — **Önerim: gitsin**
 
 Panel B — **Önerim: tahtadan çıksın, arşivde dursun**
 
+*Withdrawn on his word of 2026-12-07 (ledger `board-closed-rows-are-requirements-of-the-new-system-not-archived-2026-12-07`): a closed row is not finished work to archive — the board lists what the old system got wrong, and a row marked done there is a requirement of the new system. Each of the 38 closed rows is read and tied to the part of the new system that meets it; what has no part comes back into the plan (with the re-scan before stage 1's contracts). The long list is not brought to him. Nothing of this panel moves.*
+
 | Ne | Boyut | Neden |
 |---|---|---|
 | Tahtanın "bitmiş ve kapanmış" bölümü (38 satır) | 129 KB — tahtanın %54'ü | Her oturum tahtayı okuyor; yarısı kapanmış iş. Kapanış kanıtı silinmez, tek bir arşiv dosyasına iner. |
