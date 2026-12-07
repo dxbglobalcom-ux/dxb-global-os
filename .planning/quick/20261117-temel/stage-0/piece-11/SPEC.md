@@ -221,8 +221,6 @@ One blind audit pass follows (the construction door); its fixes are tested.
   listed as generated, not hidden.
 - A failure that is no refusal — git missing, git failing on a range it had accepted — is written to standard
   error with exit 70, so that it is never taken for one of §5's three exits (the code hand's choice, taken).
-- The words of the environment that would send git to another repository, index or object store (`GIT_DIR` and its
-  kind) are cleared for every git call; the user's other git variables are not.
 
 ## 9. Done when
 
@@ -246,3 +244,13 @@ is done with it is below.
 | No case for the options in another order; the option-like side is not shown to be refused before git; the no-write case does not look at the index's bytes or new files in the git directory; cases that call the function directly run under the caller's environment | real gaps in the tests | cases T4 by a test hand, lock 11 made again |
 | At one tree lock 8 was red (`timeout expired`) while lock 11 was green; no typecheck or suite output for that tree; the red run before the code not in evidence | lock 8 alone at the next revision is green (`evidence/verify-8-again.log`): the intermittent timeout PLAN.md §12 gives to piece 13 — said, not proven, to be that | every lock, the typecheck and the suite at the fixed revision, kept in `evidence/`; the red run at the tests' commit kept |
 | An octopus merge, a gitlink and a partial clone were not tried (its sandbox could make no repository) | fair | a case for an octopus merge and one for a gitlink in T4; a missing object is a failure, not fetched |
+
+**The corrections (2026-12-07):** the cases first (T4, fifty, lock 11 made again — an Opus 5.5 hand at high), then
+the code (another Opus 5.5 hand at high; one file, `changes.ts`), read and run by the lead. Settled by the two hands
+and taken: a tree is the object removed for "an object missing" (a missing blob fails no call of this command); a
+grafts file refuses even when empty; a `--repo` that is no directory is refused before git runs; "this directory
+is no repository" is told by git's one untranslated message under `LC_ALL=C`, "this revision names no commit" by
+`rev-parse --verify --quiet`'s exit 1, and every other failure is exit 70. **Held by no locked case:** a list of
+changes cut in mid-record — the code hand showed it with a stand-in git that damaged the list three ways (exit 70,
+nothing on stdout, each time) and the lead read the check in the code. **Not measured:** a repository git rejects
+for its owner would come out as a failure, not a refusal.
