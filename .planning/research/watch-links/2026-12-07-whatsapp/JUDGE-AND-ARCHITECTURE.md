@@ -415,7 +415,13 @@ His caution governs the reading: *"bunlarınki yüzde elli, yüzde elli… sen o
   "AI-generated profile", the advertisement itself carries no AI line (*"reklama yazmayız ama hesaba AI generated
   profile deriz"*) — the form Mark Tilbury's three test accounts show (B43's leg, video LlhTEttKcwQ). He named that
   test as the same method with one difference: there the product is the seller's own. His order: find the most
-  profitable form of this method. His ruling of 2026-12-07: a product we used and tested,
+  profitable form of this method.
+  **His ruling, later the same evening:** commission on others' products pays too little — it is a spare income,
+  set aside and talked about later (*"bu komisyon işi azmış… Yedek gelir"*). The AI presenters' first work is the
+  Trade Office's own goods (*"Ben o yüzden ticaret ofisini kuruyorum. Bizim kendi outlet, euro şeylerimiz,
+  ürünlerimiz var… avatarlarımız onları tanıtır"*), each presenter matched to goods that suit the character; the
+  studio is built so that these product films come out without faults; every company of the holding is designed to
+  work in step with the others. His ruling of 2026-12-07: a product we used and tested,
   advertised by our own presenter, is not deception. The flow: a product or tool enters the holding's real work →
   the test ledger records the use (who, which job, dates, measures, defects, footage) → only then is a video
   scripted → a claim checker matches every sentence to the ledger, and the presenter says what the ledger holds,
