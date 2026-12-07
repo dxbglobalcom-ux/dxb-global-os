@@ -106,7 +106,7 @@ function theDatabaseContainer(containers: readonly BenchContainer[]): BenchConta
 }
 
 /** One TCP connection to the bench's address — nothing of it chosen by the caller's shell — closed when the work ends. */
-async function overTcp<T>(work: (client: Client) => Promise<T>): Promise<T> {
+export async function overTcp<T>(work: (client: Client) => Promise<T>): Promise<T> {
   const client = new Client(closedToTheEnvironment({ connectionString: connectionString(), connectionTimeoutMillis: CONNECT_MS, applicationName: SESSION_NAME }));
   // A connection lost while it idles shows in the next query's rejection; without a listener it would end the process.
   client.on("error", () => undefined);

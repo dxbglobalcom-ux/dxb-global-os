@@ -2,7 +2,8 @@
 // file outside the repository, and the server is sent a SCRAM verifier only — never the password, never in a
 // statement's text. The password lives in this process's memory and in the file of passwords, nowhere else: no
 // argument, no variable of the environment, no output and no error's message carries it. The file's reading and
-// writing are `the-logins-file.ts`'s.
+// writing are `the-logins-file.ts`'s. How a verifier reaches the server, a login's address and the proof that a login
+// comes in are the auditor's login's too (piece 13's SPEC §7, `auditor.ts`): exported for it, written once.
 import { createHash, createHmac, pbkdf2Sync, randomBytes } from "node:crypto";
 import { Client, DatabaseError } from "pg";
 import { SESSION_NAME, connectionString } from "./bench.ts";
@@ -45,6 +46,18 @@ export function scramVerifier(password: string, salt: Uint8Array, iterations: nu
 }
 
 /**
+ * The bench's own address with `user` and `password` in the installer's place: the address of a login of the bench's.
+ * Never printed: it holds a password.
+ */
+export function addressWith(user: string, password: string): string {
+  const address = new URL(connectionString());
+  // The URL's own setters percent-encode what an address may not hold as it is.
+  address.username = user;
+  address.password = password;
+  return address.href;
+}
+
+/**
  * The address a resident service or a test logs in with: the bench's own, with the role as its user and the file's
  * password as its password. LoginsRefused("no-secret") when the file does not stand (SPEC §11 item 2) or does not
  * hold the role. Never printed by the bench itself.
@@ -52,11 +65,7 @@ export function scramVerifier(password: string, salt: Uint8Array, iterations: nu
 export function loginConnectionString(role: FoundationLogin, loginsPath: string = defaultLoginsPath()): string {
   const password = readTheLogins(loginsPath)?.logins[role];
   if (password === undefined) throw new LoginsRefused("no-secret");
-  const address = new URL(connectionString());
-  // The URL's own setters percent-encode what an address may not hold as it is.
-  address.username = role;
-  address.password = password;
-  return address.href;
+  return addressWith(role, password);
 }
 
 // The four logins as the catalogue has them (SPEC §6 step 2) — a role that does not stand answers no row.
@@ -121,18 +130,15 @@ exception when query_canceled or others then
 end $apply$`;
 
 /**
- * Each login's verifier, of a new 16-byte salt, set in one transaction for all four (SPEC §6 step 4). The server's
- * refusal is passed on as its primary message and its SQLSTATE alone, in an error of the step's own — never the
- * driver's error, whose other fields are the server's to fill.
+ * `work` in one transaction that says ITS_OWN_SETTINGS first, so that a verifier may be sent in it — rolled back when
+ * anything fails. The server's refusal is passed on as its primary message and its SQLSTATE alone, in an error of the
+ * step's own — never the driver's error, whose other fields are the server's to fill.
  */
-async function setTheVerifiers(conn: Client, passwords: Record<FoundationLogin, string>): Promise<void> {
+export async function inATransactionForVerifiers(conn: Client, work: () => Promise<void>): Promise<void> {
   await conn.query("begin");
   try {
     for (const setting of ITS_OWN_SETTINGS) await conn.query(setting);
-    for (const role of FOUNDATION_LOGINS) {
-      await conn.query(HAND_OVER, [role, scramVerifier(passwords[role], randomBytes(16))]);
-      await conn.query(APPLY);
-    }
+    await work();
     await conn.query("commit");
   } catch (failure) {
     await conn.query("rollback").catch(() => undefined);
@@ -141,17 +147,33 @@ async function setTheVerifiers(conn: Client, passwords: Record<FoundationLogin, 
   }
 }
 
+/**
+ * `role`'s verifier of `password`, of a new 16-byte salt, handed over and applied: said only in the work of
+ * `inATransactionForVerifiers`, whose settings keep the verifier out of the server's log.
+ */
+export async function setTheVerifier(conn: Client, role: string, password: string): Promise<void> {
+  await conn.query(HAND_OVER, [role, scramVerifier(password, randomBytes(16))]);
+  await conn.query(APPLY);
+}
+
+/** Each login's verifier, of a new 16-byte salt, set in one transaction for all four (SPEC §6 step 4). */
+async function setTheVerifiers(conn: Client, passwords: Record<FoundationLogin, string>): Promise<void> {
+  await inATransactionForVerifiers(conn, async () => {
+    for (const role of FOUNDATION_LOGINS) await setTheVerifier(conn, role, passwords[role]);
+  });
+}
+
 const CONNECT_MS = 10_000;
 
 /**
- * Who the server says a login is, logged in over TCP with the address the file gives it — or, when it does not come
- * in, why: the file's refusal, the server's SQLSTATE or the driver's own code; never a message, which may hold the
- * address.
+ * Who the server says a login is, logged in over TCP with the address `addressOf` answers — the file's — or, when it
+ * does not come in, why: the logins' file's refusal, the server's SQLSTATE or the driver's own code; never a message,
+ * which may hold the address.
  */
-async function whoComesIn(role: FoundationLogin): Promise<{ who: string } | { refused: string }> {
+export async function whoComesIn(addressOf: () => string): Promise<{ who: string } | { refused: string }> {
   let client: Client | undefined;
   try {
-    client = new Client(closedToTheEnvironment({ connectionString: loginConnectionString(role), connectionTimeoutMillis: CONNECT_MS, applicationName: SESSION_NAME }));
+    client = new Client(closedToTheEnvironment({ connectionString: addressOf(), connectionTimeoutMillis: CONNECT_MS, applicationName: SESSION_NAME }));
     client.on("error", () => undefined);
     await client.connect();
     const { rows } = await client.query<{ who: string }>("select current_user::pg_catalog.text as who");
@@ -172,7 +194,7 @@ async function whoComesIn(role: FoundationLogin): Promise<{ who: string } | { re
  */
 async function assertEachComesIn(): Promise<void> {
   for (const role of FOUNDATION_LOGINS) {
-    const came = await whoComesIn(role);
+    const came = await whoComesIn(() => loginConnectionString(role));
     if ("who" in came && came.who === role) continue;
     process.stderr.write(`[bench] ${role} did not come in as itself (${"refused" in came ? came.refused : "another role"})\n`);
     throw new LoginsRefused(`${role} cannot-log-in`);
