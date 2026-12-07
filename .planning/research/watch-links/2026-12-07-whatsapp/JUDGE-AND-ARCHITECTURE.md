@@ -407,7 +407,10 @@ His caution governs the reading: *"bunlarınki yüzde elli, yüzde elli… sen o
   in the first minute; the thumbnail carries one feeling and one thing the viewer recognises. Views and hours bought
   with ads do not count toward YouTube's entry bar; Meta and Google Ads sell the holding's products and services
   through B28's ad office.
-- **The affiliate line (A13) — built, with a test ledger.** His ruling of 2026-12-07: a product we used and tested,
+- **The affiliate line (A13) — built, with a test ledger.** His word of the evening of 2026-12-07: the form is the one that
+  earns — UGC videos from the accounts the holding opens, as the man in the reel does (*"Biz kimiz ki daha? Bizi kim
+  tanıyor ki?… hesaplar oluşturulacak, güzel UGC şeyleri oluşturulacak"*); "the presenter speaks for the holding's
+  studio" below was the earlier lead's form and yields to it (rule: every revenue method in the form that earns). His ruling of 2026-12-07: a product we used and tested,
   advertised by our own presenter, is not deception. The flow: a product or tool enters the holding's real work →
   the test ledger records the use (who, which job, dates, measures, defects, footage) → only then is a video
   scripted → a claim checker matches every sentence to the ledger, and the presenter says what the ledger holds,
