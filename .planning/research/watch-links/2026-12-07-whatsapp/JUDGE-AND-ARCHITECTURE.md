@@ -53,7 +53,7 @@ yazılsın."* — ledger entry `watch-links-1207-compared-with-the-board-rows-op
 | 25 | A02 | Three sites: a particle simulator, OriginKit, daisyUI | Try — a parts bin for the fast tier; two not needed (shown) | B41 leg (§8) |
 | 26 | A16 | Isaac Scruggs: clip streamers for Shorts | We have it (shown) — clips from our own and clients' videos | B83 H3 leg (§7) |
 | 27 | A08 | The Instagram agent skill pack | We have it (shown) — on the board since 2026-11-24 | B41 leg (§8) |
-| 28 | A19 | FramWork: a 100 $ map of a company's systems | We have it (shown) — the holding is the living version | B83 H3 leg (§7) |
+| 28 | A19 | FramWork: a 100 $ map of a company's systems | Designed, not yet running — the holding is designed as the living version; three functions have no row (shown) | B83 H3 leg (§7) |
 | his | Good Friday | His weekly campaign on everything we sell | Build — his, decided | B83 H3 leg (§7) · revenue list |
 
 ---
@@ -504,8 +504,8 @@ Depth: `.planning/research/watch-links/2026-12-07-whatsapp/analysis/CHANNELS.md`
   Pay Teachers for code-made worksheet packs; templates (Framer first) from the Web Studio's real work; personalised
   print books printed and shipped by Lulu's Print API from our own store; a Kindle Unlimited series later;
   print-on-demand apparel last.
-- **A16 — Isaac Scruggs, clipping streamers.** The clip tool is ours already (OpenShorts and OpenMontage's clip
-  factory, B28); its use is clips from our own and clients' own videos, and the book films. His revenue screens fit
+- **A16 — Isaac Scruggs, clipping streamers.** The clip tool is chosen, not yet on the machine (OpenShorts beside OpenMontage's clip
+  factory — B28's trial; OpenShorts is not installed, the clip factory was never run here); its use is clips from our own and clients' own videos, and the book films. His revenue screens fit
   a very large Shorts channel; that it is his, or built this way, is unproven.
 - **A21 — open source as a business (Mert Durmazer).** Checked: Postiz's ~$509K a month is real (Stripe-verified
   $519,654 monthly on 2026-12-07). The first tool of ours that fits the rule — a wide, paid category — is the book
@@ -515,6 +515,18 @@ Depth: `.planning/research/watch-links/2026-12-07-whatsapp/analysis/CHANNELS.md`
   version: its companies, departments and AI employees, seen to the bottom and changed at will. Two small uses: a
   ten-minute check of our catalogue against the map's nine functions, and later a "company operating map" template
   made from our real structure, as H9's door-opener.
+  **Read again on 2026-12-07 evening against how the holding is built and against the whole board.** "The holding
+  already runs the living version" overstated it: the holding is *designed* as that system and its foundation is at
+  stage 0 (B85); nothing of it runs for him yet. The reel's one sentence — build systems and make them work together
+  — is his own ruling of the same evening (every company of the holding is designed to work in step with the
+  others). The ten-minute check, done on the board's row titles (not at depth): marketing — B28 and the channels
+  (B83 H4); sales — client finding (B84), the customer desk (B83 H7); operations — B64 and B85; product and service
+  — B43, B84, B88, the revenue lines; information technology — B85, B71–B73, B41, B42; supply chain — B88's
+  suppliers, B41 for tools; human resources — the agents' lifecycle is in wishes §7 and has no row of its own;
+  finance — collection is B05 (frozen), the holding's own bookkeeping and tax have no row; legal and compliance —
+  no row (B88's order names "a legal study" only). The lead's proposal, his to say: the three without a row become
+  legs of rows that exist — bookkeeping and tax in B05, the agents' lifecycle in B64, the legal study in B88 —
+  rather than new rows.
 - **Good Friday — his, decided** (2026-12-06: *"bir her hafta "good friday" isimli kampanyalar yapmalıyıx her
   şeyinizde mümkün okanlarda"*; 2026-12-07: *"Herkes kampanya yapıyor Black Friday diye. Ben Good Friday diye
   kampanya yapıyorum. Ürünlerimiz için, satacağımız her şey için… Her hafta."*). A weekly release day: each Friday
