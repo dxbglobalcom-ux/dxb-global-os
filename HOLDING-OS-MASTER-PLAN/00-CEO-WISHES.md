@@ -170,6 +170,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 ## 10. Models and cost
 
 - The holding works with Anthropic's and OpenAI's models today, and it is not bound to two: other model companies may be added — Google's Gemini for one — as a brain or as a helper worker. <!-- CEO-OK: model-companies-not-limited-to-two-others-may-be-added-2026-12-07 -->
+- Adding a model or a model company is easy: he adds it himself, or he tells Hamza and it is added — by a subscription connected the way the holding's own are, or by a key. Nobody is made to struggle with it. <!-- CEO-OK: models-added-easily-by-him-or-hamza-and-folder-tree-his-yes-2026-12-07 -->
 - Every model in the holding stays current. When Claude or OpenAI ship a newer model, Hamza tells him, or he tells Hamza, and the brains are renewed at once in every seat.
 - A model room keeps the whole map of seats. When a new model arrives, one proposal covers every seat, with today's model, the proposed one and why, measured on the holding's own test set. Big seats move on his word, mechanical seats move by themselves with one line to him, and every assignment carries its date, who decided and why.
 - Any worker's brain and effort, Hamza's included, can be changed at any moment by him or by Hamza, with one click on his screen or one word, for one conversation or in bulk. Important new models can be added with only a name, an API key and an optional note. Seats that need creativity default to the smartest model of the day.

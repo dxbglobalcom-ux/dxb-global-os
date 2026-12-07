@@ -266,6 +266,17 @@ status (testing, active, banned, retired) and its tier floor. Routing rules, the
 attempt name a register row; the model door refuses a model that is not active. The register arrives at stage 1;
 the door that adds a model, with B08.
 
+**Adding a model or a model company is one act of his** (wishes §10; his word of 2026-12-07
+<!-- CEO-OK: models-added-easily-by-him-or-hamza-and-folder-tree-his-yes-2026-12-07 -->; a registered adaptation of this section). The door's code names no company: a maker is a row,
+and so is each of its models. A model of a maker already connected is added as a register row — on his screen or by
+a sentence to Hamza — and enters as `testing`. A new company is connected once, by one of two connectors that are
+configuration and not new code in the door: a key route through the one proxy, or a subscription through that
+maker's own session runtime, bound the way the holding's own are. A subscription connector is accepted only when it
+holds the door's contract — a run bound in code, isolation, usage, handover — and is measured for the seat it is
+meant for before a seat rests on it (§8 item 19); where a maker offers no runtime that can be driven so, its models
+come by key. The sign-in or the key is his identity step and a paid plan is his click (§2 H); everything up to that
+click is prepared for him. The thin register arrives at stage 1; this adding door at stage 2, with B08.
+
 **The model room** (wishes §10) is this register and the seats' assignments read together. When a new model arrives,
 one proposal covers every seat — today's model, the proposed one and why, measured on the holding's own test set; big
 seats move on his word, mechanical seats by themselves with one line to him; every assignment carries its date, who
