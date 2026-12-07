@@ -662,6 +662,19 @@ export function wordsOf(argv: readonly string[]): { only?: "proof" } | undefined
 `cli.ts` is `wordsOf`, `theBenchCommand(theRealWorld(), …)`, the two signal handlers, the last line and the exit
 code, and nothing else. **The seam is `World`, never a flag or a variable of the command.**
 
+**How a program is named to `start` [lead]:** a `.ts` command as `file` = the running node's own executable and
+its first argument the command file's absolute path under `programs`; `tsc` and `vitest` by their absolute paths
+under `programs`; `git`, `docker` and `pnpm` by name, found on `PATH`. The working directory of every program is
+`programs` (it is the starter's, not the caller's). Of `programs`: the commands, the typecheck, the battery, the
+locks. Of `repository`: HEAD and its history, the tree's state, `from.txt`, `rows.sql`, and the committed texts —
+each given to a command as an absolute path. The delivery `chain up` takes no `--root`: the chain it applies is
+the one beside the command's own file. In the command the two directories are one.
+
+**What the words after `said=` are, where this contract fixes them:** `in-lines=<n>`; `no-inventory`;
+`rows-not-seen-given`; `rows=none`; `from=<id> files=<n>`; `from-malformed`, `from-not-an-ancestor`,
+`from-unknown`; for a judged program, its own last stdout line, or `exit=<n>` when it printed none, or
+`did-not-end` at its bound.
+
 The tests live in a **new** directory, `foundation/tests/bench-command/` (piece 13's own, locked in 13e), with
 fixtures of their own that may import the standing fixtures and change none of them.
 
