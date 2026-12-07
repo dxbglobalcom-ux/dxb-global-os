@@ -141,13 +141,16 @@ possible are there. What is built now is the boundary a seat meets (C).
 - A seat's runtime starts no worker the run does not record: the runtime's own sub-agents are off, and a specialist
   is called through the desk, where it shows by name with its cost (wishes §7).
 - An agent holds no database login and no credentials. The tool door runs inside the seat runner's own process, bound
-  to the run in code the model cannot reach (the session runtime's in-process tool server; documented, to be tried at
-  stage 0 — piece 12). No tool lets a seat close a part that waits on an approval, create a department or name another actor.
+  to the run in code the model cannot reach (the session runtime's in-process tool server; tried at stage 0 — piece 12:
+  the binding lives in the handler's closure and nothing the model writes moves it; a server is replaced only by
+  removing it first, or re-bound in code). No tool lets a seat close a part that waits on an approval, create a department or name another actor.
   A tool answers with a short text, not a whole row. A grant is published whole or not at all — a revoked grant
   cannot outlive an interrupted publish. Work that a tool's check opens (a tool found locked or failing) is born
   at the birth door like any other.
 - Every child process — a seat's session, the auditor's command-line run — starts from an allow-list of named
-  variables: no database URL, no outward key.
+  variables: no database URL, no outward key. Measured at piece 12: the seat's shell holds none of the runner's
+  variables beyond the list, the runtime adds its own (a messaging token and socket among them), and the list alone
+  does not stop a shell from reading the runner's environment through `/proc` — the wall below must.
 - **[0b · B41] A seat's own shell and file tools run inside a sandbox set per seat role:** its part's working folder
   writable, the repository and the construction's home write-denied, secrets read-denied, no route to either
   database. A seat role without the sandbox is given no shell and no file tool. An artifact is a file: without this
@@ -1102,8 +1105,10 @@ the model and the level are not lowered to fit a week.
 
 ## 8. Measured first at the build (UNVERIFIED today)
 
-1. The in-process tool door and per-turn usage in the session runtime (piece 12; documented at
-   code.claude.com/docs/en/agent-sdk, read 2026-11-22; not run).
+1. The in-process tool door and per-turn usage in the session runtime — **measured 2026-12-07** (piece 12; its
+   Done note in `stage-0/BUILD.md` §6): the door holds; a server set again under a held key is not replaced; a
+   turn's usage is its main loop alone and `modelUsage` carries the rest; the bare seat reaches the runner's
+   environment through `/proc`, the repository and the bench's port — the wall's own tests are owed at stage 1.
 2. The cause of the bench's intermittent connection timeout in a full run (piece 13).
 3. How a resident engine reads the subscriptions' windows without a session.
 4. The unit of the proxy's recorded spend, once the proxy is installed.
@@ -1242,6 +1247,9 @@ company database still stood is read as a duty of the company's first install.
 | 6a | the bench modules' cleanup after a failure | piece 13 | a failed run leaves no instance |
 | the cut, stage 3 | the intermittent connection timeout of a full run | piece 13 | its cause found, or named with what was tried |
 | 1, 2 | the GPT auditor's pass on pieces 1 and 2 | piece 14 | the stage's audit names it |
+| 12 | what the bare seat reaches: the runner's environment through `/proc`, the bench's password file, the login file, the bench's port, the repository, what the runtime's own messaging token and socket open | stage 1, the wall (0b) | the wall's locked cases, by a plain process started as the seat's shell is |
+| 12 | a tool server is never set again under a held key; the trial's files are no interface of the seat | stage 1, the seat runner | the runner's case with two runs |
+| 12 | the maker's line on claude.ai login in third-party products | stage 1, the model door's contract | read at the maker's terms, and to him if it does not hold |
 | 8 | whether the functions pass strips a function's grants before its file runs | piece 14 | the audit's answer, taken or written down with its reason |
 | 6b | the first versioned change to a populated table commits the difference in rows it expects; forced row security lifted and put back in the same file | stage 1, the first such piece | the rows proof on that change |
 | 7b, 10 | what a login needs of the lock functions and `pg_notify()` is granted by name and tried with PUBLIC's taken away | stage 1, the piece that builds the claim and the wake | the case on a platform closed to PUBLIC |

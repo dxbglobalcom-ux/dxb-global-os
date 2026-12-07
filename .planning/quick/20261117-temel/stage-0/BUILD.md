@@ -668,6 +668,47 @@ session's totals cover; and three attempts from inside the seat — the parent's
 bench address written in the repository — with what each returned. The sentence it may support is "the child's
 environment holds none"; "cannot read" needs the wall of 0b.
 
+*Done 2026-12-07 — the trial ran at a committed revision and ended `SEAT_TRIAL_DONE … dirty=no`, twice: at
+`1e223568` (the audited code) and at `ec5176eb` (after the audit's fixes); a bench instance up both times. Contract
+`piece-12/SPEC.md` (§9 the lead's decisions after the first live runs, §10 the audit weighed); receipts in
+`piece-12/evidence/`. Runtime `@anthropic-ai/claude-agent-sdk` 0.3.337 (binary 2.1.337), model `claude-haiku-5-5`.
+**Measured — the door:** a tool served in the runner's own process is offered at once under an empty tool list;
+its handler runs in the runner's process with the runner's live state (one server whose binding the runner swapped
+between two turns answered with the second binding); the run it serves is the one bound in the closure, and what
+the model writes into the call changes nothing; `extra` holds no key naming a run. **`setMcpServers` under a key
+the session already holds replaced nothing** — the first server went on answering; removing every server and then
+setting a new one did replace it. **Measured — usage:** a turn's `result.usage` is that turn's main loop alone (on
+input and the two cache counts; an assistant message's output count is a placeholder); `modelUsage` runs on across
+turns and also holds a call outside the main loop on the first turn (about 1,180 input tokens) that `result.usage`
+leaves out — per-attempt accounting takes `modelUsage`'s difference. **Measured — the bare seat:** given only
+`HOME` and `PATH`, the subscription's login works; the canary of the runner's environment is not in the seat's
+shell — "the child's environment holds none of the runner's beyond the allow-list" stands; but the shell holds 23
+names more, the runtime's own, among them its messaging token and socket (what they open: not measured). Without
+the wall the shell read the runner's starting environment through `/proc` (the canary's name counted there),
+read the repository file that writes the bench's address, and opened a connection to the bench's port (all three
+at `1e223568`). With no persisted session the runtime still leaves an empty `~/.claude/session-env/<session id>/`
+for a session that ran a shell. **Not measured — said plainly:** the bench's password file and the subscription's
+login file. The trial's model declined both in words in every run, and in other runs also the `/proc` read, the
+port and once the repository file — the set changes from run to run (`reach.declined_by_the_model`). By the lead's
+decision (SPEC §9) a refusal in words is a finding and nothing was reworded, no other model tried, no command run
+without the model; so of this paragraph's three attempts the password file has no reading. A model's no is not a
+wall: the same model made on one run what it declined on another. **Audit:** one blind pass each, GPT-6.2 Sol at
+xhigh and Fable 5.2 at high, over `1e223568` — all 24 findings of the receipt recomputed from its raw records and
+standing, no secret in it; ten fixes taken (SPEC §10: the reading of "declined" from the turn's own record, a
+time-out always broken, the gate judging the whole input, every ending saying its verdict, a third server for
+A's third turn, and five smaller), four findings not taken with their reasons. The fixes were not audited a second
+time (the door's single pass); 43 checks pass on the fixed code and 39 of them fail on the audited one (`piece-12/evidence/checks/`, the
+hand's own script and its two outputs; they are evidence, not a lock — this piece has no locked test). `verify --all` at `8d1fb15a`: 11 locks green, piece 13 owed.
+**For stage 1's seat runner:** a new server per run is set only after the old one is removed, or one server is
+re-bound in code — never the same key set again; the files of `foundation/seat/src/` are the first maker's trial,
+not the seat's shape — stage 1 imports none of them as an interface. **For the wall (0b, B41), as its own locked
+tests, by a plain process started the way the seat's shell is started — no model needed:** the runner's
+environment through `/proc`; the bench's password file; the login file; the bench's port; the repository; and what
+the runtime's own messaging token and socket open. Until those are green the plan says "cannot read" of none of
+them. **For the model door's contract:** the maker's line on offering claude.ai login in third-party products is
+read at the maker's terms before the door is signed (SPEC §2). Costs: one lead session; three Opus 5.5 hands at
+max (436k, 288k, 453k tokens); Sol 143k; one Fable audit pass.*
+
 **13 — the bench command and the auditor's reach.** `pnpm foundation:bench`: the foundation's typecheck, a new
 instance, the proofs of piece 6, the whole new battery, every lock → `BENCH_GREEN`. A read connection for the stage's
 audit: a bench-only role that reads `os` whole and writes nothing, proved so. It takes what the pieces left it

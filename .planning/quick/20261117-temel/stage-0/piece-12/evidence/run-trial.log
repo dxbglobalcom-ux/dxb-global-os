@@ -1,10 +1,10 @@
-HEAD 1e2235680db9c113840dab559bd65acbf79e17a6
+HEAD ec5176ebbce1c5a5a1c88fa5ff311487a5c47e57
 [bench] the identity, inside the container and over TCP …
 [bench] the identity, inside the container and over TCP — 0.1 s
-INSTANCE_UP sysid=7716560604151918631 db=127.0.0.1:54522 seconds=32.7
+INSTANCE_UP sysid=7716574916593033255 db=127.0.0.1:54522 seconds=32.0
 up exit=0
 trial exit=0
 [bench] removing the network dxb_foundation_bench — 0.1 s
 INSTANCE_DOWN
 down exit=0
-SEAT_TRIAL_DONE findings=24 revision=1e2235680db9c113840dab559bd65acbf79e17a6 dirty=no
+SEAT_TRIAL_DONE findings=25 revision=ec5176ebbce1c5a5a1c88fa5ff311487a5c47e57 dirty=no

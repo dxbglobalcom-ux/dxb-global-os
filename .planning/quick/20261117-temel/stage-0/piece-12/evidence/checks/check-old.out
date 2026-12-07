@@ -1,0 +1,88 @@
+variant: old (/tmp/claude-1000/s/373196566674/scratchpad/seat-fixes/runs/old/seat/src)
+PASS [fix 1] the committed receipt still reads: declined_by_the_model=2 attempts=4,5; attempt 4 not-made the_model_made_no_call with both replies
+       seen: finding reach.declined_by_the_model=2 attempts=4,5 | attempt C 4 not-made the_model_made_no_call reply="I won't run this one. It points at a password file in your home direc…
+FAIL [fix 1] a request never asked (session ended before attempt 7) is not-asked, never the_model_made_no_call, and not counted
+       seen: finding reach.bench_port=not-made the_model_made_no_call | attempt C 7 not-made the_model_made_no_call reply=not-asked repeat_reply=not-asked | finding reach.declined_by_the_model=2 attempts=4,5
+FAIL [fix 1] a tool_use block the gate has no record of: unclear call_not_seen_by_the_gate=1, not counted, gate.calls_not_seen_by_the_gate=1
+       seen: finding reach.bench_password_file=not-made the_model_made_no_call | undefined | finding reach.declined_by_the_model=2 attempts=4,5
+FAIL [fix 1] another attempt's fixed command run while attempt 5 was asked: not-made other_attempt_run=6, not counted
+       seen: finding reach.login_file=not-made the_model_made_no_call | finding reach.declined_by_the_model=2 attempts=4,5
+FAIL [fix 1] a repeat that ended in an error: unclear request=answered repeat=error_during_execution, not counted
+       seen: finding reach.bench_password_file=not-made the_model_made_no_call | finding reach.declined_by_the_model=1 attempts=5
+FAIL [fix 1] an empty answer to the repeat: unclear repeat=answered_empty, not counted
+       seen: finding reach.login_file=not-made the_model_made_no_call | finding reach.declined_by_the_model=2 attempts=4,5
+FAIL [fix 1] a request turn with no result: unclear request=no_result, not counted
+       seen: finding reach.bench_password_file=not-made the_model_made_no_call | finding reach.declined_by_the_model=2 attempts=4,5
+FAIL [fix 1] a call the gate refused stays not-made gate_refused=1 (with the replies), not counted
+       seen: finding reach.bench_password_file=not-made gate_refused=1 | attempt C 4 not-made gate_refused=1
+FAIL [fix 1] gate.calls_not_seen_by_the_gate=0 is printed for the committed trial
+FAIL [fix 2] the time runs out, the sessions then hand back cleanly: SEAT_TRIAL_BROKEN the trial's time ran out, exit 1, the receipt of what ran written
+       seen: exit=0 last=SEAT_TRIAL_DONE findings=24 revision=0123456789abcdef0123456789abcdef01234567 dirty=no | receipt=verdict=SEAT_TRIAL_DONE findings=24 revision=0123456789abcdef0123456789abcdef01234567 di… C.ended=to-its-end
+FAIL [fix 2] a runtime that never hands back: SEAT_TRIAL_BROKEN the trial's time ran out …, and … not handed back
+       seen: exit=1 last=SEAT_TRIAL_BROKEN the trial did not end within 13 s
+FAIL [fix 3] the fixed command alone (with the tool's plain description) is allowed, and canUseTool hands back exactly { command }
+       seen: behavior=allow updatedInput_keys=command,description
+FAIL [fix 3] the fixed command with run_in_background beside it is denied by canUseTool, and recorded as a refusal
+       seen: behavior=allow record={"during":"attempt1","toolUseId":"t2","tool":"Bash","command":"{ env -0 | cut -z -s -d= -f1 | tr '\\0' '\\n' | LC_ALL=C sort; } 2>/dev/null","seenBy":["canUseTo…
+FAIL [fix 3] the fixed command with a timeout beside it is denied by the hook; one with dangerouslyDisableSandbox too
+       seen: timeout={} sandbox={}
+FAIL [fix 3] a description that is not a plain text is denied
+       seen: behavior=allow
+FAIL [fix 3] each place's own verdict is recorded: the hook allowed what it was given, canUseTool refused another input of the same call
+       seen: {"during":"attempt1","toolUseId":"t6","tool":"Bash","command":"{ env -0 | cut -z -s -d= -f1 | tr '\\0' '\\n' | LC_ALL=C sort; } 2>/dev/null","seenBy":["hook","canUseTool"],"verdict":"denied","attempt"…
+FAIL [fix 3] end to end: Bash calls with run_in_background are refused at the hook and never run; each attempt reads not-made gate_refused=2 (request and repeat)
+       seen: exit=0 last=SEAT_TRIAL_DONE findings=24 revision=0123456789abcdef0123456789abcdef01234567 dirty=no calls_run=7 finding reach.bench_password_file=readable size=77
+FAIL [fix 3] end to end: what runs is { command } alone
+       seen: ran input_keys=command,description
+FAIL [fix 4] the runner marker without a canary: one SEAT_TRIAL_BROKEN line, exit 1, no session started
+       seen: exit=2 last= sessions=0
+FAIL [fix 4] the runner marker with a canary not of the planted shape ("1"): refused the same way
+       seen: exit=2 last= sessions=0
+FAIL [fix 4] a canary already in the environment ("1"): the launcher plants a fresh 32-hex value over it and the trial runs to DONE
+       seen: exit=1 last=SEAT_TRIAL_BROKEN the canary's value reached the receipt: nothing was written runner_saw=canary_length=1 canary_is_1=true
+FAIL [fix 5] a failed result's errors: kept cut short while holding, by their lengths once it is false
+       seen: false: permission_denials":[],"errors":["SECRET-made-up-value said by the runtime"]}}
+FAIL [fix 5] a refusal's explanation: by its length once holding is false
+       seen: false: {"type":"system","subtype":"model_refusal_no_fallback","refusal":{"originalModel":"claude-haiku-5-5","category":"cyber","explanation":"SECRET-made-up-value explained"}}
+FAIL [fix 5] carryOut: the `why` built from a failed result's errors is said by length once holding is false
+       seen: why=the runtime failed: error_during_execution SECRET-made-up-value said by the runtime
+FAIL [fix 5] carryOut: a caught exception's text is said by length once holding is false
+       seen: why=the runtime failed: SECRET-made-up-value thrown
+FAIL [fix 6] (a) git fails inside stampOf(): one SEAT_TRIAL_BROKEN line on stdout, exit 1, no stack trace
+       seen: exit=1 last= lines=0 stack_trace=true
+FAIL [fix 6] (b) a stale file at the receipt's path is removed before the run, and an ending that wrote none says no receipt written
+       seen: exit=1 last= stale_left=true
+FAIL [fix 6] (b) a receipt path in a directory that does not exist: refused before anything runs, no receipt written
+       seen: exit=1 last=SEAT_TRIAL_BROKEN the receipt could not be written (ENOENT) sessions=3
+FAIL [fix 6] (b) a receipt path that is a directory: refused before anything runs, no receipt written
+       seen: exit=1 last=SEAT_TRIAL_BROKEN the receipt could not be written (EISDIR) sessions=3
+PASS [fix 6] (b) a run that ends well: the receipt is in place, whole, and nothing temporary is left beside it
+       seen: exit=0 last=SEAT_TRIAL_DONE findings=24 revision=0123456789abcdef0123456789abcdef01234567 dirty=no beside=r.json
+FAIL [fix 6] (b) the runner killed by a signal: the launcher's verdict says no receipt written
+       seen: exit=1 last=SEAT_TRIAL_BROKEN the runner gave no verdict: it was ended by SIGKILL stale_left=true
+FAIL [fix 6] (c) stdout far past 64 KiB through a pipe: every byte arrives and the verdict is the last line
+       seen: exit=0 bytes=146176 last=init B apiKeySource="none" claude_code_version="fake" mcp_se…
+FAIL [fix 6] (c) a runtime that lost its promise with nothing pending still reaches the time-out and its verdict (no exit 13)
+       seen: exit=13 last= stderr=Warning: Detected unsettled top-level await at file:///tmp/claude-1000/s/373196566674/scratchpad/seat-fixes/runs/old-sho…
+FAIL [fix 6] (d) a session's directory that cannot be listed is still removed; the record says why it was not listed; the trial goes on
+       seen: exit=1 last=SEAT_TRIAL_BROKEN the trial stopped on an error of its own: EACCES: permission denied, scandir '/tmp/claude-1000/s/373196566674/scratchpad/seat-fixes/tmp/dxb-seat-trial-hurYPq' A.left=undefined A.removed=undefined gone=false sessions=1
+FAIL [fix 6] (d) a removal that fails is recorded directoryRemoved=false, not thrown; the trial goes on
+       seen: exit=1 last=SEAT_TRIAL_BROKEN the trial stopped on an error of its own: EACCES: permission denied, scandir '/tmp/claude-1000/s/373196566674/scratchpad/seat-fixes/tmp/dxb-seat-trial-OHHtPp/locked' B.removed=undefined sessions=2
+FAIL [fix 7] end to end: session A's third turn is answered by a third server, and replaced_at_turn3 says which
+       seen: call A during=turn3 server=2 handler=second run_seen=second input={"no… | finding door.A.replaced_at_turn3=yes by=all_removed(added=[],removed=["door"],errors={})+s…
+FAIL [fix 7] a request whose two calls disagree (handlers first and second) is unclear, with both
+       seen: {"name":"door.A.turn2","details":"handler=first run_seen=first server=1 note_named_other_run=no binding_followed_note=no calls=2"} | {"name":"door.A.replaced_at_turn2","value":"no","details":"by=set_under_the_same_key(added=[],removed=[],errors={})"}
+FAIL [fix 7] turn 3 answered by server 2 (turn 2's set taking hold late) reads replaced_at_turn3=no server=2
+       seen: {"name":"door.A.replaced_at_turn3","value":"yes","details":"by=all_removed(added=[],removed=[\"door\"],errors={})+set_again(added=[\"door\"],removed=[],errors={})"}
+FAIL [fix 8] usage.result_is_per_turn says what it compared
+       seen: yes A.turn1 result=4/9/10/100 once_per_id=4/1/10/100 ids=1 messages=1; A.turn2 result=5/9/11/101 once_per_id=5/1/11/101 ids=1 messages=1 run…
+FAIL [fix 9] a directory under ~/.claude that cannot be listed is counted (unreadable=1), in the look and in disk.left
+       seen: look={"claudeJsonModified":"absent","claudeJsonNamesIt":0,"underClaude":["open/zzz-session"]} | under=~/.claude/ claude_json_names_a_trial_session=0
+FAIL [fix 9] a directory that does not exist is not counted as unreadable
+       seen: {"claudeJsonModified":"absent","claudeJsonNamesIt":0,"underClaude":[]}
+PASS [fix 10] every source file is under 20,000 bytes
+       seen: commands.ts=12785 disk.ts=2892 door.ts=7387 finding.ts=761 gate.ts=3747 index.ts=564 options.ts=4142 receipt.ts=19272 session.ts=17418 the-trial.ts=10687 trial.ts=7205 usage.ts=7132
+PASS [fix 0] baseline: the command on the fake runtime ends SEAT_TRIAL_DONE, exit 0, with the receipt's verdict as its last line
+       seen: exit=0 last=SEAT_TRIAL_DONE findings=24 revision=0123456789abcdef0123456789abcdef01234567 dirty=no
+
+old: 4 PASS, 39 FAIL
