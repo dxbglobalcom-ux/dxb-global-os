@@ -395,3 +395,47 @@ refused today as a usage error, the export is read by name as in 13b). **The tes
 committed alone, red for the right reason. **The code** by another, in `foundation/bench/src/` only; the lead reads
 every line. Then the typecheck and `verify --all --rev HEAD` (eleven green, `owed=1`), and the new directory's
 files run one by one.
+
+### 7.6 What the tests' hand measured, and how this contract reads after it **[lead, 2026-12-07]**
+
+The measurements are the tests' own (`foundation/tests/auditor/`, their comments and lists); where a sentence above
+disagrees with them, this section holds.
+
+1. **7.2 item 1, "no role a member of it"** cannot be had on this platform: a role the installer makes gives the
+   installer one membership row in it — ADMIN, neither INHERIT nor SET, granted by the platform's superuser — and the
+   installer cannot revoke it (42501). Piece 5 pins the same row on the chain's five. The contract is: that row and
+   nothing beside it; no role takes the auditor's privileges by SET or by INHERIT.
+2. **7.2 item 3.** No relation of the three schemas carries row security today; the chain's three policies stand on
+   the platform's `realtime.messages`. The installer can give `BYPASSRLS`, and the auditor holds it: the foundation's
+   company tables will carry policies, and "reads whole" must not depend on the day's policies. Proved on a table the
+   owner adds in `os` with a policy that hides its row from a plain login. **Nobody reads through
+   `os.realtime_messages`, the superuser included** (the view's owner holds INSERT alone on the platform's table):
+   the auditor is shown to pass its own half — it is refused where the superuser is refused, not at the view.
+3. **7.2 item 2.** The grants come from each object's owner (`os_owner` for `os` and `os_clock`, by `set role`;
+   the installer for `os_chain`), none with a grant option.
+4. **7.4 item 4.** A `GRANT` or `REVOKE` by the auditor on what it holds without the grant option ends in the
+   server's warning (01007, 01006) and grants nothing: pinned as the warning and the ACL unchanged. `TRUNCATE` of
+   the view fails for everyone (42809).
+5. **7.4 item 5's sentence "nothing on that list touches the three schemas" is false, and is withdrawn.** On this
+   platform ANY login — a bare one with no grant, so the chain's four as well — can: set its own default privileges
+   in `os`, `os_clock` and `os_chain`; `create extension … schema os|os_clock|os_chain` for the platform's list of
+   "privileged extensions"; `alter extension pgcrypto set schema os`; `drop extension pgcrypto`. The platform's
+   extension gate lets every login do this, not the auditor's grants: the hand-made auditor answered every
+   statement exactly as a login with no grant at all. The auditor's proof is therefore: **it can do what a bare
+   login can do and nothing beyond it** — the list written out in the tests. **The reach itself is a finding
+   against the foundation's separation, older than this part and not closed by it** — it goes to PLAN §12 as its
+   own row (closed at the platform's gate or by the chain, proved by the chain's logins being refused) and to the
+   stage's audit; "writes nothing" is said of the auditor only together with this sentence until that row is closed.
+6. **7.3, added:** the call's log lines hold neither the password nor its verifier (piece 5's rule for the four);
+   the tests look for the password, the code keeps both out.
+7. **A second call repairs:** it puts the role's attributes, its grants and its password's verifier back to this
+   contract and takes away nothing it did not give — a widened auditor is not this part's to detect; 13d's last
+   look is.
+8. **For 13d (decision 1 of §3 is narrowed):** granting on `os_chain` turns the installer's own `default` grant
+   lines into `stored` ones in the snapshot's text, so the last look finds more than lines that name the auditor.
+   13d's contract writes the expected difference out whole, measured, and the texts are checked before the call.
+9. No role-level `default_transaction_read_only`: it is no wall (a session sets it off) and it would make the
+   auditor answer unlike the bare login the proof compares it with.
+10. **The timeout struck three more times** during this hand's runs (21:25, 21:31, 21:35; a connect's 10 s bound,
+    each on a run not repeated in the next try) — on an evening when other sessions worked on the machine, and
+    without the witness running. §6.1 stands: 13d runs the witness beside every full run.
