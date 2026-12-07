@@ -43,10 +43,11 @@ caption is bait; the content decides. Every link is opened; nothing is skipped.
 Other links: Instagram image posts → `python3 $K/carousel.py <url> $J/carousel/<id>` and read every
 slide · GitHub → `gh api repos/O/R` and the README · X → `opencli twitter thread` · pages → the
 dxb-research `fetch.py`. A tool a video names is looked up for real; the creator's hype is not repeated.
-**When YouTube refuses the downloader** ("confirm you're not a bot" — it comes after many downloads in a
-row, and the hidden Chrome gets the same wall): open it like a person, in HIS Chrome (claude-in-chrome),
-your own new tab — pause the video, click "Transkripti göster", and `get_page_text` returns the whole timed
-transcript (measured 2026-10-08). Frames the same way: pause, set `video.currentTime`, screenshot.
+**When YouTube refuses the downloader** ("confirm you're not a bot"): measured 2026-12-07, the machine's IPv6
+address was the flagged one — `--force-ipv4` passes and stands in `~/.config/yt-dlp/config`; if the wall returns,
+test `--force-ipv4` / `--force-ipv6` first. A 429 on subtitles is answered by the audio download and the local
+transcription (`watch.sh` does it). Everything is read in the background: no window on his screen, no video
+aloud; his visible Chrome only when nothing else works, your own tab, muted (his order, 2026-12-07).
 A link that still will not open (deleted, private) — the row says so and what was tried. Its content is
 never guessed.
 
