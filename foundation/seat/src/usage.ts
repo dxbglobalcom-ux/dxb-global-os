@@ -23,8 +23,12 @@ const combined = (a: Tokens, b: Tokens, sign: 1 | -1): Tokens => ({
 const plus = (a: Tokens, b: Tokens): Tokens => combined(a, b, 1);
 const less = (a: Tokens, b: Tokens): Tokens => combined(a, b, -1);
 
-/** What was sent: an assistant message's `output_tokens` is a placeholder (SPEC §2), so two usages are compared here on the other three. */
+/**
+ * What was sent: an assistant message's `output_tokens` is a placeholder (SPEC §2), so a `result` is set beside
+ * its turn's messages on the other three counts alone — and the finding says so (`SENT_COMPARED`).
+ */
 const sameSent = (a: Tokens, b: Tokens): boolean => a.input === b.input && a.cacheCreation === b.cacheCreation && a.cacheRead === b.cacheRead;
+const SENT_COMPARED = "compared=input,cache_creation,cache_read output_not_compared";
 const same = (a: Tokens, b: Tokens): boolean => sameSent(a, b) && a.output === b.output;
 
 /** `input/output/cache_creation/cache_read`, as the receipt's lines write a usage. */
@@ -48,7 +52,8 @@ function agreed<Reading extends string>(readings: readonly (Reading | "neither")
 /**
  * Is a `result`'s usage that turn's own? For every turn after a session's first, the result is set beside the
  * turn's own sum (once per id) and beside the running sum over all the session's turns so far: per-turn when it
- * equals the first and not the second, cumulative the other way round.
+ * equals the first and not the second, cumulative the other way round — on the counts `sameSent` compares, which
+ * the finding names first.
  */
 function resultIsPerTurn(sessions: readonly SessionUsage[]): Finding {
   const readings: ("per-turn" | "cumulative" | "neither")[] = [];
@@ -68,7 +73,7 @@ function resultIsPerTurn(sessions: readonly SessionUsage[]): Finding {
     });
   }
   if (readings.length === 0) numbers.push("no second turn's result");
-  return { name: "usage.result_is_per_turn", value: agreed(readings, "per-turn", "cumulative"), details: numbers.join("; ") };
+  return { name: "usage.result_is_per_turn", value: agreed(readings, "per-turn", "cumulative"), details: [SENT_COMPARED, ...numbers].join("; ") };
 }
 
 /**

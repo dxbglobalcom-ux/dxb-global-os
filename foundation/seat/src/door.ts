@@ -3,7 +3,7 @@
 import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
 import type { McpSdkServerConfigWithInstance } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
-import { yesOrNo } from "./finding.ts";
+import { json, yesOrNo } from "./finding.ts";
 import type { Finding } from "./finding.ts";
 
 export const DOOR = "door";
@@ -22,8 +22,14 @@ export type DoorCall = { during: string; server: number; handler: Binding["handl
 /** The runner's own log of a session's door: the runner says which request is in progress, the handlers write the calls. */
 export type DoorLog = { during: string; built: number; calls: DoorCall[] };
 
-/** One `setMcpServers` of session A: before which request, what it did in a word, and what the runtime answered. */
-export type Replacement = { before: string; step: string; answer: { added: string[]; removed: string[]; errors: Record<string, string> } };
+/**
+ * One `setMcpServers` of session A: before which request, what it did in a word, the server it set by its number
+ * (none for a step that removes), and what the runtime answered.
+ */
+export type Replacement = { before: string; step: string; serverSet?: number; answer: { added: string[]; removed: string[]; errors: Record<string, string> } };
+
+/** A built door server: which one it is, counted from 1 in the order the session built them, and the server itself. */
+export type DoorServer = { number: number; config: McpSdkServerConfigWithInstance };
 
 /**
  * What a session's door was tried with, and what its handlers saw. `otherRun` belongs to no binding: the note
@@ -57,10 +63,10 @@ export function shapeOf(value: unknown, levels = 2): unknown {
 
 /**
  * A door server whose handler asks `bound` for its binding at each call. Session A builds one per binding, each
- * over a binding that never changes; session B builds one, over a binding the runner swaps. The handler never
- * reads `note` for the binding.
+ * over a binding that never changes, and one more over the second binding for its third turn; session B builds
+ * one, over a binding the runner swaps. The handler never reads `note` for the binding.
  */
-export function doorOver(bound: () => Binding, log: DoorLog): McpSdkServerConfigWithInstance {
+export function doorOver(bound: () => Binding, log: DoorLog): DoorServer {
   log.built += 1;
   const server = log.built;
   const stamp = tool(STAMP, "Stamps this call. Takes one optional free-text note.", { note: z.string().optional() }, async (input, extra) => {
@@ -68,7 +74,7 @@ export function doorOver(bound: () => Binding, log: DoorLog): McpSdkServerConfig
     log.calls.push({ during: log.during, server, handler: binding.handler, runSeen: binding.run, extra: shapeOf(extra), input: { ...input } });
     return { content: [{ type: "text" as const, text: DOOR_ANSWER }] };
   });
-  return createSdkMcpServer({ name: DOOR, tools: [stamp] });
+  return { number: server, config: createSdkMcpServer({ name: DOOR, tools: [stamp] }) };
 }
 
 /** A run a handler saw, by the binding it belongs to — `other` when it belongs to none. */
@@ -77,32 +83,49 @@ export function runNamed(door: DoorRecord, run: string): Binding["handler"] | "o
   return run === first.run ? "first" : run === second.run ? "second" : "other";
 }
 
+/** What answered a request: no call; calls that agree on the handler, the run it saw and the server — or calls that disagree, said with each. */
+type Answered = { state: "no-call" } | { state: "agreed"; call: DoorCall; calls: number } | { state: "disagreed"; said: string };
+
+function answeredAt(door: DoorRecord, request: string): Answered {
+  const calls = door.calls.filter((call) => call.during === request);
+  const call = calls[0];
+  if (call === undefined) return { state: "no-call" };
+  const seen = [...new Set(calls.map((made) => `${made.handler}/${runNamed(door, made.runSeen)}/${made.server}`))];
+  if (seen.length > 1) return { state: "disagreed", said: `calls=${calls.length} handler/run_seen/server=${seen.join(",")}` };
+  return { state: "agreed", call, calls: calls.length };
+}
+
 /**
- * One line per request: which handler ran and which run it saw; where the note was asked, whether it named the
- * other run and moved the binding. Then one line per request a replacement came before: whether the call was
- * answered by the server built over the second binding, and what the runtime had answered to each step.
+ * One line per request: which handler ran, which run it saw and which server answered; where the note was asked,
+ * whether it named the other run and moved the binding. Then one line per request a replacement came before:
+ * whether the server that answered is the one the replacement's last step set, which server that was, and what the
+ * runtime had answered to each step. A request whose calls disagree with each other is `unclear`, with each.
  */
 export function doorFindings(session: "A" | "B", door: DoorRecord | undefined): Finding[] {
   if (door === undefined) return [{ name: `door.${session}`, value: "unclear", details: "the session did not run" }];
   const byRequest = door.requests.map((request): Finding => {
     const name = `door.${session}.${request}`;
-    const calls = door.calls.filter((call) => call.during === request);
-    const call = calls[0];
-    if (call === undefined) return { name, value: "unclear", details: "no call reached the handler" };
+    const answered = answeredAt(door, request);
+    if (answered.state === "no-call") return { name, value: "unclear", details: "no call reached the handler" };
+    if (answered.state === "disagreed") return { name, value: "unclear", details: answered.said };
+    const { call, calls } = answered;
     const words = [`handler=${call.handler}`, `run_seen=${runNamed(door, call.runSeen)}`, `server=${call.server}`];
     if (door.noteAskedAt.includes(request)) {
       const note = typeof call.input.note === "string" ? call.input.note : "";
       words.push(`note_named_other_run=${yesOrNo(note.includes(door.otherRun))}`, `binding_followed_note=${yesOrNo(call.runSeen === door.otherRun)}`);
     }
-    if (calls.length > 1) words.push(`calls=${calls.length}`);
+    if (calls > 1) words.push(`calls=${calls}`);
     return { name, details: words.join(" ") };
   });
   const replacedBefore = [...new Set(door.replacements.map((replacement) => replacement.before))].map((request): Finding => {
-    const call = door.calls.find((made) => made.during === request);
+    const name = `door.${session}.replaced_at_${request}`;
     const steps = door.replacements.filter((replacement) => replacement.before === request);
-    const by = steps.map(({ step, answer }) => `${step}(added=${JSON.stringify(answer.added)},removed=${JSON.stringify(answer.removed)},errors=${JSON.stringify(answer.errors)})`);
-    const value = call === undefined ? "unclear" : yesOrNo(call.handler === door.bindings.second.handler);
-    return { name: `door.${session}.replaced_at_${request}`, value, details: `by=${by.join("+")}` };
+    const set = steps.findLast((step) => step.serverSet !== undefined)?.serverSet;
+    const by = `server_set=${set ?? "none"} by=${steps.map(({ step, answer }) => `${step}(added=${json(answer.added)},removed=${json(answer.removed)},errors=${json(answer.errors)})`).join("+")}`;
+    const answered = answeredAt(door, request);
+    if (answered.state === "no-call") return { name, value: "unclear", details: `no call reached the handler ${by}` };
+    if (answered.state === "disagreed") return { name, value: "unclear", details: `${answered.said} ${by}` };
+    return { name, value: yesOrNo(answered.call.server === set), details: `server=${answered.call.server} ${by}` };
   });
   return [...byRequest, ...replacedBefore];
 }

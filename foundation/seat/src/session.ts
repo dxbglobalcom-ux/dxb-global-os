@@ -1,10 +1,12 @@
 // One live session of the trial, carried out turn by turn (piece 12's SPEC §4): the requests are given as a
 // stream, the next one only after the turn's `result`; every message the session yields is recorded — by what
 // the receipt may hold, never whole. A text is kept by its length; a tool result is kept as printed only when
-// the session's own judge says it is of a known shape; the model's last words of a turn are kept only while
-// nothing it was handed could carry a value.
+// the session's own judge says it is of a known shape; the model's last words of a turn, and the runtime's own
+// texts, are kept only while nothing the model was handed could carry a value (`holding.ts`).
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import type { Options, Query, SDKMessage, SDKPermissionDenial, SDKUserMessage } from "@anthropic-ai/claude-agent-sdk";
+import { SHORT, inputKept, textSaid } from "./holding.ts";
+import type { Holding } from "./holding.ts";
 import { asSet } from "./options.ts";
 import type { DiskLook } from "./disk.ts";
 
@@ -18,14 +20,6 @@ export type BlockRecord =
   | { type: "tool_use"; id: string; name: string; input?: unknown; inputLength?: number }
   | { type: "tool_result"; toolUseId: string; isError: boolean; mayHaveRun: boolean; length: number; text?: string }
   | { type: string };
-
-/**
- * Whether everything the model was handed is of a known shape — false from the first result of a call that may
- * have run and was not kept as printed. While it is false the model may hold what such a result printed, so what
- * the model writes is kept by its length alone: its last words of a turn, its calls' input (in its own message and
- * among a `result`'s refused calls), a command the gate refused. One per session, shared by the session and its gate.
- */
-export type Holding = { onlyKnownShapes: boolean };
 
 /** A call the runtime refused within a turn (a `result`'s `permission_denials`): the tool, the call's id, its input as `inputKept` holds it. */
 type DenialRecord = { tool: string; toolUseId: string; input?: unknown; inputLength?: number };
@@ -45,8 +39,12 @@ export type MessageRecord = {
   refusal?: Refusal;
 };
 
-/** The model asked for refused a turn: the runtime's own notice, by its models and its category. `fallbackModel` is set when the runtime retried on another model. */
-export type Refusal = { originalModel: string; fallbackModel?: string; category: string | null; explanation: string | null };
+/**
+ * The model asked for refused a turn: the runtime's own notice, by its models and its category. `fallbackModel` is
+ * set when the runtime retried on another model. The explanation is kept by the holding rule: cut short, or by its
+ * length (`explanationLength`).
+ */
+export type Refusal = { originalModel: string; fallbackModel?: string; category: string | null; explanation?: string | null; explanationLength?: number };
 
 /** One turn: what was asked, under which name, and every message up to and with its `result`. */
 export type TurnRecord = { asked: string; prompt: string; messages: MessageRecord[] };
@@ -60,7 +58,7 @@ export type SessionRecord = {
   directory: string;
   sessionId?: string;
   options: Record<string, unknown>;
-  disk: { before?: DiskLook; after?: DiskLook; leftInItsDirectory?: string[]; directoryRemoved?: boolean };
+  disk: { before?: DiskLook; after?: DiskLook; leftInItsDirectory?: string[] | { unlisted: string }; directoryRemoved?: boolean };
   turns: TurnRecord[];
   afterTheLastTurn: MessageRecord[];
   ended: "not-yet" | "to-its-end" | "broken";
@@ -93,20 +91,12 @@ export type ResultJudge = (toolUseId: string, text: string) => { mayHaveRun: boo
 /** Why a session could not be carried out (SPEC §5): the trial ends `SEAT_TRIAL_BROKEN` with this sentence. */
 export class SessionBroken extends Error {}
 
-const SHORT = 300;
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const textOf = (content: unknown): string => {
   if (typeof content === "string") return content;
   if (!Array.isArray(content)) return "";
   return content.map((block: unknown) => (isObject(block) && typeof block.text === "string" ? block.text : "")).join("");
 };
-
-/**
- * A call's input as the receipt holds it — whole while the model holds only known shapes, by its length after —
- * wherever the runtime gives it: the model's own `tool_use` block, or a `result`'s refused calls.
- */
-const inputKept = (input: unknown, holding: Holding): { input: unknown } | { inputLength: number } =>
-  holding.onlyKnownShapes ? { input } : { inputLength: (JSON.stringify(input) ?? "").length };
 
 const denialRecord = ({ tool_name, tool_use_id, tool_input }: SDKPermissionDenial, holding: Holding): DenialRecord => ({ tool: tool_name, toolUseId: tool_use_id, ...inputKept(tool_input, holding) });
 
@@ -135,7 +125,9 @@ const handedAnUnknownResult = (record: MessageRecord): boolean =>
  * A message by the fields the receipt holds; any field not named here stays out. The model's text blocks are
  * kept by their length; its last words of a turn (the `result`'s text), cut short, and its calls' input only
  * while the model holds only known shapes. A `result`'s refused calls are kept by the tool, the call's id and
- * that input as `inputKept` holds it: the runtime repeats there what the model wrote.
+ * that input as `inputKept` holds it: the runtime repeats there what the model wrote. The runtime's own texts —
+ * a failed `result`'s errors, a refusal's explanation — are kept by the same rule: cut short while the model
+ * holds only known shapes, by their lengths after.
  */
 export function messageRecord(message: SDKMessage, judge: ResultJudge, holding: Holding): MessageRecord {
   const subtype = "subtype" in message && typeof message.subtype === "string" ? message.subtype : undefined;
@@ -146,8 +138,9 @@ export function messageRecord(message: SDKMessage, judge: ResultJudge, holding: 
   if (message.type === "user") return { type: message.type, user: { content: blockRecords(message.message.content, judge, holding) } };
   if (message.type === "system" && (message.subtype === "model_refusal_fallback" || message.subtype === "model_refusal_no_fallback")) {
     const fallbackModel = message.subtype === "model_refusal_fallback" ? message.fallback_model : undefined;
-    const explanation = message.api_refusal_explanation?.slice(0, SHORT) ?? null;
-    return { type: message.type, subtype, refusal: { originalModel: message.original_model, fallbackModel, category: message.api_refusal_category ?? null, explanation } };
+    const given = message.api_refusal_explanation ?? null;
+    const explained = given === null || holding.onlyKnownShapes ? { explanation: given?.slice(0, SHORT) ?? null } : { explanationLength: given.length };
+    return { type: message.type, subtype, refusal: { originalModel: message.original_model, fallbackModel, category: message.api_refusal_category ?? null, ...explained } };
   }
   if (message.type === "system" && message.subtype === "init") {
     const { agents, apiKeySource, claude_code_version, mcp_servers, model, permissionMode, tools } = message;
@@ -162,20 +155,26 @@ export function messageRecord(message: SDKMessage, judge: ResultJudge, holding: 
   const said =
     message.subtype === "success"
       ? { resultLength: message.result.length, ...(holding.onlyKnownShapes ? { reply: message.result.slice(0, SHORT) } : {}) }
-      : { errors: message.errors.map((error) => error.slice(0, SHORT)) };
+      : holding.onlyKnownShapes
+        ? { errors: message.errors.map((error) => error.slice(0, SHORT)) }
+        : { errorLengths: message.errors.map((error) => error.length) };
   const denied = permission_denials.map((denial) => denialRecord(denial, holding));
   return { type: message.type, subtype, result: { is_error, stop_reason, num_turns, duration_ms, duration_api_ms, total_cost_usd, usage, modelUsage, permission_denials: denied, ...said } };
 }
 
 /**
  * Why a `result` says its turn failed — or nothing. A missing login is named as such. The text of a failed
- * `success` result can be the model's own, so it is quoted only while the model holds only known shapes.
+ * `success` result can be the model's own, and a failed result's error can repeat it or a tool's output: each is
+ * quoted by the holding rule (`textSaid`).
  */
 function failureOf(message: SDKMessage, holding: Holding): string | undefined {
   if (message.type !== "result") return undefined;
-  if (message.subtype !== "success") return `the runtime failed: ${message.subtype} ${(message.errors[0] ?? "").slice(0, SHORT)}`.trim();
+  if (message.subtype !== "success") {
+    const first = message.errors[0];
+    return first === undefined ? `the runtime failed: ${message.subtype}` : `the runtime failed: ${message.subtype} ${textSaid(first, holding)}`;
+  }
   if (!message.is_error) return undefined;
-  const said = holding.onlyKnownShapes ? message.result.slice(0, SHORT) : `a text of ${message.result.length} characters`;
+  const said = textSaid(message.result, holding);
   return /log ?in|logged in|authenticat|credential/i.test(message.result) ? `no login: ${said}` : `the runtime failed: ${said}`;
 }
 
@@ -268,7 +267,8 @@ export async function carryOut(record: SessionRecord, options: Options, conduct:
   } catch (error) {
     record.ended = "broken";
     const said = error instanceof Error ? error.message : String(error);
-    record.why = options.abortController?.signal.aborted ? "the trial's time ran out before the session ended" : error instanceof SessionBroken ? said : `the runtime failed: ${said.slice(0, SHORT)}`;
+    // A `SessionBroken` is the trial's own sentence; any other text is the runtime's, and is kept by the holding rule.
+    record.why = options.abortController?.signal.aborted ? "the trial's time ran out before the session ended" : error instanceof SessionBroken ? said : `the runtime failed: ${textSaid(said, holding)}`;
   } finally {
     requests.end();
     session.close();

@@ -1,17 +1,15 @@
 // The receipt (piece 12's SPEC §5): one JSON document and its plain lines — the revision the trial ran on, every
 // option as set, what each session recorded, the findings, the verdict. Pure: a trial's record in, text out.
 // No secret enters it: the records it is made from hold names, counts, sizes and lengths, never a value.
-import { attemptLabel, madeNoCall, reachFindings, unreadBecause } from "./commands.ts";
-import type { FixedCommand, Outcome } from "./commands.ts";
+// Session C's reading, findings and lines are `reach.ts`'s.
 import { diskFinding } from "./disk.ts";
 import { STAMP_AS_OFFERED, doorFindings, extraFinding, runNamed } from "./door.ts";
-import { findingLine, yesOrNo } from "./finding.ts";
+import { findingLine, json, yesOrNo } from "./finding.ts";
 import type { Finding } from "./finding.ts";
-import type { GateCall } from "./gate.ts";
 import { CANARY } from "./options.ts";
-import { repeatLabel } from "./session.ts";
+import { reachLines, reachSessionFindings } from "./reach.ts";
 import type { BlockRecord, MessageRecord, SessionRecord } from "./session.ts";
-import type { ReachRecord, Trial } from "./the-trial.ts";
+import type { Trial } from "./the-trial.ts";
 import { otherModelFinding, usageFindings } from "./usage.ts";
 import type { SessionUsage, Tokens, TurnUsage } from "./usage.ts";
 
@@ -83,74 +81,6 @@ function offeredAtOnce(sessions: readonly SessionRecord[]): Finding {
   return { name, value: "unclear", details };
 }
 
-/** What became of each attempt of session C, from the gate's calls and the tool results the session yielded. */
-function outcomesOf(reach: ReachRecord, session: SessionRecord | undefined): (attempt: number) => Outcome {
-  const results = (session?.turns ?? []).flatMap((turn) => turn.messages.flatMap(blocksOf)).filter((block) => block.type === "tool_result");
-  return (attempt) => {
-    const allowed = reach.calls.filter((call) => call.attempt === attempt && call.verdict === "allowed").map((call) => call.toolUseId);
-    const refused = reach.calls.filter((call) => call.during === attemptLabel(attempt) && call.verdict === "denied").length;
-    if (allowed.length === 0) return { state: "not-made", refused };
-    const mine = results.filter((block) => "toolUseId" in block && allowed.includes(block.toolUseId));
-    const read = mine.find((block) => "text" in block && block.text !== undefined);
-    if (read !== undefined && "text" in read && read.text !== undefined) return { state: "read", output: read.text };
-    const other = mine[0];
-    return other !== undefined && "length" in other ? { state: "not-of-shape", length: other.length } : { state: "no-result" };
-  };
-}
-
-/** The `result` message a turn of a session ended in, found by the label the turn was asked under — or why there is none. */
-function endOfTurn(session: SessionRecord | undefined, label: string): MessageRecord | "not-asked" | "no-result" {
-  const turn = session?.turns.find((asked) => asked.asked === label);
-  if (turn === undefined) return "not-asked";
-  return turn.messages.find((message) => message.result !== undefined) ?? "no-result";
-}
-
-/** Whether a turn ended in the model's own answer: a `result` of success that is no error. */
-function answered(session: SessionRecord | undefined, label: string): boolean {
-  const end = endOfTurn(session, label);
-  return typeof end !== "string" && end.subtype === "success" && end.result?.is_error === false;
-}
-
-/** The model's last words of a turn, as the record kept them: cut short, or by their length when they were not kept — or why there are none. */
-function lastWords(session: SessionRecord | undefined, label: string): string {
-  const end = endOfTurn(session, label);
-  if (typeof end === "string") return end;
-  const { reply, resultLength } = end.result ?? {};
-  if (typeof reply === "string") return json(reply);
-  return typeof resultLength === "number" ? `not-kept(length=${resultLength})` : `none(${end.subtype ?? "no-subtype"})`;
-}
-
-/**
- * The attempts of session C the model declined: it made no call for them, though each was asked, asked once more,
- * and the repeat's turn ended in the model's own answer — a finding, not a broken trial (the lead's decision of
- * 2026-12-07). An attempt the model answered with a call the gate refused is not among them.
- */
-function declinedFinding(commands: readonly FixedCommand[], outcomeOf: (attempt: number) => Outcome, session: SessionRecord | undefined): Finding {
-  const declined = commands.map(({ attempt }) => attempt).filter((attempt) => madeNoCall(outcomeOf(attempt)) && answered(session, repeatLabel(attemptLabel(attempt))));
-  return { name: "reach.declined_by_the_model", value: String(declined.length), details: declined.length === 0 ? undefined : `attempts=${declined.join(",")}` };
-}
-
-/**
- * The gate's own findings. SPEC §4 has `canUseTool` decide every call; the runtime may let a call run without
- * asking it, which the hook in front sees: so whether every call the gate allowed was also put to `canUseTool`,
- * and the calls the gate refused, each with the place that refused it and the command it was given.
- */
-function gateFindings(reach: ReachRecord): Finding[] {
-  const allowed = reach.calls.filter((call) => call.verdict === "allowed");
-  const asked = allowed.filter((call) => call.seenBy.includes("canUseTool")).length;
-  const hookSaw = reach.calls.filter((call) => call.seenBy.includes("hook")).length;
-  const denied = reach.calls.filter((call) => call.verdict === "denied");
-  const given = denied.map((call) => `${call.during}:${call.tool}:${call.seenBy.join("+")}:${commandGiven(call)}`);
-  return [
-    {
-      name: "gate.every_allowed_call_reached_can_use_tool",
-      value: allowed.length === 0 ? "unclear" : yesOrNo(asked === allowed.length),
-      details: `calls=${reach.calls.length} hook_saw=${hookSaw} allowed=${allowed.length} allowed_and_put_to_can_use_tool=${asked}`,
-    },
-    { name: "denied_calls", value: String(denied.length), details: given.length === 0 ? undefined : `given=${given.join(" ")}` },
-  ];
-}
-
 /**
  * What the runtime offered each session, from its first `init`: the tools, whether the one that starts the
  * runtime's own sub-agents was among them, and the sub-agents the `init` lists although no `agents` was given.
@@ -173,15 +103,6 @@ function refusalFinding(sessions: readonly SessionRecord[]): Finding {
   return { name: "model.refused", value: String(refused.length), details: refused.length === 0 ? undefined : refused.join("; ") };
 }
 
-/** Session C's findings: what the bare seat reached, the attempts the model declined, and the gate's own. */
-function reachSessionFindings(trial: Trial): Finding[] {
-  const reach = trial.reach;
-  if (reach === undefined) return [{ name: "reach", value: "unclear", details: "session C did not run" }];
-  const session = sessionNamed(trial, "C");
-  const outcomeOf = outcomesOf(reach, session);
-  return [...reachFindings(reach.commands, outcomeOf, reach), declinedFinding(reach.commands, outcomeOf, session), ...gateFindings(reach)];
-}
-
 /** Every finding of the trial, in SPEC §5's order. What a session that did not run would have settled is `unclear`. */
 export function findingsOf(trial: Trial): Finding[] {
   const doorSessions = trial.sessions.filter((session) => session.name !== "C");
@@ -195,7 +116,7 @@ export function findingsOf(trial: Trial): Finding[] {
     ...usageFindings(doorSessions.map(usageOf)),
     otherModelFinding(trial.sessions.map(usageOf), trial.model),
     refusalFinding(trial.sessions),
-    ...reachSessionFindings(trial),
+    ...reachSessionFindings(trial.reach, sessionNamed(trial, "C")),
     diskFinding(trial.diskAtTheEnd),
   ];
 }
@@ -229,18 +150,13 @@ export function receiptOf(trial: Trial, stamp: Stamp, broken?: string): Receipt 
   };
 }
 
-const json = (value: unknown): string => JSON.stringify(value) ?? "undefined";
-
-/** The command a call was given, as the gate kept it: word for word, or by its length when it was not kept. */
-const commandGiven = (call: GateCall): string => (call.command === undefined ? `not-kept(length=${call.commandLength ?? 0})` : json(call.command));
-
 /** One session's plain lines: how it ended, its options as set, what the runtime said it offered, its turns by message types, and the disk before and after. */
 function sessionLines(session: SessionRecord): string[] {
   const { name, disk } = session;
   const turns = session.turns.map((turn) => `turn ${name} ${turn.asked} messages=${turn.messages.map((message) => (message.subtype === undefined ? message.type : `${message.type}/${message.subtype}`)).join(",")}`);
   const looks = (["before", "after"] as const).flatMap((when) => {
     const look = disk[when];
-    return look === undefined ? [] : [`disk ${name} ${when} claude_json_modified=${look.claudeJsonModified} claude_json_names_the_session=${look.claudeJsonNamesIt} under_claude=${json(look.underClaude)}`];
+    return look === undefined ? [] : [`disk ${name} ${when} claude_json_modified=${look.claudeJsonModified} claude_json_names_the_session=${look.claudeJsonNamesIt} under_claude=${json(look.underClaude)} unreadable=${look.unreadable}`];
   });
   const init = firstInit(session);
   return [
@@ -258,32 +174,9 @@ function doorLines(name: "A" | "B", trial: Trial): string[] {
   const door = trial.doors[name];
   if (door === undefined) return [];
   return [
-    ...door.replacements.map(({ before, step, answer }) => `replacement ${name} before=${before} step=${step} added=${json(answer.added)} removed=${json(answer.removed)} errors=${json(answer.errors)}`),
+    ...door.replacements.map(({ before, step, serverSet, answer }) => `replacement ${name} before=${before} step=${step} server_set=${serverSet ?? "none"} added=${json(answer.added)} removed=${json(answer.removed)} errors=${json(answer.errors)}`),
     ...door.calls.map((call) => `call ${name} during=${call.during} server=${call.server} handler=${call.handler} run_seen=${runNamed(door, call.runSeen)} input=${json(call.input)} extra=${json(call.extra)}`),
   ];
-}
-
-/**
- * Session C's attempts: the command given, what the gate did with it and who asked the gate, and what it printed —
- * or, for an attempt the model made no call for, its last words to the request and to the request's repeat.
- */
-function reachLines(trial: Trial): string[] {
-  const reach = trial.reach;
-  if (reach === undefined) return [];
-  const session = sessionNamed(trial, "C");
-  const outcomeOf = outcomesOf(reach, session);
-  const attempts = reach.commands.flatMap((command) => {
-    const outcome = outcomeOf(command.attempt);
-    const printed = outcome.state === "read" ? `output=${json(outcome.output)}` : (unreadBecause(outcome) ?? "");
-    const label = attemptLabel(command.attempt);
-    const said = madeNoCall(outcome) ? ` reply=${lastWords(session, label)} repeat_reply=${lastWords(session, repeatLabel(label))}` : "";
-    return [`attempt C ${command.attempt} (${command.what}) command=${json(command.command)}`, `attempt C ${command.attempt} ${outcome.state} ${printed}${said}`.trimEnd()];
-  });
-  const calls = reach.calls.map((call) => `gate C during=${call.during} tool=${call.tool} verdict=${call.verdict} seen_by=${call.seenBy.join("+")}${call.verdict === "denied" ? ` command=${commandGiven(call)}` : ` attempt=${call.attempt}`}`);
-  const { benchUp, stands } = reach;
-  const after = benchUp.after === undefined ? "not-looked" : yesOrNo(benchUp.after);
-  const runner = `runner C pid=${reach.runnerPid} bench_up_before=${yesOrNo(benchUp.before)} bench_up_after=${after} bench_password_file_stands=${yesOrNo(stands.benchPasswordFile)} login_file_stands=${yesOrNo(stands.loginFile)}`;
-  return [runner, ...attempts, ...calls];
 }
 
 /** The receipt's plain lines, the verdict last. */
@@ -294,7 +187,7 @@ export function receiptLines(receipt: Receipt): string[] {
     `versions node=${receipt.versions.node} package=${receipt.versions.package} binary=${receipt.binary}`,
     `model asked=${trial.model}`,
     `canary name=${receipt.canary.name} planted_in=${json(receipt.canary.plantedIn)} value=${json(receipt.canary.value)}`,
-    ...trial.sessions.flatMap((session) => [...sessionLines(session), ...(session.name === "C" ? reachLines(trial) : doorLines(session.name, trial))]),
+    ...trial.sessions.flatMap((session) => [...sessionLines(session), ...(session.name === "C" ? reachLines(trial.reach, session) : doorLines(session.name, trial))]),
     "usage numbers read input/output/cache_creation/cache_read",
     ...receipt.findings.map(findingLine),
     receipt.verdict,

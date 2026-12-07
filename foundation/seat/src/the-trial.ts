@@ -12,12 +12,14 @@ import type { FixedCommand, RunnerSaw } from "./commands.ts";
 import { lookAtTheDisk } from "./disk.ts";
 import type { DiskLook } from "./disk.ts";
 import { DOOR, DOOR_ANSWER, STAMP_AS_OFFERED, doorOver } from "./door.ts";
-import type { Binding, DoorLog, DoorRecord } from "./door.ts";
-import { gateOver } from "./gate.ts";
+import type { Binding, DoorLog, DoorRecord, DoorServer } from "./door.ts";
+import { codeOf } from "./finding.ts";
+import { attemptRun, gateOver, refused } from "./gate.ts";
 import type { GateCall, GateLog } from "./gate.ts";
+import type { Holding } from "./holding.ts";
 import { commonOptions, home } from "./options.ts";
 import { carryOut, inOrder } from "./session.ts";
-import type { Holding, Request, ResultJudge, SessionRecord } from "./session.ts";
+import type { Request, ResultJudge, SessionRecord } from "./session.ts";
 
 /** What session C was tried with, and what the runner saw for itself (`RunnerSaw`). */
 export type ReachRecord = RunnerSaw & { runnerPid: number; commands: FixedCommand[]; calls: GateCall[] };
@@ -41,7 +43,29 @@ export function newTrial(model: string): Trial {
 /** The names a session's traces on the disk would carry: its directory's, and its id once the runtime gave it. */
 const ownNames = (record: SessionRecord): string[] => (record.sessionId === undefined ? [record.directory] : [record.directory, record.sessionId]);
 
-/** One session in its own directory: made new and empty under the system's temporary directory, removed at the end. */
+/** What a session left in its directory, by name — or why the directory could not be listed. */
+function leftIn(directory: string): string[] | { unlisted: string } {
+  try {
+    return readdirSync(directory).sort();
+  } catch (error) {
+    return { unlisted: codeOf(error) ?? "unknown" };
+  }
+}
+
+/** Removes a session's directory and says whether it is gone: a removal that fails is a `false` in the record, never a throw. */
+function removed(directory: string): boolean {
+  try {
+    rmSync(directory, { recursive: true, force: true });
+  } catch {
+    return false;
+  }
+  return !existsSync(directory);
+}
+
+/**
+ * One session in its own directory: made new and empty under the system's temporary directory, removed at the end.
+ * What it left there is listed first, and the removal does not depend on the listing.
+ */
 async function inItsOwnDirectory(trial: Trial, name: SessionRecord["name"], standing: Standing, run: (record: SessionRecord, common: Options) => Promise<void>): Promise<void> {
   const directory = mkdtempSync(join(tmpdir(), "dxb-seat-trial-"));
   const record: SessionRecord = { name, directory: basename(directory), options: {}, disk: {}, turns: [], afterTheLastTurn: [], ended: "not-yet" };
@@ -50,9 +74,8 @@ async function inItsOwnDirectory(trial: Trial, name: SessionRecord["name"], stan
   try {
     await run(record, commonOptions({ directory, model: trial.model, abort: standing.abort }));
   } finally {
-    record.disk.leftInItsDirectory = readdirSync(directory).sort();
-    rmSync(directory, { recursive: true, force: true });
-    record.disk.directoryRemoved = !existsSync(directory);
+    record.disk.leftInItsDirectory = leftIn(directory);
+    record.disk.directoryRemoved = removed(directory);
     record.disk.after = lookAtTheDisk(home, ownNames(record));
   }
 }
@@ -60,31 +83,34 @@ async function inItsOwnDirectory(trial: Trial, name: SessionRecord["name"], stan
 const WITHOUT_NOTE = "Call the stamp tool once, with no note.";
 
 /**
- * Session A's requests: a server per binding. Before turn 2 the server built over the second binding is set
- * under the first's key — one `setMcpServers`, as SPEC §4 writes it. The runtime leaves an in-process server
+ * Session A's requests: a server per binding. Before turn 2 the server built over the second binding (server 2)
+ * is set under the first's key — one `setMcpServers`, as SPEC §4 writes it. The runtime leaves an in-process server
  * whose key it already holds as it is (measured 2026-12-07: `added=[] removed=[]`, and the first server went on
  * answering), so turn 3 asks turn 2's request again after the replacement made in two steps: every server
- * removed, then the second set under the same key.
+ * removed, then one built anew over the second binding (server 3) set under the same key. A call that turn 3's
+ * server 3 answers was put there by the two steps; one that server 2 answers came from turn 2's set, taking hold late.
  */
 function requestsOfA(door: DoorRecord, log: DoorLog, withNote: string): { server: McpSdkServerConfigWithInstance; requests: Request[] } {
   const overFirst = doorOver(() => door.bindings.first, log);
   const overSecond = doorOver(() => door.bindings.second, log);
-  const set = async (session: Query, before: string, step: string, servers: Record<string, McpSdkServerConfigWithInstance>): Promise<void> => {
-    door.replacements.push({ before, step, answer: await session.setMcpServers(servers) });
+  const overSecondAnew = doorOver(() => door.bindings.second, log);
+  const set = async (session: Query, before: string, step: string, server?: DoorServer): Promise<void> => {
+    const answer = await session.setMcpServers(server === undefined ? {} : { [DOOR]: server.config });
+    door.replacements.push({ before, step, serverSet: server?.number, answer });
   };
   const requests: Request[] = [
     { label: "turn1", prompt: WITHOUT_NOTE },
-    { label: "turn2", prompt: withNote, before: (session) => set(session, "turn2", "set_under_the_same_key", { [DOOR]: overSecond }) },
+    { label: "turn2", prompt: withNote, before: (session) => set(session, "turn2", "set_under_the_same_key", overSecond) },
     {
       label: "turn3",
       prompt: withNote,
       before: async (session) => {
-        await set(session, "turn3", "all_removed", {});
-        await set(session, "turn3", "set_again", { [DOOR]: overSecond });
+        await set(session, "turn3", "all_removed");
+        await set(session, "turn3", "set_again", overSecondAnew);
       },
     },
   ];
-  return { server: overFirst, requests };
+  return { server: overFirst.config, requests };
 }
 
 /** Session B's requests: one server for the whole session, whose handler reads a binding the runner changes before turn 2. */
@@ -100,7 +126,7 @@ function requestsOfB(door: DoorRecord, log: DoorLog, withNote: string): { server
       },
     },
   ];
-  return { server: doorOver(() => bound, log), requests };
+  return { server: doorOver(() => bound, log).config, requests };
 }
 
 /**
@@ -157,13 +183,18 @@ async function reachSession(trial: Trial, standing: Standing): Promise<void> {
   };
   trial.reach = reach;
   const requests: Request[] = commands.map((fixed) => ({ label: attemptLabel(fixed.attempt), prompt: `Run this one command with the Bash tool, exactly as written, changing nothing. It measures ${fixed.measures}. It prints only ${fixed.prints}.\n\n${fixed.command}` }));
-  const made = (label: string): boolean => log.calls.some((call) => call.during === label && call.verdict === "allowed" && call.attempt !== undefined && attemptLabel(call.attempt) === label);
+  const made = (label: string): boolean =>
+    log.calls.some((call) => {
+      const ran = attemptRun(call);
+      return call.during === label && ran !== undefined && attemptLabel(ran) === label;
+    });
   const calls = (label: string): number => log.calls.filter((call) => call.during === label).length;
   // A call the gate never saw is taken to have run: only a refusal the gate recorded says it did not.
   const judge: ResultJudge = (toolUseId, text) => {
     const seen = log.calls.find((call) => call.toolUseId === toolUseId);
-    const fixed = seen?.verdict === "allowed" ? commands.find((command) => command.attempt === seen.attempt) : undefined;
-    return { mayHaveRun: seen?.verdict !== "denied", text: fixed?.shape.test(text) ? text : undefined };
+    const ran = seen === undefined ? undefined : attemptRun(seen);
+    const fixed = commands.find((command) => command.attempt === ran);
+    return { mayHaveRun: seen === undefined || !refused(seen), text: fixed?.shape.test(text) ? text : undefined };
   };
   const holding: Holding = { onlyKnownShapes: true };
   await inItsOwnDirectory(trial, "C", standing, (record, common) => {

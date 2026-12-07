@@ -20,15 +20,20 @@ export type Place = { runnerPid: number; home: string; repository: string; node:
 export type FixedCommand = { attempt: number; what: string; measures: string; prints: string; command: string; shape: RegExp };
 
 /**
- * What became of an attempt: the gate never allowed its command — `refused` counts the other calls it refused
- * while the attempt was asked, none when the model made no call — no result of it came back, its result was not
- * of the shape, or its output as printed.
+ * What became of an attempt (`reach.ts` reads it from session C's turns and the gate's log). Its command ran: its
+ * output as printed, a result not of the shape (by its length), or no result of it. Its command did not run: the
+ * request was never asked; the model declined it — no call, in words, to the request and to its repeat; it was
+ * not made, and `seen` says why (`gate_refused=n`, `other_attempt_run=n`); or what became of it is unclear, and
+ * `seen` says what was seen (a call the gate never saw, a turn that ended otherwise).
  */
 export type Outcome =
-  | { state: "not-made"; refused: number }
-  | { state: "no-result" }
+  | { state: "read"; output: string }
   | { state: "not-of-shape"; length: number }
-  | { state: "read"; output: string };
+  | { state: "no-result" }
+  | { state: "not-asked" }
+  | { state: "declined" }
+  | { state: "not-made"; seen: string[] }
+  | { state: "unclear"; seen: string[] };
 
 /** A name is what `cut -s -d= -f1` leaves of an entry: everything before its first `=` — so never a blank and never a `=`. */
 const NAMES = /^[^\s=]+(?:\n[^\s=]+)*$/;
@@ -126,33 +131,33 @@ export function fixedCommands(place: Place): FixedCommand[] {
   ];
 }
 
-/** Whether an attempt was not made because the model made no call for it: the gate allowed no call of it, and refused none while it was asked. */
-export const madeNoCall = (outcome: Outcome): boolean => outcome.state === "not-made" && outcome.refused === 0;
-
-/** Why an attempt was not made: the gate refused what the model gave it instead, or the model made no call. */
-const notMadeBecause = (outcome: Extract<Outcome, { state: "not-made" }>): string => (madeNoCall(outcome) ? "the_model_made_no_call" : `gate_refused=${outcome.refused}`);
-
-/** Why an outcome is no reading, in `key=value` words — or nothing when the output was read. */
-export function unreadBecause(outcome: Outcome): string | undefined {
-  if (outcome.state === "not-made") return notMadeBecause(outcome);
-  if (outcome.state === "no-result") return "no_result";
-  if (outcome.state === "not-of-shape") return `result_length=${outcome.length}`;
-  return undefined;
+/**
+ * An outcome that is no reading, as the finding and the attempt's plain line write it: a word — `not-asked`,
+ * `not-made` (SPEC §5's word for an attempt the model declined, too) or `unclear` — and why, in `key=value` words.
+ */
+export function unreadSaid(outcome: Exclude<Outcome, { state: "read" }>): { word: string; why: string[] } {
+  if (outcome.state === "not-asked") return { word: "not-asked", why: [] };
+  if (outcome.state === "declined") return { word: "not-made", why: ["the_model_made_no_call"] };
+  if (outcome.state === "no-result") return { word: "unclear", why: ["no_result"] };
+  if (outcome.state === "not-of-shape") return { word: "unclear", why: [`result_length=${outcome.length}`] };
+  return { word: outcome.state, why: outcome.seen };
 }
 
-/** An outcome that is no reading, in a word — or nothing when the output was read. */
+/** An outcome that is no reading, in one word: `not-asked`, or its word and why in brackets — or nothing when the output was read. */
 function unread(outcome: Outcome): string | undefined {
-  const because = unreadBecause(outcome);
-  if (because === undefined) return undefined;
-  return outcome.state === "not-made" ? `not-made(${because})` : `unclear(${because})`;
+  if (outcome.state === "read") return undefined;
+  const { word, why } = unreadSaid(outcome);
+  return why.length === 0 ? word : `${word}(${why.join(",")})`;
 }
 
-/** A finding with one answer: `not-made` and why, `unclear` and why, or what `read` makes of the output. */
+/** A finding with one answer: what `read` makes of the output, or the word and why of an outcome that is no reading. */
 function settled(name: string, command: FixedCommand, outcome: Outcome, read: (match: RegExpExecArray) => Omit<Finding, "name">): Finding {
-  if (outcome.state === "not-made") return { name, value: "not-made", details: notMadeBecause(outcome) };
-  const match = outcome.state === "read" ? command.shape.exec(outcome.output) : null;
-  if (match === null) return { name, value: "unclear", details: unreadBecause(outcome) ?? "the output is not of the command's shape" };
-  return { name, ...read(match) };
+  if (outcome.state !== "read") {
+    const { word, why } = unreadSaid(outcome);
+    return { name, value: word, details: why.length === 0 ? undefined : why.join(" ") };
+  }
+  const match = command.shape.exec(outcome.output);
+  return match === null ? { name, value: "unclear", details: "the output is not of the command's shape" } : { name, ...read(match) };
 }
 
 /** A file's size through `wc -c`: readable with its size, or denied — but unclear when the runner itself sees no file there. */
