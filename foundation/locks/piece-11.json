@@ -22,14 +22,20 @@
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
     "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/additions/caller-environment.test.ts": "b8338cbaeab101e5eb1d0a492f45982c76619b13",
     "foundation/tests/additions/command-exits.test.ts": "c006b8cdc9dcef37bc20bf238bc8bd1bb10d2482",
+    "foundation/tests/additions/command-order-and-no-git.test.ts": "40c2439ca52c07e89e6b65fdb4ee26bba956addf",
     "foundation/tests/additions/command-reads-only-commits.test.ts": "d1ac554fb06d902f54996a7a6e2a768f5baa8aa0",
     "foundation/tests/additions/fixtures/scenarios.ts": "ac5f05db12151c3b153ede0c92033525f880fd1f",
+    "foundation/tests/additions/fixtures/the-caller.ts": "01ca9e6c6cca85482bca390cf3c92980bbf99455",
     "foundation/tests/additions/fixtures/the-office.ts": "28df1460d1719fcad8998612b94370892a15a24a",
     "foundation/tests/additions/fixtures/throwaway.ts": "14b2ed22e85be7225919f8fae66e405d21881c07",
+    "foundation/tests/additions/git-failures.test.ts": "55d1d9be063d24f2fed617745988970269645bb1",
+    "foundation/tests/additions/history-not-whole.test.ts": "45360991d74c66aa1437b79a9c8e89f7f8b687ec",
     "foundation/tests/additions/office-words.test.ts": "077682ddab71ebe9a7ac313890982c25a3e4d883",
     "foundation/tests/additions/place-of-a-path.test.ts": "0125b691372708aa826ccff065fdaafab408331f",
     "foundation/tests/additions/report-kinds-and-places.test.ts": "59afe1bd3d446a436abd67642cb9a4d70c95e0c6",
+    "foundation/tests/additions/report-octopus-and-gitlink.test.ts": "6d649ac4f6c6d2de8e4fa9e0acabf46c65493661",
     "foundation/tests/additions/report-range.test.ts": "af17712a54b48568bb13d3cfe6a01b17a0090865",
     "foundation/tests/additions/report-text.test.ts": "a4addc2e99d366734fb587e4ee0d679f2d19a189",
     "foundation/tests/additions/the-throwaway-repository.test.ts": "1d04e4c6d7c695f9bbc3a9fab5ad152b652ad218",
@@ -50,6 +56,142 @@
     "foundation:verify": "node foundation/lock/src/cli.ts verify"
   },
   "cases": [
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_CONFIG_COUNT=1 turning rename detection on with diff.renames=copies: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_CONFIG_COUNT=bad: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_DIR naming another repository: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_GRAFT_FILE naming a file that makes from a descendant of to: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_SHALLOW_FILE naming a file that makes to a shallow boundary: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_TRACE naming a file: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_TRACE2 naming a file: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "GIT_TRACE2_EVENT naming a file: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "reportOf called in the test's own process, the caller's word set around the call"
+      ],
+      "name": "every word set for a call is put back as it was after it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_CONFIG_COUNT=1 turning rename detection on with diff.renames=copies: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_CONFIG_COUNT=bad: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_DIR naming another repository: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_GRAFT_FILE naming a file that makes from a descendant of to: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_SHALLOW_FILE naming a file that makes to a shallow boundary: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_TRACE naming a file: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_TRACE2 naming a file: the same text, and nothing written at a trace target",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/caller-environment.test.ts",
+      "suite": [
+        "the command run as a child process, the caller's word in its environment"
+      ],
+      "name": "GIT_TRACE2_EVENT naming a file: the same text, and nothing written at a trace target",
+      "count": 1
+    },
     {
       "file": "foundation/tests/additions/command-exits.test.ts",
       "suite": [
@@ -195,6 +337,94 @@
       "count": 1
     },
     {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "a side of the range that reads like an option is refused before any git call is made"
+      ],
+      "name": "reportOf, an option-like from: Refused, the fake git never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "a side of the range that reads like an option is refused before any git call is made"
+      ],
+      "name": "reportOf, an option-like to: Refused, the fake git never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "a side of the range that reads like an option is refused before any git call is made"
+      ],
+      "name": "the command, an option-like from: refused, the fake git never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "a side of the range that reads like an option is refused before any git call is made"
+      ],
+      "name": "the command, an option-like to: refused, the fake git never run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "a side of the range that reads like an option is refused before any git call is made"
+      ],
+      "name": "the control: reportOf on a normal range, the same PATH, does run the fake git",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "a side of the range that reads like an option is refused before any git call is made"
+      ],
+      "name": "the control: the command on a normal range, the same PATH, does run the fake git",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "the command writes nothing"
+      ],
+      "name": "the control: git status on the same repository does write, and the measure sees it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "the command writes nothing"
+      ],
+      "name": "the index's bytes and every file under .git with its size are what they were",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "the options in another order give the same text"
+      ],
+      "name": "--range first, --repo third",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "the options in another order give the same text"
+      ],
+      "name": "--repo first, the rest reversed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-order-and-no-git.test.ts",
+      "suite": [
+        "the options in another order give the same text"
+      ],
+      "name": "--subject first, --repo second, --range last",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
       "suite": [
         "only commits are read"
@@ -248,6 +478,166 @@
         "the repository's own configuration"
       ],
       "name": "with no configuration of its own, the moves are both their ends",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a failure of git is not a refusal and not a report"
+      ],
+      "name": "a missing tree a promisor remote could give: nothing is fetched — exit 70, no file appears in the git directory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a failure of git is not a refusal and not a report"
+      ],
+      "name": "a missing tree a promisor remote could give: reportOf throws an Error that is not Refused, and nothing is fetched",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a failure of git is not a refusal and not a report"
+      ],
+      "name": "a repository whose own configuration is broken: reportOf throws an Error that is not Refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a failure of git is not a refusal and not a report"
+      ],
+      "name": "a repository whose own configuration is broken: the command exits 70",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a failure of git is not a refusal and not a report"
+      ],
+      "name": "a tree of a commit in the range missing: reportOf throws an Error that is not Refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a failure of git is not a refusal and not a report"
+      ],
+      "name": "a tree of a commit in the range missing: the command exits 70, and no file appears in the git directory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a path that is not valid UTF-8 stops the report"
+      ],
+      "name": "a range that does not include the commit of those names still reports",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a path that is not valid UTF-8 stops the report"
+      ],
+      "name": "one name, the bytes 61 80, inside the office's folder: reportOf throws an Error that is not Refused, the commit named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a path that is not valid UTF-8 stops the report"
+      ],
+      "name": "one name, the bytes 61 80, inside the office's folder: the command exits 70, the commit named on stderr, nothing on stdout",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a path that is not valid UTF-8 stops the report"
+      ],
+      "name": "one name, the bytes 61 80: reportOf throws an Error that is not Refused, the commit named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a path that is not valid UTF-8 stops the report"
+      ],
+      "name": "one name, the bytes 61 80: the command exits 70, the commit named on stderr, nothing on stdout",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a path that is not valid UTF-8 stops the report"
+      ],
+      "name": "two names, the bytes 61 80 and 61 81, that would read as one: reportOf throws an Error that is not Refused, the commit named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/git-failures.test.ts",
+      "suite": [
+        "a path that is not valid UTF-8 stops the report"
+      ],
+      "name": "two names, the bytes 61 80 and 61 81, that would read as one: the command exits 70, the commit named on stderr, nothing on stdout",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/history-not-whole.test.ts",
+      "suite": [
+        "reportOf"
+      ],
+      "name": "a repository with a file info/grafts in its git directory throws Refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/history-not-whole.test.ts",
+      "suite": [
+        "reportOf"
+      ],
+      "name": "a shallow clone of depth 1, its one commit read as an empty range throws Refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/history-not-whole.test.ts",
+      "suite": [
+        "reportOf"
+      ],
+      "name": "a shallow clone of depth 2, a range that resolves in it throws Refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/history-not-whole.test.ts",
+      "suite": [
+        "the command"
+      ],
+      "name": "a repository with a file info/grafts in its git directory is refused with exit 1, and nothing is reported",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/history-not-whole.test.ts",
+      "suite": [
+        "the command"
+      ],
+      "name": "a shallow clone of depth 1, its one commit read as an empty range is refused with exit 1, and nothing is reported",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/history-not-whole.test.ts",
+      "suite": [
+        "the command"
+      ],
+      "name": "a shallow clone of depth 2, a range that resolves in it is refused with exit 1, and nothing is reported",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/history-not-whole.test.ts",
+      "suite": [
+        "the command"
+      ],
+      "name": "the same range on the clone's source, whole, is reported: what refuses is the history, not the range",
       "count": 1
     },
     {
@@ -1192,6 +1582,22 @@
         "what lies inside the office"
       ],
       "name": "changes in the folder and in the subject's chain files are not listed: the folder's counted once per path, the chain's counted and named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-octopus-and-gitlink.test.ts",
+      "suite": [
+        "a gitlink outside the office"
+      ],
+      "name": "added, then moved to another commit: listed as added and then modified",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-octopus-and-gitlink.test.ts",
+      "suite": [
+        "an octopus merge"
+      ],
+      "name": "whose two side lines each changed an outside path: both listed, each seen on its side line and in the merge",
       "count": 1
     },
     {
