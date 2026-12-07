@@ -1,0 +1,1414 @@
+{
+  "format": 1,
+  "piece": "piece-11",
+  "dirs": [
+    "foundation/tests/additions"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "0372864db69a2d80bf7f20964cbd01b0a6295885",
+    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "464e170e1dfccb08b2860f954c1b6c5b933c83ac",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "e182237198d754a7687d9546ccd6e49445dcbdf3",
+    "foundation/lock/src/lockfile.ts": "20c1a49c6911fdd73fcb93a44bfe403cab32a0bd",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "1f86148d1c73260e0c815b07e83818cb960dd88b",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/additions/command-exits.test.ts": "c006b8cdc9dcef37bc20bf238bc8bd1bb10d2482",
+    "foundation/tests/additions/command-reads-only-commits.test.ts": "d1ac554fb06d902f54996a7a6e2a768f5baa8aa0",
+    "foundation/tests/additions/fixtures/scenarios.ts": "ac5f05db12151c3b153ede0c92033525f880fd1f",
+    "foundation/tests/additions/fixtures/the-office.ts": "28df1460d1719fcad8998612b94370892a15a24a",
+    "foundation/tests/additions/fixtures/throwaway.ts": "14b2ed22e85be7225919f8fae66e405d21881c07",
+    "foundation/tests/additions/office-words.test.ts": "077682ddab71ebe9a7ac313890982c25a3e4d883",
+    "foundation/tests/additions/place-of-a-path.test.ts": "0125b691372708aa826ccff065fdaafab408331f",
+    "foundation/tests/additions/report-kinds-and-places.test.ts": "59afe1bd3d446a436abd67642cb9a4d70c95e0c6",
+    "foundation/tests/additions/report-range.test.ts": "af17712a54b48568bb13d3cfe6a01b17a0090865",
+    "foundation/tests/additions/report-text.test.ts": "a4addc2e99d366734fb587e4ee0d679f2d19a189",
+    "foundation/tests/additions/the-throwaway-repository.test.ts": "1d04e4c6d7c695f9bbc3a9fab5ad152b652ad218",
+    "foundation/tests/package.json": "2c02d9e2ca73187eb19b8bdf6616e7da0d4adcbd",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tsconfig.json": "096e14d8a603edb51800aab02968451a3d3726fe",
+    "pnpm-lock.yaml": "d12914518002c63ca0bf22a1adce592b86c11c73",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 0 — the report was made, whatever it lists"
+      ],
+      "name": "with nothing to list, the last line counts zero and the exit is 0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 0 — the report was made, whatever it lists"
+      ],
+      "name": "with outside paths present, stdout is the text and nothing else",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a --repo that is not a git repository",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a folder with a double-dot segment",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a folder with a leading slash",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a range of one revision",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a range of three dots",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a range with a missing side",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a revision that names no commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 1 — refused"
+      ],
+      "name": "a subject in upper case",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "--repo twice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "--repo without its value",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "a required option left out",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "a stray word",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "a value missing at the end",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "an option twice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "an unknown option",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-exits.test.ts",
+      "suite": [
+        "exit 2 — the words are not the usage line's"
+      ],
+      "name": "no word at all",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
+      "suite": [
+        "only commits are read"
+      ],
+      "name": "after the command, the repository's status, refs and object count are what they were",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
+      "suite": [
+        "only commits are read"
+      ],
+      "name": "an uncommitted change, a staged one and an untracked file outside the office do not appear",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
+      "suite": [
+        "the repository read"
+      ],
+      "name": "--repo is read from another working directory: a repository with other commits on the same names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
+      "suite": [
+        "the repository read"
+      ],
+      "name": "without --repo, the repository the command's own file lies in is read, not the working directory",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
+      "suite": [
+        "the repository's own configuration"
+      ],
+      "name": "a configuration that turns colour on and quotes paths gives the text with every path as its own bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
+      "suite": [
+        "the repository's own configuration"
+      ],
+      "name": "a configuration that turns rename detection on gives the same text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/command-reads-only-commits.test.ts",
+      "suite": [
+        "the repository's own configuration"
+      ],
+      "name": "with no configuration of its own, the moves are both their ends",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a digit first is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a dot is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a hyphen is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a leading space is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a non-ASCII letter is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a space is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a trailing newline is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a_b_c is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "all upper case is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "an underscore first is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "an underscore last is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "an upper-case first letter is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "empty is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "two underscores together is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "w3 is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "web is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "web_2 is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "web_studio is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "x is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a dot segment at the end is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a dot segment at the start is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a dot segment in the middle is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a double-dot segment at the end is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a double-dot segment in the middle is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a leading slash is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a lone dot is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a lone double dot is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "a segment with a hyphen and a dot is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "an empty segment in the middle is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "empty is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/web is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "one segment is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "one trailing slash is accepted and dropped",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "only a slash is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "several segments is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "two trailing slashes is refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/office-words.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "upper-case letters, kept as they are is accepted as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "a directory whose name begins with locks is outside: foundation/locksmith/a.json",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "a locks directory elsewhere is outside: other/foundation/locks/a.json",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "foundation/locks/README.md is generated",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "foundation/locks/deeper/x.json is generated",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "foundation/locks/inventory.json is generated",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "foundation/locks/piece-1.json is generated",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "pnpm-lock.yaml is generated",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "the lock tool's own file is outside: foundation/lock/src/cli.ts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "the lockfile one directory deeper is outside: packages/pnpm-lock.yaml",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "the lockfile with another extension is outside: pnpm-lock.yml",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "the lockfile with more after its name is outside: pnpm-lock.yaml.bak",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "the locks directory in another case is outside: Foundation/locks/a.json",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "the locks directory's own path is outside: foundation/locks",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "the workspace file beside it is outside: pnpm-workspace.yaml",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a chain-shaped file outside db/ is outside: schema/0010-web.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a chain-shaped file under another directory of db/ is outside: db/other/0010-web.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a function file joined by a hyphen is outside: db/functions/web-open.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a function file of a longer subject is counted for the shorter one too — the first known limit of §8",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a function file of a subject that begins with this one is outside: db/functions/webx.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a function file of another extension is outside: db/functions/web.txt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a function file one directory deeper is outside: db/functions/web/web_open.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a function file with a rest and another extension is outside: db/functions/web_open.txt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a function file with an empty rest is outside: db/functions/web_.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a reference directory of a subject that begins with this one is outside: db/reference/webx/prices.csv",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a reference file named the subject with neither extension nor rest is outside: db/reference/web",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a reference file of a subject that begins with this one is outside: db/reference/webx.json",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a reference file with an empty extension is outside: db/reference/web.",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a reference file with an empty rest is outside: db/reference/web_",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file in another case is outside: db/schema/0010-Web.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file of a longer subject is outside: db/schema/0010-web_studio.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file of a subject that begins with this one is outside: db/schema/0010-webx.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file of another extension is outside: db/schema/0010-web.txt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file one directory deeper is outside: db/schema/web/0010-web.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file whose number holds a letter is outside: db/schema/00a0-web.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file with an empty number is outside: db/schema/-web.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file with an empty rest is outside: db/schema/0010-web-.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file with more after .sql is outside: db/schema/0010-web.sql.bak",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "a schema file without the number is outside: db/schema/web.sql",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/functions/web.sql is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/functions/web_open.sql is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/functions/web_open_page.sql is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/reference/web.json is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/reference/web/deeper/prices.csv is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/reference/web/prices.csv is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/reference/web_prices is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/reference/web_prices.csv is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/schema/0010-web-tables-and-views.sql is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/schema/0010-web-tables.sql is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/schema/0010-web.sql is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "db/schema/1-web.sql is the subject's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/functions/web.sql is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/functions/web_open.sql is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/functions/web_studio.sql is chain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/functions/web_studio_open.sql is chain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/reference/web.json is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/reference/web/prices.csv is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/reference/web_studio.json is chain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/reference/web_studio/prices.csv is chain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/schema/0010-web.sql is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/schema/0010-web_studio-tables.sql is chain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the chain subject"
+      ],
+      "name": "for the subject web_studio, db/schema/0010-web_studio.sql is chain",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "elsewhere/offices/web/page.ts is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/Web/page.ts is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/we is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/web is folder",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/web-2/x is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/web/deep/down/page.ts is folder",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/web/page.ts is folder",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/webx is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the folder"
+      ],
+      "name": "offices/webx/page.ts is outside",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the order of the places"
+      ],
+      "name": "a chain-shaped path inside the folder is the folder's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the order of the places"
+      ],
+      "name": "a generated file inside the folder is the folder's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/place-of-a-path.test.ts",
+      "suite": [
+        "the order of the places"
+      ],
+      "name": "the lockfile is the folder's when the folder is its path",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-kinds-and-places.test.ts",
+      "suite": [
+        "generated files"
+      ],
+      "name": "are listed apart from the outside paths, each with its sightings",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-kinds-and-places.test.ts",
+      "suite": [
+        "moves, read without rename detection"
+      ],
+      "name": "a move out shows its new path added, a move in its old path deleted, a move wholly outside both ends — content unchanged",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-kinds-and-places.test.ts",
+      "suite": [
+        "the kinds of a change outside the office"
+      ],
+      "name": "a range given by names reports the full ids its names resolved to",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-kinds-and-places.test.ts",
+      "suite": [
+        "the kinds of a change outside the office"
+      ],
+      "name": "a type change and a mode-only change are each modified",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-kinds-and-places.test.ts",
+      "suite": [
+        "the kinds of a change outside the office"
+      ],
+      "name": "an added, a modified and a deleted path outside are each listed with its kind",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-kinds-and-places.test.ts",
+      "suite": [
+        "the kinds of a change outside the office"
+      ],
+      "name": "the report itself holds the office, both full ids, the count and each entry with its sightings",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-kinds-and-places.test.ts",
+      "suite": [
+        "what lies inside the office"
+      ],
+      "name": "changes in the folder and in the subject's chain files are not listed: the folder's counted once per path, the chain's counted and named",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "an empty range"
+      ],
+      "name": "from equal to to is a report of no commit, not a refusal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "an empty range"
+      ],
+      "name": "to behind from is a report of no commit, its two ends as given",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "every commit of the range is read by itself"
+      ],
+      "name": "a commit before from and one after to are not read",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "every commit of the range is read by itself"
+      ],
+      "name": "a merge is read against its first parent and the side line's commits are read too: the side line's path is seen twice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "every commit of the range is read by itself"
+      ],
+      "name": "a path added and removed within the range is listed with both sightings, in order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "every commit of the range is read by itself"
+      ],
+      "name": "a path changed and changed back is listed with both sightings, in order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "every commit of the range is read by itself"
+      ],
+      "name": "a range whose first commit has no parent reads that commit against the empty tree",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a directory that is not a git repository",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with a from that names no commit: nosuch..main",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with a missing from: ..main",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with a missing to: main..",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with a side that names a tree, not a commit: main^{tree}..main",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with a to that names no commit: main..nosuch",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with no two dots: main",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with three dots: main...main",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a range with two pairs of dots: main..main..main",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-range.test.ts",
+      "suite": [
+        "what is refused"
+      ],
+      "name": "a side that reads like an option is refused, and writes nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-text.test.ts",
+      "suite": [
+        "a path is written as a JSON string"
+      ],
+      "name": "a path with a space, a non-ASCII letter, a quote and a newline each stays on its own line",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-text.test.ts",
+      "suite": [
+        "the same call twice"
+      ],
+      "name": "gives the same report and the same text",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-text.test.ts",
+      "suite": [
+        "the sort is by code unit, never by locale"
+      ],
+      "name": "a letter outside the basic plane, two code units beginning 0xD83D, comes before U+FF5E — the order of code points and of git's bytes would differ",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-text.test.ts",
+      "suite": [
+        "the sort is by code unit, never by locale"
+      ],
+      "name": "an upper-case name comes before a lower-case one, in the chain, outside and generated lists alike",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-text.test.ts",
+      "suite": [
+        "the text of a report, by itself (pure)"
+      ],
+      "name": "a report of nothing is six lines",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/report-text.test.ts",
+      "suite": [
+        "the text of a report, by itself (pure)"
+      ],
+      "name": "writes every line of SPEC §5 in its order and ends with one newline",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/the-throwaway-repository.test.ts",
+      "suite": [
+        "the throwaway repository"
+      ],
+      "name": "a name with a newline, a quote, a space and a non-ASCII letter is committed byte for byte",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/the-throwaway-repository.test.ts",
+      "suite": [
+        "the throwaway repository"
+      ],
+      "name": "is its own repository under the temporary directory, on main, with the fixture's identity and dates",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/the-throwaway-repository.test.ts",
+      "suite": [
+        "the throwaway repository"
+      ],
+      "name": "the moves are ones git's rename detection would fold into renames",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/additions/the-throwaway-repository.test.ts",
+      "suite": [
+        "the throwaway repository"
+      ],
+      "name": "the type change and the mode-only change are what git records",
+      "count": 1
+    }
+  ]
+}

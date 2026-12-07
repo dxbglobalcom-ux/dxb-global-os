@@ -59,7 +59,7 @@
     "foundation/tests/outside/on-a-fresh-instance.test.ts": "6b99aa6a9ee7ae8c42b45f5ae046995fc064921b",
     "foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts": "95276872f5ca86b56d737e7bead46448bf10ef0d",
     "foundation/tests/outside/without-the-bench.test.ts": "903c1a493c4986d96c31c943ebc94bfce4737000",
-    "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
+    "foundation/tests/package.json": "2c02d9e2ca73187eb19b8bdf6616e7da0d4adcbd",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -122,14 +122,16 @@
     "foundation/tests/upgrade/upgraded.test.ts": "678cea471aabc404d0d84e8dc91b86d81623b99a",
     "foundation/tests/upgrade/without-the-bench.test.ts": "fff8c2e302b1a079f99ef4c6ef7d50839a758cf9",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
-    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
+    "foundation/tsconfig.json": "096e14d8a603edb51800aab02968451a3d3726fe",
+    "pnpm-lock.yaml": "d12914518002c63ca0bf22a1adce592b86c11c73",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
     "foundation:chain": "node foundation/chain/src/cli.ts",
     "foundation:instance": "node foundation/bench/src/cli.ts",
     "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
     "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
     "foundation:typecheck": "tsc -p foundation/tsconfig.json",
     "foundation:verify": "node foundation/lock/src/cli.ts verify"

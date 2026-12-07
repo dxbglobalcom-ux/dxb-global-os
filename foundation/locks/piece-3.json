@@ -43,16 +43,18 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
     "foundation/tests/chain/on-the-bench.test.ts": "9904ba8cfab77bef3839af43b3c1893b63d7d4b0",
     "foundation/tests/chain/read-chain.test.ts": "7e77e8412f2c85b265ee097ccec3e70b8449cc16",
-    "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
+    "foundation/tests/package.json": "2c02d9e2ca73187eb19b8bdf6616e7da0d4adcbd",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
-    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
+    "foundation/tsconfig.json": "096e14d8a603edb51800aab02968451a3d3726fe",
+    "pnpm-lock.yaml": "d12914518002c63ca0bf22a1adce592b86c11c73",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
     "foundation:chain": "node foundation/chain/src/cli.ts",
     "foundation:instance": "node foundation/bench/src/cli.ts",
     "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
     "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
     "foundation:typecheck": "tsc -p foundation/tsconfig.json",
     "foundation:verify": "node foundation/lock/src/cli.ts verify"

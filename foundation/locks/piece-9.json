@@ -69,7 +69,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/package.json": "2db544d9dc48c89ba88660fb1c8f981e3483c2b5",
+    "foundation/tests/package.json": "2c02d9e2ca73187eb19b8bdf6616e7da0d4adcbd",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -94,14 +94,16 @@
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
-    "foundation/tsconfig.json": "697273fb9ea7ee95bf0675ee8c5ef09a17cda3d4",
-    "pnpm-lock.yaml": "6eefe29e17f29e31625b49f463ab59cc013ebf78",
-    "pnpm-workspace.yaml": "d60080a78870f2aff2177dfef4b93e821a0b4ea0"
+    "foundation/tsconfig.json": "096e14d8a603edb51800aab02968451a3d3726fe",
+    "pnpm-lock.yaml": "d12914518002c63ca0bf22a1adce592b86c11c73",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
   },
   "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
     "foundation:chain": "node foundation/chain/src/cli.ts",
     "foundation:instance": "node foundation/bench/src/cli.ts",
     "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
     "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
     "foundation:typecheck": "tsc -p foundation/tsconfig.json",
     "foundation:verify": "node foundation/lock/src/cli.ts verify"
