@@ -198,3 +198,101 @@ The same guarantee — the code is judged by tests its writer could not touch �
 4. **Every lock made again, once** — `lock piece-1` … `lock piece-11` from the index, without `--anew` (their inputs
    changed; nothing is being healed), one commit of the eleven lock files and nothing else.
 5. `foundation:typecheck`, then `verify --all --rev HEAD` as the background command itself: eleven green, `owed=1`.
+
+## 6. Part 13b — the contract: the timeout measured, the bench's own connections, a checked cleanup
+
+Written by the lead (session 6c5512de, Fable 5.2, 2026-12-07) from PLAN.md §12 (rows "Left by 3", "Left by 6a",
+"Left by the cut, stage 3"), FACTS §3–§5, the code read where it decides (`foundation/chain/src/session.ts` 10–70,
+`foundation/bench/src/make.ts` 106–118, `logins.ts` 146–194, `foundation/tests/bench/fixtures/real-bench.ts` 25–60,
+the sixteen modules' `afterAll`), and the cut's own records of the timeout (`.planning/quick/20261130-kesim/PLAN.md`
+line 60; `stage-3/verify-head.err`, `stage-3/verify-final-2.err`).
+
+### 6.1 The timeout — measured, not found; nothing is changed for it
+
+- **What the records hold** (four strikes): 2026-11-30, three in full runs, "never when the piece ran alone" — two
+  logs kept: lock 7, `separation/the-text-on-a-fresh-instance`, a case in the middle of the module after eleven
+  green cases on the same standing instance (10018 ms); lock 7, `separation/the-third-file-on-a-fresh-instance`,
+  step T2.5. 2026-12-07 13:12, lock 8, T1.8 (10016 ms). Every one is the driver's connect bound in the test's own
+  process (`pg/lib/client.js:165`), on an instance that had answered seconds before.
+- **What was tried** (2026-12-07 17:26–18:40, `piece-13/evidence/13b-timeout/`: `measure.sh`, `probe.mjs`,
+  `A1–A3.log`, `B1–B20.log`, `probe.log`): every lock three times alone, then lock 8 twenty times beside a second
+  load (the typecheck in a loop; load average 4–6), with an outside witness connecting to the bench's port every
+  500 ms and timing the server's first byte. **No strike in 23 runs.** While an instance stood, the witness was
+  answered 6,547 times: median 2 ms, the slowest 22 ms; its own timer never lagged more than 10 ms. 410 resets and
+  3 closes without an answer fall where an instance is being made or removed (the port is published before the
+  server answers) — none lasted: the next try 500 ms later was answered or refused.
+- **What that says, and no more:** on a machine doing nothing else, the port does not stall and a second CPU load
+  does not make it stall. Candidates (a) and (b) of FACTS §3 alone do not produce it (the same tests, the same
+  churn, 23 times). What ran beside the four strikes is not known — other sessions worked in the tree on both days
+  (candidate d), which this measurement could not reproduce on purpose.
+- **Decision [lead]:** no retry, no longer bound, no change to any connect. §12's row is answered "named with what
+  was tried" — and the witness is kept as a tool: **13d's bench command runs it beside every full run and keeps its
+  log with the run's**, so the next strike is a measurement at the second it happens (the port's side or the test's
+  side), at no cost. The row in PLAN §12 stays open under that wording until a strike is caught.
+
+### 6.2 The bench's own connections are closed to the driver's environment (duty 3)
+
+Today `make.ts:109`, `logins.ts:153` and `logins.ts:190` hand the driver a connection string and a bound, so
+`PGOPTIONS`, `PGAPPNAME`, `PGSSLMODE`, `PGSSLNEGOTIATION`, `PGCLIENT_ENCODING`, `PGREPLICATION` and `PGBINARY` of
+the caller's shell reach them; piece 3 measured `PGSSLMODE=require`, `PGSSLNEGOTIATION=direct` and
+`PGREPLICATION=database` each ending a connection. The chain's sessions were closed in piece 3
+(`SAID_HERE_NOT_BY_THE_ENVIRONMENT`, `leftUnsaidBy`).
+
+1. **One rule, in one place.** The bench package holds the one function that makes a driver configuration closed to
+   the environment — from an address, a bound and the name the server is to see — and exports it. It answers every
+   variable the driver would read for a session with a value said here, and refuses (a `RangeError` that does not
+   say the address: it carries a password) an address that itself leaves its user, host, port or database unsaid.
+   The bench's three connections and the chain's sessions are made through it; the chain no longer holds a copy of
+   the rule. The chain's sessions keep their name (`dxb-foundation-chain`); the bench's say `dxb-foundation-bench`.
+2. **Behaviour that must not move:** every line, exit code and refusal of the bench's and the chain's commands as
+   their locked tests hold them; the 10-second bound; the chain's refusal of an address that leaves a part unsaid
+   (its message as its tests pin it).
+3. **Left open, said** (as piece 3 left them, `piece-3/SPEC.md` 384–385): `NODE_PG_FORCE_NATIVE`; `PGPASSWORD` and
+   `~/.pgpass` for an address without a password — the bench's addresses always say one. The tests' own in-process
+   clients are not closed: `verify` gives a run `PATH` and `HOME` alone, and 13d's command gives the battery the same.
+4. **The proof — "a case with a planted variable":**
+   - on a real instance, by the real command, each of `PGSSLMODE=require`, `PGSSLNEGOTIATION=direct`,
+     `PGREPLICATION=database` planted alone, and then all of the driver's session variables planted together
+     (`PGOPTIONS` set to a value the server would refuse, `PGAPPNAME`, `PGCLIENT_ENCODING`, `PGBINARY` among them):
+     `up` (or `fresh`) still answers `INSTANCE_UP`, and `logins` still answers `LOGINS_SET logins=4` — every one of
+     the three connections is on the path of one of the two;
+   - pure, through the package's export: with every one of those variables planted in the case's own process, a
+     driver client built from the function's configuration holds none of the planted values (read from the
+     client's own connection parameters, each expected value written out) — and the variables are put back;
+   - the refusal of an address that leaves a part unsaid, a case per part; its message holds no part of the address.
+
+### 6.3 A failed run leaves no instance — the test modules' cleanup is checked (duty 7)
+
+Sixteen test files make an instance with `fresh` and end with
+`afterAll(… command("down", DESTROY_MS).catch(() => undefined))`: a removal that failed is not seen.
+
+1. **One helper** in `foundation/tests/bench/fixtures/` removes the instance and proves it gone: `down` must answer
+   `INSTANCE_DOWN` or `INSTANCE_ABSENT` with exit 0, and `status` after it must answer `INSTANCE_ABSENT`; anything
+   else — a refusal, a time-out, a foreign instance, a record left — is thrown, saying what the command said.
+   **A cleanup that failed is a failure of the module**, so the lock's judge sees it red.
+2. **Every module that makes an instance ends by that helper** in its `afterAll` — the sixteen of FACTS §4, counted
+   again by whoever changes them (`command("fresh"` in a test file), none left on the unchecked form. The modules
+   that hold the host lock and make and destroy in-process (`chain/on-the-bench`, `passes/on-the-bench`) are read:
+   changed only if their removal's result is not checked. The modules' own last step ("down → INSTANCE_DOWN") stays.
+3. **The proof:** (a) an instance standing and a step before the end thrown → after the helper, `status` says
+   `INSTANCE_ABSENT`; (b) the removal refused (the host lock held by another, as `bench/instance.test.ts` already
+   arranges) → the helper throws, naming `LOCK_REFUSED`; (c) no instance at all → the helper passes
+   (`INSTANCE_ABSENT`); (d) no test file under `foundation/tests/` holds the unchecked form — a case that reads the
+   files and names any that does.
+4. **Not taken from the audit's B5, with the reason [lead]:** *a module-owned bench and secret state* — the bench
+   is one fixed instance per machine (fixed ports, one state directory) by PLAN's design; owning it per module is
+   another bench. *One ownership lock from `fresh` to `down`* — the host lock is a command's; the rule "one runner
+   at a time" is the machine's, and 13d's command is the one runner. *The cluster's identity checked on the
+   superuser helper's own session* — it would guard against an instance replaced under a running module, which the
+   same rule excludes; the helper's check of the container's name and label stays. Each is named here so that the
+   stage's audit (piece 14) may weigh it again.
+
+### 6.4 The order of commits [lead]
+
+The frame is empty (nothing new needs a stub: the export of 6.2.1 is new code, and its cases are red by a failed
+import). **The tests** — one Opus 5.5 hand at max: the cases of 6.2.4 and 6.3.3, the helper, the sixteen modules;
+committed alone after they are seen red for the right reason (6.3's own cases may be green: the helper is test-side
+code and is its own proof). **The code** — another Opus 5.5 hand at max, `foundation/bench/src/` and
+`foundation/chain/src/` only; the lead reads every line and sees the tests untouched. **Every lock made again once**
+(those whose inputs did not change write the same bytes), one commit of lock files alone; then the typecheck and
+`verify --all --rev HEAD`: eleven green, `owed=1`.

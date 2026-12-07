@@ -1,0 +1,90 @@
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 614ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-wvBp9D/candidate/foundation/tests
+
+ ✓ liveness/on-a-fresh-instance.test.ts (30 tests) 37746ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > fresh makes an instance: INSTANCE_UP, listed  32830ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  455ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=7 functions=2 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the three of os.liveness and the clock's version row) → ROWS_KEPT rows=4 sequences=0  405ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=7 functions=2 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again  721ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > down → INSTANCE_DOWN  1561ms
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  18:37:57
+   Duration  38.04s (transform 121ms, setup 0ms, collect 170ms, tests 37.75s, environment 0ms, prepare 35ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-8 lock=516f64289786676d42b47af8980641e5e943f85c candidate=a2bc2e2cb0ec93b3512c760f40ffc10fee046984 cases=30

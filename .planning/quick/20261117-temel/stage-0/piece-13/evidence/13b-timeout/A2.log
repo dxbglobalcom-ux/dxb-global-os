@@ -1,0 +1,1371 @@
+OFFENCE lock-owed piece-13
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 595ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-13VY7O/candidate/foundation/tests
+
+ ✓ bench/instance.test.ts (17 tests) 37545ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  31818ms
+   ✓ the instance — made, looked at and destroyed, in order > guarded refuses a throwaway database made in the same cluster  314ms
+   ✓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long  2165ms
+   ✓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record  1710ms
+ ✓ bench/pure-decisions.test.ts (21 tests) 9ms
+ ✓ bench/guard-connection.test.ts (20 tests) 7ms
+ ✓ bench/removal-authority.test.ts (17 tests) 4ms
+ ✓ bench/host-lock.test.ts (12 tests) 2897ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, acquires after the first lets go  1571ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, is refused once that time has passed and the holder has not let go  1067ms
+ ✓ bench/instance-unfinished.test.ts (6 tests) 14744ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up killed with SIGKILL once a container stands: at once another up says LOCK_REFUSED, exit 2 — the start it left still holds the kernel's lock  887ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > down, waiting for the lock, removes what the killed make left: INSTANCE_DOWN, exit 0, and nothing stands  11475ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up sent SIGTERM once a container stands stops its start, removes what it made and exits 143 — nothing stands, with no command after it  1440ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > a labelled volume that no record explains: status INSTANCE_FOREIGN 5, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — and the volume is untouched  505ms
+ ✓ bench/status-of.test.ts (9 tests) 3ms
+ ✓ bench/state-directory.test.ts (6 tests) 288ms
+ ✓ bench/guard-decision.test.ts (8 tests) 2ms
+
+ Test Files  9 passed (9)
+      Tests  116 passed (116)
+   Start at  17:47:29
+   Duration  56.78s (transform 120ms, setup 0ms, collect 331ms, tests 55.50s, environment 1ms, prepare 290ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-1 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=116
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 589ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-mNgMJf/candidate/foundation/tests
+
+ ✓ lock/lock-anew.test.ts (19 tests) 27498ms
+   ✓ lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew ends with: piece=piece-a cases=12 protected=<n>  3044ms
+   ✓ lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > records the test with the blob id the index gives it, and the reason as the record  1435ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding no record → the same bytes both times, the reason once; REMADE 1 both times  2304ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > a lock made anew and not committed, then lock <piece> without --anew → HEAD's bytes again: the record carried is HEAD's (SPEC §5.3 item 1)  2499ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding one reason, another given twice → both times HEAD's reason, then the other; REMADE 2 both times  3714ms
+   ✓ lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > a locked test changed and staged, lock <piece> → the change taken, the record carried as HEAD holds it, in its order; no REMADE line  3538ms
+   ✓ lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > on an index that is HEAD's, lock <piece> and lock <piece> <dir> → HEAD's bytes, git status empty, no REMADE line  2275ms
+   ✓ a lock never made anew (SPEC §5.2, §5.3 item 4) > lock <piece> again without --anew → no REMADE line, and the same bytes, with no record  1173ms
+   ✓ lock <piece> <dir>… --anew <reason> (SPEC §5.3) > a second directory given beside --anew → DIRS added <it>, then REMADE 1 <reason>; the lock made on both, with the record  1346ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of one character → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1218ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1236ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 letters beyond ASCII — 400 bytes, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1290ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text with inner spaces, quotes and a colon, said as given → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1176ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a reason holding quotes → the line says them as given; the lock's text holds the reason as JSON spells it  1192ms
+ ✓ lock/verify-structure.test.ts (19 tests) 15778ms
+   ✓ verify — a staged change to what the lock protects > a locked test → protected-changed <path>, and the tests are not run  1963ms
+   ✓ verify — a staged change under foundation/locks/ > a lock file that is staged and not committed has no lock commit → LOCK_REFUSED, exit 2  1235ms
+   ✓ verify --rev — a lock changed in one commit with product code > another piece's lock committed together with a product file → lock-commit-impure <commit> <path>  1346ms
+   ✓ verify --rev — a lock changed in one commit with product code > the piece's own lock made again and committed together with the product change it was made for → the lock commit itself is impure  1414ms
+   ✓ verify --rev — a merge that brings a change of foundation/locks/ (SPEC §10 item 6) > a side branch that adds another piece's lock alone, merged → lock-commit-impure <the merge> (a merge of 2 commits)  1405ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a lock commit that removes a locked test — the test gone and the lock made again, in one commit → no lock-commit-impure, LOCK_GREEN  2505ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a later commit that adds another piece's lock alone → LOCK_GREEN by the first piece's own lock commit  2439ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > an unstaged edit of a locked test is not in the candidate → no offence from it, LOCK_GREEN  1305ms
+ ✓ lock/verify-anew.test.ts (16 tests) 29803ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > verify → lock-commit-impure <the commit> <the path>, LOCK_RED, exit 1 — nothing installed, and no lock-remade note  3295ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > lock <piece> after it → HEAD's bytes, git status empty — and the piece still red by the same offence  1401ms
+   ✓ the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > lock said REMADE 1 <reason> as the line before LOCK_WRITTEN  1248ms
+   ✓ the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > verify → NOTE lock-remade 1 <reason>, and LOCK_GREEN, exit 0 — judged from the commit that made it anew (SPEC §5.4 items 2 and 3)  1276ms
+   ✓ a second time (SPEC §5.5): --anew <another>, committed alone > lock said REMADE 2 <another>  1150ms
+   ✓ a second time (SPEC §5.5): --anew <another>, committed alone > verify → NOTE lock-remade 2 <another>, and LOCK_GREEN  1287ms
+   ✓ the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > product staged so that a locked case fails, after the heal → the note before the run's offences; LOCK_RED  1350ms
+   ✓ the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a lock never made anew → no lock-remade note: the fixture as built, LOCK_GREEN  1299ms
+   ✓ a lock made anew is a lock commit like any other: committed with a path no lock protects, it is impure in its turn (SPEC §5.4 item 3) > → lock-commit-impure <that commit> <its path>, the note before it; the trap's commit is no longer in the range  1414ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > both lock commits at or before the impure commit → both red by the same offence  2810ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > one made anew → it is green with its note; the other still red by the same offence, with no note  2857ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > the other made anew too → it is green with its own note; verify --all → LOCKS_GREEN pieces=2, a note for each  5047ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > both made anew and committed in one commit of the two lock files alone — such a commit is pure → both green, each with its note  5125ms
+ ✓ lock/verify-run.test.ts (14 tests) 21290ms
+   ✓ verify — the candidate as it was locked > the untouched candidate → LOCK_GREEN, exit 0, naming the lock commit and the tree id of the index  3072ms
+   ✓ verify — the candidate as it was locked > a staged .gitattributes that marks a locked test export-ignore and the product export-subst → still LOCK_GREEN  1513ms
+   ✓ verify — the candidate as it was locked > the same two attributes committed, verified with --rev — where an archive of the commit would expand the placeholder → still LOCK_GREEN  1398ms
+   ✓ verify — the search for the runner's names: a note, never an offence > a product line that spells the runner's name → NOTE runner-name <path>:<line>, and the verdict stays LOCK_GREEN  1370ms
+   ✓ verify — the search for the runner's names: a note, never an offence > the name spelled under foundation/tests/, in the root package file and in a later commit's lock file → no note  2489ms
+   ✓ verify — a work directory an earlier run left standing (SPEC §10 item 9) > is said once — NOTE stale-work-directory <path> — and still stands afterwards, with what was in it; the verdict stays LOCK_GREEN  1365ms
+   ✓ verify — product staged so that a locked case does not pass > the value case fails → case-not-passed for it; the file and the exit code say so too  1285ms
+   ✓ verify — product staged so that a locked case does not pass > the product says unavailable and the case skips itself → case-skipped, though the run ended with 0  1268ms
+   ✓ verify — product staged so that a locked case does not pass > the product says not ready and the case returns before its assertion → case-not-passed  1440ms
+   ✓ verify — product staged so that the cases are not the locked ones > a shorter list → case-missing for the row that is gone, though every case that ran passed  1301ms
+   ✓ verify — product staged so that the cases are not the locked ones > a longer list → case-unknown for the row the lock does not hold  1327ms
+   ✓ verify — product that ends the run its own way > product that calls process.exit(0) when imported → result-missing, red though the runner ended with 0  1003ms
+   ✓ verify — product that ends the run its own way > product that leaves an unhandled rejection → red with every case passed  1331ms
+   ✓ verify — product that ends the run its own way > product that writes an earlier run's green result to the result path and exits 0 → result-stale  1089ms
+ ✓ lock/pure-texts.test.ts (25 tests) 6ms
+ ✓ lock/judge-structure.test.ts (28 tests) 7ms
+ ✓ lock/lock-command.test.ts (27 tests) 13011ms
+   ✓ lock — the cases it holds > holds every case of the locked tests with its file, its suite path and its name, and no other  1799ms
+   ✓ lock — the same input gives the same bytes > run again, with its directory and then without one, it writes the lock it wrote before and stages nothing  2460ms
+   ✓ lock — what it refuses > a locked test that declares a retry  1235ms
+   ✓ lock — what it refuses > a locked test that declares a repeat  1164ms
+   ✓ lock — what it refuses > a locked test that declares .only — run alone it would leave the file's other cases out  1217ms
+   ✓ lock — what it refuses > a test file with no case  1353ms
+   ✓ lock — what it refuses > a locked test that does not parse — the module fails to collect  1268ms
+   ✓ lock — what it refuses > a locked test that throws while it is loaded — the module fails to collect  1183ms
+   ✓ lock — what it refuses > a relative import that leaves foundation/tests/ — the test reaches the product past its package  1166ms
+ ✓ lock/judge-run.test.ts (20 tests) 6ms
+ ✓ lock/verify-copy.test.ts (6 tests) 13000ms
+   ✓ verify — the install is the whole workspace (SPEC §10 item 1) > a locked test that needs the dependency of a package outside the foundation's scope → LOCK_GREEN  4911ms
+   ✓ verify — the install runs nothing of the candidate's (SPEC §10 item 1) > a staged postinstall of the product that would rewrite a locked test so it passes, and product that fails it → case-not-passed: the script did not run  1329ms
+   ✓ verify — the copy is still the candidate's tree after the run (SPEC §10 item 2) > product that answers 41 and writes over the locked test in the copy so it expects 41 → copy-changed <path>, red though every case passed  1324ms
+   ✓ verify — the copy is still the candidate's tree after the run (SPEC §10 item 2) > product that writes a new file into the subject directory of the copy → copy-added <path>, red though every case passed  1406ms
+   ✓ verify — the runner retries nothing, whatever the locked config says (SPEC §10 item 13) > a locked config that sets retry: 2, product whose answer is wrong once and right from then on → case-not-passed, never case-retried  2600ms
+   ✓ verify — the copy keeps what git records of a file beside its bytes (SPEC §10 item 13) > the executable file staged without its bit, the link staged as a regular file → case-not-passed for each of the two cases that assert them  1410ms
+ ✓ lock/lock-anew-refusals.test.ts (25 tests) 7794ms
+   ✓ lock --anew — refused (SPEC §5.3 item 5) > --anew with no value → refused: it names nothing  1925ms
+   ✓ lock --anew — refused (SPEC §5.3 item 5) > a lock made anew and not yet committed, then --anew given a text that is no reason → refused; the lock made anew stands as it was written  1365ms
+   ✓ lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > a first lock written and standing uncommitted in the working tree, its directory given → refused: no lock; the standing file as it stood  1346ms
+   ✓ lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a locked test that declares a retry, staged → refused: retry  1495ms
+ ✓ lock/lock-closure.test.ts (10 tests) 14482ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled .js while the index holds the .ts → protected  3008ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled without an extension → protected  1460ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled .mjs while the index holds the .mts → protected  1350ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, that names a directory holding an index.ts → protected  1245ms
+   ✓ lock — what a locked test reaches without an import statement > a file named by new URL("…", import.meta.url), under foundation/tests/ → protected  1310ms
+   ✓ lock — what a locked test reaches without an import statement > a new URL that leaves foundation/tests/ — the repository's root — is no import → no refusal, the lock is written  1287ms
+   ✓ lock — what a locked test reaches without an import statement > import.meta.glob in a locked test — what it reaches cannot be listed → LOCK_REFUSED, the standing lock as it stood  1188ms
+   ✓ lock — a relative specifier that resolves to no file of the index > an import spelled inside a string → NOTE unresolved-import <from> <specifier>, and the lock is still written  1255ms
+   ✓ lock — a relative specifier that resolves to no file of the index > the fixture as it was built reaches nothing that is not there → no such note  1181ms
+   ✓ lock — the root's install settings (SPEC §10 item 3) > a committed .npmrc at the root → protected  1166ms
+ ✓ lock/verify-anew-reading.test.ts (27 tests) 17561ms
+   ✓ verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an empty list — a lock never made anew has no record at all, one spelling per state → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood  2135ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of one character → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1383ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1282ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 letters beyond ASCII — 400 bytes, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1326ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason with inner spaces, quotes and a colon, said as given → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1373ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason given twice — kept as given, not made a set → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1289ms
+   ✓ a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > a record of one reason → that lock protects the new test: the commit is pure, this piece LOCK_GREEN  3785ms
+   ✓ a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > an empty record → that file is no lock and protects nothing: lock-commit-impure <that commit> <the new test>, nothing installed  3331ms
+ ✓ lock/verify-judge.test.ts (6 tests) 6528ms
+   ✓ verify — a staged change that makes the candidate's own tool say LOCK_GREEN for everything > staged, the working tree's tool as it was locked, started through the fixture's own entry → still LOCK_RED, protected-changed  2130ms
+   ✓ verify — which tool judges > the untouched tool → first line JUDGE extracted lock=<the lock commit>  1235ms
+   ✓ verify — which tool judges > an unstaged edit of the fixture's tool, run through the fixture's own entry → first line JUDGE extracted lock=<the lock commit>  1496ms
+   ✓ verify — which tool judges > an unstaged edit that breaks the reporter → the run is judged by the lock commit's reporter, not by the edited one: LOCK_GREEN  1319ms
+ ✓ lock/lock-baseline.test.ts (8 tests) 4500ms
+   ✓ lock — a lock file for the piece that is staged and is not HEAD's > narrowed by hand to another directory and no case → LOCK_REFUSED, exit 2, and nothing is written over it  2072ms
+   ✓ lock — the difference it prints against HEAD's lock: a case, a helper and a script changed, all staged > the lock is written  1210ms
+   ✓ lock — the difference it prints when the piece is given a second directory > DIRS added <dir>, and none removed  1203ms
+ ✓ lock/verify-all.test.ts (5 tests) 11288ms
+   ✓ verify --all — every piece the inventory says is locked > one piece, present and green → LOCKS_GREEN pieces=1, exit 0  3281ms
+   ✓ verify --all — every piece the inventory says is locked > two pieces present and green, and one the inventory says is not locked → LOCKS_GREEN, each verified in the inventory's order  3949ms
+   ✓ verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, LOCKS_RED, exit 1  1334ms
+   ✓ verify --all — every piece the inventory says is locked > a lock file whose piece the inventory does not name → lock-unlisted <piece>, red, exit 1  2623ms
+
+ Test Files  15 passed (15)
+      Tests  255 passed (255)
+   Start at  17:48:27
+   Duration  184.55s (transform 167ms, setup 0ms, collect 295ms, tests 182.55s, environment 1ms, prepare 568ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-2 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=255
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 559ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-tRmUSm/candidate/foundation/tests
+
+ ✓ chain/read-chain.test.ts (33 tests) 12ms
+ ✓ chain/compare.test.ts (13 tests) 4ms
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 34.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+ ✓ chain/on-the-bench.test.ts (72 tests) 69603ms
+   ✓ the harness — seen to work before a case rests on it > a throwaway database is made on the bench's cluster, the guard allows it through its own list, and it is gone afterwards  328ms
+   ✓ the harness — seen to work before a case rests on it > a session inside pg_sleep is seen as such by another session — and no longer once it woke  1116ms
+   ✓ the caller's shell chooses nothing of a session > with PGOPTIONS, PGAPPNAME and PGCLIENTENCODING set, a file meets the search path, application name and client encoding of a run with none set  512ms
+   ✓ the caller's shell chooses nothing of a session > with PGSSLMODE=require set for the run, the run ends as it does with none set: the file is applied  401ms
+   ✓ one runner at a time > while a run sits in a file that sleeps, a second run with no wait is refused at once: busy — and the first goes on to its end  3148ms
+   ✓ one runner at a time > a second run with a wait stands at the lock while the first sleeps, runs after it, and applies nothing  3223ms
+   ✓ one runner at a time > a file added while a run waits for the lock is applied by that run: its disk is the disk as it stands under the lock  3196ms
+   ✓ one runner at a time > a wait that runs out is the same refusal: busy, after the wait and not before  3166ms
+   ✓ the ledger moved under a run > another hand writes at the position a run's third file will want: ledger-moved, the third left nothing, the first two stay ledgered  3165ms
+   ✓ the target > a list that loses the identity while a file sleeps: the next file's connection is refused, and the first file stays ledgered  3194ms
+   ✓ the target > the caller's own target changed to a second listed database while a file sleeps: the run finishes on the first, and the second is untouched  3463ms
+ ✓ chain/answer.test.ts (13 tests) 4ms
+
+ Test Files  4 passed (4)
+      Tests  131 passed (131)
+   Start at  17:51:34
+   Duration  70.44s (transform 201ms, setup 0ms, collect 388ms, tests 69.62s, environment 0ms, prepare 126ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-3 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=131
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 587ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-lWdTSJ/candidate/foundation/tests
+
+ ✓ passes/read-passes.test.ts (92 tests) 30ms
+ ✓ passes/answer.test.ts (10 tests) 4ms
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 52.5 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+ ✓ passes/on-the-bench.test.ts (117 tests) 94382ms
+   ✓ the functions pass — built from nothing > a schema file that makes os and two function files: applied with functions: 2, and both answer what their files say  1071ms
+   ✓ the functions pass — built from nothing > a second run answers the same with nothing applied, changes no ledger row, and the functions still answer  382ms
+   ✓ the functions pass — a file that carries its own revoke and grants > is applied: the grant and the comment stand, PUBLIC is revoked, and the other file's function is as it was made  321ms
+   ✓ the functions pass — a trigger's function > the schema file applied by an earlier run: the file's body changed, and the next row meets it through the trigger that stood  345ms
+   ✓ a function file begins with its own function > a body changed by hand between two runs of the same file is the file's again: a run skips no file because it did not change  312ms
+   ✓ a function file begins with its own function > the forms a file may begin in — capitals, comments and blank lines first, a procedure, an aggregate — are applied, run after run  357ms
+   ✓ the functions pass — an orphan > a function file deleted: manifest, the orphan said with its arguments — rolled back whole  410ms
+   ✓ the functions pass — an orphan > the same removal brought by a schema file that drops the function: applied, and the function is gone  315ms
+   ✓ the functions pass — a file that is not its own function's > one that also grants on another file's function: pass-failed with the message spelled, rolled back whole  342ms
+   ✓ the functions pass — a file that is not its own function's > one that also makes a function with no schema: it lands in public: pass-failed with the row said with its schema — nothing left of it in public or in os  383ms
+   ✓ the reference pass — a failing pass is rolled back whole > two vocabularies, the second's file with a value of the wrong type: pass-failed at that file — the first table as it stood, the functions pass's work kept  302ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference on delete set default: pass-failed at the vocabulary's file before any write — the referencing rows and the vocabulary as they stood  351ms
+   ✓ the reference pass — vocabularies that reference each other > two circles joined by a path: the circle that holds the first table by name is said, with its own tables only — not the table on the path, not the other circle  359ms
+   ✓ the disk of the passes is read with the chain's > a function file changed while a run waits for the lock is applied as it stands under the lock  3261ms
+   ✓ the passes' sessions pass the guard > a list that loses the identity while the schema file sleeps: the functions pass's session is refused — the file stays ledgered, no function is made  3193ms
+   ✓ the passes' sessions pass the guard > a list that loses the identity while a function file sleeps: the reference pass's session is refused — the functions pass stays, no row is written  6254ms
+
+ Test Files  3 passed (3)
+      Tests  219 passed (219)
+   Start at  17:52:46
+   Duration  95.14s (transform 219ms, setup 0ms, collect 383ms, tests 94.42s, environment 0ms, prepare 104ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-4 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=219
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 626ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-gdaZIi/candidate/foundation/tests
+
+ ✓ roles/without-the-bench.test.ts (20 tests) 11ms
+ ✓ roles/on-a-fresh-instance.test.ts (35 tests) 55633ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  38724ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.10 what the platform leaves open to every login: a temporary table, a large object made and unlinked, hstore put into os and dropped again by the login — while it stands, the chain is red by its manifest; afterwards green  484ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the step's refusals — createdb on os_intake, pg_monitor to os_reader, the host lock held by another — each leaving every stored password and the file as they were, each put back  705ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the order of SPEC §6 step 2, pinned: a login with two faults says its first reason — os_intake given createdb and made a member of pg_monitor → os_intake createdb; two faulty logins say the first login, not the first reason — os_executor a member, os_reader given createdb → os_executor member  709ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 1: connection limit 0 on os_executor → logins → LOGINS_REFUSED os_executor cannot-log-in, exit 6; the file kept, the verifiers the step's new ones of it; put back, logins green and all four come in  432ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 items 4, 5: another session holds os_reader's row — the last login's — and four are minted → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (55P03)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was, the file ahead; rolled back, logins green with the file as it stood and all four come in  5518ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 4, the cancel path: with the installer's own statement_timeout = '2s' (role-level, put back) and os_reader's row held as above → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (57014)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was; rolled back, logins green and all four come in  2578ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.13 a taken name: the real root applied to a throwaway database of the same instance → file-failed at 0001-roles.sql, role "os_owner" already exists, nothing applied, the ledger's bootstrap row alone  410ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > down → INSTANCE_DOWN, and the secret file stands as it stood: down does not remove it  1787ms
+
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+   Start at  17:54:23
+   Duration  56.19s (transform 201ms, setup 0ms, collect 320ms, tests 55.64s, environment 0ms, prepare 64ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-5 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=55
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 585ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-jH811U/candidate/foundation/tests
+
+ ✓ snapshot/without-the-bench.test.ts (45 tests) 2871ms
+ ✓ upgrade/upgraded.test.ts (13 tests) 39949ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  32051ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte  1408ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT  503ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept  496ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read  665ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole  526ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library  1096ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text  474ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after  430ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN  1618ms
+ ✓ upgrade/chain-at-bent.test.ts (18 tests) 361ms
+ ✓ upgrade/chain-at.test.ts (24 tests) 235ms
+ ✓ snapshot/a-file-left-out.test.ts (6 tests) 36485ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  33103ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines  444ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body  398ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.3 one reference file left out: the pass answers reference=0 and writes nothing — the rows C.1 wrote stand, so the check reads them, equal  314ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road  378ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > down → INSTANCE_DOWN  1732ms
+ ✓ upgrade/clean.test.ts (5 tests) 37025ms
+   ✓ piece 6b — B on a fresh instance: clean > fresh makes an instance: INSTANCE_UP, listed  34144ms
+   ✓ piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=10 standing=10 functions=3 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL  479ms
+   ✓ piece 6b — B on a fresh instance: clean > C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before  455ms
+   ✓ piece 6b — B on a fresh instance: clean > down → INSTANCE_DOWN  1715ms
+ ✓ snapshot/on-a-fresh-instance.test.ts (68 tests) 60037ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  32671ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL  423ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256  481ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal  344ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal  843ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL  369ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in  336ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in  334ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in  332ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in  331ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in  398ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC  404ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in  333ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in  340ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out  336ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line  478ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in  333ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each  429ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in  322ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in  330ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in  334ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in  338ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in  341ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out  417ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out  334ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in  344ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go  428ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in  397ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in  358ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege  355ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal  514ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal  361ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line  346ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line  351ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)  347ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal  640ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal  742ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal  374ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal  337ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal  358ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in  362ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal  483ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal  475ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal  451ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal  505ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal  339ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal  772ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal  668ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte  309ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no pg_temp  491ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL  663ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal  350ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal  340ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal  342ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal  345ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal  461ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal  342ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal  508ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal  362ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal  351ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal  336ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal  348ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN  1508ms
+ ✓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests) 35215ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  31993ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — C1's still open; dropped and seen gone, the file's text is not refused  445ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused  381ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 chain up (the real chain) → CHAIN_GREEN, its third to seventh files applied and its two doors made; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the two doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid  436ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > down → INSTANCE_DOWN  1559ms
+ ✓ outside/on-a-fresh-instance.test.ts (27 tests) 111104ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  33163ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1 an inventory obeys its form; its read and left-out lines name every relation of kind r in pg_catalog; five read lines are the test's own counts; nothing is in before the chain; read twice, and by the library, the same bytes — kept aside  3114ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1b (piece 7b) the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; outside --before <fresh> prints the first line alone; no routine's ACL outside the new side moved  1411ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1c (piece 7b §5 T1.8) the wrong role fails and changes nothing: an open definer function planted by the installer, then the third file's text as os_owner, in one transaction rolled back → refused, naming that function and no other; outside still the first line alone, no routine's ACL moved  1275ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third to seventh files applied and its two doors made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=24; what the chain made is read, marked in  3774ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved  2343ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.3 the real chain's two doors dropped by the owner, which the fixture chain holds no file of; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text  3819ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line  3461ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing  3896ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal  5181ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal  5187ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal  5435ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal  5309ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal  5151ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal  7987ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one  2913ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal  5668ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal  4208ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal  5815ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > down → INSTANCE_DOWN  1690ms
+ ✓ upgrade/without-the-bench.test.ts (102 tests) 5507ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table in before and none in after: lost holds 150,000 lines, the first and the last as written; under ten seconds  378ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table, all kept; under ten seconds  520ms
+ ✓ outside/without-the-bench.test.ts (146 tests) 6407ms
+   ✓ A the usage lines > snapshot's and rows' usage lines are unchanged  369ms
+
+ Test Files  11 passed (11)
+      Tests  462 passed (462)
+   Start at  17:55:21
+   Duration  337.44s (transform 390ms, setup 0ms, collect 973ms, tests 335.19s, environment 1ms, prepare 369ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-6 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=462
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 547ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-UPckZy/candidate/foundation/tests
+
+ ✓ separation/the-attempts-on-a-fresh-instance.test.ts (32 tests) 39061ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > fresh makes an instance: INSTANCE_UP, listed  32716ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  454ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time  360ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 one privilege at a time, each login: SELECT, INSERT, UPDATE, DELETE or TRUNCATE alone on the table allows its own form and no other — the update names one column and reads none, the insert asks nothing of the identity's sequence; on the sequence SELECT alone allows the read, USAGE alone nextval, UPDATE alone nextval and setval; everything given again: allowed  759ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.2 the sweep, each login: every relation, sequence and function outside — public.sep_swept and a function beside it planted in public by the installer among them — each operation: no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it; by the test's own hand besides, each login is refused SELECT on the planted table and EXECUTE on the planted function, 42501, after the same forms succeeded on the fixture on that connection; the plant dropped  424ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the sweep can go red: public.sep_swept planted again, and SELECT on it granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.4 names it; taken back: both clean; the plant dropped  328ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal  511ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > down → INSTANCE_DOWN  1794ms
+ ✓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests) 35693ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > fresh makes an instance: INSTANCE_UP, listed  33354ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > down → INSTANCE_DOWN  1585ms
+ ✓ separation/the-text-on-a-fresh-instance.test.ts (45 tests) 62562ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > fresh makes an instance: INSTANCE_UP, listed  33304ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.1 read twice by the library, and once by the command's stdout: the same bytes, the committed text's  570ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on it to os_engine → that grant's line, to a chain role outside; dropped → equal  819ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant authenticated to os_reader → its member line, and the becomes line of a chain role that may now SET ROLE outward; revoked → equal  533ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated → a member line and a power line; revoked → equal  541ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant usage on schema os to anon (the owner) → that grant's line, on the new side to a role outside; revoked → equal  543ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner with no grant adds no line; one with select granted to authenticated adds that grant's line; both dropped → equal  793ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in os by the owner adds no line — the owner's default closes it to PUBLIC; granted to PUBLIC → that grant's line; dropped → equal  769ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema planted outside by the installer adds no line; grant usage on it to public → that grant's line, to PUBLIC outside; dropped → equal  806ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a new role → its role line, and the member line its maker is given with it; dropped → equal  565ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal  687ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a default privilege of os_owner in os for anon → its default-acl line; taken back → equal  529ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on one column of it to os_reader → its grant column line, to a chain role outside; dropped → equal  807ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant select on one column of os_chain.ledger to anon (the installer owns the ledger) → its grant column line, on the new side to a role outside; revoked → equal  532ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 the schema os_chain given to the superuser, by the superuser → its owner line and its owner's two default items change hands; given back → equal  644ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function put into os by the superuser → an owner function line, and its owner's default items: EXECUTE to PUBLIC and to itself; dropped → equal  649ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in public and given to os_owner, by the superuser → an owner line of a chain role outside, and its eight items; dropped → equal  651ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema made outside for os_engine, by the superuser → an owner schema line of a chain role outside, and its owner's two default items; dropped → equal  653ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 os_owner's global default privileges on sequences emptied (it revokes its own) → a default-acl-none line; granted back → equal  540ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to authenticated with set true (the installer holds ADMIN) → its member line, and a becomes line for authenticated and for each role that may become it; revoked → equal  599ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to os_engine with set true → its member line and becomes os_engine os_reader, from one chain role to another; revoked → equal  553ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated with inherit false, set true → its member line and no power line: SET alone gives no power to a role outside; revoked → equal  534ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to os_engine with inherit false, set true → its member line, no power line, and becomes os_engine pg_signal_backend; revoked → equal  528ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_write_all_data to authenticated, by the superuser → a member line, and a power writes-all line for authenticated and for the installer who inherits from it; revoked → equal  624ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to authenticated (the installer holds ADMIN) → a member line and a power signals line; revoked → equal  520ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a role made with BYPASSRLS by the superuser → its role line and a power passes-row-security line, by attribute; dropped → equal  627ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant connect on database postgres to os_reader → that grant's line, a chain role's item on a database; revoked → equal  523ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trusted language made by the superuser and granted to os_reader → that grant's line, a chain role's item on a language, and PUBLIC's item on it; dropped → equal  646ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 authenticated given REPLICATION by the superuser → its role line changed, and a power reads-changes line, by attribute; taken back → equal  734ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; two views made over it in public by the installer → a depends line for each column the first names and one for the table the second counts; dropped → equal  824ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; a view made in os by the owner over a column of it, with no grant → its depends line, the new side built on what stands outside; dropped → equal  807ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trigger function planted in public by the installer and granted to PUBLIC → its grant line alone; a table made in os by the owner adds no line; a trigger on it that executes public.sep_text_touch() → its depends line; dropped → equal  1094ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.8 a table planted in public by the installer and a table made in os by the owner add no line; a foreign key from the second to the first, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal  1142ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in public by the installer adds no line; an event trigger made on it by the installer → its event-trigger line; dropped → equal  812ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; added to supabase_realtime by the installer → its publishes line; dropped → equal  881ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a publication of all tables and one of the schema os, made by the installer → publishes … all-tables and publishes … schema os; dropped → equal  528ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.7 a definer function made in public by the installer after the chain is born closed — its ACL the installer's item alone — and adds no line; EXECUTE on it granted to PUBLIC → its grant function … to PUBLIC line and its definer line, SEPARATION_RED; dropped → equal  807ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 an invoker function planted in public by the installer and granted to PUBLIC → its grant line alone; alter function public.sep_text_ranked(text) security definer → SEPARATION_RED by exactly its definer line beside it; dropped → equal  796ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function made in os by the owner, with no grant → no line: no grant line names it; EXECUTE on it granted to anon and to authenticated → the two grant lines and its definer line, once; dropped → equal  789ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function and a definer procedure made in public by the installer, born closed → no line: no grant line names either; EXECUTE on the procedure granted to os_engine → its grant line and its definer procedure line, and none for the function; dropped → equal  782ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > down → INSTANCE_DOWN  1629ms
+ ✓ separation/without-the-bench.test.ts (91 tests) 2004ms
+
+ Test Files  4 passed (4)
+      Tests  175 passed (175)
+   Start at  18:01:00
+   Duration  140.24s (transform 278ms, setup 0ms, collect 485ms, tests 139.32s, environment 0ms, prepare 134ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-7 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=175
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 607ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-DpLi6G/candidate/foundation/tests
+
+ ✓ liveness/on-a-fresh-instance.test.ts (30 tests) 37672ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > fresh makes an instance: INSTANCE_UP, listed  32952ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  461ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=7 functions=2 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the three of os.liveness and the clock's version row) → ROWS_KEPT rows=4 sequences=0  403ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=7 functions=2 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again  696ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > down → INSTANCE_DOWN  1533ms
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  18:03:22
+   Duration  37.96s (transform 114ms, setup 0ms, collect 160ms, tests 37.67s, environment 0ms, prepare 37ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-8 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=30
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 545ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-zscgWN/candidate/foundation/tests
+
+ ✓ broadcast/delivery-watch-without-the-bench.test.ts (14 tests) 9260ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a subscriber acknowledged once, whose closing message arrives and to whom nothing forbidden comes, passes — and not before it was watched for 500 ms after the closing message; a message of another mark that arrives 100 ms after the closing one is not held against it  508ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CLOSED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  506ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CHANNEL_ERROR given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  507ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status TIMED_OUT given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  507ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status SUBSCRIBED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  506ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a subscriber that left and came back BEFORE its closing message — CLOSED, then SUBSCRIBED again — fails the helper though nothing changed inside the watch: it was not watching throughout  507ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a subscriber whose closing message never arrives fails the helper — it is not said to be alive  3001ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > the refused subscriber's half — it has no closing message of its own: given CHANNEL_ERROR and nothing after, with nothing arriving, it passes after 500 ms; a forbidden message 100 ms into the watch fails it  602ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a refused subscriber that is refused again 100 ms into the watch — CHANNEL_ERROR, as the library reports a refused join asked again — passes: it is the same refusal  501ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a refused subscriber that is refused again 100 ms into the watch — TIMED_OUT, as the library reports a refused join asked again — passes: it is the same refusal  501ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a refused subscriber that is refused again 100 ms into the watch — CLOSED, as the library reports a refused join asked again — passes: it is the same refusal  501ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a refused subscriber that gains SUBSCRIBED 100 ms into the watch fails — "never acknowledged, was given more than the same refusal"; and so does one given a CHANNEL_ERROR for another reason  1001ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts (22 tests) 61485ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > fresh makes an instance: INSTANCE_UP, listed  33239ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  439ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > the bench says the instance's API address and keys; one test user is made in the instance's own auth; the trial door is made by the installer as os_owner, and stands  500ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with a payload equal to what was sent and one key more, `id`, the id of the row the send wrote — no other key more, none less; the send answered without error and wrote one row, and the arrival is asked apart from both  723ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready — whole, with its row's id, and exactly once: each client then receives a closing message, is watched, and holds each of the five marks one time  1480ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s, each whole and with its row's id; the anonymous client is then watched, was given nothing meanwhile but the same refusal again, holds neither message nor any mark of the control's readiness — and received nothing at all  10251ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel, and a signed-in and an anonymous client that joined the public channel named private:os:<x>, receive nothing the door sends: the four are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it, whole and with its row's id; each of the four public subscribers then receives a public message of its own, is watched, and holds nothing the door sent — the message, and every mark of the control's readiness; the other way, each of the two says a broadcast of its own on the public channel, answered "ok" and received by the other, and the private control — which then receives a message of its own through the door and is watched — holds neither  3049ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own and is watched; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either, asked the same way  1397ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a second signed-in client's own send on the private os: topic reaches nobody and writes no row: two signed-in clients are ready on the topic; the second says a broadcast on its channel and is answered "ok"; a message through the door then arrives at both — the second stood subscribed, and was given no other status — and the topic holds that one row more and no other; the first then receives a message of its own through the door, is watched, and holds nothing of what the second said — and the second, the sender, is asked the same way and holds nothing of it either  1480ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ the same send by a signed-in client whose channel was joined with the broadcast option self: true still brings the sender nothing, and nobody else anything: it and a second signed-in client are ready on the private os: topic; it says a broadcast on its channel and is answered "ok"; the sender, and then the other client, each receive a message of their own through the door, are watched, and hold nothing of what was said; the topic holds those two rows more and no other  1481ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ the control of the sender's silence — an echo is seen where there is one: on the public channel named os:<x> a signed-in client joined with self: true says a broadcast, is answered "ok", and receives its own message, whole and with no key added; an anonymous client on that channel receives it too  390ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ public sends on a channel named os:<x> and on one named private:os:<x>, by an anonymous and by a signed-in client, do not reach the private subscriber of os:<x>: on each of the two names both clients are ready on the public channel, each says a broadcast answered "ok" and the other receives it; the ready private subscriber then receives a message of its own through the door, and holds none of the four  1042ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a private message said over HTTP on an os: topic with the test user's access token as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other  957ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a private message said over HTTP on an os: topic with the anon key as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other  889ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a NAMED fact, not a wall — SPEC §8: the platform's service key speaks on every topic. A private message said over HTTP on an os: topic with the service key as the bearer IS delivered: the request is answered 202, the ready private subscriber receives it whole and with no key added, and no row is written for it  387ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ OPEN on this bench — SPEC §8 names it for the identity piece and for stage 5, which measures the live system's: sign-up is open, so "an anonymous client is refused" stands on the auth service's setting and not on the policy — a client that holds only the anon key signs itself up with an address of its own making, is answered a session, joins the private os: topic, is ready, and receives a door's message whole and with its row's id  399ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ two signed-in clients, each ready on a private os: topic of its own, receive only their own topic's messages: a message through the door on the first topic arrives at the first, whole and with its row's id, and one on the second at the second; each then receives a closing message of its own on its own topic, is watched, and holds nothing of the other topic — its message, nor any mark of its readiness  1469ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > down → INSTANCE_DOWN  1611ms
+ ✓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests) 35699ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > fresh makes an instance: INSTANCE_UP, listed  32528ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  455ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > down → INSTANCE_DOWN  1659ms
+
+ Test Files  3 passed (3)
+      Tests  77 passed (77)
+   Start at  18:04:01
+   Duration  107.08s (transform 167ms, setup 0ms, collect 317ms, tests 106.44s, environment 0ms, prepare 97ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-9 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=77
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 564ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-nso8JK/candidate/foundation/tests
+
+ ✓ clock/on-a-platform-closed-to-public.test.ts (9 tests) 41492ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > fresh makes an instance: INSTANCE_UP, listed  32725ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 g. the superuser gives pg_advisory_xact_lock(bigint) to os_engine: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine's clock starts, and within two minutes its worker receives the mark's job and that job is completed; the library raised no error event  6213ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > down → INSTANCE_DOWN  1525ms
+ ✓ clock/on-a-fresh-instance.test.ts (19 tests) 40734ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > fresh makes an instance: INSTANCE_UP, listed  32180ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  456ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs and is seen by what it writes — the queue's monitor_on and maintain_on, null before the clock started, set after it (asked as the owner); every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before  6207ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > down → INSTANCE_DOWN  1502ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  18:05:50
+   Duration  82.66s (transform 123ms, setup 0ms, collect 223ms, tests 82.23s, environment 0ms, prepare 63ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-10 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=28
+JUDGE extracted lock=516f64289786676d42b47af8980641e5e943f85c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 578ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-7aUOkY/candidate/foundation/tests
+
+ ✓ additions/git-failures.test.ts (13 tests) 696ms
+ ✓ additions/index-not-read.test.ts (12 tests) 531ms
+ ✓ additions/report-kinds-and-places.test.ts (7 tests) 273ms
+ ✓ additions/report-range.test.ts (17 tests) 398ms
+ ✓ additions/command-reads-only-commits.test.ts (7 tests) 622ms
+ ✓ additions/report-text.test.ts (6 tests) 180ms
+ ✓ additions/place-of-a-path.test.ts (74 tests) 5ms
+ ✓ additions/command-order-and-no-git.test.ts (11 tests) 593ms
+ ✓ additions/command-exits.test.ts (18 tests) 1223ms
+ ✓ additions/caller-environment.test.ts (17 tests) 1164ms
+ ✓ additions/commit-graph-not-obeyed.test.ts (3 tests) 165ms
+ ✓ additions/history-not-whole.test.ts (7 tests) 429ms
+ ✓ additions/report-octopus-and-gitlink.test.ts (2 tests) 125ms
+ ✓ additions/the-throwaway-repository.test.ts (4 tests) 88ms
+ ✓ additions/office-words.test.ts (37 tests) 5ms
+ ✓ additions/reader-gone.test.ts (3 tests) 201ms
+ ✓ additions/negated-side.test.ts (4 tests) 165ms
+
+ Test Files  17 passed (17)
+      Tests  242 passed (242)
+   Start at  18:07:14
+   Duration  8.85s (transform 98ms, setup 0ms, collect 239ms, tests 6.86s, environment 1ms, prepare 544ms)
+
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:13
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:17
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:53
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:57
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:218
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:222
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:253
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:257
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:287
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:291
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:320
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:324
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:362
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:366
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:397
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:401
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:429
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:433
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:463
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:467
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:496
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-lock-all.log:500
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:140
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:168
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:196
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:224
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:252
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:380
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:663
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1694
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1742
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1790
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red-at-the-tests-commit.log:1838
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-red.sh:7
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:14
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:18
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:58
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:62
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:195
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:199
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:246
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:250
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:290
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:294
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:326
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:330
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:470
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:474
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:550
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:554
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:581
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:585
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:642
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:646
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:676
+NOTE runner-name .planning/quick/20261117-temel/stage-0/piece-13/evidence/13a-verify-all.log:680
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:367
+NOTE runner-name HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md:372
+LOCK_GREEN piece=piece-11 lock=516f64289786676d42b47af8980641e5e943f85c candidate=4caeda7130cf15b4ce08f222c2b338e929bbcbb5 cases=242
+LOCKS_RED pieces=11 red=0 owed=1
