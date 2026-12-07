@@ -300,3 +300,98 @@ code and is its own proof). **The code** — another Opus 5.5 hand at max, `foun
 `foundation/chain/src/` only; the lead reads every line and sees the tests untouched. **Every lock made again once**
 (those whose inputs did not change write the same bytes), one commit of lock files alone; then the typecheck and
 `verify --all --rev HEAD`: eleven green, `owed=1`.
+
+## 7. Part 13c — the contract: the auditor's read login
+
+Written by the lead (session 6c5512de, Fable 5.2, 2026-12-07) from BUILD.md §6 "13" ("a read connection for the
+stage's audit: a bench-only role that reads `os` whole and writes nothing, proved so"), PLAN.md §6, this file's §3
+decisions 1 and 2, and FACTS §7. The role decides who may read and write: it is read with piece 12's care.
+
+### 7.1 What it is
+
+A login of the **bench's**, never of the chain's: no file under the chain's `db/` names it, the chain's commands
+never make it, and it stands in none of the four expected texts. It is made on a standing instance by a call of
+the bench's own, after the chain is up; 13d's command makes it after the texts are checked and shows, by its last
+look, that this login is the only thing the texts then find outside the chain's.
+
+- **Its name [choice]:** `dxb_bench_auditor` — not `os_…`: the chain's names are the chain's.
+- **The call:** `node foundation/bench/src/cli.ts auditor` (`pnpm foundation:instance auditor`), under the host
+  lock like `logins`. Answers `AUDITOR_SET role=dxb_bench_auditor sysid=<the instance's>`, exit 0. Refused as
+  `logins` is refused, with its own word: `AUDITOR_REFUSED <reason>`, exit 6 — no instance standing
+  (`no-instance`); the three schemas not all there (`no-chain`: there is nothing to read whole before the chain is
+  up). `LOCK_REFUSED` and the target's refusals as every call.
+- **Run again** it leaves one role, the same grants and a login that still comes in: it is the way the login is
+  brought up to a chain that has grown.
+
+### 7.2 What it may do — by grants named one by one **[lead]**
+
+Not by membership in the platform's `pg_read_all_data`: that reads the whole database (the platform's own
+schemas with it), and the auditor of the foundation is owed the foundation. Its reach is exactly:
+
+1. `LOGIN`; not a superuser; none of `CREATEDB`, `CREATEROLE`, `REPLICATION`; a member of no role, and no role a
+   member of it.
+2. `USAGE` on the schemas `os`, `os_clock`, `os_chain`, and `SELECT` on every relation that stands in them when the
+   call runs — tables, partitioned tables and their partitions, views, sequences if any.
+3. **Every row, whatever a row policy says.** Three policies stand in the chain. Whether a login without
+   `BYPASSRLS` reads every row of those tables is **measured first** by the tests' hand, on a real instance with a
+   row planted that the policies hide from a plain login: the cases pin that the auditor reads it. The code may
+   reach that by the attribute `BYPASSRLS` and by nothing wider; if the bench's installer cannot give the
+   attribute, that is reported to the lead before any other way is built.
+4. Nothing else: no `EXECUTE` on any function of the three schemas, no privilege on anything outside them beyond
+   what `PUBLIC` holds on the platform, no default privilege, no ownership.
+
+A relation the chain adds later is not read until the call is run again — said, and shown by a case.
+
+### 7.3 Where its password lives
+
+In a file of its own beside the logins' file in the bench's state directory (mode 700), by the same rules as
+`the-logins-file.ts`: minted here (43 characters), written whole beside and renamed, `O_EXCL|O_NOFOLLOW`, mode 600,
+fsynced; `{ sysid, role, password }`; read only when regular, this user's and mode 600; kept while it names the
+same cluster, replaced when it names another; the server is sent a SCRAM verifier, never the password in a
+statement. The package exports the one function that answers the auditor's address (as `loginConnectionString`
+does for the four); the call's connections are made through `closedToTheEnvironment`. **No command prints the
+password or an address that holds it, in a line, an error or a log** — a case plants a search for the file's
+password in everything the call wrote.
+
+### 7.4 The proof — "reads `os` whole and writes nothing, proved so"
+
+On a fresh instance, the real chain up, by the real command, the auditor logged in over TCP with its own address
+(through the one rule). Expected lists are written out in the tests from the chain's committed expected text
+(`foundation/tests/snapshot/expected/real.snapshot.txt`: `os` — table `liveness`, view `realtime_messages`;
+`os_clock` — 8 tables and 2 partitioned; `os_chain` — `ledger`; 7 functions; 1 enum), and one case holds that the
+written-out list equals what the server's catalogue says stands in the three schemas, so a relation added to the
+chain turns this proof red until it is named here.
+
+1. **The call:** `AUDITOR_SET …`, exit 0; again → the same, the file's bytes unchanged, one role; each refusal of 7.1.
+2. **Who it is:** the role's attributes and memberships of 7.2 items 1 and 4, each written out, read from the
+   catalogue by the installer.
+3. **It reads everything:** every relation of the list — its row count equals the count a superuser session sees,
+   after a row is planted in each table that takes one (the row a policy hides among them); every function's
+   definition, the enum's labels, every policy's text, every grant on the three schemas' objects.
+4. **It writes nothing — one case per kind of write, each refused by the server with its SQLSTATE written out:**
+   on every relation of the list `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE` (the view `os.realtime_messages` among
+   them — a write through it would reach the platform's table); in each of the three schemas `CREATE` of a table,
+   a view, a function, a type; `ALTER` and `DROP` of each relation and function; `GRANT` and `REVOKE` on each;
+   `EXECUTE` of each of the 7 functions; `COMMENT`, `CREATE POLICY`, `ALTER DEFAULT PRIVILEGES` for the owner;
+   `SET ROLE` to each of the chain's five roles; `CREATE ROLE`, `CREATE SCHEMA`, `CREATE DATABASE`.
+5. **Outside the three schemas it holds what `PUBLIC` holds and no more:** the sweep piece 7 uses for the chain's
+   logins (`separation`'s C.2 — every relation, sequence and function outside) run for the auditor with the same
+   expectations; what `PUBLIC` lets any login do on this platform that is a write of a kind (a temporary table, its
+   own password, a setting of its own) is **measured, written out as a list in the test, and named in the Done
+   note** — the contract does not pretend it away; nothing on that list touches the three schemas.
+6. **A chain that grew:** a table made in `os` by the owner after the call is not read (42501); after the call
+   again it is.
+7. **The secret:** the file's mode, owner and shape; nothing the call printed holds the password; a file that
+   names another cluster is replaced on the next call and the old password no longer comes in.
+8. The chain's own proof does not move: after the auditor is made, the chain's logins behave as piece 5's tests
+   hold them — one case that the four still come in and `os_reader` still holds nothing in `os`.
+
+### 7.5 The order, and what is not touched **[lead]**
+
+The tests live in a **new** directory, `foundation/tests/auditor/`, with fixtures of their own that may import the
+standing fixtures and change none of them: no standing lock's input moves, so no lock is made again in this part —
+the directory is locked in 13e as piece 13's own. **The frame** is the tests' need alone: nothing (the call is
+refused today as a usage error, the export is read by name as in 13b). **The tests** by one Opus 5.5 hand at max,
+committed alone, red for the right reason. **The code** by another, in `foundation/bench/src/` only; the lead reads
+every line. Then the typecheck and `verify --all --rev HEAD` (eleven green, `owed=1`), and the new directory's
+files run one by one.
