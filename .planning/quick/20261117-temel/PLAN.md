@@ -1260,6 +1260,6 @@ company database still stood is read as a duty of the company's first install.
 | 6c | no inventory of the instance before its digests are keyed | stage 5 | the keyed inventory |
 | 6c, 8 | the bench command refuses a fresh inventory that holds a line marked `in`; its verdict on a database is the snapshot's, never the chain's alone | piece 13 | two cases |
 | 8; the cut, stage 3 | `pg_maintain` on the liveness table; the four older findings the cut's status names | piece 14 | the stage's audit |
-| 5 | temporary objects, large objects and the privileged extensions open to every login | stage 5 (closed in the platform's configuration, or pinned by a case) | on the twin |
+| 5, 13c | temporary objects, large objects and the privileged extensions open to every login — measured in 13c: a login with no grant sets its own default privileges in the chain's schemas, creates an extension into them, moves `pgcrypto` into `os` and drops it | stage 5 (closed in the platform's configuration, or pinned by a case) | on the twin; the chain's four logins and the auditor each refused |
 | 7 | nothing of any runtime logs in as the installer; `alter role all … set` stops the server | stage 5 | the logins' own cases; the fault tried on the twin only |
 

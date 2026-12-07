@@ -762,6 +762,40 @@ two Opus 5.5 hands at max (485k the tests, 263k the code). **For 13c:** the read
 decisions 1 and 2), made through the same one rule; its tests need `logins`' file to know a fifth name or a file
 of its own — the contract decides.*
 
+*Done, part 13c of five (2026-12-07; the contract: `piece-13/SPEC.md` §7, read with §7.6) — the auditor's read
+login. `pnpm foundation:instance auditor`, a call of the bench's own under the host lock, makes or repairs
+`dxb_bench_auditor` on a standing instance once the chain is up (`AUDITOR_SET role=… sysid=…`; `AUDITOR_REFUSED
+no-instance | no-chain | cannot-log-in`, exit 6): LOGIN and BYPASSRLS, none of the other attributes, a member of
+no role; USAGE on `os`, `os_clock`, `os_chain` and SELECT on what stands in them, each grant by its object's owner,
+none with the grant option; no EXECUTE, no default privilege, no ownership. Its password is minted into
+`auditor.json` beside the logins' file by that file's rules (shared, not written twice); the server is sent a
+verifier; `auditorConnectionString()` answers its address. No file of the chain names it. Commits: `d9c8c900` the
+contract · `d6e637b9` the tests (329 cases in a new directory, `foundation/tests/auditor/`, no standing lock
+touched; seen green against a scratch stand-in and red under seven deliberate breaks) with §7.6 · `61217732` the
+code (`auditor.ts` new, 188 lines; six files touched). At `61217732`: the typecheck 0; the auditor's two files
+26/26 and 303/303; eleven locks green, piece 13 owed; no timeout, the port's witness beside the run answered 1,972
+times, the slowest 10 ms (`piece-13/evidence/13c-verify-all.log`, `13c-green-with-the-code.log`, `13c-probe.log`).
+**What the proof says, exactly:** every relation of the three schemas is read with rows planted (a row a policy
+hides from a plain login among them, on a table the owner adds); 256 writes are each refused with their SQLSTATE,
+each seen allowed to the object's owner first; **and the auditor can do what a login with no grant at all can do
+on this platform, and nothing beyond it** — that list is written out in the tests and it is not empty: temporary
+objects, its own password and settings, its own default privileges in the chain's schemas, an extension created
+into them, `pgcrypto` moved into `os` or dropped. That reach is the platform's, open to every login, the chain's
+four among them; PLAN §12's row (left by piece 5, landing in stage 5) carries it with this measurement. "Writes
+nothing" is said of the auditor only together with that sentence. Also measured: nobody reads through
+`os.realtime_messages`, the superuser included; a role the installer makes always gives the installer one ADMIN
+membership row it cannot revoke. **The timeout struck five more times this evening** — three in the tests' hand's
+runs, two in the code's hand's (`chain/on-the-bench`, 22:16 and 22:18, while another session's commit hook ran) —
+and never in a run the witness stood beside. **Open, for piece 13's one audit:** the call answers `AUDITOR_SET`
+without reading back that every relation is granted — a relation in `os` or `os_clock` not owned by `os_owner`
+would be skipped with a warning; a second call repairs what it gave and removes nothing a third hand widened;
+`cannot-log-in` is the code hand's reading of "refused as `logins` is refused". **For 13d:** granting on `os_chain`
+turns the installer's own `default` grant lines into `stored` ones in the snapshot's text — the texts are checked
+before the call and the last look's expected difference is written out whole (§7.6 item 8); the last look also
+reads that the auditor holds SELECT on every relation of the three schemas; the witness runs beside every full
+run (§6.1); `auditor.json` and `logins.json` outlive the instance they name and are replaced by the next call —
+whether `down` removes them is 13d's to weigh. Costs: two Opus 5.5 hands at max (697k the tests, 405k the code).*
+
 **14 — the stage's verdict.** All of: `BENCH_GREEN` at the final revision; pieces 9, 10 and 12 passed, or each open
 finding named as an open condition; one blind audit pass by two auditors over the stage's commits — its GPT auditor's
 pass is the one pieces 1 and 2 are owed, and it answers what piece 8 left open (whether the functions pass strips a

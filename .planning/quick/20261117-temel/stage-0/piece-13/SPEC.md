@@ -423,9 +423,9 @@ disagrees with them, this section holds.
    extension gate lets every login do this, not the auditor's grants: the hand-made auditor answered every
    statement exactly as a login with no grant at all. The auditor's proof is therefore: **it can do what a bare
    login can do and nothing beyond it** — the list written out in the tests. **The reach itself is a finding
-   against the foundation's separation, older than this part and not closed by it** — it goes to PLAN §12 as its
-   own row (closed at the platform's gate or by the chain, proved by the chain's logins being refused) and to the
-   stage's audit; "writes nothing" is said of the auditor only together with this sentence until that row is closed.
+   against the foundation's separation, older than this part and not closed by it** — PLAN §12 already holds its
+   row (left by piece 5, landing in stage 5: closed in the platform's configuration, or pinned by a case); 13c's
+   measurement is added to that row, and the stage's audit weighs it; "writes nothing" is said of the auditor only together with this sentence until that row is closed.
 6. **7.3, added:** the call's log lines hold neither the password nor its verifier (piece 5's rule for the four);
    the tests look for the password, the code keeps both out.
 7. **A second call repairs:** it puts the role's attributes, its grants and its password's verifier back to this
