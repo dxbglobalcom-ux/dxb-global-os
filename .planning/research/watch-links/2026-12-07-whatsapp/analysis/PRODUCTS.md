@@ -8,7 +8,186 @@ says what outside source checked it. Working files: `J/research-products/` (J =
 `h4-audio-games-opencore.md` (four research hands' fact files with every URL and quote), `amz/` (Amazon pages read
 today through the research door's reading chain).
 
-<<BRIEF>>
+# PART 1 — BRIEF FOR THE LEAD
+
+## The answer in one paragraph
+
+The CEO asked whether the holding can make everything in its own studios and sell it on Amazon and similar shelves,
+and what other products could earn the same way. The answer is yes — as **one product factory**: a demand radar
+that reads the shelves for free, code and image production lines, a print compiler with preflight, a listing desk, a
+paced publish queue, a traffic desk, a sales ledger and a grow-or-stop loop (§P1). Its first shelf is **Amazon KDP
+with books made by our own code** — activity, puzzle, education, calendar and geometric-colouring books — because
+that shelf has buyers built in, code makes better and provable interiors than the reel's screenshot copies, and
+code-made content honestly answers Amazon's AI question with "no". Colouring by the image route comes second, sold
+the way the category is really won (a brand, a series and a short film per book). The same assets then go to Etsy,
+to stock sites and to Teachers Pay Teachers at almost no extra cost. **The hard new fact that shapes everything:
+since 2026-09-21 a KDP account may publish only two new titles per format a week, and a publisher may hold only one
+account** — so the factory's intelligence goes into choosing the right two titles a week, not into volume.
+
+## A17 — Isaac Scruggs, colouring books on Amazon KDP (the centre of this theme)
+
+**What it really is.** A 92-second reel (2026-12-04) that is an advertisement for Everygen, a paid image tool
+connected to Claude (`#everygenpartner`, bio `@everygen.ai`). It shows a best-selling colouring book, has Claude
+make "coloring book pages just like this one" from a screenshot, exports them from Canva, uploads to KDP and says
+"market it on Pinterest" (transcript in `J/transcripts/A17-DgihxxexCTK.txt`; the listing frame at full size in
+`frames/A17-DgihxxexCTK-all/crop33.jpg`).
+
+**What the CEO saw in it.** A way to produce products in our own studios and sell them on Amazon without stock —
+and he asked for the realistic commercial strategy and for every other product the holding's systems could sell
+the same way.
+
+**What we found that the first reading had backwards.** The example book ("Cozy Friends" by Coco Wyo) has 12,813
+ratings and ranks #196 among all books on Amazon — roughly 200 copies a day. The reel's "12,000 copies" is the
+rating count and *understates* its sales; the first pass called it an exaggeration. What really misleads is the
+example: Coco Wyo is a Vietnamese team publishing on KDP as a brand, with about 1.2 million social followers, heavy
+advertising, a trend-following house style and a Penguin Random House deal (Book Riot, 2024-12-19). The winner is a
+media brand, not one AI book. The reel's method — screenshot a living publisher's book and generate "pages just
+like this one" — is copying that publisher's work, the one thing the holding does not do, and the classic way KDP
+accounts are lost. Its Canva-to-KDP step skips the print specifications (bleed, gutter, the full cover with a spine
+sized to the page count) where beginners' files are rejected. Its "60% royalty" leaves out the printing cost and
+the threshold: a 104-page 8.5 × 11 book earns $3.15 at $9.99 but only $1.66 at $8.99.
+
+**The system as the holding would build it at its best** (§P1 and §P2): ten stations, mostly one job type with a
+skill per station. The radar reads Amazon's search and product pages for free (proved today: the reading chain
+returned a search page and a product page with its rank) and scores every niche by demand, weakness of the top
+books, price band, season, our fit, the halal gate and the IP gate. The series designer writes a series bible. Code
+generators make puzzles proved by a solver, mazes, tracing in Latin and Arabic script, math drills, Hijri–Gregorian
+calendars and Islamic geometric patterns; the image line (FLUX and Qwen-Image-Edit on our card) makes clean,
+closed, grey-free line art. A print compiler builds the exact KDP interior and cover; a preflight catches every
+rejection before upload; a provenance record notes how every page was made. The listing desk writes native
+metadata for each marketplace and never prices a cent under a royalty threshold. The publish queue uploads by a
+paced browser agent (KDP has no publishing API) within the weekly limit. The traffic desk runs small Amazon Ads
+campaigns and, for every book, a "colour-with-me" short film rendered by our own code from the book's vectors,
+measured in sales through Amazon Attribution (free for KDP authors). The ledger books realised net per title; the
+loop retires what does not sell and gives the next slots to the siblings of what does.
+
+**What a master does better than the creator:** a brand and a series instead of one book; niches chosen from
+ranks, not from the most crowded search; prices at the threshold; covers that win the thumbnail; small automatic
+ads to learn the terms; buyers' trust earned by consistent quality (2026 buyers write "I've been sticking with
+known brands" about AI colouring books). Where we can go beyond the masters: interiors made by code with proofs,
+selling films made by code from the same vectors, language-free interiors listed in every KDP marketplace, and a
+ledger that decides the next slot.
+
+**Every other product the same assets and systems can earn from** (ranked in §P3): the same assets on Etsy as
+printables; code-made vectors, patterns, Blender renders and motion loops on Getty/iStock (which accept non-AI
+software output) and Adobe Stock; code-made worksheet packs on Teachers Pay Teachers; templates on Framer (the
+creator keeps 100%, no review) from the Web Studio's real work, including a "company operating map" (A19);
+personalised print books printed and shipped by Lulu's free Print API from our own store; a clean Kindle+ fiction
+trial (the KDP Select fund paid $71.1 million for October 2026); our niche radar sold as a paid Apify Actor; the
+factory's compiler as an open-core product (A21). Print-on-demand apparel comes last (Merch royalties were halved
+in 2026 for creators without their own traffic); audiobooks only as a by-product (Audible's ACX refuses outside AI
+narration; AI audio was 0.03% of US audiobook revenue in 2025); music is excluded by his ruling.
+
+**The first trials and their measures** (§P4). *Trial 1:* four code-made paperbacks in two weeks (the weekly
+limit) — a Ramadan activity book and an Islamic geometric colouring book for Ramadan 1448 (expected 2027-02-08), a
+German large-print word-search book and an Arabic-alphabet tracing workbook — measured by first-time KDP approval,
+days in review, agent hours and GPU minutes per title, his eye on the first two, units, royalty, rank, ad cost per
+sale and realised net over 60 days; it passes if one title sells a copy a day and royalties cover ad spend. *Trial
+2:* twenty Etsy printables made from Trial 1's assets with no new art, listed through Etsy's API — net per listing
+after fees. *Trial 3:* the colouring brand loop — two image-route books plus the geometric book, a code-made film
+for each, posted on the holding's channels and Pinterest — passes if attributed sales cost less than ads.
+
+**Facts and risks, one line each.** Two new titles per format a week per account (since 2026-09-21). One KDP
+account per publisher. Activity and colouring books may take 3–4 weeks in KDP review. US withholding on Amazon.com
+royalties: Türkiye 10%, UK and Germany 0%, UAE 30% (no treaty); KDP direct deposit does not list Türkiye or UAE
+banks — where the publishing company sits is worth up to 30% of every US royalty. Lemon Squeezy shuts on
+2027-03-31 and Kit's commerce does not serve Türkiye or the UAE, so the H3 store notes need correcting; Gumroad and
+Polar pay out to both. Etsy requires "direct, individual human prompting, curation, and creative input" for every
+item and bans script-made listings without individual oversight. Risk: the image route's colouring is trend-led;
+purely AI pictures carry no copyright moat; one account carries the whole catalogue; seasonal titles that are late
+miss their year.
+
+**Where I am unsure — open the source here.** (1) The Ramadan window: it is reachable only if the account, tax
+interview and payout exist and two titles are submitted by about 2026-12-28 — the 3–4-week review figure is in
+KDP's low-content page quoted in `J/research-products/h1-kdp.md` §0.3. (2) Whether Amazon would treat a non-AI
+program's output as "not AI-generated" — Amazon's page is silent; my reading is in §P5. (3) The rank-to-sales
+curve is one public calculator's model (`h1-kdp.md` §5) — an order of magnitude, not a measurement.
+
+## Amazon's AI-content question — settled inside the system (the lead's point 5)
+
+**The facts.** Amazon asks, for every new or republished book, whether AI-generated text, images or translations
+are in it; covers and interior art count. In Amazon's words, content is AI-generated if *"an AI-based tool"*
+created *"the actual content … even if you applied substantial edits afterwards"*; it is AI-assisted — and not
+declared — if *"you created the content yourself"* and used AI to edit or improve it, or used AI only to
+brainstorm. The form (described by an independent guide; the live form needs a sign-in) asks one yes/no question,
+then for each of Text, Images and Translations: some sections or the entire work, edited minimally or extensively.
+No Amazon page says the answer is shown to buyers or affects rank, pay, Kindle+, ads or limits, and an independent
+guide found no sign of any. A wrong answer risks the one account; Amazon says it enforces with machine learning and
+human reviewers. Amazon says nothing about content made by a program that is not AI.
+
+**How our routes fall** (table in §P5). Pages made by our own algorithms — puzzles, mazes, tracing, calendars,
+geometric patterns — are not created by an AI-based tool: **no declaration** for that content (a book whose only
+words are headings, labels and word lists stays "no" throughout; seat-written instructions or fun facts add "Text:
+some sections"). A picture designed by
+a language model, even if drawn through code, and anything from the image model, however much we rework it, is
+**AI-generated images**. Text and translations written by our seats are **AI-generated text and translations**.
+Our labour is real, but under Amazon's definition labour after generation does not change the answer; only the
+route of creation does.
+
+**The line that settles it once.** Every element gets a provenance record at birth; a resolver computes the
+book's three answers from those records with one rule that mirrors Amazon's words; the publisher fills the form
+from that card and nobody types it by hand; the card is stored with the book and recomputed on every revision;
+Amazon's page is re-read weekly and a wording change updates the rule once. And the factory chooses its routes on
+purpose: code where code makes the better product, which also makes the honest answer "no"; the image route where
+pictures need it, declared truthfully. **One decision for him, through the lead, taken once:** the classification
+table of §P5 (especially that algorithmic code is not AI, and a model-designed picture is AI even when drawn
+through code) and whether seat-written product descriptions count as the book's text.
+
+## A16 — Isaac Scruggs, clipping streamers for YouTube Shorts
+
+**What it is:** the same creator's earlier Everygen advertisement (2026-10-21): paste a streamer's video link into
+Claude through Everygen, get captioned clips, post them to Shorts, "last month $28K". **What he asked:** "doğrumu?"
+**Answer:** partly. The tool is real and we already have the same for free (OpenShorts and OpenMontage's clip
+factory, B28). The money is presented falsely: "$1 per thousand views" is what paid clip campaigns pay, while
+YouTube pays Shorts roughly one to seven dollars per hundred thousand views; and posting a streamer's clips without
+permission takes his work and is not monetised under YouTube's reused-content rule. One correction to the first
+reading: his revenue screens are internally consistent with a very large Shorts channel (10–30 million views a day
+fits $124,529 a year at Shorts rates); what is unproven is that the channel is his or was built this way. **What the
+holding takes:** nothing new — its own long videos cut into Shorts (H4) and clip packages for clients (H6) are
+already placed; for this theme, the same clip line becomes the factory's book films (Trial 3). **Unsure:** none
+material.
+
+## A21 — Mert Durmazer, how open-source products earn
+
+**What it is:** a 16-minute Turkish video (2026-12-04) on small teams earning millions from open-source apps: free
+code, paid hosted versions, enterprise installs and support, protective licences, and when to open (wide, crowded,
+expensively closed markets) and when not (vertical local work). **What he asked:** is it useful, is a strategic move
+possible. **Checked:** Postiz's ~$509K a month is real — Stripe-verified $519,654 monthly on 2026-12-07; Cal.com
+did close its code on 2026-04-14 for security; Papermark's $4M could not be found; "AI agents prefer open tools" has
+no data behind it, and AI-made junk reports ended curl's bug bounty in January 2026. **The move:** the first tool of
+ours that fits the rule is the factory's own **book compiler and preflight** — a paid category, a pipeline people
+already try to run inside Claude through paid MCPs (A17 itself), and commodity code for us (our moat is the data,
+the art and the catalogue). Open it after it has carried our own first ~50 books without a rejection; sell the
+hosted MCP and web version. Kelam second only if it beats the free dictation tools; the customer desk's learning
+layer later; **the device farm panel never** — the first pass named it a candidate, but opening it would arm the
+automated posting the platforms forbid. The OS itself only after B76 and months of the holding running itself.
+**Unsure:** the price the hosted compiler could command — not researched.
+
+## A19 — FramWork, "build systems, not companies"
+
+**What it is:** a 28-second reel selling a $100 Figma template that maps a company's functions (marketing, sales,
+operations, product, finance, HR, IT, legal) and the software each uses; the product page shows 0 reviews; no store
+or sales could be found. **What he saw:** "holding seems to be a system also". **Answer:** yes, and more — the
+reel sells a picture of a company's systems; the holding is the running version, seen to the bottom and changed at
+will. **Honest result:** we already have the real thing; nothing to buy. Two small uses stand: a ten-minute free
+check of the company and department catalogue against the map's nine functions, and later, in the template line, a
+"company operating map" made from the holding's real structure as a door-opener for H9's AI-team set-up.
+
+## What the first pass should change (detail in §P10)
+
+The A17 number correction (understated, not exaggerated); the order of the product lines (books first, templates
+later, POD last); the AI question replaced by its facts and the system; A16's wording from "refused" to "partly
+true, already have the useful part"; A21's candidates (the compiler first, the device farm panel never); A19's "not
+needed" to "we already have it, two small uses"; and §9's list gains the factory's own decisions for him. Also
+correct in §D #19 and B05: Lemon Squeezy is closing and Kit's commerce does not serve Türkiye or the UAE.
+
+## Decisions that are his (through the lead)
+
+Whether to start the factory (new work starts on his word); the KDP account, which company holds it, its tax
+interview and payout; an ad cap per line; proof copies; his eye on the first book of each line; the imprint names;
+the classification table for the AI question; and two boundary questions the factory must not decide for him —
+products for other religions' festivals (Christmas, Easter, Halloween — large seasonal shelves) and Quranic verses
+on goods.
 
 ---
 
@@ -16,8 +195,8 @@ today through the research door's reading chain).
 
 ## E1. A17 — Isaac Scruggs, "make colouring books with AI, sell them on Amazon KDP" (reel DgihxxexCTK)
 
-**(a) What it is.** A 92-second reel of 2026-12-04 (181 likes, 142 comments), caption `#ytshorts #youtubeautomation
-#sidehustle #everygenpartner`, the same Everygen-partner account as A16. Word for word
+**(a) What it is.** A 92-second reel of 2026-12-04 (181 likes, 142 comments), caption
+`#ytshorts #youtubeautomation #sidehustle #everygenpartner`, the same Everygen-partner account as A16. Word for word
 (`J/transcripts/A17-DgihxxexCTK.txt`): 00:00 *"I have been making between $20,000 to $30,000 for the last couple of
 months"*; 00:26 *"head over to Amazon and look up Coloring Book. You see this right here has sold over 12,000 copies
 for $9.99 … It's made over $100,000 from just one coloring book"*; 00:41 *"pick any image generation site. I use
@@ -78,6 +257,40 @@ this on Pinterest"*; 01:24 the comment gate "Claude".
 - **"Make pages just like this one" from a screenshot of a living publisher's book** is not inspiration; it is
   image-to-image copying of that publisher's pages — the one thing the holding does not do (taking another's work A
   to Z), and also the classic way KDP accounts are lost.
+- **The rules changed since the reel's "recipe" was written**: two new titles per format a week (not three a day),
+  activity books in review for up to 3–4 weeks, the 60% royalty only from $9.99 (`h1-kdp.md` §1, §3).
+
+**(c) Claim by claim.**
+| Claim | Outside check | Verdict |
+|---|---|---|
+| "Making $20,000–30,000 a month for the last couple of months" | Nothing shown; the account is an Everygen partner (`#everygenpartner`, bio `@everygen.ai`) | **Unproven** — an advertisement |
+| "This has sold over 12,000 copies" | 12,813 is the rating count; BSR #196 in Books ≈ 200 copies a day; ratings imply roughly 130k–850k lifetime | **Understated** — the book sold far more |
+| "Made over $100,000 from one coloring book" | $119,880 on screen = 12,000 × $9.99 list price, i.e. revenue at retail, not the publisher's money; KDP pays ~$3.15 a copy at $9.99 (88 pages, large trim, 60%) — but on the real volume the publisher's royalties are likely well above $100K | **Wrong arithmetic, conclusion probably true for this outlier** |
+| "Pick any image site … make pages just like this one" | Image-to-image copy of a living publisher's pages; output showed grey shading | **Copying, and below the quality bar** |
+| "Export from Canva as PDF, KDP prints and ships" | KDP prints and ships (true); a Canva export misses bleed, gutter and the full-wrap cover | **Half true** |
+| "60% royalties" | 60% of list price minus printing, only at $9.99 and above (50% below, since 2025-06-10) | **Misleading** |
+| "Market it on Pinterest" | No study ties Pinterest to colouring-book sales; the category's boom came from TikTok | **Weak** |
+| Implied: a beginner's one-off AI book will sell | Buyers in 2026 say "I've been sticking with known brands"; the leaders are brands with ~1.2M followers | **False as a strategy** |
+
+**(d) His note: "kendi stüdyolarımızda herşeyi üretip amazon vb yerlerde ürünlerimizi satabilir miyiz … %100
+gerçekçi bir ticari stratejist olarak … başka hangi ürünleri"** — Yes, and the honest commercial answer is a
+factory, not a book: (1) the shelf with built-in buyers and the most code-friendly products comes first — books on
+KDP made by our own code (activity, puzzles, education, calendars, geometric colouring), which also answer Amazon's
+AI question with a truthful "no"; (2) colouring by the image route, sold the way the category is really won — a
+brand with a series and a short-film loop that our studio makes by code; (3) the same assets on the second shelves
+at almost no extra cost — Etsy, the stock sites that accept non-AI software output (Getty/iStock) or flagged AI
+(Adobe Stock), Teachers Pay Teachers once its AI rule is written; (4) later, templates from the Web Studio's real
+work, personalised print books on our own store, a clean Kindle+ fiction trial, and the factory's own compiler as
+an open-core product. Print-on-demand apparel comes last: Amazon halved Merch royalties for creators without their
+own traffic in 2026. The constraint that shapes all of it is new and hard: two new KDP titles per format a week per
+account — so the money is in choosing the right two, not in making two hundred.
+
+**(e) What a master of this trade would do — beyond the reel.** Treat Amazon as a search engine with a cash
+register: buy nothing on hope, read the ranks, enter where demand is proven and the top is weak, price at the
+threshold, build series under a brand, make the cover win the thumbnail, run small automatic ads to learn the
+terms, and put every slot where the data says. Then do what most KDP publishers cannot: make the interiors by
+code with proofs, render the selling film by code from the same vectors, publish every language-free interior in
+every marketplace, and close the loop with a ledger that kills what does not sell and multiplies what does.
 
 ## E2. A21 — Mert Durmazer, "Free code, $509K a month: how open source makes money" (YouTube 7Es-9Fo_ffU)
 
@@ -232,7 +445,7 @@ there.
 | S4 | **Assembler to spec** | Builds the exact files each shelf demands: KDP interior (trim, bleed, margins by page count, fonts embedded, 300 dpi) and the full cover (back + spine + front, spine from page count × paper factor, barcode box); Etsy bundles in US Letter and A4; POD files at each printer's pixel template; template packages with documentation and preview; stock files with metadata. | our own compiler — the free repositories are weak (GitHub, 2026-12-07: the best "coloring book generator" 43★, the best "KDP cover" tool 39★ with no licence, puzzle-book generators 2–3★), so the pieces are mature general tools and the KDP rules are ours |
 | S5 | **Quality gate** | Automatic preflight (every KDP rule checked before upload), content proofs (each puzzle solved by a solver; each word list spell-checked per language by a second model and screened for unwanted words; line-art checks: no grey pixels, closed regions, minimum region size for "bold and easy"), the halal and IP review (trademark search in the free USPTO, EUIPO and WIPO databases for every title and phrase), the **AI-provenance record** (§P5), and the eye: every page at full size by the factory's design eye, the first book of each line by his eye (LAW B; his "görsele önce biz bakarız"). A printed proof of the first book of each format. | the house quality gate; a design-eye seat |
 | S6 | **Listing desk** | Title and subtitle, the 7 backend keyword slots, the 3 categories, description, A+ content where the marketplace offers it, price per marketplace (never one cent under a royalty threshold), every language's metadata written natively, mockups that show the real product. | an AI seat; studio mockups |
-| S7 | **Publish queue** | Respects each account's quotas; uses the official API where one exists (Etsy Open API v3, Shopify Admin API, Printify/Printful, Amazon Ads API) and a paced browser agent where none exists (KDP and Merch have no public publishing API); every upload logged with its declaration card. | `operator`/Playwright for KDP; APIs elsewhere |
+| S7 | **Publish queue** | Respects each account's quotas; uses the official API where one exists (Etsy Open API v3, Shopify Admin API, Printify/Printful, Amazon Ads API) and a paced browser agent where none exists (KDP and Merch have no public publishing API); every upload logged with its declaration card. Merch's FAQ answers "Does Amazon Merch on Demand allow scripting for bulk upload of designs? No.", and KDP's two-a-week cap makes book uploads few anyway — the publisher seat works at a human pace, one title at a time. | `operator`/Playwright for KDP; APIs elsewhere |
 | S8 | **Traffic desk** | Amazon Ads for KDP (Sponsored Products, low bids on long-tail terms, a budget per line approved once by him and spent only out of that line's own royalties — the 30-day rule already in B83), Pinterest pins (5–10 per product), the holding's channels (H4), the e-mail list (Kit Free), the weekly "Good Friday" offer, the season calendar; every off-Amazon link tagged with **Amazon Attribution** (free, open to KDP authors since 2022-09-30, through the Ads console and API) so outside traffic is measured in sales, not clicks. | Amazon Ads console/API, Pinterest API, H4 |
 | S9 | **Sales ledger** | Daily: KDP royalties (no API — the Reports export read by the browser agent), Amazon Ads spend (API), Etsy receipts (API), POD and store orders (APIs) → `revenue_ledger` / `cost_ledger` per title, series, line and shelf; realised net = royalties − ad spend − proofs − an estimate of tokens and GPU time (G5). | the revenue engine |
 | S10 | **Grow / stop** | Per title: no sale in 60 days with ads tested → one change of cover or title → 90 days → retired, so the catalogue stays clean; one sale a day or more → its siblings are made (next volume, large print, hardcover, the other languages and marketplaces, the other shelves); each result updates the radar's belief about that niche. | the revenue engine's one cycle (try → measure → grow or stop) |
@@ -247,11 +460,34 @@ of these are one job type with a skill folder per station, not a dozen standing 
 (the KDP account and its tax interview, payout bank; Etsy shop verification; Merch on Demand application; Teachers
 Pay Teachers; Pinterest business; the Amazon Ads billing card; stock contributor accounts); money out (ad budgets,
 proof copies, any paid tool); his eye on the first book of each line; the imprint names; and the boundary questions
-the factory must not decide for him (§P7: products for other religions' festivals; Quran verses on goods). Settled
+the factory must not decide for him (products for other religions' festivals; Quranic verses on goods — listed in
+Part 1, "Decisions that are his"). Settled
 and not asked again: no astrology or tarot, no gambling themes or playing-card gambling, no alcohol, nothing
 indecent, no music (his ruling of 18 October), drawn people and animals allowed for now (İ7).
 
-<<P2-KDP>>
+## P2. The book system perfected — how the people who really earn on KDP work, and our version of each step
+
+| # | What the masters do (evidence) | Where the reel is weaker | Our version |
+|---|---|---|---|
+| 1 | **A catalogue of series under a brand**, not single books. Income is concentrated: 13% of serious indie authors earn over $5,000 a month, 44% under $100 (Written Word Media 2025). In colouring the leaders are brands — Coco Wyo, Bobbie Goods, Meg Publishing — with series pages and social audiences (Book Riot). | "One coloring book made $100,000" | Imprints per audience (children's activity, adult colouring, puzzles, education), each with a series bible (S2). The imprint is the author on the cover, as Coco Wyo is a collective brand — never an invented human illustrator's biography. |
+| 2 | **Niches chosen by data**: the Best Sellers Rank of the top 10–20 books turned into daily sales (public curve: #1,000 ≈ 72 a day, #10,000 ≈ 12, #100,000 ≈ 1, #500,000 ≈ 0.03), the number of results, how weak the top books are, seasonality; trademarks avoided. Paid tools do this: Publisher Rocket ($199 one-time), Book Bolt ($19.99–35.99 a month), KDSPY ($79). | "Look up Coloring Book" — the most crowded search on the store | The free radar (S1); the reading chain already reads Amazon's search and product pages with rank (`J/research-products/amz/`). Paid tools only as a fallback, at his word. |
+| 3 | **Slot economics** — since 2026-09-21 an account may create and submit only 2 new titles per format a week. Masters now spend slots on proven niches and siblings of proven sellers. | — | The radar ranks every candidate by expected net per slot; the sibling of a title already selling a copy a day outranks a new niche. Hardcover and eBook slots are separate and are used for editions of winners. |
+| 4 | **Price at the royalty threshold** — $9.99 earns 60%, $8.99 only 50%: the 104-page 8.5 × 11 book makes $3.15 at $9.99 and $1.66 at $8.99. Page counts are planned so $9.99 is credible. | "60% royalties" without the printing cost or the threshold | The series designer chooses trim, page count and paper against the threshold table; the listing desk can never set a price a cent under a threshold. |
+| 5 | **Interior craft** — colouring: single-sided pages ("to prevent bleed-through" is a selling line), bold clean closed lines, no grey, one consistent style; puzzles: large print for seniors, solutions at the back, a difficulty curve; children: age-graded; white paper where markers are used (groundwood is thin, 45 lb). | Pages "just like this one", one with grey shading | Generators with proofs (every puzzle solved; every region closed; no grey pixel) and the design eye on every page (S5). |
+| 6 | **The cover sells the book** — readable at thumbnail size, genre conventions, a series template, spine text from ~80 pages. | Not mentioned | The cover designer works from the series template; covers are tested by Amazon Ads click-through between two variants. |
+| 7 | **Metadata** — 7 keyword slots, 3 categories, a natural subtitle, A+ Content (free, per marketplace), a series page, Author Central. | Not mentioned | The listing desk (S6), native in each marketplace's language. |
+| 8 | **Formats** — paperback, hardcover (gift buyers; its own quota), large print; eBooks only where the content reflows (not colouring or puzzle pages). | — | Siblings created by S10 for winners only. |
+| 9 | **Amazon Ads** — Sponsored Products in 12 marketplaces, automatic campaigns first, then exact terms at low bids, budgets from the book's own royalties. | "Pinterest" only | The traffic desk (S8); a cap per line, approved once by him. |
+| 10 | **Outside traffic** — the cozy-colouring boom was made on TikTok (Coco Wyo's rise "through the algorithm"; colour-with-me videos, markers); evidence is attention, not measured sales (no attribution study found). | "Market the crap out of it on Pinterest" | The code-made colour-with-me film for every book, on the holding's channels and Pinterest, measured in sales through Amazon Attribution (Trial 3). |
+| 11 | **Reviews come from buyers only** (Amazon forbids incentives); masters design for "known brand" trust because buyers who feel cheated by AI books leave one-star reviews (Reddit, 2026). | — | Quality first; the brand earns the trust; no review tricks. |
+| 12 | **Many marketplaces** — a language-free interior (mazes, sudoku, dot-to-dot, colouring) sells everywhere; a German or French edition with native metadata is a separate title (a slot) for the strongest markets (the .de royalty on the 104-page book is €3.51, higher than the US one). | US only | The slot policy decides which language editions earn a slot; Kindle Translate (free, invite-only, labelled) for reflowable eBooks when invited. |
+| 13 | **What is alive and dead** (weak source, one market analysis): generic notebooks and planners oversupplied; large-print word search, sudoku and crosswords evergreen; growth in hybrid formats, hardcovers, colour and keepsakes; colouring trend-led. | — | Trial 1 starts on the evergreen and the holding-native seasonal shelf; colouring in Trial 3 with the brand loop. |
+| 14 | **The account is the asset** — one account per publisher; a termination ends everything; false positives happen (a consultant's "a third"). | — | Truthful declaration from records (§P5), clean catalogue (S10 retires dead titles), no copying, no trademarks, appeals prepared from the provenance records. |
+| 15 | **Where the money lands** — US withholding on Amazon.com royalties 30% unless a treaty: Türkiye 10%, UK 0%, Germany 0%, Estonia 10%, UAE 30%; KDP direct deposit does not list Türkiye or UAE banks. | — | Which company holds the account is his decision; it is worth 0–30% of every Amazon.com royalty. |
+
+**What is automated end to end and what stops at him** is the same as the factory's (§P1): everything from the
+radar to the ledger runs on seats; the account, tax interview and payout, the ad cap, the proof-copy purchase, his
+eye on the first book of each line, the imprint names and the boundary questions stop at him.
 
 ## P3. Every product line on the factory, ranked by realistic profit for our effort
 
@@ -265,7 +501,7 @@ an estimate it says so.
 |---|---|---|---|---|---|---|
 | 1 | **Code-made books on KDP** — activity, puzzle (large print), education workbooks (math, handwriting, Arabic letters), Hijri–Gregorian planners and calendars, geometric colouring; every KDP marketplace; language-free interiors (mazes, sudoku, dot-to-dot, colouring) listed everywhere with only cover and metadata translated | $2.95–3.19 a paperback on Amazon.com at $9.99 (£2.64 UK, €3.51 DE); only $1.46–1.66 if priced under $9.99 | A title at BSR 100,000 sells ~1 a day, at 10,000 ~12 a day (public curve, order of magnitude); most titles sell little (44% of serious indie authors earn ≤ $100 a month); large-print puzzles evergreen; the Ramadan shelf thin at the top. **Limit: 2 new paperbacks a week per account** — every slot must go to the best-scored niche | Strongest fit: code, solver-proved, no "AI look"; **no AI declaration for the content** (R1); every KDP market | Build once (core + generators); per title a few agent hours, minutes of review | **NOW — Trial 1** |
 | 2 | **Colouring books on KDP** — "bold and easy"/cozy series by the image route, plus the code geometric series; sold by the colour-with-me film loop | same as row 1 at $9.99 | Trend-led and brand-led: the winner (Coco Wyo) is a ~1.2M-follower brand with ads (Book Riot); covers and line quality decide | Image route declared "AI-generated images" (R3), truthfully; the film is code | Line-art pipeline on the GPU; his eye on the style board | **NOW — Trial 3** |
-| 3 | **The same assets on Etsy** (printables: puzzle packs, tracing packs, colouring pages, planners, wall-art printables; US Letter + A4) | price $3–10 minus ~12–16% fees (+15% if Etsy's ads brought the sale) | ~11 million "digital download" listings, median $4 (third-party count); one wall-art seller's ~$1–1.5k a month net after 7 months, another's "steep decline" (anecdotes) | No new production; R1 items need no AI disclosure, R3 items disclose; Etsy requires individual human curation per item and bans script-made listings without it | API upload; one review record per item; modest, paced volume | **NOW — Trial 2** |
+| 3 | **The same assets on Etsy** (printables: puzzle packs, tracing packs, colouring pages, planners, wall-art printables; US Letter + A4) | price $3–10; on a $20 item fees are ~12% (US seller) to ~16% (UAE), more on cheap items where the fixed $0.20 + $0.25 bite; +15% if Etsy's ads brought the sale | ~11 million "digital download" listings, median $4 (third-party count); one wall-art seller's ~$1–1.5k a month net after 7 months, another's "steep decline" (anecdotes) | No new production; R1 items need no AI disclosure, R3 items disclose; Etsy requires individual human curation per item and bans script-made listings without it | API upload; one review record per item; modest, paced volume | **NOW — Trial 2** |
 | 4 | **Stock by-products** — code-made vectors and patterns, Blender renders and `mg` motion loops to Getty/iStock ("non-AI computer software" accepted) and Adobe Stock; image-route pictures only to Adobe Stock / Freepik / 123RF with the AI flag | Adobe 33% (video 35%); Getty 15–45% | Falling market: ~$0.85–2.55 a file a year (2025, real 2012 $; Zenodo paper); Adobe allows at most 3 similar iterations | Code output fits the AI-banning sites too; nothing new to make | Near zero per file (upload + metadata) | **NEXT** — as a by-product only |
 | 5 | **Teachers Pay Teachers** — code-made worksheet packs (math by grade, literacy, Arabic letters) | 55% − $0.30 (Basic) or 77.5% (Exclusive, $59.95 a year) | A large, teacher-driven shelf (no seller data found) | TPT announced (2026-10-15) it will remove AI-generated resources; its definition is not published — R1 code-made packs are the defensible kind | Low; curriculum alignment is the work | **NEXT**, after TPT publishes its rule |
 | 6 | **Templates** — Framer (creator keeps 100%, no review), Webflow (95%), Notion (8% + 40¢; Türkiye and UAE eligible), incl. A19's "company operating map"; Shopify themes later (15%, exclusive, strict) | $29–149 typical template prices (not measured here); Shopify themes $190–500 | Unmeasured for us; Envato's decline (author fee 50%, sales "dropped over 90%" per one author) shows the old marketplaces are weak | Out of the Web Studio's real client work; Framer/Webflow/Notion are built in the vendors' editors (APIs/plugins or a UI agent) | High per template | **LATER** — when B84 has shipped real sites; Framer first |
@@ -291,8 +527,10 @@ channels and newsletter (a sponsor slot), personalised puzzle books for families
 puzzles for other publishers and apps (B2B, not measured); one Hijri calendar engine feeds planners, printable and
 wall calendars, and — an idea to test, not measured — mosques' annual prayer-time calendars with local businesses as
 sponsors; one character world feeds colouring books, picture books, the H4 channel's shorts and, much later,
-physical goods. The radar that scores KDP niches is itself sellable (row 11) and is the same radar the affiliate
-engine (`tools/viral-commerce/`) needs.
+physical goods; the same code skills make parametric 3D-print files (already on H3 as the made-to-measure file,
+§D #19) for Printables' store (paid models from $5, launched December 2023 — Prusa's blog) and Cults3D (its own
+French page shows 80% to designers, 15% Cults, 5% bank fees — not read today). The radar that scores KDP niches is
+itself sellable (row 11) and is the same radar the affiliate engine (`tools/viral-commerce/`) needs.
 
 ## P4. The build order and the first three trials
 
@@ -331,10 +569,14 @@ review → live by late January); later than that, Arm A is held for Ramadan 202
 
 **Trial 2 — the second shelf, Etsy printables from the same assets, 60 days.** Twenty listings, each built from
 Trial 1's assets with no new art: printable puzzle packs, the Arabic tracing pack, the geometric colouring pages, and
-a 2027 Hijri–Gregorian printable planner (code: dates computed, both calendars) — each in US Letter and A4, created
-through Etsy's API, not by hand. **Measures:** views, favourites, conversion, fees per sale (listing, transaction,
-processing, offsite ads), net per listing, minutes of work per listing; and the AI disclosure — none needed for R1
-content. **Pass bar:** net per listing above its fees within 60 days and at least five listings with repeat sales.
+a 2027 Hijri–Gregorian printable planner (code: dates computed, both calendars) — each in US Letter and A4, each
+item reviewed and curated individually with its record kept, then listed through Etsy's API. Etsy's rule (2026-10-22)
+asks for "direct, individual human prompting, curation, and creative input into that specific item" and forbids
+script-made listings "without individualized human oversight"; how the holding meets "human" — his own short
+review of each of the twenty, or another form — is a question for the lead to put to him before the shop opens.
+**Measures:** views, favourites, conversion, fees per sale (listing, transaction, processing, offsite ads), net per
+listing, minutes of work per listing; and the AI disclosure — none needed for R1 content. **Pass bar:** net per
+listing above its fees within 60 days and at least five listings with repeat sales.
 
 **Trial 3 — the colouring brand loop, 60 days.** One imprint, one "bold and easy" series of 2 books by the image
 route (declared "AI-generated images" truthfully) plus the geometric series from Trial 1, and the factory's own
@@ -393,7 +635,7 @@ in Amazon's own words is who or what *created the actual content* — editing af
 
 | Route | Example | Classification | Why |
 |---|---|---|---|
-| R1 — **algorithmic code** | a sudoku, maze or word search made by a program and proved by a solver; a geometric or mandala pattern from mathematical rules; a calendar computed for 2027 with Hijri dates; a tracing sheet set in an open font | **Not AI-generated** | A conventional program, not "an AI-based tool", created the content; that the program's code was written by our AI seats does not make each puzzle AI-made, in the same way a program written with an IDE is not "IDE-generated". Amazon's text does not name procedural generation — flagged for the lead (§P10). |
+| R1 — **algorithmic code** | a sudoku, maze or word search made by a program and proved by a solver; a geometric or mandala pattern from mathematical rules; a calendar computed for 2027 with Hijri dates; a tracing sheet set in an open font | **Not AI-generated** | A conventional program, not "an AI-based tool", created the content; that the program's code was written by our AI seats does not make each puzzle AI-made, in the same way a program written with an IDE is not "IDE-generated". Amazon's text does not name procedural generation — flagged for the lead (Part 1, "Where I am unsure"). |
 | R2 — **picture authored by a language model as code** | Claude writes the SVG of "a bear baking bread" | **AI-generated (images)** | The specific picture's content was decided by an AI model; that it is drawn through code changes the medium, not the author. Conservative reading — chosen on purpose. |
 | R3 — **image model, then reworked** | FLUX or Qwen-Image-Edit makes the scene; it is traced to vector, cleaned, re-lined, recomposed | **AI-generated (images)** — "even if you applied substantial edits afterwards" | Amazon's own definition. Our labour (and it is real labour) does not change the answer. |
 | R4 — **made by a person, AI used to refine** | a person draws, AI cleans lines or suggests | AI-assisted — **not declared** | Amazon's definition. The holding has one human, so this route barely exists for us. |
@@ -403,10 +645,12 @@ in Amazon's own words is who or what *created the actual content* — editing af
 | R8 — **cover** | a code-made pattern cover with typography / an image-model cover | R1 → not declared / R3 → AI-generated images | Covers count as images in Amazon's definition. |
 
 **What this means, plainly.** Where the line is built on code (puzzles, activity pages, tracing, calendars,
-planners, geometric colouring, typographic covers) the honest answer is "no AI-generated content" — and that is a
-large share of the catalogue the factory is designed to make first. Where the picture comes from an image model,
-the honest answer is "AI-generated images", whatever editing followed. Text and translations written by our seats
-are AI-generated text and translations.
+planners, geometric colouring, typographic covers) the honest answer for its **images and puzzle content is "no"**
+— and that is a large share of the catalogue the factory is designed to make first. Its few lines of text need
+care: a book whose only words are headings and labels ("Puzzle 12", "Solutions", the words to find, taken from
+word lists) has nothing to declare; a book with seat-written instructions, fun facts or an introduction declares
+"Text: some sections". Where the picture comes from an image model, the honest answer is "AI-generated images",
+whatever editing followed. Text and translations written by our seats are AI-generated text and translations.
 
 **The line that settles it once, inside the system:**
 1. **Provenance at birth.** Every element the factory makes — a page, an image, a text block, a translation, a cover
@@ -455,12 +699,12 @@ copy goes out; the data, the taste, the catalogue and the running service stay i
 
 | Tool | What it is | Category and rivals | Verdict |
 |---|---|---|---|
-| **The book compiler and preflight** (to be built in S4–S5) | print-ready KDP / Lulu / IngramSpark interiors and covers to spec, puzzle generators with proofs, preflight that catches every rejection before upload | Wide and paid: Book Bolt and similar tools sell by monthly subscription; free GitHub tools are tiny (2–43★, most without a licence); and A17's own reel shows people making books inside Claude through a paid MCP (Everygen, $24–139 a month) whose pipeline breaks exactly here ("export from Canva as PDF" — no bleed, no spine) | **The first and best candidate.** After it has published our own first ~50 books without a rejection: open the CLI and library (licence per his standing rule — licences are settled), sell a hosted MCP and web version ("from pages to a KDP-ready book in one call") by subscription or per book. Our moat stays in: the radar's niche data, the studio's art, the catalogue. |
+| **The book compiler and preflight** (to be built in S4–S5) | print-ready KDP / Lulu / IngramSpark interiors and covers to spec, puzzle generators with proofs, preflight that catches every rejection before upload | Wide and paid: Book Bolt and similar tools sell by monthly subscription; free GitHub tools are tiny (2–43★, most without a licence); and A17's own reel shows people making books inside Claude through a paid MCP (Everygen, $24–139 a month) whose pipeline breaks exactly here ("export from Canva as PDF" — no bleed, no spine) | **The first and best candidate.** After it has published our own first ~50 books without a rejection: open the CLI and library (our own licence is chosen that day — the options are below), sell a hosted MCP and web version ("from pages to a KDP-ready book in one call") by subscription or per book. Our moat stays in: the radar's niche data, the studio's art, the catalogue. And Cal.com's reason for closing (AI scanning open code for holes in a product that holds customer data) barely applies: a compiler holds no customer data or secrets. |
 | **Kelam** (B25 — speak anywhere, clean text lands in the open program; stages 1–2 built) | push-to-talk dictation with cleanup | Wide and paid: Wispr Flow charges about $15 a month ($12 yearly) and has no Linux app (third-party reviews of 2026, wisprflow.ai/pricing not opened); but free and open rivals already exist (Handy, open source; Spokenly, free local dictation on Linux) | **Second candidate, conditional**: only if, after B25's stages 3–6, Kelam is measurably better (Turkish and Arabic cleanup, latency) than the free rivals; then a free local app and a paid hosted cleanup and team plan. |
 | **The customer desk's learning layer** (B83 H7, not built) | inbox + paths + edit ledger + weekly themes | Very crowded, expensive closed (Intercom-, Zendesk-class AI agents priced per resolution), and Chatwoot is already open-core | Later; support-heavy business. Keep as the first pass placed it: only after a month inside the holding. |
 | **The device farm panel** (B89, not built) | a fleet of real phones driven by agents | Its main market is automated posting that platforms forbid; opening it arms exactly that use | **Not as open source.** Keep internal. (This corrects the first pass, which named it a natural candidate.) |
 | **The research door** (`fetch.py` 14-door reading chain, the 40-channel sweep) | reading and searching the web | Crowded with mature open projects (Firecrawl is itself open-core; Crawl4AI, GPT Researcher, Jina) | No — nothing we have is better than what is open. |
-| **`dxb-motion-graphics` (`mg`), `/kisayol` (202 recipes), `scrollcraft`** | studio skills | Skill and prompt packs mostly trade free; `scrollcraft` is an adapted upstream skill (README.upstream.md); his eye rejected the first 12 `/kisayol` samples ("AI AI'yim diye bağırıyor") | Not products themselves. Their *outputs* are products (template line, motion packs). |
+| **`dxb-motion-graphics` (`mg`), `/kisayol` (202 recipes), `scrollcraft`** | studio skills | Skill and prompt packs mostly trade free; `scrollcraft` is an adapted upstream skill (README.upstream.md); his eye rejected the first 12 `/kisayol` samples ("AI AI'yim diye bağırıyor") | Not products themselves. Their *outputs* are products (the template line, motion loops for stock). |
 | **The holding OS itself** | AI employees running a company | The widest category; open rivals already exist | Only after B76's key turn and months of the holding running itself — then the open-core decision is his, and the proof is the holding. |
 
 **Two corrections to the video's optimism, with evidence.** (1) "300 people contribute for free with AI" has a
@@ -613,8 +857,23 @@ prefer open tools; no project publishes its self-host-to-paid conversion rate.
 - **Apps**: Shopify App Store 0% on the first $1M lifetime, then 15%; Apple and Google 15% for small developers;
   the Chrome Web Store has had no payments since 2021-02-01.
 
-**Audiobooks, games, open core**
-<<P7-AUDIO>>
+**Audiobooks, games, open core** (all from `h4-audio-games-opencore.md`)
+- **ACX (Audible):** *"Your submitted audiobook must be narrated by a human unless otherwise authorized:
+  Unauthorized use of text-to-speech, AI, or automated recordings in ACX titles is prohibited."* Audible says it is
+  "working to accept third-party TTS content", no date. ACX's new royalty model pays 50% exclusive / 30%
+  non-exclusive; titles not enrolled are withdrawn from 2027-01-01.
+- **Amazon's own AI narration** (KDP Virtual Voice): invite-only, US only, 40%, reflowable eBooks only. **Google
+  Play** auto-narration pays 52% and the file may be sold on other platforms. **Spotify for Authors** and **Kobo**
+  accept disclosed digital voices; Spotify does not pass them to its recommendation partners. **Libro.fm** refunds
+  any AI-narrated purchase the buyer did not know about.
+- **Demand for AI audio:** 0.03% of US audiobook revenue in 2025; willingness to try fell from 70% to 61% (APA,
+  2026-06-05).
+- **Game and asset stores:** Fab pays 88% and requires a "Created with AI" flag; Unity 70% and an "AI description"
+  field, and may reject mass-produced AI submissions; itch.io strictly enforces AI disclosure and treats mass-produced
+  pages as spam; Steam charges $100 per app (recoupable after $1,000) and asks how AI content was made; TurboSquid
+  removes AI-made models. AI assets earn "$1 out of $90" on CGTrader.
+- **Open core:** Postiz's revenue is Stripe-verified (MRR $519,654); Cal.com closed its code for security on
+  2026-04-14; licence choices and their history in §P6.
 
 ## P8. What exists and what is missing (measured on disk 2026-12-07)
 
@@ -664,6 +923,26 @@ loop; the accounts. Free tools to add when it is built: vtracer, Typst or Paged.
 | §0 row 16 and §6 "Not proven, not taken (A16)" | "Refused (others' work, YPP)" | "Partly true: the clip tool is real and we already have it free (OpenShorts, OpenMontage, B28); the money claim confuses paid clip campaigns ($1 per thousand) with YouTube Shorts ads (cents); unpermitted clips are others' work and not monetised. The honest forms are already H4 and H6." | The first pass also misread the 365-day screen as impossible for Shorts; it is consistent with a very large Shorts channel (E3). |
 | §0 row 14 and §7 second bullet (A21) | "two natural candidates: the customer desk's learning layer and the device farm's panel" | The first candidate is **the factory's own book compiler and preflight** (a hosted MCP and web version) after our first ~50 books; Kelam second if it beats the free rivals; the learning layer later; **the device farm panel is not opened** (it would arm the automated-posting use the platforms forbid). | §P6. |
 | §0 row 17 and §8 "Not needed: … a 100 $ Figma organisation map (A19)" | "Not needed" | "We already have the running version (the holding itself); two small uses: a free completeness check of the department catalogue against the map's nine functions, and later a 'company operating map' template from the holding's real structure as an H9 door-opener in the template line." | Point 2 of the lead's addition: an honest "we already have it", with what was examined. |
+| REVENUE-OPPORTUNITIES §D #19 ("Lemon Squeezy, Gumroad") and B83's 2026-11-18 leg (Kit Free as the H3 store) | store candidates | Lemon Squeezy takes no new sign-ups and shuts on 2027-03-31; Kit's commerce sells only from 39 countries, neither Türkiye nor the UAE; Stripe does not list Türkiye; **Gumroad and Polar pay out to both** (their own pages, `h3-digital.md` §1) | Facts changed in 2026. |
 | §9 "What waits on him" | no item for the factory | add: the decision to start the factory (new work starts on his word); the KDP account, tax interview and payout; the Ramadan 2027 window (an account by late December if it is to be used); the classification table of §P5 (one decision); the boundary questions of §P7 | — |
 
-<<P11-UNFINISHED>>
+## P11. What I could not finish, exactly, and why
+
+- **The KDP upload form's live wording** (and whether it asks which AI tool was used): reading it needs a KDP
+  sign-in, which this job forbids. The form is described from one independent guide (ebookpbook, 2026-05-27). The
+  first time the holding's account opens the Content tab, the publisher seat records the exact wording into the
+  resolver's rule (§P5 point 4).
+- **Whether a non-AI program's output counts as "AI-generated" for Amazon, Etsy or TPT:** none of them says.
+  Getty alone says in writing that non-AI software output is not AI. Our R1/R2 line in §P5 is a reading for the
+  lead to take to him once.
+- **The session's shared web-search budget (200 calls) ran out** during the research; the session forbids
+  searching around it. Not found as a result: Pinterest/TikTok-to-sales attribution data for books; K-lytics niche
+  reports; Papermark's $4M post; Dub's announcement; Spotify's audiobook royalty; Teachers Pay Teachers' official AI
+  definition; the Thaler v. Perlmutter text (cited from the research hand's memory, decided 2025-03-18); evidence
+  for personalised-book market size (named as a proven category without a figure).
+- **Sales numbers of any kind for our own lines** — nothing is measured until Trial 1 runs; every profit figure in
+  §P3 is the marketplace's rate times an assumption, labelled as such.
+- **The FramWork store (A19):** not found by search; its sales are unknown.
+- **Amazon's pages** were read through the reading chain from a European IP (prices showed in EUR); dollar prices
+  quoted come from the reel's screen and the KDP calculators, not from today's US page.
+- **Not tested here, on purpose:** any generator, the line-art pipeline, any upload — this job writes analysis only.
