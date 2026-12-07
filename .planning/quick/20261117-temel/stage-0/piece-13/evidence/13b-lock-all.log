@@ -1,0 +1,488 @@
+== HEAD c5f962a5cf01937615fe74a8b10a0e705370b5bb
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 560ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-U0i9uL/candidate/foundation/tests
+
+ ↓ bench/instance.test.ts (17 tests | 17 skipped)
+ ↓ bench/pure-decisions.test.ts (21 tests | 21 skipped)
+ ↓ bench/guard-connection.test.ts (20 tests | 20 skipped)
+ ↓ bench/removal-authority.test.ts (17 tests | 17 skipped)
+ ↓ bench/closed-to-the-environment.test.ts (8 tests | 8 skipped)
+ ↓ bench/no-unchecked-removal.test.ts (14 tests | 14 skipped)
+ ↓ bench/host-lock.test.ts (12 tests | 12 skipped)
+ ↓ bench/the-removal-proved.test.ts (6 tests | 6 skipped)
+ ↓ bench/planted-on-the-logins.test.ts (8 tests | 8 skipped)
+ ↓ bench/instance-unfinished.test.ts (6 tests | 6 skipped)
+ ↓ bench/status-of.test.ts (9 tests | 9 skipped)
+ ↓ bench/planted-on-the-make.test.ts (4 tests | 4 skipped)
+ ↓ bench/state-directory.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-decision.test.ts (8 tests | 8 skipped)
+
+ Test Files  14 skipped (14)
+      Tests  156 skipped (156)
+   Start at  20:19:10
+   Duration  2.22s (transform 143ms, setup 0ms, collect 783ms, tests 0ms, environment 1ms, prepare 449ms)
+
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > seen first: with every variable planted in this process, a client built from the address alone holds what the shell planted, and one built from an address that says no part takes its user, password, host, port and database from the shell too — every variable put back (count 1)
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > with every variable planted in this process, a client built from closedToTheEnvironment({ the address, 7 s, dxb-foundation-bench }) holds none of them — every parameter as the address and the rule say it, its own result format text, its connect timer the bound given, the server told the address's user and database, the name, no replication and the encoding option — every variable put back (count 1)
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > with every variable planted in this process, a client built from closedToTheEnvironment({ the address, 7 s, dxb-foundation-chain }) holds none of them — every parameter as the address and the rule say it, its own result format text, its connect timer the bound given, the server told the address's user and database, the name, no replication and the encoding option — every variable put back (count 1)
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its user unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back (count 1)
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its host unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back (count 1)
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its port unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back (count 1)
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its database unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back (count 1)
+CASE added foundation/tests/bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its user, host, port and database (an address that is no URL) unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the form the sixteen held (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the same respelled: other quotes, spaces, another bound, the catch on a line of its own (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal's rejection taken by then's second handler, further down its chain (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal's rejection taken by a catch after a finally (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal under void (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal in a try whose catch does nothing (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the helper itself swallowed, in the afterAll of a module that makes an instance (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — an afterAll that removes another way, checked or not, in a module that makes an instance by up (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — two afterAlls in a module that makes an instance after a signal, one of them without the helper (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a module that makes an instance and holds no afterAll (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the checked form: the helper in the afterAll, under a try with a finally, and the module's own down checked (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a module that makes no instance, with an afterAll of its own (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the form only mentioned — in comments and in texts — by a file that makes no instance (count 1)
+CASE added foundation/tests/bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > fresh, nothing planted, makes the instance the cases stand on: INSTANCE_UP, listed (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins, nothing planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > seen first, on this instance — a session nobody guards: with nothing planted a client backend, under no name, answering a query with parameters; PGAPPNAME alone — under the planted name; PGOPTIONS alone — refused by the server, 42704; PGSSLMODE=require and PGSSLNEGOTIATION=direct alone — ended by the driver; PGREPLICATION=database alone — a walsender, refusing a query with parameters, 08P01; every variable together — ended (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGSSLMODE=require planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGSSLNEGOTIATION=direct planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGREPLICATION=database planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own (count 1)
+CASE added foundation/tests/bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > down → INSTANCE_DOWN (count 1)
+CASE added foundation/tests/bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLMODE=require planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender (count 1)
+CASE added foundation/tests/bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLNEGOTIATION=direct planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender (count 1)
+CASE added foundation/tests/bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGREPLICATION=database planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender (count 1)
+CASE added foundation/tests/bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender (count 1)
+CASE added foundation/tests/bench/the-removal-proved.test.ts > piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > it begins with nothing standing: down → exit 0, and nothing of the bench stands (count 1)
+CASE added foundation/tests/bench/the-removal-proved.test.ts > piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (c) no instance at all → the helper passes: its down answered INSTANCE_ABSENT, and status says INSTANCE_ABSENT (count 1)
+CASE added foundation/tests/bench/the-removal-proved.test.ts > piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (b) the removal refused — the host lock held by this process → the helper throws, naming LOCK_REFUSED; status still INSTANCE_ABSENT (count 1)
+CASE added foundation/tests/bench/the-removal-proved.test.ts > piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > a cleanup that failed is a failure of the module (§6.3.1): a module whose one case passes, run by itself while this process holds the host lock — the case passed with its afterAll's refusal on it, the module failed, and the lock's judge names the file failed (count 1)
+CASE added foundation/tests/bench/the-removal-proved.test.ts > piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > — the same module run by itself with the host lock free: its case passed with nothing on it, the module passed, and the judge finds nothing (count 1)
+CASE added foundation/tests/bench/the-removal-proved.test.ts > piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (a) a module that made an instance and failed a step before its end, run by itself: the make passed, the step failed by its own expectation, its own down never ran, nothing of its afterAll on any case — the helper there removed the instance (down said INSTANCE_DOWN) — and after it status says INSTANCE_ABSENT; nothing of the bench stands (count 1)
+PROTECTED added foundation/tests/bench/closed-to-the-environment.test.ts
+PROTECTED added foundation/tests/bench/fixtures/a-module-run-by-itself.ts
+PROTECTED added foundation/tests/bench/fixtures/a-session-nobody-guards.ts
+PROTECTED added foundation/tests/bench/fixtures/modules/a-step-before-the-end-fails.module.ts
+PROTECTED added foundation/tests/bench/fixtures/modules/every-case-passes.module.ts
+PROTECTED added foundation/tests/bench/fixtures/modules/vitest.config.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/bench/fixtures/the-callers-shell.ts
+PROTECTED added foundation/tests/bench/fixtures/unchecked-removals.ts
+PROTECTED changed foundation/tests/bench/instance-unfinished.test.ts
+PROTECTED changed foundation/tests/bench/instance.test.ts
+PROTECTED added foundation/tests/bench/no-unchecked-removal.test.ts
+PROTECTED added foundation/tests/bench/planted-on-the-logins.test.ts
+PROTECTED added foundation/tests/bench/planted-on-the-make.test.ts
+PROTECTED added foundation/tests/bench/the-removal-proved.test.ts
+PROTECTED added foundation/tests/chain/fixtures/a-run-in-its-own-process.ts
+PROTECTED added foundation/tests/chain/fixtures/by-hand.ts
+PROTECTED added foundation/tests/chain/fixtures/chain-files.ts
+PROTECTED added foundation/tests/chain/fixtures/chain-on-disk.ts
+PROTECTED added foundation/tests/chain/fixtures/command.ts
+PROTECTED added foundation/tests/chain/fixtures/looking.ts
+PROTECTED added foundation/tests/chain/fixtures/refusal.ts
+PROTECTED added foundation/tests/chain/fixtures/running.ts
+PROTECTED added foundation/tests/chain/fixtures/throwaway-database.ts
+PROTECTED added foundation/tests/roles/fixtures/bench-command.ts
+PROTECTED added foundation/tests/roles/fixtures/catalogue.ts
+PROTECTED added foundation/tests/roles/fixtures/server-log.ts
+PROTECTED added foundation/tests/roles/fixtures/tcp-logins.ts
+PROTECTED added foundation/tests/roles/fixtures/the-logins-file.ts
+PROTECTED added foundation/tests/roles/fixtures/the-run.ts
+LOCK_WRITTEN piece=piece-1 cases=156 protected=62
+== lock piece-1 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 537ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-0DNoAn/candidate/foundation/tests
+
+ ↓ lock/lock-anew.test.ts (19 tests | 19 skipped)
+ ↓ lock/verify-structure.test.ts (19 tests | 19 skipped)
+ ↓ lock/verify-anew.test.ts (16 tests | 16 skipped)
+ ↓ lock/verify-run.test.ts (14 tests | 14 skipped)
+ ↓ lock/pure-texts.test.ts (25 tests | 25 skipped)
+ ↓ lock/judge-structure.test.ts (28 tests | 28 skipped)
+ ↓ lock/lock-command.test.ts (27 tests | 27 skipped)
+ ↓ lock/judge-run.test.ts (20 tests | 20 skipped)
+ ↓ lock/verify-copy.test.ts (6 tests | 6 skipped)
+ ↓ lock/lock-anew-refusals.test.ts (25 tests | 25 skipped)
+ ↓ lock/lock-closure.test.ts (10 tests | 10 skipped)
+ ↓ lock/verify-anew-reading.test.ts (27 tests | 27 skipped)
+ ↓ lock/verify-judge.test.ts (6 tests | 6 skipped)
+ ↓ lock/lock-baseline.test.ts (8 tests | 8 skipped)
+ ↓ lock/verify-all.test.ts (5 tests | 5 skipped)
+
+ Test Files  15 skipped (15)
+      Tests  255 skipped (255)
+   Start at  20:19:14
+   Duration  1.74s (transform 117ms, setup 0ms, collect 235ms, tests 0ms, environment 1ms, prepare 474ms)
+
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./a.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/b.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./types.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./side-effect.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./c.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./d.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./many.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/refusal-of.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/ordered-steps.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./later.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./x.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./y.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./z.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/late.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second.js
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/third.mjs
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/fourth
+NOTE unresolved-import foundation/tests/lock/fixtures/fixture-files.ts ../shared/doubled.ts
+LOCK_WRITTEN piece=piece-2 cases=255 protected=41
+== lock piece-2 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 575ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-rvMEAh/candidate/foundation/tests
+
+ ↓ chain/read-chain.test.ts (33 tests | 33 skipped)
+ ↓ chain/compare.test.ts (13 tests | 13 skipped)
+ ↓ chain/on-the-bench.test.ts (72 tests | 72 skipped)
+ ↓ chain/answer.test.ts (13 tests | 13 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  131 skipped (131)
+   Start at  20:19:18
+   Duration  902ms (transform 212ms, setup 0ms, collect 443ms, tests 0ms, environment 0ms, prepare 134ms)
+
+LOCK_WRITTEN piece=piece-3 cases=131 protected=42
+== lock piece-3 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 585ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-L7TYlR/candidate/foundation/tests
+
+ ↓ passes/read-passes.test.ts (92 tests | 92 skipped)
+ ↓ passes/answer.test.ts (10 tests | 10 skipped)
+ ↓ passes/on-the-bench.test.ts (117 tests | 117 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  219 skipped (219)
+   Start at  20:19:20
+   Duration  716ms (transform 227ms, setup 0ms, collect 393ms, tests 0ms, environment 0ms, prepare 96ms)
+
+LOCK_WRITTEN piece=piece-4 cases=219 protected=53
+== lock piece-4 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 561ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-gffznK/candidate/foundation/tests
+
+ ↓ roles/without-the-bench.test.ts (20 tests | 20 skipped)
+ ↓ roles/on-a-fresh-instance.test.ts (35 tests | 35 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  55 skipped (55)
+   Start at  20:19:23
+   Duration  567ms (transform 217ms, setup 0ms, collect 345ms, tests 0ms, environment 0ms, prepare 64ms)
+
+PROTECTED added foundation/tests/bench/fixtures/a-module-run-by-itself.ts
+PROTECTED added foundation/tests/bench/fixtures/a-session-nobody-guards.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/bench/fixtures/the-callers-shell.ts
+PROTECTED added foundation/tests/bench/fixtures/unchecked-removals.ts
+PROTECTED changed foundation/tests/roles/on-a-fresh-instance.test.ts
+LOCK_WRITTEN piece=piece-5 cases=55 protected=63
+== lock piece-5 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 533ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-YbsM4n/candidate/foundation/tests
+
+ ↓ snapshot/without-the-bench.test.ts (45 tests | 45 skipped)
+ ↓ upgrade/upgraded.test.ts (13 tests | 13 skipped)
+ ↓ upgrade/chain-at-bent.test.ts (18 tests | 18 skipped)
+ ↓ upgrade/chain-at.test.ts (24 tests | 24 skipped)
+ ↓ snapshot/a-file-left-out.test.ts (6 tests | 6 skipped)
+ ↓ upgrade/clean.test.ts (5 tests | 5 skipped)
+ ↓ snapshot/on-a-fresh-instance.test.ts (68 tests | 68 skipped)
+ ↓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests | 8 skipped)
+ ↓ outside/on-a-fresh-instance.test.ts (27 tests | 27 skipped)
+ ↓ upgrade/without-the-bench.test.ts (102 tests | 102 skipped)
+ ↓ outside/without-the-bench.test.ts (146 tests | 146 skipped)
+
+ Test Files  11 skipped (11)
+      Tests  462 skipped (462)
+   Start at  20:19:25
+   Duration  1.96s (transform 305ms, setup 0ms, collect 842ms, tests 0ms, environment 1ms, prepare 339ms)
+
+PROTECTED added foundation/tests/bench/fixtures/a-module-run-by-itself.ts
+PROTECTED added foundation/tests/bench/fixtures/a-session-nobody-guards.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/bench/fixtures/the-callers-shell.ts
+PROTECTED added foundation/tests/bench/fixtures/unchecked-removals.ts
+PROTECTED changed foundation/tests/outside/on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/snapshot/a-file-left-out.test.ts
+PROTECTED changed foundation/tests/snapshot/on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/upgrade/clean.test.ts
+PROTECTED changed foundation/tests/upgrade/upgraded.test.ts
+LOCK_WRITTEN piece=piece-6 cases=462 protected=121
+== lock piece-6 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 576ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-PJ8Ih1/candidate/foundation/tests
+
+ ↓ separation/the-attempts-on-a-fresh-instance.test.ts (32 tests | 32 skipped)
+ ↓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests | 7 skipped)
+ ↓ separation/the-text-on-a-fresh-instance.test.ts (45 tests | 45 skipped)
+ ↓ separation/without-the-bench.test.ts (91 tests | 91 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  175 skipped (175)
+   Start at  20:19:30
+   Duration  888ms (transform 255ms, setup 0ms, collect 459ms, tests 0ms, environment 0ms, prepare 132ms)
+
+PROTECTED added foundation/tests/bench/fixtures/a-module-run-by-itself.ts
+PROTECTED added foundation/tests/bench/fixtures/a-session-nobody-guards.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/bench/fixtures/the-callers-shell.ts
+PROTECTED added foundation/tests/bench/fixtures/unchecked-removals.ts
+PROTECTED changed foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/separation/the-text-on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts
+LOCK_WRITTEN piece=piece-7 cases=175 protected=108
+== lock piece-7 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 570ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-9rnX7O/candidate/foundation/tests
+
+ ↓ liveness/on-a-fresh-instance.test.ts (30 tests | 30 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  30 skipped (30)
+   Start at  20:19:32
+   Duration  279ms (transform 121ms, setup 0ms, collect 165ms, tests 0ms, environment 0ms, prepare 35ms)
+
+PROTECTED added foundation/tests/bench/fixtures/a-module-run-by-itself.ts
+PROTECTED added foundation/tests/bench/fixtures/a-session-nobody-guards.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/bench/fixtures/the-callers-shell.ts
+PROTECTED added foundation/tests/bench/fixtures/unchecked-removals.ts
+PROTECTED changed foundation/tests/liveness/on-a-fresh-instance.test.ts
+LOCK_WRITTEN piece=piece-8 cases=30 protected=82
+== lock piece-8 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 560ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-MGzhjo/candidate/foundation/tests
+
+ ↓ broadcast/delivery-watch-without-the-bench.test.ts (14 tests | 14 skipped)
+ ↓ broadcast/delivery-on-a-fresh-instance.test.ts (22 tests | 22 skipped)
+ ↓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests | 41 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  77 skipped (77)
+   Start at  20:19:35
+   Duration  620ms (transform 163ms, setup 0ms, collect 306ms, tests 0ms, environment 0ms, prepare 97ms)
+
+PROTECTED added foundation/tests/bench/fixtures/a-module-run-by-itself.ts
+PROTECTED added foundation/tests/bench/fixtures/a-session-nobody-guards.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/bench/fixtures/the-callers-shell.ts
+PROTECTED added foundation/tests/bench/fixtures/unchecked-removals.ts
+PROTECTED changed foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/broadcast/the-door-on-a-fresh-instance.test.ts
+LOCK_WRITTEN piece=piece-9 cases=77 protected=95
+== lock piece-9 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 544ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-rGEGZH/candidate/foundation/tests
+
+ ↓ clock/on-a-platform-closed-to-public.test.ts (9 tests | 9 skipped)
+ ↓ clock/on-a-fresh-instance.test.ts (19 tests | 19 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  28 skipped (28)
+   Start at  20:19:37
+   Duration  429ms (transform 116ms, setup 0ms, collect 218ms, tests 0ms, environment 0ms, prepare 62ms)
+
+PROTECTED added foundation/tests/bench/fixtures/a-module-run-by-itself.ts
+PROTECTED added foundation/tests/bench/fixtures/a-session-nobody-guards.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/bench/fixtures/the-callers-shell.ts
+PROTECTED added foundation/tests/bench/fixtures/unchecked-removals.ts
+PROTECTED changed foundation/tests/clock/on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/clock/on-a-platform-closed-to-public.test.ts
+LOCK_WRITTEN piece=piece-10 cases=28 protected=73
+== lock piece-10 exit=0
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 540ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-43LAlq/candidate/foundation/tests
+
+ ↓ additions/git-failures.test.ts (13 tests | 13 skipped)
+ ↓ additions/index-not-read.test.ts (12 tests | 12 skipped)
+ ↓ additions/report-kinds-and-places.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-range.test.ts (17 tests | 17 skipped)
+ ↓ additions/command-reads-only-commits.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-text.test.ts (6 tests | 6 skipped)
+ ↓ additions/place-of-a-path.test.ts (74 tests | 74 skipped)
+ ↓ additions/command-order-and-no-git.test.ts (11 tests | 11 skipped)
+ ↓ additions/command-exits.test.ts (18 tests | 18 skipped)
+ ↓ additions/caller-environment.test.ts (17 tests | 17 skipped)
+ ↓ additions/commit-graph-not-obeyed.test.ts (3 tests | 3 skipped)
+ ↓ additions/history-not-whole.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-octopus-and-gitlink.test.ts (2 tests | 2 skipped)
+ ↓ additions/the-throwaway-repository.test.ts (4 tests | 4 skipped)
+ ↓ additions/office-words.test.ts (37 tests | 37 skipped)
+ ↓ additions/reader-gone.test.ts (3 tests | 3 skipped)
+ ↓ additions/negated-side.test.ts (4 tests | 4 skipped)
+
+ Test Files  17 skipped (17)
+      Tests  242 skipped (242)
+   Start at  20:19:39
+   Duration  1.99s (transform 98ms, setup 0ms, collect 240ms, tests 0ms, environment 2ms, prepare 551ms)
+
+LOCK_WRITTEN piece=piece-11 cases=242 protected=42
+== lock piece-11 exit=0

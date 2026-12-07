@@ -735,6 +735,33 @@ still keeps the last. No audit yet: piece 13 has one blind pass after part 13d. 
 Opus 5.5 hands at max (387k the tests, 260k the code). **For 13b:** it touches locked test fixtures — locks 1 and
 5–10 are made again after it, by the same order (tests alone, code, locks).*
 
+*Done, part 13b of five (2026-12-07; the contract: `piece-13/SPEC.md` §6) — the timeout measured, the bench's own
+connections closed, a removal that is proved. **The timeout:** not found. Every lock three times alone and lock 8
+twenty times beside a second load, with an outside witness on the bench's port every 500 ms: no strike in 23 runs,
+the port's slowest answer 22 ms of 6,547 (`piece-13/evidence/13b-timeout/`); with the four kept strikes of
+2026-11-30 and 2026-12-07 (all in full runs, on an instance that had answered seconds before) that says only "not
+on a quiet machine, and not by CPU load alone". Nothing was changed for it; PLAN §12's row stays open as "named
+with what was tried", and **13d's command runs the witness (`probe.mjs`) beside every full run and keeps its log**.
+**The connections:** `closedToTheEnvironment`, exported by the bench package, is the one rule — the bench's three
+connections (`dxb-foundation-bench`) and the chain's sessions (`dxb-foundation-chain`) are made through it, the
+chain's copy is gone, its refusal keeps its words and its moment. Proved by the real command with the driver's
+variables planted on `fresh` and on `logins`, and pure from a client built with every variable planted. Measured
+on the way: on the bench's own connections `PGREPLICATION=database` ends nothing — `postgres` holds REPLICATION
+and the make was served by a walsender; the case sees it by the new instance's walsender count. **The removal:**
+one helper removes the instance and proves it gone (`down`, then `status`); the seventeen modules that make an
+instance end by it — a cleanup that failed is the module's failure — and a case reads the tree for any unchecked
+removal. Commits: `74d8a3e9` the measurement and the contract · `ca3005e8` the tests (40 new cases) · `c5f962a5`
+the code (+73 −44 in six files) · `c299477b` the seven locks whose inputs changed (1, 5–10), nothing removed.
+`verify --all` at `c299477b`: the typecheck 0, eleven locks green (lock 1 now 156 cases), piece 13 owed, no
+timeout (`piece-13/evidence/13b-verify-all.log`). **Open, for piece 13's one audit to weigh:** an address whose own
+query gives an empty value to a word the rule answers (`?replication=`, `?options=`) lets the planted variable back
+in — inherited from piece 3's rule, no address in use has a query, measured by the code's hand and not closed;
+`PGBINARY` is left open on purpose (§6.2.3); no test pins the chain's refusal's words (compared by a before/after
+probe, not kept); that the server sees the two names was not observed. Not taken from Sol's B5: §6.3.4. Costs:
+two Opus 5.5 hands at max (485k the tests, 263k the code). **For 13c:** the read login is the bench's (SPEC §3
+decisions 1 and 2), made through the same one rule; its tests need `logins`' file to know a fifth name or a file
+of its own — the contract decides.*
+
 **14 — the stage's verdict.** All of: `BENCH_GREEN` at the final revision; pieces 9, 10 and 12 passed, or each open
 finding named as an open condition; one blind audit pass by two auditors over the stage's commits — its GPT auditor's
 pass is the one pieces 1 and 2 are owed, and it answers what piece 8 left open (whether the functions pass strips a
