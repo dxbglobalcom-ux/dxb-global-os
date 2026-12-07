@@ -704,8 +704,9 @@ foundation's lead writes them into the plan as one adaptation. Told to him and f
 job of days or weeks lives on its desk; every client's own place and card; the one memory and its levels (B87's
 file, with the lead's proposal for the card's form). The board lists for the remaining items' subjects were fetched
 again by a gatherer and live in that session's conversation. Item 28's three functions without a row: the check was repeated in the rows' text and the lead's evaluation with
-the proposed legs stands in `ITEM-28-THREE-FUNCTIONS.md` — written into no row; he asked for the evaluation and for
-it to be handled through the hand-over on 2026-12-08, not for the rows to be changed.
+the legs' text stands in `ITEM-28-THREE-FUNCTIONS.md`. He had asked for an evaluation, not an order; told so, he left
+the decision to the engineer, and the three were written as legs of B05, B64 (B67 its proof) and B88 (ledger
+`three-functions-without-a-row-written-as-legs-2026-12-07`).
 Still open with him, said once: thinning the revenue row's board line. His plan for 2026-12-08: two sessions — the
 foundation's bench and this job, finished that day; hand-over `DEVIR-2026-12-07-d.md`. Next, on his word: item 14 (A11).
 

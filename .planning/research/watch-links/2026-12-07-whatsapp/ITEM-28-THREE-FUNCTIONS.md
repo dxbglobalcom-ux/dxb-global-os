@@ -1,12 +1,13 @@
 # Item 28 — the three functions without an owning row: the lead's evaluation and proposed designs
 
-**Not ordered by him and not written into any row.** On the night of 2026-12-07 he sent the earlier telling of item
+**Written into B05, B64 and B88 as legs in the end, on the engineer's judgement by his delegation** (ledger
+`three-functions-without-a-row-written-as-legs-2026-12-07`: "sen uygun görüyorsan, yapılması uygunsa yap tabii ki…
+Uzmanı olmadığım için yap veya yapma diyemem"). This file keeps the evaluation and how it went. On the night of 2026-12-07 he sent the earlier telling of item
 28 back and asked for an evaluation and an opinion, to be handled through the hand-over note on 2026-12-08 — his
 words: "Bunu düşün, yap, tasarla ve ne düşünüyorsun?… bunu devir olarak yarın ki işte…" and, corrected the same
 night: "ben onu sana onu yap diye atmadım. Değerlendirdin mi? Ne düşünüyorsun falan, onları devir notunda hallet
 yazmanı istedim." The session first wrote the three as legs of B05, B64 and B88 with a ledger entry; that was a
-misreading and was taken back the same night. What stands below is the evaluation only. A row is widened on his
-word.
+misreading and was taken back the same night; then, on the words above, written again.
 
 **The check, repeated in the rows' text across the whole board (the first one had read titles only):** six of the
 nine functions have their rows (marketing — B28, B83's channels; sales — B84, B83's customer desk; operations — B64,
