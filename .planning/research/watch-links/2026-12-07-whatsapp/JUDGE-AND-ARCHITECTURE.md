@@ -677,7 +677,23 @@ Sonnet only fetches, Opus at high reads and brings what matters, the analysis an
 watch-links door); **one master per office, a library of skills, no chain of agents** (B43, B41); PYNK's ad recipe
 taken with real review counts and press logos (B43); MCP subscriptions first, an API second (B43). The studio's
 first trial is run at its time, not now. He will send more revenue-idea videos — among them platforms the holding
-joins to be chosen for jobs — to be joined with these. Next: item 14 (A11).
+joins to be chosen for jobs — to be joined with these.
+
+**The system links — items 20, 21 (A09, A28, with İsa Nurdoğdu's video) and 28 (A19) — told out of order on his
+word, and the talk about how the holding works.** His rulings, each in the ledger: one master per office, a
+library of skills, no chain of agents on tied work — separate jobs may go to separate hands; decided together on the
+report, not his alone (wishes §7; B64, B85, B41). A link is analysed only after the holding's own system and the
+board's rows on its subject are known (the watch-links door; he confirmed it). Stale persona text removed from the
+board and C41 closed. B41's leg holds the comparison he asked for — what we had written, what the links add, what is
+not taken. **Open with him, each said once, none answered:** the five additions to the worker design (the book
+shrinks at each model generation; a book only where a gap was seen; a twice-written script becomes the book's tool;
+a size limit; trial cases per version) — his word, then the foundation's lead carries them as an adaptation of the
+plan; three functions without a row (bookkeeping and tax → B05, the agents' lifecycle → B64, the legal study → B88)
+as legs; thinning the revenue row's board line. His 13-second voice note on A25 is still unheard. He was still
+reading and talking about the working system when the session handed over at its context mark; the telling has not
+moved on. Next, when he says so: item 14 (A11), then 15–19 and 22–27 — the board lists for the studio, client
+finding and digital products are already gathered (in the predecessor's conversation; B43, B88 and B83 carry what
+was read at its place).
 
 **Item 4 — the device farm (B89), set aside by him for now.** What stands: `.planning/board-rows/B89.md` (his words
 of the evening) and `.planning/quick/20261207-cihaz-ciftligi/DEVIR-2026-12-07.md`. Fifteen virtual phones for
