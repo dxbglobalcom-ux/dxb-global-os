@@ -22,6 +22,8 @@ export type LockFile = {
   protected: Record<string, string>;
   scripts: Record<string, string>;
   cases: LockedCase[];
+  /** The reasons this lock was made anew on purpose, oldest first — never sorted; absent when it never was. */
+  remade?: string[];
 };
 
 export { judgeRun, judgeStructure } from "./judge.ts";

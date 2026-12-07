@@ -12,6 +12,7 @@
     "graph:check": "node scripts/governance/graph-refresh.mjs --check",
     "tools:test": "vitest run --config tools/tests/vitest.config.ts",
     "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench/src/command/cli.ts",
     "foundation:seat-trial": "node foundation/seat/src/trial.ts",
     "foundation:typecheck": "tsc -p foundation/tsconfig.json",
     "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",

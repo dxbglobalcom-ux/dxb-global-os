@@ -84,3 +84,110 @@ its Done note stands in BUILD.md. Piece 13's single audit pass comes after 13d, 
   also that proof's first.
 - One bench runner at a time on this machine; a full round is the background command itself, from a script that
   sets its own `oom_score_adj`.
+
+## 5. Part 13a — the contract: a lock made anew on purpose
+
+Written by the lead (session 6c5512de, Fable 5.2, 2026-12-07) from PLAN.md §12 ("Left by 2 | a lock cannot be made
+anew on purpose | piece 13 | a lock remade with its recorded reason"), `piece-2/SPEC.md` (§3–§5, lines 143–148,
+291–295, 446–450), FACTS §6, and the tool's source read whole where it decides (`cli.ts`, `lock.ts`, `lockfile.ts`,
+`structure.ts`, `verify.ts`, `making.ts` 65–104, `index.ts`). Everything of `piece-2/SPEC.md` that this section does
+not name stands unchanged.
+
+### 5.1 The defect it closes
+
+A lock's text is a function of the index: the same input gives the same bytes. A commit that changed
+`foundation/locks/` together with a path no lock protects is `lock-commit-impure` for every piece whose lock commit is
+that commit or an older one, and making the lock again writes the same bytes — so no later commit can move the lock
+commit past it. Once such a commit is pushed, the piece is red for ever. The tool gets one way to change a lock's
+bytes on purpose, and the purpose is written into the lock.
+
+### 5.2 The record — `remade`
+
+The lock file gains one optional field, last in the text, after `cases`:
+
+```json
+"remade": ["<reason>", "<reason>"]
+```
+
+- The reasons stand in the order they were given, oldest first. **This list is never sorted** — it is the one list
+  of the lock file whose order is its meaning.
+- A lock that was never made anew has **no** `remade` key: an empty list is not a lock file (one spelling per state).
+  So a lock made by the tool of this part, for a piece never made anew, has the bytes the tool before it wrote.
+- `format` stays `1`. **[lead]** The tool of an older lock commit reads the lock files of later commits when it
+  judges purity (`structure.ts` 13–17) and takes a text of another format for no lock at all; it ignores a key it does
+  not know. A new format would turn older judges blind; a new optional key does not.
+- **A reason** is a text of 1 to 200 characters that holds no control character (so no line break) and neither
+  begins nor ends with white space. Anything else is refused where it is given, and is not a lock file where it is read.
+
+### 5.3 `lock <piece> [<dir>…] [--anew <reason>]`
+
+1. **Without `--anew`** the lock is made as before, and `remade` is carried from HEAD's lock unchanged. `lock` run
+   again on an unchanged index still writes the same bytes and leaves `git status` empty — for a lock that holds
+   `remade` too.
+2. **With `--anew <reason>`** the lock is made as before — from the index, against HEAD's lock, every refusal of
+   §5 `lock` standing — and its `remade` is HEAD's list with `<reason>` added at its end. The lock's bytes therefore
+   differ from HEAD's even when nothing else does. Nothing is staged, nothing is committed.
+3. It is made against HEAD's list, not the working tree's: the same call run twice before the commit writes the same
+   bytes both times (one reason added, not two).
+4. **Said:** after the difference's lines and before `LOCK_WRITTEN …`, one line `REMADE <n> <reason>`, `<n>` the
+   length of the list just written. `LOCK_WRITTEN`'s own line is unchanged. Without `--anew` no `REMADE` line is said.
+5. **Refused** (`LOCK_REFUSED <why>`, exit 2, the standing lock file left as it stood): `--anew` with no value; a
+   reason that is not one (5.2); `--anew` given twice; `--anew` for a piece that has no lock at HEAD — there is
+   nothing to make anew, a first lock is `lock <piece> <dir>…`; `--anew` beside `verify`.
+
+### 5.4 `verify`
+
+1. A lock whose `remade` is present and is not a non-empty list of reasons is not a lock file: `LOCK_REFUSED`, exit
+   2, as for any text that is not the piece's lock.
+2. For a lock that holds `remade`, the judge says, before any offence and whatever the verdict, one line
+   `NOTE lock-remade <n> <the last reason>`. A note, never an offence: whoever reads a verdict sees that the lock
+   was made anew on purpose, and why.
+3. Nothing else of `verify` changes. The lock commit is still the newest commit that changed the piece's lock file,
+   and purity is still judged from it to the base — which is exactly why a lock made anew, committed alone, heals.
+
+### 5.5 The proof — "a lock remade with its recorded reason"
+
+On the fixture repository, by the real command:
+
+- **The trap, shown first.** A commit that holds the piece's lock together with a path no lock protects →
+  `verify` says `lock-commit-impure <commit> <path>`, `LOCK_RED`. `lock <piece>` after it writes HEAD's bytes;
+  `git status` is empty; the piece is still red.
+- **The heal.** `lock <piece> --anew "<reason>"`, the lock file committed alone → `verify` says
+  `NOTE lock-remade 1 <reason>` and `LOCK_GREEN`; the lock at HEAD holds `"remade": ["<reason>"]` as its last key.
+- **A second time.** `--anew "<another>"` → the list holds both, the first first; the note says `2 <another>`.
+- **It heals one piece, not its neighbours.** With two locked pieces whose lock commits are both at or before the
+  impure commit, making one anew leaves the other red with the same offence until it is made anew too. (Several lock
+  files may share one commit: a commit of lock files alone is pure.)
+- **Carried.** After a lock made anew is committed, a protected test is changed and `lock <piece>` run without
+  `--anew`: the new lock holds the same `remade`, and no `REMADE` line is said.
+- **Every refusal of 5.3 item 5 and 5.4 item 1**, each a case; a refused call leaves the lock file's bytes as they stood.
+- **The pure text.** `serializeLock` writes `remade` last and in the given order (a case whose reasons are not in
+  sorted order); writes no key for a lock without it; `parseLock` answers `undefined` for an empty list, a list
+  holding a text that is not a reason, and a `remade` that is not a list.
+- A case never recomputes its expected text the way the code would: reasons, notes and the lock's last lines are
+  written out.
+
+### 5.6 Not taken, with the reason **[lead]**
+
+- **"The history only grows", checked by `verify`** (the lock's `remade` begins with the list of the lock before
+  it). A hand that edits a lock file can already drop a case, and nothing checks that either: the lock is the lead's
+  record and its difference is read by the lead at every lock commit. One field guarded alone would say more than it holds.
+- **A date or an author in the record.** The lock's text holds nothing that depends on when or by whom it was
+  made; the commit carries both.
+
+### 5.7 The frame, the order of commits, and one departure from the door's order **[lead]**
+
+The tool's own files are protected in every lock (`piece-2/SPEC.md` §4): a lock made before the tool's code changes
+is red by construction the moment it does. "Tests locked, then the code" would therefore cost every lock made twice.
+The same guarantee — the code is judged by tests its writer could not touch — is kept another way:
+
+1. **The frame** — one commit: the root script `foundation:bench` = `node foundation/bench/src/command/cli.ts`
+   (the path is final: a script's text stands in every lock, so it is chosen once) with a stub that says
+   `BENCH_NOT_BUILT` and exits 1; `LockFile` gains `remade?: string[]`. From here every lock is red until step 4.
+2. **The tests** — by one Opus 5.5 hand at max, in `foundation/tests/lock/`, committed alone by the lead after they
+   are seen red for the right reason (`--anew is not known`; no `remade` written).
+3. **The code** — by another Opus 5.5 hand at max, in `foundation/lock/src/` only. The lead reads every line, sees
+   `git diff <tests' commit> -- foundation/tests/` empty, and commits it alone.
+4. **Every lock made again, once** — `lock piece-1` … `lock piece-11` from the index, without `--anew` (their inputs
+   changed; nothing is being healed), one commit of the eleven lock files and nothing else.
+5. `foundation:typecheck`, then `verify --all --rev HEAD` as the background command itself: eleven green, `owed=1`.
