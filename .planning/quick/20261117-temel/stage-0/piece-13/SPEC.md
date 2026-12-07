@@ -755,3 +755,36 @@ code's commit; their run directories are 13d's evidence. Until 13e the whole is 
    `git diff <tests' commit> -- foundation/tests/` empty; committed alone.
 4. **Every lock made again once**, one commit of lock files alone; then the proof alone, then the whole, as one
    background chain with the lead's reading between them.
+
+### 8.9 What the tests' hand measured and fixed, and how this contract reads after it **[lead, 2026-12-08]**
+
+The tests are `foundation/tests/bench-command/` at `8e5a3ef9` (423 cases); where a sentence above leaves a thing
+open, the tests' reading and this section hold.
+
+1. **How a program is stopped — measured, and 8.3 is corrected.** A stop that kills the running `up` outright
+   leaves an instance: the bench's `up` starts its make in a group of its own, the make outlives the kill and
+   keeps the host lock, and the removal's `down` is refused (`LOCK_REFUSED`; `status` then says
+   `INSTANCE_FOREIGN`). So, at a bound and when told to stop alike: **the program's group is sent SIGTERM and the
+   command waits for it to end** — the bench's own commands then stop in order and remove what they made — and
+   SIGKILL follows only when the group has not ended after a grace of 200 s (longer than the make's own bound).
+   The removal starts only after the stopped program has ended.
+2. **The starter's refusals:** it rejects with an `Error` whose message is exactly `did-not-end` (stopped at its
+   bound) or begins `did-not-run` (it could not be started).
+3. **A started program's files** in the run's directory: `<nn>-<name>.<k>.stdout` and `.stderr`, `<k>` its place
+   among every program its step started (git and docker counted), from 1; the removal's `removal.<k>.*`.
+4. **`seconds=`:** in a step's line digits, a dot and one digit; in the verdict a whole number.
+5. **The witness's summary:** `answered` the `ANSWERED` tries; `slowestMs` the largest `first=` among them, 0
+   when none; `timeouts` the `TIMEOUT_*` tries; `lagMaxMs` the largest `lag=`.
+6. **Readings taken:** the removal is one `down` and then `status` after the last step of the mode, on every
+   path (after step 27 in the whole: "asked again" is that one asking); the witness starts before the first
+   step's first program; the first program of a step that fails ends the step; a step judged by its exit alone
+   (01, 08, 10, 11, 26) is not red by a last line — what it kept is judged where it is used (12, 13);
+   `BENCH_REV` is said whenever HEAD can be read, also before a refusal.
+7. **Added by the lead, no case holds them — for piece 13's one audit:** told to stop between two steps, the
+   verdict names the step that would have started; told to stop during the removal of a run whose steps were all
+   `ok`, the removal finishes and the verdict is `BENCH_STOPPED … step=removal` — a run told to stop is never
+   green; `pnpm --version` ending non-zero is `pnpm=absent`; the run's directory is made exclusively, and a name
+   that already stands gets `-2`, `-3`, …; at step 19 each `rows` answer must be a rows text (its first line) or
+   the step is red (`no-rows-text`) — the tests' hand found that garbage with exit 0 would read as "seen given".
+8. **Not tested, said:** that the command reads neither `logins.json` nor `auditor.json` (not observable from
+   outside; the lead reads the code for it); the witness's default bound of 10 s.
