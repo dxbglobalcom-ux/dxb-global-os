@@ -53,14 +53,16 @@ never guessed.
 
 **Who reads** <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->. The reading is a hand's
 work, never a second judge's: a reader fetches, reads and writes the content down; it does not decide.
-- **The links he gives — one or a few:** an Opus 5.5 · medium reader (`Agent`, `general-purpose`,
-  `model: opus`, `effort: medium`) with `$K/reader.md` filled ({IDS}, {JOB}, {OUTFILE}); it writes
-  `$J/rows/<n>.jsonl`. It reads the whole transcript and picks the frames itself: no moment where a name, a
-  repo, code, a number or a table stands on the screen may be missed. Nobody watches the same video twice.
-- **A channel, or any large group:** the lead splits the links between Opus 5.5 · medium readers and
-  Sonnet 5.5 · high readers (`model: sonnet`, `effort: high`), about half each, to lower the cost, the same `reader.md`. Which half goes to
-  whom is the lead's call; as a guide, not a rule, what the screen carries (reels, demonstrations,
-  carousels) goes to Opus first and what the speech or the text carries (talks, repositories, pages) to Sonnet.
+- **Sonnet fetches, Opus prepares, the lead cooks** (his order, 2026-12-07 <!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->:
+  *"Malzemeleri bakkaldan… almaya gönderdiğin küçük çocuk gibi. Onların kesmesini, doğramasını… Opus, en sonunda
+  yemeğin yapışı sen."*). The reader is a Sonnet 5.5 · high reader (`Agent`, `general-purpose`, `model: sonnet`,
+  `effort: high`) with `$K/reader.md` filled ({IDS}, {JOB}, {OUTFILE}): it downloads, reads and brings the
+  material — `$J/rows/<n>.jsonl`, the whole transcript read, the frames picked itself: no moment where a name, a
+  repo, code, a number or a table stands on the screen may be missed. Nobody watches the same video twice. A board
+  look-up for a link's subject is the same hand's work.
+- **Where Sonnet cannot use a tool well, Opus steps in** (the same order): a link whose reading came back partial,
+  or whose tool the reader could not drive, goes to an Opus 5.5 · medium reader (`model: opus`, `effort: medium`),
+  the same `reader.md` — that link only, and the report names it.
 - **Reading and thinking are two stages** (his order, 2026-12-07: *"Okuyucular medium'da okur, high'da düşünür
   veya max'ta düşünür… Okumak ayrı, çıktı ayrı."*). The reader of the lines above only brings the content: rows
   and a notes file per item (`$J/notes/<id>.md`). Then a **thinker** — Opus 5.5 at `xhigh`, `max` when he says
