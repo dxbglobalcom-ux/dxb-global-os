@@ -699,11 +699,11 @@ was read at its place).
 once more; it was told to him from the plan and he confirmed that it stands as written (ledger
 `working-system-as-written-confirmed-again-2026-12-07`; B85's file). On his word the three system links were read a
 second time: the five proposals weighed and sharpened and three more drawn from the links (B41's file, "A second
-reading") — proposals, not his yes. Told to him and found clear: one master per office, the same at every sitting; a
+reading") — **his yes the same night** (ledger `three-links-additions-and-the-clients-card-his-yes-2026-12-07`); the
+foundation's lead writes them into the plan as one adaptation. Told to him and found clear: one master per office, the same at every sitting; a
 job of days or weeks lives on its desk; every client's own place and card; the one memory and its levels (B87's
 file, with the lead's proposal for the card's form). The board lists for the remaining items' subjects were fetched
-again by a gatherer and live in that session's conversation. Still open with him, each said once: the proposals
-above; the three functions without a row; thinning the revenue row's board line. Next, on his word: item 14 (A11).
+again by a gatherer and live in that session's conversation. Still open with him, said once: thinning the revenue row's board line. Next, on his word: item 14 (A11).
 
 **Item 4 — the device farm (B89), set aside by him for now.** What stands: `.planning/board-rows/B89.md` (his words
 of the evening) and `.planning/quick/20261207-cihaz-ciftligi/DEVIR-2026-12-07.md`. Fifteen virtual phones for
