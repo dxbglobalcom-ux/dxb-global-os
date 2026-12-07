@@ -1,0 +1,42 @@
+JUDGE extracted lock=b7d107c6fef91c71ae1bc851ab8848e82624e55c
+Scope: all 8 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 547ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-qlGup6/candidate/foundation/tests
+
+ ✓ additions/git-failures.test.ts (13 tests) 684ms
+ ✓ additions/index-not-read.test.ts (12 tests) 507ms
+ ✓ additions/report-kinds-and-places.test.ts (7 tests) 248ms
+ ✓ additions/report-range.test.ts (17 tests) 390ms
+ ✓ additions/command-reads-only-commits.test.ts (7 tests) 599ms
+ ✓ additions/report-text.test.ts (6 tests) 201ms
+ ✓ additions/place-of-a-path.test.ts (74 tests) 6ms
+ ✓ additions/command-order-and-no-git.test.ts (11 tests) 581ms
+ ✓ additions/command-exits.test.ts (18 tests) 1199ms
+ ✓ additions/caller-environment.test.ts (17 tests) 1055ms
+ ✓ additions/commit-graph-not-obeyed.test.ts (3 tests) 153ms
+ ✓ additions/history-not-whole.test.ts (7 tests) 429ms
+ ✓ additions/report-octopus-and-gitlink.test.ts (2 tests) 121ms
+ ✓ additions/the-throwaway-repository.test.ts (4 tests) 93ms
+ ✓ additions/office-words.test.ts (37 tests) 6ms
+ ✓ additions/reader-gone.test.ts (3 tests) 196ms
+ ✓ additions/negated-side.test.ts (4 tests) 173ms
+
+ Test Files  17 passed (17)
+      Tests  242 passed (242)
+   Start at  14:10:59
+   Duration  8.61s (transform 95ms, setup 0ms, collect 231ms, tests 6.64s, environment 1ms, prepare 536ms)
+
+LOCK_GREEN piece=piece-11 lock=b7d107c6fef91c71ae1bc851ab8848e82624e55c candidate=3ce983dbe98a6a01841a8941db6179637e180377 cases=242

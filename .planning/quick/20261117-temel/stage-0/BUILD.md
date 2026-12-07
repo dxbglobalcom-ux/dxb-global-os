@@ -636,6 +636,30 @@ and a range of commits: every path changed outside them — added, deleted, both
 listed apart. It reports and forbids nothing. No declaration file and no mark of "named": those come with the first
 real office. *Tests first, on a throwaway repository.*
 
+*Done 2026-12-07 (`piece-11/SPEC.md`: §1–§9 the contract, §10 the blind audit and the owner's read weighed; the
+evidence beside it; session 18af3688). `pnpm foundation:additions --folder <dir> --subject <name> --range
+<from>..<to>` reads every commit of the range by itself against its first parent, without rename detection, and
+puts each changed path in one place — the folder, the subject's chain files, generated, outside; it lists the
+hand-written outside paths and the generated files apart, each with its sightings, names the chain paths it counted
+as the subject's, and forbids nothing (exit 0 whatever it lists; 1 a refused word or range; 2 usage; 70 a failure
+of git, never a report). Package `@dxb-foundation/additions`; lock 11 holds 242 cases. **What the audit (Sol, one
+pass) and then the owner's read (a Fable 5.2 hand at high) found, and the lead had missed by judging the piece
+light and giving it to Opus hands:** a caller's environment, a grafts or shallow file, a forged commit-graph file
+could each make commits vanish under a clean text; the read-only command could be made to write (a trace target,
+the repository's fsmonitor program, a split index's file); a failure of git could read as a refusal and the other
+way round. All closed tests-first: git runs in an environment made from nothing, reads no index, no commit-graph
+and no replaced object, a history that is not whole is refused, a name that is not UTF-8 stops the report.
+**Open, named in SPEC §8:** two subjects where one is the first words of the other are not told apart in
+`db/functions/` and `db/reference/` — how a subject is written in a file's name is frozen with the first real
+office; the folder, the subject and the range's direction are trusted, and the lead checks them on every run;
+`PATH` is trusted; measured on git 2.53 only, no minimum git named. **For piece 13:** weigh whether the bench
+command names a minimum git. **For the first real office (stage 1's job type):** run this report over the commits
+that bring it, read every `chain` and `generated` line, and name each outside path as moved in or as a change to
+the foundation (PLAN.md §2 M). **For every later piece — the lead's lesson:** a piece is not light because it only
+reads; ask first whether a caller, an environment or the thing it reads could make it lie. Costs: one lead session
+shared with piece 12; hands — Opus 5.5 at high for the tests (122k), the corrections' tests (121k) and their code
+(95k), at medium for the first code (96k); one Fable 5.2 hand at high for the owner's read (154k); Sol to its end.*
+
 **12 — the seat's tool door and per-turn usage, tried live.** On demand, not in the battery; it has no locked test,
 and its receipt names the revision it ran on. An isolated working directory, no inherited settings, an explicit tool
 list; one tool served in the runner's process, bound to a run the model cannot name — two different bindings, two
