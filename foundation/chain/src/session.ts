@@ -1,6 +1,6 @@
 // How the runner reaches its target: every connection it opens is opened here, and is asked who it is before anything else.
 import { Client } from "pg";
-import { assertFoundationTarget } from "@dxb-foundation/bench";
+import { assertFoundationTarget, closedToTheEnvironment } from "@dxb-foundation/bench";
 import type { Identity } from "@dxb-foundation/bench";
 import { ChainRefused } from "./outcome.ts";
 
@@ -10,38 +10,6 @@ export type Target = { connectionString: string; statePath?: string };
 export type InASession = <T>(work: (conn: Client) => Promise<T>) => Promise<T>;
 
 const CONNECT_MS = 10_000;
-
-// The driver (pg 8.22, connection-parameters.js) fills what a configuration leaves unsaid from variables of the
-// process's environment, and takes a value given here only when it is truthy. So each variable that can reach a
-// session is answered here by a truthy value that changes nothing but the name the server sees (SPEC §12.4): the
-// caller's shell chooses nothing of a session. What the connection string says still holds — the driver lays it
-// over these.
-const SAID_HERE_NOT_BY_THE_ENVIRONMENT = {
-  application_name: "dxb-foundation-chain", // PGAPPNAME
-  options: "-c client_encoding=UTF8", // PGOPTIONS — the encoding the driver asks of every session anyway
-  ssl: false, // PGSSLMODE — read only when this is left undefined
-  sslnegotiation: "postgres", // PGSSLNEGOTIATION — the driver's own default, spelled
-  client_encoding: "utf8", // PGCLIENT_ENCODING — the driver's own default, spelled
-  replication: "false", // PGREPLICATION — sent as it is spelled, and the server reads it as no
-};
-
-/**
- * The parts of an address that the address itself does not say. The driver would take each of them from the
- * environment (PGUSER, PGHOST, PGPORT, PGDATABASE), and nothing given beside the connection string can stand in
- * for them: the driver lays the string's empty part over it. Read by the driver's own rule — a word of the query
- * first, then the part of the URL.
- */
-function leftUnsaidBy(connectionString: string): string[] {
-  if (!URL.canParse(connectionString)) return ["user", "host", "port", "database"];
-  const { username, hostname, port, pathname, searchParams } = new URL(connectionString);
-  const said = {
-    user: searchParams.get("user") || username,
-    host: searchParams.get("host") || hostname,
-    port: searchParams.get("port") || port,
-    database: pathname.slice(1),
-  };
-  return Object.entries(said).flatMap(([part, value]) => (value === "" ? [part] : []));
-}
 
 const theSameDatabase = (one: Identity, other: Identity): boolean => one.sysid === other.sysid && one.dboid === other.dboid && one.dbname === other.dbname;
 
@@ -55,13 +23,12 @@ const theSameDatabase = (one: Identity, other: Identity): boolean => one.sysid =
  */
 export function sessionsOn(target: Target): InASession {
   const { connectionString, statePath } = target;
-  const unsaid = leftUnsaidBy(connectionString);
   let answeredFirst: Identity | undefined;
   return async (work) => {
-    // Said when a session is first wanted, not before: the disk answers before the target does (SPEC §9a).
-    // The address is not said in the message: it carries a password.
-    if (unsaid.length > 0) throw new RangeError(`the target's address must itself say its ${unsaid.join(", ")}: the environment says nothing of a session`);
-    const conn = new Client({ ...SAID_HERE_NOT_BY_THE_ENVIRONMENT, connectionString, connectionTimeoutMillis: CONNECT_MS });
+    // Closed to the caller's shell by the bench's one rule (piece 13's SPEC §6.2.1), whose RangeError refuses an
+    // address that leaves a part unsaid. The rule is asked here, when a session is first wanted, not before: the disk
+    // answers before the target does (SPEC §9a).
+    const conn = new Client(closedToTheEnvironment({ connectionString, connectionTimeoutMillis: CONNECT_MS, applicationName: "dxb-foundation-chain" }));
     // A connection lost while it idles shows in the next query's rejection; without a listener it would end the process.
     conn.on("error", () => undefined);
     await conn.connect();

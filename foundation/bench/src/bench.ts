@@ -17,6 +17,9 @@ export function connectionString(): string {
   return `postgresql://postgres:postgres@${BENCH.bind}:${BENCH.dbPort}/postgres`;
 }
 
+/** The name the server sees on every connection the bench opens itself (piece 13's SPEC §6.2.1); the chain's say theirs. */
+export const SESSION_NAME = "dxb-foundation-bench";
+
 /** `foundation/bench` — from this file's own location, never from the working directory. */
 export const benchDirectory = resolve(fileURLToPath(new URL("..", import.meta.url)));
 

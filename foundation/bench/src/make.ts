@@ -2,7 +2,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "pg";
-import { BENCH, benchDirectory, connectionString } from "./bench.ts";
+import { BENCH, SESSION_NAME, benchDirectory, connectionString } from "./bench.ts";
+import { closedToTheEnvironment } from "./closed-to-the-environment.ts";
 import { benchNetwork, createBenchNetwork, labelledContainers, labelledVolumes, serverInside } from "./docker.ts";
 import type { BenchContainer } from "./docker.ts";
 import { readIdentity, sameIdentity } from "./identity.ts";
@@ -104,9 +105,9 @@ function theDatabaseContainer(containers: readonly BenchContainer[]): BenchConta
   return database;
 }
 
-/** One TCP connection to the bench's address, closed when the work ends. */
+/** One TCP connection to the bench's address — nothing of it chosen by the caller's shell — closed when the work ends. */
 async function overTcp<T>(work: (client: Client) => Promise<T>): Promise<T> {
-  const client = new Client({ connectionString: connectionString(), connectionTimeoutMillis: CONNECT_MS });
+  const client = new Client(closedToTheEnvironment({ connectionString: connectionString(), connectionTimeoutMillis: CONNECT_MS, applicationName: SESSION_NAME }));
   // A connection lost while it idles shows in the next query's rejection; without a listener it would end the process.
   client.on("error", () => undefined);
   await client.connect();

@@ -5,7 +5,8 @@
 // writing are `the-logins-file.ts`'s.
 import { createHash, createHmac, pbkdf2Sync, randomBytes } from "node:crypto";
 import { Client, DatabaseError } from "pg";
-import { connectionString } from "./bench.ts";
+import { SESSION_NAME, connectionString } from "./bench.ts";
+import { closedToTheEnvironment } from "./closed-to-the-environment.ts";
 import { assertFoundationTarget } from "./guard.ts";
 import { instanceStatus } from "./instance.ts";
 import { assertTheHostLock } from "./lock.ts";
@@ -150,7 +151,7 @@ const CONNECT_MS = 10_000;
 async function whoComesIn(role: FoundationLogin): Promise<{ who: string } | { refused: string }> {
   let client: Client | undefined;
   try {
-    client = new Client({ connectionString: loginConnectionString(role), connectionTimeoutMillis: CONNECT_MS });
+    client = new Client(closedToTheEnvironment({ connectionString: loginConnectionString(role), connectionTimeoutMillis: CONNECT_MS, applicationName: SESSION_NAME }));
     client.on("error", () => undefined);
     await client.connect();
     const { rows } = await client.query<{ who: string }>("select current_user::pg_catalog.text as who");
@@ -187,7 +188,7 @@ export async function setLogins(lock: HostLock): Promise<{ sysid: string; logins
   assertTheHostLock(lock);
   if ((await instanceStatus()).state !== "standing") throw new LoginsRefused("no-instance");
 
-  const conn = new Client({ connectionString: connectionString(), connectionTimeoutMillis: CONNECT_MS });
+  const conn = new Client(closedToTheEnvironment({ connectionString: connectionString(), connectionTimeoutMillis: CONNECT_MS, applicationName: SESSION_NAME }));
   // A connection lost while it idles shows in the next query's rejection; without a listener it would end the process.
   conn.on("error", () => undefined);
   await conn.connect();

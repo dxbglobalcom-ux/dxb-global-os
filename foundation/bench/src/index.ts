@@ -20,6 +20,8 @@ export { statusOf, exposedBeyondLoopback, configMismatch, answerOf } from "./dec
 
 export { BENCH, connectionString } from "./bench.ts";
 
+export { closedToTheEnvironment } from "./closed-to-the-environment.ts";
+
 export type { Status } from "./instance.ts";
 export { instanceStatus, destroyInstance } from "./instance.ts";
 
