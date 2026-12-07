@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["additions/src/**/*.ts", "bench/src/**/*.ts", "chain/src/**/*.ts", "clock/src/**/*.ts", "lock/src/**/*.ts", "seat/src/**/*.ts", "tests/**/*.ts"]
+  "include": ["additions/src/**/*.ts", "bench/src/**/*.ts", "bench-command/src/**/*.ts", "chain/src/**/*.ts", "clock/src/**/*.ts", "lock/src/**/*.ts", "seat/src/**/*.ts", "tests/**/*.ts"]
 }

@@ -1,0 +1,17 @@
+{
+  "name": "@dxb-foundation/bench-command",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dxb-foundation/bench": "workspace:*",
+    "@dxb-foundation/chain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

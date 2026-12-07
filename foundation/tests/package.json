@@ -6,6 +6,7 @@
   "dependencies": {
     "@dxb-foundation/additions": "workspace:*",
     "@dxb-foundation/bench": "workspace:*",
+    "@dxb-foundation/bench-command": "workspace:*",
     "@dxb-foundation/chain": "workspace:*",
     "@dxb-foundation/clock": "workspace:*",
     "@dxb-foundation/lock": "workspace:*",
