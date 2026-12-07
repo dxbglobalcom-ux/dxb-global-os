@@ -1,0 +1,24 @@
+outside-format 1
+added acl pg_class table realtime.messages has os_owner=a/supabase_realtime_admin
+added acl pg_default_acl default acl for role postgres on functions has postgres=X/postgres
+added row pg_default_acl default acl for role postgres on functions
+added row pg_depend policy os_broadcast_read on realtime.messages -> function realtime.topic() n
+added row pg_depend policy os_broadcast_read on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_read on realtime.messages -> table realtime.messages a
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.event n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.id n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.payload n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.private n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table column realtime.messages.topic n
+added row pg_depend policy os_broadcast_send on realtime.messages -> table realtime.messages a
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.event n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.extension n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.id n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.payload n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.private n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table column realtime.messages.topic n
+added row pg_depend policy os_broadcast_send_only on realtime.messages -> table realtime.messages a
+added row pg_policy policy os_broadcast_read on realtime.messages
+added row pg_policy policy os_broadcast_send on realtime.messages
+added row pg_policy policy os_broadcast_send_only on realtime.messages

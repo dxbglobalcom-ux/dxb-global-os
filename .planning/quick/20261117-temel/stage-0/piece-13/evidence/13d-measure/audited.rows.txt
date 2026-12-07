@@ -1,0 +1,5 @@
+rows-format 1
+row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}

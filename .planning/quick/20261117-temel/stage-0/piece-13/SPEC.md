@@ -31,7 +31,7 @@ bench time (FACTS §2). So what changes the lock tool and the root scripts comes
 | **13a** | A lock made anew on purpose, with its recorded reason — and, in the same frame, the root script `foundation:bench` as a stub that answers `BENCH_NOT_BUILT` and exits 1 | 4; the frame of 1 | `foundation/lock/src/`, the lock file's shape, root `package.json` | all eleven, once |
 | **13b** | The bench's own connections closed to the driver's environment; the test modules' cleanup after a failure; the intermittent connection timeout measured | 3, 7, 8 | `foundation/bench/src/`, the test fixtures that make an instance | 1 and 5–10 |
 | **13c** | The auditor's read login: a bench-only role that reads the chain's schemas whole and writes nothing, proved so | 2 | `foundation/bench/src/` only — never the chain | the bench's |
-| **13d** | The command itself: typecheck → a new instance → the chain from nothing → the four texts on the real chain → the fresh inventory kept and refused on a line marked `in` → the real upgrade from the candidate's own `from.txt` with `rows.sql` given and seen given, the rows kept → the four texts again → the whole battery → every lock → the instance removed on every path → `BENCH_GREEN` | 1, 5, 6, 9, 10, 11 | a new package or file under `foundation/bench/`; nothing locked | none |
+| **13d** | The command itself: typecheck → a new instance → the chain from nothing → the four texts on the real chain → the fresh inventory kept and refused on a line marked `in` → the real upgrade from the candidate's own `from.txt` with `rows.sql` given and seen given, the rows kept → the four texts again → the whole battery → every lock → the instance removed on every path → `BENCH_GREEN` | 1, 5, 6, 9, 10, 11 | a new package, `foundation/bench-command/` (§8.1); the root script's path | all eleven, once — the script's text moves (§8.1) |
 | **13e** | Piece 13's own lock, then `BENCH_GREEN` at that revision | 12 | `foundation/locks/piece-13.json` | its own |
 
 A part is closed when its own tests are green under its lock, `verify --all` is red only on what later parts owe, and
@@ -439,3 +439,306 @@ disagrees with them, this section holds.
 10. **The timeout struck three more times** during this hand's runs (21:25, 21:31, 21:35; a connect's 10 s bound,
     each on a run not repeated in the next try) — on an evening when other sessions worked on the machine, and
     without the witness running. §6.1 stands: 13d runs the witness beside every full run.
+
+## 8. Part 13d — the contract: the command
+
+Written by the lead (session ffc9c648, Fable 5.2, 2026-12-07 night) from PLAN.md §6 (stage 0, "13"), §7 ("Per
+stage") and §12 (rows "Left by 6b, 6c" and "Left by 6c, 8"), this file's §2 row 13d, §3 decisions 4–6, §6.1, §7.6
+items 7–8, FACTS §1 duties 1, 5, 6, 9, 10, 11 and §2, `piece-6b/SPEC.md` §7 and its B8, `piece-6c/SPEC.md` lines
+308–310, `piece-8/SPEC.md` lines 296–301, the interim script `piece-8/evidence/real-upgrade.sh`, and the code read
+where it decides (the bench's and the chain's `cli.ts`, `run.ts`, `outside/command.ts`, `snapshot/command.ts`,
+`revision.ts` 1–40, the lock tool's `runner.ts` and `run.ts`). One part, not two: the upgrade is the same engine's
+second leg, and a command that ran without it could not say its last word truthfully.
+
+**Measured before this contract** (`piece-13/evidence/13d-measure.sh`, `.out`, `13d-measure/`;
+`13d-real-upgrade-by-hand.out`), at `31225737`:
+- A fresh instance's inventory holds 37,713 lines and **none marked `in`**.
+- The clean real chain answers `SNAPSHOT_EQUAL lines=656`, `OUTSIDE_EQUAL lines=24`, `SEPARATION_EQUAL lines=234`;
+  its rows text holds four rows (three of `os.liveness`, one of `os_clock.version`).
+- **After `auditor`** the same three checks are red by exactly this: the snapshot's text loses 58 lines and gains
+  74; the separation's loses 10 and gains 29; the outside text gains 2 and loses none; the rows text is the same
+  bytes. Every lost line is a `grant` line that ends in ` default`, and the same line ending in ` stored` is
+  gained — on every object whose ACL the platform had not stored before the auditor's grant (`os.liveness`,
+  `os.realtime_messages`, `os_chain.ledger`, `os_clock.bam`, `queue_stats`, `subscription`, `warning`, the schema
+  `os_chain`): wider than §7.6 item 8 said. The other gained lines all name the auditor: 16 in each text —
+  `grant relation <each of the 13> to dxb_bench_auditor SELECT option f by <the relation's owner> stored`,
+  `grant schema <each of the 3> to dxb_bench_auditor USAGE option f by <the schema's owner> stored` — and in the
+  separation's text three more, in the outside's two (written out in 8.5). A second `auditor` call leaves the
+  snapshot's bytes unchanged.
+- **The real upgrade from today's anchor is green by hand** (`a32292c9…`, 11 files; `rows.sql` given; delivery
+  `CHAIN_GREEN applied=0 standing=7 functions=2`; `SNAPSHOT_EQUAL`, `ROWS_KEPT rows=4`, `OUTSIDE_EQUAL`,
+  `SEPARATION_EQUAL`) — the first kept run from this anchor (§4's third point is answered).
+
+### 8.1 Where it lives — a departure from §5.7.1, with its reason **[lead]**
+
+The command starts the bench's commands and the chain's, and it needs two things of the chain's in its own process
+(`chainAt`, and the reading of an inventory's marks). The chain package already depends on the bench package; a
+command inside `foundation/bench/` that imports the chain closes a circle between the two. The command is the top
+of the foundation's packages, not a part of the lowest one. So:
+
+- **A package of its own:** `foundation/bench-command/` — `@dxb-foundation/bench-command`, depending on
+  `@dxb-foundation/bench` and `@dxb-foundation/chain`; the lock tool and the test runner it starts as programs.
+- **The root script moves once:** `foundation:bench` = `node foundation/bench-command/src/cli.ts`.
+  `foundation/bench/src/command/cli.ts` is removed. §5.7.1 called the old path final to save a round of locks; the
+  round is paid here, once — every lock is made again after the code (8.8), none with `--anew`: an input changed.
+- The bench package gains nothing of the command's; what the command needs of the bench or the chain that their
+  `index.ts` does not yet export is exported there by the code's hand, named in its report.
+
+### 8.2 The call, the answers, the exit codes
+
+`node foundation/bench-command/src/cli.ts` — the whole. `… --only proof` — the real chain's proof alone (steps 02
+to 25 of 8.4). Any other words: `usage: cli.ts [--only proof]`, exit 2. **No other flag and no environment
+variable changes a step, a path, a bound or a verdict.**
+
+Every line the command says is on stdout, one per event; children's output goes to files (8.3).
+
+- First: `BENCH_ON git=<version> node=<version> pnpm=<version|absent>` (decision 4 of §3: no minimum is named);
+  `BENCH_REV rev=<HEAD's full id> tree=<clean|differs>`; `BENCH_RUN dir=<the run's directory>`.
+- Per step, when it ends: `BENCH_STEP <nn> <name> <ok|red> seconds=<s.s> said=<what judged it, on one line>`.
+- Last, on every path that started a step, in this order: `BENCH_WITNESS answered=<n> slowest_ms=<n>
+  timeouts=<n> lag_max_ms=<n>`; `BENCH_INSTANCE removed=<INSTANCE_DOWN|INSTANCE_ABSENT> status=INSTANCE_ABSENT`,
+  or `BENCH_INSTANCE removal-failed said=<…>`; then the verdict — **the last line of stdout on every path**:
+
+| Verdict | Exit | When |
+|---|---|---|
+| `BENCH_GREEN rev=<id> steps=<n> seconds=<n>` | 0 | the whole ran, every step `ok`, the removal proved |
+| `BENCH_PROOF_GREEN rev=<id> tree=<clean\|differs> steps=<n> seconds=<n>` | 0 | `--only proof`, the same |
+| `BENCH_RED step=<name> said=<…>` | 1 | the first step that failed; `step=removal` when all were `ok` and the removal was not proved |
+| `BENCH_REFUSED <reason>` | 2 | before any step: `no-repository` (HEAD cannot be read), `tree-differs`, `instance-stands` |
+| `BENCH_STOPPED signal=<SIGINT\|SIGTERM> step=<name>` | 130 / 143 | told to stop |
+
+- **`BENCH_GREEN` is said by the whole alone.** No path of `--only` says it.
+- **The whole judges a revision:** it refuses (`tree-differs`) when `git status --porcelain --untracked-files=all
+  -- foundation db package.json pnpm-lock.yaml pnpm-workspace.yaml` prints anything — the battery runs the working
+  tree and the locks judge HEAD, and a green of two different things is a green of nothing. `--only proof` runs on
+  a tree that differs and says so in its lines (`tree=differs`): it is how a piece's author tries a chain file
+  before the commit.
+- **It never removes an instance it did not make:** `status` is asked first; anything but `INSTANCE_ABSENT` is
+  `BENCH_REFUSED instance-stands`, and nothing is started or removed. Instances are made with `up`, never `fresh`.
+
+### 8.3 What it runs with, and what it keeps
+
+- **Every program is started with an argument array, no shell, never through `pnpm`** (duty 9), from the
+  repository root, in a process group of its own, with `PATH` and `HOME` (this user's, from the password database)
+  and nothing else of the caller's — the battery too (§6.2.3). git alone is given, beside them, the variables the
+  chain's own git is given (`revision.ts`), and `--no-replace-objects`. A program still running at its bound is
+  stopped with its whole group and its step is red.
+- **Bounds [choice, each at least three times the longest time the step was seen to take]:** the typecheck 300 s;
+  `up` 240 s; `down`, `status` 120 s; `chain up`, each text, `auditor` 120 s; git and the rows' giving 60 s; the
+  battery 5,400 s and the locks 5,400 s, until the command itself has timed one whole run of each.
+- **The run's directory:** `<the bench's state directory>/runs/<UTC yyyymmdd-hhmmss>-<the first 12 of rev>/`,
+  mode 700, made by the command and never removed by it. It holds each started program's stdout and stderr under
+  its step's number and name; the texts the proof keeps (8.4, by the names given there); `witness.log`; and
+  `lines.txt`, the command's own lines. **Nothing in it is a secret:** no command it starts prints a password or
+  a verifier (pieces 5 and 13c pin that), and the command reads neither `logins.json` nor `auditor.json`.
+- **The witness** (§6.1): from before the first instance is made until after the last removal, in the command's
+  own process — so that it cannot outlive it — every 500 ms: a TCP connect to the bench's database port, a startup
+  message for a login that does not exist, the time to the server's first byte, bounded at 10 s; one line per try
+  in the form of `evidence/13b-timeout/probe.mjs` (time, state, `tcp=`, `first=`, `load=`, `lag=`). It reads no
+  secret and logs in to nothing. **It judges nothing:** its summary is a line of the run, never a verdict.
+- **`down` is not changed and `logins.json` / `auditor.json` are not removed [lead]:** each names a cluster by its
+  identity; once that cluster is gone the file's passwords open nothing, and the next call replaces the file
+  (pieces 5, 13c). A second path that deletes files in the state directory would be more risk than the stale file.
+
+### 8.4 The steps, in order — the first that fails ends the run
+
+`<T>` is `foundation/tests` of the judged repository; `<run>` the run's directory. "→" is what must be said: a
+last stdout line that begins so **and** exit 0; anything else is red.
+
+| nn | name | what is started | → |
+|---|---|---|---|
+| 01 | `typecheck` | the root's `node_modules/.bin/tsc -p foundation/tsconfig.json` | exit 0 |
+| 02 | `clean-up` | bench `up` | `INSTANCE_UP ` |
+| 03 | `clean-inventory` | chain `inventory`; kept as `<run>/clean.fresh.inventory.txt` | exit 0, an inventory, **no line marked `in`** (8.6) |
+| 04 | `clean-chain` | chain `up` | `CHAIN_GREEN ` |
+| 05 | `clean-snapshot` | chain `snapshot --check <T>/snapshot/expected/real.snapshot.txt` | `SNAPSHOT_EQUAL ` |
+| 06 | `clean-outside` | chain `outside --before <03's file> --check <T>/outside/expected/real.outside.txt` | `OUTSIDE_EQUAL ` |
+| 07 | `clean-separation` | chain `separation --check <T>/separation/expected/real.separation.txt` | `SEPARATION_EQUAL ` |
+| 08 | `clean-rows` | chain `rows`; kept as `<run>/clean.rows.txt` | exit 0 |
+| 09 | `auditor` | bench `auditor` | `AUDITOR_SET role=dxb_bench_auditor ` |
+| 10 | `look-snapshot` | chain `snapshot`; kept as `<run>/look.snapshot.txt` | exit 0 |
+| 11 | `look-outside` | chain `outside --before <03's file>`; kept as `<run>/look.outside.txt` | exit 0 |
+| 12 | `look-separation` | chain `separation`; kept as `<run>/look.separation.txt` | exit 0, **and the three texts explained** (8.5) |
+| 13 | `look-rows` | chain `rows --kept <08's file>` | `ROWS_KEPT ` |
+| 14 | `clean-down` | bench `down`, then `status` | `INSTANCE_DOWN`, then `INSTANCE_ABSENT` |
+| 15 | `upgrade-from` | `<T>/upgrade/real/from.txt` read: a full commit id and a newline; `git merge-base --is-ancestor <from> HEAD`; `chainAt(<repository>, <from>, <run>/from)` | each holds; said `from=<id> files=<n>` |
+| 16 | `upgrade-up` | bench `up` | `INSTANCE_UP ` |
+| 17 | `upgrade-inventory` | chain `inventory`; kept as `<run>/upgrade.fresh.inventory.txt` | as 03 |
+| 18 | `upgrade-chain-at-from` | chain `up --root <run>/from` | `CHAIN_GREEN ` |
+| 19 | `upgrade-rows-given` | chain `rows`, kept as `<run>/at-from.rows.txt`; when `<T>/upgrade/real/rows.sql` stands, its bytes given to `psql` in the bench's database container as the platform's superuser, `ON_ERROR_STOP` on; chain `rows` again, kept as `<run>/before.rows.txt` | every program exit 0; with a rows file, **the rows seen given**: the second text differs from the first; without one, said `rows=none` |
+| 20 | `upgrade-chain` | chain `up` | `CHAIN_GREEN ` |
+| 21 | `upgrade-snapshot` | as 05 | `SNAPSHOT_EQUAL ` |
+| 22 | `upgrade-rows-kept` | chain `rows --kept <run>/before.rows.txt` | `ROWS_KEPT ` |
+| 23 | `upgrade-outside` | chain `outside --before <17's file> --check …/real.outside.txt` | `OUTSIDE_EQUAL ` |
+| 24 | `upgrade-separation` | as 07 | `SEPARATION_EQUAL ` |
+| 25 | `upgrade-down` | as 14 | as 14 |
+| 26 | `battery` | `foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts` | exit 0 |
+| 27 | `locks` | `node foundation/lock/src/cli.ts verify --all --rev HEAD` | `LOCKS_GREEN ` |
+
+- **The verdict on a database is the snapshot's** (PLAN §12, "Left by 6c, 8"): `CHAIN_GREEN` ends no proof — each
+  `chain up` on the delivery root is followed by its snapshot check before its instance is removed, and a
+  snapshot that is red makes the command red whatever the chain said.
+- **The rows are "seen given" by their effect, not by their words [lead]:** the interim script looked for three
+  words of today's file; a later piece replaces that file, and the command must not know its content.
+- **The database container is found, never named twice:** by the project's label and the bench's own names (as
+  `foundation/tests/snapshot/fixtures/superuser.ts` does it), seen to be the bench's before anything is started in it.
+- **`from.txt` moved** is the lead's rule (6b's B8: accepted only with the upgrade from the old `from` shown red
+  or the reason recorded; never after the first database that is not disposable). The command shows `from=` in
+  its step line so that a move stands in every run's record; it judges none.
+- **The removal** (decision 6 of §3): after the last step, after the first red step, after a program that could
+  not be started, and when told to stop — bench `down` must answer `INSTANCE_DOWN` or `INSTANCE_ABSENT` with exit
+  0 and `status` after it `INSTANCE_ABSENT`. After the battery and the locks it is asked again: whatever they left
+  standing is this run's. A removal is never cut short: told to stop a second time while it runs, the command
+  finishes it. A removal not proved is `removal-failed` in the instance's line, and a red run.
+- **Told to stop** (SIGINT, SIGTERM): the running program's group is stopped, no step starts after it, the
+  removal runs, the lines of 8.2 are said, exit 130 or 143. Killed outright it can do nothing: the next run
+  refuses (`instance-stands`) and `pnpm foundation:instance down` heals it — said, not hidden.
+- No test of this part, and no step of the command, starts the command's own whole from inside the battery: the
+  battery holds this part's tests (8.7), and they run the proof alone.
+
+### 8.5 The last look — what the texts may say once the auditor stands
+
+Pure, exported, judged on the three texts of steps 10–12 against the three committed texts (which steps 05–07
+have just shown equal to the database before the call). `E` and `A` are the lines of a committed text and of its
+look. **The look is explained when all of this holds, and red by each line that breaks it — never cut short:**
+
+1. Every line of `E` that `A` lacks is a `grant` line ending in ` default`, and `A` holds the same line ending in
+   ` stored` — and the object it names carries one of the auditor's lines of item 2.
+2. In the snapshot's and the separation's text the auditor's lines are **exactly**: for every `relation` line of
+   the committed snapshot, `grant relation <its name> to dxb_bench_auditor SELECT option f by <its owner>
+   stored`; for every `schema` line, `grant schema <its name> to dxb_bench_auditor USAGE option f by <its owner>
+   stored`. None missing — this is the reading that the auditor holds SELECT on every relation of the three
+   schemas (13c's note for 13d) — and none beside them.
+3. The separation's text holds, beside those, exactly: `member dxb_bench_auditor has postgres admin t inherit f
+   set f by supabase_admin`; `power dxb_bench_auditor passes-row-security by attribute`; `role dxb_bench_auditor
+   super f inherit t createrole f createdb f login t replication f bypassrls t connlimit -1 validuntil -`.
+4. The outside text loses nothing and gains exactly: `added row pg_auth_members role membership membership of
+   role postgres in role dxb_bench_auditor`; `added row pg_authid role dxb_bench_auditor`.
+5. Every other line of `A` stands in `E`, and **no line of any look names the auditor outside items 2–4** — as
+   a grantee of anything else, as a grantor, as an owner, as a member of a role or a role with a member, in a
+   default ACL. A widened auditor is found here (§7.6 item 7).
+6. A name or an owner the committed text does not let the look read with certainty (a space in it) makes the look
+   red; it is never guessed. A name is carried as the text spells it, never unescaped and spelled again.
+
+The role's name comes from the bench package, not from a second spelling in the command. The chain's four
+committed texts never hold the auditor, and nothing here writes one.
+
+### 8.6 An inventory's marks
+
+Whether a text is an inventory, and how many of its lines are marked `in`, is the chain package's reading — the
+form's spelling lives in `foundation/chain/src/outside/text.ts` alone. The package exports one pure function for
+it (its name the code's hand's; the tests read it by the name this contract gives: **`inLinesOf(text): number`**,
+throwing on a text that is no inventory). A fresh inventory with one line marked `in` — a `row`, an `owner` or an
+`acl` — is red at its step, said `in-lines=<n>`; a text that is no inventory is red, said `no-inventory`.
+
+### 8.7 The package's contract, and the proof
+
+`@dxb-foundation/bench-command` exports, whole:
+
+```ts
+export type Called = { file: string; args: readonly string[]; timeoutMs: number; input?: string | Buffer; env?: Readonly<Record<string, string>> };
+export type Ran = { code: number; stdout: string; stderr: string };   // a program that did not run, or did not end by itself within its bound, is thrown
+export type WitnessSummary = { answered: number; slowestMs: number; timeouts: number; lagMaxMs: number };
+export type Witness = { stop(): Promise<WitnessSummary> };
+export type World = {
+  programs: string;                       // the repository whose commands are started — the command's own
+  repository: string;                     // the repository whose HEAD, history and committed texts are judged — the same directory in the command
+  runs: string;                           // under it the run's directory is made
+  start(called: Called): Promise<Ran>;
+  witness(logFile: string): Witness;
+  say(line: string): void;
+};
+export type Ended = { line: string; exit: number };
+export function theBenchCommand(world: World, only?: "proof"): Promise<Ended>;   // says every line through world.say, the verdict last; `line` is the verdict
+export function toldToStop(signal: "SIGINT" | "SIGTERM"): void;                  // what the CLI's signal handlers call
+export function theRealWorld(): World;                                           // what cli.ts gives
+export function startClosed(programs: string): World["start"];                   // 8.3's starter
+export function theWitness(logFile: string, at?: { host: string; port: number; everyMs?: number; boundMs?: number }): Witness;
+export function theLook(committed: Texts, looked: Texts, auditor: string): string[];   // the lines that break 8.5; none when explained
+export type Texts = { snapshot: string; outside: string; separation: string };
+export function wordsOf(argv: readonly string[]): { only?: "proof" } | undefined;        // undefined: the usage line
+```
+
+`cli.ts` is `wordsOf`, `theBenchCommand(theRealWorld(), …)`, the two signal handlers, the last line and the exit
+code, and nothing else. **The seam is `World`, never a flag or a variable of the command.**
+
+The tests live in a **new** directory, `foundation/tests/bench-command/` (piece 13's own, locked in 13e), with
+fixtures of their own that may import the standing fixtures and change none of them.
+
+**A. Without the bench** — a made `World`: a `start` that answers each program from a script the case writes and
+records what was started (git alone really run, on a throwaway repository the case makes, as
+`upgrade/fixtures/a-repository.ts` does); a witness that records its start and stop; a temporary `runs`.
+1. The whole, green: the programs started — every one, in order, with its exact arguments, written out; the
+   lines of 8.2 in their order; `BENCH_GREEN rev=<the repository's HEAD>`, exit 0; the kept texts in the run's
+   directory under 8.4's names.
+2. `--only proof`: steps 02–25 alone, `BENCH_PROOF_GREEN`; no script of any case brings `BENCH_GREEN` out of it.
+3. **Every step in turn made red, three ways** — the right exit with a wrong last line, the right last line with
+   a wrong exit, a program that did not end: `BENCH_RED step=<that step>`, exit 1, no step started after it, the
+   removal started after it, the witness stopped.
+4. PLAN §12's first case: an inventory with one line marked `in`, of each of its three kinds, on each leg → red
+   at that step, `in-lines=1`; a text that is no inventory → red.
+5. PLAN §12's second case: `chain up` green and its snapshot red → `BENCH_RED step=clean-snapshot` (and
+   `upgrade-snapshot`); on a green run every delivery `chain up` is followed by its snapshot check before a `down`.
+6. The upgrade's rules: `from.txt` not a full id and a newline; not an ancestor; a revision git does not know →
+   red at `upgrade-from`, each said; `chain up --root` given the directory `chainAt` wrote, a file's bytes those
+   of the `from` commit; with a rows file: given with `ON_ERROR_STOP`, a giving that changes nothing → red
+   (`rows-not-seen-given`), a refused giving → red; without one: `rows=none` and steps 20–24 still run.
+7. The removal: not proved after an all-green run → `BENCH_RED step=removal`; started after a red step, after a
+   program that could not be started, after a stop; asked again after the battery and the locks.
+8. The refusals: an instance standing, or a foreign one → `BENCH_REFUSED instance-stands`, exit 2, **`down` never
+   started**; a tracked file changed, and an untracked file under `foundation/`, each → `tree-differs` for the
+   whole, `tree=differs` and a run for `--only proof`; no repository → `no-repository`.
+9. The stop: told to stop while a step's program runs → that program stopped, no later step, the removal whole
+   (a second signal during it cuts nothing), `BENCH_STOPPED signal=… step=…`, exit 130 and 143.
+10. The verdict is the last line said on every path of cases 1–9.
+11. `theLook`: **the measured pair is explained** — the three committed texts and the three looks of
+    2026-12-07, copied into the tests' fixtures from `piece-13/evidence/13d-measure/` (`clean.*` and `audited.*`,
+    the copies never the live texts, so that a chain that grows does not move this case); and each of these,
+    planted alone, is red by its own line: the auditor given another privilege on a relation; SELECT with the
+    grant option; a relation without its line; a schema without its line; a flip on an object that carries no
+    line of the auditor's; a line gone that is not a flip; ` stored` become ` default`; a line added that names
+    another role; the auditor as a grantor; as a member of `os_owner`; `os_owner` as a member of it; its `role`
+    line with `super t`, and with `createrole t`; a default-ACL line that names it; a third outside line; an
+    outside line gone; a relation whose name holds a space.
+12. `inLinesOf`: none, one of each kind, several; `out` lines not counted; no inventory → throws.
+13. `startClosed`, really started: a child sees `PATH` and `HOME` alone, with variables planted in the case's own
+    process (a `PG…` one among them) and put back; `env` adds what it names and nothing else; the working
+    directory; `input` reaches the child; a program over its bound is stopped with what it started and the call
+    throws; a program that is not there throws.
+14. `theWitness`, against servers the case makes on a free local port: one that answers → `ANSWERED` lines and
+    the summary's count; one that accepts and says nothing → a timeout at the bound the case gives; a closed port
+    → an `ERROR_` line and no throw; `stop` ends it and the case's process is held open by nothing of it.
+15. `wordsOf`: none; `--only proof`; `--only`; `--only battery`; a word after; another flag.
+
+**B. On a real instance** — one module, ended by 13b's helper; `theBenchCommand(world, "proof")` in the case's
+own process with the real `start` and the real witness, `programs` the candidate, `repository` a throwaway one
+the case makes: the candidate's own chain (`db/`) and its committed texts copied in and committed, a second
+commit on top, `from.txt` naming the first — so the upgrade's leg is real and thin (the two chains equal), as the
+real one is today; the candidate's `rows.sql` beside it.
+1. Green: `BENCH_PROOF_GREEN`, exit 0; the three looks stand in the run's directory and `theLook` explains them
+   against the live committed texts; `witness.log` holds answered tries; `status` after it `INSTANCE_ABSENT`.
+2. **A failed run leaves no instance:** one line of the repository's committed snapshot changed →
+   `BENCH_RED step=clean-snapshot`, exit 1, `status` `INSTANCE_ABSENT`.
+3. Told to stop while the instance is being made (a child process that runs the proof, as
+   `bench/fixtures/a-module-run-by-itself.ts` starts one; SIGTERM once `clean-up` has started) → exit 143,
+   `BENCH_STOPPED`, `INSTANCE_ABSENT`, no container left that carries the project's label.
+4. An instance standing before the call → `BENCH_REFUSED instance-stands`, and the same instance still stands.
+
+**Never a locked test, the command's own run** (6b §7: a lock's clean copy has no history): the real proof from
+the real `from.txt`, and the whole. The lead runs `pnpm foundation:bench --only proof` and then the whole at the
+code's commit; their run directories are 13d's evidence. Until 13e the whole is expected to end
+`BENCH_RED step=locks said=LOCKS_RED pieces=11 red=0 owed=1`: piece 13's own lock is 13e's.
+
+### 8.8 The order **[lead]**
+
+1. **The frame** — the lead's, one commit: the package's `package.json`; `src/cli.ts` saying `BENCH_NOT_BUILT`,
+   exit 1; the root script's new text; the old stub removed; `foundation/tsconfig.json` and
+   `foundation/tests/package.json` knowing the package; the workspace's lock file. From here every lock is red
+   (`scripts-changed`) until step 4.
+2. **The tests** — one Opus 5.5 hand at max, `foundation/tests/bench-command/` alone; committed alone, red for
+   the right reason (the package exports none of 8.7's names; `inLinesOf` is not exported).
+3. **The code** — another Opus 5.5 hand at max: `foundation/bench-command/src/`, the exports it needs in
+   `foundation/bench/src/index.ts` and `foundation/chain/src/` (8.6); the lead reads every line and sees
+   `git diff <tests' commit> -- foundation/tests/` empty; committed alone.
+4. **Every lock made again once**, one commit of lock files alone; then the proof alone, then the whole, as one
+   background chain with the lead's reading between them.

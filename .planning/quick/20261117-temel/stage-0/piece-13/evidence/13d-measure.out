@@ -1,0 +1,232 @@
+== HEAD 3122573775f27d078e809310db2405482720e64a 2026-12-07T23:07:11+01:00
+== before: INSTANCE_ABSENT
+== fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=29.7
+inventory exit=0 lines=37713
+fresh inventory: lines marked in = 0
+CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+== the clean chain
+clean snapshot exit=0 lines=656
+clean outside exit=0 lines=24
+clean separation exit=0 lines=234
+clean rows exit=0 lines=5
+SNAPSHOT_EQUAL lines=656
+OUTSIDE_EQUAL lines=24
+SEPARATION_EQUAL lines=234
+ROWS_KEPT rows=4 sequences=0
+== auditor: AUDITOR_SET role=dxb_bench_auditor sysid=<n>
+== after the auditor
+audited snapshot exit=0 lines=672
+audited outside exit=0 lines=26
+audited separation exit=0 lines=253
+audited rows exit=0 lines=5
+SNAPSHOT_RED expected_only=58 database_only=74
+OUTSIDE_RED expected_only=0 database_only=2
+SEPARATION_RED expected_only=10 database_only=29
+ROWS_KEPT rows=4 sequences=0
+== difference in snapshot (clean → audited): 132 lines
+443,474c443,479
+< grant relation os.liveness to os_owner DELETE option f by os_owner default
+< grant relation os.liveness to os_owner INSERT option f by os_owner default
+< grant relation os.liveness to os_owner MAINTAIN option f by os_owner default
+< grant relation os.liveness to os_owner REFERENCES option f by os_owner default
+< grant relation os.liveness to os_owner SELECT option f by os_owner default
+< grant relation os.liveness to os_owner TRIGGER option f by os_owner default
+< grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
+< grant relation os.liveness to os_owner UPDATE option f by os_owner default
+< grant relation os.realtime_messages to os_owner DELETE option f by os_owner default
+< grant relation os.realtime_messages to os_owner INSERT option f by os_owner default
+< grant relation os.realtime_messages to os_owner MAINTAIN option f by os_owner default
+< grant relation os.realtime_messages to os_owner REFERENCES option f by os_owner default
+< grant relation os.realtime_messages to os_owner SELECT option f by os_owner default
+< grant relation os.realtime_messages to os_owner TRIGGER option f by os_owner default
+< grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner default
+< grant relation os.realtime_messages to os_owner UPDATE option f by os_owner default
+< grant relation os_chain.ledger to postgres DELETE option f by postgres default
+< grant relation os_chain.ledger to postgres INSERT option f by postgres default
+< grant relation os_chain.ledger to postgres MAINTAIN option f by postgres default
+< grant relation os_chain.ledger to postgres REFERENCES option f by postgres default
+< grant relation os_chain.ledger to postgres SELECT option f by postgres default
+< grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
+< grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+< grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+< grant relation os_clock.bam to os_owner DELETE option f by os_owner default
+< grant relation os_clock.bam to os_owner INSERT option f by os_owner default
+< grant relation os_clock.bam to os_owner MAINTAIN option f by os_owner default
+< grant relation os_clock.bam to os_owner REFERENCES option f by os_owner default
+< grant relation os_clock.bam to os_owner SELECT option f by os_owner default
+< grant relation os_clock.bam to os_owner TRIGGER option f by os_owner default
+< grant relation os_clock.bam to os_owner TRUNCATE option f by os_owner default
+< grant relation os_clock.bam to os_owner UPDATE option f by os_owner default
+---
+> grant relation os.liveness to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os.liveness to os_owner DELETE option f by os_owner stored
+> grant relation os.liveness to os_owner INSERT option f by os_owner stored
+> grant relation os.liveness to os_owner MAINTAIN option f by os_owner stored
+> grant relation os.liveness to os_owner REFERENCES option f by os_owner stored
+> grant relation os.liveness to os_owner SELECT option f by os_owner stored
+> grant relation os.liveness to os_owner TRIGGER option f by os_owner stored
+> grant relation os.liveness to os_owner TRUNCATE option f by os_owner stored
+> grant relation os.liveness to os_owner UPDATE option f by os_owner stored
+> grant relation os.realtime_messages to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os.realtime_messages to os_owner DELETE option f by os_owner stored
+> grant relation os.realtime_messages to os_owner INSERT option f by os_owner stored
+> grant relation os.realtime_messages to os_owner MAINTAIN option f by os_owner stored
+> grant relation os.realtime_messages to os_owner REFERENCES option f by os_owner stored
+> grant relation os.realtime_messages to os_owner SELECT option f by os_owner stored
+> grant relation os.realtime_messages to os_owner TRIGGER option f by os_owner stored
+> grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner stored
+> grant relation os.realtime_messages to os_owner UPDATE option f by os_owner stored
+> grant relation os_chain.ledger to dxb_bench_auditor SELECT option f by postgres stored
+> grant relation os_chain.ledger to postgres DELETE option f by postgres stored
+> grant relation os_chain.ledger to postgres INSERT option f by postgres stored
+> grant relation os_chain.ledger to postgres MAINTAIN option f by postgres stored
+> grant relation os_chain.ledger to postgres REFERENCES option f by postgres stored
+> grant relation os_chain.ledger to postgres SELECT option f by postgres stored
+> grant relation os_chain.ledger to postgres TRIGGER option f by postgres stored
+> grant relation os_chain.ledger to postgres TRUNCATE option f by postgres stored
+> grant relation os_chain.ledger to postgres UPDATE option f by postgres stored
+> grant relation os_clock.bam to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.bam to os_owner DELETE option f by os_owner stored
+> grant relation os_clock.bam to os_owner INSERT option f by os_owner stored
+> grant relation os_clock.bam to os_owner MAINTAIN option f by os_owner stored
+> grant relation os_clock.bam to os_owner REFERENCES option f by os_owner stored
+> grant relation os_clock.bam to os_owner SELECT option f by os_owner stored
+> grant relation os_clock.bam to os_owner TRIGGER option f by os_owner stored
+> grant relation os_clock.bam to os_owner TRUNCATE option f by os_owner stored
+> grant relation os_clock.bam to os_owner UPDATE option f by os_owner stored
+> grant relation os_clock.job to dxb_bench_auditor SELECT option f by os_owner stored
+485a491
+> grant relation os_clock.job_common to dxb_bench_auditor SELECT option f by os_owner stored
+497a504
+> grant relation os_clock.job_dependency to dxb_bench_auditor SELECT option f by os_owner stored
+507a515
+> grant relation os_clock.queue to dxb_bench_auditor SELECT option f by os_owner stored
+519,526c527,536
+< grant relation os_clock.queue_stats to os_owner DELETE option f by os_owner default
+< grant relation os_clock.queue_stats to os_owner INSERT option f by os_owner default
+< grant relation os_clock.queue_stats to os_owner MAINTAIN option f by os_owner default
+< grant relation os_clock.queue_stats to os_owner REFERENCES option f by os_owner default
+< grant relation os_clock.queue_stats to os_owner SELECT option f by os_owner default
+< grant relation os_clock.queue_stats to os_owner TRIGGER option f by os_owner default
+< grant relation os_clock.queue_stats to os_owner TRUNCATE option f by os_owner default
+< grant relation os_clock.queue_stats to os_owner UPDATE option f by os_owner default
+---
+> grant relation os_clock.queue_stats to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner DELETE option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner INSERT option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner MAINTAIN option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner REFERENCES option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner SELECT option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner TRIGGER option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner TRUNCATE option f by os_owner stored
+> grant relation os_clock.queue_stats to os_owner UPDATE option f by os_owner stored
+> grant relation os_clock.schedule to dxb_bench_auditor SELECT option f by os_owner stored
+536,543c546,555
+< grant relation os_clock.subscription to os_owner DELETE option f by os_owner default
+< grant relation os_clock.subscription to os_owner INSERT option f by os_owner default
+< grant relation os_clock.subscription to os_owner MAINTAIN option f by os_owner default
+< grant relation os_clock.subscription to os_owner REFERENCES option f by os_owner default
+< grant relation os_clock.subscription to os_owner SELECT option f by os_owner default
+< grant relation os_clock.subscription to os_owner TRIGGER option f by os_owner default
+< grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner default
+< grant relation os_clock.subscription to os_owner UPDATE option f by os_owner default
+---
+> grant relation os_clock.subscription to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.subscription to os_owner DELETE option f by os_owner stored
+> grant relation os_clock.subscription to os_owner INSERT option f by os_owner stored
+> grant relation os_clock.subscription to os_owner MAINTAIN option f by os_owner stored
+> grant relation os_clock.subscription to os_owner REFERENCES option f by os_owner stored
+> grant relation os_clock.subscription to os_owner SELECT option f by os_owner stored
+> grant relation os_clock.subscription to os_owner TRIGGER option f by os_owner stored
+> grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner stored
+> grant relation os_clock.subscription to os_owner UPDATE option f by os_owner stored
+> grant relation os_clock.version to dxb_bench_auditor SELECT option f by os_owner stored
+553,560c565,573
+< grant relation os_clock.warning to os_owner DELETE option f by os_owner default
+< grant relation os_clock.warning to os_owner INSERT option f by os_owner default
+< grant relation os_clock.warning to os_owner MAINTAIN option f by os_owner default
+< grant relation os_clock.warning to os_owner REFERENCES option f by os_owner default
+< grant relation os_clock.warning to os_owner SELECT option f by os_owner default
+< grant relation os_clock.warning to os_owner TRIGGER option f by os_owner default
+< grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner default
+< grant relation os_clock.warning to os_owner UPDATE option f by os_owner default
+---
+> grant relation os_clock.warning to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.warning to os_owner DELETE option f by os_owner stored
+> grant relation os_clock.warning to os_owner INSERT option f by os_owner stored
+> grant relation os_clock.warning to os_owner MAINTAIN option f by os_owner stored
+> grant relation os_clock.warning to os_owner REFERENCES option f by os_owner stored
+> grant relation os_clock.warning to os_owner SELECT option f by os_owner stored
+> grant relation os_clock.warning to os_owner TRIGGER option f by os_owner stored
+> grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner stored
+> grant relation os_clock.warning to os_owner UPDATE option f by os_owner stored
+561a575
+> grant schema os to dxb_bench_auditor USAGE option f by os_owner stored
+567,568c581,584
+< grant schema os_chain to postgres CREATE option f by postgres default
+< grant schema os_chain to postgres USAGE option f by postgres default
+---
+> grant schema os_chain to dxb_bench_auditor USAGE option f by postgres stored
+> grant schema os_chain to postgres CREATE option f by postgres stored
+> grant schema os_chain to postgres USAGE option f by postgres stored
+> grant schema os_clock to dxb_bench_auditor USAGE option f by os_owner stored
+== difference in outside (clean → audited): 2 lines
+3a4,5
+> added row pg_auth_members role membership membership of role postgres in role dxb_bench_auditor
+> added row pg_authid role dxb_bench_auditor
+== difference in separation (clean → audited): 39 lines
+138,145c138,158
+< grant relation os_chain.ledger to postgres DELETE option f by postgres default
+< grant relation os_chain.ledger to postgres INSERT option f by postgres default
+< grant relation os_chain.ledger to postgres MAINTAIN option f by postgres default
+< grant relation os_chain.ledger to postgres REFERENCES option f by postgres default
+< grant relation os_chain.ledger to postgres SELECT option f by postgres default
+< grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
+< grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+< grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+---
+> grant relation os.liveness to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os.realtime_messages to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_chain.ledger to dxb_bench_auditor SELECT option f by postgres stored
+> grant relation os_chain.ledger to postgres DELETE option f by postgres stored
+> grant relation os_chain.ledger to postgres INSERT option f by postgres stored
+> grant relation os_chain.ledger to postgres MAINTAIN option f by postgres stored
+> grant relation os_chain.ledger to postgres REFERENCES option f by postgres stored
+> grant relation os_chain.ledger to postgres SELECT option f by postgres stored
+> grant relation os_chain.ledger to postgres TRIGGER option f by postgres stored
+> grant relation os_chain.ledger to postgres TRUNCATE option f by postgres stored
+> grant relation os_chain.ledger to postgres UPDATE option f by postgres stored
+> grant relation os_clock.bam to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.job to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.job_common to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.job_dependency to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.queue to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.queue_stats to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.schedule to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.subscription to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.version to dxb_bench_auditor SELECT option f by os_owner stored
+> grant relation os_clock.warning to dxb_bench_auditor SELECT option f by os_owner stored
+148,149c161,165
+< grant schema os_chain to postgres CREATE option f by postgres default
+< grant schema os_chain to postgres USAGE option f by postgres default
+---
+> grant schema os to dxb_bench_auditor USAGE option f by os_owner stored
+> grant schema os_chain to dxb_bench_auditor USAGE option f by postgres stored
+> grant schema os_chain to postgres CREATE option f by postgres stored
+> grant schema os_chain to postgres USAGE option f by postgres stored
+> grant schema os_clock to dxb_bench_auditor USAGE option f by os_owner stored
+156a173
+> member dxb_bench_auditor has postgres admin t inherit f set f by supabase_admin
+182a200
+> power dxb_bench_auditor passes-row-security by attribute
+202a221
+> role dxb_bench_auditor super f inherit t createrole f createdb f login t replication f bypassrls t connlimit -1 validuntil -
+== difference in rows (clean → audited): 0 lines
+== auditor again: AUDITOR_SET role=dxb_bench_auditor sysid=<n>
+snapshot after a second call: the same bytes
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT
+auditor.json
+host.lock
+instances.json
+logins.json

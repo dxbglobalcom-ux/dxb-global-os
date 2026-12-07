@@ -1,0 +1,33 @@
+== HEAD 3122573775f27d078e809310db2405482720e64a; from a32292c9d039b0e2f050e7ad57f70037e027dd4b
+chainAt {"commit":"a32292c9d039b0e2f050e7ad57f70037e027dd4b","files":11}
+== instance fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=29.6
+inventory lines=37713
+== chain up --root <from>
+CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+== the rows of real/rows.sql, given by the bench's superuser
+the rows given hold a row answering, a row failed and a row never observed
+== rows before the upgrade: 4
+rows-format 1
+row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": "answers", "readiness": null, "observed_at": "2026-11-29T01:00:00+00:00"}
+row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": "the socket closed", "observed": "failed", "readiness": null, "observed_at": "2026-11-29T01:05:00+00:00"}
+row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
+== chain up — the delivery command
+CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+== snapshot --check real
+SNAPSHOT_EQUAL lines=656
+== rows --kept
+ROWS_KEPT rows=4 sequences=0
+== rows after
+rows-format 1
+row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": "answers", "readiness": null, "observed_at": "2026-11-29T01:00:00+00:00"}
+row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": "the socket closed", "observed": "failed", "readiness": null, "observed_at": "2026-11-29T01:05:00+00:00"}
+row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}
+row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
+== outside --check real
+OUTSIDE_EQUAL lines=24
+== separation --check real
+SEPARATION_EQUAL lines=234
+== REAL_UPGRADE_GREEN
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT

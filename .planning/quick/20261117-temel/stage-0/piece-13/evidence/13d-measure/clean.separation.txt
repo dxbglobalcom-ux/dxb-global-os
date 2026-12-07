@@ -1,0 +1,234 @@
+separation-format 1
+becomes postgres os_owner
+becomes supabase_admin os_engine
+becomes supabase_admin os_executor
+becomes supabase_admin os_intake
+becomes supabase_admin os_owner
+becomes supabase_admin os_reader
+default-acl for os_owner in * on T to os_owner USAGE option f
+default-acl for os_owner in * on f to os_owner EXECUTE option f
+default-acl for postgres in * on f to postgres EXECUTE option f
+depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.event
+depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.extension
+depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.id
+depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.payload
+depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.private
+depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.topic
+event-trigger issue_graphql_placeholder on sql_drop enabled O executes extensions.set_graphql_placeholder() owner supabase_admin
+event-trigger issue_pg_cron_access on ddl_command_end enabled O executes extensions.grant_pg_cron_access() owner supabase_admin
+event-trigger issue_pg_graphql_access on ddl_command_end enabled O executes extensions.grant_pg_graphql_access() owner supabase_admin
+event-trigger issue_pg_net_access on ddl_command_end enabled O executes extensions.grant_pg_net_access() owner supabase_admin
+event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin
+event-trigger pgrst_drop_watch on sql_drop enabled O executes extensions.pgrst_drop_watch() owner supabase_admin
+grant database _supabase to PUBLIC CONNECT option f by postgres default
+grant database _supabase to PUBLIC TEMPORARY option f by postgres default
+grant database postgres to PUBLIC CONNECT option f by postgres stored
+grant database postgres to PUBLIC TEMPORARY option f by postgres stored
+grant database template0 to PUBLIC CONNECT option f by supabase_admin stored
+grant database template1 to PUBLIC CONNECT option f by supabase_admin stored
+grant function auth.email() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function auth.jwt() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function auth.role() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function auth.uid() to PUBLIC EXECUTE option f by supabase_auth_admin stored
+grant function extensions.armor(bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.armor(bytea,text[],text[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.crypt(text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.dearmor(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.decrypt(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.decrypt_iv(bytea,bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.digest(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.digest(text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.encrypt(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.encrypt_iv(bytea,bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_random_bytes(integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_random_uuid() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_salt(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.gen_salt(text,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.grant_pg_cron_access() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.grant_pg_graphql_access() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.grant_pg_net_access() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.hmac(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.hmac(text,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pg_stat_statements(boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pg_stat_statements_info() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_armor_headers(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_key_id(bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt(bytea,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt(bytea,bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt_bytea(bytea,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt_bytea(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_decrypt_bytea(bytea,bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt(text,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt(text,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt_bytea(bytea,bytea) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_pub_encrypt_bytea(bytea,bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt(bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt_bytea(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_decrypt_bytea(bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt(text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt(text,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt_bytea(bytea,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgp_sym_encrypt_bytea(bytea,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgrst_ddl_watch() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.pgrst_drop_watch() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.set_graphql_placeholder() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v1() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v1mc() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v3(uuid,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v4() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_generate_v5(uuid,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_nil() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_dns() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_oid() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_url() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function extensions.uuid_ns_x500() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function graphql_public.graphql(text,text,jsonb,jsonb) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function net._await_response(bigint) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net._encode_url_with_params_array(text,text[]) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net._http_collect_response(bigint,boolean) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net._urlencode_string(character varying) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.check_worker_is_up() to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.http_collect_response(bigint,boolean) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.http_delete(text,jsonb,jsonb,integer,jsonb) to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.wait_until_running() to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.wake() to PUBLIC EXECUTE option f by supabase_admin default
+grant function net.worker_restart() to PUBLIC EXECUTE option f by supabase_admin default
+grant function realtime."cast"(text,regtype) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.apply_rls(jsonb,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.broadcast_changes(text,text,text,text,text,record,record,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.build_prepared_statement_sql(text,regclass,realtime.wal_column[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.check_equality_op(realtime.equality_op,regtype,text,text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.check_equality_op(realtime.equality_op,regtype,text,text,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.is_visible_through_filters(realtime.wal_column[],realtime.user_defined_filter[]) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.list_changes(name,name,integer,integer) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.quote_wal2json(regclass) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.send(jsonb,text,text,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.send_binary(bytea,text,text,boolean) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.subscription_check_filters() to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.to_regrole(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant function realtime.topic() to PUBLIC EXECUTE option f by supabase_realtime_admin stored
+grant function realtime.wal2json_escape_identifier(text) to PUBLIC EXECUTE option f by supabase_admin stored
+grant language c to PUBLIC USAGE option f by supabase_admin default
+grant language internal to PUBLIC USAGE option f by supabase_admin default
+grant language plpgsql to PUBLIC USAGE option f by supabase_admin default
+grant language sql to PUBLIC USAGE option f by supabase_admin default
+grant relation extensions.pg_stat_statements to PUBLIC SELECT option f by supabase_admin stored
+grant relation extensions.pg_stat_statements_info to PUBLIC SELECT option f by supabase_admin stored
+grant relation net._http_response to PUBLIC DELETE option f by supabase_admin stored
+grant relation net._http_response to PUBLIC INSERT option f by supabase_admin stored
+grant relation net._http_response to PUBLIC MAINTAIN option f by supabase_admin stored
+grant relation net._http_response to PUBLIC REFERENCES option f by supabase_admin stored
+grant relation net._http_response to PUBLIC SELECT option f by supabase_admin stored
+grant relation net._http_response to PUBLIC TRIGGER option f by supabase_admin stored
+grant relation net._http_response to PUBLIC TRUNCATE option f by supabase_admin stored
+grant relation net._http_response to PUBLIC UPDATE option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC DELETE option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC INSERT option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC MAINTAIN option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC REFERENCES option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC SELECT option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC TRIGGER option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC TRUNCATE option f by supabase_admin stored
+grant relation net.http_request_queue to PUBLIC UPDATE option f by supabase_admin stored
+grant relation net.http_request_queue_id_seq to PUBLIC SELECT option f by supabase_admin stored
+grant relation net.http_request_queue_id_seq to PUBLIC UPDATE option f by supabase_admin stored
+grant relation net.http_request_queue_id_seq to PUBLIC USAGE option f by supabase_admin stored
+grant relation os_chain.ledger to postgres DELETE option f by postgres default
+grant relation os_chain.ledger to postgres INSERT option f by postgres default
+grant relation os_chain.ledger to postgres MAINTAIN option f by postgres default
+grant relation os_chain.ledger to postgres REFERENCES option f by postgres default
+grant relation os_chain.ledger to postgres SELECT option f by postgres default
+grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
+grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
+grant schema net to PUBLIC USAGE option f by supabase_admin stored
+grant schema os_chain to postgres CREATE option f by postgres default
+grant schema os_chain to postgres USAGE option f by postgres default
+grant schema public to PUBLIC USAGE option f by pg_database_owner stored
+member anon has authenticator admin f inherit f set t by supabase_admin
+member anon has postgres admin t inherit t set t by supabase_admin
+member authenticated has authenticator admin f inherit f set t by supabase_admin
+member authenticated has postgres admin t inherit t set t by supabase_admin
+member authenticator has postgres admin t inherit t set t by supabase_admin
+member authenticator has supabase_storage_admin admin f inherit f set t by supabase_admin
+member os_engine has postgres admin t inherit f set f by supabase_admin
+member os_executor has postgres admin t inherit f set f by supabase_admin
+member os_intake has postgres admin t inherit f set f by supabase_admin
+member os_owner has postgres admin f inherit f set t by postgres
+member os_owner has postgres admin t inherit f set f by supabase_admin
+member os_reader has postgres admin t inherit f set f by supabase_admin
+member pg_create_subscription has postgres admin t inherit t set t by supabase_admin
+member pg_monitor has postgres admin t inherit t set t by supabase_admin
+member pg_monitor has supabase_etl_admin admin f inherit t set t by supabase_admin
+member pg_monitor has supabase_read_only_user admin f inherit t set t by supabase_admin
+member pg_read_all_data has postgres admin t inherit t set t by supabase_admin
+member pg_read_all_data has supabase_etl_admin admin f inherit t set t by supabase_admin
+member pg_read_all_data has supabase_read_only_user admin f inherit t set t by supabase_admin
+member pg_read_all_settings has pg_monitor admin f inherit t set t by supabase_admin
+member pg_read_all_stats has pg_monitor admin f inherit t set t by supabase_admin
+member pg_signal_backend has postgres admin t inherit t set t by supabase_admin
+member pg_stat_scan_tables has pg_monitor admin f inherit t set t by supabase_admin
+member service_role has authenticator admin f inherit f set t by supabase_admin
+member service_role has postgres admin t inherit t set t by supabase_admin
+member supabase_functions_admin has postgres admin f inherit t set t by supabase_admin
+member supabase_privileged_role has postgres admin f inherit t set t by supabase_admin
+member supabase_privileged_role has supabase_etl_admin admin f inherit t set t by supabase_admin
+member supabase_realtime_admin has postgres admin f inherit t set t by supabase_admin
+owner relation os_chain.ledger postgres
+owner schema os_chain postgres
+power dashboard_user reads-changes by attribute
+power postgres passes-row-security by attribute
+power postgres reads-all by pg_read_all_data
+power postgres reads-changes by attribute
+power postgres signals by pg_signal_backend
+power service_role passes-row-security by attribute
+power supabase_admin passes-row-security by superuser
+power supabase_admin reads-all by superuser
+power supabase_admin reads-changes by superuser
+power supabase_admin signals by superuser
+power supabase_admin writes-all by superuser
+power supabase_etl_admin passes-row-security by attribute
+power supabase_etl_admin reads-all by pg_read_all_data
+power supabase_etl_admin reads-changes by attribute
+power supabase_read_only_user passes-row-security by attribute
+power supabase_read_only_user reads-all by pg_read_all_data
+power supabase_replication_admin reads-changes by attribute
+role anon super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role authenticated super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role authenticator super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role dashboard_user super f inherit t createrole t createdb t login f replication t bypassrls f connlimit -1 validuntil -
+role os_engine super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_executor super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_intake super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_owner super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role os_reader super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role pg_checkpoint super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_create_subscription super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_database_owner super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_execute_server_program super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_maintain super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_monitor super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_all_data super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_all_settings super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_all_stats super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_read_server_files super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_signal_backend super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_stat_scan_tables super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_use_reserved_connections super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_write_all_data super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pg_write_server_files super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role pgbouncer super f inherit t createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role postgres super f inherit t createrole t createdb t login t replication t bypassrls t connlimit -1 validuntil -
+role service_role super f inherit t createrole f createdb f login f replication f bypassrls t connlimit -1 validuntil -
+role supabase_admin super t inherit t createrole t createdb t login t replication t bypassrls t connlimit -1 validuntil -
+role supabase_auth_admin super f inherit f createrole t createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role supabase_etl_admin super f inherit t createrole f createdb f login t replication t bypassrls t connlimit -1 validuntil -
+role supabase_functions_admin super f inherit f createrole t createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role supabase_privileged_role super f inherit t createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role supabase_read_only_user super f inherit t createrole f createdb f login t replication f bypassrls t connlimit -1 validuntil -
+role supabase_realtime_admin super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role supabase_replication_admin super f inherit t createrole f createdb f login t replication t bypassrls f connlimit -1 validuntil -
+role supabase_storage_admin super f inherit f createrole t createdb f login t replication f bypassrls f connlimit -1 validuntil -
