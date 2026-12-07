@@ -4,7 +4,7 @@ import { rowsOf } from "@dxb-foundation/chain";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { expectChainSaid, linesOf } from "../snapshot/fixtures/changes.ts";
 import { expectEqual, expectRedBy } from "../snapshot/fixtures/the-check.ts";
@@ -36,8 +36,8 @@ const CLEAN_B_ROWS = [
 describe("piece 6b — B on a fresh instance: clean", () => {
   afterAll(async () => {
     removeTheChainRoots();
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

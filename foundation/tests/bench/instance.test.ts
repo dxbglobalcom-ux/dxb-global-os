@@ -25,7 +25,9 @@ import {
   expectNothingStands,
   identityOn,
   listenersOnTheBenchPorts,
+  PROVED_GONE_MS,
   publishedPorts,
+  removeTheInstanceAndProveItGone,
   tail,
   theRestOfTheHostStandsAsBefore,
   valueOf,
@@ -73,10 +75,14 @@ async function withAHeldLockElsewhere(work: (lock: HostLock) => Promise<void>): 
 describe("the instance — made, looked at and destroyed, in order", () => {
   afterAll(async () => {
     // Whatever happened above, this file leaves nothing standing. `down` is the
-    // bench's own removal and keeps every refusal of its own.
-    await command("down", DESTROY_MS).catch(() => undefined);
-    rmSync(scratch, { recursive: true, force: true });
-  }, DESTROY_MS + 10_000);
+    // bench's own removal and keeps every refusal of its own; the helper says
+    // one, and a removal that failed fails the file (SPEC 13b §6.3).
+    try {
+      await removeTheInstanceAndProveItGone(DESTROY_MS);
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address", MAKE_MS + DESTROY_MS, async () => {
     // A run killed while the list was set aside (see the step that empties it) left it there: put it back first.

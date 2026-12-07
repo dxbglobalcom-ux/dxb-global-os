@@ -1,0 +1,645 @@
+# 13b — the red run of SPEC 13b §6.2.4's cases, before the code
+# Written by the tests hand (Opus 5.5, max), 2026-12-07T19:19:51+01:00. Tree: HEAD 7ef0977f with the tests of 13b in the working tree, no product code changed.
+# Each file run alone, one at a time, the bench absent before and after each:
+#   NO_COLOR=1 pnpm exec vitest run --config foundation/tests/vitest.config.ts <file>
+# Red for the right reason: the export closedToTheEnvironment is missing (the pure file); a planted variable
+# reaches one of the bench's three connections (the two bench files) — each case says which by its own failure.
+
+================ foundation/tests/bench/closed-to-the-environment.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/closed-to-the-environment.test.ts (8 tests | 7 failed) 8ms
+   ✓ piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > seen first: with every variable planted in this process, a client built from the address alone holds what the shell planted, and one built from an address that says no part takes its user, password, host, port and database from the shell too — every variable put back 2ms
+   × piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > with every variable planted in this process, a client built from closedToTheEnvironment({ the address, 7 s, dxb-foundation-bench }) holds none of them — every parameter as the address and the rule say it, its own result format text, its connect timer the bound given, the server told the address's user and database, the name, no replication and the encoding option — every variable put back 4ms
+     → @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+   × piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > with every variable planted in this process, a client built from closedToTheEnvironment({ the address, 7 s, dxb-foundation-chain }) holds none of them — every parameter as the address and the rule say it, its own result format text, its connect timer the bound given, the server told the address's user and database, the name, no replication and the encoding option — every variable put back 0ms
+     → @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+   × piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its user unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back 0ms
+     → @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+   × piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its host unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back 0ms
+     → @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+   × piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its port unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back 0ms
+     → @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+   × piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its database unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back 0ms
+     → @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+   × piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its user, host, port and database (an address that is no URL) unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back 0ms
+     → @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > with every variable planted in this process, a client built from closedToTheEnvironment({ the address, 7 s, dxb-foundation-bench }) holds none of them — every parameter as the address and the rule say it, its own result format text, its connect timer the bound given, the server told the address's user and database, the name, no replication and the encoding option — every variable put back
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > with every variable planted in this process, a client built from closedToTheEnvironment({ the address, 7 s, dxb-foundation-chain }) holds none of them — every parameter as the address and the rule say it, its own result format text, its connect timer the bound given, the server told the address's user and database, the name, no replication and the encoding option — every variable put back
+AssertionError: @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ theExport bench/fixtures/the-callers-shell.ts:86:101
+     84| export function theExport(): TheExport {
+     85|   const exported: unknown = Reflect.get(bench, "closedToTheEnvironment…
+     86|   expect(typeof exported, "@dxb-foundation/bench exports closedToTheEn…
+       |                                                                                                     ^
+     87|   return exported as TheExport;
+     88| }
+ ❯ bench/closed-to-the-environment.test.ts:66:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its user unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its host unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its port unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its database unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13b — a driver configuration closed to the caller's shell (SPEC 13b §6.2.1, §6.2.4) > an address that leaves its user, host, port and database (an address that is no URL) unsaid is refused, with every variable that would say it planted: a RangeError that names what is unsaid, and shows — in its message, its stack, its cause or any field of its own — no user, password, host, port or database of the address, nor the address; every variable put back
+AssertionError: @dxb-foundation/bench exports closedToTheEnvironment (SPEC 13b §6.2.1): expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ theExport bench/fixtures/the-callers-shell.ts:86:101
+     84| export function theExport(): TheExport {
+     85|   const exported: unknown = Reflect.get(bench, "closedToTheEnvironment…
+     86|   expect(typeof exported, "@dxb-foundation/bench exports closedToTheEn…
+       |                                                                                                     ^
+     87|   return exported as TheExport;
+     88| }
+ ❯ bench/closed-to-the-environment.test.ts:119:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  19:19:51
+   Duration  214ms (transform 67ms, setup 0ms, collect 91ms, tests 8ms, environment 0ms, prepare 32ms)
+
+exit=1
+
+================ foundation/tests/bench/planted-on-the-logins.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/planted-on-the-logins.test.ts (8 tests | 4 failed) 35629ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > fresh, nothing planted, makes the instance the cases stand on: INSTANCE_UP, listed  32438ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins, nothing planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0  434ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > seen first, on this instance — a session nobody guards: with nothing planted a client backend, under no name, answering a query with parameters; PGAPPNAME alone — under the planted name; PGOPTIONS alone — refused by the server, 42704; PGSSLMODE=require and PGSSLNEGOTIATION=direct alone — ended by the driver; PGREPLICATION=database alone — a walsender, refusing a query with parameters, 08P01; every variable together — ended  521ms
+   × piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGSSLMODE=require planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own 144ms
+     → Error: The server does not support SSL connections
+
+Error: The server does not support SSL connections
+    at Socket.<anonymous> (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection.js:85:37)
+    at Object.onceWrapper (node:events:634:26)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+
+: expected 'Error: The server does not support SS…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+   × piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGSSLNEGOTIATION=direct planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own 136ms
+     → Error: sslnegotiation=direct requires SSL to be enabled
+
+Error: sslnegotiation=direct requires SSL to be enabled
+    at new ConnectionParameters (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection-parameters.js:111:13)
+    at new Client (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:54:33)
+    at setLogins (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/logins.ts:190:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async underTheHostLock (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:47:33)
+    at async answer (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24
+
+: expected 'Error: sslnegotiation=direct requires…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+   × piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGREPLICATION=database planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own 143ms
+     → error: extended query protocol not supported in a replication connection
+
+error: extended query protocol not supported in a replication connection
+    at /home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async assertTheChainsLogins (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/logins.ts:91:20)
+    at async setLogins (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/logins.ts:197:5)
+    at async underTheHostLock (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:47:33)
+    at async answer (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24 {
+  length: 136,
+  severity: 'ERROR',
+  code: '08P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '5035',
+  routine: 'forbidden_in_wal_sender'
+}
+
+: expected 'error: extended query protocol not su…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+   × piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own 143ms
+     → Error: Client network socket disconnected before secure TLS connection was established
+
+Error: Client network socket disconnected before secure TLS connection was established
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1839:19)
+    at TLSSocket.emit (node:events:531:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'ECONNRESET',
+  path: undefined,
+  host: undefined,
+  port: undefined,
+  localAddress: undefined
+}
+
+: expected 'Error: Client network socket disconne…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > down → INSTANCE_DOWN  1475ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGSSLMODE=require planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own
+AssertionError: Error: The server does not support SSL connections
+
+Error: The server does not support SSL connections
+    at Socket.<anonymous> (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection.js:85:37)
+    at Object.onceWrapper (node:events:634:26)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+
+: expected 'Error: The server does not support SS…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+
+Expected: "LOGINS_SET logins=4 sysid=7716627672427593767"
+Received: "Error: The server does not support SSL connections"
+
+ ❯ Socket.<anonymous> ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection.js:85:37
+ ❯ bench/planted-on-the-logins.test.ts:82:51
+     80|     aCase(`logins with ${said} planted → LOGINS_SET logins=4 sysid=<th…
+     81|       const answered = await guarded(() => loginsWith(planted));
+     82|       expect(answered.lastLine, tailOf(answered)).toBe(`LOGINS_SET log…
+       |                                                   ^
+     83|       expect(answered.code).toBe(0);
+     84|     });
+ ❯ bench/planted-on-the-logins.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGSSLNEGOTIATION=direct planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own
+AssertionError: Error: sslnegotiation=direct requires SSL to be enabled
+
+Error: sslnegotiation=direct requires SSL to be enabled
+    at new ConnectionParameters (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection-parameters.js:111:13)
+    at new Client (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:54:33)
+    at setLogins (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/logins.ts:190:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async underTheHostLock (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:47:33)
+    at async answer (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24
+
+: expected 'Error: sslnegotiation=direct requires…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+
+Expected: "LOGINS_SET logins=4 sysid=7716627672427593767"
+Received: "Error: sslnegotiation=direct requires SSL to be enabled"
+
+ ❯ new ConnectionParameters ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection-parameters.js:111:13
+ ❯ new Client ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:54:33
+ ❯ setLogins ../../../DxB%20Global%20OS/foundation/bench/src/logins.ts:190:16
+ ❯ underTheHostLock ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:47:33
+ ❯ answer ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12
+ ❯ ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24
+ ❯ bench/planted-on-the-logins.test.ts:82:51
+     80|     aCase(`logins with ${said} planted → LOGINS_SET logins=4 sysid=<th…
+     81|       const answered = await guarded(() => loginsWith(planted));
+     82|       expect(answered.lastLine, tailOf(answered)).toBe(`LOGINS_SET log…
+       |                                                   ^
+     83|       expect(answered.code).toBe(0);
+     84|     });
+ ❯ bench/planted-on-the-logins.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with PGREPLICATION=database planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own
+AssertionError: error: extended query protocol not supported in a replication connection
+
+error: extended query protocol not supported in a replication connection
+    at /home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async assertTheChainsLogins (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/logins.ts:91:20)
+    at async setLogins (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/logins.ts:197:5)
+    at async underTheHostLock (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:47:33)
+    at async answer (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24 {
+  length: 136,
+  severity: 'ERROR',
+  code: '08P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '5035',
+  routine: 'forbidden_in_wal_sender'
+}
+
+: expected 'error: extended query protocol not su…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+
+Expected: "LOGINS_SET logins=4 sysid=7716627672427593767"
+Received: "error: extended query protocol not supported in a replication connection"
+
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ assertTheChainsLogins ../../../DxB%20Global%20OS/foundation/bench/src/logins.ts:91:20
+ ❯ setLogins ../../../DxB%20Global%20OS/foundation/bench/src/logins.ts:197:5
+ ❯ underTheHostLock ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:47:33
+ ❯ answer ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12
+ ❯ bench/planted-on-the-logins.test.ts:82:51
+     80|     aCase(`logins with ${said} planted → LOGINS_SET logins=4 sysid=<th…
+     81|       const answered = await guarded(() => loginsWith(planted));
+     82|       expect(answered.lastLine, tailOf(answered)).toBe(`LOGINS_SET log…
+       |                                                   ^
+     83|       expect(answered.code).toBe(0);
+     84|     });
+ ❯ bench/planted-on-the-logins.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  bench/planted-on-the-logins.test.ts > piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > logins with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0 — the installer's connection, then each login's own
+AssertionError: Error: Client network socket disconnected before secure TLS connection was established
+
+Error: Client network socket disconnected before secure TLS connection was established
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1839:19)
+    at TLSSocket.emit (node:events:531:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'ECONNRESET',
+  path: undefined,
+  host: undefined,
+  port: undefined,
+  localAddress: undefined
+}
+
+: expected 'Error: Client network socket disconne…' to be 'LOGINS_SET logins=4 sysid=77166276724…' // Object.is equality
+
+Expected: "LOGINS_SET logins=4 sysid=7716627672427593767"
+Received: "Error: Client network socket disconnected before secure TLS connection was established"
+
+ ❯ bench/planted-on-the-logins.test.ts:82:51
+     80|     aCase(`logins with ${said} planted → LOGINS_SET logins=4 sysid=<th…
+     81|       const answered = await guarded(() => loginsWith(planted));
+     82|       expect(answered.lastLine, tailOf(answered)).toBe(`LOGINS_SET log…
+       |                                                   ^
+     83|       expect(answered.code).toBe(0);
+     84|     });
+ ❯ bench/planted-on-the-logins.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  19:16:26
+   Duration  35.86s (transform 85ms, setup 0ms, collect 118ms, tests 35.63s, environment 0ms, prepare 32ms)
+
+exit=1
+
+================ foundation/tests/bench/planted-on-the-make.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/planted-on-the-make.test.ts (4 tests | 4 failed) 138123ms
+   × piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLMODE=require planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender 34804ms
+     → Error: The server does not support SSL connections
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 33.2 s
+[bench] removing what this run made …
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] removing what this run made — 1.4 s
+Error: The server does not support SSL connections
+    at Socket.<anonymous> (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection.js:85:37)
+    at Object.onceWrapper (node:events:634:26)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+: expected 'Error: The server does not support SS…' to match /^INSTANCE_UP sysid=\d+ db=127\.0\.0\.…/
+   × piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLNEGOTIATION=direct planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender 32902ms
+     → Error: sslnegotiation=direct requires SSL to be enabled
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 31.2 s
+[bench] removing what this run made …
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] removing what this run made — 1.5 s
+Error: sslnegotiation=direct requires SSL to be enabled
+    at new ConnectionParameters (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection-parameters.js:111:13)
+    at new Client (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:54:33)
+    at overTcp (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/make.ts:109:18)
+    at startAndRecord (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/make.ts:151:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async makeInstance (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/make.ts:191:12)
+    at async underTheHostLock (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:54:20)
+    at async answer (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24
+: expected 'Error: sslnegotiation=direct requires…' to match /^INSTANCE_UP sysid=\d+ db=127\.0\.0\.…/
+   × piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGREPLICATION=database planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender 34153ms
+     → the I/O of walsenders on the new instance: expected '190' to be '0' // Object.is equality
+   × piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender 36078ms
+     → Error: Client network socket disconnected before secure TLS connection was established
+
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 32.7 s
+[bench] removing what this run made …
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.2 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] removing what this run made — 1.6 s
+Error: Client network socket disconnected before secure TLS connection was established
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1839:19)
+    at TLSSocket.emit (node:events:531:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'ECONNRESET',
+  path: undefined,
+  host: undefined,
+  port: undefined,
+  localAddress: undefined
+}
+: expected 'Error: Client network socket disconne…' to match /^INSTANCE_UP sysid=\d+ db=127\.0\.0\.…/
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLMODE=require planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender
+AssertionError: Error: The server does not support SSL connections
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 33.2 s
+[bench] removing what this run made …
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] removing what this run made — 1.4 s
+Error: The server does not support SSL connections
+    at Socket.<anonymous> (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection.js:85:37)
+    at Object.onceWrapper (node:events:634:26)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:189:23)
+: expected 'Error: The server does not support SS…' to match /^INSTANCE_UP sysid=\d+ db=127\.0\.0\.…/
+
+- Expected: 
+/^INSTANCE_UP sysid=\d+ db=127\.0\.0\.1:54522 seconds=\d+(\.\d+)?$/
+
++ Received: 
+"Error: The server does not support SSL connections"
+
+ ❯ Socket.<anonymous> ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection.js:85:37
+ ❯ bench/planted-on-the-make.test.ts:34:50
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLNEGOTIATION=direct planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender
+AssertionError: Error: sslnegotiation=direct requires SSL to be enabled
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 31.2 s
+[bench] removing what this run made …
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] removing what this run made — 1.5 s
+Error: sslnegotiation=direct requires SSL to be enabled
+    at new ConnectionParameters (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection-parameters.js:111:13)
+    at new Client (/home/dxb/DxB Global OS/node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:54:33)
+    at overTcp (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/make.ts:109:18)
+    at startAndRecord (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/make.ts:151:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async makeInstance (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/make.ts:191:12)
+    at async underTheHostLock (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:54:20)
+    at async answer (file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12)
+    at async file:///home/dxb/DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24
+: expected 'Error: sslnegotiation=direct requires…' to match /^INSTANCE_UP sysid=\d+ db=127\.0\.0\.…/
+
+- Expected: 
+/^INSTANCE_UP sysid=\d+ db=127\.0\.0\.1:54522 seconds=\d+(\.\d+)?$/
+
++ Received: 
+"Error: sslnegotiation=direct requires SSL to be enabled"
+
+ ❯ new ConnectionParameters ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/connection-parameters.js:111:13
+ ❯ new Client ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:54:33
+ ❯ overTcp ../../../DxB%20Global%20OS/foundation/bench/src/make.ts:109:18
+ ❯ startAndRecord ../../../DxB%20Global%20OS/foundation/bench/src/make.ts:151:26
+ ❯ makeInstance ../../../DxB%20Global%20OS/foundation/bench/src/make.ts:191:12
+ ❯ underTheHostLock ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:54:20
+ ❯ answer ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:66:12
+ ❯ ../../../DxB%20Global%20OS/foundation/bench/src/cli.ts:76:24
+ ❯ bench/planted-on-the-make.test.ts:34:50
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGREPLICATION=database planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender
+AssertionError: the I/O of walsenders on the new instance: expected '190' to be '0' // Object.is equality
+
+Expected: "0"
+Received: "190"
+
+ ❯ bench/planted-on-the-make.test.ts:39:136
+     37|       expect(readInstances().map((record) => record.sysid)).toEqual([s…
+     38|       expect(await command("status", LOOK_MS)).toMatchObject({ code: 0…
+     39|       expect(await withConnection("postgres", (client) => valueOf(clie…
+       |                                                                                                                                        ^
+     40|     });
+     41|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  bench/planted-on-the-make.test.ts > piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender
+AssertionError: Error: Client network socket disconnected before secure TLS connection was established
+
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 32.7 s
+[bench] removing what this run made …
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.2 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+[bench] removing what this run made — 1.6 s
+Error: Client network socket disconnected before secure TLS connection was established
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1839:19)
+    at TLSSocket.emit (node:events:531:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'ECONNRESET',
+  path: undefined,
+  host: undefined,
+  port: undefined,
+  localAddress: undefined
+}
+: expected 'Error: Client network socket disconne…' to match /^INSTANCE_UP sysid=\d+ db=127\.0\.0\.…/
+
+- Expected: 
+/^INSTANCE_UP sysid=\d+ db=127\.0\.0\.1:54522 seconds=\d+(\.\d+)?$/
+
++ Received: 
+"Error: Client network socket disconnected before secure TLS connection was established"
+
+ ❯ bench/planted-on-the-make.test.ts:34:50
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  19:17:13
+   Duration  138.32s (transform 67ms, setup 0ms, collect 89ms, tests 138.12s, environment 0ms, prepare 32ms)
+
+exit=1
+
+================ NOT 6.2.4, NOT AT THE TESTS COMMIT — foundation/tests/bench/no-unchecked-removal.test.ts (SPEC 13b §6.3.3 d)
+# The same reader run on the tree as it stood before the seventeen modules were changed: red, naming each module's
+# afterAll and its swallowed down (34 offences). After the change it is green, 14 of 14 (the tests hand's report).
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/no-unchecked-removal.test.ts (14 tests | 1 failed) 225ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the form the sixteen held 5ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the same respelled: other quotes, spaces, another bound, the catch on a line of its own 1ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal's rejection taken by then's second handler, further down its chain 1ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal's rejection taken by a catch after a finally 0ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal under void 0ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a removal in a try whose catch does nothing 0ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the helper itself swallowed, in the afterAll of a module that makes an instance 1ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — an afterAll that removes another way, checked or not, in a module that makes an instance by up 0ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — two afterAlls in a module that makes an instance after a signal, one of them without the helper 1ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a module that makes an instance and holds no afterAll 0ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the checked form: the helper in the afterAll, under a try with a finally, and the module's own down checked 0ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — a module that makes no instance, with an afterAll of its own 0ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the form only mentioned — in comments and in texts — by a file that makes no instance 1ms
+   × piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to 213ms
+     → expected [ …(34) ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to
+AssertionError: expected [ …(34) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bench/instance-unfinished.test.ts:33 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "bench/instance-unfinished.test.ts:39 command(\"down\") whose failure is not seen: .catch(…)",
++   "bench/instance.test.ts:74 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "bench/instance.test.ts:77 command(\"down\") whose failure is not seen: .catch(…)",
++   "broadcast/delivery-on-a-fresh-instance.test.ts:43 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "broadcast/delivery-on-a-fresh-instance.test.ts:51 command(\"down\") whose failure is not seen: .catch(…)",
++   "broadcast/the-door-on-a-fresh-instance.test.ts:42 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "broadcast/the-door-on-a-fresh-instance.test.ts:46 command(\"down\") whose failure is not seen: .catch(…)",
++   "clock/on-a-fresh-instance.test.ts:42 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "clock/on-a-fresh-instance.test.ts:44 command(\"down\") whose failure is not seen: .catch(…)",
++   "clock/on-a-platform-closed-to-public.test.ts:86 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "clock/on-a-platform-closed-to-public.test.ts:88 command(\"down\") whose failure is not seen: .catch(…)",
++   "liveness/on-a-fresh-instance.test.ts:41 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "liveness/on-a-fresh-instance.test.ts:43 command(\"down\") whose failure is not seen: .catch(…)",
++   "outside/on-a-fresh-instance.test.ts:23 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "outside/on-a-fresh-instance.test.ts:27 command(\"down\") whose failure is not seen: .catch(…)",
++   "outside/the-third-file-on-a-fresh-instance.test.ts:24 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "outside/the-third-file-on-a-fresh-instance.test.ts:27 command(\"down\") whose failure is not seen: .catch(…)",
++   "roles/on-a-fresh-instance.test.ts:31 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "roles/on-a-fresh-instance.test.ts:34 command(\"down\") whose failure is not seen: .catch(…)",
++   "separation/the-attempts-on-a-fresh-instance.test.ts:39 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "separation/the-attempts-on-a-fresh-instance.test.ts:41 command(\"down\") whose failure is not seen: .catch(…)",
++   "separation/the-text-on-a-fresh-instance.test.ts:22 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "separation/the-text-on-a-fresh-instance.test.ts:24 command(\"down\") whose failure is not seen: .catch(…)",
++   "separation/the-third-file-on-a-fresh-instance.test.ts:22 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "separation/the-third-file-on-a-fresh-instance.test.ts:24 command(\"down\") whose failure is not seen: .catch(…)",
++   "snapshot/a-file-left-out.test.ts:34 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "snapshot/a-file-left-out.test.ts:36 command(\"down\") whose failure is not seen: .catch(…)",
++   "snapshot/on-a-fresh-instance.test.ts:27 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "snapshot/on-a-fresh-instance.test.ts:30 command(\"down\") whose failure is not seen: .catch(…)",
++   "upgrade/clean.test.ts:37 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "upgrade/clean.test.ts:39 command(\"down\") whose failure is not seen: .catch(…)",
++   "upgrade/upgraded.test.ts:72 an afterAll that does not end by removeTheInstanceAndProveItGone",
++   "upgrade/upgraded.test.ts:75 command(\"down\") whose failure is not seen: .catch(…)",
++ ]
+
+ ❯ bench/no-unchecked-removal.test.ts:143:22
+    141|     const textOf = (file: string): string => readFileSync(join(testsRo…
+    142|     const offences = files.flatMap((file) => uncheckedRemovalsIn(file,…
+    143|     expect(offences).toEqual([]);
+       |                      ^
+    144|     // Not a vacuous pass: the files read are the tree's, and each mod…
+    145|     expect(files.filter((file) => makesAnInstance(file, textOf(file)))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  19:23:26
+   Duration  619ms (transform 27ms, setup 0ms, collect 276ms, tests 225ms, environment 0ms, prepare 31ms)
+

@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { aProcessBeats } from "./cases/a-process-beats.ts";
@@ -40,8 +40,8 @@ const aCase: Step = (name, timeoutMs, body) => {
 describe("piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing.
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

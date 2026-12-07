@@ -2,7 +2,7 @@ import { afterAll, describe, expect } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { type TheShapesRun, oneNameTwicePlanted, theShapesClosed, theShapesPlanted, whatTheFileCannotClose } from "./cases/the-third-file-on-shapes.ts";
 
@@ -24,8 +24,8 @@ describe("piece 7b — the chain's third file on shapes the bench does not hold,
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing.
     removeTheChainRoots();
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

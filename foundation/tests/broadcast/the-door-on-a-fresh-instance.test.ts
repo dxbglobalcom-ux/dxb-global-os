@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { doorFinalState } from "./cases/door-final-state.ts";
@@ -40,11 +40,12 @@ const aCase: Step = (name, timeoutMs, body) => {
 
 describe("piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there", () => {
   afterAll(async () => {
-    // Whatever happened above, the module leaves no trial door in os and no instance standing.
+    // Whatever happened above, the module leaves no trial door in os and no instance standing — proved gone: a
+    // removal that failed fails the module (SPEC 13b §6.3).
     await removeTheDoor().catch(() => undefined);
     await removeTheDoorOfTheOldForm().catch(() => undefined);
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + LOOK_MS);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + LOOK_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

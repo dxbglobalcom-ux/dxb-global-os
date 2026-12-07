@@ -1,7 +1,7 @@
 import { afterAll, describe, expect } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { COMMAND_MS, DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
@@ -20,10 +20,13 @@ const readings: TheReadings = {};
 
 describe("piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside", () => {
   afterAll(async () => {
-    // Whatever happened above, the module leaves no instance standing.
-    await command("down", DESTROY_MS).catch(() => undefined);
-    removeTheChainRoots();
-  }, DESTROY_MS + 10_000);
+    // Whatever happened above, the module leaves no instance standing — and its chain roots go however the removal ends.
+    try {
+      await removeTheInstanceAndProveItGone(DESTROY_MS);
+    } finally {
+      removeTheChainRoots();
+    }
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

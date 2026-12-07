@@ -235,7 +235,9 @@ line 60; `stage-3/verify-head.err`, `stage-3/verify-final-2.err`).
 Today `make.ts:109`, `logins.ts:153` and `logins.ts:190` hand the driver a connection string and a bound, so
 `PGOPTIONS`, `PGAPPNAME`, `PGSSLMODE`, `PGSSLNEGOTIATION`, `PGCLIENT_ENCODING`, `PGREPLICATION` and `PGBINARY` of
 the caller's shell reach them; piece 3 measured `PGSSLMODE=require`, `PGSSLNEGOTIATION=direct` and
-`PGREPLICATION=database` each ending a connection. The chain's sessions were closed in piece 3
+`PGREPLICATION=database` each ending a connection — of the chain's logins; on the bench's own, `postgres` holds
+REPLICATION, so that variable ends nothing: it turns the make's connection into a walsender that still answers, which
+the proof sees by the new instance's walsender count (measured by the tests' hand: 0 plain, 190 planted). The chain's sessions were closed in piece 3
 (`SAID_HERE_NOT_BY_THE_ENVIRONMENT`, `leftUnsaidBy`).
 
 1. **One rule, in one place.** The bench package holds the one function that makes a driver configuration closed to
@@ -247,7 +249,9 @@ the caller's shell reach them; piece 3 measured `PGSSLMODE=require`, `PGSSLNEGOT
 2. **Behaviour that must not move:** every line, exit code and refusal of the bench's and the chain's commands as
    their locked tests hold them; the 10-second bound; the chain's refusal of an address that leaves a part unsaid
    (its message as its tests pin it).
-3. **Left open, said** (as piece 3 left them, `piece-3/SPEC.md` 384–385): `NODE_PG_FORCE_NATIVE`; `PGPASSWORD` and
+3. **Left open, said** (as piece 3 left them, `piece-3/SPEC.md` 384–385): `PGBINARY` — it reaches only a copy in
+   the driver's parameters that its client never reads (the result format comes from the configuration object, which
+   says none), so it changes nothing of a session; the proof is the client's own format; `NODE_PG_FORCE_NATIVE`; `PGPASSWORD` and
    `~/.pgpass` for an address without a password — the bench's addresses always say one. The tests' own in-process
    clients are not closed: `verify` gives a run `PATH` and `HOME` alone, and 13d's command gives the battery the same.
 4. **The proof — "a case with a planted variable":**

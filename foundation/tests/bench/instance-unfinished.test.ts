@@ -5,6 +5,8 @@ import {
   command,
   createTheStrayVolume,
   expectNothingStands,
+  PROVED_GONE_MS,
+  removeTheInstanceAndProveItGone,
   removeTheStrayVolume,
   tail,
   theRestOfTheHostStandsAsBefore,
@@ -33,11 +35,12 @@ describe("the instance — a make that does not finish, and a volume no record e
   afterAll(async () => {
     // Whatever happened above, this file leaves nothing standing: its own stray
     // volume first, which `down` rightly refuses, then the bench's own removal —
-    // waiting, because a start that lost its parent may still hold the lock.
+    // waiting, because a start that lost its parent may still hold the lock —
+    // proved gone: a removal that failed fails the file (SPEC 13b §6.3).
     const volumes = await benchVolumes().catch((): string[] => []);
     if (volumes.includes(STRAY_VOLUME)) await removeTheStrayVolume().catch(() => undefined);
-    await command("down", WAITING_DOWN_MS, LOCK_WAIT_SECONDS).catch(() => undefined);
-  }, WAITING_DOWN_MS + LOOK_MS);
+    await removeTheInstanceAndProveItGone(WAITING_DOWN_MS, LOCK_WAIT_SECONDS);
+  }, WAITING_DOWN_MS + LOOK_MS + PROVED_GONE_MS);
 
   step("it begins with nothing standing", WAITING_DOWN_MS + LOOK_MS, async () => {
     const down = await command("down", WAITING_DOWN_MS, LOCK_WAIT_SECONDS);

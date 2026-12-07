@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { deliveryIsNotASendThatReturned } from "./cases/delivery-is-not-a-send-that-returned.ts";
@@ -43,15 +43,18 @@ describe("piece 9 — delivery on a fresh instance: what a door of os sends by o
   afterAll(async () => {
     // Whatever happened above, the module leaves no client open, no trial door and no instance standing — and a
     // clean-up that failed is said, with its reason: it fails the run. Each is tried whatever the one before it did;
-    // the door is removed only while an instance stands to hold it.
+    // the door is removed only while an instance stands to hold it; the instance last, proved gone (SPEC 13b §6.3).
     const failed: string[] = [];
     const saying = (what: string) => (reason: unknown): void => void failed.push(`${what}: ${reason instanceof Error ? reason.message : String(reason)}`);
     await everyClientIsClosed().catch(saying("a client stayed open"));
     if (readInstances().length > 0) await theDoorIsRemoved().catch(saying("the trial door was not removed"));
-    const down = await command("down", DESTROY_MS).catch(saying("down did not end"));
-    if (down !== undefined && down.code !== 0) failed.push(`down ended with ${down.code}: ${tail(down.output)}`);
+    try {
+      await removeTheInstanceAndProveItGone(DESTROY_MS);
+    } catch (failure) {
+      saying("the instance was not removed")(failure);
+    }
     expect(failed, "the module's last clean-up").toEqual([]);
-  }, DESTROY_MS + 30_000);
+  }, DESTROY_MS + 30_000 + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

@@ -4,7 +4,7 @@ import { chainCommand } from "../chain/fixtures/command.ts";
 import { columnOf, hasTheLedgersSchema, valueOf } from "../chain/fixtures/looking.ts";
 import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { answerOnItsOwn } from "../separation/fixtures/attempts-forms.ts";
@@ -85,8 +85,8 @@ const step = orderedSteps();
 describe("piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing — and with it, PUBLIC's rights as they were left.
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

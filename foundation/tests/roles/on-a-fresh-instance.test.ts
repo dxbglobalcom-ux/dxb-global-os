@@ -4,7 +4,7 @@ import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { valueOf } from "../chain/fixtures/looking.ts";
 import { databasesLeft, databasesMade, onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { aFileNotKept } from "./cases/a-file-not-kept.ts";
 import { aLoginThatCannotComeIn } from "./cases/a-login-that-cannot-come-in.ts";
 import { aRefusedVerifier } from "./cases/a-refused-verifier.ts";
@@ -31,8 +31,8 @@ describe("piece 5 — the roles and the schema os on a fresh instance, in order"
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing; `down` keeps every refusal of its own.
     removeTheChainRoots();
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

@@ -2,7 +2,7 @@ import { afterAll, describe, expect } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { afterTheAudit } from "./cases/after-the-audit.ts";
 import { pinnedLimits } from "./cases/pinned-limits.ts";
@@ -24,8 +24,8 @@ describe("piece 6c — what a build changes outside os, on a fresh instance, in 
     // Whatever happened above, the module leaves no instance standing and nothing it kept aside.
     removeTheChainRoots();
     removeWhatWasKeptAside();
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

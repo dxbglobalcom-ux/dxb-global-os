@@ -4,7 +4,7 @@ import { chainCommand } from "../chain/fixtures/command.ts";
 import { columnOf } from "../chain/fixtures/looking.ts";
 import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { theClasses, theClassesAtTheEnd } from "./cases/attempts-classes.ts";
@@ -38,8 +38,8 @@ union all select 'setting of ' || s.setrole::regrole::text from pg_catalog.pg_db
 describe("piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing.
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);

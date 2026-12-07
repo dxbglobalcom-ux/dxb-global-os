@@ -41,20 +41,51 @@ const environmentOf = (lockWaitSeconds?: number, alsoSet: Record<string, string>
  * `node foundation/bench/src/cli.ts <call>` from the repository root. Its
  * environment holds the two variables SPEC §5b.1 names and nothing else of the
  * caller's — but for `alsoSet`, a variable a case plants to see that it is not handed on.
+ * `logins` (piece 5's SPEC §6) that does not end by itself is said in a fixed text: Node's
+ * message for a killed child embeds what it wrote, which no one checked for secrets.
  */
 export async function command(
-  call: "up" | "down" | "fresh" | "status",
+  call: "up" | "down" | "fresh" | "status" | "logins",
   timeoutMs: number,
   lockWaitSeconds?: number,
   alsoSet?: Record<string, string>,
 ): Promise<CommandResult> {
-  const ran = await run(process.execPath, [CLI, call], timeoutMs, environmentOf(lockWaitSeconds, alsoSet));
+  let ran: Ran;
+  try {
+    ran = await run(process.execPath, [CLI, call], timeoutMs, environmentOf(lockWaitSeconds, alsoSet));
+  } catch (failure) {
+    if (call === "logins") throw new Error(`the bench command "logins" did not end by itself within ${timeoutMs} ms, or could not be started`);
+    throw failure;
+  }
   const printed = ran.stdout.split("\n").filter((line) => line.trim() !== "");
   return { code: ran.code, lastLine: printed.at(-1)?.trimEnd() ?? "", output: `${ran.stdout}\n${ran.stderr}` };
 }
 
 /** The end of what a command printed: enough to say why an expectation on it failed. */
 export const tail = (output: string): string => output.slice(-1_500);
+
+/** What the helper below may take beyond its `down`: its `status`, bounded at 30 s, and a margin. An `afterAll` that ends by it allows this much more. */
+export const PROVED_GONE_MS = 40_000;
+const STATUS_MS = 30_000;
+
+/**
+ * SPEC 13b §6.3.1 — a module's last act: the instance removed, and proved gone. `down` must answer INSTANCE_DOWN or
+ * INSTANCE_ABSENT with exit 0, and `status` after it INSTANCE_ABSENT with exit 0; anything else — a refusal, a
+ * time-out, a foreign instance, a record left — is thrown, with what the command said. Ending a module's `afterAll`,
+ * a removal that failed is a failure of the module. Answers what `down` said.
+ */
+export async function removeTheInstanceAndProveItGone(downMs: number, lockWaitSeconds?: number): Promise<string> {
+  // A command that does not end by itself rejects here, saying so and what it wrote: that is thrown on as it is.
+  const down = await command("down", downMs, lockWaitSeconds);
+  if (down.code !== 0 || (down.lastLine !== "INSTANCE_DOWN" && down.lastLine !== "INSTANCE_ABSENT")) {
+    throw new Error(`the instance was not removed: down answered "${down.lastLine}" with exit ${down.code}\n${tail(down.output)}`);
+  }
+  const status = await command("status", STATUS_MS);
+  if (status.code !== 0 || status.lastLine !== "INSTANCE_ABSENT") {
+    throw new Error(`the instance is not seen gone: down answered ${down.lastLine}, then status "${status.lastLine}" with exit ${status.code}\n${tail(status.output)}`);
+  }
+  return down.lastLine;
+}
 
 export type Ending = { code: number | null; signal: NodeJS.Signals | null; output: string };
 

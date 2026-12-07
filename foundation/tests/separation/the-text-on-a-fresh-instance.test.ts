@@ -1,7 +1,7 @@
 import { afterAll, describe, expect } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
-import { command, tail } from "../bench/fixtures/real-bench.ts";
+import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { aDefinerFunctionMadeAfterTheChain } from "./cases/text-born-closed.ts";
 import { clean } from "./cases/text-clean.ts";
@@ -21,8 +21,8 @@ const step = orderedSteps();
 describe("piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing.
-    await command("down", DESTROY_MS).catch(() => undefined);
-  }, DESTROY_MS + 10_000);
+    await removeTheInstanceAndProveItGone(DESTROY_MS);
+  }, DESTROY_MS + PROVED_GONE_MS);
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);
