@@ -126,7 +126,7 @@ He can see, inspect, change and control each of these from one system. — "tek 
 ## 7. Employees, masters and offices
 
 - The holding's workers are agents, without personas. Departments, and whatever else is needed, stay.
-- Every office is run by one master — one brain — that does the office's work from start to end with a library of skills, a depot and shelves. The holding is not a system of agents: in work whose parts depend on each other no chain of agents or specialists is used. <!-- CEO-OK: one-master-per-office-a-library-of-skills-no-agent-chains-2026-12-07 -->
+- Every office is run by one master — one brain — that does the office's work from start to end with a library of skills, a depot and shelves. The holding is not a system of agents: in work whose parts depend on each other no chain of agents or specialists is used; separate jobs that do not depend on each other may go to separate hands. <!-- CEO-OK: one-master-per-office-a-library-of-skills-no-agent-chains-2026-12-07 -->
 - Every job is owned by the master of its type, chosen by the job and not by the department. The master plans, builds the whole and calls specialists with a reason. No department head stands in a job's path.
 - Work enters through four doors: him (voice, chat or screen, through Hamza), e-mail and client messages, a calendar or event, and the holding's own revenue work. Incoming mail is sorted four ways: work to its owner, the important to his Important pane and Hamza's morning line, invoices and notices to the finance archive, and spam to the bin.
 - He gives a goal, never a one-line 'intent': a broad brief written as for an engineer. Hamza keeps his sentence verbatim and adds the 'done' criteria and the value, and the result returns in the same conversation.
