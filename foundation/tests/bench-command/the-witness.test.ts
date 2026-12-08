@@ -130,7 +130,8 @@ describe("piece 13d — the witness (SPEC §8.3, §8.7 A.14)", () => {
     expect(found.map((line) => line[2])).toEqual(lines.map(() => "TIMEOUT_FIRST_BYTE"));
     for (const line of found) {
       expect(line[3]).toMatch(/^\d+$/);
-      expect(Number(line[4]), "first= at the bound").toBeGreaterThanOrEqual(300);
+      // A timer of the platform may fire a little before its time, as the process's clock reads it (measured 2026-12-08 on the tests' own connect helper: a 600 ms bound waited 599).
+      expect(Number(line[4]), "first= at the bound, a timer's few milliseconds early at most").toBeGreaterThanOrEqual(300 - 5);
       expect(Number(line[4]), "first= at the bound, not long after").toBeLessThan(2_000);
     }
     expect({ answered: summary.answered, timeouts: summary.timeouts, slowestMs: summary.slowestMs }).toEqual({ answered: 0, timeouts: found.length, slowestMs: 0 });

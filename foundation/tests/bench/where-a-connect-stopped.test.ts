@@ -16,6 +16,8 @@ import { connectSayingWhereItStopped } from "./fixtures/where-a-connect-stopped.
 const BOUND_MS = 600;
 /** What a connect may take beyond its bound on a busy machine — the room of the timer, never a second try. */
 const MARGIN_MS = 2_000;
+/** A timer of the platform may fire a little before its time, as the process's clock reads it (measured 2026-12-08: a 600 ms bound waited 599). */
+const EARLY_MS = 5;
 
 const servers: AServerThatStops[] = [];
 afterEach(async () => {
@@ -73,7 +75,7 @@ describe("piece 13 §9.5 item 2 — a connect that stops says where (servers of 
     ["sasl-continue", "sends the first SCRAM message and says nothing more", "sasl-continue"],
     ["sasl-final", "sends the server's signature and says nothing more", "sasl-final"],
     ["authentication-ok", "lets the login in and never says it is ready", "authentication-ok"],
-  ])("a server that stops after %s — it %s — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=%s; one connection, no second try", async (stopsAfter, _what, last) => {
+  ])("a server that stops after %s — it %s — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=%s; one connection, no second try", async (stopsAfter, _what, last) => {
     const server = await aServer(stopsAfter);
     const { thrown, tookMs } = await thrownBy(() => connectSayingWhereItStopped(aClient(server.port)));
     const plain = await thePlainDriversAnswer(stopsAfter);
@@ -91,7 +93,7 @@ describe("piece 13 §9.5 item 2 — a connect that stops says where (servers of 
       read: seen?.written,
       last,
     });
-    expect(said.waitedMs).toBeGreaterThanOrEqual(BOUND_MS);
+    expect(said.waitedMs).toBeGreaterThanOrEqual(BOUND_MS - EARLY_MS);
     expect(said.waitedMs).toBeLessThan(BOUND_MS + MARGIN_MS);
     expect(tookMs).toBeLessThan(BOUND_MS + MARGIN_MS);
   });
