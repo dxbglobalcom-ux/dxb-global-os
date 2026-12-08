@@ -6,7 +6,7 @@ import { aMessage, aTopicName } from "../fixtures/delivery-senders.ts";
 import { expectAliveAndWithout, expectDelivered, ready, timesReceived } from "../fixtures/delivery-subscriber.ts";
 
 // Piece 9's SPEC §5 T2 item 1: delivery itself. The sender is the trial door — a door of os_owner — called by
-// os_engine on its own session; the reader is the test user's client on a private channel, as the dashboard joins.
+// os_engine on its own session; the reader is his client — since piece 16 the identity the bench's `ceo` bound to the CEO's row — on a private channel, as the dashboard joins.
 // The send's answer and the row it wrote are read in SQL and stand beside the arrival; neither stands for it. What
 // arrives is compared whole: the payload as it was sent and exactly one key more — `id`, the id of the row.
 

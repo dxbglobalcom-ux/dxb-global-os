@@ -73,6 +73,7 @@ added row pg_depend internal trigger on public.snap_probe of table constraint li
 added row pg_depend internal trigger on snap_elsewhere.linked of table constraint linked_probe_fkey on snap_elsewhere.linked calling "RI_FKey_check_ins"() -> table constraint linked_probe_fkey on snap_elsewhere.linked i
 added row pg_depend internal trigger on snap_elsewhere.linked of table constraint linked_probe_fkey on snap_elsewhere.linked calling "RI_FKey_check_upd"() -> table constraint linked_probe_fkey on snap_elsewhere.linked i
 added row pg_depend policy linked_read on snap_elsewhere.linked -> table snap_elsewhere.linked a
+added row pg_depend policy os_broadcast_read on realtime.messages -> function os.fn_is_ceo() n
 added row pg_depend policy os_broadcast_read on realtime.messages -> function realtime.topic() n
 added row pg_depend policy os_broadcast_read on realtime.messages -> table column realtime.messages.extension n
 added row pg_depend policy os_broadcast_read on realtime.messages -> table realtime.messages a
@@ -133,4 +134,5 @@ added row pg_type type snap_elsewhere.owned[]
 changed held position realtime.subscription_id_seq
 changed held rows supabase_functions.migrations
 changed row pg_db_role_setting setting for authenticated in *
+changed row pg_db_role_setting setting for authenticator in *
 changed row pg_description schema public

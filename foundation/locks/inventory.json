@@ -14,6 +14,7 @@
     { "piece": "piece-12", "lock": false, "why": "tried live, on demand; its receipt names the revision it ran on" },
     { "piece": "piece-13", "lock": true },
     { "piece": "piece-14", "lock": false, "why": "the stage's verdict is an evidence set, not code" },
-    { "piece": "piece-15", "lock": true }
+    { "piece": "piece-15", "lock": true },
+    { "piece": "piece-16", "lock": true }
   ]
 }

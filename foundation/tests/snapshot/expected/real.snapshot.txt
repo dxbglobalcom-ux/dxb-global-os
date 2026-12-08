@@ -164,6 +164,7 @@ column os_clock.warning 4 data type jsonb not-null f identity - generated - coll
 column os_clock.warning 5 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
 comment function os.broadcast(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) 00001|door of doors: one private broadcast on an os: topic
 comment function os.fn_actor() 00001|door: the principal of the calling session, or nobody
+comment function os.fn_is_ceo() 00001|door: whether the calling session is the CEO's — true or false, never nothing
 comment function os.liveness_beat() 00001|door: a resident process marks its own row observed, answering
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
 comment table os.principals 00001|who acts: a row for each human, service, agent and outsider, saying what it stands for
@@ -219,6 +220,7 @@ enum-label os_clock.job_state 5 'cancelled'
 enum-label os_clock.job_state 6 'failed'
 function os.broadcast(text,text,jsonb) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_actor() kind f owner os_owner language sql returns uuid definer t volatility s strict f parallel u leakproof f cost 100 rows 0
+function os.fn_is_ceo() kind f owner os_owner language sql returns boolean definer t volatility s strict f parallel u leakproof f cost 100 rows 0
 function os.liveness_beat() kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os_clock.create_queue(text,jsonb) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os_clock.delete_queue(text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
@@ -250,8 +252,22 @@ function-body os.broadcast(text,text,jsonb) 00016|  values (made_id, payload || 
 function-body os.broadcast(text,text,jsonb) 00017|end
 function-body os.broadcast(text,text,jsonb) 00018|
 function-body os.fn_actor() 00001|
-function-body os.fn_actor() 00002|  select p.id from os.principals p where p.login = session_user
-function-body os.fn_actor() 00003|
+function-body os.fn_actor() 00002|  select coalesce(
+function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+function-body os.fn_actor() 00004|    (select p.id from os.principals p
+function-body os.fn_actor() 00005|      where p.kind = 'human'
+function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+function-body os.fn_actor() 00009|              then case
+function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+function-body os.fn_actor() 00012|              end
+function-body os.fn_actor() 00013|            end))
+function-body os.fn_actor() 00014|
+function-body os.fn_is_ceo() 00001|
+function-body os.fn_is_ceo() 00002|  select exists (select 1 from os.principals p where p.id = os.fn_actor() and p.is_ceo)
+function-body os.fn_is_ceo() 00003|
 function-body os.liveness_beat() 00001|
 function-body os.liveness_beat() 00002|begin
 function-body os.liveness_beat() 00003|  update os.liveness
@@ -435,6 +451,7 @@ function-body os_clock.job_table_run_async(text,integer,text,text,text) 00038|  
 function-body os_clock.job_table_run_async(text,integer,text,text,text) 00039|    
 function-setting os.broadcast(text,text,jsonb) search_path=pg_catalog, pg_temp
 function-setting os.fn_actor() search_path=pg_catalog, pg_temp
+function-setting os.fn_is_ceo() search_path=pg_catalog, pg_temp
 function-setting os.liveness_beat() search_path=pg_catalog, pg_temp
 grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
 grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
@@ -453,6 +470,8 @@ grant function os.fn_actor() to os_engine EXECUTE option f by os_owner stored
 grant function os.fn_actor() to os_executor EXECUTE option f by os_owner stored
 grant function os.fn_actor() to os_intake EXECUTE option f by os_owner stored
 grant function os.fn_actor() to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_is_ceo() to authenticated EXECUTE option f by os_owner stored
+grant function os.fn_is_ceo() to os_owner EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_engine EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_executor EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_intake EXECUTE option f by os_owner stored
@@ -590,6 +609,7 @@ grant relation os_clock.warning to os_owner TRIGGER option f by os_owner default
 grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner default
 grant relation os_clock.warning to os_owner UPDATE option f by os_owner default
 grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
+grant schema os to authenticated USAGE option f by os_owner stored
 grant schema os to os_engine USAGE option f by os_owner stored
 grant schema os to os_executor USAGE option f by os_owner stored
 grant schema os to os_intake USAGE option f by os_owner stored
@@ -640,6 +660,7 @@ ledger 5 0005-broadcast.sql schema d8a0702b656eaae008a7f9f918e204f3ec240dde7b490
 ledger 6 0006-clock.sql schema 1a51c518b8fd93a47b85232138fb17bf10ad70b4d82cc6aa06877da566d052e5 runner 1
 ledger 7 0007-clock-engine.sql schema 2d3190790fdc0482a0b0dd833655436b3d4368f7bacb0f29d92ae12b0f516965 runner 1
 ledger 8 0008-principals.sql schema b425cc8e3143c635e0639706bb17b2bcfed5bb8f0716ab6ad275da5233d26c00 runner 1
+ledger 9 0009-his-sign-in.sql schema 2bdd8c37f93ace5f92f7207f85ed0cc8a20b3e1e034ffba4f17720777ed8c809 runner 1
 member os_engine has postgres admin t inherit f set f by supabase_admin
 member os_executor has postgres admin t inherit f set f by supabase_admin
 member os_intake has postgres admin t inherit f set f by supabase_admin
@@ -658,7 +679,7 @@ policy realtime.messages os_broadcast_send cmd a permissive to os_owner
 policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
 policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
 policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
-policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text))
+policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND os.fn_is_ceo())
 relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.principals kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -

@@ -128,11 +128,11 @@ describe("piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on 
     expect(await whoMayCall(THE_LIBRARYS_LOCK)).toEqual(["public 0", "postgres 0", "os_owner 0", "os_engine 0"]);
   });
 
-  step("T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=3 standing=8 functions=3 reference=0", COMMAND_MS + LOOK_MS, async () => {
+  step("T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=4 standing=9 functions=4 reference=0", COMMAND_MS + LOOK_MS, async () => {
     await theSuperuserGives(THE_LIBRARYS_LOCK, "os_owner");
     expect(await whoMayCall(THE_LIBRARYS_LOCK)).toEqual(["public 0", "postgres 0", "os_owner 1", "os_engine 0"]);
     const chain = await chainCommand(["up"], COMMAND_MS);
-    expect(chain.lines, chain.stderr.slice(-1_500)).toEqual(["CHAIN_GREEN applied=3 standing=8 functions=3 reference=0"]);
+    expect(chain.lines, chain.stderr.slice(-1_500)).toEqual(["CHAIN_GREEN applied=4 standing=9 functions=4 reference=0"]);
     expect(chain.code).toBe(0);
   });
 

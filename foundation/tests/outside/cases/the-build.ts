@@ -16,12 +16,14 @@ import {
   expectOutsideEqual, inventoryPrinted, keptAside, outsideSaid, printedBy, rootFurther, shown, textOf,
 } from "../fixtures/the-outside.ts";
 import { afterTheFifthFile } from "./the-fifth-file.ts";
+import { afterTheNinthFile } from "./the-ninth-file.ts";
 import { afterTheThirdFile, beforeTheThirdFile } from "./the-third-file.ts";
 
 // Piece 6c's SPEC §6 B.1–B.5: the inventory obeys its form and reads every catalogue; the fresh instance's inventory
 // is kept aside; the real chain changes what its text says and nothing else — its third file takes PUBLIC's EXECUTE
 // out of the installer's default privileges on routines (piece 7b; cases/the-third-file.ts), its fifth puts three policies on
-// realtime.messages and grants the owner of os INSERT on it (piece 9; cases/the-fifth-file.ts) — and so does the
+// realtime.messages and grants the owner of os INSERT on it (piece 9; cases/the-fifth-file.ts), its ninth makes the read
+// policy ask a door and gives the data API's login its schema list (piece 16; cases/the-ninth-file.ts) — and so does the
 // fixture chain; an upgrade that changes only os adds no line; 9006 changes what further.outside.txt says.
 
 /**
@@ -64,8 +66,14 @@ const COUNTED = ["pg_authid", "pg_database", "pg_extension", "pg_language", "pg_
 
 const escaped = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** The one line of the fixture's outside text that names os: its trigger outside calls os.parts_touch() (9004). */
-const THE_ONE_LINE_NAMING_OS = "added row pg_depend trigger owned_touch on snap_elsewhere.owned -> function os.parts_touch() n";
+/**
+ * The two lines of the fixture's outside text that name os: its trigger outside calls os.parts_touch() (9004), and the
+ * real chain's read policy on realtime.messages asks os.fn_is_ceo() (its ninth file, piece 16).
+ */
+const THE_LINES_NAMING_OS = [
+  "added row pg_depend policy os_broadcast_read on realtime.messages -> function os.fn_is_ceo() n",
+  "added row pg_depend trigger owned_touch on snap_elsewhere.owned -> function os.parts_touch() n",
+];
 
 export function theBuild(step: Step, run: TheRun): void {
   step("B.1 an inventory obeys its form; its read and left-out lines name every relation of kind r in pg_catalog; five read lines are the test's own counts; nothing is in before the chain; read twice, and by the library, the same bytes — kept aside", 4 * COMMAND_MS, async () => {
@@ -99,13 +107,13 @@ export function theBuild(step: Step, run: TheRun): void {
 
   beforeTheThirdFile(step, run);
 
-  step("B.2 chain up (the real chain) → CHAIN_GREEN, its third to eighth files applied and its three doors made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=24; what the chain made is read, marked in", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=6 standing=8 functions=3 reference=0", 0);
+  step("B.2 chain up (the real chain) → CHAIN_GREEN, its third to ninth files applied and its four doors made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in", 4 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=7 standing=9 functions=4 reference=0", 0);
     const printed = await printedBy(["outside", "--before", run.fresh]);
     expect(printed.stdout, printed.stderr.slice(-1_500)).toBe(textOf(EXPECTED_REAL));
     expect(printed.code).toBe(0);
     const said = await outsideSaid(run.fresh, EXPECTED_REAL);
-    expect(said.lines, shown(said)).toEqual(["OUTSIDE_EQUAL lines=24"]);
+    expect(said.lines, shown(said)).toEqual(["OUTSIDE_EQUAL lines=26"]);
     expect(said.code).toBe(0);
     const now = await inventoryPrinted();
     expect(now).toMatch(/^row in pg_namespace [0-9a-f]{64} schema os$/m);
@@ -118,10 +126,11 @@ export function theBuild(step: Step, run: TheRun): void {
 
   afterTheThirdFile(step, run);
   afterTheFifthFile(step);
+  afterTheNinthFile(step);
 
-  step("B.3 the real chain's three doors dropped by the owner, which the fixture chain holds no file of; chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text", 4 * COMMAND_MS, async () => {
+  step("B.3 the real chain's two doors the fixture chain holds no file of dropped by the owner (os.fn_actor() and os.fn_is_ceo() are the fixture chain's own files too since piece 16); chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text", 4 * COMMAND_MS, async () => {
     await dropTheRealChainsDoors();
-    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=10 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=2 standing=11 functions=5 reference=1", 0);
     await expectOutsideEqual(run.fresh, EXPECTED_FIXTURE);
     const now = await inventoryPrinted();
     for (const made of MADE_IN_OS_BY_9003) {
@@ -130,18 +139,18 @@ export function theBuild(step: Step, run: TheRun): void {
     }
     const printed = await printedBy(["outside", "--before", run.fresh]);
     expect(printed.stdout === textOf(EXPECTED_FIXTURE), "the printed text is the committed one").toBe(true);
-    expect(bodyOf(printed.stdout).filter((line) => /(^| )os(_chain)?\./.test(line))).toEqual([THE_ONE_LINE_NAMING_OS]);
+    expect(bodyOf(printed.stdout).filter((line) => /(^| )os(_chain)?\./.test(line))).toEqual(THE_LINES_NAMING_OS);
   });
 
   step("B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line", 4 * COMMAND_MS, async () => {
     await giveTheRows();
     await expectOutsideEqual(run.fresh, EXPECTED_FIXTURE);
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=11 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=12 functions=5 reference=1", 0);
     await expectOutsideEqual(run.fresh, EXPECTED_FIXTURE);
   });
 
   step("B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing", 4 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootFurther()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=12 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootFurther()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=13 functions=5 reference=1", 0);
     await expectOutsideEqual(run.fresh, EXPECTED_FURTHER);
     run.built = keptAside("built.inventory.txt", await inventoryPrinted());
     await expectOutsideEqual(run.built, run.nothing);

@@ -85,9 +85,9 @@ export function doorFinalState(aCase: Step): void {
     expect(await onTheInstance((installer) => columnOf(installer, THE_BEATS_SETTINGS))).toEqual(["search_path=pg_catalog, pg_temp"]);
   });
 
-  aCase("T1.1 realtime.messages has exactly three policies, the chain's, and no other: os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — permissive, INSERT, to os_owner, a private broadcast whose topic is like 'os:_%', its event named, its payload an object that carries the row's id; os_broadcast_send_only — RESTRICTIVE, INSERT, to os_owner, the same check", LOOK_MS, async () => {
+  aCase("T1.1 realtime.messages has exactly three policies, the chain's, and no other: os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%', read only where os.fn_is_ceo() says the reader is the CEO (as the ninth file left it, piece 16); os_broadcast_send — permissive, INSERT, to os_owner, a private broadcast whose topic is like 'os:_%', its event named, its payload an object that carries the row's id; os_broadcast_send_only — RESTRICTIVE, INSERT, to os_owner, the same check", LOOK_MS, async () => {
     expect(await onTheInstance((installer) => columnOf(installer, THE_POLICIES_OF_THE_MESSAGES))).toEqual([
-      "os_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) with check -",
+      "os_broadcast_read PERMISSIVE SELECT to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND os.fn_is_ceo()) with check -",
       `os_broadcast_send PERMISSIVE INSERT to os_owner using - with check ${THE_ROW_OS_BROADCAST_WRITES}`,
       `os_broadcast_send_only RESTRICTIVE INSERT to os_owner using - with check ${THE_ROW_OS_BROADCAST_WRITES}`,
     ]);

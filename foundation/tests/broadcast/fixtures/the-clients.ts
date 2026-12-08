@@ -1,15 +1,19 @@
 // The clients of piece 9's SPEC §5 T2: real ones — the platform's own library over the instance's API, as a surface
 // will use it. The instance's address and its two keys are read at run time from the bench's own stack (`supabase
 // status` of foundation/bench, by the binary the bench package installs) and are kept in this process's memory only:
-// never printed, never written, never part of an error's text. The one test user is made in the instance's own auth,
-// with a password drawn for this run. Every client made here is closed here — its channels removed, its socket shut —
+// never printed, never written, never part of an error's text. Since piece 16 a signed-in client is HIS: the account
+// the bench's install step `ceo` made and bound to the CEO's row, signed in with the credential the bench keeps — read
+// through its package (`ceoSignIn`), held in memory only, like the keys. Beside him one account that is not his is
+// made in the instance's own auth by its admin key, with a password drawn for this run: the one the read rule must
+// refuse. Sign-up is closed (piece 16): a client that asks to sign itself up is told so, and holds the anon key alone.
+// Every client made here is closed here — its channels removed, its socket shut —
 // and stays in the register of open clients until that removal was answered "ok": a closing that failed is said, and
 // the module's last clean-up finds the client again. A request over HTTP is Node's own fetch, and answers its status.
 import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { BENCH } from "@dxb-foundation/bench";
+import { BENCH, ceoSignIn } from "@dxb-foundation/bench";
 import { repositoryRoot } from "../../bench/fixtures/real-bench.ts";
 
 const BENCH_DIRECTORY = join(repositoryRoot, "foundation/bench");
@@ -27,7 +31,9 @@ type Instance = { url: string; anonKey: string; serviceKey: string };
 type User = { email: string; password: string };
 
 let instance: Instance | undefined;
-let user: User | undefined;
+/** His sign-in, as the bench keeps it; and the one account that is not his. */
+let him: User | undefined;
+let another: User | undefined;
 const open = new Set<SupabaseClient>();
 
 /** What the bench's stack says of itself, as JSON. Its output holds the keys: no error here carries any of it. */
@@ -62,13 +68,32 @@ function theInstance(): Instance {
   return instance;
 }
 
-/** One user, made through the instance's own auth by its service key and confirmed at once; the password is this run's. */
-export async function theTestUserIsMade(): Promise<void> {
+/**
+ * His sign-in as the bench's install step keeps it for the standing instance (piece 16's SPEC §4: `instance ceo`, run
+ * by the set-up before this): read through the bench's package, never printed — a failure to read it says nothing of it.
+ */
+export async function hisSignInIsRead(): Promise<void> {
+  try {
+    const { email, password } = await ceoSignIn();
+    him = { email, password };
+  } catch {
+    throw new Error("the bench keeps no sign-in of his for the standing instance: `instance ceo` runs before this");
+  }
+}
+
+/**
+ * True when the text holds nothing of his sign-in's password — false too when it was never read. A boolean, so that an
+ * assertion on it never prints what it looked for, whatever the text holds.
+ */
+export const holdsNothingOfHisSignIn = (text: string): boolean => him !== undefined && him.password !== "" && !text.includes(him.password);
+
+/** One account that is not his, made through the instance's own auth by its admin key and confirmed at once; the password is this run's. */
+export async function anotherAccountIsMade(): Promise<void> {
   const { url, serviceKey } = theInstance();
-  const drawn = { email: `delivery-${randomBytes(4).toString("hex")}@example.test`, password: randomBytes(18).toString("base64url") };
+  const drawn = { email: `not-his-${randomBytes(4).toString("hex")}@example.test`, password: randomBytes(18).toString("base64url") };
   const made = await createClient(url, serviceKey, NOTHING_KEPT).auth.admin.createUser({ ...drawn, email_confirm: true });
-  if (made.error !== null) throw new Error(`the instance's auth made no user: ${made.error.message}`);
-  user = drawn;
+  if (made.error !== null) throw new Error(`the instance's auth made no account: ${made.error.message}`);
+  another = drawn;
 }
 
 /** A client that holds the anon key and nothing else: what anyone who has the page has. */
@@ -79,18 +104,22 @@ function anonymous(): SupabaseClient {
   return client;
 }
 
-/** The test user signs in on the client with the password: the access token of the session it was answered. */
-async function theUsersToken(client: SupabaseClient): Promise<string> {
-  if (user === undefined) throw new Error("no test user was made: the set-up makes one before any client signs in");
-  const { data, error } = await client.auth.signInWithPassword(user);
-  if (error !== null || data.session === null) throw new Error(`the test user could not sign in: ${error?.message ?? "no session came"}`);
+/** Whose account signs in: his, or the one that is not his. */
+type Whose = "his" | "another's";
+
+/** The account signs in on the client with its password: the access token of the session it was answered. */
+async function aSessionsToken(client: SupabaseClient, whose: Whose): Promise<string> {
+  const account = whose === "his" ? him : another;
+  if (account === undefined) throw new Error(`no ${whose === "his" ? "sign-in of his was read" : "other account was made"}: the set-up does it before any client signs in`);
+  const { data, error } = await client.auth.signInWithPassword(account);
+  if (error !== null || data.session === null) throw new Error(`${whose} account could not sign in: ${error?.message ?? "no session came"}`);
   return data.session.access_token;
 }
 
-/** A client of the test user's: signed in with the password, its session's token given to its realtime connection. */
-async function signedIn(): Promise<SupabaseClient> {
+/** A client of the account's: signed in with the password, its session's token given to its realtime connection. */
+async function signedInAs(whose: Whose): Promise<SupabaseClient> {
   const client = anonymous();
-  await client.realtime.setAuth(await theUsersToken(client));
+  await client.realtime.setAuth(await aSessionsToken(client, whose));
   return client;
 }
 
@@ -98,6 +127,8 @@ export type SelfSignedUp = {
   client: SupabaseClient;
   /** What the instance's auth answered the sign-up: "a session", "no session", or `refused: <its reason>`. */
   answered: string;
+  /** The address it drew and asked to be signed up under: an account under it is one the sign-up made. */
+  address: string;
 };
 
 /**
@@ -108,20 +139,20 @@ async function selfSignedUp(): Promise<SelfSignedUp> {
   const client = anonymous();
   const drawn = { email: `self-signed-up-${randomBytes(4).toString("hex")}@example.test`, password: randomBytes(18).toString("base64url") };
   const { data, error } = await client.auth.signUp(drawn);
-  if (error !== null) return { client, answered: `refused: ${error.message}` };
-  if (data.session === null) return { client, answered: "no session" };
+  if (error !== null) return { client, answered: `refused: ${error.message}`, address: drawn.email };
+  if (data.session === null) return { client, answered: "no session", address: drawn.email };
   await client.realtime.setAuth(data.session.access_token);
-  return { client, answered: "a session" };
+  return { client, answered: "a session", address: drawn.email };
 }
 
 /** Whose word a request to the instance's API carries as its bearer. Beside it every request gives the anon key as `apikey`, as a page does. */
-export type Bearer = "the test user's access token" | "the anon key" | "the service key";
+export type Bearer = "his access token" | "the anon key" | "the service key";
 
 async function theBearer(whose: Bearer): Promise<string> {
   const { url, anonKey, serviceKey } = theInstance();
   if (whose === "the anon key") return anonKey;
   if (whose === "the service key") return serviceKey;
-  return theUsersToken(createClient(url, anonKey, NOTHING_KEPT));
+  return aSessionsToken(createClient(url, anonKey, NOTHING_KEPT), "his");
 }
 
 /**
@@ -162,7 +193,7 @@ export const everyClientIsClosed = (): Promise<void> => closeAll(open);
 /** How many clients are open now. */
 export const clientsOpen = (): number => open.size;
 
-export type Clients = { signedIn(): Promise<SupabaseClient>; anonymous(): SupabaseClient; selfSignedUp(): Promise<SelfSignedUp> };
+export type Clients = { signedIn(): Promise<SupabaseClient>; signedInAsAnother(): Promise<SupabaseClient>; anonymous(): SupabaseClient; selfSignedUp(): Promise<SelfSignedUp> };
 
 /**
  * `work` with clients of its own: each one it makes is closed however the work ends. A closing that failed fails the
@@ -181,7 +212,12 @@ export async function withClients<T>(work: (clients: Clients) => Promise<T>): Pr
   };
   let theWorkFailed = false;
   try {
-    return await work({ signedIn: async () => kept(await signedIn()), anonymous: () => kept(anonymous()), selfSignedUp: keptAfterSigningUp });
+    return await work({
+      signedIn: async () => kept(await signedInAs("his")),
+      signedInAsAnother: async () => kept(await signedInAs("another's")),
+      anonymous: () => kept(anonymous()),
+      selfSignedUp: keptAfterSigningUp,
+    });
   } catch (failure) {
     theWorkFailed = true;
     throw failure;

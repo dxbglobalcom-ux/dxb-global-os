@@ -27,6 +27,7 @@
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
@@ -34,6 +35,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
     "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
@@ -50,22 +52,24 @@
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/principals/cases/at-first.ts": "89c0b46cfcf80034a1ac185c25811d8a9e5852ee",
-    "foundation/tests/principals/cases/no-login-holds-a-table-of-os.ts": "fc03b5df4ba9c32dc3d723c185417520de020a63",
+    "foundation/tests/principals/cases/no-login-holds-a-table-of-os.ts": "82a6eb956cdf7b46f54cd2ddb0865ab1d8f01a61",
     "foundation/tests/principals/cases/no-login-reaches-the-table.ts": "213ba06049b9bec44e4ccfdcdf821182c9ae129f",
-    "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "50b313096c9be8cff29558a6764aa9afd73d6817",
-    "foundation/tests/principals/cases/the-chain-again.ts": "b04cc9b7aae5a0cbf5b30adb803d58078db40860",
+    "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "42d2f74e125211a7badf6f8e5e07a83f0de00c28",
+    "foundation/tests/principals/cases/the-chain-again.ts": "f8c8d9097b7a9f1db9ac53351632325c806ba52e",
     "foundation/tests/principals/cases/the-comparison-goes-red.ts": "26229597d1dca9ef3741a89450042bce2910db77",
-    "foundation/tests/principals/cases/the-door-answers-the-caller.ts": "0366c86384c96e170982329b7b2cf41a8fe60420",
+    "foundation/tests/principals/cases/the-door-answers-the-caller.ts": "d72d27944dee3614971b7cce5f056815d9050ea5",
+    "foundation/tests/principals/cases/the-platforms-own-logins.ts": "2ef6d487269b3675f5c6831eaa6de2c4552bdbae",
     "foundation/tests/principals/cases/the-rows-after-a-clean-build.ts": "98c02a42cc82484950cfe2d67a7f440cf4ecc0e2",
     "foundation/tests/principals/cases/the-tables-rules.ts": "7dfc0956735f9335e7efd66697f6180ce44665ac",
     "foundation/tests/principals/expected/real.clean.rows.txt": "5b53a17dfa2f7c3503ff4ba87e528e9dfcb2ca9e",
     "foundation/tests/principals/expected/real.upgrade.difference.txt": "64b57a027f4e54df64b857cd4411f3198a2bf515",
     "foundation/tests/principals/expected/real.upgraded.rows.txt": "e96f4ea58000c43b0ae0506581ad3d7fca2b65a9",
+    "foundation/tests/principals/fixtures/the-claims.ts": "c524d72838870ae1428147dc23fd5b7d6cc15aff",
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
     "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
     "foundation/tests/principals/fixtures/the-runs.ts": "fb99e494084e4d086708b50570040084ed5be50c",
-    "foundation/tests/principals/on-a-fresh-instance.test.ts": "09fabef2039eec88e49eb1cede0591b1f0f480cb",
-    "foundation/tests/principals/upgraded.test.ts": "37a6c694fd4eab98819728c856843064baf65c93",
+    "foundation/tests/principals/on-a-fresh-instance.test.ts": "8c6fa3b5bdaf04204155db5326b0f7b2666c6ad4",
+    "foundation/tests/principals/upgraded.test.ts": "eca6ac267616718066ecae6cb200400ce66e40a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -84,15 +88,15 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/fixtures/changes.ts": "fd58206704570f9f28b6fa709460250c86c16fa6",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "56d9cb5801b2579e2a8d0ba789a58017473a1670",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "b74f3fcead634b82a69926eb284d1c7fe339c404",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "17b570eeb52a78e0404cc5accc41d4e98bb7dd4f",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "50da82fae64ac052ba9a385146f80e2b4e9586ee",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -128,7 +132,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=9 sequences=0 (three rows of os.liveness, five of os.principals, the clock's version row)",
+      "name": "T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=9 sequences=0 (three rows of os.liveness, five of os.principals, the clock's version row)",
       "count": 1
     },
     {
@@ -136,7 +140,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again",
+      "name": "T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again",
       "count": 1
     },
     {
@@ -152,7 +156,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it",
+      "name": "T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon and service_role, each on the installer's session set to it, refused at the schema; authenticated, which may enter os since piece 16, refused at the door; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it",
       "count": 1
     },
     {
@@ -160,7 +164,47 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, are said five ways — each alone for the session and each alone for a transaction, every one of the four on a session opened for it alone, then both together for the session — the setting said read back as said and the other read unset before the door is asked, and once a transaction is rolled back the setting read empty and the door asked again. As each of os_engine, os_executor and os_intake the door answers the login's own key every time; on its session that said both, set role to every other login and to os_owner, and set session authorization, each 42501, and a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, the same five ways, the answer is NULL; as the platform's API login become authenticated, the same five ways, the call is refused at the schema (42501). The sign-in is taken off again",
+      "name": "T1.4 (piece 16) claims that are no JSON, said five ways, each on a session of its own, are answered as any claim is, with no error: by each of os_engine, os_executor and os_intake — os.fn_actor() its own key, os.fn_is_ceo() refused at the door; by the installer as the owner — NULL and false; by the installer become authenticator and then authenticated — os.fn_actor() refused at the door, os.fn_is_ceo() false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16) the API's own login speaks for whom it says — piece 15's first known limit, now a case: authenticator switched to authenticated, the claims said five ways, each on a session of its own — os.fn_is_ceo() true while request.jwt.claims, whose role is authenticated and whose sub is the sign-in bound to the CEO's row, stands; false for request.jwt.claim.sub alone, and once a transaction that said the claims is rolled back; os.fn_actor() refused at the door throughout. Nothing said, false; the sign-in taken off, the same claims false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16) the claim's own role is asked: authenticator switched to authenticated, request.jwt.claims for the sign-in bound to the CEO's row said alone, for the session and for a transaction, each on a session of its own — whose role is service_role, false; whose role is anon, false; the same claims whose role is authenticated, true (the instrument); os.fn_actor() refused at the door throughout",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16) the data API's own login, its role not switched, reaches no door: as authenticator itself, the claims said five ways, each on a session of its own — os.fn_actor() and os.fn_is_ceo() each refused at the schema (42501)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16) the installer is nobody, as itself and after set role authenticator and then authenticated: the claims said five ways, each on a session of its own — as itself, os.fn_actor() refused at the door and os.fn_is_ceo() false (it holds EXECUTE through its membership of authenticated); become authenticator, both refused at the schema; become authenticated after it, os.fn_actor() refused at the door and os.fn_is_ceo() false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, are said five ways — each alone for the session and each alone for a transaction, every one of the four on a session opened for it alone, then both together for the session — the setting said read back as said and the other read unset before the doors are asked, and once a transaction is rolled back the setting read empty and the doors asked again. As each of os_engine, os_executor and os_intake os.fn_actor() answers the login's own key every time, and os.fn_is_ceo() is refused at the function (42501) — its file grants it to no login; on its session that said both, set role to every other login and to os_owner, and set session authorization, each 42501, and a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, the same five ways, os.fn_actor() is NULL and os.fn_is_ceo() false. The sign-in is taken off again",
       "count": 1
     },
     {
@@ -176,7 +220,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.6 no login holds anything on any table of os: every ordinary table of os, read from the catalogue and none by name — the count said in the message — and for each of the four logins has_table_privilege of every privilege and has_any_column_privilege of every column privilege is false; red when the owner plants a grant of SELECT on one column of os.principals to os_engine — exactly that one — and equal again once the owner takes it back",
+      "name": "T1.6 (widened by piece 16) no login and no role of the platform's API holds anything on any table of os: every ordinary table of os, read from the catalogue and none by name — the count said in the message — and for each of the four logins and for anon, authenticated, service_role and authenticator has_table_privilege of every privilege and has_any_column_privilege of every column privilege is false; red when the owner plants a grant of SELECT on one column of os.principals to os_engine, and then of UPDATE on one column of os.liveness to authenticated — each exactly its one line — and equal again once the owner takes each back",
       "count": 1
     },
     {
@@ -224,7 +268,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "the real chain is eight schema files and three function files: the set-up's chain up said CHAIN_GREEN applied=8 standing=8 functions=3 reference=0",
+      "name": "the real chain is nine schema files and four function files (piece 16's ninth and its door beside piece 15's): the set-up's chain up said CHAIN_GREEN applied=9 standing=9 functions=4 reference=0",
       "count": 1
     },
     {
@@ -256,7 +300,7 @@
       "suite": [
         "piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order"
       ],
-      "name": "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=1 standing=8 functions=3 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks",
+      "name": "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=2 standing=9 functions=4 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks",
       "count": 1
     },
     {

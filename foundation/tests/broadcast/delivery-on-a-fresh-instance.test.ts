@@ -3,25 +3,27 @@ import { readInstances } from "@dxb-foundation/bench";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
 import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
-import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
+import { benchCommand, guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { deliveryIsNotASendThatReturned } from "./cases/delivery-is-not-a-send-that-returned.ts";
 import { deliveryKeptToItsOwn } from "./cases/delivery-kept-to-its-own.ts";
 import { deliveryNotByAClientsOwnSend } from "./cases/delivery-not-by-a-clients-own-send.ts";
 import { deliveryNotOnAPublicChannel } from "./cases/delivery-not-on-a-public-channel.ts";
 import { deliveryNotOverHttp } from "./cases/delivery-not-over-http.ts";
-import { deliveryOpenSignUp } from "./cases/delivery-open-sign-up.ts";
 import { deliveryRefusedToAnAnonymousClient } from "./cases/delivery-refused-to-an-anonymous-client.ts";
+import { deliveryRefusedToAnotherAccount } from "./cases/delivery-refused-to-another-account.ts";
+import { deliverySignUpClosed } from "./cases/delivery-sign-up-closed.ts";
 import { deliveryToASignedInClient } from "./cases/delivery-to-a-signed-in-client.ts";
 import { deliveryWakeByNotify } from "./cases/delivery-wake-by-notify.ts";
 import { doorsStanding, theDoorIsMade, theDoorIsRemoved } from "./fixtures/delivery-senders.ts";
 import { theTimes } from "./fixtures/delivery-subscriber.ts";
-import { clientsOpen, everyClientIsClosed, theInstanceIsRead, theTestUserIsMade } from "./fixtures/the-clients.ts";
+import { anotherAccountIsMade, clientsOpen, everyClientIsClosed, hisSignInIsRead, holdsNothingOfHisSignIn, theInstanceIsRead } from "./fixtures/the-clients.ts";
 
 // Piece 9's SPEC §5 T2: one module on an instance made for it — it begins with `fresh` and ends with `down`. Delivery
-// is shown with real clients: the platform's own library over the instance's API, a user made in the instance's own
-// auth, and the senders' own sessions over TCP. The set-up — the instance, the real chain, the logins, the address
-// and keys read from the bench, the user, the trial door — is ordered steps: once one has failed, the later ones fail
+// is shown with real clients: the platform's own library over the instance's API — since piece 16 his identity, made
+// and bound to the CEO's row by the bench's install step `ceo`, and one account that is not his, made by the admin key —
+// and the senders' own sessions over TCP. The set-up — the instance, the real chain, the logins, his identity, the
+// address and keys read from the bench, the other account, the trial door — is ordered steps: once one has failed, the later ones fail
 // at once and do nothing. The cases are in order but are not steps of one another: each runs once the set-up stood,
 // on topics, marks and clients of its own, and closes what it opened. So a case that fails stops no other, and
 // without os.broadcast each case that rests on it is red by itself and says why: the trial door's call fails, no such
@@ -63,18 +65,24 @@ describe("piece 9 — delivery on a fresh instance: what a door of os sends by o
     expect(readInstances()).toHaveLength(1);
   });
 
-  step("chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4", 3 * COMMAND_MS, async () => {
+  step("chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; ceo → CEO_BOUND, exit 0, its output holding nothing of his credential (piece 16's SPEC §4: on a new instance up, chain up, logins, ceo)", 4 * COMMAND_MS, async () => {
     const chain = await chainCommand(["up"], COMMAND_MS);
     expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toMatch(/^CHAIN_GREEN applied=(\d+) standing=\1 /);
     expect(chain.code).toBe(0);
     const said = await guarded(() => logins(COMMAND_MS));
     expect(said.lastLine, tailOf(said)).toMatch(/^LOGINS_SET logins=4 /);
     expect(said.code).toBe(0);
+    const bound = await benchCommand("ceo", COMMAND_MS);
+    await hisSignInIsRead();
+    // Seen to hold nothing of his credential before any of it is looked at.
+    expect(holdsNothingOfHisSignIn(`${bound.stdout}\n${bound.stderr}`)).toBe(true);
+    expect(bound.lastLine, tailOf(bound)).toMatch(/^CEO_BOUND sign_in=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} sysid=\d+$/);
+    expect(bound.code).toBe(0);
   });
 
-  step("the bench says the instance's API address and keys; one test user is made in the instance's own auth; the trial door is made by the installer as os_owner, and stands", COMMAND_MS, async () => {
+  step("the bench says the instance's API address and keys; one account that is not his is made in the instance's own auth by its admin key; the trial door is made by the installer as os_owner, and stands", COMMAND_MS, async () => {
     await theInstanceIsRead();
-    await theTestUserIsMade();
+    await anotherAccountIsMade();
     await theDoorIsMade();
     expect(await doorsStanding()).toBe(1);
     theSetUpStood = true;
@@ -82,11 +90,12 @@ describe("piece 9 — delivery on a fresh instance: what a door of os sends by o
 
   deliveryToASignedInClient(aCase);
   deliveryRefusedToAnAnonymousClient(aCase);
+  deliveryRefusedToAnotherAccount(aCase);
   deliveryNotOnAPublicChannel(aCase);
   deliveryIsNotASendThatReturned(aCase);
   deliveryNotByAClientsOwnSend(aCase);
   deliveryNotOverHttp(aCase);
-  deliveryOpenSignUp(aCase);
+  deliverySignUpClosed(aCase);
   deliveryWakeByNotify(aCase);
   deliveryKeptToItsOwn(aCase);
 

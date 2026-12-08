@@ -46,7 +46,7 @@ export function pinnedLimits(step: Step, run: TheRun): void {
   step("B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one", 4 * COMMAND_MS, async () => {
     const root = rootFurther();
     writeFileSync(join(root, "schema", MADE_AND_UNDONE_FILE), MADE_AND_UNDONE);
-    expectChainSaid(await chainCommand(["up", "--root", root], COMMAND_MS), "CHAIN_GREEN applied=1 standing=13 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", root], COMMAND_MS), "CHAIN_GREEN applied=1 standing=14 functions=5 reference=1", 0);
     await expectOutsideEqual(run.built, run.nothing);
     await expectOutsideEqual(run.fresh, EXPECTED_FURTHER);
   });

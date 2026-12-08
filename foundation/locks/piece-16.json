@@ -1,0 +1,516 @@
+{
+  "format": 1,
+  "piece": "piece-16",
+  "dirs": [
+    "foundation/tests/identity"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/broadcast/fixtures/delivery-listeners.ts": "fdd34a53f61b385bea47a3d86eb38f9dd2998c14",
+    "foundation/tests/broadcast/fixtures/delivery-scene.ts": "b5e2e4be0d5cc08d394ffdb229988e8d542cd719",
+    "foundation/tests/broadcast/fixtures/delivery-senders.ts": "d1be3f3c7994ba6028185fd7023120739fc61373",
+    "foundation/tests/broadcast/fixtures/delivery-subscriber.ts": "a6cdc144faeb31c6691a53a64a08e7f12864b4f5",
+    "foundation/tests/broadcast/fixtures/delivery-watch.ts": "cf4275fe1b6368782f5483509ad49876c8b6f84f",
+    "foundation/tests/broadcast/fixtures/the-clients.ts": "61bef42b74265e09165a571a71a7107a9039b71e",
+    "foundation/tests/broadcast/fixtures/the-door.ts": "d27a2dbb959e7ce5b06ffeca13fc25dbf53052ce",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/identity/cases/his-two-clients.ts": "b8321d87921b7c2d63fd193e9081965272fa66e2",
+    "foundation/tests/identity/cases/no-way-makes-an-account.ts": "ba4c903f0cb4e473a3da783593d482c8e349e338",
+    "foundation/tests/identity/cases/nothing-else-of-os.ts": "e66311438f3bf096390e28ea006eceec4f1bb1df",
+    "foundation/tests/identity/cases/open-on-the-bench.ts": "f3702c2f33ad0ee439c1fb050e9569de79e74b54",
+    "foundation/tests/identity/cases/the-door-over-http.ts": "b6bf01678b94ef2c48d181ea9d4cf7d40dead6fc",
+    "foundation/tests/identity/cases/the-install-road.ts": "c3f4d0d942c12bef5353d90e4803cfaca7380286",
+    "foundation/tests/identity/cases/the-platforms-baseline.ts": "2b3bf33c449821784513b6f4ae7151b65443614e",
+    "foundation/tests/identity/cases/the-private-topic.ts": "6d4f2514ab679fda4da6677d85241aea09fb3a80",
+    "foundation/tests/identity/expected/platform.baseline.txt": "653831a2f1ead3ff432b7bf4a6ea433f5cae0b7f",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "37214d691be7d12189017b4a6414630895f104de",
+    "foundation/tests/identity/fixtures/the-platform.ts": "8ff317f2514081498de2b4abff637052963c2e95",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "3ff0121b5982821edc065c8f27f5725bd3664be0",
+    "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts": "f28128be505c3475285732daffc1b1ab5f132394",
+    "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts": "e1c8f88a23760c4597eff4cf008365b3a94550c1",
+    "foundation/tests/identity/without-the-bench.test.ts": "2f9801350f51756af49d1851b37c3efd491e727f",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/principals/fixtures/the-claims.ts": "c524d72838870ae1428147dc23fd5b7d6cc15aff",
+    "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
+    "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
+    "foundation/tests/principals/fixtures/the-runs.ts": "fb99e494084e4d086708b50570040084ed5be50c",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
+    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "T1.6 the same CEO on two clients: two sessions of his at once — two session ids, one sign-in, his row's — each asks the door (rpc/fn_is_ceo in the schema os, by the platform's library) and is answered 200 true; both join one private os: topic and are made ready; one \"look\" a door of os sent through os.broadcast reaches both, whole, with its row's id, and each holds it exactly once",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "T1.7 a client that holds the anon key alone is refused his private topic: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8000 ms; a look through the door reaches his ready client meanwhile; the refused client is watched and holds nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "T1.7 on a private os: topic he joins — acknowledged and made ready — and receives a \"look\" a door of os sent through os.broadcast, whole, with its row's id",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "T1.7 the second account — made by the test with the admin key, signed in with its own password; the door answers it 200 false — is refused his private topic: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8000 ms; a look through the door reaches his ready client meanwhile; the refused client is watched and holds nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "T1.9 OPEN (turned by PLAN.md §12's row for the admin key's custody — stage 5): a client that holds the admin key joins a private os: topic — acknowledged and made ready — and receives a \"look\" a door of os sent through os.broadcast, whole, with its row's id; on the same topic a client that holds the anon key alone is refused (CHANNEL_ERROR within 8000 ms): the join is the key's, not an open topic's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "chain up → CHAIN_GREEN; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND for this instance, exit 0, its output holding nothing of his password or his address; the second account is made by the admin key; the trial door is made by the installer as os_owner, and stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
+      ],
+      "name": "what the cases opened, they closed, and the trial door goes: no client is open; the door stood until now, the installer removes it as os_owner, and no function of its name is left in os",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 OAuth (/authorize with a provider) is refused: 400 validation_failed Unsupported provider: provider is not enabled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 SSO (/sso for a domain) is refused: 404 saml_provider_disabled SAML 2.0 is disabled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 a phone sign-up (/signup with a number and a password) is refused: 422 signup_disabled Signups not allowed for this instance; a code to a number (/otp): 400 phone_provider_disabled Unsupported phone provider; no account holds the number, in either form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 after every way above, the sign-in service holds exactly the accounts it held when the set-up ended — his alone — and its own settings say sign-up is disabled: disable_signup true; of its external providers only email is on; SAML and passkeys off",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 an anonymous sign-up (/signup with nothing) is refused: 422 anonymous_provider_disabled Anonymous sign-ins are disabled; no anonymous account stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 e-mail sign-up with no key at all — no apikey, no bearer: the gateway checks none (MEASURED.md §A.1) — is refused: 422 signup_disabled Signups not allowed for this instance; no account under the address",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 e-mail sign-up with the public key — the anon key, and its new publishable form, as apikey — is refused: 422 signup_disabled Signups not allowed for this instance; no account stands under either address, the accounts as they were",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 manual linking — he, signed in, asks to link an identity of a provider to his account — is refused: 404 manual_linking_disabled Manual linking is disabled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 passkeys are refused on each of their routes — registration and authentication, options and verify, and /passkeys both ways: 404 passkey_disabled Passkeys are disabled — the route's own refusal: a path that is no route is answered \"404 404 page not found\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 recovery for an address nobody holds (/recover) is answered 200 {} and makes no account — nor does a resend of a sign-up's mail to such an address (/resend); no account under either address",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 the OAuth server's client registration (/oauth/clients/register) is refused: 404 feature_disabled OAuth server is disabled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 the id-token grant (/token, grant_type id_token, a provider's token) is refused: 400 provider_disabled Provider (issuer \"https://accounts.google.com\") is not enabled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 the magic link (/magiclink) for an address nobody holds is refused: 422 signup_disabled Signups not allowed for this instance; no account under it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 the one-time code that would make the account (/otp, create_user true) is refused: 422 signup_disabled Signups not allowed for this instance; asked not to make one, for an address nobody holds: 422 otp_disabled Signups not allowed for otp; no account under either address",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 web3 (/token, grant_type web3) is refused on both chains: 422 web3_provider_disabled Web3 provider is disabled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.2 his own sign-in still works — his address and the password the bench keeps, by the password grant: a session, whose token says the sign-in bound to the CEO's row, the role authenticated, the audience authenticated, and his address",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.2 the admin key is answered each of the three — create, invite, a sign-up link: 200, and one account stands under each address (the created one confirmed, the invited one invited); each is then removed by the same key, answered 200, and the accounts are again as they were",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.2 the public key is refused the admin API's three ways to an account — create, invite, a sign-up link: as bearer, the anon key and its publishable form are each answered 403 not_admin User not allowed; with no bearer each is answered 401 no_authorization This endpoint requires a valid Bearer token; no account stands under any of the nine addresses, the accounts as they were",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.4 a second account — made by the test with the admin key, signed in with its own password: a session of the platform's whose sign-in is its own — asks the door and is answered 200 false; the account is then removed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.4 an expired token of his — his own session's claims, issued and expired an hour and two ago, signed with the platform's secret — is refused by the API: 401 PGRST303 JWT expired; his claims unexpired, signed with a secret no platform holds: 401 PGRST301 No suitable key or wrong key type",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.4 he — a session of his own password — asks the door and is answered 200 true; while the owner holds his row unbound, the same session is answered 200 false; bound again, 200 true",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.4 the admin key is refused at the schema — the service key as bearer, with the anon key as apikey and with itself; the secret key as apikey alone: each 403 42501 permission denied for schema os",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.4 the public key and no bearer are refused at the schema — the anon key as bearer; no bearer, the anon key as apikey; no bearer and no key; the publishable key as apikey alone: each 401 42501 permission denied for schema os",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.5 he is refused at each other door of os, each called with its own arguments — rpc/fn_actor, rpc/liveness_beat, rpc/broadcast: 403 42501 permission denied for function <its name>; called without its arguments, rpc/broadcast is not found at all (404 PGRST202): the name was found where it was refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.5 he is refused at every relation of os the API could serve — every ordinary table, read from the catalogue and none by name (the count said in the message), and every view: 403 42501 permission denied for table|view <its name>; red when the owner grants SELECT on the first table to authenticated — exactly that one is served, 200 — and refused again once the owner takes it back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.5 the profiles public and graphql_public are not served — asked to read by Accept-Profile and to call by Content-Profile, each 406 PGRST106 Invalid schema: <the profile>, the API's hint naming os alone — nor is the GraphQL endpoint (406, graphql_public); the API's own description, asked by him, names his door and nothing else of os: the paths / and /rpc/fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.8 red for a changed value of authenticated's statement timeout — the installer says `alter role authenticated set statement_timeout = '9s'`: the text's `setting authenticated in * statement_timeout=8s` alone and the catalogue's `setting authenticated in * statement_timeout=9s` alone; equal again once it is put back to 8s",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.8 red for a planted role setting — the installer says `alter role anon set lock_timeout = '1s'`: exactly one line the catalogue holds and the text does not, `setting anon in * lock_timeout=1s`, and none the other way; equal again once the installer takes it back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.8 the platform's baseline on a fresh instance with the real chain, the logins and his identity: the committed text keeps its form — `baseline-format 1` first, every line after the one before it by its bytes, one newline at the end, no value of a setting whose name holds `secret` — and its lines are exactly the catalogue's: every per-role and per-database setting outside the chain's five roles (authenticator's pgrst.db_schemas=os and authenticated's statement_timeout=8s among them), the extensions with their versions and schemas, the event triggers with their events and filters, authenticator's memberships",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.9 OPEN (turned by PLAN.md §12's row for the signing secret out of the database's defaults — stage 5): each of the chain's four logins, on a session of its own, reads app.settings.jwt_secret from the database's defaults — its digest, computed in the database, equals the digest of the signing secret the bench's stack names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.9 OPEN (turned by PLAN.md §12's row for the signing secret's custody — stage 5): a token signed with the platform's signing secret under his sign-in — claims the test wrote itself: his row's sign-in as sub, the role and the audience authenticated, an hour to live; no sign-in service issued it — is answered 200 true by the door; the same with a sign-in nobody holds, 200 false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0, its output holding nothing of his password or his address; the sign-in service holds one account",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "the time of this run: the data API served the schema os within the bound after chain up ended — the wait is annotated",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "T1.8 lines are sorted by their bytes, not by any collation: upper case before lower, `*` before a letter, `_` after an upper-case letter and before a lower-case one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "T1.8 the committed text keeps its form: `baseline-format 1` first, each line after the one before it by its bytes, no empty line, one newline at the end, no value of a setting whose name holds secret; it holds the two role settings the chain says (0009) — authenticator's pgrst.db_schemas=os and authenticated's statement_timeout=8s — and the signing secret only as (set)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "T1.8 the comparison says each moved line on its side and nothing else: equal for the same lines; a line planted in the database alone; a value changed — the text's line and the database's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "T1.8 the form's check is red, each offence named, for a text planted wrong: lines out of byte order, a line twice, an empty line, another first line, no newline at the end, two at the end, a secret's value said",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "a token signed here carries the claims it was given and reads them back; its signature is HS256 of its two parts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "every HTTP case's answer is spelled from the platform's own words: the sign-in service's error — status, error_code, msg; the data API's — status, code, message; a scalar or {} as JSON; an array by its count; a sign-in's body as `(a session)`, never its token; another object by its keys alone; a text as itself",
+      "count": 1
+    }
+  ]
+}

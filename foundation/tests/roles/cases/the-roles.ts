@@ -98,12 +98,15 @@ export function theRoles(step: Step, run: TheRun): void {
     });
   });
 
-  step("B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it", LOOK_MS, async () => {
+  step("B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it but authenticated its USAGE — the ninth file's (piece 16), anon and service_role nothing — PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it", LOOK_MS, async () => {
     await onTheInstance(async (installer) => {
       expect(await valueOf(installer, "select nspowner::regrole::text from pg_catalog.pg_namespace where nspname = 'os'")).toBe("os_owner");
-      // No grantee outside the foundation's own five; PUBLIC holds nothing; no login may create. USAGE reaches a
-      // login with its first door (SPEC §1) — that grant is a later piece's, and this case must not forbid it.
-      expect((await granteesOnSchema(installer, "os")).filter((grantee) => !(THE_FIVE as readonly string[]).includes(grantee))).toEqual([]);
+      // No grantee outside the foundation's own five but one: since piece 16 authenticated, the role every signed-in
+      // client is given, holds USAGE on os and no more there (its SPEC §2 decision 1); the platform's other two client
+      // roles hold nothing. PUBLIC holds nothing; no login may create. USAGE reaches a login with its first door (SPEC
+      // §1) — that grant is a later piece's, and this case must not forbid it.
+      expect((await granteesOnSchema(installer, "os")).filter((grantee) => !(THE_FIVE as readonly string[]).includes(grantee))).toEqual(["authenticated"]);
+      expect(await holders(installer, "has_schema_privilege", "os", ["USAGE", "CREATE"], ["anon", "authenticated", "service_role"])).toEqual(["authenticated USAGE"]);
       expect(await holders(installer, "has_schema_privilege", "os", ["USAGE", "CREATE"], ["public"])).toEqual([]);
       expect(await holders(installer, "has_schema_privilege", "os", ["CREATE"], THE_FOUR)).toEqual([]);
       // The installer is no grantee either; it reads every schema through the platform's pg_read_all_data, and may create in none of the owner's.

@@ -7,8 +7,8 @@ import type { Bearer } from "../fixtures/the-clients.ts";
 
 // Piece 9's second transport: a broadcast can be said over HTTP with no channel joined — the realtime service's own
 // door behind the instance's API. It writes no row of realtime.messages; whether the message goes out is judged by
-// the service, for the bearer, against the same send policies — which name os_owner alone. So what a signed-in
-// user's token or the anon key says there on a private os: topic reaches nobody, whatever status is answered: the
+// the service, for the bearer, against the same send policies — which name os_owner alone. So what his token (piece 16:
+// a signed-in client is his) or the anon key says there on a private os: topic reaches nobody, whatever status is answered: the
 // status is the service's word about the request, pinned here as it answers it, and never taken for delivery. The
 // control is the platform's service key, which passes row security and speaks on every topic — SPEC §8 names it.
 
@@ -17,7 +17,7 @@ const TAKEN = 202;
 
 /** Whoever holds no more than a page holds: what each is answered for a private message on an os: topic. */
 const NOT_LET_SPEAK: [Bearer, number][] = [
-  ["the test user's access token", TAKEN],
+  ["his access token", TAKEN],
   ["the anon key", TAKEN],
 ];
 

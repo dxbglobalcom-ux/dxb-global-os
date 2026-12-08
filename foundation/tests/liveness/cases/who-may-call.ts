@@ -11,6 +11,17 @@ import { putBack, theOwnerSays, theRowKept, theRows } from "../fixtures/the-tabl
 /** The platform's API roles a session of the installer's may become on the bench (`set role`, measured 2026-11-28). */
 const BECOME_BY_THE_INSTALLER = ["anon", "authenticated", "service_role"];
 
+/**
+ * Where each of them is refused the beat. Since piece 16 the role of a signed-in client may enter os and holds there only
+ * what a door's file grants it — the beat's file grants it nothing — so authenticated is refused at the door itself;
+ * anon and service_role are given nothing in os and are still refused at the schema.
+ */
+const REFUSED_AS_BECOME: Readonly<Record<string, string>> = {
+  anon: refusedAtTheSchema("os"),
+  authenticated: "42501 permission denied for function liveness_beat",
+  service_role: refusedAtTheSchema("os"),
+};
+
 /** The server's refusal at the door itself, word for word: what a role that may use os and holds no EXECUTE meets. */
 const REFUSED_AT_THE_DOOR = "42501 permission denied for function liveness_beat";
 
@@ -39,12 +50,12 @@ const attemptsOfTheInstaller = (): Promise<string[]> =>
 const THE_INTAKES_ROW_REMOVED = "delete from os.liveness where id = 'intake'";
 
 export function whoMayCall(aCase: Step): void {
-  aCase("T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved", LOOK_MS, async () => {
+  aCase("T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon and service_role, each on the installer's session set to it, refused at the schema; authenticated, which may enter os since piece 16, refused at the door. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved", LOOK_MS, async () => {
     const before = await theRows();
     expect(await asItself("os_reader", (reader) => answerOnItsOwn(reader, BEAT))).toBe(refusedAtTheSchema("os"));
     expect(await attemptsOfTheInstaller()).toEqual([
       `${INSTALLER} ${REFUSED_AT_THE_DOOR}`,
-      ...BECOME_BY_THE_INSTALLER.map((role) => `${role} ${refusedAtTheSchema("os")}`),
+      ...BECOME_BY_THE_INSTALLER.map((role) => `${role} ${REFUSED_AS_BECOME[role]}`),
     ]);
     const asked = ["os_engine", "os_executor", "os_intake", "os_reader", "public", ...BECOME_BY_THE_INSTALLER, INSTALLER];
     await onTheInstance(async (installer) => {

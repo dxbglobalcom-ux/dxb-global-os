@@ -13,9 +13,11 @@ import { CASE_MS, aChange, asTheInstaller, fixtureEqual } from "../fixtures/chan
 /** The outside-rowsecurity line of public.snap_probe, row security and force as said. */
 const PROBES_ROW_SECURITY = (rowsecurity: "t" | "f", force: "t" | "f"): string => `outside-rowsecurity public.snap_probe rowsecurity ${rowsecurity} force ${force}`;
 
-// The chain's own policy of who may hear, as db/schema/0005-broadcast.sql makes it; the changed one differs in one word.
-const WHO_MAY_HEAR = "realtime.topic() like 'os:_%' and extension = 'broadcast'";
-const MAY_HEAR_LINE = (extension: string): string => `policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = '${extension}'::text))`;
+// The chain's own policy of who may hear, as db/schema/0009-his-sign-in.sql leaves it — 0005 made it, the ninth file
+// added the door's question (piece 16); the changed one differs in one word.
+const WHO_MAY_HEAR = "realtime.topic() like 'os:_%' and extension = 'broadcast' and os.fn_is_ceo()";
+const MAY_HEAR_LINE = (extension: string): string =>
+  `policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = '${extension}'::text) AND os.fn_is_ceo())`;
 
 // What the table of case e is tied by — one column's grant, which the text read before this piece — and what the
 // piece adds to it. pg_identify_object calls a column `table column` and spells it with its relation.
@@ -34,7 +36,7 @@ export function theTiedRelations(step: Step): void {
   });
 
   aChange(step, "9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal", {
-    change: () => asTheInstaller("alter policy os_broadcast_read on realtime.messages using (realtime.topic() like 'os:_%' and extension = 'presence')"),
+    change: () => asTheInstaller("alter policy os_broadcast_read on realtime.messages using (realtime.topic() like 'os:_%' and extension = 'presence' and os.fn_is_ceo())"),
     undo: () => asTheInstaller(`alter policy os_broadcast_read on realtime.messages using (${WHO_MAY_HEAR})`),
     expectedOnly: [MAY_HEAR_LINE("broadcast")],
     actualOnly: [MAY_HEAR_LINE("presence")],

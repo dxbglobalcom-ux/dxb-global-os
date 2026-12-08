@@ -7,7 +7,7 @@ import { aDefinerFunctionMadeAfterTheChain } from "./cases/text-born-closed.ts";
 import { clean } from "./cases/text-clean.ts";
 import { theKindsThatHadNoCase } from "./cases/text-corrections-kinds.ts";
 import { theLinesTheAuditsAdded } from "./cases/text-corrections-lines.ts";
-import { noDefinerLineStandsToday, theDefinerLine } from "./cases/text-definer.ts";
+import { oneDefinerLineStandsToday, theDefinerLine } from "./cases/text-definer.ts";
 import { redThenEqual } from "./cases/text-red-then-equal.ts";
 
 // Piece 7's SPEC §6 B: one module, in order, on an instance made for it — it begins with `fresh` and ends with
@@ -35,7 +35,7 @@ describe("piece 7 — the separation text on a fresh instance, in order: equal, 
   redThenEqual(step);
   theKindsThatHadNoCase(step);
   theLinesTheAuditsAdded(step);
-  noDefinerLineStandsToday(step);
+  oneDefinerLineStandsToday(step);
   aDefinerFunctionMadeAfterTheChain(step);
   theDefinerLine(step);
 

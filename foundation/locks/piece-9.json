@@ -27,6 +27,7 @@
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
@@ -34,6 +35,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
     "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
@@ -41,12 +43,13 @@
     "foundation/tests/broadcast/cases/delivery-kept-to-its-own.ts": "3b8f9f6a4d48f03335980a71b0c6f7afd3479289",
     "foundation/tests/broadcast/cases/delivery-not-by-a-clients-own-send.ts": "f51b084db233c759615d370d532343796512e344",
     "foundation/tests/broadcast/cases/delivery-not-on-a-public-channel.ts": "08aac12298b4f00952d2714a0e9ab8d0900e32a6",
-    "foundation/tests/broadcast/cases/delivery-not-over-http.ts": "eb39bc87b411cbae1a90a6454bd321e1bad67314",
-    "foundation/tests/broadcast/cases/delivery-open-sign-up.ts": "15386b99ed20c6bf8200565c4ca874b5a40274d2",
+    "foundation/tests/broadcast/cases/delivery-not-over-http.ts": "45e8ebc7e92deb37c3e0f48dc3d5582fb5f218c8",
     "foundation/tests/broadcast/cases/delivery-refused-to-an-anonymous-client.ts": "4bb69ef8d1a6819ceaabd7be6d94f7afd9b60fd5",
-    "foundation/tests/broadcast/cases/delivery-to-a-signed-in-client.ts": "146a9f363422bcf1d7799fc1579600df18439ba8",
+    "foundation/tests/broadcast/cases/delivery-refused-to-another-account.ts": "164894483fbadd1d48111c708a55b3f7dac2030e",
+    "foundation/tests/broadcast/cases/delivery-sign-up-closed.ts": "426aee07d1a2709b7a349228ee5371bd69a50ed9",
+    "foundation/tests/broadcast/cases/delivery-to-a-signed-in-client.ts": "043edab9809365dac4323218096707cefd10eea0",
     "foundation/tests/broadcast/cases/delivery-wake-by-notify.ts": "8cd77ca300d94a5b2a4897495f0c64e042bc9def",
-    "foundation/tests/broadcast/cases/door-final-state.ts": "1c122a1a42b4292b3a10f95d80902b5ad6b7c7cf",
+    "foundation/tests/broadcast/cases/door-final-state.ts": "dc16a46ba7501612568b056fb76359094dd48bf0",
     "foundation/tests/broadcast/cases/door-loud-where-the-platform-is-silent.ts": "e67d2b0fdc6c43487e8d71799f3cdaabfc16193c",
     "foundation/tests/broadcast/cases/door-refusals.ts": "92a7130e80cff734969e12051d73cc4c371d434b",
     "foundation/tests/broadcast/cases/door-temporary-names.ts": "fb43cf9e79df14bb9b9a6c6116c0bd53482128fb",
@@ -57,15 +60,15 @@
     "foundation/tests/broadcast/cases/door-the-restrictive-policy.ts": "799266b99f4d4bed73be067779042e8662a56693",
     "foundation/tests/broadcast/cases/door-the-row-lands.ts": "572669ff4d062a574d667820384810513d0f345e",
     "foundation/tests/broadcast/cases/door-who-else-writes.ts": "ccbb999d2e229e2c3f4e29067419515ca68df070",
-    "foundation/tests/broadcast/cases/door-who-may-call.ts": "f0d5f02205fae00fe72b085f21a9f5f6e789b276",
-    "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts": "59c80a04454184f02838babd0efa3d2f30896e24",
+    "foundation/tests/broadcast/cases/door-who-may-call.ts": "a2a589b224bd126026410103e96f35ccfcd14cb2",
+    "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts": "e5c9e15885267cdac0e723fa3c9d79e13591abf9",
     "foundation/tests/broadcast/delivery-watch-without-the-bench.test.ts": "45d3becb1458ec26f512722783ad1bf178b0dfad",
     "foundation/tests/broadcast/fixtures/delivery-listeners.ts": "fdd34a53f61b385bea47a3d86eb38f9dd2998c14",
-    "foundation/tests/broadcast/fixtures/delivery-scene.ts": "10a0a266e74120a25cf2c2a0791a584eab496875",
+    "foundation/tests/broadcast/fixtures/delivery-scene.ts": "b5e2e4be0d5cc08d394ffdb229988e8d542cd719",
     "foundation/tests/broadcast/fixtures/delivery-senders.ts": "d1be3f3c7994ba6028185fd7023120739fc61373",
     "foundation/tests/broadcast/fixtures/delivery-subscriber.ts": "a6cdc144faeb31c6691a53a64a08e7f12864b4f5",
     "foundation/tests/broadcast/fixtures/delivery-watch.ts": "cf4275fe1b6368782f5483509ad49876c8b6f84f",
-    "foundation/tests/broadcast/fixtures/the-clients.ts": "1118027c669f73697be6c6f9a7ad084679eb1ace",
+    "foundation/tests/broadcast/fixtures/the-clients.ts": "61bef42b74265e09165a571a71a7107a9039b71e",
     "foundation/tests/broadcast/fixtures/the-door.ts": "d27a2dbb959e7ce5b06ffeca13fc25dbf53052ce",
     "foundation/tests/broadcast/the-door-on-a-fresh-instance.test.ts": "951098be14f0b22e4527419a226459fd409afe97",
     "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
@@ -98,9 +101,9 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/fixtures/changes.ts": "fd58206704570f9f28b6fa709460250c86c16fa6",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "56d9cb5801b2579e2a8d0ba789a58017473a1670",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "b74f3fcead634b82a69926eb284d1c7fe339c404",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
@@ -125,7 +128,15 @@
       "suite": [
         "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
       ],
-      "name": "T2+ OPEN on this bench — SPEC §8 names it for the identity piece and for stage 5, which measures the live system's: sign-up is open, so \"an anonymous client is refused\" stands on the auth service's setting and not on the policy — a client that holds only the anon key signs itself up with an address of its own making, is answered a session, joins the private os: topic, is ready, and receives a door's message whole and with its row's id",
+      "name": "T2+ (piece 16) a signed-in client that is not his — an account the test made with the admin key, signed in with its own password — on his private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at his ready client while it stands refused, and another after the 8 s, each whole and with its row's id; the other account's client is then watched, was given nothing meanwhile but the same refusal again, holds neither message nor any mark of his client's readiness — and received nothing at all",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/broadcast/delivery-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
+      ],
+      "name": "T2+ (turned by piece 16) sign-up is closed on this bench: a client that holds only the anon key asks to sign itself up with an address of its own making and is refused — \"Signups not allowed for this instance\" — and no account stands under that address; on the private os: topic it is refused as an anonymous client is: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8 s of subscribing; a message through the door reaches his ready client meanwhile, whole and with its row's id; the refused client is then watched, holds neither that message nor any mark of his client's readiness — and received nothing at all",
       "count": 1
     },
     {
@@ -149,7 +160,7 @@
       "suite": [
         "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
       ],
-      "name": "T2+ a private message said over HTTP on an os: topic with the anon key as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other",
+      "name": "T2+ a private message said over HTTP on an os: topic with his access token as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other",
       "count": 1
     },
     {
@@ -157,7 +168,7 @@
       "suite": [
         "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
       ],
-      "name": "T2+ a private message said over HTTP on an os: topic with the test user's access token as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other",
+      "name": "T2+ a private message said over HTTP on an os: topic with the anon key as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other",
       "count": 1
     },
     {
@@ -253,7 +264,7 @@
       "suite": [
         "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
       ],
-      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; ceo → CEO_BOUND, exit 0, its output holding nothing of his credential (piece 16's SPEC §4: on a new instance up, chain up, logins, ceo)",
       "count": 1
     },
     {
@@ -277,7 +288,7 @@
       "suite": [
         "piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them"
       ],
-      "name": "the bench says the instance's API address and keys; one test user is made in the instance's own auth; the trial door is made by the installer as os_owner, and stands",
+      "name": "the bench says the instance's API address and keys; one account that is not his is made in the instance's own auth by its admin key; the trial door is made by the installer as os_owner, and stands",
       "count": 1
     },
     {
@@ -445,7 +456,7 @@
       "suite": [
         "piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there"
       ],
-      "name": "T1.1 realtime.messages has exactly three policies, the chain's, and no other: os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%'; os_broadcast_send — permissive, INSERT, to os_owner, a private broadcast whose topic is like 'os:_%', its event named, its payload an object that carries the row's id; os_broadcast_send_only — RESTRICTIVE, INSERT, to os_owner, the same check",
+      "name": "T1.1 realtime.messages has exactly three policies, the chain's, and no other: os_broadcast_read — SELECT, to authenticated, a broadcast whose realtime.topic() is like 'os:_%', read only where os.fn_is_ceo() says the reader is the CEO (as the ninth file left it, piece 16); os_broadcast_send — permissive, INSERT, to os_owner, a private broadcast whose topic is like 'os:_%', its event named, its payload an object that carries the row's id; os_broadcast_send_only — RESTRICTIVE, INSERT, to os_owner, the same check",
       "count": 1
     },
     {
@@ -517,7 +528,7 @@
       "suite": [
         "piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there"
       ],
-      "name": "T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticated and service_role each on the installer's session set to it, is 42501 — at the function for the three logins that reach os, at the schema for the others; by the catalogue none of them, nor PUBLIC, holds EXECUTE on it, and os_owner does; no row was written",
+      "name": "T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticated and service_role each on the installer's session set to it, is 42501 — at the function for the three logins and authenticated, which reach os, at the schema for the others; by the catalogue none of them, nor PUBLIC, holds EXECUTE on it, and os_owner does; no row was written",
       "count": 1
     },
     {
@@ -533,7 +544,7 @@
       "suite": [
         "piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there"
       ],
-      "name": "T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42501 — at the view for the three logins that reach os, at the schema for the others; no row was written, and every row that stood stands as it stood",
+      "name": "T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42501 — at the view for the three logins and authenticated, which reach os, at the schema for the others; no row was written, and every row that stood stands as it stood",
       "count": 1
     },
     {

@@ -37,7 +37,7 @@ export function whoItIs(aCase: Step, run: TheRun): void {
     });
   });
 
-  aCase("§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the fourteen relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the eight functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it", LOOK_MS, async () => {
+  aCase("§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the fourteen relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the nine functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it", LOOK_MS, async () => {
     const reach = await reachOf([AUDITOR], THE_THREE);
     expect(reach).toEqual({ besidePublic: [...HELD_IN_THE_THREE], items: [...ITEMS_IN_THE_THREE], policies: [] });
     const { held } = await heldBy(AUDITOR, THE_THREE);

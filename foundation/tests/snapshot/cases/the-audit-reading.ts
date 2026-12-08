@@ -67,7 +67,7 @@ export function theAuditReading(step: Step): void {
     await fixtureEqual();
   });
 
-  step("§11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no pg_temp", CASE_MS, async () => {
+  step("§11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a door's own search path names it: the two doors of the real chain the fixture chain carries since piece 16", CASE_MS, async () => {
     await asLogin(loginConnectionString("os_reader"), async (reader) => {
       await reader.query("create temporary table snap_temp (id integer, note text)");
       const temporary = await onTheInstance((client) =>
@@ -83,8 +83,14 @@ export function theAuditReading(step: Step): void {
       await fixtureEqual();
       const printed = await snapshotPrinted();
       expect(printed.code, printed.stderr.slice(-1_500)).toBe(0);
-      expect(printed.stdout.includes("pg_temp")).toBe(false);
+      // Since piece 16 the fixture chain carries two of the real chain's doors (fixtures/the-chains.ts), whose fixed search
+      // path ends in pg_temp, the house form: those two setting lines alone may hold the word.
+      expect(printed.stdout.split("\n").filter((line) => line.includes("pg_temp"))).toEqual([
+        "function-setting os.fn_actor() search_path=pg_catalog, pg_temp",
+        "function-setting os.fn_is_ceo() search_path=pg_catalog, pg_temp",
+      ]);
       expect(printed.stdout.includes("pg_toast_temp")).toBe(false);
+      expect(printed.stdout.includes("snap_temp")).toBe(false);
     });
     await fixtureEqual();
   });

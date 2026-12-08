@@ -51,8 +51,8 @@ describe("piece 6b — B on a fresh instance: clean", () => {
     expect(readInstances()).toHaveLength(1);
   });
 
-  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=11 standing=11 functions=3 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=11 standing=11 functions=3 reference=1", 0);
+  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=12 standing=12 functions=5 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=12 standing=12 functions=5 reference=1", 0);
     await expectEqual(EXPECTED_B, linesOf(EXPECTED_B));
   });
 
@@ -65,7 +65,7 @@ describe("piece 6b — B on a fresh instance: clean", () => {
   // build. Run here on the clean B, whose os.parts holds no row: 9006 is green, writes its ledger row, and makes
   // nothing else the snapshot or the rows read.
   step("C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=12 functions=3 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=13 functions=5 reference=1", 0);
     await expectRedBy(EXPECTED_B, { actualOnly: [C_LEDGER_LINE] });
     await expectRowsPrinted(CLEAN_B_ROWS);
   });

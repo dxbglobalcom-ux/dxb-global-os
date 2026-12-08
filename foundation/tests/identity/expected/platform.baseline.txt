@@ -1,0 +1,36 @@
+baseline-format 1
+event-trigger issue_graphql_placeholder on sql_drop tags DROP EXTENSION enabled O owner supabase_admin executes extensions.set_graphql_placeholder()
+event-trigger issue_pg_cron_access on ddl_command_end tags CREATE EXTENSION enabled O owner supabase_admin executes extensions.grant_pg_cron_access()
+event-trigger issue_pg_graphql_access on ddl_command_end tags CREATE EXTENSION enabled O owner supabase_admin executes extensions.grant_pg_graphql_access()
+event-trigger issue_pg_net_access on ddl_command_end tags CREATE EXTENSION enabled O owner supabase_admin executes extensions.grant_pg_net_access()
+event-trigger pgrst_ddl_watch on ddl_command_end tags (any) enabled O owner supabase_admin executes extensions.pgrst_ddl_watch()
+event-trigger pgrst_drop_watch on sql_drop tags (any) enabled O owner supabase_admin executes extensions.pgrst_drop_watch()
+extension pg_net 0.20.3 in extensions
+extension pg_stat_statements 1.11 in extensions
+extension pgcrypto 1.3 in extensions
+extension plpgsql 1.0 in pg_catalog
+extension supabase_vault 0.3.1 in vault
+extension uuid-ossp 1.1 in extensions
+member authenticator of anon admin false inherit false set true by supabase_admin
+member authenticator of authenticated admin false inherit false set true by supabase_admin
+member authenticator of service_role admin false inherit false set true by supabase_admin
+member postgres of authenticator admin true inherit true set true by supabase_admin
+member supabase_storage_admin of authenticator admin false inherit false set true by supabase_admin
+setting * in postgres app.settings.jwt_exp=604800
+setting * in postgres app.settings.jwt_secret=(set)
+setting anon in * statement_timeout=3s
+setting authenticated in * statement_timeout=8s
+setting authenticator in * lock_timeout=8s
+setting authenticator in * pgrst.db_schemas=os
+setting authenticator in * session_preload_libraries=supautils, safeupdate
+setting authenticator in * statement_timeout=8s
+setting postgres in * search_path="\$user", public, extensions
+setting supabase_admin in * log_statement=none
+setting supabase_admin in * search_path="\$user", public, auth, extensions
+setting supabase_auth_admin in * idle_in_transaction_session_timeout=60000
+setting supabase_auth_admin in * log_statement=none
+setting supabase_auth_admin in * search_path=auth
+setting supabase_functions_admin in * search_path=supabase_functions
+setting supabase_read_only_user in * default_transaction_read_only=on
+setting supabase_storage_admin in * log_statement=none
+setting supabase_storage_admin in * search_path=storage

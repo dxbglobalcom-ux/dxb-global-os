@@ -11,7 +11,9 @@ import { COMMAND_MS } from "../fixtures/the-outside.ts";
 // Every line it adds to expected/real.outside.txt is written here by hand, and its case, after B.2
 // (cases/the-build.ts), reads the thing's final state by the test's own query of pg_policy, pg_depend and the table's
 // ACL: a pg_depend line is accepted by the case of the policy it belongs to. The view os.realtime_messages stands in
-// os: it and its rule's rows of pg_depend are marked in, and no line of the text.
+// os: it and its rule's rows of pg_depend are marked in, and no line of the text. The final state read is the chain's
+// whole: the read policy as the ninth file altered it (piece 16) — its text asks os.fn_is_ceo() and it depends on that
+// door too; that row's line is the ninth file's, accepted in cases/the-ninth-file.ts.
 
 /** The twenty-one lines the fifth file adds to the real chain's outside text: each policy's row, the rows it depends by, and the ACL item. */
 export const THE_FIFTH_FILES_LINES = [
@@ -92,7 +94,7 @@ async function readUnderAnEmptyPath(client: Client, sql: string): Promise<string
 }
 
 export function afterTheFifthFile(step: Step): void {
-  step("B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the three policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast; os_broadcast_send lets os_owner insert a private os: broadcast, and os_broadcast_send_only, restrictive, lets it insert nothing else, each its one predicate, a send policy's also asking an event named, a payload that is an object and its id the row's — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table; each send policy on the columns event, extension, id, payload, private and topic and the table, and on no function of pg_catalog; and the owner of os's one item on the table, INSERT by its owner supabase_realtime_admin, not to be handed on, and none on a column: of the table's privileges it may INSERT and nothing else", COMMAND_MS, async () => {
+  step("B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the three policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast, and since the ninth file (piece 16) only where os.fn_is_ceo() says the reader is the CEO; os_broadcast_send lets os_owner insert a private os: broadcast, and os_broadcast_send_only, restrictive, lets it insert nothing else, each its one predicate, a send policy's also asking an event named, a payload that is an object and its id the row's — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table, and since the ninth file on os.fn_is_ceo(); each send policy on the columns event, extension, id, payload, private and topic and the table, and on no function of pg_catalog; and the owner of os's one item on the table, INSERT by its owner supabase_realtime_admin, not to be handed on, and none on a column: of the table's privileges it may INSERT and nothing else", COMMAND_MS, async () => {
     const [policies, depends, items, may] = await onTheInstance(async (client) => [
       await readUnderAnEmptyPath(client, THE_POLICIES),
       sortedByBytes(await readUnderAnEmptyPath(client, WHAT_THEY_DEPEND_ON)),
@@ -102,13 +104,14 @@ export function afterTheFifthFile(step: Step): void {
     // One expectation, so that a failure shows every part of the final state that differs.
     expect({ policies, depends, items, may }).toEqual({
       policies: [
-        "os_broadcast_read cmd r permissive t to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) check -",
+        "os_broadcast_read cmd r permissive t to authenticated using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND os.fn_is_ceo()) check -",
         "os_broadcast_send cmd a permissive t to os_owner using - check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))",
         "os_broadcast_send_only cmd a permissive f to os_owner using - check ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))",
       ],
       depends: [
         "os_broadcast_read on column realtime.messages.extension n",
         "os_broadcast_read on relation realtime.messages a",
+        "os_broadcast_read on routine os.fn_is_ceo() n",
         "os_broadcast_read on routine realtime.topic() n",
         "os_broadcast_send on column realtime.messages.event n",
         "os_broadcast_send on column realtime.messages.extension n",

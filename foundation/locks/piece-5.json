@@ -27,6 +27,7 @@
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
@@ -34,6 +35,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
     "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
@@ -63,7 +65,7 @@
     "foundation/tests/roles/cases/the-chain.ts": "bede98ac71b72c34962ba312464e51d18c246c65",
     "foundation/tests/roles/cases/the-install-step.ts": "a27c7a4eeee88b3c7def7c6d4e118fc444dbc842",
     "foundation/tests/roles/cases/the-real-root-elsewhere.ts": "8f446c66722f763016bc870366d159774a55fcac",
-    "foundation/tests/roles/cases/the-roles.ts": "2947a02c6c57344935b94b2d3a5bd04a50242ff6",
+    "foundation/tests/roles/cases/the-roles.ts": "63c4b042ab70aed2ac4ace50a64c4faa616918d5",
     "foundation/tests/roles/cases/what-a-login-can-do.ts": "175875bde4df4794963874fc6b502df33506d9cc",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -231,7 +233,7 @@
       "suite": [
         "piece 5 — the roles and the schema os on a fresh instance, in order"
       ],
-      "name": "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it",
+      "name": "B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it but authenticated its USAGE — the ninth file's (piece 16), anon and service_role nothing — PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it",
       "count": 1
     },
     {

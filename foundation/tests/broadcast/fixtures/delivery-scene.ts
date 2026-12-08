@@ -8,10 +8,12 @@ import { subscribe, type Echo, type Subscriber } from "./delivery-subscriber.ts"
 import { withClients } from "./the-clients.ts";
 
 export type Scene = {
-  /** A client of the test user's, signed in, subscribing to the topic now — asking its own broadcasts back when `echo` says so. */
+  /** A client of his, signed in — the identity the bench's `ceo` bound to the CEO's row (piece 16) — subscribing to the topic now, asking its own broadcasts back when `echo` says so. */
   signedIn(topic: string, as: Channel, echo?: Echo): Promise<Subscriber>;
-  /** A client that held the anon key alone and signed itself up, subscribing to the topic now; and what its sign-up was answered. */
-  selfSignedUp(topic: string, as: Channel): Promise<{ answered: string; subscriber: Subscriber }>;
+  /** A client of an account that is not his, made by the test with the admin key and signed in, subscribing to the topic now (piece 16). */
+  signedInAsAnother(topic: string, as: Channel): Promise<Subscriber>;
+  /** A client that held the anon key alone and asked to sign itself up, subscribing to the topic now; what its sign-up was answered, and the address it drew. */
+  selfSignedUp(topic: string, as: Channel): Promise<{ answered: string; address: string; subscriber: Subscriber }>;
   /** A client that holds the anon key alone, subscribing to the topic now. */
   anonymous(topic: string, as: Channel): Subscriber;
   /** The trial door, called by os_engine on its own session: the way a door of os sends. */
@@ -29,10 +31,11 @@ export const inAScene = (work: (scene: Scene) => Promise<void>): Promise<void> =
     onTheInstance((installer) =>
       withClients((clients) =>
         work({
-          signedIn: async (topic, as, echo) => subscribe(await clients.signedIn(), "a signed-in client", topic, as, echo),
+          signedIn: async (topic, as, echo) => subscribe(await clients.signedIn(), "his signed-in client", topic, as, echo),
+          signedInAsAnother: async (topic, as) => subscribe(await clients.signedInAsAnother(), "a signed-in client that is not his", topic, as),
           selfSignedUp: async (topic, as) => {
-            const { client, answered } = await clients.selfSignedUp();
-            return { answered, subscriber: subscribe(client, "a client that signed itself up", topic, as) };
+            const { client, answered, address } = await clients.selfSignedUp();
+            return { answered, address, subscriber: subscribe(client, "a client that asked to sign itself up", topic, as) };
           },
           anonymous: (topic, as) => subscribe(clients.anonymous(), "an anonymous client", topic, as),
           throughTheDoor: throughTheDoor(engine),

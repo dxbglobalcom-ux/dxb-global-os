@@ -119,17 +119,18 @@ export function theRealTextCases(): void {
       ]);
     });
 
-    it("the depends lines are the chain's fifth file's view, os.realtime_messages, on the six columns of realtime.messages it names (piece 9), and no other — and no publishes line: the bench's one publication carries no table and no schema", () => {
-      expect(linesOfKind(realText(), "depends")).toEqual(
-        ["event", "extension", "id", "payload", "private", "topic"].map((column) => `depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.${column}`),
-      );
+    it("the depends lines are the chain's fifth file's view, os.realtime_messages, on the six columns of realtime.messages it names (piece 9), and the ninth file's read policy on realtime.messages on the door it asks, os.fn_is_ceo() (piece 16), and no other — and no publishes line: the bench's one publication carries no table and no schema", () => {
+      expect(linesOfKind(realText(), "depends")).toEqual([
+        "depends policy os_broadcast_read on realtime.messages on function os.fn_is_ceo()",
+        ...["event", "extension", "id", "payload", "private", "topic"].map((column) => `depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.${column}`),
+      ]);
       expect(linesOfKind(realText(), "publishes")).toEqual([]);
     });
 
-    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and holds 234 lines on the platform's bare stack", () => {
+    it("the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds one — since piece 16 a grant line of it names a SECURITY DEFINER routine, os.fn_is_ceo(), granted to authenticated — and holds 238 lines on the platform's bare stack", () => {
       expect(offencesOf(`${FIRST_LINE}\ndefiner function public.ranked(text) owner postgres\ndefiner procedure os.closes(double precision) owner "my role"\n`)).toEqual([]);
-      expect(linesOfKind(realText(), "definer")).toEqual([]);
-      expect(realText().split("\n").length - 1).toBe(234);
+      expect(linesOfKind(realText(), "definer")).toEqual(["definer function os.fn_is_ceo() owner os_owner"]);
+      expect(realText().split("\n").length - 1).toBe(238);
     });
 
     it("the event-trigger lines are the six measured, the platform superuser's, each enabled", () => {
@@ -180,7 +181,8 @@ export function theRealTextCases(): void {
         });
       // §4 leaves a type's USAGE out; outside, the real snapshot holds PUBLIC's items of its own database and no other.
       const theirs = grantLinesWhere(snapshot, ({ kind, object, grantee }) => kind !== "type" && (isOnTheNewSide(kind, object) ? !isAChainRole(grantee) : grantee === "PUBLIC"));
-      expect(theirs.length).toBe(12);
+      // Since piece 16 two of them are the ninth file's: USAGE on os and EXECUTE on os.fn_is_ceo(), each to authenticated.
+      expect(theirs.length).toBe(14);
       expect(grantLinesWhere(real(), ({ kind, object }) => isOnTheNewSide(kind, object) || (kind === "database" && object === "postgres"))).toEqual(theirs);
     });
 

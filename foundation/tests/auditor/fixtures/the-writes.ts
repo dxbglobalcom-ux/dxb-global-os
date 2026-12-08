@@ -72,17 +72,28 @@ function onARelation(relation: Relation): Write[] {
 /**
  * What each function answers its owner when called with a NULL of every argument's type: past EXECUTE, its own answer.
  * os.fn_actor takes none: said in the installer's session become os_owner, it answers the principal of the session's
- * login, postgres, which has none — NULL, no refusal.
+ * login, postgres, which has none — NULL, no refusal. os.fn_is_ceo takes none either and asks os.fn_actor of the same
+ * session: nobody, so false — no refusal (piece 16).
  */
 const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.broadcast": "22023 os.broadcast: the topic NULL is not a topic of os",
   "os.fn_actor": ALLOWED,
+  "os.fn_is_ceo": ALLOWED,
   "os.liveness_beat": "P0002 liveness_beat: the login postgres has no row in os.liveness",
   "os_clock.create_queue": '23502 null value in column "name" of relation "queue" violates not-null constraint',
   "os_clock.delete_queue": "22004 null values cannot be formatted as an SQL identifier",
   "os_clock.job_table_format": ALLOWED,
   "os_clock.job_table_run": "22004 query string argument of EXECUTE is null",
   "os_clock.job_table_run_async": '23502 null value in column "name" of relation "bam" violates not-null constraint',
+};
+
+/**
+ * Where the owner's DROP of a function is refused too: a policy names it. The broadcast's read rule on realtime.messages
+ * asks os.fn_is_ceo() since the ninth file (piece 16; measured on the bench 2026-12-08: the owner's drop → 2BP01, the
+ * policy os_broadcast_read depends on it). Every other function its owner drops.
+ */
+const ITS_OWN_DROP: Readonly<Record<string, string>> = {
+  "os.fn_is_ceo": "2BP01 cannot drop function os.fn_is_ceo() because other objects depend on it",
 };
 
 function onARoutine(routine: Routine): Write[] {
@@ -93,7 +104,7 @@ function onARoutine(routine: Routine): Write[] {
   return [
     write("EXECUTE", `select ${name}(${args.map((type) => `null::${type}`).join(", ")})`, denied, ITS_OWN_ANSWER[name]),
     write("ALTER (rename)", `alter function ${signature} rename to aud_renamed`, `42501 must be owner of function ${bare}`),
-    write("DROP", `drop function ${signature}`, `42501 must be owner of function ${name}`),
+    write("DROP", `drop function ${signature}`, `42501 must be owner of function ${name}`, ITS_OWN_DROP[name] ?? ALLOWED),
     write("COMMENT", `comment on function ${signature} is 'aud'`, `42501 must be owner of function ${name}`),
     write("GRANT", `grant execute on function ${signature} to public`, denied, `${ALLOWED}${CHANGED}`, aclOfRoutine(routine)),
     write("REVOKE", `revoke execute on function ${signature} from os_owner`, denied, `${ALLOWED}${CHANGED}`, aclOfRoutine(routine)),

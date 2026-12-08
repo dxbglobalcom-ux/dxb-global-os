@@ -110,7 +110,7 @@ export function filesUnder(directory: string, prefix = ""): Record<string, Buffe
 export function benchAnswer(words: readonly string[], model: Model): Answer {
   const [call] = words;
   const stderr = `[bench] ${call ?? ""} (made)\n`;
-  if (words.length !== 1) return said(["usage: cli.ts <up|down|fresh|status|logins|auditor>"], 1, stderr);
+  if (words.length !== 1) return said(["usage: cli.ts <up|down|fresh|status|logins|auditor|ceo>"], 1, stderr);
   if (call === "status") {
     if (model.instance === "standing") return said([`INSTANCE_STANDING sysid=${sysidOf(model.made)}`], 0, stderr);
     if (model.instance === "foreign") return said(["INSTANCE_FOREIGN a container of the project that no record explains"], 5, stderr);
@@ -137,7 +137,7 @@ export function benchAnswer(words: readonly string[], model: Model): Answer {
     model.auditor = true;
     return said([`AUDITOR_SET role=dxb_bench_auditor sysid=${sysidOf(model.made)}`], 0, stderr);
   }
-  return said(["usage: cli.ts <up|down|fresh|status|logins|auditor>"], 1, stderr);
+  return said(["usage: cli.ts <up|down|fresh|status|logins|auditor|ceo>"], 1, stderr);
 }
 
 // ——— The chain: node foundation/chain/src/cli.ts <words…> ———

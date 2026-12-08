@@ -43,11 +43,12 @@ export function whatTheChainDoesNotSee(step: Step): void {
     await expectEqual(EXPECTED_REAL, linesOf(EXPECTED_REAL));
   });
 
-  // Piece 8: the real chain holds a function file since its fourth file, two since its fifth (piece 9) and three since
-  // its eighth (piece 15). With os not
+  // Piece 8: the real chain holds a function file since its fourth file, two since its fifth (piece 9), three since
+  // its eighth (piece 15) and four since its ninth (piece 16). With os not
   // os_owner's the runner does not become os_owner, and the installer may not replace a function os_owner owns — so the
   // chain is red at the first door's file by name, broadcast.sql, by the server's words, and still names no owner. The schema's ACL is stored since 0004 granted on it: the
-  // new owner takes the old one's place in every item, as grantee and as grantor.
+  // new owner takes the old one's place in every item, as grantee and as grantor — authenticated's USAGE among them
+  // since the ninth file (piece 16), granted by the owner of os.
   // A schema's new owner is not its functions' (measured by the check below: no function line differs), and the pass
   // stops at its first refusal — so the second door's file is reached only when the first is the installer's to
   // replace: os.broadcast alone given to the installer, the pass rolled back again, now at fn_actor.sql — the second in
@@ -64,6 +65,7 @@ export function whatTheChainDoesNotSee(step: Step): void {
       await expectRedBy(EXPECTED_REAL, {
         expectedOnly: [
           "schema os owner os_owner",
+          "grant schema os to authenticated USAGE option f by os_owner stored",
           "grant schema os to os_engine USAGE option f by os_owner stored",
           "grant schema os to os_executor USAGE option f by os_owner stored",
           "grant schema os to os_intake USAGE option f by os_owner stored",
@@ -72,6 +74,7 @@ export function whatTheChainDoesNotSee(step: Step): void {
         ],
         actualOnly: [
           "schema os owner postgres",
+          "grant schema os to authenticated USAGE option f by postgres stored",
           "grant schema os to os_engine USAGE option f by postgres stored",
           "grant schema os to os_executor USAGE option f by postgres stored",
           "grant schema os to os_intake USAGE option f by postgres stored",

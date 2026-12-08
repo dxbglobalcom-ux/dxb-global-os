@@ -8,6 +8,8 @@ becomes supabase_admin os_reader
 default-acl for os_owner in * on T to os_owner USAGE option f
 default-acl for os_owner in * on f to os_owner EXECUTE option f
 default-acl for postgres in * on f to postgres EXECUTE option f
+definer function os.fn_is_ceo() owner os_owner
+depends policy os_broadcast_read on realtime.messages on function os.fn_is_ceo()
 depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.event
 depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.extension
 depends rule "_RETURN" on os.realtime_messages on table column realtime.messages.id
@@ -95,6 +97,7 @@ grant function net.http_delete(text,jsonb,jsonb,integer,jsonb) to PUBLIC EXECUTE
 grant function net.wait_until_running() to PUBLIC EXECUTE option f by supabase_admin default
 grant function net.wake() to PUBLIC EXECUTE option f by supabase_admin default
 grant function net.worker_restart() to PUBLIC EXECUTE option f by supabase_admin default
+grant function os.fn_is_ceo() to authenticated EXECUTE option f by os_owner stored
 grant function realtime."cast"(text,regtype) to PUBLIC EXECUTE option f by supabase_admin stored
 grant function realtime.apply_rls(jsonb,integer) to PUBLIC EXECUTE option f by supabase_admin stored
 grant function realtime.broadcast_changes(text,text,text,text,text,record,record,text) to PUBLIC EXECUTE option f by supabase_admin stored
@@ -145,6 +148,7 @@ grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
 grant relation os_chain.ledger to postgres UPDATE option f by postgres default
 grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
 grant schema net to PUBLIC USAGE option f by supabase_admin stored
+grant schema os to authenticated USAGE option f by os_owner stored
 grant schema os_chain to postgres CREATE option f by postgres default
 grant schema os_chain to postgres USAGE option f by postgres default
 grant schema public to PUBLIC USAGE option f by pg_database_owner stored

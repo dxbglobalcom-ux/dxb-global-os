@@ -12,7 +12,8 @@ import { CALLERS, KEY_OF, THE_DOOR, inTheOwnersSession } from "../fixtures/the-p
 // installer's session, is nobody. Who holds no EXECUTE is shown by an attempt where the bench lets a session become
 // the role — the installer as itself, and anon, authenticated and service_role on the installer's session set to each
 // (measured for piece 8, liveness/cases/who-may-call.ts) — and by has_function_privilege where no session can be it:
-// PUBLIC. The installer and the three roles are asked so too.
+// PUBLIC. The installer and the three roles are asked so too. Since piece 16 authenticated may enter os and holds there
+// only what a door's file grants it — this door's file grants it nothing — so it is refused at the door itself.
 
 /** The door with an argument: a name the caller would like to say. */
 const THE_DOOR_TOLD_A_NAME = "select os.fn_actor('x')";
@@ -25,6 +26,13 @@ const REFUSED_AT_THE_DOOR = "42501 permission denied for function fn_actor";
 
 /** The platform's API roles a session of the installer's may become on the bench (`set role`). */
 const BECOME_BY_THE_INSTALLER = ["anon", "authenticated", "service_role"];
+
+/** Where each of them is refused the door: anon and service_role at the schema, authenticated at the door (piece 16). */
+const REFUSED_AS_BECOME: Readonly<Record<string, string>> = {
+  anon: refusedAtTheSchema("os"),
+  authenticated: REFUSED_AT_THE_DOOR,
+  service_role: refusedAtTheSchema("os"),
+};
 
 /** What the catalogue says of EXECUTE on the door for each of these, as `<role> <t|f>`; `public` is PUBLIC. */
 const EXECUTE_ON_THE_DOOR = `
@@ -49,7 +57,7 @@ const attemptsOfTheInstaller = (): Promise<string[]> =>
   });
 
 export function theDoorAnswersTheCaller(aCase: Step): void {
-  aCase("T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it", LOOK_MS, async () => {
+  aCase("T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon and service_role, each on the installer's session set to it, refused at the schema; authenticated, which may enter os since piece 16, refused at the door; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it", LOOK_MS, async () => {
     const answered: unknown[] = [];
     for (const login of CALLERS) {
       const answer = await asItself(login, (client) => valueOf(client, THE_DOOR));
@@ -66,7 +74,7 @@ export function theDoorAnswersTheCaller(aCase: Step): void {
     for (const login of CALLERS) expect(await asItself(login, (client) => sqlstateOf(client, THE_DOOR_TOLD_A_NAME)), login).toBe(NO_SUCH_FUNCTION);
     expect(await attemptsOfTheInstaller()).toEqual([
       `${INSTALLER} ${REFUSED_AT_THE_DOOR}`,
-      ...BECOME_BY_THE_INSTALLER.map((role) => `${role} ${refusedAtTheSchema("os")}`),
+      ...BECOME_BY_THE_INSTALLER.map((role) => `${role} ${REFUSED_AS_BECOME[role]}`),
     ]);
     const asked = [...CALLERS, "os_reader", "public", ...BECOME_BY_THE_INSTALLER, INSTALLER];
     await onTheInstance(async (installer) => {

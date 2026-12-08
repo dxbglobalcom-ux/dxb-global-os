@@ -64,7 +64,7 @@ export function itReads(aCase: Step): void {
     expect(await countAsTheSuperuser(THE_VIEW)).toBe(AT_THE_OWNERS_HALF);
   });
 
-  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: eight definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
+  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: nine definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
     const signatures = FUNCTIONS.map(signatureOf);
     const reading = async (client: Parameters<typeof definitionsOn>[0]) => ({
       definitions: await definitionsOn(client, signatures),

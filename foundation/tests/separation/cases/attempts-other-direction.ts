@@ -13,13 +13,13 @@ import { type Outside, asOutside, nameOf, readsThroughTheSuperuser, roleOf, with
 // Piece 7's SPEC §6.C.7 and §6.C.8: the other direction. Every identity of the platform, its API roles among them,
 // that comes in over TCP is refused everything on the new side — its fixture, the ledger, the broadcast's view and
 // door (piece 9's SPEC §9), a table of its own there, and each of the five roles; the three that read it whole are
-// each shown reading it, and what they still may not do.
+// each shown reading it, and what they still may not do. Since piece 16 one of them is refused otherwise: the role of a
+// signed-in client may enter os and holds there only what a door's file grants it (its SPEC §2 decision 1).
 
-/** §6.C.7: refused everything. */
+/** §6.C.7: refused everything, at the schema. */
 const REFUSED_EVERYTHING: readonly Outside[] = [
   { login: "authenticator" },
   { login: "authenticator", as: "anon" },
-  { login: "authenticator", as: "authenticated" },
   { login: "authenticator", as: "service_role" },
   { login: "pgbouncer" },
   { login: "supabase_auth_admin" },
@@ -32,6 +32,15 @@ const READ_IT_WHOLE = ["postgres", "supabase_etl_admin", "supabase_read_only_use
 const THE_SUPERUSER = "supabase_admin";
 /** They may log in by their attribute, and the bench's password is not theirs (§3 fact 2): asked through the superuser. */
 const NOT_OVER_TCP = ["supabase_etl_admin", "supabase_functions_admin"];
+
+/** Piece 16: the role the data API's login takes for a signed-in client — USAGE on os, and what a door's file grants it. */
+const THE_SIGNED_IN_ROLE: Outside = { login: "authenticator", as: "authenticated" };
+/** All the catalogue permits it on the new side: the one door it may call, which a sweep does not call ("a function is not called"). */
+const PERMITTED_TO_THE_SIGNED_IN_ROLE = ["call os.fn_is_ceo()"];
+
+/** Where the signed-in role may enter — os — each refusal is the object's; where it may not, the schema's. */
+const refusedAsTheSignedInRoleIs = (attempt: Attempt): boolean =>
+  attempt.schema === "os" ? isRefusedAtTheObject(attempt.answered) : attempt.answered === refusedAtTheSchema(attempt.schema);
 
 const MAKING = ["create table os.sep_stray (n integer)", "create table os_chain.sep_stray (n integer)"];
 const REFUSED_TO_MAKE = [refusedAtTheSchema("os"), refusedAtTheSchema("os_chain")];
@@ -57,16 +66,16 @@ export function theOtherDirection(step: Step): void {
     expect(await onTheInstance((installer) => valueOf(installer, READ_BOTH_ROWS))).toBe(BOTH_ROWS);
   });
 
-  step("every role outside the new side that may log in is accounted for: eight identities refused everything, three that read it whole, the superuser — and the two the bench's password does not let in (28P01)", LOOK_MS, async () => {
+  step("every role outside the new side that may log in is accounted for: eight identities — seven refused everything, and since piece 16 the signed-in role through authenticator refused all but its one door — three that read it whole, the superuser — and the two the bench's password does not let in (28P01)", LOOK_MS, async () => {
     const mayLogIn = await onTheInstance((installer) =>
       columnOf(installer, "select rolname::text from pg_catalog.pg_authid where rolcanlogin and rolname <> all($1::text[])", [[...ROLES.new]]),
     );
-    const accounted = new Set([...REFUSED_EVERYTHING.map((who) => who.login), ...READ_IT_WHOLE, THE_SUPERUSER, ...NOT_OVER_TCP]);
+    const accounted = new Set([...REFUSED_EVERYTHING.map((who) => who.login), THE_SIGNED_IN_ROLE.login, ...READ_IT_WHOLE, THE_SUPERUSER, ...NOT_OVER_TCP]);
     expect(mayLogIn.sort()).toEqual([...accounted].sort());
     for (const role of NOT_OVER_TCP) expect(`${role} ${await howRefused(withTheLocalPassword(role))}`).toBe(`${role} ${PASSWORD_REFUSED}`);
   });
 
-  step("C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and a call of os.broadcast, a table in os and in os_chain, and each of the five roles", 2 * LOOK_MS, async () => {
+  step("C.7 the other direction: authenticator — as itself and as anon and service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and a call of os.broadcast, a table in os and in os_chain, and each of the five roles", 2 * LOOK_MS, async () => {
     for (const who of REFUSED_EVERYTHING) {
       const name = nameOf(who);
       await asOutside(who, async (client) => {
@@ -80,6 +89,23 @@ export function theOtherDirection(step: Step): void {
         expect(await whoIs(client), name).toBe(`${roleOf(who)} ${who.login}`);
       });
     }
+  });
+
+  step("C.7 (piece 16) authenticated, through authenticator, may enter os and holds there only what a door's file grants it: every operation on the fixture and the view os.realtime_messages, and a call of os.broadcast, os.fn_actor and os.liveness_beat, refused at the object (42501); the ledger and all of os_clock refused at the schema; of the new side the catalogue permits it os.fn_is_ceo() alone — left uncalled by the sweep, and called here: false, no claim said; a table in os and in os_chain refused, and each of the five roles", 2 * LOOK_MS, async () => {
+    const name = nameOf(THE_SIGNED_IN_ROLE);
+    await asOutside(THE_SIGNED_IN_ROLE, async (client) => {
+      const { attempts, untried } = await triedOnTheNewSide(client, roleOf(THE_SIGNED_IN_ROLE));
+      expect(untried, name).toEqual(PERMITTED_TO_THE_SIGNED_IN_ROLE);
+      expect(mismatches(attempts), name).toEqual([]);
+      expect(attempts.filter((attempt) => !refusedAsTheSignedInRoleIs(attempt)).map(said), name).toEqual([]);
+      // The instrument meets both sides of its rule: refusals at the object in os, at the schema beside it.
+      expect(attempts.some((attempt) => attempt.schema === "os") && attempts.some((attempt) => attempt.schema !== "os"), name).toBe(true);
+      expect(attempts.map(named), name).toEqual(expect.arrayContaining(ON_THE_NEW_SIDE));
+      expect(attempts.map(named), name).toEqual(expect.arrayContaining(["call os.fn_actor()", "call os.liveness_beat()", "select os.principals", "select os.liveness"]));
+      expect(await answersTo(client, [...MAKING, ...ROLES.new.flatMap(becoming)]), name).toEqual([...REFUSED_TO_MAKE, ...ROLES.new.flatMap(refusedToBecome)]);
+      expect(await valueOf(client, "select os.fn_is_ceo()::pg_catalog.text"), name).toBe("false");
+      expect(await whoIs(client), name).toBe("authenticated authenticator");
+    });
   });
 }
 

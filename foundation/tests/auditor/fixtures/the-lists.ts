@@ -56,13 +56,14 @@ export const THE_VIEW = "os.realtime_messages";
 /** The one partition (real.snapshot.txt, `partition-of`): os_clock.job_common, the DEFAULT partition of os_clock.job. */
 export const THE_PARTITION = { name: "os_clock.job_common", of: "os_clock.job" };
 
-/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All eight are os_owner's. */
+/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All nine are os_owner's. */
 export type Routine = { name: string; bare: string; args: readonly string[] };
 
-/** The eight functions (real.snapshot.txt, `function` lines). */
+/** The nine functions (real.snapshot.txt, `function` lines). */
 export const FUNCTIONS: readonly Routine[] = [
   { name: "os.broadcast", bare: "broadcast", args: ["text", "text", "jsonb"] },
   { name: "os.fn_actor", bare: "fn_actor", args: [] },
+  { name: "os.fn_is_ceo", bare: "fn_is_ceo", args: [] },
   { name: "os.liveness_beat", bare: "liveness_beat", args: [] },
   { name: "os_clock.create_queue", bare: "create_queue", args: ["text", "jsonb"] },
   { name: "os_clock.delete_queue", bare: "delete_queue", args: ["text"] },
@@ -83,11 +84,11 @@ export const THE_CHAINS_ROLES = ["os_owner", "os_engine", "os_executor", "os_int
 /**
  * The three policies the chain makes (real.snapshot.txt, `policy`, `policy-check`, `policy-using` lines) — all on the
  * platform's realtime.messages, none on a relation of the three schemas — as `<name> on <relation> <command>: using
- * <expression or -> check <expression or ->`.
+ * <expression or -> check <expression or ->`. The read one as the ninth file leaves it: it asks os.fn_is_ceo() (piece 16).
  */
 const SENDS = "((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))";
 export const THE_CHAINS_POLICIES = [
-  "os_broadcast_read on realtime.messages r: using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text)) check -",
+  "os_broadcast_read on realtime.messages r: using ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND os.fn_is_ceo()) check -",
   `os_broadcast_send on realtime.messages a: using - check ${SENDS}`,
   `os_broadcast_send_only on realtime.messages a: using - check ${SENDS}`,
 ];

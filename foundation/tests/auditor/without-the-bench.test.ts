@@ -32,7 +32,7 @@ describe("§7.4 the written-out lists are the chain's committed expected text's 
     expect(linesOf("partition-of")).toEqual([`${THE_PARTITION.name} ${THE_PARTITION.of} DEFAULT`]);
   });
 
-  it("the eight functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines", () => {
+  it("the nine functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines", () => {
     expect(linesOf("function").map((line) => line.split(" ").filter((_, at) => [0, 4].includes(at)).join(" "))).toEqual(
       FUNCTIONS.map((routine) => `${routine.name}(${routine.args.join(",")}) os_owner`).sort(),
     );

@@ -6,6 +6,7 @@ import { type RoutineAcls, differing } from "../fixtures/the-routines.ts";
 import { inventoryOffencesOf, outsideOffencesOf } from "../fixtures/the-outside-form.ts";
 import { EXPECTED_FIXTURE, EXPECTED_FURTHER, EXPECTED_REAL, FURTHER_FILE, rootFurther } from "../fixtures/the-outside.ts";
 import { THE_FIFTH_FILES_LINES } from "./the-fifth-file.ts";
+import { THE_NINTH_FILES_LINES } from "./the-ninth-file.ts";
 import { THE_THIRD_FILES_LINES } from "./the-third-file.ts";
 
 // Piece 6c's SPEC §6 A: the three expected texts obey the outside text's form (§4.3) — green before the code: it
@@ -14,7 +15,8 @@ import { THE_THIRD_FILES_LINES } from "./the-third-file.ts";
 // The real chain's text is held to its lines one by one (piece 7b's SPEC §5 T1.4): what its third file adds — the
 // installer's default privileges on routines, database-wide, written in cases/the-third-file.ts by hand — and what its
 // fifth adds — three policies on realtime.messages and the owner of os's item in its ACL (piece 9), written in
-// cases/the-fifth-file.ts by hand — and no other line.
+// cases/the-fifth-file.ts by hand — what its ninth adds — the read policy's row of pg_depend on os.fn_is_ceo() and the
+// data API's login's settings (piece 16), written in cases/the-ninth-file.ts by hand — and no other line.
 
 const D = "d".repeat(64);
 const bodyOf = (path: string): string[] => readFileSync(path, "utf8").split("\n").slice(1, -1);
@@ -66,9 +68,9 @@ export function theTextsCases(): void {
       expect(inventoryOffencesOf("inventory-format 1\nread pg_class 0\nread pg_class 0\n")).toEqual(["read pg_class said twice"]);
     });
 
-    it("expected/real.outside.txt is the real chain's third file and its fifth, and no other line: the installer's default privileges on routines, database-wide — its row and its one item, EXECUTE for itself — 2; the fifth file's three policies on realtime.messages, the seventeen rows they depend by and os_owner's INSERT on the table — 21", () => {
-      expect([THE_THIRD_FILES_LINES.length, THE_FIFTH_FILES_LINES.length]).toEqual([2, 21]);
-      expect(bodyOf(EXPECTED_REAL)).toEqual(sortedByBytes([...THE_THIRD_FILES_LINES, ...THE_FIFTH_FILES_LINES]));
+    it("expected/real.outside.txt is the real chain's third file, its fifth and its ninth, and no other line: the installer's default privileges on routines, database-wide — its row and its one item, EXECUTE for itself — 2; the fifth file's three policies on realtime.messages, the seventeen rows they depend by and os_owner's INSERT on the table — 21; the ninth file's row of pg_depend of the read policy on os.fn_is_ceo() and authenticator's settings changed — 2", () => {
+      expect([THE_THIRD_FILES_LINES.length, THE_FIFTH_FILES_LINES.length, THE_NINTH_FILES_LINES.length]).toEqual([2, 21, 2]);
+      expect(bodyOf(EXPECTED_REAL)).toEqual(sortedByBytes([...THE_THIRD_FILES_LINES, ...THE_FIFTH_FILES_LINES, ...THE_NINTH_FILES_LINES]));
     });
 
     it.each([
@@ -117,10 +119,10 @@ export function theTextsCases(): void {
       expect(differing(after, before)).toEqual(["public.a()", "public.b()", "public.c()", "public.d()"]);
     });
 
-    it("the further root, assembled, reads with no offence: revision B's eleven schema files, then 9006", () => {
+    it("the further root, assembled, reads with no offence: revision B's twelve schema files, then 9006", () => {
       const chain = readChain(rootFurther());
       expect(chain.offences).toEqual([]);
-      expect(chain.files.map((file) => file.name)).toEqual(["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "0008-principals.sql", "9003-inside.sql", "9004-outside.sql", "9005-grade-size-notes.sql", FURTHER_FILE]);
+      expect(chain.files.map((file) => file.name)).toEqual(["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "0008-principals.sql", "0009-his-sign-in.sql", "9003-inside.sql", "9004-outside.sql", "9005-grade-size-notes.sql", FURTHER_FILE]);
     });
   });
 }

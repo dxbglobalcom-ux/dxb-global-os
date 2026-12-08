@@ -27,6 +27,7 @@
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
@@ -34,6 +35,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
     "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
@@ -46,9 +48,9 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
-    "foundation/tests/outside/expected/fixture.outside.txt": "aad6a2e5ed41de2d6f6620f527048ef4d71c00a8",
-    "foundation/tests/outside/expected/further.outside.txt": "406cf590e4105bfb6f601c1fd36dc95f6b27ccf0",
-    "foundation/tests/outside/expected/real.outside.txt": "286d2b659df1522db352b2463bfe3eff5ec7bd2f",
+    "foundation/tests/outside/expected/fixture.outside.txt": "48d28816e0f47394e9e3a2bf6f80ca0c0c51b638",
+    "foundation/tests/outside/expected/further.outside.txt": "4dbcd4309841fbe823a76b0e4eee4a714bb9a229",
+    "foundation/tests/outside/expected/real.outside.txt": "535fa703042201bcee8ac78877ac5b90677fb066",
     "foundation/tests/outside/fixtures/the-outside-form.ts": "68256c2c6c969f0a02c5d3d8675e021edf806a6d",
     "foundation/tests/outside/fixtures/the-outside.ts": "0b08032e47958b5b45147dda4dd1663d666fb351",
     "foundation/tests/outside/fixtures/the-routines.ts": "a79b236c87453b17e2809dedb2acbef936b46252",
@@ -64,23 +66,23 @@
     "foundation/tests/separation/cases/attempts-corrections.ts": "dac7def1bc231c9ebb740886753af8f25c072be4",
     "foundation/tests/separation/cases/attempts-definer-functions.ts": "26dea887ef43a731151f5533f799b49959ef6d26",
     "foundation/tests/separation/cases/attempts-form-controls.ts": "739e7a0b041a0d8c0d8417d1aead81e45d2f0ea3",
-    "foundation/tests/separation/cases/attempts-other-direction.ts": "56fddbb8bd011fbe88a5915e05dadeccbcb12467",
+    "foundation/tests/separation/cases/attempts-other-direction.ts": "639c27415cb5c9efb1ecb8a5505f29c4c980623e",
     "foundation/tests/separation/cases/attempts-set-role.ts": "64fb1c7a4a15be95223d27fee110ef61de1e4cc6",
     "foundation/tests/separation/cases/attempts-sweep.ts": "d80e0b0302d3e2579dd8549eb35cdf21e5c812e2",
     "foundation/tests/separation/cases/attempts-without-a-privilege.ts": "dcdc60dbc355886f018db6b1ca0ff753ef7b154c",
     "foundation/tests/separation/cases/text-born-closed.ts": "786bd1ed90fb8d4bca293e65a32c83271dafc245",
     "foundation/tests/separation/cases/text-check-pure.ts": "0c651ca0f8f56df5779e280972e7620469d2e712",
-    "foundation/tests/separation/cases/text-clean.ts": "1dd4be025257e497e17f1d042103a3946eeb6e24",
+    "foundation/tests/separation/cases/text-clean.ts": "d4fd1ffef252670954e932a0b4d1edcb9fd0731b",
     "foundation/tests/separation/cases/text-corrections-kinds.ts": "0a881378282e193afc8c481e4103b4dc4f91b336",
     "foundation/tests/separation/cases/text-corrections-lines.ts": "0997f26d15b8aff6cfe77a075a3cf07d5f8155d6",
-    "foundation/tests/separation/cases/text-definer.ts": "eab0fa9afd083f4d0356173dde35f27a5c3fe057",
+    "foundation/tests/separation/cases/text-definer.ts": "2c6d082a2f91123e317cea954e1fb9c2332e0c52",
     "foundation/tests/separation/cases/text-real-public-outside.ts": "6317cacb2f1edf2b4330bd8d171fca0719ac91b7",
-    "foundation/tests/separation/cases/text-real.ts": "6cb0a87e2a954bc7ea41af905c044526b5bd333d",
+    "foundation/tests/separation/cases/text-real.ts": "820ec0edf375e7375d2cbbbece4bedc5b1411a01",
     "foundation/tests/separation/cases/text-red-then-equal.ts": "e3f8240230a72e5471a42e76f0e5219bbd6f24ae",
     "foundation/tests/separation/cases/text-refusals.ts": "cb1bef7bdbb00aedfc26b8a7f7eb191bcbc179c5",
     "foundation/tests/separation/cases/the-owners-reach.ts": "80e7ec09f7893b81130c9a092c1e7182b273ead2",
     "foundation/tests/separation/cases/the-third-file.ts": "0a7ef195ac75e65570ea38b752dd9723c800c0a3",
-    "foundation/tests/separation/expected/real.separation.txt": "9fc631ef6bd10cb9e0d6626e74d60f45400a3435",
+    "foundation/tests/separation/expected/real.separation.txt": "e1dcb0ccc37eeac7e7f52fdf0ad131df9071bff9",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
@@ -94,23 +96,23 @@
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
     "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts": "e7396c9ce2ee813193f2abd665483031ed249ba1",
-    "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "a2d8258b99529171c3a6cf792aa5d15429385266",
+    "foundation/tests/separation/the-text-on-a-fresh-instance.test.ts": "5b25df6713f8ec69aeb373755f1a6bc557143f84",
     "foundation/tests/separation/the-third-file-on-a-fresh-instance.test.ts": "dd78d1f415eb63bdbbad1b3625cbdce3289f26d6",
     "foundation/tests/separation/without-the-bench.test.ts": "951b57a8a357796dd38bcb8cae700d422fc2fc1f",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "6a9d05bd3b8372ae56e5bface2b3e8692713b5ad",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "37fee08011c3f75dc5dd77f61213e1898c2e950a",
-    "foundation/tests/snapshot/fixtures/changes.ts": "fd58206704570f9f28b6fa709460250c86c16fa6",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "bf3ae2d6acb103516f79a0cffd4d8f5323582570",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "3eb18eff08bcf4bba96b7ab03aada2fa6fdea7d7",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "56d9cb5801b2579e2a8d0ba789a58017473a1670",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "b74f3fcead634b82a69926eb284d1c7fe339c404",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/expected/a.rows.txt": "68dc3e1f952e596cb98f65e904e9612333b9fbda",
     "foundation/tests/upgrade/expected/b.rows.txt": "13437a7c9c591ce32e4b1dd9d622d4a5f82ae901",
-    "foundation/tests/upgrade/expected/b.snapshot.txt": "8efcf183cae4557263373351efcae2559ac3ca00",
+    "foundation/tests/upgrade/expected/b.snapshot.txt": "41d565134e3b35694cc56331b0ebfc1e94da59b5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "17b570eeb52a78e0404cc5accc41d4e98bb7dd4f",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "50da82fae64ac052ba9a385146f80e2b4e9586ee",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -194,7 +196,15 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "C.7 the other direction: authenticator — as itself and as anon, authenticated, service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and a call of os.broadcast, a table in os and in os_chain, and each of the five roles",
+      "name": "C.7 (piece 16) authenticated, through authenticator, may enter os and holds there only what a door's file grants it: every operation on the fixture and the view os.realtime_messages, and a call of os.broadcast, os.fn_actor and os.liveness_beat, refused at the object (42501); the ledger and all of os_clock refused at the schema; of the new side the catalogue permits it os.fn_is_ceo() alone — left uncalled by the sweep, and called here: false, no claim said; a table in os and in os_chain refused, and each of the five roles",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/separation/the-attempts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
+      ],
+      "name": "C.7 the other direction: authenticator — as itself and as anon and service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and a call of os.broadcast, a table in os and in os_chain, and each of the five roles",
       "count": 1
     },
     {
@@ -306,7 +316,7 @@
       "suite": [
         "piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections"
       ],
-      "name": "every role outside the new side that may log in is accounted for: eight identities refused everything, three that read it whole, the superuser — and the two the bench's password does not let in (28P01)",
+      "name": "every role outside the new side that may log in is accounted for: eight identities — seven refused everything, and since piece 16 the signed-in role through authenticator refused all but its one door — three that read it whole, the superuser — and the two the bench's password does not let in (28P01)",
       "count": 1
     },
     {
@@ -674,7 +684,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 9 SECURITY DEFINER routines of the database — the real chain's three doors among them (pieces 8, 9 and 15), the platform's six beside them — none is named by one of the real text's 84 grant function lines — each of which names a routine this reading spells the same way",
+      "name": "C3 (piece 7b §9.1, turned by piece 16) one definer line stands today, by a query of the test's own: of the 10 SECURITY DEFINER routines of the database — the real chain's four doors among them (pieces 8, 9, 15 and 16), the platform's six beside them — os.fn_is_ceo() alone is named by one of the real text's 85 grant function lines, its EXECUTE for authenticated; the text's one definer line is its own — each grant function line names a routine this reading spells the same way",
       "count": 1
     },
     {
@@ -722,7 +732,7 @@
       "suite": [
         "piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen"
       ],
-      "name": "chain up (the real chain, no --root) → CHAIN_GREEN applied=8 standing=8",
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN applied=9 standing=9",
       "count": 1
     },
     {
@@ -1394,7 +1404,7 @@
       "suite": [
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
-      "name": "the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds none — no grant line of it names a SECURITY DEFINER routine today — and holds 234 lines on the platform's bare stack",
+      "name": "the definer line (piece 7b's SPEC §9.1 C3): the judge reads one of each form, an owner the server quoted among them; the real text holds one — since piece 16 a grant line of it names a SECURITY DEFINER routine, os.fn_is_ceo(), granted to authenticated — and holds 238 lines on the platform's bare stack",
       "count": 1
     },
     {
@@ -1402,7 +1412,7 @@
       "suite": [
         "A.3 expected/real.separation.txt is canonical and says only what §4 lets it say"
       ],
-      "name": "the depends lines are the chain's fifth file's view, os.realtime_messages, on the six columns of realtime.messages it names (piece 9), and no other — and no publishes line: the bench's one publication carries no table and no schema",
+      "name": "the depends lines are the chain's fifth file's view, os.realtime_messages, on the six columns of realtime.messages it names (piece 9), and the ninth file's read policy on realtime.messages on the door it asks, os.fn_is_ceo() (piece 16), and no other — and no publishes line: the bench's one publication carries no table and no schema",
       "count": 1
     },
     {

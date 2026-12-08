@@ -34,7 +34,8 @@ const onTheViewBy = (speaker: string): string[] => [
 ];
 
 // The server's refusals, word for word. A role that holds USAGE on os meets the thing's own ACL; one that does not is
-// stopped at the schema, before the thing is looked at.
+// stopped at the schema, before the thing is looked at. Since piece 16 authenticated holds USAGE on os (its SPEC §2
+// decision 1) and nothing on the door or the view: it meets their own refusals.
 const AT_THE_FUNCTION = "42501 permission denied for function broadcast";
 const AT_THE_VIEW = "42501 permission denied for view realtime_messages";
 const AT_THE_SCHEMA = refusedAtTheSchema("os");
@@ -46,7 +47,7 @@ const THE_SEVEN: readonly (readonly [who: string, atTheFunction: string, atTheVi
   ["os_intake", AT_THE_FUNCTION, AT_THE_VIEW],
   ["os_reader", AT_THE_SCHEMA, AT_THE_SCHEMA],
   ["anon", AT_THE_SCHEMA, AT_THE_SCHEMA],
-  ["authenticated", AT_THE_SCHEMA, AT_THE_SCHEMA],
+  ["authenticated", AT_THE_FUNCTION, AT_THE_VIEW],
   ["service_role", AT_THE_SCHEMA, AT_THE_SCHEMA],
 ];
 
@@ -70,7 +71,7 @@ export function doorWhoMayCall(aCase: Step): void {
     expect(written).toEqual([aPrivateBroadcast(TOPIC, "look", { by: "os_owner", id: written[0]?.id })]);
   });
 
-  aCase("T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticated and service_role each on the installer's session set to it, is 42501 — at the function for the three logins that reach os, at the schema for the others; by the catalogue none of them, nor PUBLIC, holds EXECUTE on it, and os_owner does; no row was written", LOOK_MS, async () => {
+  aCase("T1.3 nobody else may call os.broadcast: each of the four logins on a session of its own, and anon, authenticated and service_role each on the installer's session set to it, is 42501 — at the function for the three logins and authenticated, which reach os, at the schema for the others; by the catalogue none of them, nor PUBLIC, holds EXECUTE on it, and os_owner does; no row was written", LOOK_MS, async () => {
     await expectNothingWritten([TOPIC], async () => {
       for (const [who, atTheFunction] of THE_SEVEN) expect(await answersOf(who, [aSendBy(who)]), who).toEqual([atTheFunction]);
     });
@@ -89,7 +90,7 @@ export function doorWhoMayCall(aCase: Step): void {
     ]);
   });
 
-  aCase("T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42501 — at the view for the three logins that reach os, at the schema for the others; no row was written, and every row that stood stands as it stood", LOOK_MS, async () => {
+  aCase("T1.3 the same seven are refused INSERT, SELECT, UPDATE and DELETE on the view os.realtime_messages: each is 42501 — at the view for the three logins and authenticated, which reach os, at the schema for the others; no row was written, and every row that stood stands as it stood", LOOK_MS, async () => {
     await expectNothingWritten([TOPIC], async () => {
       for (const [who, , atTheView] of THE_SEVEN) expect(await answersOf(who, onTheViewBy(who)), who).toEqual([atTheView, atTheView, atTheView, atTheView]);
     });

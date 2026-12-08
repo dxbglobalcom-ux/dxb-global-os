@@ -9,14 +9,14 @@ import { EQUAL, EXPECTED_CLEAN, theDatabaseComparedWith } from "../fixtures/the-
 import { THE_CEOS, THE_FIVE, putThePrincipalBack, rowsAlone, theOwnerSays, thePrincipalKept, thePrincipals } from "../fixtures/the-principals.ts";
 import { expectTheChainSaid } from "../fixtures/the-runs.ts";
 
-// Piece 15's SPEC §5 T1.10: the chain run again on the instance it built. A second run applies none of the eight schema
-// files and runs the three function files again; the five rows stand as the first run left them, each to the
+// Piece 15's SPEC §5 T1.10: the chain run again on the instance it built. A second run applies none of the nine schema
+// files and runs the four function files again; the five rows stand as the first run left them, each to the
 // transaction that wrote it, and the chain's own `rows --kept` says so. The rows are seeded once (the-chain.md §3,
 // "his policy data is seeded by a schema file, once"): a seeded row the owner removed is not put back by a run, and the
 // comparison of T1.7's text names it.
 
-/** `chain up` on an instance the real chain built: nothing to apply, the eight standing, the three function files run again. */
-const THE_RUN_AGAIN = "CHAIN_GREEN applied=0 standing=8 functions=3 reference=0";
+/** `chain up` on an instance the real chain built: nothing to apply, the nine standing, the four function files run again. */
+const THE_RUN_AGAIN = "CHAIN_GREEN applied=0 standing=9 functions=4 reference=0";
 
 /** The CEO's row of §4, as the rows' text spells it. */
 const THE_CEOS_LINE = 'row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null}';

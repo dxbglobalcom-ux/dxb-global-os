@@ -12,12 +12,14 @@ import { nothingMakesItSomeoneElse } from "./cases/nothing-makes-it-someone-else
 import { theChainAgain } from "./cases/the-chain-again.ts";
 import { theComparisonGoesRed } from "./cases/the-comparison-goes-red.ts";
 import { theDoorAnswersTheCaller } from "./cases/the-door-answers-the-caller.ts";
+import { thePlatformsOwnLogins } from "./cases/the-platforms-own-logins.ts";
 import { theRowsAfterACleanBuild } from "./cases/the-rows-after-a-clean-build.ts";
 import { theTablesRules } from "./cases/the-tables-rules.ts";
 import { EQUAL, EXPECTED_CLEAN, theDatabaseComparedWith } from "./fixtures/the-comparison.ts";
 import { THE_FIVE, rowsAlone, thePrincipals } from "./fixtures/the-principals.ts";
 
-// Piece 15's SPEC §5 T1, all but its eighth case (upgraded.test.ts): one module on an instance made for it — it begins
+// Piece 15's SPEC §5 T1, all but its eighth case (upgraded.test.ts), with what piece 16 turned and added (its SPEC §5
+// T2: T1.4's platform logins, T1.6 widened): one module on an instance made for it — it begins
 // with `fresh` and ends with `down`. The acts are the logins' own sessions over TCP; the reading and the set-up are the
 // owner's. The set-up — the instance, the real chain, the logins — is ordered steps: once one has failed, the later ones
 // fail at once and do nothing. The cases are in order but are not steps of one another: each runs once the set-up
@@ -63,14 +65,15 @@ describe("piece 15 — the principals on a fresh instance: who acts, the door th
   });
 
   // Not one of §5's ten: SPEC §4's count of the real chain after the piece, said by the run that applied it.
-  aCase("the real chain is eight schema files and three function files: the set-up's chain up said CHAIN_GREEN applied=8 standing=8 functions=3 reference=0", LOOK_MS, async () => {
-    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=8 standing=8 functions=3 reference=0");
+  aCase("the real chain is nine schema files and four function files (piece 16's ninth and its door beside piece 15's): the set-up's chain up said CHAIN_GREEN applied=9 standing=9 functions=4 reference=0", LOOK_MS, async () => {
+    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=9 standing=9 functions=4 reference=0");
   });
 
   atFirst(aCase);
   theTablesRules(aCase);
   theDoorAnswersTheCaller(aCase);
   nothingMakesItSomeoneElse(aCase);
+  thePlatformsOwnLogins(aCase);
   noLoginReachesTheTable(aCase);
   noLoginHoldsATableOfOs(aCase);
   theRowsAfterACleanBuild(aCase);
