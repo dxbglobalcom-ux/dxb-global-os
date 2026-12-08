@@ -171,13 +171,16 @@ Each: what it builds, at its thinnest · *tests first* · *measured first* · *l
 
 **15 — principals.** [F-x] `principals` (human, service, agent, external; what each stands for; one row flagged as
 the CEO), the rows of the three resident services and the read login seeded, `fn_actor()` — an unknown sign-in is
-nobody; no code path sets a claim to become someone. The stage's first seeded rows: the clean build's expected
+nobody; no code path sets a claim to become someone. *(Cut again at its SPEC, 2026-12-08: in this piece the door
+knows a database login and nothing else — every other session is nobody; piece 16 measures how his sign-in
+reaches a door and teaches it. The exact rows proof is locked cases, not a bench step: `piece-15/SPEC.md` §2.)* The stage's first seeded rows: the clean build's expected
 rows and the upgrade's expected exact difference are committed with the file. *Tests first:* a missing seeded row,
 an extra one and a changed earlier value each red, apart; a service login writes no table of `os` directly, while
 the engine's eighteen narrow rights in `os_clock` still work.
 
 **16 — his sign-in, and the way to a door.** [F-x] On the bench: sign-up closed and every other way to an account
-closed or held by the install step alone; one generated identity bound to the CEO's principal; the data API given
+closed or held by the install step alone; one generated identity bound to the CEO's principal, and `fn_actor()`
+taught to answer it — which platform login carries a token, what it sets, what may be believed, measured first; the data API given
 the foundation's read schema, `authenticated`'s USAGE and its statement timeout fixed; the read policy admits his
 principal and no other signed-in client; the broadcast's read policy the same; a text or case that is red when the
 platform's baseline moves (§12). *Tests first, over HTTP with tokens the bench's sign-in issued:* on one endpoint
