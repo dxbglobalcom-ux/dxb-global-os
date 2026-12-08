@@ -26,6 +26,22 @@ export function candidateOf(root: string, rev?: string): Candidate {
   return { base, tree: git(root, ["write-tree"]).trim() };
 }
 
+/**
+ * The candidate an extracted judge is handed (piece 14 SPEC §6.1 item 4): the
+ * base's and the tree's full ids, as the first look of the verify that
+ * extracted it resolved them. Each is checked to be what it is said to be, and
+ * nothing is resolved again — neither HEAD nor the index is read: a name, a
+ * shortened id or the id of another kind of object is refused.
+ */
+export function handedCandidate(root: string, base: string | undefined, tree: string | undefined): Candidate {
+  if (base === undefined || tree === undefined) {
+    throw new Refused("the extracted judge judges the candidate it is handed whole — --rev <the base's full id> and --candidate-tree <the tree's full id> — and looks for none itself");
+  }
+  if (commitOf(root, base) !== base) throw new Refused(`${base} is not the full id of a commit`);
+  if (git(root, ["rev-parse", "--verify", "--end-of-options", `${tree}^{tree}`]).trim() !== tree) throw new Refused(`${tree} is not the full id of a tree`);
+  return { base, tree };
+}
+
 /** Every entry of a tree, at any depth — or, with `under`, the entries of that one directory or file of it. */
 export function listTree(root: string, treeish: string, under?: string): TreeEntry[] {
   const listed = git(root, ["ls-tree", "-r", "-z", "--full-tree", treeish, ...(under === undefined ? [] : ["--", under])]).split("\0");
