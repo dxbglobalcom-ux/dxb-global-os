@@ -102,6 +102,171 @@ this piece, at a clean point, by its own plan.
   module for this rule language is not loaded there and cannot be loaded without root (it stands on the disk:
   `nft_ct.ko`); the script checks the edited file as root before it loads it and puts the old one back if refused.
 
-## 6. The audit, weighed
+## 6. The audit, weighed **[lead, 2026-12-08]**
 
-*(written in 14b)*
+One brief, two blind passes at the same moment over `b45c2d5d`: GPT-6.2 Sol at xhigh (`SOL.md`: A 15 · B 0 · C 9; it
+ran read-only probes and the typecheck) and Fable 5.2 at high in its walled box (`fable-audit.md`: A 0 · B 8 · C 6;
+reading only). Sol calls blocking what Fable calls "fixed in this pass"; the class decides nothing here — each finding
+is weighed by what it lets go wrong, against what stage 0 is for. The lead read the cited lines of every finding taken
+(`verify.ts:123-141`, `functions-pass.ts`, `passes.ts:51-60`, `compare.ts:41-63`, `removal.ts:33-75`,
+`command.ts:233-246`, `rows-given.ts`, `clock/src/index.ts:15-24`): each stands as the auditor says.
+
+Where §6 changes a sentence of §3, §6 holds: **§3 item 1** — "the final revision" is the commit `BENCH_GREEN rev=`
+names, after which no commit changes a *judged* path (`foundation/`, `db/`, `package.json`, `pnpm-lock.yaml`,
+`pnpm-workspace.yaml`); other sessions commit elsewhere in this tree, so an allow-list of record paths was the wrong
+form (Fable B6). The criteria — §3 and §6 of this file — are fixed at the commit that holds this section; after the
+whole only §7, the verdict, is added (Sol A15). **§3 item 6** — as piece 13's fixes were made: one hand per area
+writes each case first and keeps it red against today's code, then the code; the lead reads every line.
+
+### 6.1 Taken — the lock tool (hand L; `foundation/lock/src/`, `foundation/tests/lock/`)
+
+1. **The collection is whole (Sol A1, Fable B1).** `verify --all` is red when a `*.test.ts` under `foundation/tests/`
+   of the candidate tree lies under no directory a lock of that tree names: one offence line per file, said as the
+   tool says `lock-unlisted` today. The battery (step 26) and the locks (step 27) then judge the same files by
+   construction.
+2. **The inventory is judged (Sol A1).** A piece listed twice, and a row `"lock": false` whose lock file stands, are
+   offences and the verdict is red: today such a row silently takes a standing lock out of `--all`.
+3. **`--rev` given twice is refused** (Sol A8; piece 13's SPEC §9.6).
+4. **One candidate (Sol A8).** In index mode every judge of one `verify` — each extracted judge of `--all` among
+   them — judges the tree the first look resolved; a staging between two handoffs changes no verdict.
+
+### 6.2 Taken — the bench and the clock (hand B; `foundation/bench/src/`, `foundation/tests/bench/`, `foundation/clock/src/`, `foundation/tests/clock/`)
+
+1. **A make adopts no volume (Fable B8, Sol A4).** After the stack starts, every volume a made container mounts
+   carries the project's label and was created at or after the make's start (to the whole second, as labelled
+   volumes are judged today); otherwise the make is refused, removes the containers it made, leaves that volume
+   standing and names it. A "new" instance on an old volume would make every proof "from nothing" false.
+2. **A volume is removed on its own evidence (Sol A4).** A volume that carries no label is never a removal target,
+   whatever mounts it.
+3. **The network is the bench's by evidence, not by name (Sol A4, A6; BUILD §4: "a name … is never the authority to
+   remove").** The make labels the network it creates; a removal removes a network only when it carries the label
+   and a record explains the instance; `down` with no record removes no network. A `down` that leaves the labelled
+   network standing is not `INSTANCE_DOWN`, and `status` answers `INSTANCE_ABSENT` only when no labelled container,
+   volume or network stands. *Measured first by the hand:* how the network is made today, and what of the old form
+   stands on this machine.
+4. **Every docker call that makes or removes holds the host lock's descriptor (Sol A5)**, as `supabase start` does
+   since piece 1's audit: a parent killed in the middle does not free the lock while its removal is in flight. A
+   case with a stand-in program shows it.
+5. **Three refusals get their cases (Fable B5; the cut's fourth finding):** a network that binds another address;
+   two servers that answer; a recorded database that answers another identity. Pure cases, planted answers.
+6. **Every package is typechecked (Fable B7, Sol A1):** a case that every directory `foundation/*/src` of the tree
+   is named by `foundation/tsconfig.json`'s `include`.
+7. **The clock's address (Sol A12).** `clockOptions` judges the address's query words as the driver reads them —
+   decoded: `?%61pplication_name=other` is refused as `?application_name=other` is. Sol's probe: the encoded word
+   passed and the session named itself `other`.
+
+### 6.3 Taken — the chain (hand N; `foundation/chain/src/`, `foundation/tests/{chain,passes,liveness,broadcast,snapshot,outside,separation,upgrade,roles}/`)
+
+1. **The ledger's positions are whole (Sol A9).** A ledger whose positions are not 0…n without a gap is refused
+   before anything is applied. Piece 3's SPEC §12a says a hand-made gap is refused; Sol's probe of `compare` — one
+   matching file at position 8 — returned no offence, and the next row is written at count + 1, so no collision
+   ever says it.
+2. **The functions pass makes a function's grants equal to its file — PLAN §12's question, answered: yes (Fable B2;
+   Sol's objection weighed).** Before a file's text, inside the pass's transaction, when `os.<name>` stands,
+   EXECUTE on it is revoked from every grantee but its owner, PUBLIC and grant options included. If an item of
+   anyone but the owner then remains — a grant the pass's role cannot revoke — the pass fails and names it. Then
+   the file's text runs, and the function's grants are what the file says. *Why, against Sol's "do not strip
+   blindly":* the pass re-applies every file on every run, and its sister, the reference pass, already makes its
+   tables equal to their files; an additive pass is the one part of the chain whose result depends on a database's
+   past. A grant written at one delivered revision and dropped at a later one would leave the bench's two instances
+   equal and the company's database — which lived through both — wider, seen only at the company by its snapshot.
+   EXECUTE per login is the whole authority model of stage 1. Sol's cautions become the rules above: one
+   transaction (no moment without the grant), the refusal when a foreign grant remains, and schema USAGE stays the
+   snapshot's. Piece 8's locked case (its SPEC §10.1) flips for the function's grant and stands for the schema's.
+3. **Every function of `os` keeps the house form (Sol A2, Fable B4)** — a case over the catalogue of an instance
+   with the real chain up, for every function of `os`, not by name: SECURITY DEFINER; `search_path=pg_catalog,
+   pg_temp` fixed; no EXECUTE for PUBLIC; no grant option on it; and, where a role that can log in holds EXECUTE,
+   no polymorphic, `reg*` or `refcursor` parameter. Shown red on a planted function. Who may call a door is
+   already a committed line of the snapshot, written by hand; a per-door call-and-refusal case stays its piece's.
+4. **A function file holds its function and nothing else (Fable B3)** — a case over the real files of
+   `db/functions/`: after the function's own statement, each further statement is a `revoke`, a `grant` or a
+   `comment` on that function alone. Today the pass watches `pg_proc` only: a tail `grant select on os.x …` would
+   be applied on every run under no ledger row. A case, not a reader in the runner: every chain file reaches the
+   company through the bench, and a statement splitter inside the runner is product code with a false-refusal risk
+   of its own.
+
+### 6.4 Taken — the command (hand C; `foundation/bench-command/src/`, `foundation/tests/bench-command/`)
+
+1. **The command removes only what it made (Sol A3).** Today a run that started any step runs `down` at its end
+   unless its `up` answered `INSTANCE_STANDS`: a second command, red at its typecheck or refused the host lock at
+   its `up`, waits for the lock and removes the first one's instance. The removal runs only once this run has
+   started an act that makes the instance, and not when that act's answer says it made nothing — `INSTANCE_STANDS`
+   or `LOCK_REFUSED`.
+2. **The rows are given to the instance this run made (Sol A3).** The giving's own session first proves the
+   cluster's identity equal to the `sysid` this run's `upgrade-up` answered, in the same input as the rows, and
+   gives nothing otherwise — the guard's rule of piece 1 ("on the connection that does the work"), which step 19's
+   superuser session did not keep.
+3. **The real-proof case judges by its own values (Sol, "test independence").** In
+   `the-proof-on-a-real-instance.test.ts` the steps' names and order, the look's verdicts and the inventory's count
+   are written out in the case, not asked of the product's `stepsOf`, `theLook` and counter.
+
+### 6.5 Not taken — each with its reason
+
+- **A lock of its own for the whole command (Sol A3's wider form).** The host lock serialises every instance
+  operation; what remained was the command removing what it had not made, closed by 6.4 item 1. Two commands at
+  once end red, never falsely green: by §2 K's five questions a guard for it prevents only a wasted run.
+- **A labelled volume born in the make's own second (Sol A4's second probe).** The make refuses anything labelled
+  that stands before it starts, under the host lock; a stranger's volume carrying the bench's own label and born
+  inside that one second is a forgery, not an accident (Fable C6: rightly left).
+- **A listener on a reserved port in `status` (Sol A6).** Not the bench's to remove; it makes the next make red at
+  once and no run green. The network is taken (6.2 item 3).
+- **Piece 7's lock binding piece 6's fixtures (Sol A7; the cut's second finding).** Each protected file is bound by
+  one lock, and the stage's judge is every lock at one revision — which 6.1 items 1 and 2 now make whole (Fable:
+  rightly left).
+- **The writer's commit tied to the lock session's life (Sol A10).** A schema file's ledger row is written first in
+  its transaction and the position is the ledger's key: two runners cannot both commit one file, and the loser is
+  refused (`ledger-moved`). Losing the lock session costs a red, never a second application. That a session lock
+  means nothing behind a transaction pooler is the company's connection: PLAN §12, stage 5 (Fable C3).
+- **An expected text for the real rows (Sol A11).** No file seeds a row today beyond liveness's three and the
+  clock's version; what an equality text must mask is unknown until the first seed. PLAN §12 gets the row: the
+  first schema file that seeds or changes rows brings the real rows' expected text for the clean build and the
+  expected difference for the upgrade, with data in the table it touches.
+- **Certificate verification for a TLS target (Sol A13).** The bench connects to loopback without TLS and no
+  command takes a target; the route is closed today. The company's connection is stage 5's: PLAN §12 gets the row
+  — verification set explicitly, the caller's `NODE_TLS_REJECT_UNAUTHORIZED` no say.
+- **The stop cases and the lock runner containing their process trees on a failure path (Sol A14; piece 13's SPEC
+  §9.1 item 3, §9.6).** Only on a path already red; what is left makes the next run refuse at its opening
+  (`instance-stands`) and never green (Fable: rightly left). Named as an open condition of the bench.
+- **Step 27 reconciling its count with step 26's (Sol A1).** With 6.1 items 1 and 2 the two judge the same files by
+  construction; a count beside it would prove the same thing twice.
+
+### 6.6 The wall's edit, corrected (Sol C9, Fable C5 — the same finding from both)
+
+`ct state new` on the four drops would let through what is neither new nor tracked (`invalid`, `untracked`), and a
+`notrack` rule elsewhere would open the wall for its flows. The edit prepared by piece 13 is replaced
+(`evidence/fix-the-wall.sh` beside this file): the four drops stay as they are, and one line stands before them —
+
+    tcp dport { 54321, 54322, 54421, 54422 } ct state established ct direction reply return
+
+— so only a tracked answer to a connection this machine itself opened passes. Not measured: it needs root, and the
+connection-state module cannot be loaded in an unprivileged namespace (§5). Measured after the edit: the four ports
+dialled (all `ok`); and the wall's purpose — **with a throwaway listener published on one of the four ports**,
+because nothing listens there today and "still refused" would otherwise prove nothing (Fable) — a throwaway
+container on another network dials the LAN address: refused, and the rule's counter moves.
+
+### 6.7 For the records of this piece
+
+- The holder: a whole run under it carries the holder's own line (`KEEPER_HOLDS …`) in its kept record (Fable B6,
+  Sol C8); both auditors hold §3 item 2 sound as written.
+- BUILD.md: "moved verbatim" of `command.ts`'s split is said only of the helpers that can be compared — the commit
+  holds the fixes and the split together (Sol); §1's sentences of a schema beside an old one and of a move are
+  deleted — the cut of 2026-11-30 ended them (Sol A15; LAW A).
+- `pg_maintain` (PLAN §12's question, answered): no login is a member on the bench, the separation text holds every
+  membership line so a new one is red, and a member would also need USAGE on `os`; left, with two rows — stage 1's
+  beat gets a wait bound, stage 5 reads the membership on the twin (Sol C3, Fable C1).
+- New rows of PLAN.md §12, from the audits' C class: the platform's absolute baseline that no committed text holds —
+  per-role settings (`authenticated`'s 8 s statement timeout among them), the extension set and versions, an event
+  trigger's filter — stage 1 identity and stage 5 (Sol C1, Fable C2); the first real upgrade — data in the table
+  it touches, a file applied, the anchor not moved past it, the rows' expected difference (Sol C2, Fable C4, A11);
+  readiness on a row never observed (Sol C4); the clock's one version row at install, and its two loops measured
+  and not locked (Sol C5); the additions report's subject grammar against the chain's file names, with the first
+  office (Sol C6); the chain never behind a transaction pooler (Fable C3); TLS verification (A13); the company's
+  stack never carries the bench's project id on this daemon (Fable C6). With them, what `OPEN-CONDITIONS.md` shows
+  without a home.
+
+### 6.8 The order
+
+Four Opus 5.5 hands at max at the same time, no file shared: L, B, N, C as headed above. Each: its cases first and
+red (kept), then the code; one bench runner at a time under one flock; the four ports held by the lead's holder.
+The lead reads every line; tests, code and locks are committed apart; every lock is made again once (the lock tool
+is a protected path of each); each changed locked directory is judged alone in a clean copy; then 14d and 14e.
