@@ -1,0 +1,68 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 557ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ZqYZon/candidate/foundation/tests
+
+ ✓ bench/closed-to-the-environment.test.ts (55 tests) 20ms
+ ✓ bench/instance.test.ts (17 tests) 37366ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  31659ms
+   ✓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long  2164ms
+   ✓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record  1677ms
+ ✓ bench/no-unchecked-removal.test.ts (24 tests) 412ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to  399ms
+ ✓ bench/where-a-connect-stopped.test.ts (11 tests) 8226ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try  1207ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try  1202ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try  1202ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try  1203ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try  1203ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the line holds no password and no address but the local port: not the server's host, not its port, not the user or the database  600ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the event loop held up for 250 ms while the connect waits: the line says the loop ran at least 200 ms late  1001ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the error thrown is the driver's own object: the stack's first line says the line too, and the stack's frames are the driver's  600ms
+ ✓ bench/pure-decisions.test.ts (21 tests) 10ms
+ ✓ bench/guard-connection.test.ts (20 tests) 7ms
+ ✓ bench/removal-authority.test.ts (17 tests) 4ms
+ ✓ bench/planted-on-the-logins.test.ts (9 tests) 36044ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > fresh, nothing planted, makes the instance the cases stand on: INSTANCE_UP, listed  32350ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins, nothing planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0  454ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > seen first, on this instance — a session nobody guards: with nothing planted a client backend, under no name, answering a query with parameters; PGAPPNAME alone — under the planted name; PGOPTIONS alone — refused by the server, 42704; PGSSLMODE=require and PGSSLNEGOTIATION=direct alone — ended by the driver; PGREPLICATION=database alone — a walsender, refusing a query with parameters, 08P01; every variable together — ended  504ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > the server sees the names the one rule gives — each read from pg_stat_activity as the one session waiting on a lock the case holds: logins, held at os_reader's row, is dxb-foundation-bench, and then says LOGINS_SET logins=4; chain up, held at the chain's ledger, is dxb-foundation-chain, and then says CHAIN_GREEN applied=0  366ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > down → INSTANCE_DOWN  1457ms
+ ✓ bench/host-lock.test.ts (12 tests) 2900ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, acquires after the first lets go  1568ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, is refused once that time has passed and the holder has not let go  1065ms
+ ✓ bench/the-removal-proved.test.ts (6 tests) 35928ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > a cleanup that failed is a failure of the module (§6.3.1): a module whose one case passes, run by itself while this process holds the host lock — the case passed with its afterAll's refusal on it, the module failed, and the lock's judge names the file failed  500ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > — the same module run by itself with the host lock free: its case passed with nothing on it, the module passed, and the judge finds nothing  607ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (a) a module that made an instance and failed a step before its end, run by itself: the make passed, the step failed by its own expectation, its own down never ran, nothing of its afterAll on any case — the helper there removed the instance (down said INSTANCE_DOWN) — and after it status says INSTANCE_ABSENT; nothing of the bench stands  33954ms
+ ✓ bench/instance-unfinished.test.ts (6 tests) 14804ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up killed with SIGKILL once a container stands: at once another up says LOCK_REFUSED, exit 2 — the start it left still holds the kernel's lock  869ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > down, waiting for the lock, removes what the killed make left: INSTANCE_DOWN, exit 0, and nothing stands  11536ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up sent SIGTERM once a container stands stops its start, removes what it made and exits 143 — nothing stands, with no command after it  1418ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > a labelled volume that no record explains: status INSTANCE_FOREIGN 5, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — and the volume is untouched  483ms
+ ✓ bench/status-of.test.ts (9 tests) 3ms
+ ✓ bench/planted-on-the-make.test.ts (4 tests) 132138ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLMODE=require planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  31942ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLNEGOTIATION=direct planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  32729ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGREPLICATION=database planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  33293ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  32554ms
+ ✓ bench/state-directory.test.ts (6 tests) 286ms
+ ✓ bench/guard-decision.test.ts (8 tests) 2ms
+
+ Test Files  15 passed (15)
+      Tests  225 passed (225)
+   Start at  07:45:59
+   Duration  270.55s (transform 254ms, setup 0ms, collect 866ms, tests 268.15s, environment 1ms, prepare 469ms)
+

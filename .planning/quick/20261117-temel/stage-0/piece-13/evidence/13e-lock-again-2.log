@@ -1,0 +1,96 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 547ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-9xoNRb/candidate/foundation/tests
+
+ ↓ bench/closed-to-the-environment.test.ts (55 tests | 55 skipped)
+ ↓ bench/instance.test.ts (17 tests | 17 skipped)
+ ↓ bench/no-unchecked-removal.test.ts (24 tests | 24 skipped)
+ ↓ bench/where-a-connect-stopped.test.ts (11 tests | 11 skipped)
+ ↓ bench/pure-decisions.test.ts (21 tests | 21 skipped)
+ ↓ bench/guard-connection.test.ts (20 tests | 20 skipped)
+ ↓ bench/removal-authority.test.ts (17 tests | 17 skipped)
+ ↓ bench/planted-on-the-logins.test.ts (9 tests | 9 skipped)
+ ↓ bench/host-lock.test.ts (12 tests | 12 skipped)
+ ↓ bench/the-removal-proved.test.ts (6 tests | 6 skipped)
+ ↓ bench/instance-unfinished.test.ts (6 tests | 6 skipped)
+ ↓ bench/status-of.test.ts (9 tests | 9 skipped)
+ ↓ bench/planted-on-the-make.test.ts (4 tests | 4 skipped)
+ ↓ bench/state-directory.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-decision.test.ts (8 tests | 8 skipped)
+
+ Test Files  15 skipped (15)
+      Tests  225 skipped (225)
+   Start at  07:45:48
+   Duration  2.30s (transform 235ms, setup 0ms, collect 836ms, tests 0ms, environment 1ms, prepare 454ms)
+
+CASE added foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try (count 1)
+CASE added foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try (count 1)
+CASE added foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try (count 1)
+CASE added foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try (count 1)
+CASE added foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try (count 1)
+CASE removed foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try (count 1)
+CASE removed foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try (count 1)
+CASE removed foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try (count 1)
+CASE removed foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try (count 1)
+CASE removed foundation/tests/bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try (count 1)
+PROTECTED changed foundation/tests/bench/where-a-connect-stopped.test.ts
+LOCK_WRITTEN piece=piece-1 cases=225 protected=66
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 535ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-La7sNF/candidate/foundation/tests
+
+ ↓ bench-command/the-upgrade.test.ts (34 tests | 34 skipped)
+ ↓ bench-command/the-whole.test.ts (9 tests | 9 skipped)
+ ↓ bench-command/the-removal.test.ts (59 tests | 59 skipped)
+ ↓ bench-command/the-starter.test.ts (15 tests | 15 skipped)
+ ↓ bench-command/the-witness.test.ts (8 tests | 8 skipped)
+ ↓ auditor/without-the-bench.test.ts (26 tests | 26 skipped)
+ ↓ bench-command/the-stop-between.test.ts (11 tests | 11 skipped)
+ ↓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/the-inventories.test.ts (52 tests | 52 skipped)
+ ↓ bench-command/the-records.test.ts (10 tests | 10 skipped)
+ ↓ bench-command/the-refusals.test.ts (27 tests | 27 skipped)
+ ↓ bench-command/the-revision.test.ts (12 tests | 12 skipped)
+ ↓ bench-command/the-words.test.ts (19 tests | 19 skipped)
+ ↓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests | 2 skipped)
+ ↓ auditor/on-a-fresh-instance.test.ts (311 tests | 311 skipped)
+ ↓ bench-command/the-look.test.ts (49 tests | 49 skipped)
+ ↓ bench-command/the-stop.test.ts (7 tests | 7 skipped)
+ ↓ bench-command/the-last-resort.test.ts (6 tests | 6 skipped)
+ ↓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/every-step-red.test.ts (115 tests | 115 skipped)
+ ↓ bench-command/only-proof.test.ts (103 tests | 103 skipped)
+
+ Test Files  21 skipped (21)
+      Tests  881 skipped (881)
+   Start at  07:45:52
+   Duration  3.62s (transform 390ms, setup 0ms, collect 1.51s, tests 0ms, environment 2ms, prepare 625ms)
+
+PROTECTED changed foundation/tests/bench-command/the-witness.test.ts
+LOCK_WRITTEN piece=piece-13 cases=881 protected=145

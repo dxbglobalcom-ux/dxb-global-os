@@ -1,0 +1,49 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 542ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ULXQCx/candidate/foundation/tests
+
+ ↓ bench-command/the-upgrade.test.ts (34 tests | 34 skipped)
+ ↓ bench-command/the-whole.test.ts (9 tests | 9 skipped)
+ ↓ bench-command/the-removal.test.ts (59 tests | 59 skipped)
+ ↓ bench-command/the-starter.test.ts (15 tests | 15 skipped)
+ ↓ bench-command/the-witness.test.ts (8 tests | 8 skipped)
+ ↓ auditor/without-the-bench.test.ts (26 tests | 26 skipped)
+ ↓ bench-command/the-stop-between.test.ts (11 tests | 11 skipped)
+ ↓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/the-inventories.test.ts (52 tests | 52 skipped)
+ ↓ bench-command/the-records.test.ts (10 tests | 10 skipped)
+ ↓ bench-command/the-refusals.test.ts (27 tests | 27 skipped)
+ ↓ bench-command/the-revision.test.ts (12 tests | 12 skipped)
+ ↓ bench-command/the-words.test.ts (19 tests | 19 skipped)
+ ↓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests | 2 skipped)
+ ↓ auditor/on-a-fresh-instance.test.ts (311 tests | 311 skipped)
+ ↓ bench-command/the-look.test.ts (49 tests | 49 skipped)
+ ↓ bench-command/the-stop.test.ts (7 tests | 7 skipped)
+ ↓ bench-command/the-last-resort.test.ts (6 tests | 6 skipped)
+ ↓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/every-step-red.test.ts (115 tests | 115 skipped)
+ ↓ bench-command/only-proof.test.ts (103 tests | 103 skipped)
+
+ Test Files  21 skipped (21)
+      Tests  881 skipped (881)
+   Start at  06:45:48
+   Duration  3.64s (transform 403ms, setup 0ms, collect 1.54s, tests 0ms, environment 2ms, prepare 631ms)
+
+CASE added foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts > piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > §9.1 items 7, 15: the real cli.ts --only proof — a load hook imported before it giving its real world a throwaway repository with history to judge and a temporary runs, programs the candidate — told SIGHUP once BENCH_RUN is said, clean-up's up started in the same turn → exit 129; its lines exactly BENCH_ON, BENCH_REV rev=<the throwaway's HEAD> tree=clean, BENCH_RUN dir=<the one run's directory under runs>, no step line, BENCH_WITNESS, BENCH_INSTANCE removed=INSTANCE_DOWN|INSTANCE_ABSENT status=INSTANCE_ABSENT, last BENCH_STOPPED signal=SIGHUP step=clean-up, lines.txt the same; up stopped before it said INSTANCE_UP; status INSTANCE_ABSENT, no container carrying the project's label (count 1)
+CASE removed foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts > piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > §9.1 items 7, 15: the real cli.ts --only proof told SIGHUP once BENCH_ON is said → exit 129, last line BENCH_STOPPED signal=SIGHUP step=clean-up; whatever it made removed and proved — status INSTANCE_ABSENT, no container carrying the project's label (count 1)
+PROTECTED changed foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts
+PROTECTED added foundation/tests/bench-command/fixtures/a-world-judging-a-throwaway.ts
+LOCK_WRITTEN piece=piece-13 cases=881 protected=145

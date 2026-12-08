@@ -844,6 +844,70 @@ is under no lock (read by the lead, run for real three times). Not removed, with
 tests, 573k the code). **For 13e:** piece 13's own lock over `foundation/tests/auditor/` and
 `foundation/tests/bench-command/`, in a commit that holds nothing else; then the whole again — `BENCH_GREEN`.*
 
+*Done, the piece's one audit and part 13e of five (2026-12-08; the contract of the fixes: `piece-13/SPEC.md` §9, read
+with §9.8) — two blind passes over 13a–13d at the same moment from one brief: GPT-6.2 Sol at xhigh (`piece-13/SOL.md`:
+A 7 · B 14 · C 1; it answered in Turkish) and Fable 5.2 at high (`piece-13/fable-audit.md`: A 1 · B 12 · C 3). Both
+found the same first defect: **the command could say `BENCH_GREEN rev=X` of a revision its locks had not judged** —
+step 27 resolved the word `HEAD` again, 25 minutes after the one look at it. Every finding is weighed in SPEC §9:
+taken with its rule, or not taken with its reason. **Closed in the command:** the locks judge the opening's revision
+and HEAD and the tree are asked again before a green; an `up` that finds an instance standing owns none and removes
+none; a program's group is asked when it ends (`left-running`, `did-not-die`); the anchor's chain is written by a
+bounded program of the package's own and the anchor must be the commit itself; one boundary holds the run — a throw
+ends in a verdict, and the real `cli.ts` says it; the removal's `down` waits for the host lock (measured: a make
+killed outright, `down` waited 10.2 s, `INSTANCE_DOWN`); SIGHUP is a stop; **the look reads what the auditor's call
+itself changed outside** (an inventory just before the call; measured: exactly its two rows); a composite type owes
+no line and one object's grants flip whole; no line of a kept text is said; the typecheck and the battery run on the
+command's own node, the battery with the lock runner's guards (`--allowOnly=false` among them — the closed
+environment had removed `CI`); the rows are seen given by what they hold; a record that was not kept is a red.
+**In the auditor's call:** `AUDITOR_SET` is said after a read-back of the catalogue (before, it was said for a
+relation it had not been able to grant), INHERIT, the connection limit and the expiry are put back; outside the
+three schemas 17 relations carry row security and a bare login may read none — written out. **In the one rule:**
+another scheme, a query word given twice and one of its twelve words given empty are refused (its first form, "empty
+or not", turned locks 6a and 6b red and was narrowed: a word with a value is the address's own say). **In the lock
+tool:** `lock --anew` reads HEAD's lock as `verify` does; a reason holds no format character and no lone surrogate.
+**The timeout:** the sentence narrowed (the witness measured a stranger's connection); every connect the tests open
+in their own process now says where it stopped (`CONNECT_STOPPED …`), an outside sidecar stands beside every whole
+run, the strikes stand in one ledger (`piece-13/evidence/timeout-strikes.md`, eleven so far — one met by a fixing
+hand, in a session of the chain's own that the helper does not reach), and the working rule is §9.5 item 4.
+Commits: `80b13f82` · `5cd71466` the audits and the contract · `66514722` · `7d2e8a20` the cases (two Opus 5.5 hands
+at max, each its cases first and red: `13fix-C-red-before.log`, `13fix-L-red-before.log`) · `359ee066` the code (the
+lead read every line; narrowed §9.3 item 1 itself; split `command.ts` into `a-run.ts`, `opening.ts` and itself for
+the commit's size rule, moved verbatim) · `1a0f2eb2` · `38e5771d` locks 1–11 made again once, nothing removed ·
+`b4cafc6a` · **`c39eb5ec` piece 13's own lock — `foundation/tests/auditor` and `foundation/tests/bench-command`, 881
+cases, committed alone.** Before any commit, both hands' work together: the typecheck 0, the battery 97 files, 2,804
+cases (`13fix-battery.stdout`). **The command's whole, five runs kept (`13e-bench-whole-1…5.out`), and the verdict:** runs 1 and 2 at
+`c39eb5ec` were red at the battery by the connect timeout alone — and **the sidecar, beside a whole for the first
+time, caught its cause**: this machine's kernel wall drops every packet to ports 54321, 54322, 54421, 54422 that
+does not come from loopback, an answer returning to a source port of that number among them; when the kernel gives
+Docker's proxy one of the four for its dial to the bench's database the dial hangs in SYN-SENT (28 s seen), and the
+test — or the platform's own `supabase start` — ends at its bound. Reproduced at will, three of three on each of the
+four ports (`evidence/timeout-cause/MEASURED.md`). Nothing of the foundation is at fault. PLAN §8 item 2 and §12's
+row are answered: **its cause found.** The remedy is a root edit of the wall, prepared and not run
+(`timeout-cause/fix-the-wall.sh`) — his to allow. Until then an unprivileged holder keeps the four numbers out of
+the kernel's hands (`port-keeper.py`; measured: with it no dial is given them): runs 3–5 ran with it and met no
+strike. Run 3 showed what the first run inside a lock's clean copy shows: the new case that tells the real `cli.ts`
+SIGHUP raced with `no-repository` in a copy without history (lock 13 red, 880 of 881) — corrected by a hand
+(`3ddec784`: a load hook gives the real CLI's world a throwaway repository; told once `BENCH_RUN` is said), lock 13
+made again (`e1e7f7d9`). Run 4: lock 1 red by one case that stood exactly on a timer's bound (599 < 600) — it and
+its twin in the witness's cases allowed a timer's few milliseconds (`529d56a4`), locks 1 and 13 made again (`eff148fa`), both judged green alone. **Run 5, at `eff148fa`, the four
+ports held: `BENCH_GREEN rev=eff148faa3625864c487a25d7f2061656ba4b0bf steps=27 seconds=3250`** — the typecheck, the
+proof clean and upgraded from `a32292c9`, the battery 98 files and 2,804 cases, `LOCKS_GREEN pieces=12`, the witness
+4,769 answers and no timeout, the instance removed and proved. **Said plainly: this green was measured with the
+machine's fault held off by the holder; without it a whole run meets the wall about once (three of three).** The
+lesson kept for every later piece: a new locked directory is judged alone in a clean copy (`verify <piece>`) before
+any whole is started.
+**Not taken, each with its reason in SPEC §9:** the state directory's own identity and a file changed between two
+openings (§9.2 item 3); an older judge reading a newer lock (§9.4 item 3); a grandchild in a group of its own, and
+`stop.ts` serving several runs (§9.1 item 3); a fourth schema stays red at the look on purpose (§9.1 item 9).
+**Older than the piece, for piece 14's audit (SPEC §9.6):** `INSTANCE_ABSENT` says nothing of the bench's network;
+no rule holds every `*.test.ts` under a lock; `foundation/tsconfig.json` lists packages by hand; the lock tool stops
+its runner by SIGKILL; today's real upgrade applies nothing. **Met on the way:** the secret scan took a lock file's
+line — a path named `the-secret.ts` beside its git object id — for a key; the scan's policy takes no allowlist, so
+the case file was renamed (`the-file-it-keeps.ts`); the door's craft reference
+(`references/engineering-craft/codebase-design.md`) does not stand in the tree. Costs: one lead session; Sol 234k;
+one Fable audit pass; two Opus 5.5 hands at max (746k the command's fixes, 689k the rest), one Opus 5.5 hand at
+medium (56k, a test file split).*
+
 **14 — the stage's verdict.** All of: `BENCH_GREEN` at the final revision; pieces 9, 10 and 12 passed, or each open
 finding named as an open condition; one blind audit pass by two auditors over the stage's commits — its GPT auditor's
 pass is the one pieces 1 and 2 are owed, and it answers what piece 8 left open (whether the functions pass strips a

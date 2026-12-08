@@ -1,0 +1,73 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 8h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 549ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-znOKE9/candidate/foundation/tests
+
+ ✓ bench-command/the-upgrade.test.ts (34 tests) 3303ms
+ ✓ bench-command/the-whole.test.ts (9 tests) 1196ms
+ ✓ bench-command/the-removal.test.ts (59 tests) 7056ms
+ ✓ bench-command/the-starter.test.ts (15 tests) 4131ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > a program over its bound (1.5 s) — run in a process group of its own — is stopped with the child it started, and the call throws did-not-end  1554ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > §9.1 item 3: a group that still stands 10 s after SIGKILL — the kernel's answer planted (process.kill spied: asked a signal of 0 for a group, it says the group stands), the clock run fast (fake timers): the starter rejects with did-not-die > a program that ends by itself at once: its group asked, standing; SIGTERM, the 200 s grace, SIGKILL, 10 s more — did-not-die  1152ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > §9.1 item 3: a group that still stands 10 s after SIGKILL — the kernel's answer planted (process.kill spied: asked a signal of 0 for a group, it says the group stands), the clock run fast (fake timers): the starter rejects with did-not-die > a program stopped at its bound (5 s on the clock) whose group never ends: did-not-die, not did-not-end  1164ms
+ ✓ bench-command/the-witness.test.ts (8 tests) 6162ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a server that answers: ANSWERED lines in probe.mjs's form, and the summary counts them — answered, the slowest first byte, no timeout, the largest lag; each try a startup message of protocol 3.0 for a login that is none of the bench's or the chain's  906ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a server that accepts and says nothing: a timeout at the bound the case gives (300 ms) — TIMEOUT_FIRST_BYTE, tcp= a time, first= the bound — and the summary counts the timeouts, none answered  1001ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a closed port: ERROR_ lines (ECONNREFUSED), tcp=-, and no throw; nothing answered, no timeout  601ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > §9.1 item 14: a log that cannot be written (its directory does not stand) loses its lines, never the run: no throw, the tries still counted, and notKept says how many lines were lost — every one  701ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > stopped, it tries no more: the log does not grow after stop  902ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > every 500 ms unless told otherwise: over 1.25 s, two to four tries  1251ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > stop ends it and nothing of it holds the process open: in a process of its own, started, stopped, its summary said — the process then ends by itself  797ms
+ ✓ auditor/without-the-bench.test.ts (26 tests) 17ms
+ ✓ bench-command/the-stop-between.test.ts (11 tests) 5810ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §8.9 item 7: told to stop during the removal of a run whose steps were all ok — the removal finishes, BENCH_STOPPED … step=removal: a run told to stop is never green > the whole: SIGTERM 300 ms into the removal's down  1705ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §8.9 item 7: told to stop during the removal of a run whose steps were all ok — the removal finishes, BENCH_STOPPED … step=removal: a run told to stop is never green > --only proof: SIGTERM 300 ms into the removal's down  1708ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §9.1 item 5: a run already red stays red when told to stop afterwards — red at 05, told during the removal → BENCH_RED step=clean-snapshot, exit 1; the removal whole  1594ms
+ ✓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (3 tests) 3070ms
+   ✓ piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > B.3 told to stop while the instance is being made (SIGTERM once a container of the project shows) → exit 143, last line BENCH_STOPPED signal=SIGTERM step=clean-up, the removal proved; status INSTANCE_ABSENT, no container carrying the project's label  2013ms
+   ✓ piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > §9.1 items 7, 15: the real cli.ts --only proof — a load hook imported before it giving its real world a throwaway repository with history to judge and a temporary runs, programs the candidate — told SIGHUP once BENCH_RUN is said, clean-up's up started in the same turn → exit 129; its lines exactly BENCH_ON, BENCH_REV rev=<the throwaway's HEAD> tree=clean, BENCH_RUN dir=<the one run's directory under runs>, no step line, BENCH_WITNESS, BENCH_INSTANCE removed=INSTANCE_DOWN|INSTANCE_ABSENT status=INSTANCE_ABSENT, last BENCH_STOPPED signal=SIGHUP step=clean-up, lines.txt the same; up stopped before it said INSTANCE_UP; status INSTANCE_ABSENT, no container carrying the project's label  868ms
+ ✓ bench-command/the-inventories.test.ts (52 tests) 3324ms
+ ✓ bench-command/the-records.test.ts (10 tests) 1271ms
+ ✓ bench-command/the-refusals.test.ts (27 tests) 1398ms
+ ✓ bench-command/the-revision.test.ts (12 tests) 1750ms
+ ✓ bench-command/the-words.test.ts (19 tests) 390ms
+ ✓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests) 79044ms
+   ✓ piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; the three looks stand in the run's directory and theLook explains them against the live committed texts; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT  78852ms
+ ✓ auditor/on-a-fresh-instance.test.ts (311 tests) 43607ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed; the installer is who the bench's address logs in as  31706ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > the chain: foundation:chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; its command made no auditor; logins → LOGINS_SET logins=4  424ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > seen first (§7.4 item 4): CREATE DATABASE, said by the installer on its own, is allowed — the database dropped again by its name  503ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again  841ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §7.4 item 6 a chain that grew, and §7.2 item 3 every row whatever a policy says: the owner makes a table in os whose one row a forced policy hides — a plain login holding USAGE and SELECT reads 0 rows of it, a superuser session 1 — the installer a table in os_chain, the owner a sequence in os_clock; the auditor is refused each (42501); auditor again → AUDITOR_SET; then it reads the hidden row (1, as the superuser) and the other table, reads the sequence and is refused nextval and setval (42501), each new object granted SELECT alone by its owner; what grew taken back, the grants with it  408ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a relation of os owned by the platform's superuser, the owner of os given SELECT on it without the grant option — the server grants the auditor nothing there and only warns (01007): auditor → AUDITOR_REFUSED not-granted, exit 6, nothing secret said, its log naming the relation and its line not; the file, the role's row and every ACL entry naming it as they stood; the relation dropped, auditor → AUDITOR_SET  514ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a relation of os owned by the platform's superuser, the owner of os given nothing on it — the server refuses the grant (42501): auditor → AUDITOR_REFUSED not-granted, exit 6, nothing secret said, its log naming the relation; as it stood; the relation dropped, auditor → AUDITOR_SET  519ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 the real cannot-log-in: a login event trigger of the platform's superuser turns the auditor alone away (P0001) — nothing the call puts back: auditor → AUDITOR_REFUSED cannot-log-in, exit 6, nothing secret said, its log naming P0001; the trigger dropped, auditor → AUDITOR_SET and it comes in  494ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > down → INSTANCE_DOWN  1477ms
+ ✓ bench-command/the-look.test.ts (49 tests) 54ms
+ ✓ bench-command/the-stop.test.ts (7 tests) 2792ms
+   ✓ piece 13d — told to stop while a program runs (SPEC §8.4, §8.7 A.9, §9.1 item 7) > a second signal while the removal runs cuts nothing: the removal's down — a real one, ending by itself after 1.5 s — finishes, its status is asked; removed=INSTANCE_DOWN; BENCH_STOPPED signal=SIGTERM step=clean-snapshot, exit 143  1678ms
+   ✓ piece 13d — told to stop while a program runs (SPEC §8.4, §8.7 A.9, §9.1 item 7) > a stop told to one run is that run's: a run started after a stopped one is not stopped — green  309ms
+ ✓ bench-command/the-last-resort.test.ts (6 tests) 375ms
+ ✓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests) 69121ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.4 an instance standing before the call → BENCH_REFUSED instance-stands, exit 2, and the same instance still stands; then it is removed and proved gone  34052ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.2 a failed run leaves no instance: one line of the repository's committed snapshot changed → BENCH_RED step=clean-snapshot said=SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the instance removed, proved; status INSTANCE_ABSENT  34876ms
+ ✓ bench-command/every-step-red.test.ts (115 tests) 10936ms
+ ✓ bench-command/only-proof.test.ts (103 tests) 9507ms
+
+ Test Files  21 passed (21)
+      Tests  881 passed (881)
+   Start at  07:50:32
+   Duration  258.06s (transform 431ms, setup 0ms, collect 1.57s, tests 254.31s, environment 2ms, prepare 649ms)
+
