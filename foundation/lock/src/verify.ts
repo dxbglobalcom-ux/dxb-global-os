@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { idsByPath, listTree, newestCommitChanging, textAt, type Candidate } from "./git.ts";
 import type { Offence } from "./index.ts";
 import { TOOL_DIRECTORY, judgeRun } from "./judge.ts";
-import { INVENTORY_PATH, LOCKS_DIRECTORY, caseCount, lockPathOf, lockedTestsOf, parseInventory, parseLock, pieceOfLockPath } from "./lockfile.ts";
+import { INVENTORY_PATH, LOCKS_DIRECTORY, caseCount, lockPathOf, lockedTestsOf, parseInventory, parseLockOf, pieceOfLockPath } from "./lockfile.ts";
 import { Refused, assertNotToldToStop, oneLine, refusalOf, start } from "./run.ts";
 import { copyAndInstall, copyOffences, runTheTests } from "./runner.ts";
 import { runnerNameNotes, structuralOffences, type Judged } from "./structure.ts";
@@ -87,8 +87,8 @@ async function handOverToTheLockCommitsTool(judged: Judged, options: VerifyOptio
 function lockAtTheBase(root: string, piece: string, candidate: Candidate): Judged {
   const text = textAt(root, candidate.base, lockPathOf(piece));
   if (text === undefined) throw new Refused(`${piece} has no lock: ${candidate.base} holds no ${lockPathOf(piece)}`);
-  const lock = parseLock(text);
-  if (lock === undefined || lock.piece !== piece) throw new Refused(`${lockPathOf(piece)} at ${candidate.base} is not the lock of ${piece}`);
+  const lock = parseLockOf(piece, text);
+  if (lock === undefined) throw new Refused(`${lockPathOf(piece)} at ${candidate.base} is not the lock of ${piece}`);
   const lockCommit = newestCommitChanging(root, candidate.base, lockPathOf(piece));
   if (lockCommit === undefined) throw new Refused(`${piece} has no lock commit: no commit of ${candidate.base} changed ${lockPathOf(piece)}`);
   return { root, lock, lockCommit, candidate };

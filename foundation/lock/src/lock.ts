@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { candidateOf, idsByPath, isRegularFile, listTree, textAt, textOf } from "./git.ts";
 import { TOOL_DIRECTORY } from "./judge.ts";
-import { caseCount, foundationScriptsOf, isReason, lockDifference, lockPathOf, lockedTestsOf, parseLock, serializeLock } from "./lockfile.ts";
+import { caseCount, foundationScriptsOf, isReason, lockDifference, lockPathOf, lockedTestsOf, parseLockOf, serializeLock } from "./lockfile.ts";
 import { CONFIG, lockOf, subjectDirectory } from "./making.ts";
 import { Refused, oneLine } from "./run.ts";
 import { copyAndInstall, runTheTests } from "./runner.ts";
@@ -23,7 +23,7 @@ export async function lockPiece(root: string, piece: string, givenDirs: readonly
   if (!isPieceName(piece)) throw new Refused(`"${piece}" cannot name a piece`);
   // Refused where it is given: a lock that recorded it would be no lock file (piece 13 SPEC §5.2).
   if (anew !== undefined && !isReason(anew)) {
-    throw new Refused("the text given with --anew is not a reason: 1 to 200 characters, no control character, no line break, no white space at either end");
+    throw new Refused("the text given with --anew is not a reason: 1 to 200 characters, no control or format character, no line break, no white space at either end");
   }
   const candidate = candidateOf(root);
   const entries = listTree(root, candidate.tree);
@@ -38,8 +38,9 @@ export async function lockPiece(root: string, piece: string, givenDirs: readonly
   // The lock before this one is HEAD's (SPEC §10 item 7): a staged one could narrow the directories and hide what it dropped.
   const atHead = textAt(root, candidate.base, lockPathOf(piece));
   if (textOfFile(lockPathOf(piece)) !== atHead) throw new Refused(`the index holds a ${lockPathOf(piece)} that is not HEAD's: unstage it, the lock is made against HEAD's`);
-  const previous = parseLock(atHead ?? "");
-  // A HEAD that holds no lock of the piece — no file, or a text that is no lock file — holds nothing to make anew (piece 13 SPEC §5.3 item 5).
+  // Read as `verify` reads it (piece 13 SPEC §9.4 item 1): a file that is the lock of another piece is no lock of this one.
+  const previous = parseLockOf(piece, atHead ?? "");
+  // A HEAD that holds no lock of the piece — no file, a text that is no lock file, another piece's — holds nothing to make anew (piece 13 SPEC §5.3 item 5).
   if (anew !== undefined && previous === undefined) throw new Refused(`${piece} has no lock at HEAD to make anew: a first lock is lock ${piece} <dir>…`);
   const named = givenDirs.length > 0 ? givenDirs : previous?.dirs;
   if (named === undefined) throw new Refused(`the first lock of ${piece} names its directories: lock ${piece} <dir>…`);

@@ -25,7 +25,7 @@ export { differenceOf } from "./snapshot/text.ts";
 
 export { rowsOf } from "./rows/read.ts";
 export type { Kept } from "./rows/text.ts";
-export { keptOf } from "./rows/text.ts";
+export { isARowsText, keptOf } from "./rows/text.ts";
 
 export { RevisionRefused, chainAt } from "./revision.ts";
 

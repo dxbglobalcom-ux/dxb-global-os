@@ -1,11 +1,13 @@
 // Step 19, the rows given (piece 13's SPEC §8.4): when the judged repository holds rows.sql, its bytes fed to psql in
 // the bench's database container as the platform's superuser, ON_ERROR_STOP on — the container found by the project's
-// label and the bench's own names, and seen to be the bench's before anything is started in it, so that nothing is ever
-// started in another stack's. The rows are seen given by their effect, never by their words: the rows text after the
-// giving differs from the one before it. A later piece replaces the file, and the command must not know its content.
+// label and the bench's own names, and inspected by its own id to be the bench's before anything is started in it, so
+// that nothing is ever started in another stack's. The rows are seen given by their effect, never by their words: what
+// the rows text after the giving holds is not what the one before it held — as the chain reads two rows' texts, not as
+// their bytes differ (§9.1 item 13). A later piece replaces the file, and the command must not know its content.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BENCH, PROJECT_LABEL_KEY } from "@dxb-foundation/bench";
+import { keptOf } from "@dxb-foundation/chain";
 import { ranToZero, whatItSaid, type Judged } from "./judged.ts";
 import type { Start } from "./run-directory.ts";
 import type { Called } from "./starter.ts";
@@ -61,8 +63,17 @@ export async function theRowsGiven(repository: string, start: Start): Promise<Ju
   return { ok: given, given, said: whatItSaid(fed) };
 }
 
-/** The rows seen given (§8.4): the text after the giving is not the one before it; `rows=none` when nothing was to be given. */
+/** Whether every row and every sequence's place `before` holds, `after` still holds — the chain's own "kept" (piece 6b §5). */
+function keeps(before: string, after: string): boolean {
+  const { lost, back } = keptOf(before, after);
+  return lost.length === 0 && back.length === 0;
+}
+
+/**
+ * The rows seen given (§8.4, §9.1 item 13): the two texts — each read by the chain's strict reader at its own act — do
+ * not hold the same: one of them does not keep the other. `rows=none` when nothing was to be given.
+ */
 export function seenGiven(given: boolean, before: string, after: string): Judged {
   if (!given) return { ok: true, said: "rows=none" };
-  return before === after ? { ok: false, said: "rows-not-seen-given" } : { ok: true, said: "rows=given" };
+  return keeps(before, after) && keeps(after, before) ? { ok: false, said: "rows-not-seen-given" } : { ok: true, said: "rows=given" };
 }

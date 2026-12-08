@@ -6,7 +6,7 @@ export { startClosed } from "./starter.ts";
 export type { Witness, WitnessSummary } from "./witness.ts";
 export { theWitness } from "./witness.ts";
 
-export type { Texts } from "./look.ts";
+export type { Looks, Texts } from "./look.ts";
 export { theLook } from "./look.ts";
 
 export type { World } from "./world.ts";

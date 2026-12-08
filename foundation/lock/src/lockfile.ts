@@ -64,16 +64,21 @@ const isLockedCase = (value: Record<string, unknown>): boolean =>
 
 /**
  * Pure. True when `value` is a reason a lock made anew may record (piece 13
- * SPEC §5.2): a text of 1 to 200 characters, counted as code points, that holds
- * no control character — Unicode's: C0, DEL and C1 — and no line or paragraph
- * separator, so no line break of any kind, and neither begins nor ends with
- * white space. The one rule: where a reason is given, and where a lock file is read.
+ * SPEC §5.2, §9.4 item 2): a well-formed text of 1 to 200 characters, counted
+ * as code points, that holds no control character — Unicode's: C0, DEL and C1 —
+ * no format character (Cf: a direction override, a zero-width space…) and no
+ * line or paragraph separator, so no line break of any kind, and neither begins
+ * nor ends with white space. Said as it stands, such a text reads on a terminal
+ * as it is recorded. The one rule: where a reason is given, and where a lock
+ * file is read.
  */
 export function isReason(value: unknown): value is string {
   if (!isText(value)) return false;
   const characters = [...value].length;
+  // Read by code points (`u`): a surrogate standing alone is one of category Cs, a pair is the one character it spells.
+  const unseenOrBreaking = /[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u;
   // `\s` is white space as the language trims it: the no-break space is among it.
-  return characters >= 1 && characters <= 200 && !/[\p{Cc}\p{Zl}\p{Zp}]/u.test(value) && !/^\s|\s$/u.test(value);
+  return characters >= 1 && characters <= 200 && !unseenOrBreaking.test(value) && !/^\s|\s$/u.test(value);
 }
 
 /** What a lock made anew records: reasons, one at least. A lock never made anew has no record, never an empty one. */
@@ -91,6 +96,16 @@ export function parseLock(text: string): LockFile | undefined {
   if (remade !== undefined && !isListOfReasons(remade)) return undefined;
   const record = remade === undefined ? {} : { remade };
   return { format: 1, piece: read["piece"], dirs: read["dirs"], config: read["config"], protected: protectedPaths, scripts, cases: cases as LockedCase[], ...record };
+}
+
+/**
+ * The lock of `piece` a text spells — undefined when the text is no lock file
+ * whole, or is the lock of another piece. The one reading of a piece's lock:
+ * `verify` reads the base's so, and `lock` HEAD's (piece 13 SPEC §9.4 item 1).
+ */
+export function parseLockOf(piece: string, text: string): LockFile | undefined {
+  const lock = parseLock(text);
+  return lock?.piece === piece ? lock : undefined;
 }
 
 /** One row of the inventory (SPEC §4): a piece, and whether it must have a lock. */

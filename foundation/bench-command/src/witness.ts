@@ -3,15 +3,16 @@
 // startup message for a login that does not exist, and the time to the server's first byte, bounded at 10 s; one line
 // per try in the probe's form. The next connect that stalls is then a measurement at the second it happens. It reads no
 // secret, logs in to nothing and judges nothing: its summary is a line of the run, never a verdict. A try that fails
-// is a line, never a throw; once stopped it tries no more and holds nothing of the process open.
+// is a line, never a throw; a line its log cannot take is counted, never thrown (§9.1 item 14); once stopped it tries no
+// more and holds nothing of the process open.
 import { appendFileSync } from "node:fs";
 import { connect, type Socket } from "node:net";
 import { loadavg } from "node:os";
 import { performance } from "node:perf_hooks";
 import { BENCH } from "@dxb-foundation/bench";
 
-/** What a witness saw (§8.9 item 5): the ANSWERED tries, the largest first byte among them, the TIMEOUT_ tries, the largest lag. */
-export type WitnessSummary = { answered: number; slowestMs: number; timeouts: number; lagMaxMs: number };
+/** What a witness saw (§8.9 item 5): the ANSWERED tries, the largest first byte among them, the TIMEOUT_ tries, the largest lag; and the lines of its log it could not write (§9.1 item 14). */
+export type WitnessSummary = { answered: number; slowestMs: number; timeouts: number; lagMaxMs: number; notKept: number };
 export type Witness = { stop(): Promise<WitnessSummary> };
 
 /** Where and how often it tries: the bench's own address unless told otherwise. */
@@ -70,7 +71,7 @@ function once(at: WitnessAt, boundMs: number, cancelled: (cancel: () => void) =>
 export function theWitness(logFile: string, at: WitnessAt = { host: BENCH.bind, port: BENCH.dbPort }): Witness {
   const everyMs = at.everyMs ?? 500;
   const boundMs = at.boundMs ?? 10_000;
-  const summary: WitnessSummary = { answered: 0, slowestMs: 0, timeouts: 0, lagMaxMs: 0 };
+  const summary: WitnessSummary = { answered: 0, slowestMs: 0, timeouts: 0, lagMaxMs: 0, notKept: 0 };
   let tries = 0;
   let stopped = false;
   let cancel: (() => void) | undefined;
@@ -89,7 +90,8 @@ export function theWitness(logFile: string, at: WitnessAt = { host: BENCH.bind, 
     try {
       appendFileSync(logFile, `${line}\n`);
     } catch {
-      // A log that cannot be written loses its line, never the run: the witness judges nothing.
+      // A log that cannot be written loses its line, never the run: the witness judges nothing. The line lost is counted.
+      summary.notKept += 1;
     }
   };
 
