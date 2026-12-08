@@ -1,7 +1,9 @@
 // Piece 15's SPEC §5 T1.9 (ASTRA A2): the test's own comparison of an expected rows' text with a database's — the
-// lines only expected and the lines only in the database. It is written here and takes nothing of the chain's code, so
-// a defect of the chain's own reader cannot hide in it; it rests on no record the bench command keeps of its runs.
-// The committed texts it is given are written by hand from SPEC §4 and the rows' form (piece 6b's SPEC §4).
+// lines only expected and the lines only in the database. The expected side is a committed text, written by hand from
+// SPEC §4 and the rows' form (piece 6b's SPEC §4); the database's side is what the chain's `rows` prints of the
+// instance (upgrade/fixtures/the-rows.ts). The comparison itself — which lines are only expected, which only in the
+// database — is this file's own: no code of the chain's decides it, and it uses no record the bench command keeps of
+// its runs.
 import { fileURLToPath } from "node:url";
 import { expect } from "vitest";
 import { rowsPrinted, textOf } from "../../upgrade/fixtures/the-rows.ts";

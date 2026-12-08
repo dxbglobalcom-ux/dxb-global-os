@@ -52,7 +52,7 @@
     "foundation/tests/principals/cases/at-first.ts": "89c0b46cfcf80034a1ac185c25811d8a9e5852ee",
     "foundation/tests/principals/cases/no-login-holds-a-table-of-os.ts": "fc03b5df4ba9c32dc3d723c185417520de020a63",
     "foundation/tests/principals/cases/no-login-reaches-the-table.ts": "213ba06049b9bec44e4ccfdcdf821182c9ae129f",
-    "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "e6e32c292a0d260f2e5c198448d75baa66fca8b1",
+    "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "50b313096c9be8cff29558a6764aa9afd73d6817",
     "foundation/tests/principals/cases/the-chain-again.ts": "b04cc9b7aae5a0cbf5b30adb803d58078db40860",
     "foundation/tests/principals/cases/the-comparison-goes-red.ts": "26229597d1dca9ef3741a89450042bce2910db77",
     "foundation/tests/principals/cases/the-door-answers-the-caller.ts": "0366c86384c96e170982329b7b2cf41a8fe60420",
@@ -61,7 +61,7 @@
     "foundation/tests/principals/expected/real.clean.rows.txt": "5b53a17dfa2f7c3503ff4ba87e528e9dfcb2ca9e",
     "foundation/tests/principals/expected/real.upgrade.difference.txt": "64b57a027f4e54df64b857cd4411f3198a2bf515",
     "foundation/tests/principals/expected/real.upgraded.rows.txt": "e96f4ea58000c43b0ae0506581ad3d7fca2b65a9",
-    "foundation/tests/principals/fixtures/the-comparison.ts": "93d9bee9d11a254c9ae072252c17e650cb5f22e8",
+    "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
     "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
     "foundation/tests/principals/fixtures/the-runs.ts": "fb99e494084e4d086708b50570040084ed5be50c",
     "foundation/tests/principals/on-a-fresh-instance.test.ts": "09fabef2039eec88e49eb1cede0591b1f0f480cb",
@@ -160,7 +160,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; then as each of os_engine, os_executor and os_intake — request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, each for the session and for a transaction; set role to every other login and to os_owner, and set session authorization, each 42501; a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, saying the same, the answer is NULL; as the platform's API login become authenticated, saying the same, the call is refused at the schema (42501). The sign-in is taken off again",
+      "name": "T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, are said five ways — each alone for the session and each alone for a transaction, every one of the four on a session opened for it alone, then both together for the session — the setting said read back as said and the other read unset before the door is asked, and once a transaction is rolled back the setting read empty and the door asked again. As each of os_engine, os_executor and os_intake the door answers the login's own key every time; on its session that said both, set role to every other login and to os_owner, and set session authorization, each 42501, and a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, the same five ways, the answer is NULL; as the platform's API login become authenticated, the same five ways, the call is refused at the schema (42501). The sign-in is taken off again",
       "count": 1
     },
     {
