@@ -12,11 +12,20 @@ export { defaultStatePath, readInstances } from "./instances.ts";
 export type { HostLock } from "./lock.ts";
 export { LockRefused, defaultLockPath, acquireHostLock, assertHeld } from "./lock.ts";
 
-export type { ContainerFacts, PendingRecord, VolumeFacts } from "./removal.ts";
+export type { ContainerFacts, NetworkFacts, PendingRecord, VolumeFacts } from "./removal.ts";
 export { RemovalRefused, selectRemovalTargets } from "./removal.ts";
 
-export type { BenchContainer } from "./docker.ts";
-export { statusOf, exposedBeyondLoopback, configMismatch, answerOf } from "./decisions.ts";
+export type { BenchContainer, BenchNetwork } from "./docker.ts";
+export {
+  statusOf,
+  exposedBeyondLoopback,
+  configMismatch,
+  answerOf,
+  adoptedVolumes,
+  networkMismatch,
+  twoServersAnswer,
+  recordedDatabaseMismatch,
+} from "./decisions.ts";
 
 export { BENCH, PROJECT_LABEL_KEY, connectionString, stateDirectory } from "./bench.ts";
 
@@ -25,7 +34,7 @@ export { closedToTheEnvironment } from "./closed-to-the-environment.ts";
 export type { Status } from "./instance.ts";
 export { instanceStatus, destroyInstance } from "./instance.ts";
 
-export { InstanceStands, ExposureRefused, makeInstance } from "./make.ts";
+export { InstanceStands, ExposureRefused, AdoptionRefused, makeInstance } from "./make.ts";
 
 export type { FoundationLogin } from "./logins.ts";
 export { FOUNDATION_LOGINS, LoginsRefused, defaultLoginsPath, scramVerifier, setLogins, loginConnectionString } from "./logins.ts";

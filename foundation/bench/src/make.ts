@@ -1,19 +1,20 @@
-// Making the instance: SPEC §4 "makeInstance", its steps in their order.
+// Making the instance: SPEC §4 "makeInstance", its steps in their order — the pending record before the network since
+// piece 14 (its SPEC §6.2 item 3), so that a record explains everything a make leaves.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "pg";
-import { BENCH, SESSION_NAME, benchDirectory, connectionString } from "./bench.ts";
+import { BENCH, PROJECT_LABEL_KEY, SESSION_NAME, benchDirectory, connectionString } from "./bench.ts";
 import { closedToTheEnvironment } from "./closed-to-the-environment.ts";
-import { benchNetwork, createBenchNetwork, labelledContainers, labelledVolumes, serverInside } from "./docker.ts";
-import type { BenchContainer } from "./docker.ts";
-import { readIdentity, sameIdentity } from "./identity.ts";
+import { benchNetworks, createBenchNetwork, labelledContainers, labelledVolumes, serverInside } from "./docker.ts";
+import type { BenchContainer, BenchNetwork } from "./docker.ts";
+import { readIdentity, sameIdentity, spelledOut } from "./identity.ts";
 import type { Identity, Queryable } from "./identity.ts";
 import { destroyInstance, statusOf } from "./instance.ts";
 import { readListFile, writeListFile } from "./instances.ts";
 import type { InstanceRecord } from "./instances.ts";
 import { assertTheHostLock, theHostLockDescriptor } from "./lock.ts";
 import type { HostLock } from "./lock.ts";
-import { selectRemovalTargets } from "./removal.ts";
+import { adoptedVolumes, selectRemovalTargets } from "./removal.ts";
 import type { PendingRecord } from "./removal.ts";
 import { assertNotToldToStop, oneLine, run, step } from "./run.ts";
 
@@ -23,6 +24,11 @@ export class InstanceStands extends Error {
 
 export class ExposureRefused extends Error {
   name = "ExposureRefused";
+}
+
+/** A make that would stand on a volume it did not make (piece 14's SPEC §6.2 item 1): refused, what it made removed, that volume left. */
+export class AdoptionRefused extends Error {
+  name = "AdoptionRefused";
 }
 
 // Measured by the lead (SPEC §2): the start about 32 s.
@@ -66,18 +72,25 @@ function assertTheConfigIsTheBench(): void {
   if (mismatch !== undefined) throw new Error(`${CONFIG} says ${mismatch}`);
 }
 
-/** Step 3. The bench's network, binding published ports to the loopback address: made when absent, refused when it binds otherwise. */
-async function standOnTheLoopbackNetwork(lock: HostLock): Promise<void> {
-  let network = await benchNetwork();
-  if (network === undefined) {
-    assertTheHostLock(lock);
-    await createBenchNetwork();
-    network = await benchNetwork();
+/**
+ * Pure (Fable B5's first refusal; piece 14's SPEC §6.2 item 5). What the bench's network, as it stands once the make
+ * made it, says that is not the bench's — absent, binding published ports anywhere but the loopback address, or
+ * carrying no label — or undefined when it is the bench's.
+ */
+export function networkMismatch(network: BenchNetwork | undefined): string | undefined {
+  if (network === undefined) return `the network ${BENCH.network} is absent after it was made; it must bind ${BENCH.bind}`;
+  if (network.hostBinding !== BENCH.bind) {
+    return `the network ${BENCH.network} binds ${network.hostBinding ?? "every address"}; it must bind ${BENCH.bind}`;
   }
-  if (network?.hostBinding !== BENCH.bind) {
-    const binds = network === undefined ? "is absent after it was made" : `binds ${network.hostBinding ?? "every address"}`;
-    throw new ExposureRefused(`the network ${BENCH.network} ${binds}; it must bind ${BENCH.bind}`);
-  }
+  if (!network.labelled) return `the network ${BENCH.network} carries no label ${PROJECT_LABEL_KEY}=${BENCH.project}; it must carry it`;
+  return undefined;
+}
+
+/** Step 3. The bench's network, made by this make — carrying the label, binding published ports to the loopback address — and looked at again once made. */
+async function makeTheLoopbackNetwork(lock: HostLock): Promise<void> {
+  const id = await createBenchNetwork(lock);
+  const mismatch = networkMismatch((await benchNetworks()).find((network) => network.id === id));
+  if (mismatch !== undefined) throw new ExposureRefused(mismatch);
 }
 
 /** Pure. Every published port that is bound anywhere but the loopback address, each named; empty when none is. */
@@ -119,35 +132,45 @@ export async function overTcp<T>(work: (client: Client) => Promise<T>): Promise<
 }
 
 /**
+ * Pure (Fable B5's second refusal; piece 14's SPEC §6.2 item 5). The database read inside its container and the one
+ * read over TCP must be one database of one cluster; otherwise two servers answer, each said whole.
+ */
+export function twoServersAnswer(inside: Identity, overTcp: Identity, database: BenchContainer): string | undefined {
+  if (sameIdentity(inside, overTcp)) return undefined;
+  return `two servers answer: ${spelledOut(inside)} inside ${database.name}; ${spelledOut(overTcp)} at ${BENCH.bind}:${BENCH.dbPort}`;
+}
+
+/**
  * Step 6. The server says who it is on both paths the bench reaches it by —
  * inside the database container, and over TCP. The two must be one database.
  */
 async function identityOnBothPaths(database: BenchContainer, client: Queryable): Promise<Identity> {
   const inside = await readIdentity(serverInside(database.id));
   const identity = await readIdentity(client);
-  if (!sameIdentity(inside, identity)) {
-    throw new Error(
-      `two servers answer: cluster ${inside.sysid} inside ${database.name}, cluster ${identity.sysid} at ${BENCH.bind}:${BENCH.dbPort}`,
-    );
-  }
+  const two = twoServersAnswer(inside, identity, database);
+  if (two !== undefined) throw new Error(two);
   return identity;
 }
 
-/** Steps 4 to 7: from the pending record to the record of the made instance. */
-async function startAndRecord(lock: HostLock): Promise<InstanceRecord> {
-  const pending: PendingRecord = { project: BENCH.project, pending: true, startedAt: new Date().toISOString() };
-  assertTheHostLock(lock);
-  writeListFile({ instances: [], pending });
+/** Steps 4 to 7: from the start to the record of the made instance. */
+async function startAndRecord(lock: HostLock, pending: PendingRecord): Promise<InstanceRecord> {
   const start = ["start", "--workdir", benchDirectory, "--network-id", BENCH.network];
-  // The start makes the stack, so it is handed the host lock: killed, this process leaves the lock with it.
-  await step("supabase start", () => run(SUPABASE, start, { timeoutMs: START_MS, holdingTheLock: theHostLockDescriptor(lock) }));
+  // The start makes the stack, so it is handed the host lock — killed, this process leaves the lock with it — and it is stopped with the command.
+  await step("supabase start", () =>
+    run(SUPABASE, start, { timeoutMs: START_MS, holdingTheLock: theHostLockDescriptor(lock), stoppedWithTheCommand: true }),
+  );
 
   const containers = await labelledContainers();
   assertNothingIsExposed(containers);
   const database = theDatabaseContainer(containers);
+  const labelled = await labelledVolumes();
+  // A make adopts no volume (piece 14's SPEC §6.2 item 1): each volume a container it made mounts carries the label
+  // and was made in or after the second it started — a "new" instance on an old volume stands on an old database.
+  const adopted = adoptedVolumes(containers, labelled, pending);
+  if (adopted.length > 0) throw new AdoptionRefused(`a make adopts no volume: ${adopted.join("; ")}`);
   // The record names what a removal by the pending record would take, and no more: what was created since
   // this make started. Anything older that carries the label is refused here — a make adopts nothing.
-  const made = selectRemovalTargets(containers, pending, await labelledVolumes());
+  const made = selectRemovalTargets(containers, pending, labelled, await benchNetworks());
 
   const identity = await overTcp((client) =>
     step("the identity, inside the container and over TCP", () => identityOnBothPaths(database, client)),
@@ -182,14 +205,21 @@ export async function makeInstance(lock: HostLock): Promise<InstanceRecord> {
   assertTheHostLock(lock);
   assertTheConfigIsTheBench();
 
-  // Step 2. A labelled volume stands like a container does: with no record it is foreign, and the make stops here.
-  const before = statusOf(await labelledContainers(), await labelledVolumes(), readListFile());
+  // Step 2. Whatever carries the label — a container, a volume, a network — and a network of the bench's name that
+  // does not carry it stand as an instance does: with no record they are foreign, and the make stops here, having
+  // changed nothing. A make adopts nothing.
+  const before = statusOf(await labelledContainers(), await labelledVolumes(), readListFile(), await benchNetworks());
   if (before.state === "standing") throw new InstanceStands(`the instance of cluster ${before.record.sysid} stands`);
   if (before.state === "foreign") throw new InstanceStands(before.detail);
 
-  await step(`the network ${BENCH.network}`, () => standOnTheLoopbackNetwork(lock));
+  // Step 4 before step 3 (piece 14's SPEC §6.2 item 3): the pending record is written before anything is made — the
+  // network among it — so that whatever this make leaves, a record explains and a removal may take.
+  const pending: PendingRecord = { project: BENCH.project, pending: true, startedAt: new Date().toISOString() };
+  assertTheHostLock(lock);
+  writeListFile({ instances: [], pending });
   try {
-    return await startAndRecord(lock);
+    await step(`the network ${BENCH.network}`, () => makeTheLoopbackNetwork(lock));
+    return await startAndRecord(lock, pending);
   } catch (firstFailure) {
     await removeWhatThisRunMade(lock);
     throw firstFailure;

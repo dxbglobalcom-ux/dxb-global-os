@@ -37,3 +37,6 @@ export async function readIdentity(conn: Queryable): Promise<Identity> {
 export function sameIdentity(one: Identity, other: Identity): boolean {
   return one.sysid === other.sysid && one.dboid === other.dboid && one.dbname === other.dbname;
 }
+
+/** An identity in words, whole, for a refusal: `cluster <sysid>, database <oid> <name>`. */
+export const spelledOut = (identity: Identity): string => `cluster ${identity.sysid}, database ${identity.dboid} ${identity.dbname}`;

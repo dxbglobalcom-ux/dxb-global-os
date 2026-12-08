@@ -7,12 +7,18 @@ export type RunOptions = {
   /** Every run is bounded: a program still running after this is stopped and the run is an error. */
   timeoutMs: number;
   /**
-   * For a child that makes or changes the stack (SPEC §5b.2): the descriptor of
-   * the host lock's open file. The child keeps the kernel's lock until it ends —
-   * also when this process is killed first — and it is what the command stops
-   * when it is told to stop.
+   * For a child that makes, changes or removes the stack (SPEC §5b.2; piece 14's
+   * SPEC §6.2 item 4): the descriptor of the host lock's open file. The child
+   * keeps the kernel's lock until it ends — also when this process is killed
+   * first — so no make and no removal is left in flight without it.
    */
   holdingTheLock?: number;
+  /**
+   * For a child that makes or changes the stack — the start, the network's
+   * making: it is not started once the command was told to stop, and it is what
+   * the command stops when it is told. A removal is neither: it is never cut short.
+   */
+  stoppedWithTheCommand?: boolean;
 };
 
 type StopSignal = "SIGINT" | "SIGTERM";
@@ -60,8 +66,9 @@ export function run(file: string, args: readonly string[], options: RunOptions):
   const env = { PATH: process.env.PATH ?? "", HOME: home };
   const called = `${file} ${args.join(" ")}`;
   const lockDescriptor = options.holdingTheLock;
+  const stoppedWithTheCommand = options.stoppedWithTheCommand === true;
   return new Promise((resolve, reject) => {
-    if (lockDescriptor !== undefined) assertNotToldToStop();
+    if (stoppedWithTheCommand) assertNotToldToStop();
     const lockSlot = lockDescriptor === undefined ? [] : [lockDescriptor];
     const child = spawn(file, [...args], { cwd: repositoryRoot, env, detached: true, stdio: ["ignore", "pipe", "pipe", ...lockSlot] });
 
@@ -83,7 +90,7 @@ export function run(file: string, args: readonly string[], options: RunOptions):
       });
     }
     const bound = setTimeout(() => stop(`was stopped after ${options.timeoutMs} ms`), options.timeoutMs);
-    if (lockDescriptor !== undefined) stopOfEachWorkingChild.add(stop);
+    if (stoppedWithTheCommand) stopOfEachWorkingChild.add(stop);
 
     const ended = (ending: string | undefined): void => {
       clearTimeout(bound);

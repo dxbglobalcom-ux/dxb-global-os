@@ -1,7 +1,7 @@
-// The pure decisions of SPEC §5b.8, exported so that tests pin them. Three live
-// beside what they decide for and are named here for the contract: statusOf in
-// instance.ts, the exposure and config checks in make.ts. answerOf lives here —
-// it stands above them all, and the command's file runs the command when loaded.
+// The pure decisions of SPEC §5b.8 and of piece 14's SPEC §6.2 (items 1 and 5), exported so that tests pin them. They
+// live beside what they decide for and are named here for the contract: statusOf and the recorded database's mismatch
+// in instance.ts; the exposure, config, network and two-servers checks in make.ts; the volumes a make would adopt in
+// removal.ts. answerOf lives here — it stands above them all, and the command's file runs the command when loaded.
 import { AuditorRefused } from "./auditor.ts";
 import { TargetRefused } from "./guard.ts";
 import { LockRefused } from "./lock.ts";
@@ -10,8 +10,9 @@ import { InstanceStands } from "./make.ts";
 import { RemovalRefused } from "./removal.ts";
 import { oneLine } from "./run.ts";
 
-export { statusOf } from "./instance.ts";
-export { configMismatch, exposedBeyondLoopback } from "./make.ts";
+export { recordedDatabaseMismatch, statusOf } from "./instance.ts";
+export { configMismatch, exposedBeyondLoopback, networkMismatch, twoServersAnswer } from "./make.ts";
+export { adoptedVolumes } from "./removal.ts";
 
 /** The line and the exit code of a call that did not end well (SPEC §4, the command's table). */
 export function answerOf(failure: unknown): { line: string; exit: number } {
