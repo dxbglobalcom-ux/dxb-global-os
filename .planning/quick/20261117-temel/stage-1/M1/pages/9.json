@@ -1,0 +1,35 @@
+{
+  "url": "https://www.anthropic.com/legal/commercial-terms",
+  "read": true,
+  "door": "scrapling",
+  "cached_snapshot": false,
+  "liveness": "alive",
+  "doors_tried": 3,
+  "attempts": [
+    {
+      "door": "media-transcript",
+      "ok": false,
+      "ms": 0,
+      "bytes": 0,
+      "wall": false,
+      "error": "not a media url"
+    },
+    {
+      "door": "pdf-text",
+      "ok": false,
+      "ms": 0,
+      "bytes": 0,
+      "wall": false,
+      "error": "not a pdf url"
+    },
+    {
+      "door": "scrapling",
+      "ok": true,
+      "ms": 545,
+      "bytes": 26759,
+      "wall": false,
+      "error": null
+    }
+  ],
+  "bytes": 26759
+}

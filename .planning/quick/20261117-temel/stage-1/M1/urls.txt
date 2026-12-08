@@ -1,0 +1,12 @@
+https://code.claude.com/docs/en/legal-and-compliance
+https://platform.claude.com/docs/en/agent-sdk/overview
+https://code.claude.com/docs/en/headless
+https://code.claude.com/docs/en/authentication
+https://code.claude.com/docs/en/iam
+https://code.claude.com/docs/en/costs
+https://code.claude.com/docs/en/statusline
+https://www.anthropic.com/legal/consumer-terms
+https://www.anthropic.com/legal/commercial-terms
+https://www.anthropic.com/legal/aup
+https://www.anthropic.com/legal/service-specific-terms
+https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan

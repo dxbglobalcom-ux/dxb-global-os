@@ -1,0 +1,35 @@
+{
+  "url": "https://platform.claude.com/docs/en/agent-sdk/overview",
+  "read": true,
+  "door": "scrapling",
+  "cached_snapshot": false,
+  "liveness": "alive",
+  "doors_tried": 3,
+  "attempts": [
+    {
+      "door": "media-transcript",
+      "ok": false,
+      "ms": 0,
+      "bytes": 0,
+      "wall": false,
+      "error": "not a media url"
+    },
+    {
+      "door": "pdf-text",
+      "ok": false,
+      "ms": 0,
+      "bytes": 0,
+      "wall": false,
+      "error": "not a pdf url"
+    },
+    {
+      "door": "scrapling",
+      "ok": true,
+      "ms": 568,
+      "bytes": 91909,
+      "wall": false,
+      "error": null
+    }
+  ],
+  "bytes": 91909
+}

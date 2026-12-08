@@ -1,0 +1,35 @@
+{
+  "url": "https://code.claude.com/docs/en/legal-and-compliance",
+  "read": true,
+  "door": "scrapling",
+  "cached_snapshot": false,
+  "liveness": "alive",
+  "doors_tried": 3,
+  "attempts": [
+    {
+      "door": "media-transcript",
+      "ok": false,
+      "ms": 0,
+      "bytes": 0,
+      "wall": false,
+      "error": "not a media url"
+    },
+    {
+      "door": "pdf-text",
+      "ok": false,
+      "ms": 0,
+      "bytes": 0,
+      "wall": false,
+      "error": "not a pdf url"
+    },
+    {
+      "door": "scrapling",
+      "ok": true,
+      "ms": 393,
+      "bytes": 85186,
+      "wall": false,
+      "error": null
+    }
+  ],
+  "bytes": 85186
+}
