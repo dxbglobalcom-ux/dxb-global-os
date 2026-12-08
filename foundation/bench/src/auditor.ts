@@ -21,7 +21,7 @@ import { step } from "./run.ts";
 import { OF_THE_MINTED_FORM, isAClusterIdentifier, minted, readAFileOfPasswords, writeAFileOfPasswords } from "./the-logins-file.ts";
 
 /** Its name (§7.1 [choice]): not `os_…` — the chain's names are the chain's. */
-const AUDITOR = "dxb_bench_auditor";
+export const AUDITOR = "dxb_bench_auditor";
 
 type AuditorRefusal = "no-instance" | "no-chain" | "cannot-log-in" | "no-secret";
 

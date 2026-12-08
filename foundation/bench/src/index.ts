@@ -18,7 +18,7 @@ export { RemovalRefused, selectRemovalTargets } from "./removal.ts";
 export type { BenchContainer } from "./docker.ts";
 export { statusOf, exposedBeyondLoopback, configMismatch, answerOf } from "./decisions.ts";
 
-export { BENCH, connectionString } from "./bench.ts";
+export { BENCH, PROJECT_LABEL_KEY, connectionString, stateDirectory } from "./bench.ts";
 
 export { closedToTheEnvironment } from "./closed-to-the-environment.ts";
 
@@ -30,4 +30,4 @@ export { InstanceStands, ExposureRefused, makeInstance } from "./make.ts";
 export type { FoundationLogin } from "./logins.ts";
 export { FOUNDATION_LOGINS, LoginsRefused, defaultLoginsPath, scramVerifier, setLogins, loginConnectionString } from "./logins.ts";
 
-export { AuditorRefused, auditorConnectionString, setTheAuditor } from "./auditor.ts";
+export { AUDITOR, AuditorRefused, auditorConnectionString, setTheAuditor } from "./auditor.ts";

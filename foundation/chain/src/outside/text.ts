@@ -105,6 +105,17 @@ function inventoryLinesOf(text: string): InventoryLine[] | undefined {
  */
 export const isAnInventory = (text: string): boolean => inventoryLinesOf(text) !== undefined;
 
+/**
+ * Pure (piece 13's SPEC §8.6): how many lines of the inventory `text` are marked `in` — a `row`, an `owner` or an `acl`
+ * line; `out` lines are not counted. A fresh instance's own inventory holds none: a line marked `in` there is the
+ * marks' reading gone wrong. A text that is not an inventory's spelling throws, read by the same judgement as `outsideOf`.
+ */
+export function inLinesOf(text: string): number {
+  const lines = inventoryLinesOf(text);
+  if (lines === undefined) throw new Error("inLinesOf: the text is not an inventory's spelling");
+  return lines.filter((line) => (line.kind === "keyed" || line.kind === "whole") && line.mark === "in").length;
+}
+
 /** Whether `text` is an outside text's spelling (§4.3): of the form under its first line, every other line of a kind §4.3 names. */
 export function isAnOutsideText(text: string): boolean {
   const raw = rawLinesOf(OUTSIDE_FIRST_LINE, text);
