@@ -129,7 +129,7 @@ As stage 0 (`stage-0/BUILD.md` §5): the contract (the piece's SPEC, by the lead
 and PLAN.md §12 with the rows of `stage-0/piece-14/OPEN-CONDITIONS.md` it names) · what is unmeasured, measured
 first · the tests, from the contract, by a hand that will not write the code, run as the service logins, seen red
 for the right reason, committed with their lock alone · the code, by another hand, of the class §6 names (PLAN.md
-§5: **F-x** Fable 5.2 at xhigh · **F-h** Fable 5.2 at high · **M** Fable 5.2 at medium, or Opus 5.5 at high or max ·
+§5: **F-x** Fable 5.2 at high, Fable 5.2 auditing beside the GPT auditor · **F-h** Fable 5.2 at high · **M** Fable 5.2 at medium, or Opus 5.5 at high or max ·
 **o** Opus 5.5 at medium) · the lead's verdict — the lock tool on a clean copy, the diff read, the commit, `verify`
 · one blind audit pass (§3, choice 11), its fixes verified on the finding's own case · the Done note here.
 
@@ -150,9 +150,20 @@ is never handed over in its middle; a piece its SPEC shows too large is cut agai
 - **M1 — the maker's pages, read** (2026-12-08, `M1/MEASURED.md`): the plan stands on the subscription and the SDK
   — his word of the same day; nothing of it waits on him. The engine reads a window from the runtime's own
   rate-limit event.
-- **M2 — the wall, measured now** [a helper]: the real launcher inside `bwrap`, harmlessly — whether the
-  subscription's login works there, what the runtime itself offers, which of the session process and its shell can
-  be walled apart, what the messaging token and socket open (a receipt; no locked case can hold it).
+- **M2 — the wall, measured** (2026-12-08, `M2/RECEIPT.md`): the real launcher inside `bwrap` and inside the
+  runtime's own sandbox. *Weighed by the lead the same day:* the two layers piece 32 names cannot both be `bwrap`
+  here — a box inside a box is refused. Our box around the whole session gives a seat that dies with its runner
+  and a clean `/proc`, but its shell shares the session's network, the login folder and the host's loopback ports;
+  the runtime's sandbox around the shell gives a shell with no route out and the login file closed by `denyRead`,
+  but it runs here only with unix sockets left open, the session outlives its runner's death, and the runtime's
+  file tools stand outside it. Neither alone meets piece 32. **M2b, measured before piece 32's contract is
+  signed:** what ends a session with its runner without a box (a parent-death signal, a process group the runner
+  owns); what holds the session process itself off the bench's ports without a mount namespace; which unix sockets
+  the walled shell reaches with `allowAllUnixSockets` — the user's bus, the container daemon's, the databases' —
+  and whether `denyRead` on their folders closes them; the runtime's file tools against `tools` and the
+  outside-the-working-folder switches; a network-less session behind a bridged proxy. The maker's documented fix
+  for the refused step is one root edit — brought to him as one password box only if M2b shows it is the road.
+  `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` is not used as it is (the receipt's side effect).
 
 ## 6. The pieces
 
@@ -432,7 +443,7 @@ implies.
 At the opening, beside each other: `E1`, `E2`, `M1`, `M2`. Then, one at a time:
 `15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27 → 28 → 29 → 30 → 31`, then
 `32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45`. Piece 32 touches no chain file and may be
-built beside the chain lane once M2 has answered. Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
+built beside the chain lane once M2b (§5) has answered. Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
 
 ## 9. Risks
 
