@@ -27,8 +27,13 @@ async function commitTheOtherLock(repo: string): Promise<void> {
 }
 
 describe("verify --all — every piece the inventory says is locked", { timeout: 120_000 }, () => {
-  it("one piece, present and green → LOCKS_GREEN pieces=1, exit 0", async () => {
-    const answer = await command(await aCopy(), ["verify", "--all"]);
+  it("one piece, present and green, every test file under its directory → LOCKS_GREEN pieces=1, exit 0", async () => {
+    const repo = await aCopy();
+    // Rewritten for piece 14 SPEC §6.1 item 1: the fixture as built holds a test file no lock names, and that is red now.
+    git(repo, "rm", "-q", "--", `${OTHER_SUBJECT}/single.test.ts`);
+    commit(repo, "the test file no lock names, removed");
+
+    const answer = await command(repo, ["verify", "--all"]);
     expect(offencesOf(answer), tail(answer)).toEqual([]);
     expect(answer.lines.at(-1)).toBe("LOCKS_GREEN pieces=1");
     expect(answer.code).toBe(0);
@@ -51,7 +56,7 @@ describe("verify --all — every piece the inventory says is locked", { timeout:
     expect(verified).toEqual(["piece-b", "piece-a"]);
   });
 
-  it("a piece the inventory says is locked and that has no lock file → lock-owed <piece>, LOCKS_RED, exit 1", async () => {
+  it("a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1", async () => {
     const repo = await aCopy();
     commitInventory(repo, [
       { piece: PIECE, lock: true },
@@ -59,7 +64,11 @@ describe("verify --all — every piece the inventory says is locked", { timeout:
     ]);
 
     const answer = await command(repo, ["verify", "--all"]);
-    expect(offencesOf(answer), tail(answer)).toEqual([{ kind: "lock-owed", detail: "piece-b" }]);
+    // Rewritten for piece 14 SPEC §6.1 item 1: the owed piece's test lies under no lock, and that is said too.
+    expect(offencesOf(answer), tail(answer)).toEqual([
+      { kind: "lock-owed", detail: "piece-b" },
+      { kind: "test-unlocked", detail: "foundation/tests/other/single.test.ts" },
+    ]);
     expect(verdictOf(answer)).toMatchObject({ word: "LOCKS_RED", fields: { red: "0", owed: "1" } });
     expect(answer.code).toBe(1);
   });
