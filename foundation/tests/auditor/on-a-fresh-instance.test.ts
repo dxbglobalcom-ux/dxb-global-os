@@ -14,7 +14,7 @@ import { outside } from "./cases/outside.ts";
 import { theCall, theCallAgain, afterDown } from "./cases/the-call.ts";
 import { theChainGrew } from "./cases/the-chain-grew.ts";
 import { theChainsProof } from "./cases/the-chains-proof.ts";
-import { theSecret } from "./cases/the-secret.ts";
+import { theSecret } from "./cases/the-file-it-keeps.ts";
 import { whoItIs } from "./cases/who-it-is.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, aNewRun, theBareLogin, theModule } from "./fixtures/the-module.ts";
 import { OF_THE_MODULE, aThrowawayLogin, asTheThrowaway, removeTheThrowaway } from "./fixtures/throwaway-logins.ts";
