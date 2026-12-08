@@ -1,0 +1,25 @@
+03:37:34.116 SYN-SENT 172.18.0.1:54322 172.18.0.2:5432 acked=- rcvd=- lastsnd=165905577 lastrcv=165905577
+03:37:34.116 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=212 lastrcv=212
+03:37:34.333 SYN-SENT 172.18.0.1:54322 172.18.0.2:5432 acked=- rcvd=- lastsnd=165905793 lastrcv=165905793
+03:37:34.333 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=429 lastrcv=429
+03:37:34.551 SYN-SENT 172.18.0.1:54322 172.18.0.2:5432 acked=- rcvd=- lastsnd=165906011 lastrcv=165906011
+03:37:34.551 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=647 lastrcv=647
+03:37:36.742 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=2170 lastrcv=2170
+03:37:38.250 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=4346 lastrcv=4346
+03:37:40.423 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=6519 lastrcv=6519
+03:37:42.597 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=8694 lastrcv=8694
+03:37:44.771 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:37:46.945 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:37:49.114 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:37:51.293 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:37:53.475 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:37:55.658 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:37:57.840 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:38:00.254 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+03:38:02.205 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+# first and last sample of the two legs, 200 ms apart between them (UTC):
+03:37:34.116 SYN-SENT 172.18.0.1:54322 172.18.0.2:5432 acked=- rcvd=- lastsnd=165905577 lastrcv=165905577
+03:38:02.856 SYN-SENT 172.18.0.1:54322 172.18.0.2:5432 acked=- rcvd=- lastsnd=165934316 lastrcv=165934316
+03:37:34.116 ESTAB 127.0.0.1:56974 127.0.0.1:54522 acked=170 rcvd=- lastsnd=212 lastrcv=212
+03:38:02.856 FIN-WAIT-2 127.0.0.1:56974 127.0.0.1:54522 acked=- rcvd=- lastsnd=- lastrcv=-
+133

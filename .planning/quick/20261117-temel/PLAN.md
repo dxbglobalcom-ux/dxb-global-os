@@ -1109,7 +1109,11 @@ the model and the level are not lowered to fit a week.
    Done note in `stage-0/BUILD.md` §6): the door holds; a server set again under a held key is not replaced; a
    turn's usage is its main loop alone and `modelUsage` carries the rest; the bare seat reaches the runner's
    environment through `/proc`, the repository and the bench's port — the wall's own tests are owed at stage 1.
-2. The cause of the bench's intermittent connection timeout in a full run (piece 13).
+2. The cause of the bench's intermittent connection timeout in a full run — **measured 2026-12-08** (piece 13;
+   `stage-0/piece-13/evidence/timeout-cause/MEASURED.md`): this machine's kernel wall drops any packet to ports 54321,
+   54322, 54421, 54422 that does not come from loopback, an answer returning to a source port of that number among
+   them; when the kernel gives Docker's proxy one of the four for its dial to the bench's database, the dial never
+   completes. Nothing of the foundation is at fault. The remedy is a root edit of the wall (`ct state new`), his to allow.
 3. How a resident engine reads the subscriptions' windows without a session.
 4. The unit of the proxy's recorded spend, once the proxy is installed.
 5. The handover threshold per model, and §3's comparison.
@@ -1245,7 +1249,7 @@ company database still stood is read as a duty of the company's first install.
 | 2 | a lock cannot be made anew on purpose | piece 13 | a lock remade with its recorded reason |
 | 6b, 6c | the bench command runs the real upgrade from its anchor with rows; keeps the fresh instance's inventory and checks the outside text after the build and after the upgrade | piece 13 | `BENCH_GREEN` shows both, clean and upgraded |
 | 6a | the bench modules' cleanup after a failure | piece 13 | a failed run leaves no instance |
-| the cut, stage 3; 13b, 13d | the intermittent connection timeout of a full run — measured: 23 lone runs clean (13b); one strike caught beside the port's witness in the bench command's first whole run (13d, 2026-12-08, lock 7): the port answered every 500 ms within 23 ms and the machine's load was under 3, so a stranger's connection was answered through those seconds and load was low — where the struck connection itself stopped was not measured (narrowed by piece 13's audit) | piece 13's fixes build the instrument (`piece-13/SPEC.md` §9.5: the struck connect says where it stopped; an outside sidecar beside every whole run); the working rule, made safe there: one re-run only for a single `timeout expired` at a connect, both runs kept, every strike in `piece-13/evidence/timeout-strikes.md`, a second strike is a red to explain | its cause found, or named with what was tried |
+| the cut, stage 3; 13b, 13d, 13e | the intermittent connection timeout of a full run — **its cause found** (2026-12-08, `piece-13/evidence/timeout-cause/MEASURED.md`): the machine's kernel wall drops answers that return to source ports 54321, 54322, 54421, 54422; caught by the outside sidecar in a whole run (Docker's proxy's dial in SYN-SENT for 28 s from port 54322) and reproduced at will, three of three on each of the four ports | the machine, not the foundation: one root edit of the wall, waiting on his word (`timeout-cause/fix-the-wall.sh`); until it is made, the working rule of `piece-13/SPEC.md` §9.5 item 4 with this signature | its cause found — done; after the edit, the four ports dialled again and the wall's own purpose measured again |
 | 1, 2 | the GPT auditor's pass on pieces 1 and 2 | piece 14 | the stage's audit names it |
 | 12 | what the bare seat reaches: the runner's environment through `/proc`, the bench's password file, the login file, the bench's port, the repository, what the runtime's own messaging token and socket open | stage 1, the wall (0b) | the wall's locked cases, by a plain process started as the seat's shell is |
 | 12 | a tool server is never set again under a held key; the trial's files are no interface of the seat | stage 1, the seat runner | the runner's case with two runs |

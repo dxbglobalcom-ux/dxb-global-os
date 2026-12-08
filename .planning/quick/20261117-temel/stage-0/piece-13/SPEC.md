@@ -928,6 +928,14 @@ first line and exactly the two lines of §8.5 item 4, and the same bytes after a
    a connect (and the cases that say `not run` after it), both runs kept and the strike written into
    `evidence/timeout-strikes.md` with what the helper and the sidecar said; a second strike in the second run is
    a red to explain, not to run a third time; the rule ends when the cause is named.
+5. **The cause, found by item 3's sidecar in the first whole run it stood beside (2026-12-08):**
+   `evidence/timeout-cause/MEASURED.md`. The machine's kernel wall drops any TCP packet to ports 54321, 54322, 54421
+   or 54422 that does not arrive on loopback; the answer of the bench's database to the dial of Docker's port proxy
+   is such a packet whenever the kernel gave that dial one of the four as its source port. Reproduced at will, three
+   of three on each. Nothing of the foundation is at fault or can avoid it. The remedy is a root edit of the wall
+   (the four drops gain `ct state new`) and is his to allow; item 4 holds until then, a strike being this cause when
+   the sidecar shows the proxy's leg in SYN-SENT from one of the four ports. Item 2's helper stays: it costs
+   nothing and names the next unknown stop.
 
 ### 9.6 Older than this piece — for the stage's audit (piece 14), not fixed here
 
