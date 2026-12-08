@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { Client } from "pg";
 import { assertFoundationTarget, connectionString, readIdentity, type Identity, type InstanceRecord, type ListFile } from "@dxb-foundation/bench";
 import type { Target } from "@dxb-foundation/chain";
+import { connectSayingWhereItStopped } from "../../bench/fixtures/where-a-connect-stopped.ts";
 
 /** One case: a database made (0.06 s, measured), a run or two, the database dropped (0.5 s) — with room for a busy machine. */
 export const CASE_MS = 30_000;
@@ -33,7 +34,7 @@ const madeOids = new Set<string>();
 
 async function connected<T>(address: string, work: (client: Client) => Promise<T>): Promise<T> {
   const client = new Client({ connectionString: address, connectionTimeoutMillis: 10_000 });
-  await client.connect();
+  await connectSayingWhereItStopped(client);
   try {
     return await work(client);
   } finally {

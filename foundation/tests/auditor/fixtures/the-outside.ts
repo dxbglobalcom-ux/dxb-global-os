@@ -6,6 +6,7 @@
 import { Client } from "pg";
 import { expect } from "vitest";
 import { TargetRefused, closedToTheEnvironment, decide, readIdentity, readInstances } from "@dxb-foundation/bench";
+import { connectSayingWhereItStopped } from "../../bench/fixtures/where-a-connect-stopped.ts";
 import { columnOf, valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { howRefused } from "../../roles/fixtures/tcp-logins.ts";
@@ -120,7 +121,7 @@ export async function foundByTheAuditorIn(database: string): Promise<{ schemas: 
   const client = new Client(closedToTheEnvironment({ connectionString: theAuditorsAddressIn(database), connectionTimeoutMillis: 10_000, applicationName: THE_TESTS_NAME }));
   client.on("error", () => undefined);
   try {
-    await client.connect();
+    await connectSayingWhereItStopped(client);
     await assertTheBenchsCluster(client);
     expect(await valueOf(client, "select current_user::text || ' in ' || pg_catalog.current_database()::text")).toBe(`${AUDITOR} in ${database}`);
     return await rolledBack(client, async () => ({ schemas: await columnOf(client, SCHEMAS_THERE), held: await columnOf(client, HELD_THERE) }), "begin transaction read only");

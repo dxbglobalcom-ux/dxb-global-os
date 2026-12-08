@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { inventoryOffencesOf } from "../outside/fixtures/the-outside-form.ts";
 import { removeTheRepositories } from "../upgrade/fixtures/a-repository.ts";
 import { expectExported, inLinesOf } from "./fixtures/the-package.ts";
-import { expectRedAt, runTheCommand } from "./fixtures/the-run.ts";
+import { expectGreen, expectRedAt, runTheCommand } from "./fixtures/the-run.ts";
 import { theStep } from "./fixtures/the-steps.ts";
 import { CLEAN, INVENTORY_FIRST_LINE, anInventory, linesAfterTheFirst, textOf, type Marked } from "./fixtures/the-texts.ts";
 import { aThrowaway } from "./fixtures/the-throwaway.ts";
@@ -73,6 +73,43 @@ describe("piece 13d — an inventory's marks (SPEC §8.6, §8.7 A.4, A.12)", () 
       const text = made();
       expect(inventoryOffencesOf(text).length, "the text is no inventory by 6c's form").toBeGreaterThan(0);
       expect(() => count(text)).toThrow();
+    });
+
+    it("an inventory taken once the chain is up (the made bench's, step 09's): of 6c's form, its three rows of the chain's schemas marked in — answers 3", () => {
+      const count = inLinesOf();
+      const text = anInventory(1, {}, "chain-up");
+      expect(inventoryOffencesOf(text)).toEqual([]);
+      expect(count(text)).toBe(3);
+    });
+  });
+
+  describe("§9.1 item 8: step 09's inventory must be an inventory; its lines marked in are not judged", () => {
+    it("the made bench's inventory at 09, taken after the chain is up, holds three lines marked in: step 09 is ok, said by the auditor — and the whole green", async () => {
+      const repository = aThrowaway();
+      const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole" }));
+      const nine = outcome.made.calls.find((call) => call.judged && call.nn === "09" && call.k === 1);
+      expect(nine?.words).toEqual(["inventory"]);
+      expect(inLinesOf()(nine?.ran?.stdout ?? ""), "lines marked in, in the inventory step 09 kept").toBe(3);
+      expectGreen(outcome, { rev: repository.head, fromSaid: `from=${repository.from} files=3` });
+    });
+
+    it("every row, owner and acl line of step 09's inventory marked in (10): still ok", async () => {
+      const repository = aThrowaway();
+      const script = at("09", 1, (_call, model) => {
+        const text = anInventory(model.made, { row: 6, owner: 2, acl: 2 }, "chain-up");
+        // What the stand-in chain's `outside --before` reads this inventory as: one taken once the chain was up.
+        model.inventories.set(text, { instance: model.made, taken: "chain-up" });
+        return printing(text);
+      });
+      const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", script }));
+      expect(outcome.ended.line, outcome.said.join("\n")).toMatch(/^BENCH_GREEN /);
+    });
+
+    it.each(NO_INVENTORY.filter(([what]) => what !== "the empty text"))("step 09's inventory: %s, exit 0 → BENCH_RED step=auditor said=no-inventory; the auditor not started", async (_what, made) => {
+      const repository = aThrowaway();
+      const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", script: at("09", 1, () => printing(made())) }));
+      expectRedAt(outcome, "09", 1, "no-inventory");
+      expect(outcome.made.calls.filter((call) => call.kind === "bench" && call.words[0] === "auditor")).toEqual([]);
     });
   });
 

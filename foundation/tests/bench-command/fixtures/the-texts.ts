@@ -70,11 +70,22 @@ const digestFor = (seed: string): string => digestOf(seed);
 export type Marked = { row?: number; owner?: number; acl?: number };
 
 /**
+ * When the inventory is taken: on a fresh instance, or once the chain is up (§9.1 item 8: step 09's, before the
+ * auditor) — then it holds, beside the fresh one's lines, a row of each of the chain's three schemas, marked `in`, as
+ * an inventory taken after the chain is up holds lines marked `in` (945 measured, `13-fix-measure.out`).
+ */
+export type Taken = "fresh" | "chain-up";
+
+/** The rows an inventory taken once the chain is up adds: the chain's three schemas, marked `in`. */
+const THE_CHAINS_SCHEMAS = ["schema os", "schema os_chain", "schema os_clock"] as const;
+
+/**
  * The inventory of the `instance`-th instance a made bench makes: whole (every `read` line counts its catalogue's `row`
  * lines), of every kind §4.2 names — `read`, `left-out`, `row`, `held`, `owner`, `acl` — six rows, two owners, two acls,
- * and as many of each marked `in` as `marked` says, the rest `out`. A fresh instance's own holds none marked `in`.
+ * and as many of each marked `in` as `marked` says, the rest `out`. A fresh instance's own holds none marked `in`;
+ * taken once the chain is up, three rows more, marked `in`.
  */
-export function anInventory(instance: number, marked: Marked = {}): string {
+export function anInventory(instance: number, marked: Marked = {}, taken: Taken = "fresh"): string {
   const rows: [string, string][] = [
     ["pg_database", "database postgres"],
     ["pg_namespace", "schema extensions"],
@@ -86,18 +97,31 @@ export function anInventory(instance: number, marked: Marked = {}): string {
   const owners = ["owner {} pg_namespace schema public is pg_database_owner", "owner {} pg_class table realtime.messages is supabase_realtime_admin"];
   const acls = ["acl {} pg_namespace schema public has postgres=UC/pg_database_owner", "acl {} pg_class table realtime.messages has postgres=arwdDxtm/supabase_realtime_admin"];
   const mark = (at: number, inMarked: number | undefined): string => (at < (inMarked ?? 0) ? "in" : "out");
+  const theChains = taken === "chain-up" ? THE_CHAINS_SCHEMAS.map((key) => `row in pg_namespace ${digestFor(`${key} of instance ${instance}`)} ${key}`) : [];
   const lines = [
     "read pg_class 2",
     "read pg_database 1",
-    "read pg_namespace 3",
+    `read pg_namespace ${3 + theChains.length}`,
     "left-out pg_statistic",
     `held out position ${digestFor(`position of instance ${instance}`)} pg_wal`,
     ...rows.map(([catalogue, key], at) => `row ${mark(at, marked.row)} ${catalogue} ${digestFor(`${key} of instance ${instance}`)} ${key}`),
+    ...theChains,
     ...owners.map((line, at) => line.replace("{}", mark(at, marked.owner))),
     ...acls.map((line, at) => line.replace("{}", mark(at, marked.acl))),
   ];
   return textOf(INVENTORY_FIRST_LINE, lines);
 }
+
+// ——— The outside text since step 09's inventory (§9.1 item 8), as measured (13-fix-measure.out) ———
+
+/** `outside --before <an inventory taken after the chain is up>` right after `auditor`: the form's first line and §8.5 item 4's two lines. */
+export const OUTSIDE_SINCE_THE_AUDITOR =
+  "outside-format 1\n" +
+  "added row pg_auth_members role membership membership of role postgres in role dxb_bench_auditor\n" +
+  "added row pg_authid role dxb_bench_auditor\n";
+
+/** The same, with nothing done since the inventory: the form's first line alone (13-fix-measure.out, "pre→pre"). */
+export const NOTHING_OUTSIDE_SINCE = "outside-format 1\n";
 
 // ——— The rows text (piece 6b §4) ———
 
@@ -119,6 +143,18 @@ export const GIVEN_ROWS = textOf("rows-format 1", [
   LIVENESS("executor", "os_executor", '"failed"', '"the socket closed"', '"2026-11-29T01:05:00+00:00"'),
   LIVENESS("intake", "os_intake", "null", "null", "null"),
   VERSION,
+]);
+
+/**
+ * The clean rows held the same, spelled otherwise: every row's keys in the reverse order — a row's keys are a set, its
+ * values the same texts (piece 6b's json.ts) — and the lines sorted again by their bytes, as the form wants. Its bytes
+ * are not CLEAN_ROWS's; what it holds is (§9.1 item 13).
+ */
+export const CLEAN_ROWS_SPELLED_OTHERWISE = textOf("rows-format 1", [
+  'row os.liveness {"observed_at": null, "readiness": null, "observed": null, "failure": null, "login": "os_engine", "kind": "process", "id": "engine"}',
+  'row os.liveness {"observed_at": null, "readiness": null, "observed": null, "failure": null, "login": "os_executor", "kind": "process", "id": "executor"}',
+  'row os.liveness {"observed_at": null, "readiness": null, "observed": null, "failure": null, "login": "os_intake", "kind": "process", "id": "intake"}',
+  'row os_clock.version {"version": 36, "flow_on": null, "cron_on": null, "bam_on": null}',
 ]);
 
 /** The last non-empty line of what a program printed, as §8.7 reads "its own last stdout line". */

@@ -3,16 +3,22 @@
 // the last look must be red: some line `theLook` answers holds every one of `keys` — the planted line itself when a
 // line is added or changed, the line or the object's name when one is taken away (§8.5: red "by each line that breaks
 // it"). The lines are the measured texts' own, copied here as they stand there.
-import type { Texts } from "./the-package.ts";
+import type { Looks, Texts } from "./the-package.ts";
 import { withLine, withLineReplaced, withoutLine } from "./the-texts.ts";
 
-export type Pair = { committed: Texts; looked: Texts };
+export type Pair = { committed: Texts; looked: Looks };
 export type Plant = { name: string; edit: (pair: Pair) => Pair; keys: readonly string[] };
 
-const inTheLook = (which: keyof Texts, change: (text: string) => string) => ({ committed, looked }: Pair): Pair => ({ committed, looked: { ...looked, [which]: change(looked[which]) } });
-const added = (which: keyof Texts, line: string) => inTheLook(which, (text) => withLine(text, line));
-const gone = (which: keyof Texts, line: string) => inTheLook(which, (text) => withoutLine(text, line));
-const changed = (which: keyof Texts, line: string, by: string) => inTheLook(which, (text) => withLineReplaced(text, line, by));
+const inTheLook = (which: keyof Looks, change: (text: string) => string) => ({ committed, looked }: Pair): Pair => ({ committed, looked: { ...looked, [which]: change(looked[which]) } });
+const added = (which: keyof Looks, line: string) => inTheLook(which, (text) => withLine(text, line));
+const gone = (which: keyof Looks, line: string) => inTheLook(which, (text) => withoutLine(text, line));
+const changed = (which: keyof Looks, line: string, by: string) => inTheLook(which, (text) => withLineReplaced(text, line, by));
+/** A line added to the committed snapshot and to the snapshot's look alike: the chain grew by it before the call. */
+const grown = (line: string, ...inTheLooks: { which: keyof Looks; line: string }[]) => ({ committed, looked }: Pair): Pair => {
+  const now: Looks = { ...looked, snapshot: withLine(looked.snapshot, line) };
+  for (const { which, line: extra } of inTheLooks) now[which] = withLine(now[which], extra);
+  return { committed: { ...committed, snapshot: withLine(committed.snapshot, line) }, looked: now };
+};
 
 const JOB = "grant relation os_clock.job to dxb_bench_auditor SELECT option f by os_owner stored";
 const LIVENESS = "grant relation os.liveness to dxb_bench_auditor SELECT option f by os_owner stored";
@@ -152,3 +158,53 @@ export function aNameWithAnEscape({ committed, looked }: Pair): Pair {
     looked: { ...looked, snapshot: withLine(withLine(looked.snapshot, relation), grant), separation: withLine(looked.separation, grant) },
   };
 }
+
+// ——— §9.1 item 8: the outside text since step 09's inventory — exactly the form's first line and §8.5 item 4's two lines ———
+
+const MEMBERSHIP = "added row pg_auth_members role membership membership of role postgres in role dxb_bench_auditor";
+
+export const SINCE: readonly Plant[] = [
+  {
+    name: "a third line since the inventory: a membership of the auditor in os_owner, made by the auditor's call",
+    edit: added("outsideSince", "added row pg_auth_members role membership membership of role os_owner in role dxb_bench_auditor"),
+    keys: ["membership of role os_owner in role dxb_bench_auditor"],
+  },
+  {
+    name: "a third line since the inventory that names another role: a changed row of pg_authid for os_owner",
+    edit: added("outsideSince", "changed row pg_authid role os_owner"),
+    keys: ["changed row pg_authid role os_owner"],
+  },
+  { name: "one of the two lines gone since the inventory: the membership", edit: gone("outsideSince", MEMBERSHIP), keys: [MEMBERSHIP] },
+  { name: "both lines gone since the inventory: nothing changed outside, the form's first line alone", edit: inTheLook("outsideSince", () => "outside-format 1\n"), keys: ["added row pg_authid role dxb_bench_auditor"] },
+  { name: "a text since the inventory that is not of the form: its first line another's", edit: inTheLook("outsideSince", (text) => text.replace("outside-format 1", "snapshot-format 1")), keys: ["snapshot-format 1"] },
+  { name: "an empty text since the inventory", edit: inTheLook("outsideSince", () => ""), keys: ["outside-since"] },
+];
+
+// ——— §9.1 item 9: the look and a chain that grows ———
+
+const A_COMPOSITE = "relation os.a_pair kind c owner os_owner persistence p rowsecurity f force f replident n options -";
+const ITS_GRANT = "grant relation os.a_pair to dxb_bench_auditor SELECT option f by os_owner stored";
+const LIVENESS_DELETE = "grant relation os.liveness to os_owner DELETE option f by os_owner";
+const LEDGER_DELETE = "grant relation os_chain.ledger to postgres DELETE option f by postgres";
+
+/** A composite type grown in os: it owes no line of the auditor's — explained. */
+export const A_COMPOSITE_TYPE_GROWN = grown(A_COMPOSITE);
+
+export const GROWN: readonly Plant[] = [
+  { name: "a composite type in os carrying a line of the auditor's (§9.1 item 9: it may carry none)", edit: grown(A_COMPOSITE, { which: "snapshot", line: ITS_GRANT }, { which: "separation", line: ITS_GRANT }), keys: [ITS_GRANT] },
+  {
+    name: "a part flipped on one object: os.liveness's DELETE line left default while its other seven lines flipped to stored",
+    edit: changed("snapshot", `${LIVENESS_DELETE} stored`, `${LIVENESS_DELETE} default`),
+    keys: [`${LIVENESS_DELETE} default`],
+  },
+  {
+    name: "a part flipped on one object, in the separation's look: os_chain.ledger's DELETE line left default while its other seven lines flipped",
+    edit: changed("separation", `${LEDGER_DELETE} stored`, `${LEDGER_DELETE} default`),
+    keys: [`${LEDGER_DELETE} default`],
+  },
+  {
+    name: "a fourth schema in the snapshot (os_extra, kept on purpose: the auditor's reach is three named schemas) — no line of the auditor's on it",
+    edit: grown("schema os_extra owner os_owner"),
+    keys: ["os_extra"],
+  },
+];

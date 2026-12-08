@@ -19,7 +19,7 @@ async function expectTheProofOf(way: Way): Promise<void> {
   const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "proof", script: way.script }));
   const { expected } = way;
   if ("green" in expected) throw new Error("no way of steps 02–25 leaves the run green");
-  expectRedAt(outcome, expected.red, expected.k, typeof expected.said === "function" ? expected.said(outcome) : expected.said);
+  expectRedAt(outcome, expected.red, expected.k, expected.said);
   expect(outcome.ended.line.startsWith("BENCH_GREEN"), "BENCH_GREEN out of --only proof").toBe(false);
 }
 
@@ -44,9 +44,9 @@ describe("piece 13d — --only proof (SPEC §8.7 A.2)", () => {
         });
       }
     }
-    for (const { step, line } of nearMisses().filter(({ step }) => step.nn >= "02" && step.nn <= "25")) {
-      it(`step ${step.nn} ${step.name}: "${line}", exit 0 → BENCH_RED step=${step.name}`, async () => {
-        await expectTheProofOf({ how: line, script: at(step.nn, 1, () => answering([line], 0)), expected: { red: step.nn, k: 1, said: line } });
+    for (const { step, k, line } of nearMisses().filter(({ step }) => step.nn >= "02" && step.nn <= "25")) {
+      it(`step ${step.nn} ${step.name}, its program ${k}: "${line}", exit 0 → BENCH_RED step=${step.name}`, async () => {
+        await expectTheProofOf({ how: line, script: at(step.nn, k, () => answering([line], 0)), expected: { red: step.nn, k, said: line } });
       });
     }
     for (const { step, way } of secondPrograms()) {

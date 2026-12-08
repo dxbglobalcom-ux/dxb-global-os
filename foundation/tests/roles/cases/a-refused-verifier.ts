@@ -1,6 +1,7 @@
 import { Client } from "pg";
 import { expect } from "vitest";
 import { assertFoundationTarget, connectionString } from "@dxb-foundation/bench";
+import { connectSayingWhereItStopped } from "../../bench/fixtures/where-a-connect-stopped.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { guarded, logins, loginsSaying, tailOf, type Said } from "../fixtures/bench-command.ts";
 import { THE_FOUR, storedPasswords, withTheInstallersSetting } from "../fixtures/catalogue.ts";
@@ -57,7 +58,7 @@ async function refusedWhileTheLastRowIsHeld(run: TheRun, sqlstate: string): Prom
 
   const holder = new Client({ connectionString: connectionString(), connectionTimeoutMillis: 10_000 });
   holder.on("error", () => undefined);
-  await holder.connect();
+  await connectSayingWhereItStopped(holder);
   const child: { running?: Promise<Said> } = {};
   let fileLeft: ReturnType<typeof secretFileNow> = "absent";
   try {

@@ -13,8 +13,9 @@ import { expectExported, theWitness, type WitnessSummary } from "./fixtures/the-
 // does not exist, the time to the server's first byte bounded at `boundMs`; one line per try in the form of
 // 13b-timeout/probe.mjs — `<time> <state> tcp=<ms|-> first=<ms> load=<n.nn> lag=<ms>`. The summary, as this test hand
 // fixed it: `answered` the ANSWERED tries, `slowestMs` the largest first= among them (0 when none), `timeouts` the
-// TIMEOUT_ tries, `lagMaxMs` the largest lag=. It reads no secret, logs in to nothing, judges nothing, throws on no
-// failure of a try, and once stopped holds nothing of the process open.
+// TIMEOUT_ tries, `lagMaxMs` the largest lag=, and `notKept` the lines it could not write to its log (§9.1 item 14). It
+// reads no secret, logs in to nothing, judges nothing, throws on no failure of a try or of its log, and once stopped
+// holds nothing of the process open.
 
 const LINE = /^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z) (ANSWERED|TIMEOUT_TCP|TIMEOUT_FIRST_BYTE|CLOSED_UNANSWERED|ERROR_[A-Z0-9_?]+) tcp=(\d+|-) first=(\d+) load=(\d+\.\d\d) lag=(-?\d+)$/;
 const STOPPED_IN_A_PROCESS = fileURLToPath(new URL("./fixtures/a-witness-stopped.ts", import.meta.url));
@@ -109,6 +110,7 @@ describe("piece 13d — the witness (SPEC §8.3, §8.7 A.14)", () => {
       slowestMs: Math.max(...found.map((line) => Number(line[4]))),
       timeouts: 0,
       lagMaxMs: Math.max(...found.map((line) => Number(line[6]))),
+      notKept: 0,
     });
     expect(server.received.length).toBeGreaterThanOrEqual(found.length);
     for (const message of server.received) {
@@ -142,6 +144,17 @@ describe("piece 13d — the witness (SPEC §8.3, §8.7 A.14)", () => {
     expect(lines.length).toBeGreaterThanOrEqual(2);
     expect(found.map((line) => [line[2], line[3]])).toEqual(lines.map(() => ["ERROR_ECONNREFUSED", "-"]));
     expect({ answered: summary.answered, timeouts: summary.timeouts }).toEqual({ answered: 0, timeouts: 0 });
+  });
+
+  it("§9.1 item 14: a log that cannot be written (its directory does not stand) loses its lines, never the run: no throw, the tries still counted, and notKept says how many lines were lost — every one", async () => {
+    const server = await aServer(true);
+    const logFile = join(aTemporaryDirectory("dxb-foundation-bench-command-witness-"), "no-such-directory", "witness.log");
+    const witness = theWitness()(logFile, { host: "127.0.0.1", port: server.port, everyMs: 100, boundMs: 300 });
+    await sleep(700);
+    const summary = await witness.stop();
+    expect(existsSync(logFile)).toBe(false);
+    expect(summary.answered, "tries answered all the same").toBeGreaterThanOrEqual(3);
+    expect(summary.notKept, "every line lost is counted: one per try, each answered here").toBe(summary.answered);
   });
 
   it("stopped, it tries no more: the log does not grow after stop", async () => {

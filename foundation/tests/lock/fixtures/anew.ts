@@ -43,8 +43,11 @@ export const KEYS_MADE_ANEW = ["format", "piece", "dirs", "config", "protected",
 
 /**
  * Texts that are not a reason (SPEC §5.2: 1 to 200 characters, no control
- * character, no white space at either end), each with what makes it none.
- * "Control character" is read as Unicode's: C0, DEL and C1.
+ * character, no white space at either end; §9.4 item 2: no format character),
+ * each with what makes it none. "Control character" is read as Unicode's: C0,
+ * DEL and C1; a format character is Unicode's category Cf. Each can be given on
+ * a command line, so each is refused where it is given and is no lock file where
+ * it is read.
  */
 export const NOT_REASONS: [string, string][] = [
   ["of no character", ""],
@@ -60,6 +63,26 @@ export const NOT_REASONS: [string, string][] = [
   ["beginning with a space", " begins with a space"],
   ["ending with a space", "ends with a space "],
   ["ending with a no-break space — white space that is no control character", "ends with a no-break space\u00a0"],
+  ["holding a right-to-left override — a format character that turns what follows it around", "made anew \u202e gol.ecnedive"],
+  ["holding a zero-width space — a format character that shows nothing", "made\u200banew"],
+  // Inside the text: at either end it is refused already, for the language counts U+FEFF white space.
+  ["holding a byte order mark inside — a format character", "made\ufeffanew"],
+  ["holding a soft hyphen — a format character", "made a\u00adnew"],
+  ["holding a tag character beyond the basic plane — a format character of two code units", "made anew \u{e0041}"],
+];
+
+/**
+ * Texts that are not a reason because they are no well-formed text (§9.4 item
+ * 2): a surrogate standing alone, which a terminal shows as something else. None
+ * can be given on a command line — the operating system's argument is bytes, and
+ * Node reads a lone surrogate's bytes as U+FFFD (measured 2026-12-08, Node
+ * 22.23.3: the child read "a\u{fffd}b" for "a\ud800b") — so these are written
+ * into a lock file, as JSON's escape spells them, and refused where read.
+ */
+export const ILL_FORMED: [string, string][] = [
+  ["holding a high surrogate alone", "made anew \ud800 here"],
+  ["holding a low surrogate alone", "made anew \udc00 here"],
+  ["holding a low surrogate before a high one — two halves, no pair", "made anew \udc00\ud800 here"],
 ];
 
 /** Texts that are a reason, at the bounds of SPEC §5.2 and beside them. */
@@ -68,6 +91,9 @@ export const REASONS_AT_THEIR_BOUNDS: [string, string][] = [
   ["of 200 characters", "x".repeat(200)],
   ["of 200 letters beyond ASCII — 400 bytes, and 200 characters", "ğ".repeat(200)],
   ["with inner spaces, quotes and a colon, said as given", 'kept  as given: the logs "a.log" and "b.log"'],
+  // Beside §9.4 item 2: a pair of surrogates is one character, and well-formed; the replacement character is no format character.
+  ["of 200 characters beyond the basic plane — 400 code units, and 200 characters", "\u{1d504}".repeat(200)],
+  ["holding the replacement character — what a terminal shows for bytes it cannot read", "made anew \ufffd here"],
 ];
 
 /** One value, made by the first caller and handed to every caller after it — a failure too, with its own reason. */

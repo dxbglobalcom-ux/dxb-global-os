@@ -4,6 +4,7 @@
 import { Client, DatabaseError, type ClientConfig } from "pg";
 import { expect } from "vitest";
 import { connectionString, loginConnectionString } from "@dxb-foundation/bench";
+import { connectSayingWhereItStopped } from "../../bench/fixtures/where-a-connect-stopped.ts";
 import { THE_FOUR } from "./catalogue.ts";
 
 const CONNECT_MS = 10_000;
@@ -41,7 +42,7 @@ export async function asLogin<T>(login: Login, work: (client: Client) => Promise
   const client = new Client(configOf(login));
   client.on("error", () => undefined);
   try {
-    await client.connect();
+    await connectSayingWhereItStopped(client);
     return await work(client);
   } finally {
     await client.end().catch(() => undefined);

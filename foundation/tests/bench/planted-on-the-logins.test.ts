@@ -5,6 +5,7 @@ import { guarded, tailOf, type Said } from "../roles/fixtures/bench-command.ts";
 import { orderedSteps, type Step } from "./fixtures/ordered-steps.ts";
 import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "./fixtures/real-bench.ts";
 import { EVERY_VARIABLE, PLANTINGS, aSessionNobodyGuards } from "./fixtures/the-callers-shell.ts";
+import { theNamesWaitingWhileHeld } from "./fixtures/the-names-the-server-sees.ts";
 
 // SPEC 13b §6.2.4, "a case with a planted variable", on `logins`: by the real command, on a real instance. `logins`
 // opens two kinds of connection of the bench's own — the installer's, which reads and sets the four logins
@@ -83,6 +84,17 @@ describe("piece 13b — the caller's shell planted on `logins`: its connections 
       expect(answered.code).toBe(0);
     });
   }
+
+  // Piece 13's SPEC §9.3 item 1, read once from the server: the names the one rule gives the bench's sessions and the chain's.
+  aCase("the server sees the names the one rule gives — each read from pg_stat_activity as the one session waiting on a lock the case holds: logins, held at os_reader's row, is dxb-foundation-bench, and then says LOGINS_SET logins=4; chain up, held at the chain's ledger, is dxb-foundation-chain, and then says CHAIN_GREEN applied=0", 3 * COMMAND_MS, async () => {
+    // Let go within 4 s: the install step waits for a role's row no longer than 5 s (logins.ts, its own settings).
+    const logins = await theNamesWaitingWhileHeld("alter role os_reader connection limit -1", () => guarded(() => loginsWith({})), 4_000);
+    expect(logins.names).toEqual(["dxb-foundation-bench"]);
+    expect(logins.answer.lastLine, tailOf(logins.answer)).toBe(`LOGINS_SET logins=4 sysid=${sysid}`);
+    const chain = await theNamesWaitingWhileHeld("lock table os_chain.ledger in access exclusive mode", () => chainCommand(["up"], COMMAND_MS), 20_000);
+    expect(chain.names).toEqual(["dxb-foundation-chain"]);
+    expect(chain.answer.lines.at(-1), chain.answer.stderr.slice(-1_500)).toMatch(/^CHAIN_GREEN applied=0 standing=\d+ /);
+  });
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);

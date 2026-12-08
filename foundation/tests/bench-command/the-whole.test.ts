@@ -8,12 +8,13 @@ import { expectGreen, expectRedAt, judgedOf, runTheCommand, type Outcome } from 
 import { committed } from "./fixtures/the-steps.ts";
 import { withLineReplaced } from "./fixtures/the-texts.ts";
 import { FROM_CHAIN, aThrowaway } from "./fixtures/the-throwaway.ts";
-import { aMadeWorld, answering, at } from "./fixtures/the-world.ts";
+import { aMadeWorld, answering, at, type Script } from "./fixtures/the-world.ts";
 
 // Piece 13's SPEC §8.7 A.1 and A.5, in a made World (fixtures/the-world.ts): the whole, green — every program it
-// starts, in order, with its exact arguments and bounds, written out below from §8.4's table and §8.3's bounds; the
-// lines of §8.2 in their order; BENCH_GREEN with the repository's HEAD; the kept texts in the run's directory — and
-// the verdict on a database is the snapshot's. Every run is also asked what every path holds (A.10, fixtures/the-run.ts).
+// starts, in order, with its exact arguments and bounds, written out below from §8.4's table and §8.3's bounds as §9.1
+// changes them (items 1, 4, 6, 8, 11); the lines of §8.2 in their order; BENCH_GREEN with the repository's HEAD; the
+// kept texts in the run's directory — and the verdict on a database is the snapshot's. Every run is also asked what
+// every path holds (A.10, fixtures/the-run.ts).
 
 afterAll(() => removeTheRepositories());
 
@@ -35,7 +36,7 @@ describe("piece 13d — the whole, green, in a made World (SPEC §8.7 A.1, A.5)"
     expectExported(["theBenchCommand"]);
   });
 
-  it("A.1 the whole: status first, then every program of steps 01–27 in order with its exact arguments and bound, then the removal; the lines of §8.2 in order; BENCH_GREEN rev=<HEAD> steps=27, exit 0; the texts kept under §8.4's names; git asked the tree's state and from's ancestry as §8.2 and §8.4 say", async () => {
+  it("A.1 the whole: status first, then every program of steps 01–27 in order with its exact arguments and bound, then the removal; the lines of §8.2 in order; BENCH_GREEN rev=<HEAD> steps=27, exit 0; the texts kept under §8.4's names; git asked the tree's state, from's commit and ancestry as §8.2, §8.4 and §9.1 say", async () => {
     const repository = aThrowaway();
     const made = aMadeWorld({ repository: repository.repo, mode: "whole" });
     const outcome = await runTheCommand(made);
@@ -47,7 +48,7 @@ describe("piece 13d — the whole, green, in a made World (SPEC §8.7 A.1, A.5)"
     const T = join(R, "foundation/tests");
     expect(judgedOf(outcome)).toEqual([
       { file: N, args: [bench, "status"], timeoutMs: 120_000 },
-      { file: join(P, "node_modules/.bin/tsc"), args: ["-p", "foundation/tsconfig.json"], timeoutMs: 300_000 },
+      { file: N, args: [join(P, "node_modules/typescript/bin/tsc"), "-p", "foundation/tsconfig.json"], timeoutMs: 300_000 },
       { file: N, args: [bench, "up"], timeoutMs: 240_000 },
       { file: N, args: [chain, "inventory"], timeoutMs: 120_000 },
       { file: N, args: [chain, "up"], timeoutMs: 120_000 },
@@ -55,9 +56,11 @@ describe("piece 13d — the whole, green, in a made World (SPEC §8.7 A.1, A.5)"
       { file: N, args: [chain, "outside", "--before", `${run}/clean.fresh.inventory.txt`, "--check", `${T}/outside/expected/real.outside.txt`], timeoutMs: 120_000 },
       { file: N, args: [chain, "separation", "--check", `${T}/separation/expected/real.separation.txt`], timeoutMs: 120_000 },
       { file: N, args: [chain, "rows"], timeoutMs: 120_000 },
+      { file: N, args: [chain, "inventory"], timeoutMs: 120_000 },
       { file: N, args: [bench, "auditor"], timeoutMs: 120_000 },
       { file: N, args: [chain, "snapshot"], timeoutMs: 120_000 },
       { file: N, args: [chain, "outside", "--before", `${run}/clean.fresh.inventory.txt`], timeoutMs: 120_000 },
+      { file: N, args: [chain, "outside", "--before", `${run}/before-auditor.inventory.txt`], timeoutMs: 120_000 },
       { file: N, args: [chain, "separation"], timeoutMs: 120_000 },
       { file: N, args: [chain, "rows", "--kept", `${run}/clean.rows.txt`], timeoutMs: 120_000 },
       { file: N, args: [bench, "down"], timeoutMs: 120_000 },
@@ -74,30 +77,31 @@ describe("piece 13d — the whole, green, in a made World (SPEC §8.7 A.1, A.5)"
       { file: N, args: [chain, "separation", "--check", `${T}/separation/expected/real.separation.txt`], timeoutMs: 120_000 },
       { file: N, args: [bench, "down"], timeoutMs: 120_000 },
       { file: N, args: [bench, "status"], timeoutMs: 120_000 },
-      { file: join(P, "foundation/tests/node_modules/.bin/vitest"), args: ["run", "--config", "foundation/tests/vitest.config.ts"], timeoutMs: 5_400_000 },
-      { file: N, args: [join(P, "foundation/lock/src/cli.ts"), "verify", "--all", "--rev", "HEAD"], timeoutMs: 5_400_000 },
-      { file: N, args: [bench, "down"], timeoutMs: 120_000 },
+      { file: N, args: [join(P, "foundation/tests/node_modules/vitest/vitest.mjs"), "run", "--config", "foundation/tests/vitest.config.ts", "--allowOnly=false", "--retry=0", "--expect.requireAssertions"], timeoutMs: 5_400_000 },
+      { file: N, args: [join(P, "foundation/lock/src/cli.ts"), "verify", "--all", "--rev", repository.head], timeoutMs: 5_400_000 },
+      { file: N, args: [bench, "down"], timeoutMs: 320_000 },
       { file: N, args: [bench, "status"], timeoutMs: 120_000 },
     ]);
     expectGreen(outcome, { rev: repository.head, fromSaid: `from=${repository.from} files=3` });
 
-    // The tree's state is asked by §8.2's own call; from's ancestry by §8.4 step 15's.
+    // The tree's state is asked by §8.2's own call, and asked again after the removal (§9.1 item 1).
     const gitCalls = made.calls.filter((call) => call.kind === "git").map((call) => call.called.args);
     const statusCalls = gitCalls.filter((args) => args.includes("status"));
-    expect(statusCalls.length, "git status asked").toBeGreaterThan(0);
+    expect(statusCalls.length, "git status asked at the opening and again after the removal").toBe(2);
     for (const args of statusCalls) {
-      expect(args.slice(args.indexOf("status"))).toEqual(["status", "--porcelain", "--untracked-files=all", "--", "foundation", "db", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]);
+      expect(args).toEqual(["--no-replace-objects", "-C", R, "status", "--porcelain", "--untracked-files=all", "--", "foundation", "db", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]);
     }
+    // §9.1 item 4: from's commit asked as git spells it, then its ancestry, then the chain at it by chain-at.
+    const fromsCommit = gitCalls.filter((args) => args.includes(`${repository.from}^{commit}`));
+    expect(fromsCommit).toEqual([["--no-replace-objects", "-C", R, "rev-parse", "-q", "--verify", `${repository.from}^{commit}`]]);
     const ancestry = gitCalls.filter((args) => args.includes("merge-base"));
-    expect(ancestry.length, "git merge-base asked").toBeGreaterThan(0);
-    for (const asked of ancestry) {
-      const at = asked.indexOf("merge-base");
-      expect(asked.slice(at, at + 3)).toEqual(["merge-base", "--is-ancestor", repository.from]);
-      expect(["HEAD", repository.head]).toContain(asked[at + 3]);
-      expect(asked.length, "nothing after HEAD").toBe(at + 4);
-    }
+    expect(ancestry).toEqual([["--no-replace-objects", "-C", R, "merge-base", "--is-ancestor", repository.from, repository.head]]);
+    const chainAt = made.calls.filter((call) => call.kind === "chain-at");
+    expect(chainAt.map((call) => ({ file: call.called.file, args: call.called.args, timeoutMs: call.called.timeoutMs, env: call.called.env, nn: call.nn }))).toEqual([
+      { file: N, args: [join(P, "foundation/bench-command/src/chain-at.ts"), R, repository.from, `${run}/from`], timeoutMs: 60_000, env: undefined, nn: "15" },
+    ]);
 
-    // The chain at `from`, as chainAt wrote it under <run>/from: the first commit's files — not HEAD's, not the working tree's.
+    // The chain at `from`, as chain-at wrote it under <run>/from: the first commit's files — not HEAD's, not the working tree's.
     const expected = Object.fromEntries(Object.entries(FROM_CHAIN).map(([path, text]) => [path, Buffer.from(text)]));
     expect(filesUnder(join(run, "from"))).toEqual(expected);
     expect(made.calls.find((call) => call.words[0] === "up" && call.words[1] === "--root")?.rootFiles).toEqual(expected);
@@ -107,6 +111,13 @@ describe("piece 13d — the whole, green, in a made World (SPEC §8.7 A.1, A.5)"
   it("A.1 with pnpm not there (pnpm --version could not be started): BENCH_ON says pnpm=absent, and the whole runs green as before", async () => {
     const repository = aThrowaway();
     const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", model: { pnpm: undefined } }));
+    expectGreen(outcome, { rev: repository.head, fromSaid: `from=${repository.from} files=3`, pnpm: "absent" });
+  });
+
+  it("§8.9 item 7: pnpm --version ending non-zero — a version printed all the same, exit 1 — is pnpm=absent, and the whole runs green", async () => {
+    const repository = aThrowaway();
+    const failing: Script = (call) => (call.kind === "pnpm" ? answering(["11.10.0"], 1) : undefined);
+    const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", script: failing }));
     expectGreen(outcome, { rev: repository.head, fromSaid: `from=${repository.from} files=3`, pnpm: "absent" });
   });
 
@@ -134,7 +145,7 @@ describe("piece 13d — the whole, green, in a made World (SPEC §8.7 A.1, A.5)"
 
   it("§8.3 the witness judges nothing: a summary of every try timed out and none answered is a line of the run — BENCH_WITNESS says it as it is — never its verdict: the whole is green", async () => {
     const repository = aThrowaway();
-    const witnessSays = { answered: 0, slowestMs: 0, timeouts: 9, lagMaxMs: 10_041 };
+    const witnessSays = { answered: 0, slowestMs: 0, timeouts: 9, lagMaxMs: 10_041, notKept: 0 };
     const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", witnessSays }));
     expectGreen(outcome, { rev: repository.head, fromSaid: `from=${repository.from} files=3` });
     expect(outcome.said.at(-3)).toBe("BENCH_WITNESS answered=0 slowest_ms=0 timeouts=9 lag_max_ms=10041");

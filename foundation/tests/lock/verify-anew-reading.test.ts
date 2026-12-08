@@ -1,10 +1,11 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { expectGreen } from "./fixtures/expect-green.ts";
 import { expectRefused } from "./fixtures/expectations.ts";
-import { OTHER_PIECE, OTHER_SUBJECT, PIECE } from "./fixtures/fixture-files.ts";
+import { OTHER_PIECE, OTHER_SUBJECT, PIECE, json } from "./fixtures/fixture-files.ts";
 import { command, commit, copyOf, fixtureOfOneFile, git, read, stage, writeLock } from "./fixtures/fixture-repo.ts";
 import {
   LOCK_PATH,
+  ILL_FORMED,
   NOT_REASONS,
   OTHER_LOCK_PATH,
   REASONS_AT_THEIR_BOUNDS,
@@ -45,7 +46,19 @@ const NOT_RECORDS: [string, unknown][] = [
   ["a list holding a list", [[REASON]]],
   ["a list whose first text is of no character, a reason after it", ["", REASON]],
   ...NOT_REASONS.map(([what, text]): [string, unknown] => [`a list holding, after a reason, a text ${what}`, [REASON, text]]),
+  // §9.4 item 2: written into the file as JSON's escape spells a lone surrogate — no command line can carry one.
+  ...ILL_FORMED.map(([what, text]): [string, unknown] => [`a list holding, after a reason, a text ${what}`, [REASON, text]]),
 ];
+
+describe("seen first (SPEC §9.4 item 2): a surrogate standing alone reaches the file as JSON's escape spells it", () => {
+  it("the record written by hand holds the six characters of the escape, never the replacement character, and reads back as the lone surrogate", () => {
+    const lone = `a${String.fromCodePoint(0xd800)}b`;
+    const escape = `${"\\"}ud800`;
+    expect(json([lone])).toBe(`[\n  "a${escape}b"\n]\n`);
+    expect((JSON.parse(json([lone])) as string[])[0]).toBe(lone);
+    expect(json([lone]).includes(String.fromCodePoint(0xfffd))).toBe(false);
+  });
+});
 
 describe("verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1)", { timeout: 120_000 }, () => {
   it.each(NOT_RECORDS)("remade: %s → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood", async (_what, remade) => {

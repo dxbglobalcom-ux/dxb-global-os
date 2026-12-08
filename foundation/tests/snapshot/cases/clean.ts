@@ -3,6 +3,7 @@ import { Client } from "pg";
 import { expect } from "vitest";
 import { connectionString } from "@dxb-foundation/bench";
 import { snapshotOf } from "@dxb-foundation/chain";
+import { connectSayingWhereItStopped } from "../../bench/fixtures/where-a-connect-stopped.ts";
 import { chainCommand } from "../../chain/fixtures/command.ts";
 import { columnOf, ledgerToTheInstant } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
@@ -40,7 +41,7 @@ const HOSTILE = {
 async function sessionSays(address: string, names: readonly string[]): Promise<Record<string, string>> {
   const client = new Client({ connectionString: address, connectionTimeoutMillis: 10_000 });
   client.on("error", () => undefined);
-  await client.connect();
+  await connectSayingWhereItStopped(client);
   try {
     const said: Record<string, string> = {};
     for (const name of names) said[name] = String((await client.query({ text: "select pg_catalog.current_setting($1)", values: [name], rowMode: "array" })).rows[0]?.[0]);

@@ -9,6 +9,7 @@ import { installerOn } from "../roles/fixtures/catalogue.ts";
 import { auditorsStanding, beforeTheChain, measuredFirst, seenFirst } from "./cases/before-the-call.ts";
 import { itReads } from "./cases/it-reads.ts";
 import { itWritesNothing } from "./cases/it-writes-nothing.ts";
+import { theReadBack } from "./cases/the-read-back.ts";
 import { outside } from "./cases/outside.ts";
 import { theCall, theCallAgain, afterDown } from "./cases/the-call.ts";
 import { theChainGrew } from "./cases/the-chain-grew.ts";
@@ -86,6 +87,7 @@ describe("piece 13c — the auditor's read login on a fresh instance: it reads o
   theChainGrew(aCase, run);
   theSecret(aCase, run);
   theChainsProof(aCase, run);
+  theReadBack(aCase, run);
 
   atTheEnd("what the module made, it removed: its throwaway login gone; no role, schema, relation, function, type or database of its prefix stands, and no hstore", LOOK_MS, async () => {
     if (run.bare !== undefined) await removeTheThrowaway(theBareLogin(run));

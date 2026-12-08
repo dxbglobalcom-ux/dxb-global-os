@@ -7,6 +7,7 @@
 // sees that the variables it planted do reach a session nobody guards.
 import { Client } from "pg";
 import { applyChain } from "@dxb-foundation/chain";
+import { connectSayingWhereItStopped } from "../../bench/fixtures/where-a-connect-stopped.ts";
 import type { RanApart } from "./command.ts";
 
 const [connectionString, statePath, root, asked] = process.argv.slice(2);
@@ -14,7 +15,7 @@ if (!connectionString || !statePath || !root) throw new Error("three words, or f
 
 async function answeredByAPlainSession(question: string): Promise<Record<string, unknown>> {
   const plain = new Client({ connectionString });
-  await plain.connect();
+  await connectSayingWhereItStopped(plain);
   try {
     const { rows } = await plain.query(question);
     return rows[0] ?? {};

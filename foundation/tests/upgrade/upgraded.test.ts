@@ -7,6 +7,7 @@ import { rowsOf } from "@dxb-foundation/chain";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
+import { connectSayingWhereItStopped } from "../bench/fixtures/where-a-connect-stopped.ts";
 import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "../bench/fixtures/real-bench.ts";
 import { DESTROY_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { expectChainSaid, fixtureEqual, linesOf } from "../snapshot/fixtures/changes.ts";
@@ -60,7 +61,7 @@ const C_LOST_AND_BACK = [
 async function aPlainSessionReads(address: string, sql: string): Promise<unknown> {
   const client = new Client({ connectionString: address, connectionTimeoutMillis: 10_000 });
   client.on("error", () => undefined);
-  await client.connect();
+  await connectSayingWhereItStopped(client);
   try {
     return (await client.query({ text: sql, rowMode: "array" })).rows[0]?.[0];
   } finally {

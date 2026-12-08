@@ -16,7 +16,7 @@ import { COMMAND_MS, LOOK_MS, type Step, type TheRun } from "../fixtures/the-mod
 // SPEC §7.1 and §7.4 item 1: the call — its answer, what it leaves, run again, and its refusals as every call's.
 
 /** What a call that must change nothing must leave as it found: the file, the role's row, and every ACL entry naming it in the three schemas. */
-async function whatTheCallLeaves(): Promise<{ file: ReturnType<typeof auditorFileNow>; oid: unknown; reach: Awaited<ReturnType<typeof reachOf>> }> {
+export async function whatTheCallLeaves(): Promise<{ file: ReturnType<typeof auditorFileNow>; oid: unknown; reach: Awaited<ReturnType<typeof reachOf>> }> {
   const oid = await onTheInstance((installer) => valueOf(installer, "select oid::text from pg_catalog.pg_roles where rolname = $1", [AUDITOR]));
   return { file: auditorFileNow(), oid, reach: await reachOf([AUDITOR], THE_THREE) };
 }

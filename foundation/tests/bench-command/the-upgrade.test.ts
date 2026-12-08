@@ -1,20 +1,24 @@
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { removeTheRepositories } from "../upgrade/fixtures/a-repository.ts";
+import { git, removeTheRepositories } from "../upgrade/fixtures/a-repository.ts";
 import { filesUnder } from "./fixtures/the-model.ts";
-import { expectExported } from "./fixtures/the-package.ts";
+import { expectExported, isARowsText } from "./fixtures/the-package.ts";
 import { expectGreen, expectRedAt, runTheCommand, type Outcome } from "./fixtures/the-run.ts";
 import { BOUND } from "./fixtures/the-steps.ts";
+import { CLEAN_ROWS, CLEAN_ROWS_SPELLED_OTHERWISE, GIVEN_ROWS } from "./fixtures/the-texts.ts";
 import { AN_UNKNOWN_ID, FROM_CHAIN, ROWS_SQL, aThrowaway, put, removeFromTheTree, type Made } from "./fixtures/the-throwaway.ts";
-import { aGivingThatChangesNothing } from "./fixtures/the-ways.ts";
-import { aMadeWorld, answering, type Script } from "./fixtures/the-world.ts";
+import { aGivingThatChangesNothing, theChainAt } from "./fixtures/the-ways.ts";
+import { aMadeWorld, answering, at, notEnding, printing, together, type Script } from "./fixtures/the-world.ts";
 import type { Model } from "./fixtures/the-model.ts";
 
-// Piece 13's SPEC §8.4 steps 15–19 and §8.7 A.6, in a made World: the upgrade's rules. from.txt must be a full commit
-// id and a newline, an ancestor of HEAD, a revision git knows — else red at upgrade-from, each said; `chain up --root`
-// is given the directory chainAt wrote, each file the bytes of the `from` commit; with a rows file, its bytes are given
-// to psql inside the container first seen to be the bench's database container, as supabase_admin, ON_ERROR_STOP on,
-// and the rows must be seen given by their effect; without one, `rows=none`, and steps 20–24 still run.
+// Piece 13's SPEC §8.4 steps 15–19 and §8.7 A.6, as §9.1 items 4 and 13 change them, in a made World: the upgrade's
+// rules. from.txt must be a full commit id and a newline, a commit git knows as that very id, an ancestor of HEAD — else
+// red at upgrade-from, each said; the chain at it is written by the package's own chain-at, started as a program at
+// git's bound, and `chain up --root` is given the directory it wrote, each file the bytes of the `from` commit; with a
+// rows file, its bytes are given to psql inside the container first inspected to be the bench's database container, as
+// supabase_admin, ON_ERROR_STOP on, and each rows answer must be a rows' text by the chain's own strict reader, the
+// rows seen given by a difference in what the two answers hold, not in their bytes; without one, `rows=none`, and steps
+// 20–24 still run.
 
 afterAll(() => removeTheRepositories());
 
@@ -36,7 +40,10 @@ const MALFORMED: [string, Made["fromTxt"]][] = [
   ["nothing", () => ""],
 ];
 
-describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6)", () => {
+/** The step-19 rows answers (k 1 and 2) printed as given — the giving as the model does it. */
+const theRowsAnswering = (first: string, second: string): Script => together(at("19", 1, () => printing(first)), at("19", 2, () => printing(second)));
+
+describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13)", () => {
   it("the package exports what this file uses: theBenchCommand", () => {
     expectExported(["theBenchCommand"]);
   });
@@ -47,9 +54,9 @@ describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6
       expectRedAt(outcome, "15", 0, "from-malformed");
     });
 
-    it("no from.txt at all → BENCH_RED step=upgrade-from (what it says is not pinned: §8.7 names no word for it)", async () => {
+    it("no from.txt at all → BENCH_RED step=upgrade-from said=from-missing", async () => {
       const { outcome } = await theRun({ fromTxt: null });
-      expectRedAt(outcome, "15", 0);
+      expectRedAt(outcome, "15", 0, "from-missing");
     });
 
     it("from.txt naming a commit git knows that is no ancestor of HEAD (a commit beside its history) → BENCH_RED step=upgrade-from said=from-not-an-ancestor", async () => {
@@ -62,13 +69,51 @@ describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6
       expectRedAt(outcome, "15", 0, "from-unknown");
     });
 
-    it("green: said from=<id> files=<n>; chain up --root given the directory chainAt wrote under <run>/from, each file the bytes of the from commit — not HEAD's", async () => {
+    it("§9.1 item 4: from.txt naming an annotated tag's own id, the tag on the first commit — git peels it to a commit whose id is not the one named → BENCH_RED step=upgrade-from said=from-not-a-commit; chain-at not started", async () => {
+      const repository = aThrowaway();
+      git(repository.repo, "tag", "-a", "the-from", "-m", "a tag object on the first commit", repository.from);
+      const tag = git(repository.repo, "rev-parse", "the-from");
+      expect(tag).not.toBe(repository.from);
+      put(repository.repo, "foundation/tests/upgrade/real/from.txt", `${tag}\n`);
+      git(repository.repo, "add", "-A");
+      git(repository.repo, "commit", "-q", "-m", "from.txt naming the tag object");
+      const head = git(repository.repo, "rev-parse", "HEAD");
+      const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole" }));
+      expect(outcome.said[1]).toBe(`BENCH_REV rev=${head} tree=clean`);
+      expectRedAt(outcome, "15", 0, "from-not-a-commit");
+      expect(outcome.made.calls.filter((call) => call.kind === "chain-at"), "chain-at not started").toEqual([]);
+    });
+
+    it("from.txt naming a tree's full id (the first commit's tree): git knows no commit by it → BENCH_RED step=upgrade-from said=from-unknown", async () => {
+      const repository = aThrowaway();
+      const tree = git(repository.repo, "rev-parse", `${repository.from}^{tree}`);
+      put(repository.repo, "foundation/tests/upgrade/real/from.txt", `${tree}\n`);
+      git(repository.repo, "add", "-A");
+      git(repository.repo, "commit", "-q", "-m", "from.txt naming a tree");
+      const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole" }));
+      expectRedAt(outcome, "15", 0, "from-unknown");
+    });
+
+    it("git's merge-base not ending → BENCH_RED step=upgrade-from said=did-not-end; chain-at not started", async () => {
+      const { outcome } = await theRun({}, { script: (call) => (call.kind === "git" && call.called.args.includes("merge-base") ? notEnding() : undefined) });
+      expectRedAt(outcome, "15", 0, "did-not-end");
+      expect(outcome.made.calls.filter((call) => call.kind === "chain-at")).toEqual([]);
+    });
+
+    it("chain-at refusing (CHAIN_AT_REFUSED not-a-file, exit 2) → BENCH_RED step=upgrade-from said=CHAIN_AT_REFUSED not-a-file", async () => {
+      const { outcome } = await theRun({}, { script: theChainAt(() => answering(["CHAIN_AT_REFUSED not-a-file"], 2)) });
+      expectRedAt(outcome, "15", 0, "CHAIN_AT_REFUSED not-a-file");
+    });
+
+    it("green: said from=<id> files=<n>; chain-at started once at git's bound, its output kept among step 15's programs; chain up --root given the directory it wrote under <run>/from, each file the bytes of the from commit — not HEAD's", async () => {
       const { outcome, from, head } = await theRun({});
       expectGreen(outcome, { rev: head, fromSaid: `from=${from} files=3` });
       const atFrom = Object.fromEntries(Object.entries(FROM_CHAIN).map(([path, text]) => [path, Buffer.from(text)]));
       const root = outcome.made.calls.find((call) => call.judged && call.words[0] === "up" && call.words[1] === "--root");
       expect(root?.words[2]).toBe(join(outcome.at.run, "from"));
       expect(root?.rootFiles).toEqual(atFrom);
+      const chainAt = outcome.made.calls.filter((call) => call.kind === "chain-at");
+      expect(chainAt.map((call) => [call.nn, call.called.timeoutMs, call.ran?.stdout])).toEqual([["15", BOUND.git, "CHAIN_AT files=3\n"]]);
     });
 
     it("--only proof on a working tree whose chain differs from every commit (a file of db/ changed, one removed, one untracked): the chain at from is still the from commit's, bytes and all", async () => {
@@ -85,7 +130,15 @@ describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6
   });
 
   describe("the rows given", () => {
-    it("with a rows file: its bytes given once, to psql inside the bench's database container — first seen to be it — as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green", async () => {
+    it("§9.1 item 13: the chain exports its own strict reader of a rows' text — isARowsText: the clean rows and the rows spelled otherwise are rows' texts; lines out of the order of their bytes, a missing final newline, an empty line, a row that is no JSON object, an inventory's first line are not", () => {
+      expectExported(["isARowsText"]);
+      const read = isARowsText();
+      const reversed = ["rows-format 1", ...CLEAN_ROWS.split("\n").slice(1, -1).reverse()].map((line) => `${line}\n`).join("");
+      expect([read(CLEAN_ROWS), read(CLEAN_ROWS_SPELLED_OTHERWISE), read(GIVEN_ROWS), read("rows-format 1\n")]).toEqual([true, true, true, true]);
+      expect([read(reversed), read(CLEAN_ROWS.slice(0, -1)), read(CLEAN_ROWS.replace("\nrow os.liveness", "\n\nrow os.liveness")), read("rows-format 1\nrow os.liveness [1]\n"), read("inventory-format 1\n")]).toEqual([false, false, false, false, false]);
+    });
+
+    it("with a rows file: its bytes given once, to psql inside the bench's database container — inspected first by its own id — as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green", async () => {
       const { outcome, from, head } = await theRun({});
       expectGreen(outcome, { rev: head, fromSaid: `from=${from} files=3` });
       const { givings } = outcome.made.model;
@@ -97,10 +150,15 @@ describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6
       const calls = outcome.made.calls;
       const exec = calls.find((call) => call.kind === "docker" && call.words.includes("psql"));
       expect(exec?.called.timeoutMs).toBe(BOUND.giving);
-      expect(calls.filter((call) => call.kind === "docker" && call.started < (exec?.started ?? 0) && !call.words.includes("psql")).length, "a container looked at before psql is started in it").toBeGreaterThan(0);
+      // §9.1 item 15: "looked at first" is held by the inspect itself — of the very container the exec names, by its full id.
+      const container = giving?.container?.id ?? "";
+      expect(exec?.words.slice(0, 3)).toEqual(["exec", "-i", container]);
+      const inspect = calls.find((call) => call.kind === "docker" && call.words[0] === "inspect" && call.words.at(-1) === container);
+      expect(inspect, "docker inspect of the container psql is started in").toBeDefined();
+      expect(inspect?.started ?? Number.POSITIVE_INFINITY, "the inspect before the exec").toBeLessThan(exec?.started ?? 0);
+      expect(inspect?.ran?.code, "the inspect answered").toBe(0);
       const rowsTexts = calls.filter((call) => call.judged && call.nn === "19").map((call) => call.ran?.stdout);
-      expect(rowsTexts.length).toBe(2);
-      expect(rowsTexts[0] === rowsTexts[1], "the second rows text differs from the first").toBe(false);
+      expect(rowsTexts).toEqual([CLEAN_ROWS, GIVEN_ROWS]);
     });
 
     it("a giving that changes nothing (psql answering done, exit 0) → BENCH_RED step=upgrade-rows-given said=rows-not-seen-given", async () => {
@@ -108,10 +166,32 @@ describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6
       expectRedAt(outcome, "19", 2, "rows-not-seen-given");
     });
 
+    it("§9.1 item 13: a giving after which the rows read the same in what they hold, spelled otherwise (every row's keys in another order, the lines sorted again) → BENCH_RED step=upgrade-rows-given said=rows-not-seen-given", async () => {
+      const { outcome } = await theRun({}, { script: theRowsAnswering(CLEAN_ROWS, CLEAN_ROWS_SPELLED_OTHERWISE) });
+      expectRedAt(outcome, "19", 2, "rows-not-seen-given");
+    });
+
+    it("§9.1 item 13: a second answer that holds other rows, read by the strict reader, is seen given — green", async () => {
+      const { outcome, from, head } = await theRun({}, { script: theRowsAnswering(CLEAN_ROWS_SPELLED_OTHERWISE, GIVEN_ROWS) });
+      expectGreen(outcome, { rev: head, fromSaid: `from=${from} files=3` });
+    });
+
+    it.each<[string, string, number]>([
+      ["the first answer garbage (§8.9 item 7)", "rows-format 1\nnot a row\n", 1],
+      ["the first answer's lines out of the order of their bytes (§9.1 item 13: the strict reader)", ["rows-format 1", ...CLEAN_ROWS.split("\n").slice(1, -1).reverse()].map((line) => `${line}\n`).join(""), 1],
+      ["the first answer without its final newline", CLEAN_ROWS.slice(0, -1), 1],
+      ["the second answer's lines out of the order of their bytes", ["rows-format 1", ...GIVEN_ROWS.split("\n").slice(1, -1).reverse()].map((line) => `${line}\n`).join(""), 2],
+      ["the second answer an inventory's first line alone", "inventory-format 1\n", 2],
+    ])("%s, exit 0 → BENCH_RED step=upgrade-rows-given said=no-rows-text", async (_what, text, k) => {
+      const { outcome } = await theRun({}, { script: at("19", k, () => printing(text)) });
+      expectRedAt(outcome, "19", k, "no-rows-text");
+      if (k === 1) expect(outcome.made.model.givings, "nothing given after a first answer that is no rows' text").toEqual([]);
+    });
+
     it("a refused giving (psql stopping at the first error, exit 3) → BENCH_RED step=upgrade-rows-given; the second rows is not started", async () => {
       const refused: Script = (call) => (call.kind === "docker" && call.words.includes("psql") ? answering([], 3, 'psql:<stdin>:1: ERROR:  relation "os.liveness" does not exist\n') : undefined);
       const { outcome } = await theRun({}, { script: refused });
-      expectRedAt(outcome, "19", 1);
+      expectRedAt(outcome, "19", 1, "exit=3");
     });
 
     it("without a rows file: said rows=none, no psql started, both rows texts kept, and steps 20–24 still run — green", async () => {
@@ -121,16 +201,24 @@ describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6
       expect(outcome.made.model.givings).toEqual([]);
     });
 
-    it("the container named as the bench's database but labelled another project's: nothing is started in it → BENCH_RED step=upgrade-rows-given", async () => {
+    it("the container named as the bench's database but labelled another project's: nothing is started in it → BENCH_RED step=upgrade-rows-given said=no-database-container", async () => {
       const { outcome } = await theRun({}, { model: { database: { name: "supabase_db_DxB_Foundation", project: "Another_Project" } } });
-      expectRedAt(outcome, "19", 1);
+      expectRedAt(outcome, "19", 1, "no-database-container");
       expect(outcome.made.model.givings, "psql started in no container").toEqual([]);
     });
 
-    it("the container labelled the bench's project but named otherwise: nothing is started in it → BENCH_RED step=upgrade-rows-given", async () => {
+    it("the container labelled the bench's project but named otherwise: nothing is started in it → BENCH_RED step=upgrade-rows-given said=no-database-container", async () => {
       const { outcome } = await theRun({}, { model: { database: { name: "supabase_db_Another", project: "DxB_Foundation" } } });
-      expectRedAt(outcome, "19", 1);
+      expectRedAt(outcome, "19", 1, "no-database-container");
       expect(outcome.made.model.givings, "psql started in no container").toEqual([]);
+    });
+
+    it("§9.1 item 15: the inspect answering another container's id for the one listed → nothing is started in it → BENCH_RED step=upgrade-rows-given said=no-database-container", async () => {
+      const anotherId = "f".repeat(64);
+      const lying: Script = (call) => (call.kind === "docker" && call.words[0] === "inspect" ? answering([`${anotherId} /supabase_db_DxB_Foundation DxB_Foundation`], 0) : undefined);
+      const { outcome } = await theRun({}, { script: lying });
+      expectRedAt(outcome, "19", 1, "no-database-container");
+      expect(outcome.made.model.givings).toEqual([]);
     });
   });
 });

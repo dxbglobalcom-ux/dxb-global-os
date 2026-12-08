@@ -10,8 +10,8 @@ import type { Model } from "./fixtures/the-model.ts";
 // Piece 13's SPEC §8.2 and §8.7 A.8, in a made World: before any step, the command refuses — BENCH_REFUSED <reason>,
 // exit 2 — when HEAD cannot be read (no-repository); for the whole, when `git status --porcelain --untracked-files=all
 // -- foundation db package.json pnpm-lock.yaml pnpm-workspace.yaml` prints anything (tree-differs) — `--only proof` runs
-// on such a tree and says tree=differs; and when `status`, asked first, answers anything but INSTANCE_ABSENT
-// (instance-stands) — and then nothing is started or removed: `down` never.
+// on such a tree and says tree=differs; and when `status`, asked first, answers anything but a last line that is
+// INSTANCE_ABSENT whole with exit 0 (instance-stands, §9.1 item 12) — and then nothing is started or removed: `down` never.
 
 afterAll(() => removeTheRepositories());
 
@@ -57,6 +57,8 @@ describe("piece 13d — the refusals (SPEC §8.2, §8.7 A.8)", () => {
       ["status answering INSTANCE_FOREIGN, exit 5 (a foreign one)", { instance: "foreign" }, undefined],
       ["status answering LOCK_REFUSED, exit 2 (anything but INSTANCE_ABSENT)", undefined, theStatusAnswering(answering(["LOCK_REFUSED"], 2))],
       ["status answering INSTANCE_ABSENT with exit 1 (anything but INSTANCE_ABSENT, exit 0)", undefined, theStatusAnswering(answering(["INSTANCE_ABSENT"], 1))],
+      ["status answering INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12: the word whole)", undefined, theStatusAnswering(answering(["INSTANCE_ABSENT except a volume"], 0))],
+      ["status answering INSTANCE_ABSENT and a space after it, exit 0", undefined, theStatusAnswering(answering(["INSTANCE_ABSENT "], 0))],
       ["status not ending (anything but INSTANCE_ABSENT)", undefined, theStatusAnswering(notEnding())],
     ];
     for (const mode of ["whole", "proof"] as Mode[]) {

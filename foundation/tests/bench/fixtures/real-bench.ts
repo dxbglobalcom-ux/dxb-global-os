@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { Client } from "pg";
 import { beforeAll, expect, it } from "vitest";
 import { instanceStatus, readInstances, type Identity } from "@dxb-foundation/bench";
+import { connectSayingWhereItStopped } from "./where-a-connect-stopped.ts";
 
 export const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 
@@ -185,7 +186,7 @@ export async function askInsideTheContainer(container: string, sql: string): Pro
 export async function withConnection<T>(database: string, work: (client: Client) => Promise<T>): Promise<T> {
   const connectionString = `postgresql://postgres:postgres@127.0.0.1:54522/${database}`;
   const client = new Client({ connectionString, connectionTimeoutMillis: 10_000 });
-  await client.connect();
+  await connectSayingWhereItStopped(client);
   try {
     return await work(client);
   } finally {

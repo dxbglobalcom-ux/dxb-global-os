@@ -10,6 +10,7 @@ import { Client } from "pg";
 import { expect } from "vitest";
 import * as bench from "@dxb-foundation/bench";
 import { closedToTheEnvironment, defaultStatePath } from "@dxb-foundation/bench";
+import { connectSayingWhereItStopped } from "../../bench/fixtures/where-a-connect-stopped.ts";
 import { valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { standingAt } from "../../roles/fixtures/the-logins-file.ts";
@@ -50,7 +51,7 @@ export async function asTheAuditor<T>(work: (client: Client) => Promise<T>): Pro
   const client = new Client(closedToTheEnvironment({ connectionString: theAuditorsAddress(), connectionTimeoutMillis: CONNECT_MS, applicationName: THE_TESTS_NAME }));
   client.on("error", () => undefined);
   try {
-    await client.connect();
+    await connectSayingWhereItStopped(client);
     expect(await whoIs(client)).toBe(`${AUDITOR} ${AUDITOR}`);
     return await work(client);
   } finally {

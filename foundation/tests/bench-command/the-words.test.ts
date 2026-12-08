@@ -10,13 +10,16 @@ import { expectExported, theRealWorld, wordsOf } from "./fixtures/the-package.ts
 
 // Piece 13's SPEC §8.2 and §8.7 A.15: the command's words. `wordsOf` reads the words after the CLI's own path
 // (`process.argv.slice(2)` — this test hand's reading of "argv"): none is the whole, `--only proof` the proof alone,
-// anything else undefined — the usage line, `usage: cli.ts [--only proof]`, exit 2, before anything is started. And
-// what the CLI gives the command, `theRealWorld()`: the command's own repository as both `programs` and `repository`,
-// `runs` the bench's state directory's `runs` (this user's home, from the password database), and the closed starter.
+// anything else undefined — the usage line, `usage: cli.ts [--only proof]`, exit 2, before anything is started. The
+// real cli.ts turns a rejection of theBenchCommand into its last line (§9.1 item 5; its stop, SIGHUP among the
+// signals, is a-stopped-proof-on-a-real-instance.test.ts's: it may make an instance). And what the CLI gives the
+// command, `theRealWorld()`: the command's own repository as both `programs` and `repository`, `runs` the bench's state
+// directory's `runs` (this user's home, from the password database), and the closed starter.
 
 afterAll(() => removeTheRepositories());
 
 const CLI = join(THE_CANDIDATE, "foundation/bench-command/src/cli.ts");
+const THROWING = join(THE_CANDIDATE, "foundation/tests/bench-command/fixtures/a-command-that-throws.ts");
 const SAYS_WHAT_IT_SEES = "process.stdout.write(JSON.stringify({ env: process.env, cwd: process.cwd() }))";
 
 describe("piece 13d — the command's words (SPEC §8.2, §8.7 A.15)", () => {
@@ -59,6 +62,16 @@ describe("piece 13d — the command's words (SPEC §8.2, §8.7 A.15)", () => {
       );
     });
     expect({ stdout: ended.stdout, code: ended.code }, ended.stderr).toEqual({ stdout: "usage: cli.ts [--only proof]\n", code: 2 });
+  });
+
+  it("§9.1 item 5, through the real cli.ts: a rejection of theBenchCommand — its command.ts served, by a load hook imported before the CLI, as one that throws an error of two lines — is the last line BENCH_RED step=command said=threw Error: <its first line>, exit 1", { timeout: 20_000 }, async () => {
+    wordsOf();
+    const ended = await new Promise<{ code: number | string | undefined; stdout: string; stderr: string }>((resolve) => {
+      execFile(process.execPath, ["--import", THROWING, CLI, "--only", "proof"], { cwd: THE_CANDIDATE, timeout: 15_000, killSignal: "SIGKILL", env: { PATH: process.env.PATH, HOME: userInfo().homedir } }, (error, stdout, stderr) =>
+        resolve({ code: error === null ? 0 : (error.code ?? error.signal ?? "killed"), stdout, stderr }),
+      );
+    });
+    expect({ stdout: ended.stdout, code: ended.code }, ended.stderr).toEqual({ stdout: "BENCH_RED step=command said=threw Error: a throw nobody expected\n", code: 1 });
   });
 
   it("§8.2 every line the command says is on stdout, one per event: theRealWorld's say, in a process of its own, writes the line and a newline on stdout and nothing on stderr", { timeout: 20_000 }, async () => {

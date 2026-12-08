@@ -9,8 +9,10 @@ import { everyTestFile, makesAnInstance, testsRoot, uncheckedRemovalsIn } from "
 
 const lines = (...text: string[]): string => text.join("\n");
 
-const AFTER_ALL = "an afterAll that does not end by removeTheInstanceAndProveItGone";
+const AFTER_ALL = "an afterAll that does not end by removeTheInstanceAndProveItGone or destroyInstance";
 const unseen = (removal: string, how: string): string => `${removal} whose failure is not seen: ${how}`;
+const NO_AFTER_ALL = "a module that makes an instance holds no afterAll";
+const THROWN_AWAY = "neither awaited nor returned";
 
 /** What the reader is given, the name of the file it is told it reads, and every offence it must name. */
 const PLANTED: [string, string, string, string[]][] = [
@@ -118,6 +120,81 @@ const PLANTED: [string, string, string, string[]][] = [
     lines("afterAll(() => rmSync(scratch, { recursive: true, force: true }));", 'it("status", async () => { await command("status", 1); });'),
     [],
   ],
+  // SPEC §9.3 item 2: the two more makers, the in-process modules' own checked removal, and the helper's call thrown away.
+  [
+    "an instance made in the module's own process by makeInstance, and no afterAll",
+    "a-module.test.ts",
+    lines("beforeAll(async () => {", "  lock = acquireHostLock();", "  await makeInstance(lock);", "});", 'it("works", () => {});'),
+    [`3 ${NO_AFTER_ALL}`],
+  ],
+  [
+    "makeInstance in a module whose afterAll removes nothing",
+    "a-module.test.ts",
+    lines("beforeAll(async () => { await makeInstance(lock); });", "afterAll(() => lock?.release());"),
+    [`2 ${AFTER_ALL}`],
+  ],
+  [
+    "makeInstance in a module whose afterAll awaits destroyInstance under its own host lock — the in-process modules' checked removal (SPEC 13b §6.3.2)",
+    "a-module.test.ts",
+    lines(
+      "beforeAll(async () => { if (madeHere) await makeInstance(lock); });",
+      "afterAll(async () => {",
+      "  try {",
+      "    if (lock !== undefined && madeHere) await destroyInstance(lock);",
+      "  } finally {",
+      "    lock?.release();",
+      "  }",
+      "}, DESTROY_MS);",
+    ),
+    [],
+  ],
+  [
+    "the bench command taken by theBenchCommand, in a module with no afterAll",
+    "a-module.test.ts",
+    lines('it("runs", async () => {', "  const run = theBenchCommand();", '  await run(world, "proof");', "});"),
+    [`2 ${NO_AFTER_ALL}`],
+  ],
+  [
+    "the bench command taken by theBenchCommand, in a module whose afterAll ends by the helper",
+    "a-module.test.ts",
+    lines("afterAll(async () => { await removeTheInstanceAndProveItGone(DESTROY_MS); }, DESTROY_MS);", 'it("runs", async () => { await theBenchCommand()(world, "proof"); });'),
+    [],
+  ],
+  [
+    "the helper called in the afterAll and thrown away — neither awaited nor returned",
+    "a-module.test.ts",
+    lines("afterAll(async () => {", "  removeTheInstanceAndProveItGone(DESTROY_MS);", "});", 'it("fresh", async () => { await command("fresh", 1); });'),
+    [`2 ${unseen("removeTheInstanceAndProveItGone", THROWN_AWAY)}`],
+  ],
+  [
+    "the helper thrown away at the end of its chain, and behind a condition",
+    "fixture.ts",
+    lines("removeTheInstanceAndProveItGone(1).then((said) => said).finally(() => undefined);", "madeHere && removeTheInstanceAndProveItGone(1);", "madeHere ? removeTheInstanceAndProveItGone(1) : undefined;"),
+    [`1 ${unseen("removeTheInstanceAndProveItGone", THROWN_AWAY)}`, `2 ${unseen("removeTheInstanceAndProveItGone", THROWN_AWAY)}`, `3 ${unseen("removeTheInstanceAndProveItGone", THROWN_AWAY)}`],
+  ],
+  [
+    "destroyInstance thrown away in the afterAll of a module that makes in its own process",
+    "a-module.test.ts",
+    lines("beforeAll(async () => { await makeInstance(lock); });", "afterAll(() => {", "  destroyInstance(lock);", "});"),
+    [`3 ${unseen("destroyInstance", THROWN_AWAY)}`],
+  ],
+  [
+    "the helper's promise returned — by an arrow's body, by a return, awaited at the end of its chain",
+    "a-module.test.ts",
+    lines(
+      "afterAll(() => removeTheInstanceAndProveItGone(DESTROY_MS), DESTROY_MS);",
+      "afterAll(async () => { return removeTheInstanceAndProveItGone(DESTROY_MS); });",
+      "afterAll(async () => { await removeTheInstanceAndProveItGone(DESTROY_MS).finally(() => removeTheChainRoots()); });",
+      'it("fresh", async () => { await command("fresh", 1); });',
+    ),
+    [],
+  ],
+  [
+    "what it does not follow, as its header says: the helper's promise kept in a variable — not judged, whatever is done with it after",
+    "a-module.test.ts",
+    lines("afterAll(async () => {", "  const removed = removeTheInstanceAndProveItGone(DESTROY_MS);", "  await removed;", "});", 'it("fresh", async () => { await command("fresh", 1); });'),
+    [],
+  ],
   [
     "the form only mentioned — in comments and in texts — by a file that makes no instance",
     "a-module.test.ts",
@@ -163,6 +240,10 @@ describe("piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3
         "snapshot/on-a-fresh-instance.test.ts",
         "upgrade/clean.test.ts",
         "upgrade/upgraded.test.ts",
+        // SPEC §9.3 item 2: made in the module's own process, and by the bench command.
+        "chain/on-the-bench.test.ts",
+        "passes/on-the-bench.test.ts",
+        "bench-command/the-proof-on-a-real-instance.test.ts",
       ]),
     );
   });
