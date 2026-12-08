@@ -85,12 +85,6 @@ C52's class is settled (his yes of 2026-11-22 is in the plan); B87, B88 and B89 
 line — B87 stands at stage 3 (its row), B88's plan is read before stage 2 (PLAN §6), B89 waits for his talk; B64's
 HR leg rides stage 2's lifecycle door and stage 4's lines; B05's books leg needs stage 3's money records.
 
-**Named, not the foundation's to settle:** B83's row says its first two Ramadan books must be submitted by about
-2026-12-28 (B83.md, the book line); the order file keeps "no line sells before the key is turned" (ORDER.md §4, his
-word of 2026-11-01); the core says revenue does not wait for the build and what can be set up now is set up at once.
-The foundation will not have turned its key by that date. Which of the three binds for these books is the book
-line's question and his — told to him once, in the report of 2026-12-08.
-
 ## 7. After the blind audit (2026-12-08, the same day)
 
 The adaptation and stage 1's cut were audited blind by GPT-6.2 Astra at xhigh and Fable 5.2 at high
