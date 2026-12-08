@@ -146,9 +146,11 @@ Fable's quota runs short (§1). His word on the level overrides: "bunu high'da d
   2026-11-17; "no code at low" is gone with it); code that deletes or moves data, touches money or the approval
   gate, security or permissions, runs in parallel or changes many places at once is written at `high`. A piece this
   section leaves at `medium` needs no lift when a medium `helper-writer` or `easy-writer` writes it.
-  On an important job code is normally written by Fable 5.2 at `high` — the lead judges the job and the piece —
-  by the lead, its fork, or a `helper-writer` opened at `high`
-  <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. The level given
+  **Who writes follows the piece's weight** <!-- CEO-OK: who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08 -->: Fable 5.2 manages and audits, and its
+  weekly quota is kept for that and for what most needs it. A very important piece is written by Fable 5.2 at
+  `high` — the lead, its fork, or a `helper-writer` opened at `high`; another important piece by Fable 5.2 at
+  `medium` or by Opus 5.5 at `max`; the rest of the code by Opus 5.5 at `max`, `xhigh` or `high`, the lead
+  choosing. Fable 5.2 writes nothing at `xhigh`: `xhigh` is for managing, and the lead may manage at `high`. The level given
   when a hand is opened (the Agent tool's `effort`) overrides the seat's own.
 - **The session's own level**, as the hook reads it: the newest, by timestamp, of the status line's record
   (`$XDG_RUNTIME_DIR/claude-ctx/<session>.json`, field `effort` — the session's setting, which a skill's lift
@@ -161,12 +163,12 @@ Fable's quota runs short (§1). His word on the level overrides: "bunu high'da d
 |---|---|---|---|
 | **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, writes the brief, verifies every piece and every fix, puts the pieces together, runs the tests, commits, tells him; writes what it keeps — as a rule the job's spine, the part the rest hangs on | approves its own work; commits a piece it has not verified; asks him a technical question |
 | **Fork** | the lead's own copy (`subagent_type: "fork"`), its whole context | writes a piece that needs this conversation <!-- CEO-OK: fork-seat-no-size-2026-10-08 --> | commits |
-| **Writing helper** | `helper-writer` (Fable 5.2 · `medium`; opened at `high` on an important job — §2) | writes and tests a piece the lead specified; fixes an the auditor finding | commits; widens the piece <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
+| **Writing helper** | `helper-writer` (Fable 5.2 · `medium` for an important piece; opened at `high` for a very important one — §2) | writes and tests a piece the lead specified; fixes an the auditor finding | commits; widens the piece <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
+| **Opus writer** | a `claude` hand opened with `model: opus` at `max`, `xhigh` or `high` — the general writer of code and tests (§2) <!-- CEO-OK: who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08 --> | writes and tests the piece the lead specified | commits; widens the piece |
 | **Easy writer** | `easy-writer` (Opus 5.5 · `medium`) | writes and tests an easy piece of code the lead specified — narrow glue, a setting, a merge | commits; widens the piece; is given a piece §2 would write at `high` |
 | **Helper** | `helper` (Opus 5.5, read-only) — opened at `high`, or as Opus at `max`, in the build of the holding's foundation; at its own `medium`, or a Sonnet 5.5 at `high`, only for simple reading that brings the lead something <!-- CEO-OK: foundation-helpers-opus-high-or-max-medium-only-simple-reading-2026-12-08 --> | middle-to-hard work: reads code or documents at the source, measures, researches — from a freer brief | changes a file in the repository or under `~/.claude` (a temporary file for a measurement goes into a temporary folder) |
 | **Gatherer** | `gatherer` (Sonnet 5.5 · `medium`, read-only) | simple-to-middle work: gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
 | **Reader** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
-| **Escalation writer** | `builder` (Fable 5.2 · `xhigh`), one-shot | a piece the lead judges truly complex and important, from the start; or one that failed twice at `high` | is opened for a routine fix |
 | **Stand-in planner** | Opus 5.5 · `high` or `max` by the job's importance — the `Plan` agent, opened with that model and level <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 --> | writes the plan when Fable 5.2's quota runs short (§1) | is a standing step; audits; writes code |
 | **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `scripts/governance/refuter.sh` — the default's model is named here and in one line of `scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4); on a plan job, also the blind plan audit (§1) | writes; audits the same thing twice; sees the lead's reasoning or verdict |
 | **Second auditor** | Fable 5.2 — `high` — through `scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§1, §4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
@@ -179,7 +181,7 @@ it may read and do as much as it judges right; what it weighs is its own context
 <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->, and whether the piece can be done
 without knowing the whole <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. Its hands, by the work's
 difficulty: a `gatherer` gathers, extracts and lists; a `helper` reads at the source, researches and
-measures; an `easy-writer` may write an easy piece of code, a harder one is Fable 5.2's. The lead verifies
+measures; an `easy-writer` may write an easy piece of code, a harder one goes by its weight (§2, Code). The lead verifies
 what comes back, and brings him proposals of its own.
 
 **The quota is managed with the work** <!-- CEO-OK: quota-managed-with-the-work-2026-11-12 -->. On every
@@ -205,7 +207,7 @@ the hand's whole context. How large is too large the lead judges.
 |---|---|
 | **Lead** | the lead itself |
 | **Fork** | the fork, while the lead stays free to verify |
-| **Team** | `helper-writer`s at `medium` — at `high` on an important job (§2) — each its own piece, in parallel — an easy piece an `easy-writer`; `helper`s and `gatherer`s read and research beside them; the lead directs them |
+| **Team** | Opus writers and `helper-writer`s, each at the level its piece's weight gives (§2), each its own piece, in parallel — an easy piece an `easy-writer`; `helper`s and `gatherer`s read and research beside them; the lead directs them |
 | **Hybrid** | the fork writes the core; `helper-writer`s and `easy-writer`s the side pieces; `helper`s and `gatherer`s read |
 
 After the plan is talked through and he says yes, the lead looks at the job and chooses
@@ -225,21 +227,17 @@ four, not the default.
   judgement goes to the seat the table gives it.
 - Each writer gets a spec it can work from alone: the files, the
   behaviour, the measured facts it must not re-litigate, the test it writes first, what it reports.
-- Whoever writes — lead, fork, `helper-writer`, `easy-writer`, `builder` — writes by the principles in
+- Whoever writes — lead, fork, `helper-writer`, an Opus writer, `easy-writer` — writes by the principles in
   `references/engineering-craft/codebase-design.md` and, before hand-over, checks only its own lines once
   against its 12 smells: fixed there, or named with a reason. No extra agent, no extra round; the lead
   never sends work back on a smell <!-- CEO-OK: ye18-pocock-skills-trimmed-for-both-2026-10-19 -->.
 - The lead verifies each piece before it is committed — reads the diff, runs its tests — and commits
   only what it verified. Nobody else commits.
-- A piece that fails: a medium writer's goes to the lead or a fork at `high`; one that failed twice at
-  `high` goes to the `builder` at `xhigh`. A piece the lead sees as truly complex and important is opened at
-  `xhigh` from the start — the lead opens each writer at the level its piece wants (2026-11-16: the
-  "only after two failures" rule came from a vendor's price table for Opus 5.5, not from a measurement of ours);
-  no writer runs at `max`
-  <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->. An easy piece of code — one §2 lets be written
+- A piece that fails goes one step up: an Opus writer's to Opus 5.5 at `max` or to Fable 5.2 at `medium`, then
+  to Fable 5.2 at `high` — the lead, its fork or a `helper-writer`. The lead opens each writer at the level its
+  piece wants; no Fable 5.2 writer runs at `xhigh` or `max` <!-- CEO-OK: who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08 -->. An easy piece of code — one §2 lets be written
   at `medium` — may be written by the `easy-writer` on Opus 5.5
-  <!-- CEO-OK: lead-manages-hands-by-difficulty-2026-11-10 -->; every other piece is written by Fable 5.2: the
-  lead, its fork, the writing helper and the escalation writer <!-- CEO-OK: code-written-by-fable-5-2-2026-11-10 -->.
+  <!-- CEO-OK: lead-manages-hands-by-difficulty-2026-11-10 -->.
 
 ## 4. The audit — the auditor, Fable beside it on an important job
 

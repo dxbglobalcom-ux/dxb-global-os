@@ -4648,5 +4648,13 @@
     "conditions": "Said after the lead had opened two reading helpers at Opus medium, as the door's seat then read. The lead asked whether the door's line should be corrected to Opus high for the foundation; his answer was yes. His question in the same message — whether the way of managing the lead described should be saved as a door of its own — is not decided by this entry.",
     "session": "Fable 5.2 session 44f48551 (the foundation's lead) — dictated by him in the conversation, 2026-12-08 about 15:17 and 15:21.",
     "where": ".claude/skills/dxb-team3/SKILL.md §3 (the Helper seat)"
+  },
+  "who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08": {
+    "date": "2026-12-08",
+    "what": "Who does what in the holding's build, written once into the construction door instead of a new door: Fable 5.2 manages and audits; code is written by Opus 5.5 at max and high (xhigh too, the lead choosing); very important work is written by Fable 5.2 at high; other important work by Fable 5.2 at medium or Opus at max. Fable writes nothing at xhigh — xhigh is for managing only, and the lead may manage at high. The reason is the quota: Fable's does not last if it writes everything.",
+    "verbatim": "Tamam diyorum. Soru sordun ya, tamam derseniz. Evet, tamam diyorum. Yani çünkü kota çok hızlı gidiyor … denetimde Fable olsun, yönetimde Fable olsun, yazımda Opus, Max ve High olsun. Yani X High de olabilir yani. Artık size kalmış. Keşke bütün hepsini Fable'ya. Ben ilk öyle planladım. … Ama Fable kotası yetmiyor yani. Ama önemli işleri lütfen Fable High ile yazın. … Fable çok önemli işlerde dediğim gibi Fable High, sonra diğer önemli işlerde Fable Medium, Opus Max kullanılsın. Opus High da işte kullanılıyor. || (a few minutes earlier) Sen sakın XHide'e yazma bunu. XHide sadece yönetmede kullan. Hatta istiyorsan hide ile kullanabilirsin yönetmede.",
+    "conditions": "His yes to the lead's question whether to correct the door's who-writes lines once rather than open a fourth door. Gone with it (LAW A): the door's sentence that every piece but an easy one is written by Fable 5.2, and the escalation writer's seat (Fable 5.2 at xhigh). The agent definition `builder` stays in the repository and outside this door.",
+    "session": "Fable 5.2 session 44f48551 (the foundation's lead) — dictated by him in the conversation, 2026-12-08 about 15:25 and 15:47.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §2 (Code), §3"
   }
 }
