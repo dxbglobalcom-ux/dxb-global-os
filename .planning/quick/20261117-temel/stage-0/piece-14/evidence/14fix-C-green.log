@@ -1,0 +1,141 @@
+=== item 1 — the cases against the code (uncommitted, on HEAD db71eafd) — 2026-12-08T08:50:33Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/every-step-red.test.ts (115 tests) 11535ms
+ ✓ bench-command/the-removal.test.ts (71 tests) 7779ms
+ ✓ bench-command/only-proof.test.ts (103 tests) 9520ms
+
+ Test Files  3 passed (3)
+      Tests  289 passed (289)
+   Start at  09:50:33
+   Duration  29.58s (transform 234ms, setup 0ms, collect 430ms, tests 28.84s, environment 0ms, prepare 90ms)
+
+vitest exit=0
+
+=== item 2 — the modelled cases against the code — 2026-12-08T09:05:45Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/the-upgrade.test.ts (35 tests) 3656ms
+ ✓ bench-command/the-guard-before-the-rows.test.ts (18 tests) 2671ms
+
+ Test Files  2 passed (2)
+      Tests  53 passed (53)
+   Start at  10:05:45
+   Duration  6.92s (transform 227ms, setup 0ms, collect 364ms, tests 6.33s, environment 0ms, prepare 65ms)
+
+vitest exit=0
+
+=== item 2 — the real-instance case against the code, under the flock — 2026-12-08T09:05:58Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/the-guard-on-a-real-instance.test.ts (2 tests) 79558ms
+   ✓ piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > step 16's answer made to name another cluster: psql fed the guard carrying it, then rows.sql's bytes; the server answers its own cluster and psql stops at the guard's error → BENCH_RED step=upgrade-rows-given said=another-cluster, exit 1; the rows read before the removal are the rows before the giving; the instance removed; status INSTANCE_ABSENT  79281ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:05:58
+   Duration  79.97s (transform 206ms, setup 0ms, collect 281ms, tests 79.56s, environment 0ms, prepare 32ms)
+
+vitest exit=0
+status after: INSTANCE_ABSENT
+flock exit=0
+
+=== every file of foundation/tests/bench-command/ that needs no instance (18), against the code — 2026-12-08T09:09:50Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/every-step-red.test.ts (115 tests) 11157ms
+ ✓ bench-command/only-proof.test.ts (103 tests) 9990ms
+ ✓ bench-command/the-removal.test.ts (53 tests) 6360ms
+ ✓ bench-command/the-witness.test.ts (8 tests) 6160ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a server that answers: ANSWERED lines in probe.mjs's form, and the summary counts them — answered, the slowest first byte, no timeout, the largest lag; each try a startup message of protocol 3.0 for a login that is none of the bench's or the chain's  905ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a server that accepts and says nothing: a timeout at the bound the case gives (300 ms) — TIMEOUT_FIRST_BYTE, tcp= a time, first= the bound — and the summary counts the timeouts, none answered  1002ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a closed port: ERROR_ lines (ECONNREFUSED), tcp=-, and no throw; nothing answered, no timeout  600ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > §9.1 item 14: a log that cannot be written (its directory does not stand) loses its lines, never the run: no throw, the tries still counted, and notKept says how many lines were lost — every one  700ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > stopped, it tries no more: the log does not grow after stop  902ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > every 500 ms unless told otherwise: over 1.25 s, two to four tries  1251ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > stop ends it and nothing of it holds the process open: in a process of its own, started, stopped, its summary said — the process then ends by itself  797ms
+ ✓ bench-command/the-stop-between.test.ts (11 tests) 5676ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §8.9 item 7: told to stop during the removal of a run whose steps were all ok — the removal finishes, BENCH_STOPPED … step=removal: a run told to stop is never green > the whole: SIGTERM 300 ms into the removal's down  1689ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §8.9 item 7: told to stop during the removal of a run whose steps were all ok — the removal finishes, BENCH_STOPPED … step=removal: a run told to stop is never green > --only proof: SIGTERM 300 ms into the removal's down  1698ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §9.1 item 5: a run already red stays red when told to stop afterwards — red at 05, told during the removal → BENCH_RED step=clean-snapshot, exit 1; the removal whole  1582ms
+ ✓ bench-command/the-starter.test.ts (15 tests) 4073ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > a program over its bound (1.5 s) — run in a process group of its own — is stopped with the child it started, and the call throws did-not-end  1553ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > §9.1 item 3: a group that still stands 10 s after SIGKILL — the kernel's answer planted (process.kill spied: asked a signal of 0 for a group, it says the group stands), the clock run fast (fake timers): the starter rejects with did-not-die > a program that ends by itself at once: its group asked, standing; SIGTERM, the 200 s grace, SIGKILL, 10 s more — did-not-die  1124ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > §9.1 item 3: a group that still stands 10 s after SIGKILL — the kernel's answer planted (process.kill spied: asked a signal of 0 for a group, it says the group stands), the clock run fast (fake timers): the starter rejects with did-not-die > a program stopped at its bound (5 s on the clock) whose group never ends: did-not-die, not did-not-end  1127ms
+ ✓ bench-command/the-upgrade.test.ts (35 tests) 3512ms
+ ✓ bench-command/the-inventories.test.ts (52 tests) 3518ms
+ ✓ bench-command/the-stop.test.ts (7 tests) 2763ms
+   ✓ piece 13d — told to stop while a program runs (SPEC §8.4, §8.7 A.9, §9.1 item 7) > a second signal while the removal runs cuts nothing: the removal's down — a real one, ending by itself after 1.5 s — finishes, its status is asked; removed=INSTANCE_DOWN; BENCH_STOPPED signal=SIGTERM step=clean-snapshot, exit 143  1675ms
+   ✓ piece 13d — told to stop while a program runs (SPEC §8.4, §8.7 A.9, §9.1 item 7) > a stop told to one run is that run's: a run started after a stopped one is not stopped — green  302ms
+ ✓ bench-command/the-guard-before-the-rows.test.ts (18 tests) 2699ms
+ ✓ bench-command/the-revision.test.ts (12 tests) 1798ms
+ ✓ bench-command/only-what-it-made.test.ts (19 tests) 1693ms
+ ✓ bench-command/the-refusals.test.ts (27 tests) 1379ms
+ ✓ bench-command/the-records.test.ts (10 tests) 1262ms
+ ✓ bench-command/the-whole.test.ts (9 tests) 1258ms
+ ✓ bench-command/the-words.test.ts (19 tests) 485ms
+ ✓ bench-command/the-last-resort.test.ts (6 tests) 373ms
+ ✓ bench-command/the-look.test.ts (49 tests) 53ms
+
+ Test Files  18 passed (18)
+      Tests  568 passed (568)
+   Start at  10:09:50
+   Duration  67.47s (transform 363ms, setup 0ms, collect 1.39s, tests 64.21s, environment 1ms, prepare 560ms)
+
+vitest exit=0
+
+=== items 3 and 2 — B.1, the proof green on a real instance, against the code, under the flock — 2026-12-08T09:11:04Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests) 78486ms
+   ✓ piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; steps 03 and 17 said in-lines=0, 12 explained, 19 rows=given; the looks hold the auditor's own lines, written out; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT  78293ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:11:18
+   Duration  78.91s (transform 222ms, setup 0ms, collect 307ms, tests 78.49s, environment 0ms, prepare 31ms)
+
+vitest exit=0
+status after: INSTANCE_ABSENT
+flock exit=0
+
+=== a file my code could move — B.4 and B.2 on a real instance, against the code, under the flock — 2026-12-08T09:14:29Z
+flock held from 09:15:01
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests) 69521ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.4 an instance standing before the call → BENCH_REFUSED instance-stands, exit 2, and the same instance still stands; then it is removed and proved gone  34016ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.2 a failed run leaves no instance: one line of the repository's committed snapshot changed → BENCH_RED step=clean-snapshot said=SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the instance removed, proved; status INSTANCE_ABSENT  35314ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:15:02
+   Duration  69.91s (transform 203ms, setup 0ms, collect 271ms, tests 69.52s, environment 0ms, prepare 32ms)
+
+vitest exit=0
+status after: INSTANCE_ABSENT
+flock exit=0
+
+=== a file my code could move — B.3 and the real cli.ts told SIGHUP, on a real instance, against the code, under the flock — 2026-12-08T09:17:39Z
+flock held from 09:18:23
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (3 tests) 3014ms
+   ✓ piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > B.3 told to stop while the instance is being made (SIGTERM once a container of the project shows) → exit 143, last line BENCH_STOPPED signal=SIGTERM step=clean-up, the removal proved; status INSTANCE_ABSENT, no container carrying the project's label  1956ms
+   ✓ piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > §9.1 items 7, 15: the real cli.ts --only proof — a load hook imported before it giving its real world a throwaway repository with history to judge and a temporary runs, programs the candidate — told SIGHUP once BENCH_RUN is said, clean-up's up started in the same turn → exit 129; its lines exactly BENCH_ON, BENCH_REV rev=<the throwaway's HEAD> tree=clean, BENCH_RUN dir=<the one run's directory under runs>, no step line, BENCH_WITNESS, BENCH_INSTANCE removed=INSTANCE_DOWN|INSTANCE_ABSENT status=INSTANCE_ABSENT, last BENCH_STOPPED signal=SIGHUP step=clean-up, lines.txt the same; up stopped before it said INSTANCE_UP; status INSTANCE_ABSENT, no container carrying the project's label  866ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:18:23
+   Duration  3.39s (transform 198ms, setup 0ms, collect 267ms, tests 3.01s, environment 0ms, prepare 30ms)
+
+vitest exit=0
+status after: INSTANCE_ABSENT
+flock exit=0

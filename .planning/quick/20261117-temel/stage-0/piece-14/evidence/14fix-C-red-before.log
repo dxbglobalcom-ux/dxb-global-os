@@ -1,0 +1,1052 @@
+=== item 1 — the cases against today's code (HEAD db71eafd, product unchanged) — 2026-12-08T08:48:34Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench-command/every-step-red.test.ts (115 tests | 2 failed) 10707ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the package exports what this file uses: theBenchCommand 1ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 01 typecheck > the right exit with a wrong last line: a typecheck error printed, exit 0 → 01 is judged by its exit alone: ok, said as it printed it, and the whole green 175ms
+   × piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 01 typecheck > the right last line (none) with a wrong exit: nothing printed, exit 2 → BENCH_RED step=typecheck said=exit=2 46ms
+     → the judged programs: through the red one, then the removal's alone: expected [ …(4) ] to deeply equal [ …(2) ]
+   × piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 01 typecheck > its program 1 did not end: stopped at its bound → BENCH_RED step=typecheck said=did-not-end 44ms
+     → the judged programs: through the red one, then the removal's alone: expected [ …(4) ] to deeply equal [ …(2) ]
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 02 clean-up > the right exit with a wrong last line from its program 1: "ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522", exit 0 → BENCH_RED step=clean-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522 42ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 02 clean-up > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=clean-up said=INSTANCE_UP sysid=7700000000000000001 db=127.0.0.1:54522 seconds=1.5 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 02 clean-up > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-up said=did-not-end 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 03 clean-inventory > the right exit with a wrong last line: a text that is no inventory, exit 0 → BENCH_RED step=clean-inventory said=no-inventory 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 03 clean-inventory > the right last line with a wrong exit: an inventory's text, exit 1 → BENCH_RED step=clean-inventory said=exit=1 — no line of the text kept 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 03 clean-inventory > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-inventory said=did-not-end 42ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 04 clean-chain > the right exit with a wrong last line from its program 1: "CHAIN_REFUSED lock-held", exit 0 → BENCH_RED step=clean-chain said=CHAIN_REFUSED lock-held 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 04 clean-chain > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=clean-chain said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 04 clean-chain > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-chain said=did-not-end 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 05 clean-snapshot > the right exit with a wrong last line from its program 1: "SNAPSHOT_RED expected_only=1 database_only=1", exit 0 → BENCH_RED step=clean-snapshot said=SNAPSHOT_RED expected_only=1 database_only=1 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 05 clean-snapshot > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=clean-snapshot said=SNAPSHOT_EQUAL lines=656 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 05 clean-snapshot > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-snapshot said=did-not-end 41ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 06 clean-outside > the right exit with a wrong last line from its program 1: "OUTSIDE_RED expected_only=0 database_only=1", exit 0 → BENCH_RED step=clean-outside said=OUTSIDE_RED expected_only=0 database_only=1 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 06 clean-outside > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=clean-outside said=OUTSIDE_EQUAL lines=24 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 06 clean-outside > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-outside said=did-not-end 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 07 clean-separation > the right exit with a wrong last line from its program 1: "SEPARATION_RED expected_only=1 database_only=0", exit 0 → BENCH_RED step=clean-separation said=SEPARATION_RED expected_only=1 database_only=0 38ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 07 clean-separation > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=clean-separation said=SEPARATION_EQUAL lines=234 40ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 07 clean-separation > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-separation said=did-not-end 38ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 08 clean-rows > the right exit with a wrong last line: the rows text with its last line changed, exit 0 → 08 is judged by its exit alone: ok; its kept text is no rows' text, refused by rows --kept as the real command refuses it: BENCH_RED step=look-rows said=ROWS_REFUSED before-malformed 43ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 08 clean-rows > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=clean-rows said=exit=1 41ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 08 clean-rows > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-rows said=did-not-end 38ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 09 auditor > its inventory (§9.1 item 8): a text that is no inventory, exit 0 → BENCH_RED step=auditor said=no-inventory; the auditor not started 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 09 auditor > its inventory: an inventory's text, exit 1 → BENCH_RED step=auditor said=exit=1 — no line of the text kept 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 09 auditor > its program 1 did not end: stopped at its bound → BENCH_RED step=auditor said=did-not-end 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 09 auditor > the right exit with a wrong last line from its program 2: "AUDITOR_REFUSED no-chain", exit 0 → BENCH_RED step=auditor said=AUDITOR_REFUSED no-chain 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 09 auditor > the right last line with a wrong exit from its program 2: what it prints when green, exit 1 → BENCH_RED step=auditor said=AUDITOR_SET role=dxb_bench_auditor sysid=7700000000000000001 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 09 auditor > its program 2 did not end: stopped at its bound → BENCH_RED step=auditor said=did-not-end 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 10 look-snapshot > the right exit with a wrong last line: the look with its last line changed, exit 0 → 10 is judged by its exit alone: ok; the looks are not explained: BENCH_RED step=look-separation said=unexplained=2 47ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 10 look-snapshot > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=look-snapshot said=exit=1 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 10 look-snapshot > its program 1 did not end: stopped at its bound → BENCH_RED step=look-snapshot said=did-not-end 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 11 look-outside > its first program, the right exit with a wrong last line: the outside look with its last line changed, exit 0 → ok; the looks are not explained: BENCH_RED step=look-separation said=unexplained=2 48ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 11 look-outside > its second program (§9.1 item 8), the right exit with a third line since the auditor's inventory, exit 0 → ok; the looks are not explained: BENCH_RED step=look-separation said=unexplained=1 48ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 11 look-outside > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=look-outside said=exit=1 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 11 look-outside > the right last line with a wrong exit from its program 2: what it prints when green, exit 1 → BENCH_RED step=look-outside said=exit=1 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 11 look-outside > its program 1 did not end: stopped at its bound → BENCH_RED step=look-outside said=did-not-end 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 11 look-outside > its program 2 did not end: stopped at its bound → BENCH_RED step=look-outside said=did-not-end 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 12 look-separation > the right exit with a wrong last line: the separation's look with its last line changed, exit 0 → the looks not explained: BENCH_RED step=look-separation said=unexplained=2 48ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 12 look-separation > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=look-separation said=exit=1 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 12 look-separation > its program 1 did not end: stopped at its bound → BENCH_RED step=look-separation said=did-not-end 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 13 look-rows > the right exit with a wrong last line from its program 1: "ROWS_RED lost=1 back=0", exit 0 → BENCH_RED step=look-rows said=ROWS_RED lost=1 back=0 47ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 13 look-rows > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=look-rows said=ROWS_KEPT rows=4 sequences=0 47ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 13 look-rows > its program 1 did not end: stopped at its bound → BENCH_RED step=look-rows said=did-not-end 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 14 clean-down > the right exit with a wrong last line from its program 1: "INSTANCE_ABSENT", exit 0 → BENCH_RED step=clean-down said=INSTANCE_ABSENT 47ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 14 clean-down > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=clean-down said=INSTANCE_DOWN 47ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 14 clean-down > its program 1 did not end: stopped at its bound → BENCH_RED step=clean-down said=did-not-end 49ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 15 upgrade-from > its chain-at, the right exit with a wrong last line: CHAIN_AT_REFUSED into-not-empty, exit 0 → BENCH_RED step=upgrade-from said=CHAIN_AT_REFUSED into-not-empty 50ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 15 upgrade-from > its chain-at, the right last line with a wrong exit: CHAIN_AT files=3, exit 1 → BENCH_RED step=upgrade-from said=CHAIN_AT files=3 51ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 15 upgrade-from > its chain-at did not end → BENCH_RED step=upgrade-from said=did-not-end 50ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 16 upgrade-up > the right exit with a wrong last line from its program 1: "ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522", exit 0 → BENCH_RED step=upgrade-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 16 upgrade-up > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-up said=INSTANCE_UP sysid=7700000000000000002 db=127.0.0.1:54522 seconds=1.5 145ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 16 upgrade-up > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-up said=did-not-end 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 17 upgrade-inventory > the right exit with a wrong last line: a text that is no inventory, exit 0 → BENCH_RED step=upgrade-inventory said=no-inventory 142ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 17 upgrade-inventory > the right last line with a wrong exit: an inventory's text, exit 1 → BENCH_RED step=upgrade-inventory said=exit=1 — no line of the text kept 140ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 17 upgrade-inventory > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-inventory said=did-not-end 141ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 18 upgrade-chain-at-from > the right exit with a wrong last line from its program 1: "CHAIN_REFUSED lock-held", exit 0 → BENCH_RED step=upgrade-chain-at-from said=CHAIN_REFUSED lock-held 144ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 18 upgrade-chain-at-from > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-chain-at-from said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 18 upgrade-chain-at-from > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-chain-at-from said=did-not-end 141ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 19 upgrade-rows-given > the right exit with a wrong effect: psql answering done, exit 0, and the rows not given → BENCH_RED step=upgrade-rows-given said=rows-not-seen-given 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 19 upgrade-rows-given > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-rows-given said=exit=1 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 19 upgrade-rows-given > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-rows-given said=did-not-end 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 20 upgrade-chain > the right exit with a wrong last line from its program 1: "CHAIN_REFUSED lock-held", exit 0 → BENCH_RED step=upgrade-chain said=CHAIN_REFUSED lock-held 150ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 20 upgrade-chain > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-chain said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 20 upgrade-chain > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-chain said=did-not-end 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 21 upgrade-snapshot > the right exit with a wrong last line from its program 1: "SNAPSHOT_RED expected_only=1 database_only=1", exit 0 → BENCH_RED step=upgrade-snapshot said=SNAPSHOT_RED expected_only=1 database_only=1 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 21 upgrade-snapshot > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-snapshot said=SNAPSHOT_EQUAL lines=656 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 21 upgrade-snapshot > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-snapshot said=did-not-end 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 22 upgrade-rows-kept > the right exit with a wrong last line from its program 1: "ROWS_RED lost=1 back=0", exit 0 → BENCH_RED step=upgrade-rows-kept said=ROWS_RED lost=1 back=0 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 22 upgrade-rows-kept > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-rows-kept said=ROWS_KEPT rows=4 sequences=0 152ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 22 upgrade-rows-kept > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-rows-kept said=did-not-end 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 23 upgrade-outside > the right exit with a wrong last line from its program 1: "OUTSIDE_RED expected_only=0 database_only=1", exit 0 → BENCH_RED step=upgrade-outside said=OUTSIDE_RED expected_only=0 database_only=1 149ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 23 upgrade-outside > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-outside said=OUTSIDE_EQUAL lines=24 150ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 23 upgrade-outside > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-outside said=did-not-end 149ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 24 upgrade-separation > the right exit with a wrong last line from its program 1: "SEPARATION_RED expected_only=1 database_only=0", exit 0 → BENCH_RED step=upgrade-separation said=SEPARATION_RED expected_only=1 database_only=0 152ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 24 upgrade-separation > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-separation said=SEPARATION_EQUAL lines=234 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 24 upgrade-separation > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-separation said=did-not-end 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 25 upgrade-down > the right exit with a wrong last line from its program 1: "INSTANCE_ABSENT", exit 0 → BENCH_RED step=upgrade-down said=INSTANCE_ABSENT 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 25 upgrade-down > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=upgrade-down said=INSTANCE_DOWN 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 25 upgrade-down > its program 1 did not end: stopped at its bound → BENCH_RED step=upgrade-down said=did-not-end 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 26 battery > the right exit with a wrong last line: a failing count printed, exit 0 → 26 is judged by its exit alone: ok, said as it printed it, and the whole green 155ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 26 battery > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=battery said=Tests 900 passed (900) 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 26 battery > its program 1 did not end: stopped at its bound → BENCH_RED step=battery said=did-not-end 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 27 locks > the right exit with a wrong last line from its program 1: "LOCKS_RED pieces=11 red=0 owed=1", exit 0 → BENCH_RED step=locks said=LOCKS_RED pieces=11 red=0 owed=1 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 27 locks > the right last line with a wrong exit from its program 1: what it prints when green, exit 1 → BENCH_RED step=locks said=LOCKS_GREEN pieces=12 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 27 locks > its program 1 did not end: stopped at its bound → BENCH_RED step=locks said=did-not-end 149ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 02 clean-up, its program 1: "INSTANCE_UP2 sysid=1", exit 0 → BENCH_RED step=clean-up said=INSTANCE_UP2 sysid=1 40ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 04 clean-chain, its program 1: "CHAIN_GREEN2 sysid=1", exit 0 → BENCH_RED step=clean-chain said=CHAIN_GREEN2 sysid=1 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 05 clean-snapshot, its program 1: "SNAPSHOT_EQUAL2 sysid=1", exit 0 → BENCH_RED step=clean-snapshot said=SNAPSHOT_EQUAL2 sysid=1 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 06 clean-outside, its program 1: "OUTSIDE_EQUAL2 sysid=1", exit 0 → BENCH_RED step=clean-outside said=OUTSIDE_EQUAL2 sysid=1 44ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 07 clean-separation, its program 1: "SEPARATION_EQUAL2 sysid=1", exit 0 → BENCH_RED step=clean-separation said=SEPARATION_EQUAL2 sysid=1 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 13 look-rows, its program 1: "ROWS_KEPT2 sysid=1", exit 0 → BENCH_RED step=look-rows said=ROWS_KEPT2 sysid=1 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 16 upgrade-up, its program 1: "INSTANCE_UP2 sysid=1", exit 0 → BENCH_RED step=upgrade-up said=INSTANCE_UP2 sysid=1 146ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 18 upgrade-chain-at-from, its program 1: "CHAIN_GREEN2 sysid=1", exit 0 → BENCH_RED step=upgrade-chain-at-from said=CHAIN_GREEN2 sysid=1 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 20 upgrade-chain, its program 1: "CHAIN_GREEN2 sysid=1", exit 0 → BENCH_RED step=upgrade-chain said=CHAIN_GREEN2 sysid=1 145ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 21 upgrade-snapshot, its program 1: "SNAPSHOT_EQUAL2 sysid=1", exit 0 → BENCH_RED step=upgrade-snapshot said=SNAPSHOT_EQUAL2 sysid=1 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 22 upgrade-rows-kept, its program 1: "ROWS_KEPT2 sysid=1", exit 0 → BENCH_RED step=upgrade-rows-kept said=ROWS_KEPT2 sysid=1 146ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 23 upgrade-outside, its program 1: "OUTSIDE_EQUAL2 sysid=1", exit 0 → BENCH_RED step=upgrade-outside said=OUTSIDE_EQUAL2 sysid=1 150ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 24 upgrade-separation, its program 1: "SEPARATION_EQUAL2 sysid=1", exit 0 → BENCH_RED step=upgrade-separation said=SEPARATION_EQUAL2 sysid=1 153ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 27 locks, its program 1: "LOCKS_GREEN2 sysid=1", exit 0 → BENCH_RED step=locks said=LOCKS_GREEN2 sysid=1 150ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 14 clean-down, its program 1: "INSTANCE_DOWN and more", exit 0 → BENCH_RED step=clean-down said=INSTANCE_DOWN and more 47ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 14 clean-down, its program 2: "INSTANCE_ABSENT and more", exit 0 → BENCH_RED step=clean-down said=INSTANCE_ABSENT and more 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 25 upgrade-down, its program 1: "INSTANCE_DOWN and more", exit 0 → BENCH_RED step=upgrade-down said=INSTANCE_DOWN and more 149ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > a last line that begins as the step's word without its closing space, or holds a whole word and more, is no verdict of it (§9.1 item 12) > step 25 upgrade-down, its program 2: "INSTANCE_ABSENT and more", exit 0 → BENCH_RED step=upgrade-down said=INSTANCE_ABSENT and more 150ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the second judged program of a step made red as the first is > step 14 clean-down: its status answering the instance still standing, exit 0 → BENCH_RED step=clean-down said=INSTANCE_STANDING sysid=7700000000000000001 46ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the second judged program of a step made red as the first is > step 14 clean-down: its status not ending → BENCH_RED step=clean-down said=did-not-end 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the second judged program of a step made red as the first is > step 25 upgrade-down: its status answering the instance still standing, exit 0 → BENCH_RED step=upgrade-down said=INSTANCE_STANDING sysid=7700000000000000001 150ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the second judged program of a step made red as the first is > step 25 upgrade-down: its status not ending → BENCH_RED step=upgrade-down said=did-not-end 150ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the second judged program of a step made red as the first is > step 19 upgrade-rows-given: its second rows exit 1 → BENCH_RED step=upgrade-rows-given said=exit=1 — no line of the text kept 148ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the second judged program of a step made red as the first is > step 19 upgrade-rows-given: its second rows not ending → BENCH_RED step=upgrade-rows-given said=did-not-end 147ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the starter's other words (§9.1 item 3): a program that left something of its group running, and a group that did not die > step 05's program rejected with left-running → BENCH_RED step=clean-snapshot said=left-running, the removal after it 45ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the starter's other words (§9.1 item 3): a program that left something of its group running, and a group that did not die > step 26's program rejected with did-not-die → BENCH_RED step=battery said=did-not-die, the removal after it 149ms
+   ✓ piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > the starter's other words (§9.1 item 3): a program that left something of its group running, and a group that did not die > step 13's program could not be started → BENCH_RED step=look-rows said=did-not-run ENOENT 47ms
+ ✓ bench-command/only-proof.test.ts (103 tests) 9506ms
+ ❯ bench-command/the-removal.test.ts (71 tests | 10 failed) 7939ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > the package exports what this file uses: theBenchCommand 1ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down refused (LOCK_REFUSED, exit 2) 168ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_DOWN with exit 1 154ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole) 153ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_ABSENT and more after it, exit 0 152ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down not ending 152ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down that could not be started 151ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying the instance still stands 150ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying a foreign instance (exit 5) 146ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12) 148ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it not ending 153ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down refused (LOCK_REFUSED, exit 2) 154ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_DOWN with exit 1 151ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole) 151ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_ABSENT and more after it, exit 0 151ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down not ending 148ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down that could not be started 149ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying the instance still stands 149ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying a foreign instance (exit 5) 153ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12) 150ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it not ending 156ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after a red step: the instance's line says removal-failed, and the run is red at the first step that failed — BENCH_RED step=clean-snapshot 46ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 6: the removal's down, and no other program, is started with DXB_FOUNDATION_LOCK_WAIT=200 and bounded at 320 s; the legs' own downs are not 158ms
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 01 typecheck: its first program could not be started → BENCH_RED step=typecheck said=did-not-run ENOENT, no make started: no down, no status after the opening's, BENCH_INSTANCE none-made, the witness stopped 50ms
+     → the judged programs: through the red one, then the removal's alone: expected [ …(4) ] to deeply equal [ …(2) ]
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 02 clean-up: its first program could not be started → BENCH_RED step=clean-up said=did-not-run ENOENT, the removal after it, the witness stopped 46ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 03 clean-inventory: its first program could not be started → BENCH_RED step=clean-inventory said=did-not-run ENOENT, the removal after it, the witness stopped 45ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 04 clean-chain: its first program could not be started → BENCH_RED step=clean-chain said=did-not-run ENOENT, the removal after it, the witness stopped 42ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 05 clean-snapshot: its first program could not be started → BENCH_RED step=clean-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped 38ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 06 clean-outside: its first program could not be started → BENCH_RED step=clean-outside said=did-not-run ENOENT, the removal after it, the witness stopped 44ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 07 clean-separation: its first program could not be started → BENCH_RED step=clean-separation said=did-not-run ENOENT, the removal after it, the witness stopped 46ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 08 clean-rows: its first program could not be started → BENCH_RED step=clean-rows said=did-not-run ENOENT, the removal after it, the witness stopped 47ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 09 auditor: its first program could not be started → BENCH_RED step=auditor said=did-not-run ENOENT, the removal after it, the witness stopped 46ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 10 look-snapshot: its first program could not be started → BENCH_RED step=look-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped 47ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 11 look-outside: its first program could not be started → BENCH_RED step=look-outside said=did-not-run ENOENT, the removal after it, the witness stopped 48ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 12 look-separation: its first program could not be started → BENCH_RED step=look-separation said=did-not-run ENOENT, the removal after it, the witness stopped 49ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 13 look-rows: its first program could not be started → BENCH_RED step=look-rows said=did-not-run ENOENT, the removal after it, the witness stopped 48ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 14 clean-down: its first program could not be started → BENCH_RED step=clean-down said=did-not-run ENOENT, the removal after it, the witness stopped 48ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 15 upgrade-from: its chain-at could not be started → BENCH_RED step=upgrade-from said=did-not-run ENOENT, the removal after it, the witness stopped 53ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 16 upgrade-up: its first program could not be started → BENCH_RED step=upgrade-up said=did-not-run ENOENT, the removal after it, the witness stopped 151ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 17 upgrade-inventory: its first program could not be started → BENCH_RED step=upgrade-inventory said=did-not-run ENOENT, the removal after it, the witness stopped 149ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 18 upgrade-chain-at-from: its first program could not be started → BENCH_RED step=upgrade-chain-at-from said=did-not-run ENOENT, the removal after it, the witness stopped 148ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 19 upgrade-rows-given: its first program could not be started → BENCH_RED step=upgrade-rows-given said=did-not-run ENOENT, the removal after it, the witness stopped 151ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 20 upgrade-chain: its first program could not be started → BENCH_RED step=upgrade-chain said=did-not-run ENOENT, the removal after it, the witness stopped 149ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 21 upgrade-snapshot: its first program could not be started → BENCH_RED step=upgrade-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped 151ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 22 upgrade-rows-kept: its first program could not be started → BENCH_RED step=upgrade-rows-kept said=did-not-run ENOENT, the removal after it, the witness stopped 150ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 23 upgrade-outside: its first program could not be started → BENCH_RED step=upgrade-outside said=did-not-run ENOENT, the removal after it, the witness stopped 152ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 24 upgrade-separation: its first program could not be started → BENCH_RED step=upgrade-separation said=did-not-run ENOENT, the removal after it, the witness stopped 158ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 25 upgrade-down: its first program could not be started → BENCH_RED step=upgrade-down said=did-not-run ENOENT, the removal after it, the witness stopped 153ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 26 battery: its first program could not be started → BENCH_RED step=battery said=did-not-run ENOENT, the removal after it, the witness stopped 150ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 27 locks: its first program could not be started → BENCH_RED step=locks said=did-not-run ENOENT, the removal after it, the witness stopped 141ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > asked again after the battery and the locks: on a green whole the removal's down and status come after the locks — and an instance the battery left standing is removed, said removed=INSTANCE_DOWN, and the run is green 161ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > after the last step of --only proof (25 removed the instance already): the removal is asked all the same, and says removed=INSTANCE_ABSENT 181ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > after a red step while an instance stands (red at 09, auditor): the removal's down removes it — removed=INSTANCE_DOWN 45ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > the whole: step 02 clean-up's up answering INSTANCE_STANDS, exit 3 40ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > the whole: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3 141ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > --only proof: step 02 clean-up's up answering INSTANCE_STANDS, exit 3 39ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > --only proof: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3 197ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > an instance that stands under the second leg's up (made beside the run, after step 14 removed its own): step 16 red, nothing removed — the model's instance still stands 149ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > a last line that only begins with the word — 'INSTANCE_STANDS later', exit 3 — is no INSTANCE_STANDS: red at 16, and the removal runs as after any red step 146ms
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a run red at its typecheck — the whole, the typecheck printing nothing, exit 2 — starts no down and no status: the judged programs are the opening's status and the typecheck alone; BENCH_STEP 01 red said=exit=2, BENCH_WITNESS, BENCH_INSTANCE none-made, BENCH_RED step=typecheck said=exit=2 48ms
+     → expected [ …(4) ] to deeply equal [ …(2) ]
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > told to stop while the typecheck runs (the whole): the typecheck stopped, step 02's up never started — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGTERM step=typecheck, exit 143 139ms
+     → expected [ …(4) ] to deeply equal [ …(2) ]
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > told to stop once step 01's line is said (the whole): step 02's up never starts — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGINT step=clean-up, exit 130 46ms
+     → expected [ …(4) ] to deeply equal [ …(2) ]
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a throw nobody expected at step 01 — its line cannot be said — BENCH_RED step=typecheck said=threw Error: stdout is gone; no make started: no down, BENCH_INSTANCE none-made 46ms
+     → expected [ …(4) ] to deeply equal [ …(2) ]
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > the whole: step 02 clean-up's up answering LOCK_REFUSED, exit 2 48ms
+     → no down, no status after the up that answered LOCK_REFUSED: expected [ …(5) ] to deeply equal [ …(3) ]
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > the whole: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2 150ms
+     → no down, no status after the up that answered LOCK_REFUSED: expected [ …(21) ] to deeply equal [ …(19) ]
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > --only proof: step 02 clean-up's up answering LOCK_REFUSED, exit 2 46ms
+     → no down, no status after the up that answered LOCK_REFUSED: expected [ …(4) ] to deeply equal [ …(2) ]
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > --only proof: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2 151ms
+     → no down, no status after the up that answered LOCK_REFUSED: expected [ …(20) ] to deeply equal [ …(18) ]
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > the answer is its whole last line, whatever its exit: step 02's up answering INSTANCE_STANDS with exit 143 — as an up told to stop says it — made nothing: no down, BENCH_INSTANCE not-this-runs 44ms
+   × piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > the answer is its whole last line, whatever its exit: step 02's up answering LOCK_REFUSED with exit 143 — as an up told to stop says it — made nothing: no down, BENCH_INSTANCE not-this-runs 47ms
+     → no down, no status after the up that answered LOCK_REFUSED: expected [ …(4) ] to deeply equal [ …(2) ]
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a last line that only begins with the word — 'LOCK_REFUSED later', exit 2 — is no LOCK_REFUSED: red at 02, and the removal runs as after any red step once a make was started 46ms
+   ✓ piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up told to stop while it runs (step 02, the whole) was started, and ended by the stop with no answer of its own: the removal is owed — down and status after it, BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT; BENCH_STOPPED signal=SIGTERM step=clean-up 139ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench-command/every-step-red.test.ts > piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 01 typecheck > the right last line (none) with a wrong exit: nothing printed, exit 2 → BENCH_RED step=typecheck said=exit=2
+ FAIL  bench-command/every-step-red.test.ts > piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 01 typecheck > its program 1 did not end: stopped at its bound → BENCH_RED step=typecheck said=did-not-end
+AssertionError: the judged programs: through the red one, then the removal's alone: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,6 +14,22 @@[39m
+[2m        "foundation/tsconfig.json",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 300000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-nWU5Tq/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-nWU5Tq/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:317:99
+    315|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    316|   expect(outcome.ended.exit).toBe(1);
+    317|   expect(judgedOf(outcome), "the judged programs: through the red one,…
+       |                                                                                                   ^
+    318|   const before = stepsOf(mode).filter((one) => one.nn < nn);
+    319|   const redLine = outcome.said.find((line) => line.startsWith(`BENCH_S…
+ ❯ expectTheWay bench-command/every-step-red.test.ts:28:8
+ ❯ bench-command/every-step-red.test.ts:41:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 01 typecheck: its first program could not be started → BENCH_RED step=typecheck said=did-not-run ENOENT, no make started: no down, no status after the opening's, BENCH_INSTANCE none-made, the witness stopped
+AssertionError: the judged programs: through the red one, then the removal's alone: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,6 +14,22 @@[39m
+[2m        "foundation/tsconfig.json",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 300000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-hLoPHJ/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-hLoPHJ/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:317:99
+    315|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    316|   expect(outcome.ended.exit).toBe(1);
+    317|   expect(judgedOf(outcome), "the judged programs: through the red one,…
+       |                                                                                                   ^
+    318|   const before = stepsOf(mode).filter((one) => one.nn < nn);
+    319|   const redLine = outcome.said.find((line) => line.startsWith(`BENCH_S…
+ ❯ bench-command/the-removal.test.ts:124:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a run red at its typecheck — the whole, the typecheck printing nothing, exit 2 — starts no down and no status: the judged programs are the opening's status and the typecheck alone; BENCH_STEP 01 red said=exit=2, BENCH_WITNESS, BENCH_INSTANCE none-made, BENCH_RED step=typecheck said=exit=2
+AssertionError: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,6 +14,22 @@[39m
+[2m        "foundation/tsconfig.json",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 300000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-PmWsQI/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-PmWsQI/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ bench-command/the-removal.test.ts:189:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > told to stop while the typecheck runs (the whole): the typecheck stopped, step 02's up never started — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGTERM step=typecheck, exit 143
+AssertionError: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,6 +14,22 @@[39m
+[2m        "foundation/tsconfig.json",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 300000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-rJh5td/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-rJh5td/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ bench-command/the-removal.test.ts:202:33
+    200|       const outcome = await runTheCommand(made);
+    201|       expect(outcome.ended).toEqual({ line: "BENCH_STOPPED signal=SIGT…
+    202|       expect(judgedOf(outcome)).toEqual([bench(outcome.at, "status"), …
+       |                                 ^
+    203|       expectNoRemoval(outcome);
+    204|       expect(outcome.said.slice(3)).toEqual([WITNESS_LINE, "BENCH_INST…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > told to stop once step 01's line is said (the whole): step 02's up never starts — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGINT step=clean-up, exit 130
+AssertionError: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,6 +14,22 @@[39m
+[2m        "foundation/tsconfig.json",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 300000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-63kJ4h/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-63kJ4h/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ bench-command/the-removal.test.ts:220:33
+    218|       const outcome = await runTheCommand(made);
+    219|       expect(outcome.ended).toEqual({ line: "BENCH_STOPPED signal=SIGI…
+    220|       expect(judgedOf(outcome)).toEqual([bench(outcome.at, "status"), …
+       |                                 ^
+    221|       expectNoRemoval(outcome);
+    222|       expect(outcome.said.slice(3)).toEqual([stepOneSaid("ok", "exit=0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a throw nobody expected at step 01 — its line cannot be said — BENCH_RED step=typecheck said=threw Error: stdout is gone; no make started: no down, BENCH_INSTANCE none-made
+AssertionError: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,6 +14,22 @@[39m
+[2m        "foundation/tsconfig.json",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 300000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-z849Hw/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-z849Hw/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ bench-command/the-removal.test.ts:238:33
+    236|       const outcome = await runTheCommand(made);
+    237|       expect(outcome.ended).toEqual({ line: "BENCH_RED step=typecheck …
+    238|       expect(judgedOf(outcome)).toEqual([bench(outcome.at, "status"), …
+       |                                 ^
+    239|       expectNoRemoval(outcome);
+    240|       expect(outcome.said.slice(3)).toEqual([WITNESS_LINE, "BENCH_INST…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > the whole: step 02 clean-up's up answering LOCK_REFUSED, exit 2
+AssertionError: no down, no status after the up that answered LOCK_REFUSED: expected [ …(5) ] to deeply equal [ …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -22,6 +22,22 @@[39m
+[2m        "up",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 240000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-DffVHc/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-DffVHc/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ expectNotThisRuns bench-command/the-removal.test.ts:68:86
+     66|   const step = theStep(nn);
+     67|   expect(outcome.ended).toEqual({ line: `BENCH_RED step=${step.name} s…
+     68|   expect(judgedOf(outcome), `no down, no status after the up that answ…
+       |                                                                                      ^
+     69|   expect(outcome.made.calls.filter((call) => call.phase === "removal" …
+     70|   const before = stepsOf(mode).filter((one) => one.nn < nn);
+ ❯ bench-command/the-removal.test.ts:250:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > the whole: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2
+AssertionError: no down, no status after the up that answered LOCK_REFUSED: expected [ …(21) ] to deeply equal [ …(19) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -164,6 +164,22 @@[39m
+[2m        "up",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 240000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-xOL38o/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-xOL38o/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ expectNotThisRuns bench-command/the-removal.test.ts:68:86
+     66|   const step = theStep(nn);
+     67|   expect(outcome.ended).toEqual({ line: `BENCH_RED step=${step.name} s…
+     68|   expect(judgedOf(outcome), `no down, no status after the up that answ…
+       |                                                                                      ^
+     69|   expect(outcome.made.calls.filter((call) => call.phase === "removal" …
+     70|   const before = stepsOf(mode).filter((one) => one.nn < nn);
+ ❯ bench-command/the-removal.test.ts:250:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > --only proof: step 02 clean-up's up answering LOCK_REFUSED, exit 2
+AssertionError: no down, no status after the up that answered LOCK_REFUSED: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -13,6 +13,22 @@[39m
+[2m        "up",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 240000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-JpIGVy/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-JpIGVy/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ expectNotThisRuns bench-command/the-removal.test.ts:68:86
+     66|   const step = theStep(nn);
+     67|   expect(outcome.ended).toEqual({ line: `BENCH_RED step=${step.name} s…
+     68|   expect(judgedOf(outcome), `no down, no status after the up that answ…
+       |                                                                                      ^
+     69|   expect(outcome.made.calls.filter((call) => call.phase === "removal" …
+     70|   const before = stepsOf(mode).filter((one) => one.nn < nn);
+ ❯ bench-command/the-removal.test.ts:250:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > --only proof: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2
+AssertionError: no down, no status after the up that answered LOCK_REFUSED: expected [ …(20) ] to deeply equal [ …(18) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -155,6 +155,22 @@[39m
+[2m        "up",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 240000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-QFePp9/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-QFePp9/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ expectNotThisRuns bench-command/the-removal.test.ts:68:86
+     66|   const step = theStep(nn);
+     67|   expect(outcome.ended).toEqual({ line: `BENCH_RED step=${step.name} s…
+     68|   expect(judgedOf(outcome), `no down, no status after the up that answ…
+       |                                                                                      ^
+     69|   expect(outcome.made.calls.filter((call) => call.phase === "removal" …
+     70|   const before = stepsOf(mode).filter((one) => one.nn < nn);
+ ❯ bench-command/the-removal.test.ts:250:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > piece 14's SPEC §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > the answer is its whole last line, whatever its exit: step 02's up answering LOCK_REFUSED with exit 143 — as an up told to stop says it — made nothing: no down, BENCH_INSTANCE not-this-runs
+AssertionError: no down, no status after the up that answered LOCK_REFUSED: expected [ …(4) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -13,6 +13,22 @@[39m
+[2m        "up",[22m
+[2m      ],[22m
+[2m      "file": "/usr/bin/node",[22m
+[2m      "timeoutMs": 240000,[22m
+[2m    },[22m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-OxGr4m/foundation/bench/src/cli.ts",[39m
+[31m+       "down",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 320000,[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "args": [[39m
+[31m+       "/tmp/dxb-foundation-bench-command-programs-OxGr4m/foundation/bench/src/cli.ts",[39m
+[31m+       "status",[39m
+[31m+     ],[39m
+[31m+     "file": "/usr/bin/node",[39m
+[31m+     "timeoutMs": 120000,[39m
+[31m+   },[39m
+[2m  ][22m
+
+ ❯ expectNotThisRuns bench-command/the-removal.test.ts:68:86
+     66|   const step = theStep(nn);
+     67|   expect(outcome.ended).toEqual({ line: `BENCH_RED step=${step.name} s…
+     68|   expect(judgedOf(outcome), `no down, no status after the up that answ…
+       |                                                                                      ^
+     69|   expect(outcome.made.calls.filter((call) => call.phase === "removal" …
+     70|   const before = stepsOf(mode).filter((one) => one.nn < nn);
+ ❯ bench-command/the-removal.test.ts:259:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  12 failed | 277 passed (289)
+   Start at  09:48:35
+   Duration  28.91s (transform 239ms, setup 0ms, collect 431ms, tests 28.15s, environment 0ms, prepare 92ms)
+
+vitest exit=1
+
+=== item 2 — the modelled cases against today's code (HEAD db71eafd, the product's step 19 unchanged) — 2026-12-08T09:02:57Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench-command/the-upgrade.test.ts (35 tests | 2 failed) 3523ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the package exports what this file uses: theBenchCommand 1ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding its first 12 digits → BENCH_RED step=upgrade-from said=from-malformed, exit 1 62ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding the full id without its newline → BENCH_RED step=upgrade-from said=from-malformed, exit 1 49ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding the full id and a carriage return before its newline → BENCH_RED step=upgrade-from said=from-malformed, exit 1 49ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding the full id and a space before its newline → BENCH_RED step=upgrade-from said=from-malformed, exit 1 45ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding the full id and an empty line after it → BENCH_RED step=upgrade-from said=from-malformed, exit 1 51ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding the full id twice, on two lines → BENCH_RED step=upgrade-from said=from-malformed, exit 1 51ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding a branch's name → BENCH_RED step=upgrade-from said=from-malformed, exit 1 50ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding HEAD → BENCH_RED step=upgrade-from said=from-malformed, exit 1 50ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt holding nothing → BENCH_RED step=upgrade-from said=from-malformed, exit 1 51ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > no from.txt at all → BENCH_RED step=upgrade-from said=from-missing 50ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt naming a commit git knows that is no ancestor of HEAD (a commit beside its history) → BENCH_RED step=upgrade-from said=from-not-an-ancestor 55ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt naming a revision git does not know (a full id no object carries) → BENCH_RED step=upgrade-from said=from-unknown 51ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > §9.1 item 4: from.txt naming an annotated tag's own id, the tag on the first commit — git peels it to a commit whose id is not the one named → BENCH_RED step=upgrade-from said=from-not-a-commit; chain-at not started 68ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > from.txt naming a tree's full id (the first commit's tree): git knows no commit by it → BENCH_RED step=upgrade-from said=from-unknown 60ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > git's merge-base not ending → BENCH_RED step=upgrade-from said=did-not-end; chain-at not started 49ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > chain-at refusing (CHAIN_AT_REFUSED not-a-file, exit 2) → BENCH_RED step=upgrade-from said=CHAIN_AT_REFUSED not-a-file 51ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > green: said from=<id> files=<n>; chain-at started once at git's bound, its output kept among step 15's programs; chain up --root given the directory it wrote under <run>/from, each file the bytes of the from commit — not HEAD's 164ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > from.txt > --only proof on a working tree whose chain differs from every commit (a file of db/ changed, one removed, one untracked): the chain at from is still the from commit's, bytes and all 152ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > §9.1 item 13: the chain exports its own strict reader of a rows' text — isARowsText: the clean rows and the rows spelled otherwise are rows' texts; lines out of the order of their bytes, a missing final newline, an empty line, a row that is no JSON object, an inventory's first line are not 1ms
+   × piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > whole: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green 158ms
+     → psql fed the guard first, then the rows file: expected 'update os.liveness set observed = \'a…' to be 'do $guard$\nbegin\n  if (select syste…' // Object.is equality
+   × piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > proof: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green 159ms
+     → psql fed the guard first, then the rows file: expected 'update os.liveness set observed = \'a…' to be 'do $guard$\nbegin\n  if (select syste…' // Object.is equality
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > a giving that changes nothing (psql answering done, exit 0) → BENCH_RED step=upgrade-rows-given said=rows-not-seen-given 151ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > §9.1 item 13: a giving after which the rows read the same in what they hold, spelled otherwise (every row's keys in another order, the lines sorted again) → BENCH_RED step=upgrade-rows-given said=rows-not-seen-given 152ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > §9.1 item 13: a second answer that holds other rows, read by the strict reader, is seen given — green 159ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > the first answer garbage (§8.9 item 7), exit 0 → BENCH_RED step=upgrade-rows-given said=no-rows-text 149ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > the first answer's lines out of the order of their bytes (§9.1 item 13: the strict reader), exit 0 → BENCH_RED step=upgrade-rows-given said=no-rows-text 149ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > the first answer without its final newline, exit 0 → BENCH_RED step=upgrade-rows-given said=no-rows-text 150ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > the second answer's lines out of the order of their bytes, exit 0 → BENCH_RED step=upgrade-rows-given said=no-rows-text 152ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > the second answer an inventory's first line alone, exit 0 → BENCH_RED step=upgrade-rows-given said=no-rows-text 151ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > a refused giving (psql stopping at the first error, exit 3) → BENCH_RED step=upgrade-rows-given; the second rows is not started 150ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > without a rows file: said rows=none, no psql started, both rows texts kept, and steps 20–24 still run — green 162ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > the container named as the bench's database but labelled another project's: nothing is started in it → BENCH_RED step=upgrade-rows-given said=no-database-container 149ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > the container labelled the bench's project but named otherwise: nothing is started in it → BENCH_RED step=upgrade-rows-given said=no-database-container 150ms
+   ✓ piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > §9.1 item 15: the inspect answering another container's id for the one listed → nothing is started in it → BENCH_RED step=upgrade-rows-given said=no-database-container 150ms
+ ❯ bench-command/the-guard-before-the-rows.test.ts (18 tests | 17 failed) 2761ms
+   ✓ piece 14 — the guard before the rows (SPEC §6.4 item 2) > the package exports what this file uses: theBenchCommand 1ms
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > whole: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started 181ms
+     → expected 'BENCH_GREEN rev=1d0893039daba42c8065b…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > proof: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started 158ms
+     → expected 'BENCH_PROOF_GREEN rev=1d0893039daba42…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > whole: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given 166ms
+     → expected 'BENCH_GREEN rev=1d0893039daba42c8065b…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > proof: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given 158ms
+     → expected 'BENCH_PROOF_GREEN rev=1d0893039daba42…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > the sysid is step 16's alone: step 02's up answering another — 7700000000000000099 — changes nothing at step 19: the guard carries 7700000000000000002, the rows are given, green 166ms
+     → expected [ Array(1) ] to deeply equal [ Array(1) ]
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: no sysid word — "INSTANCE_UP db=127.0.0.1:54522 seconds=1.5" 158ms
+     → expected 'BENCH_GREEN rev=b2de53028178717bbd9e4…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: an empty sysid — "INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5" 153ms
+     → expected 'BENCH_GREEN rev=b2de53028178717bbd9e4…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a letter among the digits — "INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5" 160ms
+     → expected 'BENCH_GREEN rev=b2de53028178717bbd9e4…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a sign before the digits — "INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5" 161ms
+     → expected 'BENCH_GREEN rev=b2de53028178717bbd9e4…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a quote and a comment after the digits — "INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5" 162ms
+     → expected 'BENCH_GREEN rev=b2de53028178717bbd9e4…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: digits of another script (full-width) — "INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5" 163ms
+     → expected 'BENCH_GREEN rev=b2de53028178717bbd9e4…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: no sysid word — "INSTANCE_UP db=127.0.0.1:54522 seconds=1.5" 158ms
+     → expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: an empty sysid — "INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5" 157ms
+     → expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a letter among the digits — "INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5" 156ms
+     → expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a sign before the digits — "INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5" 157ms
+     → expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a quote and a comment after the digits — "INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5" 150ms
+     → expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+   × piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: digits of another script (full-width) — "INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5" 153ms
+     → expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > whole: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started
+AssertionError: expected 'BENCH_GREEN rev=1d0893039daba42c8065b…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+[32m- Expected:[39m 
+/^BENCH_RED step=upgrade-rows-given said=.+$/
+
+[31m+ Received:[39m 
+"BENCH_GREEN rev=1d0893039daba42c8065b77dd1b4db4347265ce4 steps=27 seconds=0"
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:280:30
+    278|   const { mode } = outcome.made;
+    279|   const step = theStep(nn);
+    280|   expect(outcome.ended.line).toMatch(new RegExp(`^BENCH_RED step=${ste…
+       |                              ^
+    281|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    282|   expect(outcome.ended.exit).toBe(1);
+ ❯ bench-command/the-guard-before-the-rows.test.ts:53:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > proof: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started
+AssertionError: expected 'BENCH_PROOF_GREEN rev=1d0893039daba42…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+[32m- Expected:[39m 
+/^BENCH_RED step=upgrade-rows-given said=.+$/
+
+[31m+ Received:[39m 
+"BENCH_PROOF_GREEN rev=1d0893039daba42c8065b77dd1b4db4347265ce4 tree=clean steps=24 seconds=0"
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:280:30
+    278|   const { mode } = outcome.made;
+    279|   const step = theStep(nn);
+    280|   expect(outcome.ended.line).toMatch(new RegExp(`^BENCH_RED step=${ste…
+       |                              ^
+    281|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    282|   expect(outcome.ended.exit).toBe(1);
+ ❯ bench-command/the-guard-before-the-rows.test.ts:53:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > whole: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given
+AssertionError: expected 'BENCH_GREEN rev=1d0893039daba42c8065b…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+[32m- Expected:[39m 
+/^BENCH_RED step=upgrade-rows-given said=.+$/
+
+[31m+ Received:[39m 
+"BENCH_GREEN rev=1d0893039daba42c8065b77dd1b4db4347265ce4 steps=27 seconds=0"
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:280:30
+    278|   const { mode } = outcome.made;
+    279|   const step = theStep(nn);
+    280|   expect(outcome.ended.line).toMatch(new RegExp(`^BENCH_RED step=${ste…
+       |                              ^
+    281|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    282|   expect(outcome.ended.exit).toBe(1);
+ ❯ bench-command/the-guard-before-the-rows.test.ts:67:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > proof: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given
+AssertionError: expected 'BENCH_PROOF_GREEN rev=1d0893039daba42…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+[32m- Expected:[39m 
+/^BENCH_RED step=upgrade-rows-given said=.+$/
+
+[31m+ Received:[39m 
+"BENCH_PROOF_GREEN rev=1d0893039daba42c8065b77dd1b4db4347265ce4 tree=clean steps=24 seconds=0"
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:280:30
+    278|   const { mode } = outcome.made;
+    279|   const step = theStep(nn);
+    280|   expect(outcome.ended.line).toMatch(new RegExp(`^BENCH_RED step=${ste…
+       |                              ^
+    281|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    282|   expect(outcome.ended.exit).toBe(1);
+ ❯ bench-command/the-guard-before-the-rows.test.ts:67:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > the sysid is step 16's alone: step 02's up answering another — 7700000000000000099 — changes nothing at step 19: the guard carries 7700000000000000002, the rows are given, green
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "do $guard$[39m
+[32m- begin[39m
+[32m-   if (select system_identifier::pg_catalog.text from pg_catalog.pg_control_system()) is distinct from '7700000000000000002' then[39m
+[32m-     raise exception 'the rows refused: this cluster is not the instance the upgrade-up of this run made';[39m
+[32m-   end if;[39m
+[32m- end[39m
+[32m- $guard$;[39m
+[32m- update os.liveness set observed = 'answers' where id = 'engine';[39m
+[31m+   "update os.liveness set observed = 'answers' where id = 'engine';[39m
+[2m  update os.liveness set observed = 'failed' where id = 'executor';[22m
+[2m  ",[22m
+[2m  ][22m
+
+ ❯ bench-command/the-guard-before-the-rows.test.ts:77:88
+     75|     const outcome = await runTheCommand(aMadeWorld({ repository: repos…
+     76|     expectGreen(outcome, { rev: repository.head, fromSaid: `from=${rep…
+     77|     expect(outcome.made.model.givings.map((giving) => giving.input?.to…
+       |                                                                                        ^
+     78|   });
+     79| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: no sysid word — "INSTANCE_UP db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: an empty sysid — "INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a letter among the digits — "INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a sign before the digits — "INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a quote and a comment after the digits — "INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: digits of another script (full-width) — "INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5"
+AssertionError: expected 'BENCH_GREEN rev=b2de53028178717bbd9e4…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+[32m- Expected:[39m 
+/^BENCH_RED step=upgrade-rows-given said=.+$/
+
+[31m+ Received:[39m 
+"BENCH_GREEN rev=b2de53028178717bbd9e4292945f62daf027a2af steps=27 seconds=0"
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:280:30
+    278|   const { mode } = outcome.made;
+    279|   const step = theStep(nn);
+    280|   expect(outcome.ended.line).toMatch(new RegExp(`^BENCH_RED step=${ste…
+       |                              ^
+    281|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    282|   expect(outcome.ended.exit).toBe(1);
+ ❯ bench-command/the-guard-before-the-rows.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: no sysid word — "INSTANCE_UP db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a letter among the digits — "INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a sign before the digits — "INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a quote and a comment after the digits — "INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5"
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: digits of another script (full-width) — "INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5"
+AssertionError: expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+[32m- Expected:[39m 
+/^BENCH_RED step=upgrade-rows-given said=.+$/
+
+[31m+ Received:[39m 
+"BENCH_PROOF_GREEN rev=11ae02930910aaa1b5305650f27aecf73eb4bfcb tree=clean steps=24 seconds=0"
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:280:30
+    278|   const { mode } = outcome.made;
+    279|   const step = theStep(nn);
+    280|   expect(outcome.ended.line).toMatch(new RegExp(`^BENCH_RED step=${ste…
+       |                              ^
+    281|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    282|   expect(outcome.ended.exit).toBe(1);
+ ❯ bench-command/the-guard-before-the-rows.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: an empty sysid — "INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5"
+AssertionError: expected 'BENCH_PROOF_GREEN rev=11ae02930910aaa…' to match /^BENCH_RED step=upgrade-rows-given sa…/
+
+[32m- Expected:[39m 
+/^BENCH_RED step=upgrade-rows-given said=.+$/
+
+[31m+ Received:[39m 
+"BENCH_PROOF_GREEN rev=11ae02930910aaa1b5305650f27aecf73eb4bfcb tree=clean steps=24 seconds=0"
+
+ ❯ expectRedAt bench-command/fixtures/the-run.ts:280:30
+    278|   const { mode } = outcome.made;
+    279|   const step = theStep(nn);
+    280|   expect(outcome.ended.line).toMatch(new RegExp(`^BENCH_RED step=${ste…
+       |                              ^
+    281|   if (said !== undefined) expect(outcome.ended.line).toBe(`BENCH_RED s…
+    282|   expect(outcome.ended.exit).toBe(1);
+ ❯ bench-command/the-guard-before-the-rows.test.ts:93:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  bench-command/the-upgrade.test.ts > piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > whole: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green
+ FAIL  bench-command/the-upgrade.test.ts > piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > proof: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green
+AssertionError: psql fed the guard first, then the rows file: expected 'update os.liveness set observed = \'a…' to be 'do $guard$\nbegin\n  if (select syste…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- do $guard$[39m
+[32m- begin[39m
+[32m-   if (select system_identifier::pg_catalog.text from pg_catalog.pg_control_system()) is distinct from '7700000000000000002' then[39m
+[32m-     raise exception 'the rows refused: this cluster is not the instance the upgrade-up of this run made';[39m
+[32m-   end if;[39m
+[32m- end[39m
+[32m- $guard$;[39m
+[2m  update os.liveness set observed = 'answers' where id = 'engine';[22m
+[2m  update os.liveness set observed = 'failed' where id = 'executor';[22m
+
+
+ ❯ bench-command/the-upgrade.test.ts:164:95
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  19 failed | 34 passed (53)
+   Start at  10:02:58
+   Duration  6.86s (transform 226ms, setup 0ms, collect 365ms, tests 6.28s, environment 0ms, prepare 61ms)
+
+vitest exit=1
+
+=== item 2 — the real-instance case against today's code, under the flock — 2026-12-08T09:03:19Z
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench-command/the-guard-on-a-real-instance.test.ts (2 tests | 1 failed) 78648ms
+   ✓ piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > the names this file uses are exported: theBenchCommand, startClosed, theWitness 1ms
+   × piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > step 16's answer made to name another cluster: psql fed the guard carrying it, then rows.sql's bytes; the server answers its own cluster and psql stops at the guard's error → BENCH_RED step=upgrade-rows-given said=another-cluster, exit 1; the rows read before the removal are the rows before the giving; the instance removed; status INSTANCE_ABSENT 78457ms
+     → BENCH_ON git=2.53.0 node=v22.23.3 pnpm=11.10.0
+BENCH_REV rev=9d11e500c2b0368922ae5ac86e2e32398b4586a3 tree=clean
+BENCH_RUN dir=/tmp/dxb-foundation-bench-command-runs-Ykl260/20261208-090320-9d11e500c2b0
+BENCH_STEP 02 clean-up ok seconds=31.1 said=INSTANCE_UP sysid=7716856222969716775 db=127.0.0.1:54522 seconds=31.0
+BENCH_STEP 03 clean-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 04 clean-chain ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 05 clean-snapshot ok seconds=0.1 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 06 clean-outside ok seconds=1.1 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 07 clean-separation ok seconds=0.2 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 08 clean-rows ok seconds=0.1 said=kept=clean.rows.txt lines=5
+BENCH_STEP 09 auditor ok seconds=1.2 said=AUDITOR_SET role=dxb_bench_auditor sysid=7716856222969716775
+BENCH_STEP 10 look-snapshot ok seconds=0.2 said=kept=look.snapshot.txt lines=672
+BENCH_STEP 11 look-outside ok seconds=2.3 said=kept=look.outside-since.txt lines=3
+BENCH_STEP 12 look-separation ok seconds=0.2 said=explained
+BENCH_STEP 13 look-rows ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 14 clean-down ok seconds=1.7 said=INSTANCE_ABSENT
+BENCH_STEP 15 upgrade-from ok seconds=0.1 said=from=37eacc4b77bded8b36ebec73311d505c25cb432e files=11
+BENCH_STEP 16 upgrade-up ok seconds=32.8 said=INSTANCE_UP sysid=7716856394410389544 db=127.0.0.1:54522 seconds=32.8
+BENCH_STEP 17 upgrade-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 18 upgrade-chain-at-from ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 19 upgrade-rows-given ok seconds=0.3 said=rows=given
+BENCH_STEP 20 upgrade-chain ok seconds=0.1 said=CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+BENCH_STEP 21 upgrade-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 22 upgrade-rows-kept ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 23 upgrade-outside ok seconds=1.2 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 24 upgrade-separation ok seconds=0.3 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 25 upgrade-down ok seconds=1.7 said=INSTANCE_ABSENT
+BENCH_WITNESS answered=138 slowest_ms=5 timeouts=0 lag_max_ms=1
+BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT
+BENCH_PROOF_GREEN rev=9d11e500c2b0368922ae5ac86e2e32398b4586a3 tree=clean steps=24 seconds=78: expected { …(2) } to deeply equal { …(2) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench-command/the-guard-on-a-real-instance.test.ts > piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > step 16's answer made to name another cluster: psql fed the guard carrying it, then rows.sql's bytes; the server answers its own cluster and psql stops at the guard's error → BENCH_RED step=upgrade-rows-given said=another-cluster, exit 1; the rows read before the removal are the rows before the giving; the instance removed; status INSTANCE_ABSENT
+AssertionError: BENCH_ON git=2.53.0 node=v22.23.3 pnpm=11.10.0
+BENCH_REV rev=9d11e500c2b0368922ae5ac86e2e32398b4586a3 tree=clean
+BENCH_RUN dir=/tmp/dxb-foundation-bench-command-runs-Ykl260/20261208-090320-9d11e500c2b0
+BENCH_STEP 02 clean-up ok seconds=31.1 said=INSTANCE_UP sysid=7716856222969716775 db=127.0.0.1:54522 seconds=31.0
+BENCH_STEP 03 clean-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 04 clean-chain ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 05 clean-snapshot ok seconds=0.1 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 06 clean-outside ok seconds=1.1 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 07 clean-separation ok seconds=0.2 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 08 clean-rows ok seconds=0.1 said=kept=clean.rows.txt lines=5
+BENCH_STEP 09 auditor ok seconds=1.2 said=AUDITOR_SET role=dxb_bench_auditor sysid=7716856222969716775
+BENCH_STEP 10 look-snapshot ok seconds=0.2 said=kept=look.snapshot.txt lines=672
+BENCH_STEP 11 look-outside ok seconds=2.3 said=kept=look.outside-since.txt lines=3
+BENCH_STEP 12 look-separation ok seconds=0.2 said=explained
+BENCH_STEP 13 look-rows ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 14 clean-down ok seconds=1.7 said=INSTANCE_ABSENT
+BENCH_STEP 15 upgrade-from ok seconds=0.1 said=from=37eacc4b77bded8b36ebec73311d505c25cb432e files=11
+BENCH_STEP 16 upgrade-up ok seconds=32.8 said=INSTANCE_UP sysid=7716856394410389544 db=127.0.0.1:54522 seconds=32.8
+BENCH_STEP 17 upgrade-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 18 upgrade-chain-at-from ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 19 upgrade-rows-given ok seconds=0.3 said=rows=given
+BENCH_STEP 20 upgrade-chain ok seconds=0.1 said=CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+BENCH_STEP 21 upgrade-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 22 upgrade-rows-kept ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 23 upgrade-outside ok seconds=1.2 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 24 upgrade-separation ok seconds=0.3 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 25 upgrade-down ok seconds=1.7 said=INSTANCE_ABSENT
+BENCH_WITNESS answered=138 slowest_ms=5 timeouts=0 lag_max_ms=1
+BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT
+BENCH_PROOF_GREEN rev=9d11e500c2b0368922ae5ac86e2e32398b4586a3 tree=clean steps=24 seconds=78: expected { …(2) } to deeply equal { …(2) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "exit": 1,[39m
+[32m-   "line": "BENCH_RED step=upgrade-rows-given said=another-cluster",[39m
+[31m+   "exit": 0,[39m
+[31m+   "line": "BENCH_PROOF_GREEN rev=9d11e500c2b0368922ae5ac86e2e32398b4586a3 tree=clean steps=24 seconds=78",[39m
+[2m  }[22m
+
+ ❯ bench-command/the-guard-on-a-real-instance.test.ts:76:26
+     74|     const ended = await run(world, "proof");
+     75|     const lines = said.join("\n");
+     76|     expect(ended, lines).toEqual({ line: "BENCH_RED step=upgrade-rows-…
+       |                          ^
+     77|     const steps = said.filter((line) => line.startsWith("BENCH_STEP ")…
+     78|     expect(steps, lines).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  10:03:19
+   Duration  79.06s (transform 218ms, setup 0ms, collect 297ms, tests 78.65s, environment 0ms, prepare 32ms)
+
+vitest exit=1
+status after: INSTANCE_ABSENT
+flock exit=0

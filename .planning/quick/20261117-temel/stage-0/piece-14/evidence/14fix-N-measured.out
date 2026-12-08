@@ -1,0 +1,127 @@
+== HEAD db71eafd0196b43183248469c29b2560d7983d2f 2026-12-08T09:50:51+01:00
+== before: INSTANCE_ABSENT
+== fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=31.4
+== chain: CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+== 2026-12-08T08:51:23.569Z PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit
+session: postgres postgres
+
+## M0 the baseline: the real doors, the owner's default, the logins
+M0 os.liveness_beat() acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,12)","xmin":"1217"}
+M0 os.broadcast(text,text,jsonb) acl: {"acl":"{os_owner=X/os_owner}","ctid":"(115,7)","xmin":"1217"}
+M0 owner of the two doors: broadcast os_owner, liveness_beat os_owner
+M0 pg_default_acl of os_owner and of schema os: [{"role":"os_owner","in_schema":"-","kind":"f","acl":"{os_owner=X/os_owner}"},{"role":"os_owner","in_schema":"-","kind":"T","acl":"{os_owner=U/os_owner}"}]
+M0 a function os_owner makes in os is born with: {"acl":"{os_owner=X/os_owner}","ctid":"(116,13)","xmin":"1218"}
+M0 the strip's statements for liveness_beat as the real chain left it: ["revoke execute on routine os.liveness_beat() from os_engine cascade","revoke execute on routine os.liveness_beat() from os_executor cascade","revoke execute on routine os.liveness_beat() from os_intake cascade"]
+M0 the strip's statements for broadcast: []
+M0 the login roles (rolcanlogin), superuser marked: ["authenticator","os_engine","os_executor","os_intake","os_reader","pgbouncer","postgres","supabase_admin (superuser)","supabase_auth_admin","supabase_etl_admin","supabase_functions_admin","supabase_read_only_user","supabase_replication_admin","supabase_storage_admin"]
+M0 the installer's membership in os_owner: [{"inherit_option":false,"set_option":false,"admin_option":true},{"inherit_option":false,"set_option":true,"admin_option":false}]
+
+## M1 a grant os_owner made, revoked by os_owner
+M1 grant to os_reader: {"ok":true,"rows":[],"notices":[]}
+M1 acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,os_reader=X/os_owner}","ctid":"(115,13)","xmin":"1220"}
+M1 revoke from os_reader cascade: {"ok":true,"rows":[],"notices":[]}
+M1 acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,6)","xmin":"1221"}
+M1 revoke again from os_reader, who holds nothing now: {"ok":true,"rows":[],"notices":[]}
+
+## M2 the installer grants without becoming the owner
+M2 grant to os_reader as postgres: {"ok":false,"error":"42501 permission denied for function liveness_beat","notices":[]}
+M2 the same after set role os_owner: {"ok":true,"rows":[],"notices":[]}
+M2 acl — the grantor recorded: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,os_reader=X/os_owner}","ctid":"(115,11)","xmin":"1224"}
+
+## M3 the superuser grants (supabase_admin); os_owner revokes
+M3 supabase_admin grants to os_reader: exit=0 GRANT
+M3 acl — the grantor recorded: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,os_reader=X/os_owner}","ctid":"(115,14)","xmin":"1225"}
+M3 the strip as os_owner: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok","revoke execute on routine os.liveness_beat() from os_executor cascade → ok","revoke execute on routine os.liveness_beat() from os_intake cascade → ok","revoke execute on routine os.liveness_beat() from os_reader cascade → ok"],"remaining":[]}
+M3 acl: {"acl":"{os_owner=X/os_owner}","ctid":"(115,12)","xmin":"1230"}
+M3 put back by the superuser: exit=0 REVOKE
+M3 acl as the chain left it: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,13)","xmin":"1231"}
+
+## M4 a grantee that re-granted: is cascade needed, and does the order of the revokes matter
+M4 os_owner gives os_reader the grant option; os_reader grants authenticated: exit=1 SET ⏎ GRANT ⏎ SET ⏎ ERROR:  permission denied for schema os
+M4 acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,os_reader=X*/os_owner}","ctid":"(115,15)","xmin":"1232"}
+M4 revoke from os_reader without cascade: {"ok":true,"rows":[],"notices":[]}
+M4 revoke from authenticated (granted by os_reader), as os_owner: {"ok":true,"rows":[],"notices":[]}
+M4 acl after it: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,9)","xmin":"1235"}
+M4 revoke from os_reader cascade: {"ok":true,"rows":[],"notices":[]}
+M4 acl after it: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,11)","xmin":"1236"}
+M4 the strip as designed, as os_owner: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok","revoke execute on routine os.liveness_beat() from os_executor cascade → ok","revoke execute on routine os.liveness_beat() from os_intake cascade → ok","revoke execute on routine os.liveness_beat() from os_reader cascade → ok"],"remaining":[]}
+M4 acl: {"acl":"{os_owner=X/os_owner}","ctid":"(115,6)","xmin":"1241"}
+M4 put back by the superuser: exit=0 SET ⏎ REVOKE
+M4 acl as the chain left it: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,9)","xmin":"1242"}
+
+## M5 PUBLIC
+M5 grant to public: {"ok":true,"rows":[],"notices":[]}
+M5 acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,=X/os_owner}","ctid":"(115,11)","xmin":"1244"}
+M5 the strip: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok","revoke execute on routine os.liveness_beat() from os_executor cascade → ok","revoke execute on routine os.liveness_beat() from os_intake cascade → ok","revoke execute on routine os.liveness_beat() from public cascade → ok"],"remaining":[]}
+M5 acl: {"acl":"{os_owner=X/os_owner}","ctid":"(115,14)","xmin":"1248"}
+
+## M6 a pass's role that is not the function's owner
+M6a as postgres, who holds nothing on the door: the strip: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ERROR 42501 permission denied for function liveness_beat","revoke execute on routine os.liveness_beat() from os_executor cascade → ERROR 42501 permission denied for function liveness_beat","revoke execute on routine os.liveness_beat() from os_intake cascade → ERROR 42501 permission denied for function liveness_beat"],"remaining":["os.liveness_beat() to os_engine by os_owner","os.liveness_beat() to os_executor by os_owner","os.liveness_beat() to os_intake by os_owner"]}
+M6b the superuser gives postgres EXECUTE (no grant option): exit=0 GRANT
+M6b acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,postgres=X/os_owner}","ctid":"(115,15)","xmin":"1249"}
+M6b as postgres, holding EXECUTE: the strip: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok [WARNING 01006 no privileges could be revoked for \"liveness_beat\"]","revoke execute on routine os.liveness_beat() from os_executor cascade → ok [WARNING 01006 no privileges could be revoked for \"liveness_beat\"]","revoke execute on routine os.liveness_beat() from os_intake cascade → ok [WARNING 01006 no privileges could be revoked for \"liveness_beat\"]","revoke execute on routine os.liveness_beat() from postgres cascade → ok [WARNING 01006 no privileges could be revoked for \"liveness_beat\"]"],"remaining":["os.liveness_beat() to os_engine by os_owner","os.liveness_beat() to os_executor by os_owner","os.liveness_beat() to os_intake by os_owner","os.liveness_beat() to postgres by os_owner"]}
+M6c the superuser gives postgres the grant option too: exit=0 GRANT
+M6c acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,postgres=X*/os_owner}","ctid":"(115,13)","xmin":"1255"}
+M6c as postgres, holding the grant option: the strip: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok","revoke execute on routine os.liveness_beat() from os_executor cascade → ok","revoke execute on routine os.liveness_beat() from os_intake cascade → ok","revoke execute on routine os.liveness_beat() from postgres cascade → ok"],"remaining":["os.liveness_beat() to os_engine by os_owner","os.liveness_beat() to os_executor by os_owner","os.liveness_beat() to os_intake by os_owner","os.liveness_beat() to postgres by os_owner with grant option"]}
+M6 put back by the superuser: exit=0 SET ⏎ REVOKE
+M6 acl as the chain left it: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,14)","xmin":"1261"}
+
+## M7 the order against notItsOwn: the strip, then the before picture, then the file as the runner runs it
+M7 a revoke from os_reader, who holds nothing (os_owner): {"ok":true,"rows":[],"notices":[]}
+M7 at first: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,14)","xmin":"1261"}
+M7 after a revoke that removed nothing: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,6)","xmin":"1263"}
+M7 the strip: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok","revoke execute on routine os.liveness_beat() from os_executor cascade → ok","revoke execute on routine os.liveness_beat() from os_intake cascade → ok"],"remaining":[]}
+M7 after the strip — the before picture: {"acl":"{os_owner=X/os_owner}","ctid":"(115,12)","xmin":"1266"}
+M7 after the file: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(116,14)","xmin":"1262"}
+M7 the ctid moved by the file, after the strip: true
+M7 the acl after the file equals the acl at first: true
+
+## M8 a name that stands under two signatures
+M8 grant on the second signature to os_reader: {"ok":true,"rows":[],"notices":[]}
+M8 the strip: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok","revoke execute on routine os.liveness_beat() from os_executor cascade → ok","revoke execute on routine os.liveness_beat() from os_intake cascade → ok","revoke execute on routine os.liveness_beat(integer) from os_reader cascade → ok"],"remaining":[]}
+M8 acl of each: [{"acl":"{os_owner=X/os_owner}","ctid":"(115,11)","xmin":"1271"},{"acl":"{os_owner=X/os_owner}","ctid":"(116,17)","xmin":"1272"}]
+
+## M9 a procedure and an aggregate
+M9 grants: [{"ok":true,"rows":[],"notices":[]},{"ok":true,"rows":[],"notices":[]}]
+M9 the strip of the procedure: {"statements":["revoke execute on routine os.m9_proc() from os_reader cascade → ok"],"remaining":[]}
+M9 the strip of the aggregate: {"statements":["revoke execute on routine os.m9_agg(integer) from os_reader cascade → ok","revoke execute on routine os.m9_agg(integer) from public cascade → ok"],"remaining":[]}
+
+## M10 a NULL ACL: the default it stands for, stripped
+M10 os_owner's default put back to the built-in one: {"ok":true,"rows":[],"notices":[]}
+M10 born with: {"acl":"NULL","ctid":"(116,23)","xmin":"1279"}
+M10 what aclexplode alone reads of it: [{"items":0}]
+M10 the strip: {"statements":["revoke execute on routine os.m10_born_open() from public cascade → ok"],"remaining":[]}
+M10 after: {"acl":"{os_owner=X/os_owner}","ctid":"(116,16)","xmin":"1281"}
+
+## M11 item 3: every function of os as the real chain leaves it
+M11: {"routine":"os.broadcast(text,text,jsonb)","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner}","arguments":["text:b:S","text:b:S","jsonb:b:U"],"logins":null,"superusers":["supabase_admin"]}
+M11: {"routine":"os.liveness_beat()","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","arguments":null,"logins":["os_engine","os_executor","os_intake"],"superusers":["supabase_admin"]}
+
+## M12 item 3's planted functions, as they stand when made (rolled back)
+M12: {"routine":"os.broadcast(text,text,jsonb)","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner}","arguments":["text:b:S","text:b:S","jsonb:b:U"],"logins":null,"superusers":["supabase_admin"]}
+M12: {"routine":"os.liveness_beat()","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","arguments":null,"logins":["os_engine","os_executor","os_intake"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_any(anyelement)","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_engine=X/os_owner}","arguments":["anyelement:p:P"],"logins":["os_engine"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_born_open()","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"NULL","arguments":null,"logins":["authenticator","os_engine","os_executor","os_intake","os_reader","pgbouncer","postgres","supabase_auth_admin","supabase_etl_admin","supabase_functions_admin","supabase_read_only_user","supabase_replication_admin","supabase_storage_admin"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_domain(os.planted_relation)","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_engine=X/os_owner}","arguments":["planted_relation:d:N"],"logins":["os_engine"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_empty_path()","kind":"f","definer":true,"config":["search_path=\"\""],"acl":"{os_owner=X/os_owner}","arguments":null,"logins":null,"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_for_public()","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,=X/os_owner}","arguments":null,"logins":["authenticator","os_engine","os_executor","os_intake","os_reader","pgbouncer","postgres","supabase_auth_admin","supabase_etl_admin","supabase_functions_admin","supabase_read_only_user","supabase_replication_admin","supabase_storage_admin"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_grant_option()","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_reader=X*/os_owner}","arguments":null,"logins":["os_reader"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_invoker()","kind":"f","definer":false,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner}","arguments":null,"logins":null,"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_no_path()","kind":"f","definer":true,"config":null,"acl":"{os_owner=X/os_owner}","arguments":null,"logins":null,"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_one_string()","kind":"f","definer":true,"config":["search_path=\"pg_catalog, pg_temp\""],"acl":"{os_owner=X/os_owner}","arguments":null,"logins":null,"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_refcursor(refcursor)","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_engine=X/os_owner}","arguments":["refcursor:b:U"],"logins":["os_engine"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_regclass_to_nobody(regclass)","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner}","arguments":["regclass:b:N"],"logins":null,"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_regclass(regclass)","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_engine=X/os_owner}","arguments":["regclass:b:N"],"logins":["os_engine"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_regclasses(regclass[])","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp"],"acl":"{os_owner=X/os_owner,os_engine=X/os_owner}","arguments":["_regclass:b:A"],"logins":["os_engine"],"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_temp_first()","kind":"f","definer":true,"config":["search_path=pg_catalog"],"acl":"{os_owner=X/os_owner}","arguments":null,"logins":null,"superusers":["supabase_admin"]}
+M12: {"routine":"os.planted_two_settings()","kind":"f","definer":true,"config":["search_path=pg_catalog, pg_temp","statement_timeout=5s"],"acl":"{os_owner=X/os_owner}","arguments":null,"logins":null,"superusers":["supabase_admin"]}
+M12 the domain's walk: [{"typname":"planted_relation","typtype":"d","base":"regclass"}]
+M12 an array's element: [{"typname":"_regclass","typcategory":"A","element":"regclass"}]
+
+## M13 the real doors once more, as the chain left them
+M13 os.liveness_beat() acl: {"acl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}","ctid":"(115,14)","xmin":"1261"}
+M13 os.broadcast(text,text,jsonb) acl: {"acl":"{os_owner=X/os_owner}","ctid":"(115,7)","xmin":"1217"}
+== done
+== measure exit=0
+== down: INSTANCE_DOWN
+== status: INSTANCE_ABSENT

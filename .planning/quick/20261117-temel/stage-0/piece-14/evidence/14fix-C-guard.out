@@ -1,0 +1,44 @@
+2026-12-08T08:57:03.423Z node v22.23.3, HEAD db71eafd0196b43183248469c29b2560d7983d2f
+2026-12-08T08:57:03.514Z status first: INSTANCE_ABSENT (exit 0)
+2026-12-08T08:57:35.909Z up: INSTANCE_UP sysid=7716854604521898023 db=127.0.0.1:54522 seconds=32.3
+2026-12-08T08:57:35.931Z the sysid up answered: 7716854604521898023; the database container: 0e111f2d53368456b8e7260d31d7b2faf2359c854d9dd821b436707cf9d99b15
+2026-12-08T08:57:35.933Z 1. the guard carrying the sysid up answered:
+--- the input, whole:
+do $guard$
+begin
+  if (select system_identifier::pg_catalog.text from pg_catalog.pg_control_system()) is distinct from '7716854604521898023' then
+    raise exception 'the rows refused: this cluster is not the instance the upgrade-up of this run made';
+  end if;
+end
+$guard$;
+select 'after the guard' as given;
+--- psql's stdout:
+      given      
+-----------------
+ after the guard
+(1 row)
+
+--- psql's stderr:
+--- psql's exit: 0
+2026-12-08T08:57:35.979Z 2. the guard carrying another sysid (7716854604521898024):
+--- the input, whole:
+do $guard$
+begin
+  if (select system_identifier::pg_catalog.text from pg_catalog.pg_control_system()) is distinct from '7716854604521898024' then
+    raise exception 'the rows refused: this cluster is not the instance the upgrade-up of this run made';
+  end if;
+end
+$guard$;
+select 'after the guard' as given;
+--- psql's stdout:
+--- psql's stderr:
+psql:<stdin>:7: ERROR:  the rows refused: this cluster is not the instance the upgrade-up of this run made
+CONTEXT:  PL/pgSQL function inline_code_block line 4 at RAISE
+--- psql's exit: 3
+2026-12-08T08:57:36.361Z down:
+INSTANCE_DOWN
+exit=0
+2026-12-08T08:57:37.713Z status after it:
+INSTANCE_ABSENT
+exit=0
+2026-12-08T08:57:37.801Z done

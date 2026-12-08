@@ -270,3 +270,68 @@ Four Opus 5.5 hands at max at the same time, no file shared: L, B, N, C as heade
 red (kept), then the code; one bench runner at a time under one flock; the four ports held by the lead's holder.
 The lead reads every line; tests, code and locks are committed apart; every lock is made again once (the lock tool
 is a protected path of each); each changed locked directory is judged alone in a clean copy; then 14d and 14e.
+
+### 6.9 As built — what the four hands decided inside §6.1–§6.4, read and held by the lead **[lead, 2026-12-08]**
+
+Four Opus 5.5 hands at max, at the same time, no file shared; each case seen red first (`evidence/14fix-<L|B|N|C>-red-
+before.log`), the lead read every changed line and ran every changed directory itself before the commits. Where a
+sentence here says more than §6.1–§6.4, this one holds.
+
+**The lock tool (6.1).** The offences of the whole are `piece-listed-twice <piece>`, `lock-owed`, `lock-unlisted`,
+`lock-disowned <piece>` (a row `"lock": false` whose lock file stands) and `test-unlocked <path>`, said in that order
+before the first `JUDGE` line; the verdict line keeps its shape. *A lock that covers is a lock file of the base* — the
+ones `verify` judges: in index mode a lock staged and not committed covers nothing (reading "a lock of that tree" as
+the candidate's would let a lock nobody judges cover a test). Each piece is verified once, in the order of its first
+locked row. Every argument that takes a value is refused when given twice. One candidate: every extracted judge is
+handed `--rev <the base's full id> --candidate-tree <the tree's full id>` and reads neither HEAD nor the index; given
+by hand without `--extracted-judge-in` it is refused. **Consequence:** a lock commit's tool older than this change does
+not know the handoff — `verify` refuses (`LOCK_REFUSED`) until every lock is made again, and `verify --rev` of a
+revision before the re-lock stays refused.
+
+**The bench and the clock (6.2).** Measured first (`evidence/14fix-B-measured.out`): nothing of the bench stood on the
+machine in any form; `--label` on a network is honoured and survives `supabase start --network-id`; the database
+container alone mounts a volume. The network is made with the project's own label and removed by its id; the pending
+record is written **before** the network is made (piece 1 §4's steps 3 and 4 change places), so a record explains
+whatever a make leaves. `down` with no record removes nothing — piece 1 §5b.4's "on every path, the absent one
+included" is withdrawn. A network of the bench's name that carries no label is never adopted and never removed: with
+no record `status` says `INSTANCE_FOREIGN … which carries no label`, `up` `INSTANCE_STANDS`, `down` `REMOVAL_REFUSED …
+a name never authorises a removal`; a labelled network of another name is foreign and refuses a removal. A removal
+that leaves the labelled network (a stranger still on it) ends `Error: the removal left network … carrying the label;
+the list is kept as it was`, exit 1. A make that finds a mounted volume without the label, or older than its start,
+is `AdoptionRefused` (exit 1), removes what it made and leaves that volume. *Limit, named:* a labelled volume older
+than the start that a make mounts is the forgery of §6.5 — the pending removal refuses everything and the containers
+stand, said `FOREIGN`. Making calls are stopped with the command; removals are handed the lock and never cut short.
+The two-servers refusal now says both identities whole. The clock's address: its query words are read as written and
+as the driver's parser re-encodes it (`pg-connection-string` 2.14.0 under `pg` 8.22.0); a word equal to
+`application_name` in any letter case, with a value, empty or without `=`, is refused — empty would hand the name to
+the caller's `PGAPPNAME`; an address no parser reads is refused in its own words; a name after `#` is not a word the
+driver reads and is no longer refused.
+
+**The chain (6.3).** *Item 1:* a ledger whose schema rows do not stand at 1…n is `CHAIN_REFUSED ledger-unknown`, said
+where the ledger is read, before the comparison. Piece 3's SPEC §12a ("a hand-made gap is answered `ledger-moved`") was
+true only where the next row met a row in its way; it is corrected by this sentence. *Item 2, the strip — measured
+first* (`evidence/14fix-N-measured.out`, `-2.out`): the owner's revoke takes a grant the owner or a superuser made (a
+superuser grants as the owner); a re-granted option needs `cascade`; another role's revoke takes nothing — an error
+when it holds nothing, a warning when it holds EXECUTE, silence when it holds the option. So: before each file, as
+the pass's role, `revoke execute on routine <it> from <each grantee but the owner> cascade`, the text built by the
+server; then what still stands beside the owner fails the pass at that file — `the pass cannot revoke these grants on
+os.<name>: [<routine> to <grantee> by <grantor>, …]`; then the file. The item held as worded; the fallback was not
+needed. An ACL never written is read as the built-in default it stands for: on a database whose owner's defaults give
+new functions to PUBLIC, a file that says nothing of grants leaves PUBLIC's EXECUTE after its first run and the owner
+alone after the next — not on the real chain, where `0002` makes them owner-only from birth. The four committed texts
+and `CHAIN_GREEN applied=7 standing=7 functions=2 reference=0` did not move. Piece 8's §10.1 case is turned for the
+function's grant and stands for the schema's; the snapshot's B.5 now ends at the strip's own sentence. *Item 3* reads
+"exactly the setting" as: the `search_path` entry is exactly that — another setting beside it is the door's own;
+superusers are not "a login that holds EXECUTE"; domains are read to their base and arrays to their element. It lives
+with liveness, where the real chain stands. *Item 4:* the function's own statement and each grant, revoke and comment
+after it name a `function` of the file's name; a body that is not dollar-quoted is red.
+
+**The command (6.4).** A run that started a step and no make says `BENCH_INSTANCE none-made` (piece 13 §8.2's table
+gains the line). `INSTANCE_STANDS` and `LOCK_REFUSED` are read as the make's whole last line whatever its exit — an
+`up` told to stop while it answers says its word with the stop's exit. The rows' refusals are `said=another-cluster`
+(psql stopped at the guard, read from its own error line) and `said=no-sysid` (no guard can be written: nothing is
+started). The sysid is the last `INSTANCE_UP sysid=` of this run's latest make, digits alone. *Edges, named and not
+built:* a make that loses the host lock in its middle also answers `LOCK_REFUSED` (the lock file tampered with): what
+it made then stands unremoved and the next run refuses `instance-stands`; an `up` killed in the instant it is refused
+the lock dies without its line and the removal is owed; a cluster made after 2038-01-19 has a signed identifier and
+the guard fails closed (`no-sysid`).

@@ -1,0 +1,47 @@
+"postgresql://nobody@127.0.0.1:1/nowhere"
+    driver names it "os_clock" · planned reading: accepted []
+"postgres://u@h/d?application_name=pgboss"
+    driver names it "pgboss" · planned reading: REFUSED names itself ["application_name","application_name"]
+"postgres://u@h/d?sslmode=disable&application_name=pgboss"
+    driver names it "pgboss" · planned reading: REFUSED names itself ["sslmode","application_name","sslmode","application_name"]
+"postgres://u@h/d?APPLICATION_NAME=pgboss"
+    driver names it "os_clock" · planned reading: REFUSED names itself ["APPLICATION_NAME","APPLICATION_NAME"]
+"postgres://u@h/d?%61pplication_name=other"
+    driver names it "other" · planned reading: REFUSED names itself ["application_name","application_name"]
+"postgres://u@h/d?application%5Fname=other"
+    driver names it "other" · planned reading: REFUSED names itself ["application_name","application_name"]
+"postgres://u@h/d?app%6Cication_name=other"
+    driver names it "other" · planned reading: REFUSED names itself ["application_name","application_name"]
+"postgres://u@h/d?sslmode=disable&%41PPLICATION_NAME=other"
+    driver names it "os_clock" · planned reading: REFUSED names itself ["sslmode","APPLICATION_NAME","sslmode","APPLICATION_NAME"]
+"postgres://u@h/d?Application_Name=other"
+    driver names it "os_clock" · planned reading: REFUSED names itself ["Application_Name","Application_Name"]
+"postgres://u@h/d?application_name="
+    driver names it "from-the-shell" · planned reading: REFUSED names itself ["application_name","application_name"]
+"postgres://u@h/d?application_name"
+    driver names it "from-the-shell" · planned reading: REFUSED names itself ["application_name","application_name"]
+"postgres://u@h/d?x=a b&%61pplication_name=other"
+    driver names it "other" · planned reading: REFUSED names itself ["x","application_name","x","application_name"]
+"postgres://u@h/d?x=a%zz&app%6Cication_name=other"
+    driver names it "os_clock" · planned reading: REFUSED names itself ["x","application_name","x","app%6Cication_name"]
+"?application_name=other"
+    driver names it "other" · planned reading: REFUSED names itself ["application_name","application_name"]
+"socket:/var/run/postgresql?db=d&application_name=other"
+    driver names it "other" · planned reading: REFUSED names itself ["db","application_name","db","application_name"]
+"postgres://u@h/d?application_name=x&application_name=y"
+    driver names it "y" · planned reading: REFUSED names itself ["application_name","application_name","application_name","application_name"]
+"postgres://u@h:99999/d"
+    driver names it throws TypeError: Invalid URL · planned reading: REFUSED unreadable
+"postgres://u@[::1/d"
+    driver names it throws TypeError: Invalid URL · planned reading: REFUSED unreadable
+"postgres://u:application_name=x@h/d"
+    driver names it "os_clock" · planned reading: accepted []
+"postgres://u@h/application_name=x"
+    driver names it "os_clock" · planned reading: accepted []
+"postgres://u@h/d?x=application_name"
+    driver names it "os_clock" · planned reading: accepted ["x","x"]
+"postgres://u@h/d?application_namex=1"
+    driver names it "os_clock" · planned reading: accepted ["application_namex","application_namex"]
+"postgres://u@h/d#?application_name=x"
+    driver names it "os_clock" · planned reading: accepted []
+Date.parse of a network's Created: 1796719449795 2026-12-08T08:44:09.795Z

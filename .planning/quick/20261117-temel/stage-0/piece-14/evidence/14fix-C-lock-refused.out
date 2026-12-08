@@ -1,0 +1,39 @@
+2026-12-08T08:44:43.564Z node v22.23.3, HEAD db71eafd0196b43183248469c29b2560d7983d2f
+2026-12-08T08:44:43.570Z status first:
+INSTANCE_ABSENT
+exit=0
+2026-12-08T08:44:43.657Z the first up, started:
+2026-12-08T08:44:43.863Z the first up's stderr so far:
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+2026-12-08T08:44:43.867Z the second up, while the first holds the host lock:
+--- its stdout:
+LOCK_REFUSED
+--- its stderr:
+[bench] LockRefused: the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+--- its exit: 2
+2026-12-08T08:45:16.218Z the first up ended:
+--- its stdout:
+INSTANCE_UP sysid=7716851426189864999 db=127.0.0.1:54522 seconds=32.3
+--- its stderr:
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 32.0 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+--- its exit: 0
+2026-12-08T08:45:16.277Z down:
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+INSTANCE_DOWN
+exit=0
+2026-12-08T08:45:17.551Z status after it:
+INSTANCE_ABSENT
+exit=0
+2026-12-08T08:45:17.643Z done

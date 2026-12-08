@@ -1,0 +1,1292 @@
+=== 2026-12-08 09:51:31 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/verify-one-candidate.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ lock/verify-one-candidate.test.ts (13 tests | 13 failed) 7714ms
+   × --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed 1929ms
+     → JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=5092b25a6…' to match /^LOCK_REFUSED \S/
+   × --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify --all --rev <the fixture's first commit> --rev HEAD — two revisions → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed 200ms
+     → JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1
+LOCKS_RED pieces=1 red=1 owed=0
+
+: expected 'LOCKS_RED pieces=1 red=1 owed=0' to match /^LOCK_REFUSED \S/
+   × verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4) > → the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over 210ms
+     → JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+OFFENCE protected-changed foundation/tests/subject/value.test.ts
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=4e8c4bb88f185ef10255a4cd741b6d513f85abd8 offences=1
+
+: expected [ { kind: 'protected-changed', …(1) } ] to deeply equal []
+   × verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2 2397ms
+     → JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+LOCK_GREEN piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=c2dd1f8c83ea39071a509a58124106e69de00bab cases=12
+JUDGE extracted lock=2010d48d0f208e713b08456f95de98ce60f80b64
+OFFENCE protected-changed foundation/tests/other/single.test.ts
+LOCK_RED piece=piece-b lock=2010d48d0f208e713b08456f95de98ce60f80b64 candidate=1f1cb4051b44d033316f72dffb83487068a44a7d offences=1
+LOCKS_RED pieces=2 red=1 owed=0
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 417ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-32lCOV/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:51:35
+   Duration  238ms (transform 51ms, setup 0ms, collect 79ms, tests 45ms, environment 1ms, prepare 270ms)
+
+: expected [ { kind: 'protected-changed', …(1) } ] to deeply equal []
+   × verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree 2324ms
+     → 279bdc7d4f14377bccd
+LOCK_GREEN piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=c2dd1f8c83ea39071a509a58124106e69de00bab cases=12
+JUDGE extracted lock=2010d48d0f208e713b08456f95de98ce60f80b64
+NOTE lock-remade 1 made anew by hand while the first piece was judged
+LOCK_GREEN piece=piece-b lock=8eecfe8eb2f53b92812a91e8ff364afc0e87a372 candidate=b0267757ed7866edde914a393a268af8758957fd cases=1
+LOCKS_GREEN pieces=2
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 427ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-YLx1ZH/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 37ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:51:37
+   Duration  246ms (transform 44ms, setup 0ms, collect 61ms, tests 43ms, environment 1ms, prepare 281ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 426ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-u00wMN/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:51:38
+   Duration  183ms (transform 24ms, setup 0ms, collect 12ms, tests 1ms, environment 0ms, prepare 53ms)
+
+: expected [ Array(1) ] to deeply equal []
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > verify <piece> --candidate-tree <the index's tree> by the caller, no judge between → LOCK_REFUSED, exit 2, naming extracted; nothing installed 60ms
+     → expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'extracted'
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed no candidate at all — the index is not looked for → LOCK_REFUSED, exit 2, its reason saying it; nothing installed 124ms
+     → OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=5092b25a6…' to match /^LOCK_REFUSED \S/
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --rev <the base's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed 120ms
+     → OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=5092b25a6…' to match /^LOCK_REFUSED \S/
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the tree's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed 61ms
+     → expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'whole'
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the base's id>: a commit, not a tree → LOCK_REFUSED, exit 2, its reason saying it; nothing installed 65ms
+     → expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'not the full id of a tree'
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the tree's id cut to twelve characters> → LOCK_REFUSED, exit 2, its reason saying it; nothing installed 64ms
+     → expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'not the full id of a tree'
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --rev HEAD: a name, not the full id → LOCK_REFUSED, exit 2, its reason saying it; nothing installed 62ms
+     → expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'not the full id of a commit'
+   × the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree given twice → LOCK_REFUSED, exit 2, its reason saying it; nothing installed 63ms
+     → expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'twice'
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed
+AssertionError: JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=5092b25a6…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-one-candidate.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify --all --rev <the fixture's first commit> --rev HEAD — two revisions → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed
+AssertionError: JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1
+LOCKS_RED pieces=1 red=1 owed=0
+
+: expected 'LOCKS_RED pieces=1 red=1 owed=0' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCKS_RED pieces=1 red=1 owed=0"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-one-candidate.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4) > → the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over
+AssertionError: JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+OFFENCE protected-changed foundation/tests/subject/value.test.ts
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=4e8c4bb88f185ef10255a4cd741b6d513f85abd8 offences=1
+
+: expected [ { kind: 'protected-changed', …(1) } ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "detail": "foundation/tests/subject/value.test.ts",[39m
+[31m+     "kind": "protected-changed",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ expectGreen lock/fixtures/expect-green.ts:6:44
+      4| /** Green: not one offence line, the last line LOCK_GREEN for the fixt…
+      5| export function expectGreen(answer: Answer, candidate?: string): void {
+      6|   expect(offencesOf(answer), tail(answer)).toEqual([]);
+       |                                            ^
+      7|   const verdict = verdictOf(answer);
+      8|   expect(verdict).toMatchObject({ word: "LOCK_GREEN", fields: { piece:…
+ ❯ lock/verify-one-candidate.test.ts:63:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2
+AssertionError: JUDGE extracted lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd
+LOCK_GREEN piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=c2dd1f8c83ea39071a509a58124106e69de00bab cases=12
+JUDGE extracted lock=2010d48d0f208e713b08456f95de98ce60f80b64
+OFFENCE protected-changed foundation/tests/other/single.test.ts
+LOCK_RED piece=piece-b lock=2010d48d0f208e713b08456f95de98ce60f80b64 candidate=1f1cb4051b44d033316f72dffb83487068a44a7d offences=1
+LOCKS_RED pieces=2 red=1 owed=0
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 3s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 417ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-32lCOV/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:51:35
+   Duration  238ms (transform 51ms, setup 0ms, collect 79ms, tests 45ms, environment 1ms, prepare 270ms)
+
+: expected [ { kind: 'protected-changed', …(1) } ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "detail": "foundation/tests/other/single.test.ts",[39m
+[31m+     "kind": "protected-changed",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+ ❯ lock/verify-one-candidate.test.ts:81:46
+     79|     expect(stager.changed(), stager.said()).toBe(true);
+     80|     expect(git(repo, "diff", "--cached", "--name-only")).toBe(OTHER_TE…
+     81|     expect(offencesOf(answer), tail(answer)).toEqual([]);
+       |                                              ^
+     82|     expect(verdictLines(answer)).toEqual([
+     83|       `LOCK_GREEN piece=piece-a lock=${built.lockCommit} candidate=${f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree
+AssertionError: 279bdc7d4f14377bccd
+LOCK_GREEN piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=c2dd1f8c83ea39071a509a58124106e69de00bab cases=12
+JUDGE extracted lock=2010d48d0f208e713b08456f95de98ce60f80b64
+NOTE lock-remade 1 made anew by hand while the first piece was judged
+LOCK_GREEN piece=piece-b lock=8eecfe8eb2f53b92812a91e8ff364afc0e87a372 candidate=b0267757ed7866edde914a393a268af8758957fd cases=1
+LOCKS_GREEN pieces=2
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 427ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-YLx1ZH/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 37ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:51:37
+   Duration  246ms (transform 44ms, setup 0ms, collect 61ms, tests 43ms, environment 1ms, prepare 281ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 426ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-u00wMN/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:51:38
+   Duration  183ms (transform 24ms, setup 0ms, collect 12ms, tests 1ms, environment 0ms, prepare 53ms)
+
+: expected [ Array(1) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "NOTE lock-remade 1 made anew by hand while the first piece was judged",[39m
+[31m+ ][39m
+
+ ❯ lock/verify-one-candidate.test.ts:108:94
+    106|     expect(git(repo, "rev-parse", "HEAD^")).toBe(base);
+    107|     expect(git(repo, "show", `HEAD:${OTHER_LOCK_PATH}`)).toContain(REA…
+    108|     expect(answer.lines.filter((line) => line.startsWith("NOTE lock-re…
+       |                                                                                              ^
+    109|     expect(offencesOf(answer)).toEqual([]);
+    110|     expect(verdictLines(answer)).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > verify <piece> --candidate-tree <the index's tree> by the caller, no judge between → LOCK_REFUSED, exit 2, naming extracted; nothing installed
+AssertionError: expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'extracted'
+
+Expected: [32m"extracted"[39m
+Received: [31m"LOCK_REFUSED --candidate-tree is not known — usage: cli.ts lock <piece> [<dir>…] [--anew <reason>] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ lock/verify-one-candidate.test.ts:125:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed no candidate at all — the index is not looked for → LOCK_REFUSED, exit 2, its reason saying it; nothing installed
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --rev <the base's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed
+AssertionError: OFFENCE install-failed pnpm ended with 1
+LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1
+
+: expected 'LOCK_RED piece=piece-a lock=5092b25a6…' to match /^LOCK_REFUSED \S/
+
+[32m- Expected:[39m 
+/^LOCK_REFUSED \S/
+
+[31m+ Received:[39m 
+"LOCK_RED piece=piece-a lock=5092b25a6108fa31cc5d8279bdc7d4f14377bccd candidate=ae878fd5e1ace49b00233455d1c73aac087c199c offences=1"
+
+ ❯ expectRefused lock/fixtures/expectations.ts:26:45
+     24|  */
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+       |                                             ^
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+     28|   expect(answer.code).toBe(2);
+ ❯ lock/verify-one-candidate.test.ts:148:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the tree's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed
+AssertionError: expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'whole'
+
+Expected: [32m"whole"[39m
+Received: [31m"LOCK_REFUSED --candidate-tree is not known — usage: cli.ts lock <piece> [<dir>…] [--anew <reason>] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ lock/verify-one-candidate.test.ts:148:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the base's id>: a commit, not a tree → LOCK_REFUSED, exit 2, its reason saying it; nothing installed
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the tree's id cut to twelve characters> → LOCK_REFUSED, exit 2, its reason saying it; nothing installed
+AssertionError: expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'not the full id of a tree'
+
+Expected: [32m"not the full id of a tree"[39m
+Received: [31m"LOCK_REFUSED --candidate-tree is not known — usage: cli.ts lock <piece> [<dir>…] [--anew <reason>] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ lock/verify-one-candidate.test.ts:148:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --rev HEAD: a name, not the full id → LOCK_REFUSED, exit 2, its reason saying it; nothing installed
+AssertionError: expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'not the full id of a commit'
+
+Expected: [32m"not the full id of a commit"[39m
+Received: [31m"LOCK_REFUSED --candidate-tree is not known — usage: cli.ts lock <piece> [<dir>…] [--anew <reason>] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ lock/verify-one-candidate.test.ts:148:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree given twice → LOCK_REFUSED, exit 2, its reason saying it; nothing installed
+AssertionError: expected 'LOCK_REFUSED --candidate-tree is not …' to contain 'twice'
+
+Expected: [32m"twice"[39m
+Received: [31m"LOCK_REFUSED --candidate-tree is not known — usage: cli.ts lock <piece> [<dir>…] [--anew <reason>] [--keep] | verify <piece> [--rev <commit>] [--keep] | verify --all [--rev <commit>] [--keep]"[39m
+
+ ❯ expectRefused lock/fixtures/expectations.ts:27:31
+     25| export function expectRefused(answer: Answer, itsWord: string): void {
+     26|   expect(answer.lines.at(-1), tail(answer)).toMatch(/^LOCK_REFUSED \S/…
+     27|   expect(answer.lines.at(-1)).toContain(itsWord);
+       |                               ^
+     28|   expect(answer.code).toBe(2);
+     29| }
+ ❯ lock/verify-one-candidate.test.ts:148:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  09:51:31
+   Duration  7.88s (transform 49ms, setup 0ms, collect 55ms, tests 7.71s, environment 0ms, prepare 32ms)
+
+=== exit=1 09:51:39
+=== 2026-12-08 09:51:59 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/verify-all-whole.test.ts foundation/tests/lock/verify-all.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ lock/verify-all-whole.test.ts (7 tests | 7 failed) 18710ms
+   × verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > the fixture as built: the other subject's test lies under no lock → test-unlocked <it>, said first; the one piece still verified green; LOCKS_RED pieces=1 red=0 owed=0, exit 1 3227ms
+     → JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=ae878fd5e1ace49b00233455d1c73aac087c199c cases=12
+LOCKS_GREEN pieces=1
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 430ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-dxVKQ6/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 43ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:02
+   Duration  304ms (transform 94ms, setup 0ms, collect 173ms, tests 50ms, environment 1ms, prepare 287ms)
+
+: expected [] to deeply equal [ { kind: 'test-unlocked', …(1) } ]
+   × verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > --rev of a commit that adds a test directory no lock names — two test files and a helper → one test-unlocked line per test file, in the order of their paths; both pieces green; LOCKS_RED pieces=2 red=0 owed=0 3369ms
+     → JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=6cb7861633a1d624c1c3a99ffac69a59f6e6f189 cases=12
+JUDGE extracted lock=c3d60423ab980bbf5e032378be85206d38753cfc
+LOCK_GREEN piece=piece-b lock=c3d60423ab980bbf5e032378be85206d38753cfc candidate=6cb7861633a1d624c1c3a99ffac69a59f6e6f189 cases=1
+LOCKS_GREEN pieces=2
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 412ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-rUl3C8/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:04
+   Duration  254ms (transform 67ms, setup 0ms, collect 80ms, tests 45ms, environment 1ms, prepare 311ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 436ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-aaiN86/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:52:05
+   Duration  173ms (transform 32ms, setup 0ms, collect 17ms, tests 2ms, environment 0ms, prepare 40ms)
+
+: expected [] to deeply equal [ …(2) ]
+   × verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a test file staged and not committed → in the index's candidate: test-unlocked <it>, LOCKS_RED; with --rev HEAD it is no file of the candidate: LOCKS_GREEN pieces=2 2319ms
+     → JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=9219968477314e00b1a454d7dcb46e34ad6d889c cases=12
+JUDGE extracted lock=c3d60423ab980bbf5e032378be85206d38753cfc
+LOCK_GREEN piece=piece-b lock=c3d60423ab980bbf5e032378be85206d38753cfc candidate=9219968477314e00b1a454d7dcb46e34ad6d889c cases=1
+LOCKS_GREEN pieces=2
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 431ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-pSaY7t/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 41ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:06
+   Duration  237ms (transform 60ms, setup 0ms, collect 88ms, tests 48ms, environment 1ms, prepare 296ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 424ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Sgb5zY/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:52:07
+   Duration  194ms (transform 22ms, setup 0ms, collect 10ms, tests 1ms, environment 0ms, prepare 50ms)
+
+: expected [] to deeply equal [ { kind: 'test-unlocked', …(1) } ]
+   × verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a lock file written and staged, not committed → it locks nothing: its directory's test is test-unlocked, and the piece verified is red by locks-touched; LOCKS_RED pieces=1 red=1 owed=0 1278ms
+     → JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+OFFENCE locks-touched foundation/locks/piece-b.json
+LOCK_RED piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=10e38be2af4ea904e06022ef0c880f90efda3187 offences=1
+LOCKS_RED pieces=1 red=1 owed=0
+
+: expected [ { kind: 'locks-touched', …(1) } ] to deeply equal [ …(2) ]
+   × verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a piece listed twice → piece-listed-twice <piece>, said first; each piece verified once, in the order of its first row; LOCKS_RED pieces=2 red=0 owed=0 3600ms
+     → ation-verify/run-FDjcZO/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:10
+   Duration  246ms (transform 43ms, setup 0ms, collect 52ms, tests 44ms, environment 1ms, prepare 252ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 425ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-6wlVfx/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:52:11
+   Duration  201ms (transform 20ms, setup 0ms, collect 5ms, tests 1ms, environment 0ms, prepare 45ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 12s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 418ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Vcp6UY/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 41ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:12
+   Duration  282ms (transform 56ms, setup 0ms, collect 107ms, tests 47ms, environment 1ms, prepare 285ms)
+
+: expected [] to deeply equal [ Array(1) ]
+   × verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a row "lock": false whose lock file stands → lock-disowned <piece>, said first; that lock is not verified, and its directory is still a lock's; LOCKS_RED pieces=1 red=0 owed=0 1260ms
+     → JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=2db2b68ab2a22bc0422ad4a6a6f0443a79928b04 cases=12
+LOCKS_GREEN pieces=1
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 13s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 418ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-XBH2vo/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:14
+   Duration  248ms (transform 43ms, setup 0ms, collect 64ms, tests 45ms, environment 1ms, prepare 293ms)
+
+: expected [] to deeply equal [ { kind: 'lock-disowned', …(1) } ]
+   × verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > every fault at once → said in this order: listed twice, owed, unlisted, disowned, then the test files; a piece listed three times said once and verified once; LOCKS_RED pieces=1 red=0 owed=1 3634ms
+     → ) 3ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:15
+   Duration  260ms (transform 67ms, setup 0ms, collect 99ms, tests 46ms, environment 1ms, prepare 303ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 16s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 430ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-67wf8c/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 41ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:16
+   Duration  243ms (transform 61ms, setup 0ms, collect 90ms, tests 47ms, environment 1ms, prepare 289ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 17s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 430ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-TcTesH/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 39ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:17
+   Duration  245ms (transform 76ms, setup 0ms, collect 90ms, tests 46ms, environment 1ms, prepare 323ms)
+
+: expected [ { kind: 'lock-owed', …(1) }, …(1) ] to deeply equal [ { …(2) }, …(4) ]
+ ❯ lock/verify-all.test.ts (5 tests | 1 failed) 9980ms
+   ✓ verify --all — every piece the inventory says is locked > one piece, present and green, every test file under its directory → LOCKS_GREEN pieces=1, exit 0  2961ms
+   ✓ verify --all — every piece the inventory says is locked > two pieces present and green, and one the inventory says is not locked → LOCKS_GREEN, each verified in the inventory's order  3401ms
+   × verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1 1244ms
+     → OFFENCE lock-owed piece-b
+JUDGE extracted lock=b614daeb8ab12badf7f8d507f7e4ca7b5ba08b68
+LOCK_GREEN piece=piece-a lock=b614daeb8ab12badf7f8d507f7e4ca7b5ba08b68 candidate=0ed2c058cb837fe7226dc51c185d6e1875118c3e cases=12
+LOCKS_RED pieces=1 red=0 owed=1
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 434ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-1TKUr5/candidate/foundation/tests
+
+ ✓ subject/value.test.ts (4 tests) 3ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:25
+   Duration  240ms (transform 41ms, setup 0ms, collect 51ms, tests 46ms, environment 1ms, prepare 264ms)
+
+: expected [ { kind: 'lock-owed', …(1) } ] to deeply equal [ { kind: 'lock-owed', …(1) }, …(1) ]
+   ✓ verify --all — every piece the inventory says is locked > a lock file whose piece the inventory does not name → lock-unlisted <piece>, red, exit 1  2279ms
+   ✓ verify --all — every piece the inventory says is locked > no inventory → LOCK_REFUSED, exit 2 78ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > the fixture as built: the other subject's test lies under no lock → test-unlocked <it>, said first; the one piece still verified green; LOCKS_RED pieces=1 red=0 owed=0, exit 1
+AssertionError: JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=ae878fd5e1ace49b00233455d1c73aac087c199c cases=12
+LOCKS_GREEN pieces=1
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 430ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-dxVKQ6/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 43ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:02
+   Duration  304ms (transform 94ms, setup 0ms, collect 173ms, tests 50ms, environment 1ms, prepare 287ms)
+
+: expected [] to deeply equal [ { kind: 'test-unlocked', …(1) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "detail": "foundation/tests/other/single.test.ts",[39m
+[32m-     "kind": "test-unlocked",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ lock/verify-all-whole.test.ts:57:46
+     55| 
+     56|     const answer = await command(repo, ["verify", "--all"]);
+     57|     expect(offencesOf(answer), tail(answer)).toEqual([{ kind: "test-un…
+       |                                              ^
+     58|     expectSaidBeforeAnyPiece(answer);
+     59|     expect(verdictLines(answer)).toEqual([`LOCK_GREEN piece=piece-a lo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > --rev of a commit that adds a test directory no lock names — two test files and a helper → one test-unlocked line per test file, in the order of their paths; both pieces green; LOCKS_RED pieces=2 red=0 owed=0
+AssertionError: JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=6cb7861633a1d624c1c3a99ffac69a59f6e6f189 cases=12
+JUDGE extracted lock=c3d60423ab980bbf5e032378be85206d38753cfc
+LOCK_GREEN piece=piece-b lock=c3d60423ab980bbf5e032378be85206d38753cfc candidate=6cb7861633a1d624c1c3a99ffac69a59f6e6f189 cases=1
+LOCKS_GREEN pieces=2
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 412ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-rUl3C8/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:04
+   Duration  254ms (transform 67ms, setup 0ms, collect 80ms, tests 45ms, environment 1ms, prepare 311ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 5s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 436ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-aaiN86/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:52:05
+   Duration  173ms (transform 32ms, setup 0ms, collect 17ms, tests 2ms, environment 0ms, prepare 40ms)
+
+: expected [] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "detail": "foundation/tests/newcomer/deeper/second.test.ts",[39m
+[32m-     "kind": "test-unlocked",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "detail": "foundation/tests/newcomer/first.test.ts",[39m
+[32m-     "kind": "test-unlocked",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ lock/verify-all-whole.test.ts:72:46
+     70| 
+     71|     const answer = await command(repo, ["verify", "--all", "--rev", ad…
+     72|     expect(offencesOf(answer), tail(answer)).toEqual([
+       |                                              ^
+     73|       { kind: "test-unlocked", detail: "foundation/tests/newcomer/deep…
+     74|       { kind: "test-unlocked", detail: "foundation/tests/newcomer/firs…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a test file staged and not committed → in the index's candidate: test-unlocked <it>, LOCKS_RED; with --rev HEAD it is no file of the candidate: LOCKS_GREEN pieces=2
+AssertionError: JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=9219968477314e00b1a454d7dcb46e34ad6d889c cases=12
+JUDGE extracted lock=c3d60423ab980bbf5e032378be85206d38753cfc
+LOCK_GREEN piece=piece-b lock=c3d60423ab980bbf5e032378be85206d38753cfc candidate=9219968477314e00b1a454d7dcb46e34ad6d889c cases=1
+LOCKS_GREEN pieces=2
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 431ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-pSaY7t/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 41ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:06
+   Duration  237ms (transform 60ms, setup 0ms, collect 88ms, tests 48ms, environment 1ms, prepare 296ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 7s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 424ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Sgb5zY/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:52:07
+   Duration  194ms (transform 22ms, setup 0ms, collect 10ms, tests 1ms, environment 0ms, prepare 50ms)
+
+: expected [] to deeply equal [ { kind: 'test-unlocked', …(1) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "detail": "foundation/tests/newcomer/staged.test.ts",[39m
+[32m-     "kind": "test-unlocked",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ lock/verify-all-whole.test.ts:90:54
+     88| 
+     89|     const ofTheIndex = await command(repo, ["verify", "--all"]);
+     90|     expect(offencesOf(ofTheIndex), tail(ofTheIndex)).toEqual([{ kind: …
+       |                                                      ^
+     91|     expect(ofTheIndex.lines.at(-1)).toBe("LOCKS_RED pieces=2 red=0 owe…
+     92|     expect(ofTheIndex.code).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a lock file written and staged, not committed → it locks nothing: its directory's test is test-unlocked, and the piece verified is red by locks-touched; LOCKS_RED pieces=1 red=1 owed=0
+AssertionError: JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+OFFENCE locks-touched foundation/locks/piece-b.json
+LOCK_RED piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=10e38be2af4ea904e06022ef0c880f90efda3187 offences=1
+LOCKS_RED pieces=1 red=1 owed=0
+
+: expected [ { kind: 'locks-touched', …(1) } ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[32m-     "detail": "foundation/tests/other/single.test.ts",[39m
+[32m-     "kind": "test-unlocked",[39m
+[32m-   },[39m
+[32m-   {[39m
+[2m      "detail": "foundation/locks/piece-b.json",[22m
+[2m      "kind": "locks-touched",[22m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ lock/verify-all-whole.test.ts:106:46
+    104| 
+    105|     const answer = await command(repo, ["verify", "--all"]);
+    106|     expect(offencesOf(answer), tail(answer)).toEqual([
+       |                                              ^
+    107|       { kind: "test-unlocked", detail: "foundation/tests/other/single.…
+    108|       { kind: "locks-touched", detail: "foundation/locks/piece-b.json"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  lock/verify-all-whole.test.ts > verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a piece listed twice → piece-listed-twice <piece>, said first; each piece verified once, in the order of its first row; LOCKS_RED pieces=2 red=0 owed=0
+AssertionError: ation-verify/run-FDjcZO/candidate/foundation/tests
+
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:10
+   Duration  246ms (transform 43ms, setup 0ms, collect 52ms, tests 44ms, environment 1ms, prepare 252ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 425ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-6wlVfx/candidate/foundation/tests
+
+ ✓ other/single.test.ts (1 test) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:52:11
+   Duration  201ms (transform 20ms, setup 0ms, collect 5ms, tests 1ms, environment 0ms, prepare 45ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 12s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 418ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Vcp6UY/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 41ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:12
+   Duration  282ms (transform 56ms, setup 0ms, collect 107ms, tests 47ms, environment 1ms, prepare 285ms)
+
+: expected [] to deeply equal [ Array(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "detail": "piece-a",[39m
+[32m-     "kind": "piece-listed-twice",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ lock/verify-all-whole.test.ts:126:46
+    124| 
+    125|     const answer = await command(repo, ["verify", "--all"]);
+    126|     expect(offencesOf(answer), tail(answer)).toEqual([{ kind: "piece-l…
+       |                                              ^
+    127|     expectSaidBeforeAnyPiece(answer);
+    128|     expect(verdictLines(answer)).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  lock/verify-all-whole.test.ts > verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a row "lock": false whose lock file stands → lock-disowned <piece>, said first; that lock is not verified, and its directory is still a lock's; LOCKS_RED pieces=1 red=0 owed=0
+AssertionError: JUDGE extracted lock=5713cf651cf141af0fd2a0bc5ff4021699601c15
+LOCK_GREEN piece=piece-a lock=5713cf651cf141af0fd2a0bc5ff4021699601c15 candidate=2db2b68ab2a22bc0422ad4a6a6f0443a79928b04 cases=12
+LOCKS_GREEN pieces=1
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 13s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 418ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-XBH2vo/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:14
+   Duration  248ms (transform 43ms, setup 0ms, collect 64ms, tests 45ms, environment 1ms, prepare 293ms)
+
+: expected [] to deeply equal [ { kind: 'lock-disowned', …(1) } ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "detail": "piece-b",[39m
+[32m-     "kind": "lock-disowned",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ lock/verify-all-whole.test.ts:145:46
+    143| 
+    144|     const answer = await command(repo, ["verify", "--all"]);
+    145|     expect(offencesOf(answer), tail(answer)).toEqual([{ kind: "lock-di…
+       |                                              ^
+    146|     expectSaidBeforeAnyPiece(answer);
+    147|     expect(verdictLines(answer)).toEqual([`LOCK_GREEN piece=piece-a lo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  lock/verify-all-whole.test.ts > verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > every fault at once → said in this order: listed twice, owed, unlisted, disowned, then the test files; a piece listed three times said once and verified once; LOCKS_RED pieces=1 red=0 owed=1
+AssertionError: ) 3ms
+ ✓ subject/rows.test.ts (3 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:15
+   Duration  260ms (transform 67ms, setup 0ms, collect 99ms, tests 46ms, environment 1ms, prepare 303ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 16s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 430ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-67wf8c/candidate/foundation/tests
+
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 41ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:16
+   Duration  243ms (transform 61ms, setup 0ms, collect 90ms, tests 47ms, environment 1ms, prepare 289ms)
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 17s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 430ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-TcTesH/candidate/foundation/tests
+
+ ✓ subject/copied.test.ts (2 tests) 1ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 2ms
+ ✓ subject/value.test.ts (4 tests) 2ms
+ ✓ subject/started.test.ts (1 test) 39ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:17
+   Duration  245ms (transform 76ms, setup 0ms, collect 90ms, tests 46ms, environment 1ms, prepare 323ms)
+
+: expected [ { kind: 'lock-owed', …(1) }, …(1) ] to deeply equal [ { …(2) }, …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[32m-     "detail": "piece-a",[39m
+[32m-     "kind": "piece-listed-twice",[39m
+[32m-   },[39m
+[32m-   {[39m
+[2m      "detail": "piece-c",[22m
+[2m      "kind": "lock-owed",[22m
+[2m    },[22m
+[2m    {[22m
+[2m      "detail": "piece-d",[22m
+[2m      "kind": "lock-unlisted",[22m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "detail": "piece-b",[39m
+[32m-     "kind": "lock-disowned",[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "detail": "foundation/tests/newcomer/first.test.ts",[39m
+[32m-     "kind": "test-unlocked",[39m
+[2m    },[22m
+[2m  ][22m
+
+ ❯ lock/verify-all-whole.test.ts:174:46
+    172| 
+    173|     const answer = await command(repo, ["verify", "--all"]);
+    174|     expect(offencesOf(answer), tail(answer)).toEqual([
+       |                                              ^
+    175|       { kind: "piece-listed-twice", detail: "piece-a" },
+    176|       { kind: "lock-owed", detail: "piece-c" },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  lock/verify-all.test.ts > verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1
+AssertionError: OFFENCE lock-owed piece-b
+JUDGE extracted lock=b614daeb8ab12badf7f8d507f7e4ca7b5ba08b68
+LOCK_GREEN piece=piece-a lock=b614daeb8ab12badf7f8d507f7e4ca7b5ba08b68 candidate=0ed2c058cb837fe7226dc51c185d6e1875118c3e cases=12
+LOCKS_RED pieces=1 red=0 owed=1
+
+Scope: all 5 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6s ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +110
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 110, reused 110, downloaded 0, added 110, done
+
+Done in 434ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-1TKUr5/candidate/foundation/tests
+
+ ✓ subject/value.test.ts (4 tests) 3ms
+ ✓ subject/copied.test.ts (2 tests) 2ms
+ ✓ subject/rows.test.ts (3 tests) 2ms
+ ✓ subject/states.test.ts (2 tests) 1ms
+ ✓ subject/started.test.ts (1 test) 38ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  09:52:25
+   Duration  240ms (transform 41ms, setup 0ms, collect 51ms, tests 46ms, environment 1ms, prepare 264ms)
+
+: expected [ { kind: 'lock-owed', …(1) } ] to deeply equal [ { kind: 'lock-owed', …(1) }, …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[2m      "detail": "piece-b",[22m
+[2m      "kind": "lock-owed",[22m
+[2m    },[22m
+[32m-   {[39m
+[32m-     "detail": "foundation/tests/other/single.test.ts",[39m
+[32m-     "kind": "test-unlocked",[39m
+[32m-   },[39m
+[2m  ][22m
+
+ ❯ lock/verify-all.test.ts:68:46
+     66|     const answer = await command(repo, ["verify", "--all"]);
+     67|     // Rewritten for piece 14 SPEC §6.1 item 1: the owed piece's test …
+     68|     expect(offencesOf(answer), tail(answer)).toEqual([
+       |                                              ^
+     69|       { kind: "lock-owed", detail: "piece-b" },
+     70|       { kind: "test-unlocked", detail: "foundation/tests/other/single.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 4 passed (12)
+   Start at  09:51:59
+   Duration  28.96s (transform 48ms, setup 0ms, collect 60ms, tests 28.69s, environment 0ms, prepare 60ms)
+
+=== exit=1 09:52:28

@@ -1,0 +1,863 @@
+######## RED BEFORE — the cases against today's code (hand N, piece 14 §6.3), pure files
+== vitest foundation/tests/chain/compare.test.ts foundation/tests/passes/function-files-hold-their-function.test.ts — 2026-12-08T10:06:52+01:00 HEAD db71eafd
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ passes/function-files-hold-their-function.test.ts (24 tests) 20ms
+ ✓ chain/compare.test.ts (16 tests) 4ms
+
+ Test Files  2 passed (2)
+      Tests  40 passed (40)
+   Start at  10:06:52
+   Duration  594ms (transform 226ms, setup 0ms, collect 304ms, tests 24ms, environment 0ms, prepare 88ms)
+
+== vitest exit=0 — 2026-12-08T10:06:52+01:00
+== status: INSTANCE_FOREIGN a make started at 2026-12-08T09:06:42.521Z has not finished (containers carrying the label: 1, volumes: 1)
+######## RED BEFORE — chain/on-the-bench.test.ts (item 1) — flock asked 2026-12-08T10:07:00+01:00
+== vitest foundation/tests/chain/on-the-bench.test.ts — 2026-12-08T10:07:19+01:00 HEAD db71eafd
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 32.4 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+ ❯ chain/on-the-bench.test.ts (76 tests | 4 failed) 68989ms
+   ✓ the harness — seen to work before a case rests on it > a throwaway database is made on the bench's cluster, the guard allows it through its own list, and it is gone afterwards  414ms
+   ✓ the harness — seen to work before a case rests on it > a session inside pg_sleep is seen as such by another session — and no longer once it woke  1119ms
+   ✓ built from nothing — an empty database and a chain of three > applies the three in order, and their tables stand 231ms
+   ✓ built from nothing — an empty database and a chain of three > the ledger holds row 0 and one row for each: name, kind, the file's hash, the login, the runner's version, positions 1 to 3 157ms
+   ✓ built from nothing — an empty database and a chain of three > a file's row and what the file made were written by one transaction — and so were row 0 and the ledger's schema 150ms
+   ✓ built from nothing — an empty database and a chain of three > a second run applies nothing and changes no row 164ms
+   ✓ the bootstrap — the ledger this runner makes > a chain of no files leaves row 0 alone 112ms
+   ✓ the bootstrap — the ledger this runner makes > row 0 carries the hash of the bootstrap as this contract holds it, spelled here 131ms
+   ✓ the bootstrap — the ledger this runner makes > the schema and the table are the login's own, and the table has the seven columns of SPEC §5, none of them nullable 163ms
+   ✓ the bootstrap — the ledger this runner makes > the table itself holds a position and a file to one row each, the kind to the two kinds, the hash to 64 lower-case hex digits 151ms
+   ✓ the bootstrap — the ledger this runner makes > in a database that carries planted default privileges, the schema and the ledger have no grantee but their owner 187ms
+   ✓ the bootstrap — a ledger this runner does not know > row 0 carries another hash: ledger-unknown, and nothing is changed 298ms
+   ✓ the bootstrap — a ledger this runner does not know > row 0 is absent: ledger-unknown, and nothing is changed 150ms
+   ✓ the bootstrap — a ledger this runner does not know > the schema os_chain holds no table: ledger-unknown, and nothing is changed 121ms
+   ✓ the bootstrap — a ledger this runner does not know > the table os_chain.ledger is of another shape: ledger-unknown, and nothing is changed 121ms
+   ✓ the bootstrap — a ledger this runner does not know > the primary key on position was dropped: ledger-unknown, and nothing is changed 141ms
+   ✓ the bootstrap — a ledger this runner does not know > the unique on file was dropped: ledger-unknown, and nothing is changed 140ms
+   ✓ the bootstrap — a ledger this runner does not know > the check on position was dropped: ledger-unknown, and nothing is changed 158ms
+   ✓ the bootstrap — a ledger this runner does not know > the check on kind was dropped: ledger-unknown, and nothing is changed 146ms
+   ✓ the bootstrap — a ledger this runner does not know > the check on hash was dropped: ledger-unknown, and nothing is changed 215ms
+   ✓ the bootstrap — a ledger this runner does not know > a second row of kind ledger stands at a later position: ledger-unknown, and nothing is changed 170ms
+   ✓ the bootstrap — a ledger this runner does not know > a trigger swallows every row written to it: ledger-unknown, and nothing is changed 144ms
+   × the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 1 3 — the second file\'s …': ledger-unknown, and nothing is written 168ms
+     → the call was not refused: it answered {"state":"applied","applied":[],"standing":2}
+   × the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 1 3 and a third file pend…': ledger-unknown, and nothing is written 175ms
+     → expected 'ledger-moved' to be 'ledger-unknown' // Object.is equality
+   × the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 8 — the one file\'s row m…': ledger-unknown, and nothing is written 195ms
+     → the call was not refused: it answered {"state":"applied","applied":["0002-places.sql"],"standing":2}
+   × the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 2 3 — no row at 1 — and n…': ledger-unknown, and nothing is written 164ms
+     → the call was not refused: it answered {"state":"applied","applied":[],"standing":2}
+   ✓ the disk against a real ledger — each sentence of SPEC §4's second table > changed — an applied file is rewritten 236ms
+   ✓ the disk against a real ledger — each sentence of SPEC §4's second table > renamed — an applied file is given another name 187ms
+   ✓ the disk against a real ledger — each sentence of SPEC §4's second table > missing — an applied file is removed 161ms
+   ✓ the disk against a real ledger — each sentence of SPEC §4's second table > before-applied — a new file with a number lower than the last applied one 167ms
+   ✓ the disk against a real ledger — each sentence of SPEC §4's second table > before-applied — a new file with the number of the last applied one, which is gone: both faults are said 212ms
+   ✓ the disk against a real ledger — each sentence of SPEC §4's second table > reordered — the ledger holds a file after one of a greater number 175ms
+   ✓ nothing before the check > an empty database and a chain with an offence of the disk's own: the offence is said, and no schema os_chain is made 119ms
+   ✓ nothing before the check > the disk is judged before the target is asked who it is: a database no list holds, and still the disk's offence is the answer 130ms
+   ✓ nothing before the check > a root with no schema/ is refused as no-chain, and no schema os_chain is made 125ms
+   ✓ a failing file > the second of three fails after making a table: file-failed, the first stands ledgered, nothing of the second or third 146ms
+   ✓ a failing file > the file corrected: the next run applies it and the one after it 159ms
+   ✓ a failing file > a failed file that drew from a sequence standing before it leaves it advanced, the one thing it leaves — and the corrected file applies 191ms
+   ✓ a file that opens or closes a transaction > commit in the middle of a file: file-failed with a message that says transaction, and the statements before it left nothing 160ms
+   ✓ a file that opens or closes a transaction > rollback in the middle of a file: file-failed with a message that says transaction, and the statements before it left nothing 154ms
+   ✓ a file that opens or closes a transaction > begin in the middle of a file: file-failed with a message that says transaction, and the statements before it left nothing 200ms
+   ✓ a file that opens or closes a transaction > savepoint in the middle of a file: file-failed with a message that says transaction, and the statements before it left nothing 174ms
+   ✓ a file that opens or closes a transaction > a do block that commits in the middle of a file: file-failed with a message that says transaction, and the statements before it left nothing 156ms
+   ✓ a file that opens or closes a transaction > a file with a plpgsql body, and the words inside a string and a comment, is applied 178ms
+   ✓ a session of its own > a file that sets a search path, a role and a temporary table; the next file meets the defaults, and no temporary table 145ms
+   ✓ the caller's shell chooses nothing of a session > with PGOPTIONS, PGAPPNAME and PGCLIENTENCODING set, a file meets the search path, application name and client encoding of a run with none set  513ms
+   ✓ the caller's shell chooses nothing of a session > with PGSSLMODE=require set for the run, the run ends as it does with none set: the file is applied  326ms
+   ✓ the caller's shell chooses nothing of a session > with PGSSLNEGOTIATION=direct set for the run, the run ends as it does with none set: the file is applied 243ms
+   ✓ the caller's shell chooses nothing of a session > with PGREPLICATION=database set for the run, the run ends as it does with none set: the file is applied 230ms
+   ✓ a populated database upgraded > a third file alters a table that holds rows and adds another: the rows are there, and the first two ledger rows are unchanged to the instant 164ms
+   ✓ one runner at a time > while a run sits in a file that sleeps, a second run with no wait is refused at once: busy — and the first goes on to its end  3166ms
+   ✓ one runner at a time > a second run with a wait stands at the lock while the first sleeps, runs after it, and applies nothing  3254ms
+   ✓ one runner at a time > a file added while a run waits for the lock is applied by that run: its disk is the disk as it stands under the lock  3210ms
+   ✓ one runner at a time > a wait that runs out is the same refusal: busy, after the wait and not before  3147ms
+   ✓ one runner at a time > after a run ended — in a failed file, well, in offences — the next takes the lock at once 199ms
+   ✓ the ledger moved under a run > another hand writes at the position a run's third file will want: ledger-moved, the third left nothing, the first two stay ledgered  3191ms
+   ✓ the target > a database whose identity the list does not hold is refused: not-listed, and no schema os_chain is made in it 125ms
+   ✓ the target > a list that loses the identity while a file sleeps: the next file's connection is refused, and the first file stays ledgered  3228ms
+   ✓ the target > the caller's own target changed to a second listed database while a file sleeps: the run finishes on the first, and the second is untouched  3558ms
+   ✓ the command > up --root <a root with a disk offence>: the OFFENCE line, then CHAIN_RED, exit 1 92ms
+   ✓ the command > up --root <dir> --wait <a positive integer> is the same command: the wait is taken, and the answer is the disk's 89ms
+   ✓ the command > up --root <dir> --wait <five digits> is taken too: the answer is the disk's 91ms
+   ✓ the command > up --root <a directory with no schema/>: CHAIN_REFUSED no-chain, exit 2 86ms
+   ✓ the command > a wrong word: the usage line, exit 2 86ms
+   ✓ the command > the word in capitals: the usage line, exit 2 88ms
+   ✓ the command > no word at all: the usage line, exit 2 108ms
+   ✓ the command > up --root with an option's name where its value belongs: the usage line, exit 2 179ms
+   ✓ the command > up --root <dir> and then a word after the options: the usage line, exit 2 123ms
+   ✓ the command > up --root <dir> and then an option the command does not have: the usage line, exit 2 85ms
+   ✓ the command > up --root <dir> and then --wait 0: the usage line, exit 2 84ms
+   ✓ the command > up --root <dir> and then --wait with a fraction: the usage line, exit 2 83ms
+   ✓ the command > up --root <dir> and then --wait with a word: the usage line, exit 2 85ms
+   ✓ the command > up --root <dir> and then --wait with nothing after it: the usage line, exit 2 164ms
+   ✓ the command > up --root <dir> and then --wait with six digits: the usage line, exit 2 95ms
+   ✓ the command > after them, the instance's own postgres database is as it was before them: its ledger to the instant, or none, and its schemas 8ms
+   ✓ what the module leaves > no database that it made still stands 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 1 3 — the second file\'s …': ledger-unknown, and nothing is written
+ FAIL  chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 2 3 — no row at 1 — and n…': ledger-unknown, and nothing is written
+Error: the call was not refused: it answered {"state":"applied","applied":[],"standing":2}
+ ❯ refusalOf chain/fixtures/refusal.ts:14:9
+     12|     throw failure;
+     13|   }
+     14|   throw new Error(`the call was not refused: it answered ${JSON.string…
+       |         ^
+     15| }
+     16| 
+ ❯ chain/cases/the-positions.ts:81:25
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ chain/cases/the-positions.ts:73:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 1 3 and a third file pend…': ledger-unknown, and nothing is written
+AssertionError: expected 'ledger-moved' to be 'ledger-unknown' // Object.is equality
+
+Expected: [32m"ledger-[7munknown[27m"[39m
+Received: [31m"ledger-[7mmoved[27m"[39m
+
+ ❯ chain/cases/the-positions.ts:82:32
+     80| 
+     81|         const refusal = await refusalOf(ChainRefused, () => applyChain…
+     82|         expect(refusal.reason).toBe("ledger-unknown");
+       |                                ^
+     83|         expect(await standingIn(db.client)).toEqual(before);
+     84|         expect(await valueOf(db.client, POSITIONS)).toBe(positions);
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ chain/cases/the-positions.ts:73:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 8 — the one file\'s row m…': ledger-unknown, and nothing is written
+Error: the call was not refused: it answered {"state":"applied","applied":["0002-places.sql"],"standing":2}
+ ❯ refusalOf chain/fixtures/refusal.ts:14:9
+     12|     throw failure;
+     13|   }
+     14|   throw new Error(`the call was not refused: it answered ${JSON.string…
+       |         ^
+     15| }
+     16| 
+ ❯ chain/cases/the-positions.ts:81:25
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ chain/cases/the-positions.ts:73:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 72 passed (76)
+   Start at  10:07:19
+   Duration  69.37s (transform 191ms, setup 0ms, collect 263ms, tests 68.99s, environment 0ms, prepare 35ms)
+
+== vitest exit=1 — 2026-12-08T10:08:28+01:00
+== status: INSTANCE_ABSENT
+flock+run exit=1
+######## RED BEFORE — passes/on-the-bench.test.ts (item 2) — flock asked 2026-12-08T10:08:37+01:00
+== vitest foundation/tests/passes/on-the-bench.test.ts — 2026-12-08T10:08:37+01:00 HEAD db71eafd
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 31.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+ ❯ passes/on-the-bench.test.ts (125 tests | 7 failed) 67300ms
+   ✓ the functions pass — built from nothing > a schema file that makes os and two function files: applied with functions: 2, and both answer what their files say  470ms
+   ✓ the functions pass — built from nothing > no ledger row is written for a pass: the ledger holds row 0 and the schema file 153ms
+   ✓ the functions pass — built from nothing > a second run answers the same with nothing applied, changes no ledger row, and the functions still answer 201ms
+   ✓ the functions pass — a changed body replaced > a file's body changed: after the run the function answers the new body, and the ledger's rows are unchanged to the instant 205ms
+   ✓ the functions pass — a file that carries its own revoke and grants > is applied: the grant and the comment stand, PUBLIC is revoked, and the other file's function is as it was made 214ms
+   ✓ the functions pass — a trigger's function > built from nothing in one run: the schema file makes the first form and the trigger, the file holds the second — a new row meets the second 232ms
+   ✓ the functions pass — a trigger's function > the schema file applied by an earlier run: the file's body changed, and the next row meets it through the trigger that stood 188ms
+   ✓ the functions pass — the directory decides > functions/ standing and empty while os holds a function: the function is an orphan 146ms
+   ✓ the functions pass — the directory decides > no functions/: applied with no functions key, run after run, and the function is untouched 140ms
+   ✓ the functions pass — the directory decides > functions/ standing with no file, and no schema os: applied with functions: 0 126ms
+   ✓ a function file begins with its own function > a file that only grants on its function: the run ends in offences, malformed — the function, the ledger and public are as they stood 148ms
+   ✓ a function file begins with its own function > a file that only alters its function: the run ends in offences, malformed — the function, the ledger and public are as they stood 148ms
+   ✓ a function file begins with its own function > a file that makes its function with no schema, then revokes on the one that stands: the run ends in offences, malformed — the function, the ledger and public are as they stood 150ms
+   ✓ a function file begins with its own function > a file that makes its function only if it is not there, then grants: the run ends in offences, malformed — the function, the ledger and public are as they stood 148ms
+   ✓ a function file begins with its own function > it is said from the disk, before the target is asked who it is 149ms
+   ✓ a function file begins with its own function > a body changed by hand between two runs of the same file is the file's again: a run skips no file because it did not change 193ms
+   ✓ a function file begins with its own function > the forms a file may begin in — capitals, comments and blank lines first, a procedure, an aggregate — are applied, run after run 219ms
+   ✓ .gitkeep keeps a pass's directory standing > functions/ holding .gitkeep alone while os holds a function: the pass runs, and the function is an orphan 151ms
+   ✓ .gitkeep keeps a pass's directory standing > both directories holding .gitkeep alone, and nothing in os: applied, each pass with 0 files 217ms
+   ✓ the functions pass — a second signature > a file's argument types changed and nothing dropped: manifest, one second-signature — rolled back whole 189ms
+   ✓ the functions pass — a changed signature as a ledgered change > a new schema file drops the old function and the file carries the new arguments: applied — the new one answers, the old is gone 183ms
+   ✓ the functions pass — an orphan > a function file deleted: manifest, the orphan said with its arguments — rolled back whole 179ms
+   ✓ the functions pass — an orphan > the same removal brought by a schema file that drops the function: applied, and the function is gone 234ms
+   ✓ the functions pass — an orphan > a function a schema file made and no file holds: an orphan — the schema file stays ledgered and is named, the pass leaves nothing 139ms
+   ✓ the functions pass — an orphan > a procedure and an aggregate in os with no file are orphans too, each said with its arguments 149ms
+   ✓ the functions pass — an orphan > an orphan and a second signature at once: both said, the orphan first 156ms
+   ✓ the functions pass — a failing pass > the second of three files fails: pass-failed with the pass, the file and the server's message — nothing of the pass, and the run's schema file stays 196ms
+   ✓ the functions pass — a failing pass > the file corrected: the next run is green, and every file's body is in effect  335ms
+   ✓ the functions pass — a file that is not its own function's > one that makes two: pass-failed with the message spelled, rolled back whole 208ms
+   ✓ the functions pass — a file that is not its own function's > one that also grants on another file's function: pass-failed with the message spelled, rolled back whole  321ms
+   ✓ the functions pass — a file that is not its own function's > one that drops another file's function: pass-failed with the message spelled, rolled back whole 275ms
+   ✓ the functions pass — a file that is not its own function's > one that makes nothing — it drops what it made: pass-failed with the message spelled, rolled back whole 193ms
+   ✓ the functions pass — a file that is not its own function's > one that makes its own function under two signatures — the name is said once: pass-failed with the message spelled, rolled back whole 277ms
+   ✓ the functions pass — a file that is not its own function's > one that also makes a function with no schema: it lands in public: pass-failed with the row said with its schema — nothing left of it in public or in os 194ms
+   ✓ the functions pass — a file that is not its own function's > one that also grants on a function of public: pass-failed with the row said with its schema — nothing left of it in public or in os 200ms
+   ✓ the functions pass — a file that is not its own function's > one that drops a function of public: pass-failed with the row said with its schema — nothing left of it in public or in os 202ms
+   ✓ the functions pass — a file that commits > commit after making its function: pass-failed with a message that says transaction, and nothing of the pass is left 221ms
+   ✓ the functions pass — a file that commits > a do block that commits after making its function: pass-failed with a message that says transaction, and nothing of the pass is left 194ms
+   ✓ the functions pass — every file meets the same session > a file that leaves another role: the files after it are made by the installing role, their names read on a fresh path, their bytes as UTF-8 253ms
+   ✓ the functions pass — every file meets the same session > a file that leaves another search path: the files after it are made by the installing role, their names read on a fresh path, their bytes as UTF-8 181ms
+   ✓ the functions pass — every file meets the same session > a file that leaves a search path set for its transaction: the files after it are made by the installing role, their names read on a fresh path, their bytes as UTF-8 165ms
+   ✓ the functions pass — every file meets the same session > a file that leaves another client encoding, set for its transaction: the files after it are made by the installing role, their names read on a fresh path, their bytes as UTF-8 156ms
+   ✓ the functions pass — every file meets the same session > an orphan's arguments are said as a fresh session reads them, though a file set the search path to os: a type of os with its schema 139ms
+   × the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant no file says, given by hand between two runs, is gone after the next run: green, the function answers as its file says, and its owner alone holds EXECUTE — PUBLIC's, which the ACL not written stood for, is taken as well 174ms
+     → expected [ 'PUBLIC', 'pg_monitor', 'postgres' ] to deeply equal [ 'postgres' ]
+   × the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant a file said at one revision and no longer says is gone after the next run — and the grant it says stands after each run, taken and given again in the one transaction 192ms
+     → expected [ 'pg_monitor', 'postgres' ] to deeply equal [ 'postgres' ]
+   × the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > PUBLIC's EXECUTE that an ACL not written stands for: twice.sql says nothing of grants — after its first run its ACL is not written and PUBLIC may execute it; after the next run its owner alone may 187ms
+     → expected [] to deeply equal [ 'postgres' ]
+   × the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant option and what was given on it go together: a role given EXECUTE with the grant option gives it on to pg_monitor; the next run leaves the owner alone — and the role's USAGE on os stands: a schema's grants are the snapshot's to judge 256ms
+     → expected [ 'PUBLIC', …(3) ] to deeply equal [ 'postgres' ]
+   × the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a procedure's and an aggregate's grants are taken back as a function's are 217ms
+     → expected [ …(2) ] to deeply equal [ [ 'postgres' ], [ 'postgres' ] ]
+   ✓ the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a name that stands under two signatures: both are stripped and the manifest refuses the pass — rolled back whole, so the grant on the second stands; the check of the file's own row reads the rows after the strip, else it would have said the two rows' name 278ms
+   × a grant the pass's role cannot take back fails the pass — piece 14's SPEC §6.3 item 2 > the role holds EXECUTE through pg_monitor and no grant option: the server takes nothing back — pass-failed at that file, naming the function, the grantee and the grantor; nothing of the pass is left 176ms
+     → expected { state: 'pass-failed', …(4) } to deeply equal { state: 'pass-failed', …(4) }
+   × a grant the pass's role cannot take back fails the pass — piece 14's SPEC §6.3 item 2 > the role holds nothing on the function: the server refuses each revoke — pass-failed at that file, naming the function, the grantee and the grantor; nothing of the pass is left 188ms
+     → expected { state: 'pass-failed', …(4) } to deeply equal { state: 'pass-failed', …(4) }
+   ✓ the reference pass — a vocabulary reconciled > a row the file changes, one it does not hold, one equal, and a fourth it adds: the table equals the file in the file's columns 158ms
+   ✓ the reference pass — a vocabulary reconciled > the values are read by the server: a number wider than JavaScript's arrives whole, a scale is kept, a JSON null is an SQL null 203ms
+   ✓ the reference pass — a key of two columns > a row is known by both: one changed, one removed, one added, and the row that shares one column with each is kept 171ms
+   ✓ the reference pass — a row already equal is not rewritten > a second run over the same file writes no row: every row's xmin is as the first run left it 236ms
+   ✓ the reference pass — a row already equal is not rewritten > a run that changes one row writes that row alone 203ms
+   ✓ the reference pass — a row of his policy kind > a table a schema file seeded, with no file in reference/, is left as he changed it by hand 169ms
+   ✓ the reference pass — the directory decides > reference/ standing with no file: applied with reference: 0, and a table of os is as it stood 147ms
+   ✓ the reference pass — an empty array > empties the table 228ms
+   ✓ the reference pass — a table is a vocabulary because the schema says so > a file planted for a table of his policy, holding rows of its own: os.<table> is not marked as a vocabulary — his rows as he left them 198ms
+   ✓ the reference pass — a table is a vocabulary because the schema says so > a file planted for a table of his policy, holding an empty array: os.<table> is not marked as a vocabulary — his rows as he left them 235ms
+   ✓ the reference pass — a table is a vocabulary because the schema says so > a comment that does not begin with the word — 'the vocabulary of topics' — is no mark, and the table is not written 164ms
+   ✓ the reference pass — a table is a vocabulary because the schema says so > a comment that does not begin with the word — 'topics: a vocabulary' — is no mark, and the table is not written 148ms
+   ✓ the reference pass — a table is a vocabulary because the schema says so > the mark brought by a later schema file: the table that was refused is written by the run that marks it 167ms
+   ✓ the reference pass — the judgement's order > no mark, and a key of the file that is no column: the mark is said 134ms
+   ✓ the reference pass — the judgement's order > a column named twice in a row, and that column no column of the table: the column named twice is said 147ms
+   ✓ the reference pass — the judgement's order > a key twice, and a reference that writes: the key is said 136ms
+   ✓ the reference pass — the judgement's order > the first file by name with the last of the faults, the second with the first of them: the first file's is said 140ms
+   ✓ the reference pass — the judgement's order > every file is judged before any row is written: a value of the wrong type in the second file, and the first table never drew from its sequence 161ms
+   ✓ the reference pass — equal means reads the same > 1.1 stands and the file says 1.10: the row is written and reads 1.10 — and the run after it writes nothing 178ms
+   ✓ the reference pass — equal means reads the same > a key the type calls equal and that reads otherwise — Alpha stands, the file says alpha — is not rewritten, and fails the proof 168ms
+   ✓ the reference pass — equal means reads the same > a column of type json is owned: written, changed where it reads otherwise, and left where it reads the same 171ms
+   ✓ the reference pass — equal means reads the same > a time the file writes without an offset is read as UTC, whatever time zone the database gives its sessions — and the run after it writes nothing 163ms
+   ✓ the reference pass — a table that already reads as its file is sent no statement > a run that changes nothing fires no trigger and draws from no sequence; a run that adds a row fires it, and draws for that row alone 182ms
+   ✓ the reference pass — rows that are there are changed, rows that are not are inserted > a not-null column of the table's own with no default: a standing row is changed and keeps it; a new row is refused with the server's message 191ms
+   ✓ the reference pass — rows that are there are changed, rows that are not are inserted > a deferrable primary key serves: rows written from nothing, then one changed, one added and one removed 164ms
+   ✓ the reference pass — rows that are there are changed, rows that are not are inserted > a primary key with an included column the file does not carry: the key is its key columns, and the included one keeps what stands there 166ms
+   ✓ the reference pass — what a file says twice is said before any write > two keys of two columns twice: the first by its values' text is said, the values in the key's order 130ms
+   ✓ the reference pass — what a file says twice is said before any write > a row twice in a file that carries the key alone 143ms
+   ✓ the reference pass — what a file says twice is said before any write > a column a row names twice — two columns twice: the first by name is said 133ms
+   ✓ the reference pass — what a file says twice is said before any write > a column a row names twice — the second time spelled with an escape 132ms
+   ✓ the reference pass — what a file says twice is said before any write > a column a row names twice — in the second row alone 131ms
+   ✓ the reference pass — a failing pass is rolled back whole > two vocabularies, the second's file with a value of the wrong type: pass-failed at that file — the first table as it stood, the functions pass's work kept 199ms
+   ✓ the reference pass — a value in use is not removed > a table outside the files references a value the file no longer holds: pass-failed with the server's message, the table as it stood 158ms
+   ✓ the reference pass — a table that is not what a vocabulary's must be, each message spelled > a view of that name: os.<table> is not a table 133ms
+   ✓ the reference pass — a table that is not what a vocabulary's must be, each message spelled > nothing of that name in os: os.<table> is not a table — and the vocabulary before it by name is not written 144ms
+   ✓ the reference pass — a table that is not what a vocabulary's must be, each message spelled > keys of the file that are no columns: os.<table> has no column <the first by name> 140ms
+   ✓ the reference pass — a table that is not what a vocabulary's must be, each message spelled > a table with no primary key, though a unique column: os.<table> has no primary key 132ms
+   ✓ the reference pass — a table that is not what a vocabulary's must be, each message spelled > a file that leaves out the key's columns: the first in the key's order is said — not the first by name, nor the table's first 134ms
+   ✓ the reference pass — a table that is not what a vocabulary's must be, each message spelled > a trigger that rewrites a value on its way in: os.<table> does not equal its file after the pass, and nothing is left written 142ms
+   ✓ the reference pass — a table that is not what a vocabulary's must be, each message spelled > a key twice in one file: the file holds a key twice: <the key's values>, and nothing is left written 143ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference on delete cascade: pass-failed at the vocabulary's file before any write — the referencing rows and the vocabulary as they stood 145ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference on delete set null: pass-failed at the vocabulary's file before any write — the referencing rows and the vocabulary as they stood 155ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference on delete set default: pass-failed at the vocabulary's file before any write — the referencing rows and the vocabulary as they stood 160ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference on update cascade: pass-failed at the vocabulary's file before any write — the referencing rows and the vocabulary as they stood 153ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference on update set null: pass-failed at the vocabulary's file before any write — the referencing rows and the vocabulary as they stood 146ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference on delete cascade, from a table of another schema: pass-failed at the vocabulary's file before any write — the referencing rows and the vocabulary as they stood 141ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > an empty array over a vocabulary that a cascading reference names: refused as any other file is — nothing is emptied, here or there 177ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a vocabulary that references itself with cascade: pass-failed at its own file, its rows as they stood 154ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a vocabulary whose reference onto another vocabulary cascades: pass-failed at the referenced one's file, and neither is written 133ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > several references onto one vocabulary: the first that writes is said — by the reference's name, then by its table — not one that writes nothing 142ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference of no action, unsaid still passes: a value not in use is removed, another is changed, and the referencing rows are as they stood 154ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference of no action, said still passes: a value not in use is removed, another is changed, and the referencing rows are as they stood 156ms
+   ✓ the reference pass — a removal cannot reach a table that has no file > a reference of restrict still passes: a value not in use is removed, another is changed, and the referencing rows are as they stood 153ms
+   ✓ the reference pass — an inheritance child's rows are not the vocabulary's > a pass that removes a row and changes one: the child's rows — one of a key the file does not hold, one of a key it changes — are as they stood 169ms
+   ✓ the reference pass — what is deferred happens inside the pass > a deferred reference from a table outside the files, onto a value the file no longer holds: pass-failed at that file with the server's message — not thrown 165ms
+   ✓ the reference pass — what is deferred happens inside the pass > a deferred constraint trigger that rewrites the row: it has run before the proof, so os.<table> does not equal its file — and nothing is left written 136ms
+   ✓ the reference pass — vocabularies that reference each other > the referenced table before the referencing one by name: both gain rows that hang together, then both lose them — applied each time 191ms
+   ✓ the reference pass — vocabularies that reference each other > the referenced table after the referencing one by name: both gain rows that hang together, then both lose them — applied each time 192ms
+   ✓ the reference pass — vocabularies that reference each other > a table that references itself is ordered by nothing: its rows are written, and removed, whatever their order in the file 159ms
+   ✓ the reference pass — vocabularies that reference each other > two that reference each other in a circle: pass-failed, said of the first of the two by name, with both named — and nothing written 136ms
+   ✓ the reference pass — vocabularies that reference each other > two circles joined by a path: the circle that holds the first table by name is said, with its own tables only — not the table on the path, not the other circle 148ms
+   ✓ the passes in one run > schema files and both passes: applied with both counts — the functions answer and the vocabulary holds its file's rows 155ms
+   ✓ the passes in one run > a failing schema file: file-failed, and neither pass ran — the changed body is not in effect, the vocabulary is as it stood 179ms
+   ✓ the passes in one run > a functions pass that does not end green ends the run: the reference pass does not run 182ms
+   ✓ the passes in one run > each pass in a session of its own: what the last schema file and a function file left in theirs — a role, a search path, a temporary table — meets neither pass 160ms
+   ✓ the disk of the passes is read with the chain's > offences of schema/, functions/ and reference/ are one outcome, in SPEC §7's order — said before the target is asked who it is, nothing written 94ms
+   ✓ the disk of the passes is read with the chain's > a function file changed while a run waits for the lock is applied as it stands under the lock  3190ms
+   ✓ the passes' sessions pass the guard > a list that loses the identity while the schema file sleeps: the functions pass's session is refused — the file stays ledgered, no function is made  3165ms
+   ✓ the passes' sessions pass the guard > a list that loses the identity while a function file sleeps: the reference pass's session is refused — the functions pass stays, no row is written  6236ms
+   ✓ the command > up --root <a root whose functions/ holds an entry off the pattern>: the OFFENCE line, then CHAIN_RED offences=1, exit 1 192ms
+   ✓ the command > up --root <a root whose reference/ holds a file that is no array of objects>: the OFFENCE line, then CHAIN_RED offences=1, exit 1 194ms
+   ✓ the command > up --root <a root whose functions/ holds a file that does not begin with its own function>: the OFFENCE line, then CHAIN_RED offences=1, exit 1 197ms
+   ✓ the command > after them, the instance's own postgres database is as it was found: its ledger to the instant, or none, and its schemas 8ms
+   ✓ what the module leaves > no database that it made still stands 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant no file says, given by hand between two runs, is gone after the next run: green, the function answers as its file says, and its owner alone holds EXECUTE — PUBLIC's, which the ACL not written stood for, is taken as well
+AssertionError: expected [ 'PUBLIC', 'pg_monitor', 'postgres' ] to deeply equal [ 'postgres' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "PUBLIC",[39m
+[31m+   "pg_monitor",[39m
+[2m    "postgres",[22m
+[2m  ][22m
+
+ ❯ passes/cases/functions-grants-taken-back.ts:64:67
+     62| 
+     63|         expect(await applyChain({ target: db.target, root })).toStrict…
+     64|         expect(await granteesOnFunction(db.client, "os.greet()")).toEq…
+       |                                                                   ^
+     65|         expect(await mayExecute(db, "pg_monitor", "os.greet()")).toBe(…
+     66|         expect(await valueOf(db.client, "select os.greet()")).toBe("he…
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ passes/cases/functions-grants-taken-back.ts:57:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant a file said at one revision and no longer says is gone after the next run — and the grant it says stands after each run, taken and given again in the one transaction
+AssertionError: expected [ 'pg_monitor', 'postgres' ] to deeply equal [ 'postgres' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "pg_monitor",[39m
+[2m    "postgres",[22m
+[2m  ][22m
+
+ ❯ passes/cases/functions-grants-taken-back.ts:80:67
+     78|         writeFileSync(inFunctions(root, "greet.sql"), GREET_GRANTED_TO…
+     79|         expect(await applyChain({ target: db.target, root })).toStrict…
+     80|         expect(await granteesOnFunction(db.client, "os.greet()")).toEq…
+       |                                                                   ^
+     81|         expect(await mayExecute(db, "pg_monitor", "os.greet()")).toBe(…
+     82|       });
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ passes/cases/functions-grants-taken-back.ts:71:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > PUBLIC's EXECUTE that an ACL not written stands for: twice.sql says nothing of grants — after its first run its ACL is not written and PUBLIC may execute it; after the next run its owner alone may
+AssertionError: expected [] to deeply equal [ 'postgres' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "postgres",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ passes/cases/functions-grants-taken-back.ts:92:74
+     90| 
+     91|         expect(await applyChain({ target: db.target, root })).toStrict…
+     92|         expect(await granteesOnFunction(db.client, "os.twice(integer)"…
+       |                                                                          ^
+     93|         expect(await mayExecute(db, "pg_monitor", "os.twice(integer)")…
+     94|         expect(await valueOf(db.client, "select os.twice(21)")).toBe(4…
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ passes/cases/functions-grants-taken-back.ts:86:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant option and what was given on it go together: a role given EXECUTE with the grant option gives it on to pg_monitor; the next run leaves the owner alone — and the role's USAGE on os stands: a schema's grants are the snapshot's to judge
+AssertionError: expected [ 'PUBLIC', …(3) ] to deeply equal [ 'postgres' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "PUBLIC",[39m
+[31m+   "passes_2007542a43e1",[39m
+[31m+   "pg_monitor",[39m
+[2m    "postgres",[22m
+[2m  ][22m
+
+ ❯ passes/cases/functions-grants-taken-back.ts:110:69
+    108| 
+    109|           expect(await applyChain({ target: db.target, root })).toStri…
+    110|           expect(await granteesOnFunction(db.client, "os.greet()")).to…
+       |                                                                     ^
+    111|           expect(await valueOf(db.client, "select pg_catalog.has_schem…
+    112|         });
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ passes/cases/functions-grants-taken-back.ts:100:9
+ ❯ withARoleOfItsOwn passes/fixtures/a-role-of-its-own.ts:16:12
+ ❯ passes/cases/functions-grants-taken-back.ts:99:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a procedure's and an aggregate's grants are taken back as a function's are
+AssertionError: expected [ …(2) ] to deeply equal [ [ 'postgres' ], [ 'postgres' ] ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    [[22m
+[31m+     "PUBLIC",[39m
+[31m+     "pg_monitor",[39m
+[2m      "postgres",[22m
+[2m    ],[22m
+[2m    [[22m
+[31m+     "PUBLIC",[39m
+[31m+     "pg_monitor",[39m
+[2m      "postgres",[22m
+[2m    ],[22m
+[2m  ][22m
+
+ ❯ passes/cases/functions-grants-taken-back.ts:128:126
+    126| 
+    127|         expect(await applyChain({ target: db.target, root })).toStrict…
+    128|         expect([await granteesOnFunction(db.client, "os.tidy()"), awai…
+       |                                                                                                                              ^
+    129|       });
+    130|     });
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ passes/cases/functions-grants-taken-back.ts:117:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  passes/on-the-bench.test.ts > a grant the pass's role cannot take back fails the pass — piece 14's SPEC §6.3 item 2 > the role holds EXECUTE through pg_monitor and no grant option: the server takes nothing back — pass-failed at that file, naming the function, the grantee and the grantor; nothing of the pass is left
+AssertionError: expected { state: 'pass-failed', …(4) } to deeply equal { state: 'pass-failed', …(4) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "applied": [[22m
+[2m      "0001-os.sql",[22m
+[2m    ],[22m
+[2m    "file": "greet.sql",[22m
+[32m-   "message": "the pass cannot revoke these grants on os.greet: [os.greet() to pg_monitor by passes_a6068dee7f76]",[39m
+[31m+   "message": "must be owner of function greet",[39m
+[2m    "pass": "functions",[22m
+[2m    "state": "pass-failed",[22m
+[2m  }[22m
+
+ ❯ passes/cases/functions-grants-taken-back.ts:151:65
+    149|         await inAThrowawayDatabase(async (db) => {
+    150|           const root = passesRoot({ schema: { "0001-os.sql": greetOfTh…
+    151|           expect(await applyChain({ target: db.target, root })).toEqua…
+       |                                                                 ^
+    152|             state: "pass-failed",
+    153|             pass: "functions",
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ passes/cases/functions-grants-taken-back.ts:149:9
+ ❯ withARoleOfItsOwn passes/fixtures/a-role-of-its-own.ts:16:12
+ ❯ passes/cases/functions-grants-taken-back.ts:148:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  passes/on-the-bench.test.ts > a grant the pass's role cannot take back fails the pass — piece 14's SPEC §6.3 item 2 > the role holds nothing on the function: the server refuses each revoke — pass-failed at that file, naming the function, the grantee and the grantor; nothing of the pass is left
+AssertionError: expected { state: 'pass-failed', …(4) } to deeply equal { state: 'pass-failed', …(4) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "applied": [[22m
+[2m      "0001-os.sql",[22m
+[2m    ],[22m
+[2m    "file": "greet.sql",[22m
+[32m-   "message": "the pass cannot revoke these grants on os.greet: [os.greet() to passes_976ee0815cee by passes_aa60126466fa]",[39m
+[31m+   "message": "must be owner of function greet",[39m
+[2m    "pass": "functions",[22m
+[2m    "state": "pass-failed",[22m
+[2m  }[22m
+
+ ❯ passes/cases/functions-grants-taken-back.ts:171:67
+    169|           await inAThrowawayDatabase(async (db) => {
+    170|             const root = passesRoot({ schema: { "0001-os.sql": greetOf…
+    171|             expect(await applyChain({ target: db.target, root })).toEq…
+       |                                                                   ^
+    172|               state: "pass-failed",
+    173|               pass: "functions",
+ ❯ chain/fixtures/throwaway-database.ts:115:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ inAThrowawayDatabase chain/fixtures/throwaway-database.ts:111:5
+ ❯ passes/cases/functions-grants-taken-back.ts:169:11
+ ❯ withARoleOfItsOwn passes/fixtures/a-role-of-its-own.ts:16:12
+ ❯ passes/cases/functions-grants-taken-back.ts:168:9
+ ❯ withARoleOfItsOwn passes/fixtures/a-role-of-its-own.ts:16:12
+ ❯ passes/cases/functions-grants-taken-back.ts:167:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 118 passed (125)
+   Start at  10:08:37
+   Duration  67.83s (transform 232ms, setup 0ms, collect 321ms, tests 67.30s, environment 0ms, prepare 50ms)
+
+== vitest exit=1 — 2026-12-08T10:09:45+01:00
+== status: INSTANCE_ABSENT
+flock+run exit=1
+######## RED BEFORE — liveness/on-a-fresh-instance.test.ts (item 2's flip of piece 8 §10.1; item 3) — flock asked 2026-12-08T10:09:55+01:00
+== vitest foundation/tests/liveness/on-a-fresh-instance.test.ts — 2026-12-08T10:09:55+01:00 HEAD ce3cc892
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ liveness/on-a-fresh-instance.test.ts (32 tests | 1 failed) 36716ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > fresh makes an instance: INSTANCE_UP, listed  32257ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  455ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > the real chain is seven schema files and two function files: the set-up's chain up said CHAIN_GREEN applied=7 standing=7 functions=2 reference=0 0ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's two doors, each in the form 9ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's two alone 21ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.1 at first: exactly the rows engine, executor, intake — each a process, with the logins os_engine, os_executor, os_intake, and every observation column empty; each login a row names is a role that can log in, and comes in as itself 30ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 a process beats its own row: the executor's beat — in a transaction it opened before the first reading of the clock — leaves its row observed between the two readings and after its transaction's start, answers, no failure, readiness empty; the engine's and the intake's rows are as they stood: the executor cannot beat for the engine 24ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.2 then each of the three beats: its own row alone; a second beat of the engine moves its row's time forward, and no other row 77ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.3 a beat ends a failure: the owner marks the intake's row failed with a text; the intake beats; the row says answers, holds no failure, and its time moved forward; the owner puts the row back as it stood 59ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §4 a beat leaves readiness alone: the owner says the engine's row full; the engine beats; the row is full still; the owner empties it again 38ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 a row that is no process stands untouched through every login's beat: the owner plants a lane — failed with a text, and full; each of the three beats its own row alone; the lane is as it was planted, to the transaction that wrote it; the owner removes it 95ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller names nothing: os.liveness_beat('engine') is 42883 for each of the three, and no row moved 27ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 the caller borrows no one: as each of the three, set role and set session authorization — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after each writes the caller's own row alone 266ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.4 a temporary table liveness of the caller's, with search_path = pg_temp, is not what the door writes: for each of the three the real row moves and the temporary one does not — and the door's own update, said by the bare name, does write the temporary one 72ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 the caller borrows no one by set_config either: as each of the three, set_config('role', …, false) and set_config('session_authorization', …, false) — to each other login that has a row, and to os_owner — are each refused with 42501, and a beat after them writes the caller's own row alone 146ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 an operator = (text, name) of the caller's own in pg_temp that always answers true, with search_path = pg_temp, is not what the door compares by: each of the three may make it, named whole it answers true where the bare = answers false, and a beat after it writes the caller's own row alone 73ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > piece 9 §9 A1 the door's setting, read from the catalogue, is exactly search_path=pg_catalog, pg_temp: the temporary schema is searched last 6ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > piece 9 §9 A1 domains text, name and timestamptz of the caller's own in pg_temp whose check leaves a trace, and a clock_timestamp of its own, with search_path = '': for each of the three a beat writes the caller's own row alone and leaves no trace — and the caller's own bare types, and its clock_timestamp named whole, each leave theirs 90ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.liveness are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood 40ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.5 a login makes nothing in os: create table and create function are each 42501 for each of the four logins — the three hold USAGE on os and no CREATE, os_reader neither 28ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 by the catalogue, no login holds a privilege on the table or on a column of it: for each of the four logins has_table_privilege is false for SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER and MAINTAIN, and has_any_column_privilege for SELECT, INSERT, UPDATE and REFERENCES — the same questions answer true, each one, for os_owner 6ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.3 who reads without a grant: the table grants nothing to anyone; of the roles that are no superusers and not os_owner, exactly pg_read_all_data, postgres, supabase_etl_admin and supabase_read_only_user may SELECT; exactly pg_write_all_data may INSERT, UPDATE or DELETE, and no role that can log in and is no superuser is a member of it 7ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.6 who may call: os_reader is refused on its own session (42501, at the schema). By an attempt — the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema. By has_function_privilege — PUBLIC, which no session can be, and all of these: none holds EXECUTE on the door, the three callers do. No row moved 29ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.7 a login with no row is refused: the owner removes the intake's row; the intake's beat is P0002 'liveness_beat: the login os_intake has no row in os.liveness'; no row changed; the owner puts the row back as it was, and the intake beats again 67ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=7 functions=2 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the three of os.liveness and the clock's version row) → ROWS_KEPT rows=4 sequences=0  389ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=7 functions=2 reference=0, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone 284ms
+   × piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=7 functions=2 reference=0 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again 341ms
+     → expected true to be false // Object.is equality
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.9 the table's rules, as the owner: each of the six kinds is taken, unknown with a time and failed with a text are taken; a kind outside the six, a process without a login, another kind with one, a second row of one login, observed without its time and the reverse, observed outside its three words, failed without a text, a text without failed, a readiness outside its two words — each is refused by the constraint that says it, by name; nothing of the set-up stays 23ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.1 the table refuses what means nothing, as the owner: an empty id, an empty login on a process, an empty text on a failed row, an observation at infinity and one at -infinity — each is refused by the constraint that says it, by name; nothing of the set-up stays 16ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 the columns' own rules, as the owner: a kind left empty is refused (23502), a second row of one id is refused by liveness_pkey (23505), and two rows without a login are taken together; nothing of the set-up stays 19ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > what the cases set up, they took back: exactly the rows engine, executor, intake stand, each a process with its login, none failed and none with a readiness 5ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > down → INSTANCE_DOWN  1528ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=7 functions=2 reference=0 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again
+AssertionError: expected true to be false // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+ ❯ liveness/cases/the-chain-again.ts:96:49
+     94|         expect(await theReaderMayCallTheDoor()).toBe(true);
+     95|         await expectTheChainGreenAgain();
+     96|         expect(await theReaderMayCallTheDoor()).toBe(false);
+       |                                                 ^
+     97|         const said = await check(asItStood);
+     98|         expect(said.lines, shown(said)).toEqual(["- grant schema os to…
+ ❯ liveness/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+   Start at  10:09:55
+   Duration  37.02s (transform 129ms, setup 0ms, collect 188ms, tests 36.72s, environment 0ms, prepare 33ms)
+
+== vitest exit=1 — 2026-12-08T10:10:32+01:00
+== status: INSTANCE_ABSENT
+flock+run exit=1
+######## RED BEFORE — snapshot/on-a-fresh-instance.test.ts (item 2: B.5 rewritten) — flock asked 2026-12-08T10:10:41+01:00
+== vitest foundation/tests/snapshot/on-a-fresh-instance.test.ts — 2026-12-08T10:10:41+01:00 HEAD ce3cc892
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ snapshot/on-a-fresh-instance.test.ts (68 tests | 61 failed) 36084ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  32245ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL  412ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read twice by the library, and once by the command's stdout: the same bytes, the committed text's 265ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read through a connection whose own settings are hostile (search_path holding os, DateStyle, IntervalStyle, TimeZone, bytea_output, quote_all_identifiers, extra_float_digits=0): the same bytes 63ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read only: through a session that cannot write (default_transaction_read_only=on) the same bytes, and nothing that stands moved 130ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256  389ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal  326ms
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal 649ms
+     → [chain] disk: 7 files
+[chain] ledger: 7 files
+[chain] pending: 0 files
+[chain] functions …
+: expected [ …(2) ] to deeply equal [ …(2) ]
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.7 nothing stands unseen: every relation, live column, routine, type, constraint, trigger, policy and index the test reads in the covered schemas is named by a line 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3) 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal 1ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no pg_temp 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 9 the reader's own statements, recorded in process: the guard's, then start transaction … read only, the ten set local before any read, nothing that writes, locks or sets a role, the rollback last 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN 0ms
+     → not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 61 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal
+AssertionError: [chain] disk: 7 files
+[chain] ledger: 7 files
+[chain] pending: 0 files
+[chain] functions …
+: expected [ …(2) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "FAILED functions/liveness_beat.sql the pass cannot revoke these grants on os.liveness_beat: [os.liveness_beat() to os_engine by os_owner, os.liveness_beat() to os_executor by os_owner, os.liveness_beat() to os_intake by os_owner]",[39m
+[31m+   "FAILED functions/liveness_beat.sql must be owner of function liveness_beat",[39m
+[2m    "CHAIN_RED functions-failed applied=0",[22m
+[2m  ][22m
+
+ ❯ snapshot/cases/what-the-chain-does-not-see.ts:82:55
+
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/61]⎯
+
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors dropped by the owner, which the fixture chain holds no file of; the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.7 nothing stands unseen: every relation, live column, routine, type, constraint, trigger, policy and index the test reads in the covered schemas is named by a line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no pg_temp
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 9 the reader's own statements, recorded in process: the guard's, then start transaction … read only, the ten set local before any read, nothing that writes, locks or sets a role, the rollback last
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN
+Error: not run: the step "B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/61]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  61 failed | 7 passed (68)
+   Start at  10:10:41
+   Duration  36.48s (transform 195ms, setup 0ms, collect 272ms, tests 36.08s, environment 0ms, prepare 31ms)
+
+== vitest exit=1 — 2026-12-08T10:11:17+01:00
+== status: INSTANCE_ABSENT
+flock+run exit=1

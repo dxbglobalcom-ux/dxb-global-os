@@ -1,0 +1,80 @@
+
+== 0. the machine — 2026-12-08T09:44:09+01:00
+docker server 29.1.3 api 1.52
+v22.23.3
+db71eafd
+
+== A. what of the bench stands now, with no instance — 2026-12-08T09:44:09+01:00
+-- status
+INSTANCE_ABSENT
+   exit=0
+-- networks whose name holds dxb_foundation_bench (name= matches a part)
+-- networks carrying com.supabase.cli.project=DxB_Foundation
+-- volumes carrying com.supabase.cli.project=DxB_Foundation
+-- volumes whose name holds dxb_foundation, any case
+-- containers carrying com.supabase.cli.project=DxB_Foundation
+-- the list file's instances and pending
+{"instances":0,"pending":null}
+
+== B. a network's label: honoured by create, listed by ls --filter label=, given by inspect (a throwaway network) — 2026-12-08T09:44:09+01:00
+4d30e838de0cb0f06c3e1d5e24766806febd97aa86807fd55403d6ee59310692
+-- ls --filter label=com.supabase.cli.project=DxB_Foundation_measure_14b
+4d30e838de0c dxb_foundation_measure_14b
+-- ls --filter label=com.supabase.cli.project=DxB_Foundation (must NOT list the throwaway: is the value matched whole?)
+-- ls --filter label=com.supabase.cli.project (the key alone)
+4d30e838de0c dxb_foundation_measure_14b labels=[com.supabase.cli.project=DxB_Foundation_measure_14b]
+-- inspect
+dxb_foundation_measure_14b id=4d30e838de0cb0f06c3e1d5e24766806febd97aa86807fd55403d6ee59310692 created=2026-12-08T09:44:09.595089874+01:00 labels={"com.supabase.cli.project":"DxB_Foundation_measure_14b"} options={"com.docker.network.bridge.host_binding_ipv4":"127.0.0.1"} attached=0
+dxb_foundation_measure_14b
+
+== C. a make by today's code on the bench's network made beforehand WITH the label — 2026-12-08T09:44:09+01:00
+f01cedf02f9a6543b47fb01b315aaf4f77b649771dff9f7e81dfa89dec19d602
+dxb_foundation_bench id=f01cedf02f9a6543b47fb01b315aaf4f77b649771dff9f7e81dfa89dec19d602 created=2026-12-08T09:44:09.795663599+01:00 labels={"com.supabase.cli.project":"DxB_Foundation"} options={"com.docker.network.bridge.host_binding_ipv4":"127.0.0.1"} attached=0
+the make starts at 2026-12-08T08:44:09.833299713Z
+up exit=0; its last line: INSTANCE_UP sysid=7716851280483495975 db=127.0.0.1:54522 seconds=31.8
+-- its progress lines
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.0 s
+[bench] supabase start …
+[bench] supabase start — 31.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+
+== C1. each container of the project: its creation and what it mounts — 2026-12-08T09:44:41+01:00
+/supabase_rest_DxB_Foundation created=2026-12-08T08:44:31.100464851Z mounts:
+/supabase_realtime_DxB_Foundation created=2026-12-08T08:44:30.914471444Z mounts:
+/supabase_auth_DxB_Foundation created=2026-12-08T08:44:30.714515798Z mounts:
+/supabase_kong_DxB_Foundation created=2026-12-08T08:44:30.527036246Z mounts:
+/supabase_db_DxB_Foundation created=2026-12-08T08:44:10.266908094Z mounts: [volume name=supabase_db_DxB_Foundation dest=/var/lib/postgresql/data]
+
+== C2. each volume a container mounts: its creation against the make's start (2026-12-08T08:44:09.833299713Z), and its labels — 2026-12-08T09:44:41+01:00
+supabase_db_DxB_Foundation created=2026-12-08T09:44:10+01:00 labels={"com.docker.compose.project":"DxB_Foundation","com.supabase.cli.project":"DxB_Foundation"}
+
+== C3. the network after the start — 2026-12-08T09:44:41+01:00
+dxb_foundation_bench id=f01cedf02f9a6543b47fb01b315aaf4f77b649771dff9f7e81dfa89dec19d602 created=2026-12-08T09:44:09.795663599+01:00 labels={"com.supabase.cli.project":"DxB_Foundation"} options={"com.docker.network.bridge.host_binding_ipv4":"127.0.0.1"} attached=5
+-- networks carrying the label now
+f01cedf02f9a dxb_foundation_bench
+-- every network whose name holds DxB_Foundation or dxb_foundation
+dxb_foundation_bench
+
+== C4. the record the make wrote: its volumes, its containers' count — 2026-12-08T09:44:41+01:00
+{"volumes":["supabase_db_DxB_Foundation","supabase_edge_runtime_DxB_Foundation"],"containers":5,"madeAt":"2026-12-08T08:44:41.697Z","pending":null}
+
+== D. down by today's code, and what stands after — 2026-12-08T09:44:41+01:00
+down exit=0; its last line: INSTANCE_DOWN
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+-- status
+INSTANCE_ABSENT
+   exit=0
+-- networks whose name holds dxb_foundation_bench (name= matches a part)
+-- networks carrying com.supabase.cli.project=DxB_Foundation
+-- volumes carrying com.supabase.cli.project=DxB_Foundation
+-- volumes whose name holds dxb_foundation, any case
+-- containers carrying com.supabase.cli.project=DxB_Foundation
+-- the list file's instances and pending
+{"instances":0,"pending":null}

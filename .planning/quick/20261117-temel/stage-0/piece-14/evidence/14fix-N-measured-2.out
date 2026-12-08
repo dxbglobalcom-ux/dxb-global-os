@@ -1,0 +1,52 @@
+== HEAD db71eafd0196b43183248469c29b2560d7983d2f 2026-12-08T09:56:06+01:00
+== before: INSTANCE_ABSENT
+== fresh: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=32.4
+== chain: CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+== 2026-12-08T08:56:39.357Z
+
+## M4b a grantee that re-granted on its grant option (os_engine, which holds USAGE on os)
+M4b at first: {os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}
+M4b os_owner gives os_engine the grant option; os_engine grants os_reader: exit=0 SET ⏎ GRANT ⏎ SET ⏎ GRANT
+M4b acl: {os_owner=X/os_owner,os_engine=X*/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,os_reader=X/os_engine}
+M4b revoke from os_engine without cascade: {"ok":false,"error":"2BP01 dependent privileges exist","notices":[]}
+M4b revoke from os_reader (granted by os_engine), as os_owner: {"ok":true,"rows":[],"notices":[]}
+M4b acl after it: {os_owner=X/os_owner,os_engine=X*/os_owner,os_executor=X/os_owner,os_intake=X/os_owner,os_reader=X/os_engine}
+M4b revoke from os_engine cascade: {"ok":true,"rows":[],"notices":[]}
+M4b acl after it: {os_owner=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}
+M4b the strip as designed, as os_owner: {"statements":["revoke execute on routine os.liveness_beat() from os_engine cascade → ok","revoke execute on routine os.liveness_beat() from os_executor cascade → ok","revoke execute on routine os.liveness_beat() from os_intake cascade → ok","revoke execute on routine os.liveness_beat() from os_reader cascade → ok"],"remaining":[]}
+M4b acl: {os_owner=X/os_owner}
+M4b put back by the superuser: exit=0 SET ⏎ REVOKE
+M4b acl as the chain left it: {os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}
+M4b equal to how it stood: true
+
+## M14 a role set before a savepoint outlives a rollback to it
+M14 a statement that fails: 22012 division by zero
+M14 current_user after the rollback to the savepoint: os_owner
+
+## M15 item 3's judgement, drafted: over the real chain, then over planted functions (rolled back)
+M15 the real chain: ["os.broadcast(text,text,jsonb): in the house form","os.liveness_beat(): in the house form"]
+M15 planted: ["os.broadcast(text,text,jsonb): in the house form","os.liveness_beat(): in the house form","os.planted_any(anyelement): a login may call it, and argument 1 is anyelement","os.planted_born_open(): PUBLIC may execute it","os.planted_domain(os.planted_relation): a login may call it, and argument 1 is os.planted_relation (over regclass)","os.planted_empty_path(): its setting search_path=\"\" is not search_path=pg_catalog, pg_temp","os.planted_for_public(): PUBLIC may execute it","os.planted_grant_option(): os_reader holds a grant option, given by os_owner","os.planted_invoker(): it is not SECURITY DEFINER","os.planted_no_path(): no setting fixes its search_path","os.planted_refcursor(refcursor): a login may call it, and argument 1 is refcursor","os.planted_regclass(regclass): a login may call it, and argument 1 is regclass","os.planted_regclass_to_nobody(regclass): in the house form","os.planted_regclasses(regclass[]): a login may call it, and argument 1 is regclass[] (over regclass)","os.planted_two_settings(): in the house form"]
+
+## M16 the roles the installer may SET ROLE to, beside the chain's
+M16: ["anon","authenticated","authenticator","pg_create_subscription","pg_database_owner","pg_monitor","pg_read_all_data","pg_read_all_settings","pg_read_all_stats","pg_signal_backend","pg_stat_scan_tables","postgres","service_role","supabase_functions_admin","supabase_privileged_role","supabase_realtime_admin"]
+
+## M17 the passes world: a role of a case's own owns a function in a throwaway database's os
+M17 the throwaway's default privileges: [{"rows":0}]
+M17 a role made, given to the installer with SET: [{"ok":true,"rows":[],"notices":[]},{"ok":true,"rows":[],"notices":[]}]
+M17 the role may make in os: {"ok":true,"rows":[],"notices":[]}
+M17 the role makes greet, revokes PUBLIC, grants pg_monitor: [{"ok":true,"rows":[],"notices":[]},{"ok":true,"rows":[],"notices":[]},{"ok":true,"rows":[],"notices":[]}]
+M17 acl: {m17_other=X/m17_other,pg_monitor=X/m17_other}
+M17 the strip as the installer, who holds nothing on greet: {"statements":["revoke execute on routine os.greet() from pg_monitor cascade → ok [WARNING 01006 no privileges could be revoked for \"greet\"]"],"remaining":["os.greet() to pg_monitor by m17_other"]}
+M17 the file as the installer: {"ok":false,"error":"42501 must be owner of function greet","notices":[]}
+M17 greet born with: NULL
+M17 the lender given USAGE on os and the grant option on greet: [{"ok":true,"rows":[],"notices":[]},{"ok":true,"rows":[],"notices":[]}]
+M17 the lender grants pg_monitor: {"ok":true,"rows":[],"notices":[]}
+M17 acl: {=X/postgres,postgres=X/postgres,m17_lender=X*/postgres,pg_monitor=X/m17_lender}
+M17 the strip as the installer, the owner: {"statements":["revoke execute on routine os.greet() from m17_lender cascade → ok","revoke execute on routine os.greet() from pg_monitor cascade → ok","revoke execute on routine os.greet() from public cascade → ok"],"remaining":[]}
+M17 acl after: {postgres=X/postgres}
+M17 the lender's USAGE on os stands: [{"usage":true}]
+M17 the throwaway dropped; roles m17_ left: [{"left":0}]
+== done
+== measure exit=0
+== down: INSTANCE_DOWN
+== status: INSTANCE_ABSENT

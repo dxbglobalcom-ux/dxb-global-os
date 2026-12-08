@@ -1,0 +1,232 @@
+=== 2026-12-08 09:55:10 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/verify-one-candidate.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ lock/verify-one-candidate.test.ts (13 tests) 9672ms
+   ✓ --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed  1815ms
+   ✓ verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4) > → the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over  1240ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2  3451ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree  2524ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  09:55:10
+   Duration  9.83s (transform 44ms, setup 0ms, collect 51ms, tests 9.67s, environment 0ms, prepare 29ms)
+
+=== exit=0 09:55:20
+=== 2026-12-08 09:55:24 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/verify-all-whole.test.ts foundation/tests/lock/verify-all.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ lock/verify-all-whole.test.ts (7 tests) 18419ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > the fixture as built: the other subject's test lies under no lock → test-unlocked <it>, said first; the one piece still verified green; LOCKS_RED pieces=1 red=0 owed=0, exit 1  3113ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > --rev of a commit that adds a test directory no lock names — two test files and a helper → one test-unlocked line per test file, in the order of their paths; both pieces green; LOCKS_RED pieces=2 red=0 owed=0  3593ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a test file staged and not committed → in the index's candidate: test-unlocked <it>, LOCKS_RED; with --rev HEAD it is no file of the candidate: LOCKS_GREEN pieces=2  4972ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a lock file written and staged, not committed → it locks nothing: its directory's test is test-unlocked, and the piece verified is red by locks-touched; LOCKS_RED pieces=1 red=1 owed=0  1415ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a piece listed twice → piece-listed-twice <piece>, said first; each piece verified once, in the order of its first row; LOCKS_RED pieces=2 red=0 owed=0  2440ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a row "lock": false whose lock file stands → lock-disowned <piece>, said first; that lock is not verified, and its directory is still a lock's; LOCKS_RED pieces=1 red=0 owed=0  1495ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > every fault at once → said in this order: listed twice, owed, unlisted, disowned, then the test files; a piece listed three times said once and verified once; LOCKS_RED pieces=1 red=0 owed=1  1365ms
+ ✓ lock/verify-all.test.ts (5 tests) 10474ms
+   ✓ verify --all — every piece the inventory says is locked > one piece, present and green, every test file under its directory → LOCKS_GREEN pieces=1, exit 0  3132ms
+   ✓ verify --all — every piece the inventory says is locked > two pieces present and green, and one the inventory says is not locked → LOCKS_GREEN, each verified in the inventory's order  3592ms
+   ✓ verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1  1259ms
+   ✓ verify --all — every piece the inventory says is locked > a lock file whose piece the inventory does not name → lock-unlisted <piece>, red, exit 1  2374ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  09:55:25
+   Duration  29.17s (transform 49ms, setup 0ms, collect 59ms, tests 28.89s, environment 0ms, prepare 65ms)
+
+=== exit=0 09:55:54
+=== 2026-12-08 09:56:04 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/lock-anew.test.ts foundation/tests/lock/verify-anew.test.ts foundation/tests/lock/verify-run.test.ts foundation/tests/lock/verify-anew-reading.test.ts foundation/tests/lock/judge-run.test.ts foundation/tests/lock/judge-structure.test.ts foundation/tests/lock/pure-texts.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ lock/lock-anew.test.ts (21 tests) 28503ms
+   ✓ lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew ends with: piece=piece-a cases=12 protected=<n>  2952ms
+   ✓ lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > records the test with the blob id the index gives it, and the reason as the record  1156ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding no record → the same bytes both times, the reason once; REMADE 1 both times  2411ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > a lock made anew and not committed, then lock <piece> without --anew → HEAD's bytes again: the record carried is HEAD's (SPEC §5.3 item 1)  2201ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding one reason, another given twice → both times HEAD's reason, then the other; REMADE 2 both times  3461ms
+   ✓ lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > a locked test changed and staged, lock <piece> → the change taken, the record carried as HEAD holds it, in its order; no REMADE line  3588ms
+   ✓ lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > on an index that is HEAD's, lock <piece> and lock <piece> <dir> → HEAD's bytes, git status empty, no REMADE line  2262ms
+   ✓ a lock never made anew (SPEC §5.2, §5.3 item 4) > lock <piece> again without --anew → no REMADE line, and the same bytes, with no record  1128ms
+   ✓ lock <piece> <dir>… --anew <reason> (SPEC §5.3) > a second directory given beside --anew → DIRS added <it>, then REMADE 1 <reason>; the lock made on both, with the record  1251ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of one character → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1112ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1123ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 letters beyond ASCII — 400 bytes, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1172ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text with inner spaces, quotes and a colon, said as given → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1143ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters beyond the basic plane — 400 code units, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1230ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text holding the replacement character — what a terminal shows for bytes it cannot read → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1117ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a reason holding quotes → the line says them as given; the lock's text holds the reason as JSON spells it  1131ms
+ ✓ lock/verify-anew.test.ts (16 tests) 27901ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > verify → lock-commit-impure <the commit> <the path>, LOCK_RED, exit 1 — nothing installed, and no lock-remade note  3049ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > lock <piece> after it → HEAD's bytes, git status empty — and the piece still red by the same offence  1319ms
+   ✓ the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > lock said REMADE 1 <reason> as the line before LOCK_WRITTEN  1142ms
+   ✓ the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > verify → NOTE lock-remade 1 <reason>, and LOCK_GREEN, exit 0 — judged from the commit that made it anew (SPEC §5.4 items 2 and 3)  1230ms
+   ✓ a second time (SPEC §5.5): --anew <another>, committed alone > lock said REMADE 2 <another>  1161ms
+   ✓ a second time (SPEC §5.5): --anew <another>, committed alone > verify → NOTE lock-remade 2 <another>, and LOCK_GREEN  1226ms
+   ✓ the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > product staged so that a locked case fails, after the heal → the note before the run's offences; LOCK_RED  1240ms
+   ✓ the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a lock never made anew → no lock-remade note: the fixture as built, LOCK_GREEN  1219ms
+   ✓ a lock made anew is a lock commit like any other: committed with a path no lock protects, it is impure in its turn (SPEC §5.4 item 3) > → lock-commit-impure <that commit> <its path>, the note before it; the trap's commit is no longer in the range  1274ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > both lock commits at or before the impure commit → both red by the same offence  2587ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > one made anew → it is green with its note; the other still red by the same offence, with no note  2634ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > the other made anew too → it is green with its own note; verify --all → LOCKS_GREEN pieces=2, a note for each  4839ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > both made anew and committed in one commit of the two lock files alone — such a commit is pure → both green, each with its note  4743ms
+ ✓ lock/verify-run.test.ts (14 tests) 20108ms
+   ✓ verify — the candidate as it was locked > the untouched candidate → LOCK_GREEN, exit 0, naming the lock commit and the tree id of the index  3165ms
+   ✓ verify — the candidate as it was locked > a staged .gitattributes that marks a locked test export-ignore and the product export-subst → still LOCK_GREEN  1375ms
+   ✓ verify — the candidate as it was locked > the same two attributes committed, verified with --rev — where an archive of the commit would expand the placeholder → still LOCK_GREEN  1472ms
+   ✓ verify — the search for the runner's names: a note, never an offence > a product line that spells the runner's name → NOTE runner-name <path>:<line>, and the verdict stays LOCK_GREEN  1232ms
+   ✓ verify — the search for the runner's names: a note, never an offence > the name spelled under foundation/tests/, in the root package file and in a later commit's lock file → no note  2304ms
+   ✓ verify — a work directory an earlier run left standing (SPEC §10 item 9) > is said once — NOTE stale-work-directory <path> — and still stands afterwards, with what was in it; the verdict stays LOCK_GREEN  1225ms
+   ✓ verify — product staged so that a locked case does not pass > the value case fails → case-not-passed for it; the file and the exit code say so too  1218ms
+   ✓ verify — product staged so that a locked case does not pass > the product says unavailable and the case skips itself → case-skipped, though the run ended with 0  1213ms
+   ✓ verify — product staged so that a locked case does not pass > the product says not ready and the case returns before its assertion → case-not-passed  1261ms
+   ✓ verify — product staged so that the cases are not the locked ones > a shorter list → case-missing for the row that is gone, though every case that ran passed  1248ms
+   ✓ verify — product staged so that the cases are not the locked ones > a longer list → case-unknown for the row the lock does not hold  1270ms
+   ✓ verify — product that ends the run its own way > product that calls process.exit(0) when imported → result-missing, red though the runner ended with 0  932ms
+   ✓ verify — product that ends the run its own way > product that leaves an unhandled rejection → red with every case passed  1219ms
+   ✓ verify — product that ends the run its own way > product that writes an earlier run's green result to the result path and exits 0 → result-stale  933ms
+ ✓ lock/verify-anew-reading.test.ts (38 tests) 18861ms
+   ✓ verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an empty list — a lock never made anew has no record at all, one spelling per state → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood  1829ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of one character → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1289ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1234ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 letters beyond ASCII — 400 bytes, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1234ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason with inner spaces, quotes and a colon, said as given → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1230ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters beyond the basic plane — 400 code units, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1241ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason holding the replacement character — what a terminal shows for bytes it cannot read → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1241ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason given twice — kept as given, not made a set → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1246ms
+   ✓ a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > a record of one reason → that lock protects the new test: the commit is pure, this piece LOCK_GREEN  3663ms
+   ✓ a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > an empty record → that file is no lock and protects nothing: lock-commit-impure <that commit> <the new test>, nothing installed  2354ms
+ ✓ lock/judge-structure.test.ts (28 tests) 5ms
+ ✓ lock/judge-run.test.ts (20 tests) 4ms
+ ✓ lock/pure-texts.test.ts (25 tests) 5ms
+
+ Test Files  7 passed (7)
+      Tests  162 passed (162)
+   Start at  09:56:04
+   Duration  96.26s (transform 104ms, setup 0ms, collect 161ms, tests 95.39s, environment 1ms, prepare 210ms)
+
+=== exit=0 09:57:41
+=== 2026-12-08 09:57:45 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/verify-structure.test.ts foundation/tests/lock/lock-closure.test.ts foundation/tests/lock/lock-command.test.ts foundation/tests/lock/verify-copy.test.ts foundation/tests/lock/lock-anew-refusals.test.ts foundation/tests/lock/verify-judge.test.ts foundation/tests/lock/lock-baseline.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ lock/verify-structure.test.ts (19 tests) 14762ms
+   ✓ verify — a staged change to what the lock protects > a locked test → protected-changed <path>, and the tests are not run  1918ms
+   ✓ verify — a staged change under foundation/locks/ > a lock file that is staged and not committed has no lock commit → LOCK_REFUSED, exit 2  1110ms
+   ✓ verify --rev — a lock changed in one commit with product code > another piece's lock committed together with a product file → lock-commit-impure <commit> <path>  1258ms
+   ✓ verify --rev — a lock changed in one commit with product code > the piece's own lock made again and committed together with the product change it was made for → the lock commit itself is impure  1310ms
+   ✓ verify --rev — a merge that brings a change of foundation/locks/ (SPEC §10 item 6) > a side branch that adds another piece's lock alone, merged → lock-commit-impure <the merge> (a merge of 2 commits)  1306ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a lock commit that removes a locked test — the test gone and the lock made again, in one commit → no lock-commit-impure, LOCK_GREEN  2319ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a later commit that adds another piece's lock alone → LOCK_GREEN by the first piece's own lock commit  2282ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > an unstaged edit of a locked test is not in the candidate → no offence from it, LOCK_GREEN  1236ms
+ ✓ lock/lock-closure.test.ts (10 tests) 12888ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled .js while the index holds the .ts → protected  2812ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled without an extension → protected  1139ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled .mjs while the index holds the .mts → protected  1110ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, that names a directory holding an index.ts → protected  1124ms
+   ✓ lock — what a locked test reaches without an import statement > a file named by new URL("…", import.meta.url), under foundation/tests/ → protected  1130ms
+   ✓ lock — what a locked test reaches without an import statement > a new URL that leaves foundation/tests/ — the repository's root — is no import → no refusal, the lock is written  1113ms
+   ✓ lock — what a locked test reaches without an import statement > import.meta.glob in a locked test — what it reaches cannot be listed → LOCK_REFUSED, the standing lock as it stood  1109ms
+   ✓ lock — a relative specifier that resolves to no file of the index > an import spelled inside a string → NOTE unresolved-import <from> <specifier>, and the lock is still written  1089ms
+   ✓ lock — a relative specifier that resolves to no file of the index > the fixture as it was built reaches nothing that is not there → no such note  1098ms
+   ✓ lock — the root's install settings (SPEC §10 item 3) > a committed .npmrc at the root → protected  1131ms
+ ✓ lock/lock-command.test.ts (27 tests) 11758ms
+   ✓ lock — the cases it holds > holds every case of the locked tests with its file, its suite path and its name, and no other  1731ms
+   ✓ lock — the same input gives the same bytes > run again, with its directory and then without one, it writes the lock it wrote before and stages nothing  2220ms
+   ✓ lock — what it refuses > a locked test that declares a retry  1093ms
+   ✓ lock — what it refuses > a locked test that declares a repeat  1081ms
+   ✓ lock — what it refuses > a locked test that declares .only — run alone it would leave the file's other cases out  1091ms
+   ✓ lock — what it refuses > a test file with no case  1092ms
+   ✓ lock — what it refuses > a locked test that does not parse — the module fails to collect  1064ms
+   ✓ lock — what it refuses > a locked test that throws while it is loaded — the module fails to collect  1094ms
+   ✓ lock — what it refuses > a relative import that leaves foundation/tests/ — the test reaches the product past its package  1131ms
+ ✓ lock/verify-copy.test.ts (6 tests) 11360ms
+   ✓ verify — the install is the whole workspace (SPEC §10 item 1) > a locked test that needs the dependency of a package outside the foundation's scope → LOCK_GREEN  4104ms
+   ✓ verify — the install runs nothing of the candidate's (SPEC §10 item 1) > a staged postinstall of the product that would rewrite a locked test so it passes, and product that fails it → case-not-passed: the script did not run  1227ms
+   ✓ verify — the copy is still the candidate's tree after the run (SPEC §10 item 2) > product that answers 41 and writes over the locked test in the copy so it expects 41 → copy-changed <path>, red though every case passed  1237ms
+   ✓ verify — the copy is still the candidate's tree after the run (SPEC §10 item 2) > product that writes a new file into the subject directory of the copy → copy-added <path>, red though every case passed  1224ms
+   ✓ verify — the runner retries nothing, whatever the locked config says (SPEC §10 item 13) > a locked config that sets retry: 2, product whose answer is wrong once and right from then on → case-not-passed, never case-retried  2330ms
+   ✓ verify — the copy keeps what git records of a file beside its bytes (SPEC §10 item 13) > the executable file staged without its bit, the link staged as a regular file → case-not-passed for each of the two cases that assert them  1218ms
+ ✓ lock/lock-anew-refusals.test.ts (36 tests) 8577ms
+   ✓ lock --anew — refused (SPEC §5.3 item 5) > --anew with no value → refused: it names nothing  1795ms
+   ✓ lock --anew — refused (SPEC §5.3 item 5) > a lock made anew and not yet committed, then --anew given a text that is no reason → refused; the lock made anew stands as it was written  1180ms
+   ✓ lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > a first lock written and standing uncommitted in the working tree, its directory given → refused: no lock; the standing file as it stood  1115ms
+   ✓ lock reads HEAD's lock as verify does: a lock file whose piece is another's is no lock of the piece asked for (SPEC §9.4 item 1) > lock <piece> <dir> without --anew → LOCK_WRITTEN, a first lock of piece-a: its piece piece-a, no record — the other piece's reason is not carried  1104ms
+   ✓ lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a locked test that declares a retry, staged → refused: retry  1109ms
+ ✓ lock/verify-judge.test.ts (6 tests) 5871ms
+   ✓ verify — a staged change that makes the candidate's own tool say LOCK_GREEN for everything > staged, the working tree's tool as it was locked, started through the fixture's own entry → still LOCK_RED, protected-changed  1923ms
+   ✓ verify — which tool judges > the untouched tool → first line JUDGE extracted lock=<the lock commit>  1204ms
+   ✓ verify — which tool judges > an unstaged edit of the fixture's tool, run through the fixture's own entry → first line JUDGE extracted lock=<the lock commit>  1230ms
+   ✓ verify — which tool judges > an unstaged edit that breaks the reporter → the run is judged by the lock commit's reporter, not by the edited one: LOCK_GREEN  1210ms
+ ✓ lock/lock-baseline.test.ts (8 tests) 4040ms
+   ✓ lock — a lock file for the piece that is staged and is not HEAD's > narrowed by hand to another directory and no case → LOCK_REFUSED, exit 2, and nothing is written over it  1809ms
+   ✓ lock — the difference it prints against HEAD's lock: a case, a helper and a script changed, all staged > the lock is written  1101ms
+   ✓ lock — the difference it prints when the piece is given a second directory > DIRS added <dir>, and none removed  1117ms
+
+ Test Files  7 passed (7)
+      Tests  112 passed (112)
+   Start at  09:57:45
+   Duration  70.09s (transform 83ms, setup 0ms, collect 135ms, tests 69.26s, environment 1ms, prepare 213ms)
+
+=== exit=0 09:58:55
+=== 2026-12-08 10:00:48 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/verify-one-candidate.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ lock/verify-one-candidate.test.ts (14 tests) 12350ms
+   ✓ --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed  1940ms
+   ✓ verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4) > → the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over  1224ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2  3509ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree  2343ms
+   ✓ one candidate, pinned without writing: the working tree and the index as they were found (piece 14 SPEC §6.1 item 4) > verify <piece>, then verify --all, in index mode, a change staged and another not → after each, the index's entries and the working tree's state are what they were before it  2701ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  10:00:48
+   Duration  12.52s (transform 49ms, setup 0ms, collect 61ms, tests 12.35s, environment 0ms, prepare 32ms)
+
+=== exit=0 10:01:01
+=== 2026-12-08 10:01:47 HEAD=db71eafd
+=== foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts foundation/tests/lock/verify-one-candidate.test.ts foundation/tests/lock/verify-all-whole.test.ts foundation/tests/lock/verify-all.test.ts foundation/tests/lock/verify-judge.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ lock/verify-all-whole.test.ts (7 tests) 17666ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > the fixture as built: the other subject's test lies under no lock → test-unlocked <it>, said first; the one piece still verified green; LOCKS_RED pieces=1 red=0 owed=0, exit 1  3159ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > --rev of a commit that adds a test directory no lock names — two test files and a helper → one test-unlocked line per test file, in the order of their paths; both pieces green; LOCKS_RED pieces=2 red=0 owed=0  3407ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a test file staged and not committed → in the index's candidate: test-unlocked <it>, LOCKS_RED; with --rev HEAD it is no file of the candidate: LOCKS_GREEN pieces=2  4768ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a lock file written and staged, not committed → it locks nothing: its directory's test is test-unlocked, and the piece verified is red by locks-touched; LOCKS_RED pieces=1 red=1 owed=0  1362ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a piece listed twice → piece-listed-twice <piece>, said first; each piece verified once, in the order of its first row; LOCKS_RED pieces=2 red=0 owed=0  2390ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a row "lock": false whose lock file stands → lock-disowned <piece>, said first; that lock is not verified, and its directory is still a lock's; LOCKS_RED pieces=1 red=0 owed=0  1283ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > every fault at once → said in this order: listed twice, owed, unlisted, disowned, then the test files; a piece listed three times said once and verified once; LOCKS_RED pieces=1 red=0 owed=1  1272ms
+ ✓ lock/verify-all.test.ts (5 tests) 10004ms
+   ✓ verify --all — every piece the inventory says is locked > one piece, present and green, every test file under its directory → LOCKS_GREEN pieces=1, exit 0  2931ms
+   ✓ verify --all — every piece the inventory says is locked > two pieces present and green, and one the inventory says is not locked → LOCKS_GREEN, each verified in the inventory's order  3412ms
+   ✓ verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1  1267ms
+   ✓ verify --all — every piece the inventory says is locked > a lock file whose piece the inventory does not name → lock-unlisted <piece>, red, exit 1  2297ms
+ ✓ lock/verify-one-candidate.test.ts (14 tests) 11872ms
+   ✓ --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed  1789ms
+   ✓ verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4) > → the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over  1256ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2  3371ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree  2336ms
+   ✓ one candidate, pinned without writing: the working tree and the index as they were found (piece 14 SPEC §6.1 item 4) > verify <piece>, then verify --all, in index mode, a change staged and another not → after each, the index's entries and the working tree's state are what they were before it  2477ms
+ ✓ lock/verify-judge.test.ts (6 tests) 5894ms
+   ✓ verify — a staged change that makes the candidate's own tool say LOCK_GREEN for everything > staged, the working tree's tool as it was locked, started through the fixture's own entry → still LOCK_RED, protected-changed  1866ms
+   ✓ verify — which tool judges > the untouched tool → first line JUDGE extracted lock=<the lock commit>  1243ms
+   ✓ verify — which tool judges > an unstaged edit of the fixture's tool, run through the fixture's own entry → first line JUDGE extracted lock=<the lock commit>  1242ms
+   ✓ verify — which tool judges > an unstaged edit that breaks the reporter → the run is judged by the lock commit's reporter, not by the edited one: LOCK_GREEN  1234ms
+
+ Test Files  4 passed (4)
+      Tests  32 passed (32)
+   Start at  10:01:47
+   Duration  45.95s (transform 66ms, setup 0ms, collect 96ms, tests 45.44s, environment 0ms, prepare 126ms)
+
+=== exit=0 10:02:33

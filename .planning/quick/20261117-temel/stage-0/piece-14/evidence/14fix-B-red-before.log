@@ -1,0 +1,1313 @@
+### 14fix-B — red before: the cases against today's code (no line of foundation/bench/src or foundation/clock/src changed yet)
+### 2026-12-08T10:06:28+01:00 · HEAD db71eafd · git diff --stat of the code under judgement:
+(empty above = today's code)
+
+### 1. the pure files — items 1, 2, 3, 5, 6
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/pure-decisions.test.ts (39 tests | 18 failed) 18ms
+   ✓ exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named > answers nothing when every published port is on 127.0.0.1, and when nothing is published 1ms
+   ✓ exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named > names a port published on every IPv4 address — the container and the host port, and not its loopback neighbour 1ms
+   ✓ exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named > names a port published on every IPv6 address — the container and the host port, and not its loopback neighbour 0ms
+   ✓ exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named > names a port published on an empty address, which is every address — the container and the host port, and not its loopback neighbour 0ms
+   ✓ exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named > names a port published on the LAN address — the container and the host port, and not its loopback neighbour 0ms
+   ✓ exposedBeyondLoopback — every published port bound anywhere but 127.0.0.1, each named > names each one: a port bound on 127.0.0.1 and also on the LAN, and another container's on every address 0ms
+   ✓ configMismatch — the stack's config must say the bench's project and its two ports > answers undefined for the committed foundation/bench/supabase/config.toml 0ms
+   ✓ configMismatch — the stack's config must say the bench's project and its two ports > names another project 0ms
+   ✓ configMismatch — the stack's config must say the bench's project and its two ports > names another API port 0ms
+   ✓ configMismatch — the stack's config must say the bench's project and its two ports > names another database port 0ms
+   ✓ the bench's own address — what it is called, its two ports and the one address it binds; every port of its config its own, and no seed > BENCH names the project DxB_Foundation, the API on 54521, the database on 54522, its network, and 127.0.0.1 as the only address it binds 0ms
+   ✓ the bench's own address — what it is called, its two ports and the one address it binds; every port of its config its own, and no seed > the committed config sets every port — port and each *_port, the shadow database's among them — from 54500 to 54599, and seeds nothing 1ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers LOCK_REFUSED and 2 for a LockRefused 4ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers INSTANCE_STANDS and 3 for an InstanceStands 0ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers TARGET_REFUSED reason=not-listed and 4 for the guard's refusal 0ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers TARGET_REFUSED reason=unreadable and 4 for the guard's refusal 0ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers REMOVAL_REFUSED with the reason and 4 for a RemovalRefused 0ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > keeps the answer on one line — it is the last line the command prints 0ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers the error itself and 1 for anything else: an Error 0ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers the error itself and 1 for anything else: an ExposureRefused — no row of the table is its own 0ms
+   ✓ answerOf — the line and the exit code of a call that did not end well > answers the error itself and 1 for anything else: a thrown text 0ms
+   × networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > answers undefined for the bench's own: the label, and 127.0.0.1 3ms
+     → (0 , networkMismatch) is not a function
+   × networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds every IPv4 address, in these words 0ms
+     → (0 , networkMismatch) is not a function
+   × networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds the LAN address, in these words 0ms
+     → (0 , networkMismatch) is not a function
+   × networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds no address at all — Docker's default, which is every address, in these words 0ms
+     → (0 , networkMismatch) is not a function
+   × networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that is absent after it was made 0ms
+     → (0 , networkMismatch) is not a function
+   × networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that carries no label, and says the binding first when it also binds another address 0ms
+     → (0 , networkMismatch) is not a function
+   × twoServersAnswer — the database read inside its container and the one read over TCP must be one > answers undefined when both paths answer the same database of the same cluster 0ms
+     → (0 , twoServersAnswer) is not a function
+   × twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers another cluster 0ms
+     → (0 , twoServersAnswer) is not a function
+   × twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers another database of the same cluster 0ms
+     → (0 , twoServersAnswer) is not a function
+   × twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers a database of the same oid by another name 0ms
+     → (0 , twoServersAnswer) is not a function
+   × recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > answers undefined when it answers the recorded identity 0ms
+     → (0 , recordedDatabaseMismatch) is not a function
+   × recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > refuses, saying both whole, when it answers another cluster 0ms
+     → (0 , recordedDatabaseMismatch) is not a function
+   × recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > refuses, saying both whole, when it answers another database of the recorded cluster 0ms
+     → (0 , recordedDatabaseMismatch) is not a function
+   × adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > answers nothing when each mounted volume carries the label and was made since — one in the start's own second among them — and a container that mounts nothing adds nothing 0ms
+     → (0 , adoptedVolumes) is not a function
+   × adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names a mounted volume that carries no label — one that stood before the make, which the start only mounted 0ms
+     → (0 , adoptedVolumes) is not a function
+   × adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names a mounted volume that carries the label and was made in a second before the make started 0ms
+     → (0 , adoptedVolumes) is not a function
+   × adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names each volume once, by the first container that mounts it, and every one that is not this make's 0ms
+     → (0 , adoptedVolumes) is not a function
+   × adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > judges what is mounted only: a labelled volume no container mounts is the removal's to judge, not the make's 0ms
+     → (0 , adoptedVolumes) is not a function
+ ❯ bench/removal-authority.test.ts (25 tests | 14 failed) 12ms
+   × removal authority — with the record of a made instance > answers the found containers' ids, the volumes that carry the label and the bench's network — not a volume a found container mounts that carries no label 5ms
+     → expected [ 'an_anonymous_volume_0f0f', …(2) ] to deeply equal [ 'supabase_db_DxB_Foundation', …(1) ]
+   ✓ removal authority — with the record of a made instance > answers only the ids that were found — not the recorded ones that are already gone 0ms
+   ✓ removal authority — with the record of a made instance > with nothing found, answers no container and the recorded volume that still carries the label 0ms
+   × removal authority — with the record of a made instance > a name that stands only in the record's text removes nothing — with nothing found, and beside a found container 1ms
+     → expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+   × removal authority — with the record of a made instance > a volume that carries no label is never a target, whatever mounts it — an anonymous one, and one the record names and the database container mounts 1ms
+     → expected { Object (containers, volumes) } to deeply equal { Object (containers, volumes, ...) }
+   ✓ removal authority — with the record of a made instance > refuses a labelled volume that the record does not name and no found container mounts 0ms
+   ✓ removal authority — with the record of a made instance > refuses when a found container's id is not in the record, and names the stranger 0ms
+   ✓ removal authority — with the record of a made instance > a label and a name of the bench do not make a stranger removable 0ms
+   × removal authority — with the record of a made instance > a network that carries no label is never a target, and refuses nothing — the old form, beside the instance's containers and volume 1ms
+     → expected { Object (containers, volumes) } to deeply equal { Object (containers, volumes, ...) }
+   × removal authority — with the record of a made instance > refuses a network that carries the label and is not the bench's network, and names it 1ms
+     → expected undefined to be an instance of RemovalRefused
+   × removal authority — with a pending record, a make that died before it wrote its record > answers the containers created at or after the make started, and the labelled volume and the bench's network made since 0ms
+     → expected undefined to deeply equal [ 'ffff6666ffff' ]
+   × removal authority — with a pending record, a make that died before it wrote its record > a volume a container of the make mounts that carries no label is no target — the volume stood before, and the make only mounted it 0ms
+     → expected { Object (containers, volumes) } to deeply equal { Object (containers, volumes, ...) }
+   ✓ removal authority — with a pending record, a make that died before it wrote its record > takes a labelled volume created in the second the make started — a volume's creation is known to the second 0ms
+   ✓ removal authority — with a pending record, a make that died before it wrote its record > refuses a labelled volume created in a second before the make started — an earlier attempt's, not this make's 0ms
+   ✓ removal authority — with a pending record, a make that died before it wrote its record > refuses when one container was created before the make started 0ms
+   ✓ removal authority — with a pending record, a make that died before it wrote its record > compares the two as moments, not as texts: 00:10:00.1Z is before a make started at 00:10:00.123Z 0ms
+   × removal authority — with a pending record, a make that died before it wrote its record > refuses the bench's network created before the make started, as a moment — 01:10:00.1+01:00 is before 00:10:00.123Z — and names it 0ms
+     → expected undefined to be an instance of RemovalRefused
+   × removal authority — with a pending record, a make that died before it wrote its record > a network of the bench's name that carries no label is no target, and refuses nothing 0ms
+     → expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+   × removal authority — with a pending record, a make that died before it wrote its record > refuses a network that carries the label and is not the bench's network, and names it 0ms
+     → expected undefined to be an instance of RemovalRefused
+   × removal authority — with a pending record, a make that died before it wrote its record > with nothing found, no labelled volume and no network, answers nothing to remove 0ms
+     → expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+   ✓ removal authority — with no record > refuses when containers were found: the label alone authorises nothing 0ms
+   ✓ removal authority — with no record > refuses any labelled volume, though no container was found: the label alone authorises nothing 0ms
+   × removal authority — with no record > refuses the bench's network though it carries the label — with no record, no network is removed — and names it 0ms
+     → expected undefined to be an instance of RemovalRefused
+   × removal authority — with no record > refuses a network of the bench's name that carries no label, and names it: a name never authorises a removal 0ms
+     → expected undefined to be an instance of RemovalRefused
+   × removal authority — with no record > answers nothing to remove when no container was found and no volume or network carries the label or the bench's name 0ms
+     → expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+ ❯ bench/status-of.test.ts (15 tests | 5 failed) 9ms
+   ✓ statusOf — absent is nothing at all > says absent with no container, no labelled volume, no network and an empty list 1ms
+   × statusOf — absent is nothing at all > says foreign, naming it, for the bench's network that carries the label when the list holds no record — a network stands like a container does 4ms
+     → expected { state: 'absent' } to deeply equal { state: 'foreign', …(1) }
+   × statusOf — absent is nothing at all > says foreign, naming it, for a network of the bench's name that carries no label: never absent while it stands, and never the bench's 1ms
+     → expected { state: 'absent' } to deeply equal { state: 'foreign', …(1) }
+   ✓ statusOf — standing is one record that explains everything labelled, every recorded container running > says standing, with the record, when the record explains each container and volume and each recorded container runs 0ms
+   ✓ statusOf — standing is one record that explains everything labelled, every recorded container running > says standing, with the record, beside the bench's network that carries the label 0ms
+   ✓ statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign when a recorded container is stopped 0ms
+   ✓ statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign when a recorded container is gone 0ms
+   ✓ statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign when a container carries the label and is not in the record 0ms
+   ✓ statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign when the list holds more than one record — the bench makes one instance 0ms
+   × statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign, naming it, when a network carries the label and is not the bench's network 1ms
+     → expected { state: 'standing', record: { …(8) } } to deeply equal { state: 'foreign', …(1) }
+   × statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign, naming it, when the bench's network carries no label — the instance's network is the bench's by its label 0ms
+     → expected { state: 'standing', record: { …(8) } } to deeply equal { state: 'foreign', …(1) }
+   ✓ statusOf — a make that has not finished, and what no record explains, are foreign > says foreign for a pending record — with the containers it started, and with none 0ms
+   × statusOf — a make that has not finished, and what no record explains, are foreign > says, for a pending record, what carries the label: the containers, the volumes and the networks, each counted 1ms
+     → expected 'a make started at 2026-11-23T00:10:00…' to be 'a make started at 2026-11-23T00:10:00…' // Object.is equality
+   ✓ statusOf — a make that has not finished, and what no record explains, are foreign > says foreign for containers that carry the label when the list holds no record 0ms
+   ✓ statusOf — a make that has not finished, and what no record explains, are foreign > says foreign for a labelled volume when the list holds no record — a volume stands like a container does 0ms
+ ✓ bench/every-package-is-typechecked.test.ts (7 tests) 23ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > answers undefined for the bench's own: the label, and 127.0.0.1
+TypeError: (0 , networkMismatch) is not a function
+ ❯ bench/pure-decisions.test.ts:235:12
+    233| describe("networkMismatch — the network the make made must carry the l…
+    234|   it("answers undefined for the bench's own: the label, and 127.0.0.1"…
+    235|     expect(networkMismatch(madeNetwork())).toBeUndefined();
+       |            ^
+    236|   });
+    237| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds every IPv4 address, in these words
+ FAIL  bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds the LAN address, in these words
+ FAIL  bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds no address at all — Docker's default, which is every address, in these words
+TypeError: (0 , networkMismatch) is not a function
+ ❯ bench/pure-decisions.test.ts:243:12
+    241|     ["no address at all — Docker's default, which is every address", u…
+    242|   ])("refuses a network that binds %s, in these words", (_what, hostBi…
+    243|     expect(networkMismatch(madeNetwork({ hostBinding }))).toBe(said);
+       |            ^
+    244|   });
+    245| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that is absent after it was made
+TypeError: (0 , networkMismatch) is not a function
+ ❯ bench/pure-decisions.test.ts:247:12
+    245| 
+    246|   it("refuses a network that is absent after it was made", () => {
+    247|     expect(networkMismatch(undefined)).toBe("the network dxb_foundatio…
+       |            ^
+    248|   });
+    249| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that carries no label, and says the binding first when it also binds another address
+TypeError: (0 , networkMismatch) is not a function
+ ❯ bench/pure-decisions.test.ts:251:12
+    249| 
+    250|   it("refuses a network that carries no label, and says the binding fi…
+    251|     expect(networkMismatch(madeNetwork({ labelled: false }))).toBe(
+       |            ^
+    252|       "the network dxb_foundation_bench carries no label com.supabase.…
+    253|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > answers undefined when both paths answer the same database of the same cluster
+TypeError: (0 , twoServersAnswer) is not a function
+ ❯ bench/pure-decisions.test.ts:267:12
+    265| describe("twoServersAnswer — the database read inside its container an…
+    266|   it("answers undefined when both paths answer the same database of th…
+    267|     expect(twoServersAnswer(THE_ONE, identity("7700000000000000001"), …
+       |            ^
+    268|   });
+    269| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers another cluster
+ FAIL  bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers another database of the same cluster
+ FAIL  bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers a database of the same oid by another name
+TypeError: (0 , twoServersAnswer) is not a function
+ ❯ bench/pure-decisions.test.ts:287:12
+    285|     ],
+    286|   ])("refuses, saying both whole, when TCP answers %s", (_what, overTc…
+    287|     expect(twoServersAnswer(THE_ONE, overTcp, DATABASE)).toBe(said);
+       |            ^
+    288|   });
+    289| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > answers undefined when it answers the recorded identity
+TypeError: (0 , recordedDatabaseMismatch) is not a function
+ ❯ bench/pure-decisions.test.ts:302:12
+    300| 
+    301|   it("answers undefined when it answers the recorded identity", () => {
+    302|     expect(recordedDatabaseMismatch(identity("7700000000000000001"), r…
+       |            ^
+    303|   });
+    304| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > refuses, saying both whole, when it answers another cluster
+ FAIL  bench/pure-decisions.test.ts > recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > refuses, saying both whole, when it answers another database of the recorded cluster
+TypeError: (0 , recordedDatabaseMismatch) is not a function
+ ❯ bench/pure-decisions.test.ts:317:12
+    315|     ],
+    316|   ])("refuses, saying both whole, when it answers %s", (_what, answere…
+    317|     expect(recordedDatabaseMismatch(answered, recorded, DATABASE)).toB…
+       |            ^
+    318|   });
+    319| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > answers nothing when each mounted volume carries the label and was made since — one in the start's own second among them — and a container that mounts nothing adds nothing
+TypeError: (0 , adoptedVolumes) is not a function
+ ❯ bench/pure-decisions.test.ts:341:12
+    339|       carrying("supabase_edge_runtime_DxB_Foundation", "2026-11-23T03:…
+    340|     ];
+    341|     expect(adoptedVolumes(made, labelled, MAKE_STARTED)).toEqual([]);
+       |            ^
+    342|   });
+    343| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names a mounted volume that carries no label — one that stood before the make, which the start only mounted
+TypeError: (0 , adoptedVolumes) is not a function
+ ❯ bench/pure-decisions.test.ts:346:12
+    344|   it("names a mounted volume that carries no label — one that stood be…
+    345|     const made = [mounting("supabase_db_DxB_Foundation", "supabase_db_…
+    346|     expect(adoptedVolumes(made, [], MAKE_STARTED)).toEqual([
+       |            ^
+    347|       "volume supabase_db_DxB_Foundation, mounted by supabase_db_DxB_F…
+    348|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names a mounted volume that carries the label and was made in a second before the make started
+TypeError: (0 , adoptedVolumes) is not a function
+ ❯ bench/pure-decisions.test.ts:354:12
+    352|     // 03:09:59+03:00 is 00:09:59Z, one second early — and as a text i…
+    353|     const made = [mounting("supabase_db_DxB_Foundation", "supabase_db_…
+    354|     expect(adoptedVolumes(made, [carrying("supabase_db_DxB_Foundation"…
+       |            ^
+    355|       "volume supabase_db_DxB_Foundation, mounted by supabase_db_DxB_F…
+    356|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names each volume once, by the first container that mounts it, and every one that is not this make's
+TypeError: (0 , adoptedVolumes) is not a function
+ ❯ bench/pure-decisions.test.ts:364:12
+    362|       mounting("supabase_rest_DxB_Foundation", "an_anonymous_volume_0f…
+    363|     ];
+    364|     expect(adoptedVolumes(made, [carrying("supabase_db_DxB_Foundation"…
+       |            ^
+    365|       "volume an_anonymous_volume_0f0f, mounted by supabase_db_DxB_Fou…
+    366|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/37]⎯
+
+ FAIL  bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > judges what is mounted only: a labelled volume no container mounts is the removal's to judge, not the make's
+TypeError: (0 , adoptedVolumes) is not a function
+ ❯ bench/pure-decisions.test.ts:371:12
+    369|   it("judges what is mounted only: a labelled volume no container moun…
+    370|     const made = [mounting("supabase_kong_DxB_Foundation")];
+    371|     expect(adoptedVolumes(made, [carrying("supabase_db_DxB_Foundation"…
+       |            ^
+    372|   });
+    373| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with the record of a made instance > answers the found containers' ids, the volumes that carry the label and the bench's network — not a volume a found container mounts that carries no label
+AssertionError: expected [ 'an_anonymous_volume_0f0f', …(2) ] to deeply equal [ 'supabase_db_DxB_Foundation', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "an_anonymous_volume_0f0f",[39m
+[2m    "supabase_db_DxB_Foundation",[22m
+[2m    "supabase_edge_runtime_DxB_Foundation",[22m
+[2m  ][22m
+
+ ❯ bench/removal-authority.test.ts:80:37
+     78|     expect(sorted(targets.containers)).toEqual([DB, KONG, AUTH].sort()…
+     79|     expect(targets.containers).toHaveLength(3);
+     80|     expect(sorted(targets.volumes)).toEqual(["supabase_db_DxB_Foundati…
+       |                                     ^
+     81|     expect(targets.networks).toEqual(["ffff6666ffff"]);
+     82|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with the record of a made instance > a name that stands only in the record's text removes nothing — with nothing found, and beside a found container
+AssertionError: expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "containers": [],[22m
+[32m-   "networks": [],[39m
+[2m    "volumes": [],[22m
+[2m  }[22m
+
+ ❯ bench/removal-authority.test.ts:97:54
+     95| 
+     96|   it("a name that stands only in the record's text removes nothing — w…
+     97|     expect(selectRemovalTargets([], record, [], [])).toEqual({ contain…
+       |                                                      ^
+     98|     expect(selectRemovalTargets([benchContainer(KONG)], record, [], []…
+     99|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with the record of a made instance > a volume that carries no label is never a target, whatever mounts it — an anonymous one, and one the record names and the database container mounts
+AssertionError: expected { Object (containers, volumes) } to deeply equal { Object (containers, volumes, ...) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "containers": [[22m
+[2m      "aaaa1111aaaa",[22m
+[2m    ],[22m
+[32m-   "networks": [],[39m
+[32m-   "volumes": [],[39m
+[31m+   "volumes": [[39m
+[31m+     "an_anonymous_volume_0f0f",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ bench/removal-authority.test.ts:104:61
+    102|   it("a volume that carries no label is never a target, whatever mount…
+    103|     const anonymous = [benchContainer(DB, { volumes: ["an_anonymous_vo…
+    104|     expect(selectRemovalTargets(anonymous, record, [], [])).toEqual({ …
+       |                                                             ^
+    105|     // The record names supabase_db_DxB_Foundation and DB mounts it, b…
+    106|     const named = [benchContainer(DB, { volumes: ["supabase_db_DxB_Fou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with the record of a made instance > a network that carries no label is never a target, and refuses nothing — the old form, beside the instance's containers and volume
+AssertionError: expected { Object (containers, volumes) } to deeply equal { Object (containers, volumes, ...) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "containers": [[22m
+[2m      "aaaa1111aaaa",[22m
+[2m    ],[22m
+[32m-   "networks": [],[39m
+[2m    "volumes": [[22m
+[2m      "supabase_db_DxB_Foundation",[22m
+[2m    ],[22m
+[2m  }[22m
+
+ ❯ bench/removal-authority.test.ts:129:74
+    127|   it("a network that carries no label is never a target, and refuses n…
+    128|     const found = [benchContainer(DB, { volumes: ["supabase_db_DxB_Fou…
+    129|     expect(selectRemovalTargets(found, record, [DB_VOLUME], [OLD_FORM]…
+       |                                                                          ^
+    130|       containers: [DB],
+    131|       volumes: ["supabase_db_DxB_Foundation"],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with the record of a made instance > refuses a network that carries the label and is not the bench's network, and names it
+AssertionError: expected undefined to be an instance of RemovalRefused
+ ❯ whyRefused bench/removal-authority.test.ts:64:19
+     62|     refusal = error;
+     63|   }
+     64|   expect(refusal).toBeInstanceOf(RemovalRefused);
+       |                   ^
+     65|   return (refusal as RemovalRefused).message;
+     66| }
+ ❯ bench/removal-authority.test.ts:137:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > answers the containers created at or after the make started, and the labelled volume and the bench's network made since
+AssertionError: expected undefined to deeply equal [ 'ffff6666ffff' ]
+
+[32m- Expected:[39m 
+[
+  "ffff6666ffff",
+]
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ bench/removal-authority.test.ts:151:30
+    149|     expect(sorted(targets.containers)).toEqual([DB, KONG].sort());
+    150|     expect(sorted(targets.volumes)).toEqual(["supabase_db_DxB_Foundati…
+    151|     expect(targets.networks).toEqual(["ffff6666ffff"]);
+       |                              ^
+    152|   });
+    153| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > a volume a container of the make mounts that carries no label is no target — the volume stood before, and the make only mounted it
+AssertionError: expected { Object (containers, volumes) } to deeply equal { Object (containers, volumes, ...) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "containers": [[22m
+[2m      "aaaa1111aaaa",[22m
+[2m    ],[22m
+[32m-   "networks": [],[39m
+[32m-   "volumes": [],[39m
+[31m+   "volumes": [[39m
+[31m+     "supabase_db_DxB_Foundation",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ bench/removal-authority.test.ts:157:58
+    155|     // Sol's probe (piece 14's SPEC §6.2 item 2): today it came back a…
+    156|     const found = [benchContainer(DB, { createdAt: "2026-11-23T00:10:0…
+    157|     expect(selectRemovalTargets(found, pending, [], [])).toEqual({ con…
+       |                                                          ^
+    158|   });
+    159| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > refuses the bench's network created before the make started, as a moment — 01:10:00.1+01:00 is before 00:10:00.123Z — and names it
+AssertionError: expected undefined to be an instance of RemovalRefused
+ ❯ whyRefused bench/removal-authority.test.ts:64:19
+     62|     refusal = error;
+     63|   }
+     64|   expect(refusal).toBeInstanceOf(RemovalRefused);
+       |                   ^
+     65|   return (refusal as RemovalRefused).message;
+     66| }
+ ❯ bench/removal-authority.test.ts:192:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > a network of the bench's name that carries no label is no target, and refuses nothing
+AssertionError: expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "containers": [],[22m
+[32m-   "networks": [],[39m
+[2m    "volumes": [],[22m
+[2m  }[22m
+
+ ❯ bench/removal-authority.test.ts:198:63
+    196| 
+    197|   it("a network of the bench's name that carries no label is no target…
+    198|     expect(selectRemovalTargets([], pending, [], [OLD_FORM])).toEqual(…
+       |                                                               ^
+    199|   });
+    200| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > refuses a network that carries the label and is not the bench's network, and names it
+AssertionError: expected undefined to be an instance of RemovalRefused
+ ❯ whyRefused bench/removal-authority.test.ts:64:19
+     62|     refusal = error;
+     63|   }
+     64|   expect(refusal).toBeInstanceOf(RemovalRefused);
+       |                   ^
+     65|   return (refusal as RemovalRefused).message;
+     66| }
+ ❯ bench/removal-authority.test.ts:202:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > with nothing found, no labelled volume and no network, answers nothing to remove
+AssertionError: expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "containers": [],[22m
+[32m-   "networks": [],[39m
+[2m    "volumes": [],[22m
+[2m  }[22m
+
+ ❯ bench/removal-authority.test.ts:208:55
+    206| 
+    207|   it("with nothing found, no labelled volume and no network, answers n…
+    208|     expect(selectRemovalTargets([], pending, [], [])).toEqual({ contai…
+       |                                                       ^
+    209|   });
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with no record > refuses the bench's network though it carries the label — with no record, no network is removed — and names it
+AssertionError: expected undefined to be an instance of RemovalRefused
+ ❯ whyRefused bench/removal-authority.test.ts:64:19
+     62|     refusal = error;
+     63|   }
+     64|   expect(refusal).toBeInstanceOf(RemovalRefused);
+       |                   ^
+     65|   return (refusal as RemovalRefused).message;
+     66| }
+ ❯ bench/removal-authority.test.ts:222:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with no record > refuses a network of the bench's name that carries no label, and names it: a name never authorises a removal
+AssertionError: expected undefined to be an instance of RemovalRefused
+ ❯ whyRefused bench/removal-authority.test.ts:64:19
+     62|     refusal = error;
+     63|   }
+     64|   expect(refusal).toBeInstanceOf(RemovalRefused);
+       |                   ^
+     65|   return (refusal as RemovalRefused).message;
+     66| }
+ ❯ bench/removal-authority.test.ts:228:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/37]⎯
+
+ FAIL  bench/removal-authority.test.ts > removal authority — with no record > answers nothing to remove when no container was found and no volume or network carries the label or the bench's name
+AssertionError: expected { containers: [], volumes: [] } to deeply equal { containers: [], volumes: [], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "containers": [],[22m
+[32m-   "networks": [],[39m
+[2m    "volumes": [],[22m
+[2m  }[22m
+
+ ❯ bench/removal-authority.test.ts:234:57
+    232| 
+    233|   it("answers nothing to remove when no container was found and no vol…
+    234|     expect(selectRemovalTargets([], undefined, [], [])).toEqual({ cont…
+       |                                                         ^
+    235|   });
+    236| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/37]⎯
+
+ FAIL  bench/status-of.test.ts > statusOf — absent is nothing at all > says foreign, naming it, for the bench's network that carries the label when the list holds no record — a network stands like a container does
+AssertionError: expected { state: 'absent' } to deeply equal { state: 'foreign', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "detail": Any<String>,[39m
+[32m-   "state": "foreign",[39m
+[31m+   "state": "absent",[39m
+[2m  }[22m
+
+ ❯ whyForeign bench/status-of.test.ts:57:18
+     55| /** The detail of a foreign status; fails the case when the status is …
+     56| function whyForeign(status: Status): string {
+     57|   expect(status).toEqual({ state: "foreign", detail: expect.any(String…
+       |                  ^
+     58|   const detail = (status as { detail: string }).detail;
+     59|   expect(detail.trim()).not.toBe("");
+ ❯ bench/status-of.test.ts:69:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/37]⎯
+
+ FAIL  bench/status-of.test.ts > statusOf — absent is nothing at all > says foreign, naming it, for a network of the bench's name that carries no label: never absent while it stands, and never the bench's
+AssertionError: expected { state: 'absent' } to deeply equal { state: 'foreign', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "detail": Any<String>,[39m
+[32m-   "state": "foreign",[39m
+[31m+   "state": "absent",[39m
+[2m  }[22m
+
+ ❯ whyForeign bench/status-of.test.ts:57:18
+     55| /** The detail of a foreign status; fails the case when the status is …
+     56| function whyForeign(status: Status): string {
+     57|   expect(status).toEqual({ state: "foreign", detail: expect.any(String…
+       |                  ^
+     58|   const detail = (status as { detail: string }).detail;
+     59|   expect(detail.trim()).not.toBe("");
+ ❯ bench/status-of.test.ts:73:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/37]⎯
+
+ FAIL  bench/status-of.test.ts > statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign, naming it, when a network carries the label and is not the bench's network
+AssertionError: expected { state: 'standing', record: { …(8) } } to deeply equal { state: 'foreign', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "detail": Any<String>,[39m
+[32m-   "state": "foreign",[39m
+[31m+   "record": {[39m
+[31m+     "containers": [[39m
+[31m+       "aaaa1111aaaa",[39m
+[31m+       "bbbb2222bbbb",[39m
+[31m+     ],[39m
+[31m+     "dbContainer": "aaaa1111aaaa",[39m
+[31m+     "dbname": "postgres",[39m
+[31m+     "dboid": "5",[39m
+[31m+     "madeAt": "2026-11-23T00:10:30.000Z",[39m
+[31m+     "project": "DxB_Foundation",[39m
+[31m+     "sysid": "7700000000000000001",[39m
+[31m+     "volumes": [[39m
+[31m+       "supabase_db_DxB_Foundation",[39m
+[31m+     ],[39m
+[31m+   },[39m
+[31m+   "state": "standing",[39m
+[2m  }[22m
+
+ ❯ whyForeign bench/status-of.test.ts:57:18
+     55| /** The detail of a foreign status; fails the case when the status is …
+     56| function whyForeign(status: Status): string {
+     57|   expect(status).toEqual({ state: "foreign", detail: expect.any(String…
+       |                  ^
+     58|   const detail = (status as { detail: string }).detail;
+     59|   expect(detail.trim()).not.toBe("");
+ ❯ bench/status-of.test.ts:106:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/37]⎯
+
+ FAIL  bench/status-of.test.ts > statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign, naming it, when the bench's network carries no label — the instance's network is the bench's by its label
+AssertionError: expected { state: 'standing', record: { …(8) } } to deeply equal { state: 'foreign', …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "detail": Any<String>,[39m
+[32m-   "state": "foreign",[39m
+[31m+   "record": {[39m
+[31m+     "containers": [[39m
+[31m+       "aaaa1111aaaa",[39m
+[31m+       "bbbb2222bbbb",[39m
+[31m+     ],[39m
+[31m+     "dbContainer": "aaaa1111aaaa",[39m
+[31m+     "dbname": "postgres",[39m
+[31m+     "dboid": "5",[39m
+[31m+     "madeAt": "2026-11-23T00:10:30.000Z",[39m
+[31m+     "project": "DxB_Foundation",[39m
+[31m+     "sysid": "7700000000000000001",[39m
+[31m+     "volumes": [[39m
+[31m+       "supabase_db_DxB_Foundation",[39m
+[31m+     ],[39m
+[31m+   },[39m
+[31m+   "state": "standing",[39m
+[2m  }[22m
+
+ ❯ whyForeign bench/status-of.test.ts:57:18
+     55| /** The detail of a foreign status; fails the case when the status is …
+     56| function whyForeign(status: Status): string {
+     57|   expect(status).toEqual({ state: "foreign", detail: expect.any(String…
+       |                  ^
+     58|   const detail = (status as { detail: string }).detail;
+     59|   expect(detail.trim()).not.toBe("");
+ ❯ bench/status-of.test.ts:112:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/37]⎯
+
+ FAIL  bench/status-of.test.ts > statusOf — a make that has not finished, and what no record explains, are foreign > says, for a pending record, what carries the label: the containers, the volumes and the networks, each counted
+AssertionError: expected 'a make started at 2026-11-23T00:10:00…' to be 'a make started at 2026-11-23T00:10:00…' // Object.is equality
+
+Expected: [32m"a make started at 2026-11-23T00:10:00.123Z has not finished (containers carrying the label: 2, volumes:[7m 1, networks:[27m 1)"[39m
+Received: [31m"a make started at 2026-11-23T00:10:00.123Z has not finished (containers carrying the label: 2, volumes: 1)"[39m
+
+ ❯ bench/status-of.test.ts:125:103
+    123| 
+    124|   it("says, for a pending record, what carries the label: the containe…
+    125|     expect(whyForeign(statusOf(bothRunning, [DB_VOLUME], { instances: …
+       |                                                                                                       ^
+    126|       "a make started at 2026-11-23T00:10:00.123Z has not finished (co…
+    127|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/37]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  37 failed | 49 passed (86)
+   Start at  10:06:28
+   Duration  987ms (transform 87ms, setup 0ms, collect 485ms, tests 62ms, environment 0ms, prepare 126ms)
+
+
+### 2. item 6 — the tree is whole today, so the case is green on it (above: 7 passed). Its red, on a scratch copy of the tree's shape whose include lacks clock/src/**/*.ts (foundation/tsconfig.json untouched), read by the case's own reader:
+the copy's include: ["additions/src/**/*.ts","bench/src/**/*.ts","bench-command/src/**/*.ts","chain/src/**/*.ts","lock/src/**/*.ts","seat/src/**/*.ts","tests/**/*.ts"]
+sourcesNotTypechecked(the copy): ["clock/src: 1 of 1 .ts files not included — clock/src/index.ts"]
+sourcesNotTypechecked(the tree): []
+
+### 3. item 4 — the stand-in, the parent killed outright (the machine's host lock) — 2026-12-08T10:12:45+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/a-change-keeps-the-host-lock.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/a-change-keeps-the-host-lock.test.ts (6 tests | 6 failed) 60088ms
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench` 10065ms
+     → expected function to throw an error, but it didn't
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container` 10005ms
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume` 10004ms
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network` 10004ms
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well 10004ms
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so 10005ms
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+     → the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`
+AssertionError: expected function to throw an error, but it didn't
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:98:39
+     96|       await parent.ended;
+     97|       expect(theStandInEnded(), "the stand-in had ended before the sec…
+     98|       expect(() => acquireHostLock()).toThrow(LockRefused);
+       |                                       ^
+     99|       const lock = acquireHostLock({ waitSeconds: SLEEP_SECONDS + 6 });
+    100|       try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so
+LockRefused: the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+ ❯ acquireHostLock ../bench/src/lock.ts:74:23
+     72|     if (!granted) closeSync(descriptor);
+     73|   }
+     74|   if (!granted) throw new LockRefused(`the host lock ${path} is held b…
+       |                       ^
+     75| 
+     76|   const lock: HostLock = Object.freeze({
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:55:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so
+LockRefused: the host lock /home/dxb/.local/state/dxb/foundation-bench/host.lock is held by another
+ ❯ acquireHostLock ../bench/src/lock.ts:74:23
+     72|     if (!granted) closeSync(descriptor);
+     73|   }
+     74|   if (!granted) throw new LockRefused(`the host lock ${path} is held b…
+       |                       ^
+     75| 
+     76|   const lock: HostLock = Object.freeze({
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:49:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  10:12:45
+   Duration  60.28s (transform 62ms, setup 0ms, collect 82ms, tests 60.09s, environment 0ms, prepare 29ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+### (the run above: its first case red for the right reason; the other five red by a fault of the case itself — its probe kept the host lock it was wrongly given, so every later beforeEach was refused. The probe now lets a lock it is given go at once; run again:)
+
+### 3b. item 4 — the stand-in, again — 2026-12-08T10:14:53+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/a-change-keeps-the-host-lock.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/a-change-keeps-the-host-lock.test.ts (6 tests | 5 failed) 8365ms
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench` 64ms
+     → a second taker was given the host lock while the stand-in ran: expected false to be true // Object.is equality
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container` 59ms
+     → a second taker was given the host lock while the stand-in ran: expected false to be true // Object.is equality
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume` 60ms
+     → a second taker was given the host lock while the stand-in ran: expected false to be true // Object.is equality
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network` 60ms
+     → a second taker was given the host lock while the stand-in ran: expected false to be true // Object.is equality
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well  4059ms
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so 4062ms
+     → expected 'CALL_ENDED' to be 'CALL_FAILED Error: docker network cre…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`
+AssertionError: a second taker was given the host lock while the stand-in ran: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:109:104
+    107|       await parent.ended;
+    108|       expect(theStandInEnded(), "the stand-in had ended before the sec…
+    109|       expect(aSecondTakerIsRefused(), "a second taker was given the ho…
+       |                                                                                                        ^
+    110|       const lock = acquireHostLock({ waitSeconds: SLEEP_SECONDS + 6 });
+    111|       try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so
+AssertionError: expected 'CALL_ENDED' to be 'CALL_FAILED Error: docker network cre…' // Object.is equality
+
+Expected: "CALL_FAILED Error: docker network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench was stopped: the command was told to stop by SIGTERM:"
+Received: "CALL_ENDED"
+
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:134:39
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  10:14:53
+   Duration  8.56s (transform 63ms, setup 0ms, collect 86ms, tests 8.37s, environment 0ms, prepare 31ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+
+### 4. item 7 — the clock's T1.7 looks, by name (the file's afterAll removes and proves gone) — 2026-12-08T10:16:12+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts clock/on-a-fresh-instance.test.ts -t T1.7
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ clock/on-a-fresh-instance.test.ts (23 tests | 3 failed | 17 skipped) 193ms
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > fresh makes an instance: INSTANCE_UP, listed
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.1 the file is the library's: the bytes of db/schema/0006-clock.sql between the two marked lines equal the installed library's getConstructionPlans('os_clock') less exactly three things — the opening BEGIN;, the closing COMMIT;, the one CREATE SCHEMA IF NOT EXISTS os_clock statement — each found exactly once
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.1 the version is the library's: the installed library's schema version is 36, CLOCK_SCHEMA_VERSION is 36, and os_clock.version holds one row, 36
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.2 whose it is: the schema os_clock is os_owner's, and no relation, function or type of it has another owner
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.2 what stands in it: 8 tables, 2 partitioned tables, 19 indexes, 3 partitioned indexes and no relation of another kind; 5 functions, none SECURITY DEFINER; the enum job_state with its six labels in order, and no other type of its own; job has the one partition job_common, queue_stats has none; no relation's name carries a date
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.2 ours on the library's table: os_clock.queue carries exactly two CHECK constraints beside the library's own queue_check — queue_in_job_common, CHECK (((NOT partition) AND (table_name = 'job_common'::text))), and queue_name_plain, CHECK ((name ~ '^[A-Za-z0-9_./-]+$'::text)) — each validated, asked of the catalogue (pg_get_constraintdef)
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.3 the login's rights are the list — exactly: by the ACLs themselves (aclexplode over the schema, every relation, column, function and type of os_clock) the only grantee beside the owner is os_engine, and its entries are the eighteen of §2.4 and §9.3 — on version SELECT of the table and UPDATE of the columns cron_on and flow_on alone — none grantable
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.3 nobody else holds anything: by has_*_privilege os_executor, os_intake, os_reader, PUBLIC, anon, authenticated and service_role hold nothing on the schema, a table, a column, a function or the type — and the same questions answer the eighteen, each column named, and no more, for os_engine
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.3 and nothing is handed out later by a default: no default ACL of any role names os_clock (pg_default_acl) — the question seen to say yes inside a transaction rolled back, where os_owner sets one for os_engine
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs and is seen by what it writes — the queue's monitor_on and maintain_on, null before the clock started, set after it (asked as the owner); every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.5 what the login is refused, as os_engine on a plain connection, each 42501: create a table, a function, a partition of job in os_clock; alter, drop, index, comment a table of it; TRUNCATE job_common; DELETE on queue, version, schedule; UPDATE of version's version and of its bam_on; INSERT and UPDATE on schedule; SELECT on warning, bam, subscription, queue_stats; EXECUTE delete_queue, job_table_run; SET ROLE os_owner; CREATE SCHEMA
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.5 a queue's row cannot carry a value into the library's SQL, each 23514 by the CHECK it breaks: with a standard queue's row standing, as os_engine — a direct INSERT with partition true and another table_name, create_queue('p10.y', policy standard, partition "yes"), UPDATE … SET table_name = 'x', UPDATE … SET partition = true — queue_in_job_common; an otherwise valid INSERT of a queue named p10.q'marker — queue_name_plain; the standing row is taken out after
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.5 it gives nothing away: os_engine's own `grant select on os_clock.queue to anon` returns with the server's warning 01007 "no privileges were granted" — and has_table_privilege('anon', 'os_clock.queue', 'select') is false after it
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.5 and through the library: os_engine's started clock is refused createQueue with partition: true — 23514 by the CHECK queue_in_job_common — and nothing is made in os_clock
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 how it is opened: clockOptions(x) is exactly the five keys of §4.3 with their values — connectionString x, schema os_clock, migrate false, createSchema false, application_name os_clock — also when a second argument asks for more; clockOptions and openClock take one parameter; CLOCK_SCHEMA is os_clock; openClock(x) is the library's clock 2ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 an address that carries application_name is refused — by clockOptions and by openClock, with the parameter alone, after another parameter, and in capitals — the message exactly `the clock's connection names itself os_clock: the address must not carry application_name` 0ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) the driver reads the address's query words decoded: the clock's library and this case run the same pg, and on each address below the name it gives the clock's session is the one written out — another name, or PGAPPNAME's when the word is given empty 2ms
+   × piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address whose query word decodes to application_name — percent-encoded, given empty, without `=`, in any letter case, relative, of a socket, given twice — is refused by clockOptions and by openClock, the message exactly the one above 5ms
+     → expected { …(3) } to deeply equal { …(3) }
+   × piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address no parser can read is refused by clockOptions and by openClock — the driver cannot read it either — the message exactly `the clock's connection names itself os_clock: the address must be one the driver can read` 1ms
+     → expected { …(4) } to deeply equal { …(4) }
+   × piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address that holds the word where the driver reads none — in the password, the path, a value, a longer word, after `#` — is not refused: clockOptions is the five keys with that address, and the driver names the clock's session os_clock 1ms
+     → the clock's connection names itself os_clock: the address must not carry application_name
+   ↓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > down → INSTANCE_DOWN
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  clock/on-a-fresh-instance.test.ts > piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address whose query word decodes to application_name — percent-encoded, given empty, without `=`, in any letter case, relative, of a socket, given twice — is refused by clockOptions and by openClock, the message exactly the one above
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+    "address": "postgres://u@h/d?%61pplication_name=other",
+-   "clockOptions": "the clock's connection names itself os_clock: the address must not carry application_name",
+-   "openClock": "the clock's connection names itself os_clock: the address must not carry application_name",
++   "clockOptions": "did not throw",
++   "openClock": "did not throw",
+  }
+
+ ❯ clock/cases/how-it-is-opened.ts:136:127
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  clock/on-a-fresh-instance.test.ts > piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address no parser can read is refused by clockOptions and by openClock — the driver cannot read it either — the message exactly `the clock's connection names itself os_clock: the address must be one the driver can read`
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "address": "postgres://u@h:99999/d",
+-   "clockOptions": "the clock's connection names itself os_clock: the address must be one the driver can read",
++   "clockOptions": "did not throw",
+    "driver": "Invalid URL",
+-   "openClock": "the clock's connection names itself os_clock: the address must be one the driver can read",
++   "openClock": "did not throw",
+  }
+
+ ❯ clock/cases/how-it-is-opened.ts:146:180
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  clock/on-a-fresh-instance.test.ts > piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address that holds the word where the driver reads none — in the password, the path, a value, a longer word, after `#` — is not refused: clockOptions is the five keys with that address, and the driver names the clock's session os_clock
+Error: the clock's connection names itself os_clock: the address must not carry application_name
+ ❯ clockOptions ../clock/src/index.ts:20:11
+     18|   // from every other session by this name, so an address that brings …
+     19|   if (/[?&]application_name=/i.test(connectionString)) {
+     20|     throw new Error("the clock's connection names itself os_clock: the…
+       |           ^
+     21|   }
+     22|   return {
+ ❯ clock/cases/how-it-is-opened.ts:157:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed | 17 skipped (23)
+   Start at  10:16:12
+   Duration  468ms (transform 107ms, setup 0ms, collect 165ms, tests 193ms, environment 0ms, prepare 31ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+
+### 5. items 1 and 3 on the real bench — what-a-make-meets.test.ts whole — 2026-12-08T10:17:19+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/what-a-make-meets.test.ts
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/what-a-make-meets.test.ts (5 tests | 3 failed) 24956ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > it begins with nothing standing 260ms
+   × what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood 23122ms
+     → INSTANCE_UP sysid=7716859831501615143 db=127.0.0.1:54522 seconds=23.0
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 22.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+: expected 'INSTANCE_UP sysid=7716859831501615143…' to be 'AdoptionRefused: a make adopts no vol…' // Object.is equality
+   × what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was 0ms
+     → not run: the step "item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood" failed before it
+   × what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name 0ms
+     → not run: the step "item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood" failed before it
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > every container and volume that is not the bench's stands as it stood before the first step 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood
+AssertionError: INSTANCE_UP sysid=7716859831501615143 db=127.0.0.1:54522 seconds=23.0
+
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 22.7 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+: expected 'INSTANCE_UP sysid=7716859831501615143…' to be 'AdoptionRefused: a make adopts no vol…' // Object.is equality
+
+Expected: "AdoptionRefused: a make adopts no volume: volume supabase_db_DxB_Foundation, mounted by supabase_db_DxB_Foundation, carries no label com.supabase.cli.project=DxB_Foundation"
+Received: "INSTANCE_UP sysid=7716859831501615143 db=127.0.0.1:54522 seconds=23.0"
+
+ ❯ bench/what-a-make-meets.test.ts:61:42
+     59|     await plantTheDatabaseVolumeWithoutALabel();
+     60|     const up = await command("up", MAKE_MS);
+     61|     expect(up.lastLine, tail(up.output)).toBe(
+       |                                          ^
+     62|       "AdoptionRefused: a make adopts no volume: volume supabase_db_Dx…
+     63|     );
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was
+ FAIL  bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name
+Error: not run: the step "item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  10:17:20
+   Duration  25.16s (transform 72ms, setup 0ms, collect 98ms, tests 24.96s, environment 0ms, prepare 30ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+
+### 5b. item 3 — the labelled network, alone by name — 2026-12-08T10:18:27+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/what-a-make-meets.test.ts -t carrying the label, and no record
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/what-a-make-meets.test.ts (5 tests | 1 failed | 4 skipped) 480ms
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > it begins with nothing standing
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood
+   × what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was 133ms
+     → INSTANCE_ABSENT
+
+: expected 'INSTANCE_ABSENT' to be 'INSTANCE_FOREIGN the list holds no re…' // Object.is equality
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > every container and volume that is not the bench's stands as it stood before the first step
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was
+AssertionError: INSTANCE_ABSENT
+
+: expected 'INSTANCE_ABSENT' to be 'INSTANCE_FOREIGN the list holds no re…' // Object.is equality
+
+Expected: "INSTANCE_FOREIGN the list holds no record of network dxb_foundation_bench"
+Received: "INSTANCE_ABSENT"
+
+ ❯ bench/what-a-make-meets.test.ts:80:50
+     78|     planted = await plantTheBenchsNetwork(true);
+     79|     const status = await command("status", LOOK_MS);
+     80|     expect(status.lastLine, tail(status.output)).toBe("INSTANCE_FOREIG…
+       |                                                  ^
+     81|     expect(status.code).toBe(5);
+     82|     const up = await command("up", LOOK_MS);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  10:18:27
+   Duration  685ms (transform 71ms, setup 0ms, collect 96ms, tests 480ms, environment 0ms, prepare 30ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+
+### 5c. item 3 — the network of the old form, alone by name — 2026-12-08T10:18:28+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/what-a-make-meets.test.ts -t the form the make gave its network before
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/what-a-make-meets.test.ts (5 tests | 1 failed | 4 skipped) 519ms
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > it begins with nothing standing
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was
+   × what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name 133ms
+     → INSTANCE_ABSENT
+
+: expected 'INSTANCE_ABSENT' to be 'INSTANCE_FOREIGN the list holds no re…' // Object.is equality
+   ↓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > every container and volume that is not the bench's stands as it stood before the first step
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name
+AssertionError: INSTANCE_ABSENT
+
+: expected 'INSTANCE_ABSENT' to be 'INSTANCE_FOREIGN the list holds no re…' // Object.is equality
+
+Expected: "INSTANCE_FOREIGN the list holds no record of network dxb_foundation_bench, which carries no label"
+Received: "INSTANCE_ABSENT"
+
+ ❯ bench/what-a-make-meets.test.ts:98:50
+     96|     planted = await plantTheBenchsNetwork(false);
+     97|     const status = await command("status", LOOK_MS);
+     98|     expect(status.lastLine, tail(status.output)).toBe("INSTANCE_FOREIG…
+       |                                                  ^
+     99|     expect(status.code).toBe(5);
+    100|     const up = await command("up", LOOK_MS);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  10:18:28
+   Duration  721ms (transform 69ms, setup 0ms, collect 92ms, tests 519ms, environment 0ms, prepare 31ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+
+### 6. item 3 — instance.test.ts by name: the make labels its network — 2026-12-08T10:19:27+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/instance.test.ts -t fresh makes an instance|every published port
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/instance.test.ts (18 tests | 1 failed | 16 skipped) 33418ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  31563ms
+   ↓ the instance — made, looked at and destroyed, in order > the list holds one record of it, and status says INSTANCE_STANDING with the same identifier
+   ↓ the instance — made, looked at and destroyed, in order > status answers the same with a hostile DOCKER_HOST in the caller's environment — the command hands it to no child
+   × the instance — made, looked at and destroyed, in order > every published port is bound to 127.0.0.1 and nowhere else; the network the make made carries the project's label 100ms
+     → expected [ 'dxb_foundation_bench 127.0.0.1' ] to deeply equal [ Array(1) ]
+   ↓ the instance — made, looked at and destroyed, in order > the recorded identity is what the server answers on TCP and inside the database container
+   ↓ the instance — made, looked at and destroyed, in order > it holds the platform alone: public holds no relation and no routine, and auth.users and realtime.messages stand
+   ↓ the instance — made, looked at and destroyed, in order > it holds no foundation object: no schema os, os_chain or os_clock, no role named os_…
+   ↓ the instance — made, looked at and destroyed, in order > guarded refuses the real connection against an empty list — no work, no row — and runs the work against the real list
+   ↓ the instance — made, looked at and destroyed, in order > guarded refuses a throwaway database made in the same cluster
+   ↓ the instance — made, looked at and destroyed, in order > up while it stands says INSTANCE_STANDS and exits 3; makeInstance throws InstanceStands; the same instance still answers
+   ↓ the instance — made, looked at and destroyed, in order > makeInstance and destroyInstance refuse a held lock that is not the host lock, and the same instance still stands
+   ↓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long
+   ↓ the instance — made, looked at and destroyed, in order > with the list emptied, status says INSTANCE_FOREIGN and exits 5, down is refused and exits 4, and the instance still stands
+   ↓ the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN
+   ↓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record
+   ↓ the instance — made, looked at and destroyed, in order > down again says INSTANCE_ABSENT and exits 0; destroyInstance answers absent
+   ↓ the instance — made, looked at and destroyed, in order > makeInstance and destroyInstance refuse a lock that has been released, and one held elsewhere — nothing is made
+   ↓ the instance — made, looked at and destroyed, in order > every container and volume that is not the bench's stands as it stood before the first step
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/instance.test.ts > the instance — made, looked at and destroyed, in order > every published port is bound to 127.0.0.1 and nowhere else; the network the make made carries the project's label
+AssertionError: expected [ 'dxb_foundation_bench 127.0.0.1' ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "dxb_foundation_bench 127.0.0.1 DxB_Foundation",
++   "dxb_foundation_bench 127.0.0.1",
+  ]
+
+ ❯ bench/instance.test.ts:134:34
+    132|     expect(await listenersOnTheBenchPorts()).toEqual(["127.0.0.1:54521…
+    133|     // Piece 14's SPEC §6.2 item 3: the network is the bench's by its …
+    134|     expect(await benchNetwork()).toEqual(["dxb_foundation_bench 127.0.…
+       |                                  ^
+    135|     expect(await networksCarryingTheLabel()).toEqual(["dxb_foundation_…
+    136|   });
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 16 skipped (18)
+   Start at  10:19:27
+   Duration  33.63s (transform 76ms, setup 0ms, collect 103ms, tests 33.42s, environment 0ms, prepare 30ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+
+### 6b. item 3 — instance.test.ts by name: a down that leaves the labelled network — 2026-12-08T10:20:01+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/instance.test.ts -t fresh makes an instance|the list holds one record|a container that is not the bench
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/instance.test.ts (18 tests | 1 failed | 15 skipped) 34183ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  31948ms
+   ✓ the instance — made, looked at and destroyed, in order > the list holds one record of it, and status says INSTANCE_STANDING with the same identifier 190ms
+   ↓ the instance — made, looked at and destroyed, in order > status answers the same with a hostile DOCKER_HOST in the caller's environment — the command hands it to no child
+   ↓ the instance — made, looked at and destroyed, in order > every published port is bound to 127.0.0.1 and nowhere else; the network the make made carries the project's label
+   ↓ the instance — made, looked at and destroyed, in order > the recorded identity is what the server answers on TCP and inside the database container
+   ↓ the instance — made, looked at and destroyed, in order > it holds the platform alone: public holds no relation and no routine, and auth.users and realtime.messages stand
+   ↓ the instance — made, looked at and destroyed, in order > it holds no foundation object: no schema os, os_chain or os_clock, no role named os_…
+   ↓ the instance — made, looked at and destroyed, in order > guarded refuses the real connection against an empty list — no work, no row — and runs the work against the real list
+   ↓ the instance — made, looked at and destroyed, in order > guarded refuses a throwaway database made in the same cluster
+   ↓ the instance — made, looked at and destroyed, in order > up while it stands says INSTANCE_STANDS and exits 3; makeInstance throws InstanceStands; the same instance still answers
+   ↓ the instance — made, looked at and destroyed, in order > makeInstance and destroyInstance refuse a held lock that is not the host lock, and the same instance still stands
+   ↓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long
+   ↓ the instance — made, looked at and destroyed, in order > with the list emptied, status says INSTANCE_FOREIGN and exits 5, down is refused and exits 4, and the instance still stands
+   × the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN 402ms
+     → expected [ …(3) ] to have a length of 1 but got 3
+   ↓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record
+   ↓ the instance — made, looked at and destroyed, in order > down again says INSTANCE_ABSENT and exits 0; destroyInstance answers absent
+   ↓ the instance — made, looked at and destroyed, in order > makeInstance and destroyInstance refuse a lock that has been released, and one held elsewhere — nothing is made
+   ↓ the instance — made, looked at and destroyed, in order > every container and volume that is not the bench's stands as it stood before the first step
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/instance.test.ts > the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN
+AssertionError: expected [ …(3) ] to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ bench/instance.test.ts:266:35
+    264|     try {
+    265|       // It carries no project label: the answer is its id alone.
+    266|       expect(stranger.split(" ")).toHaveLength(1);
+       |                                   ^
+    267|       const down = await command("down", DESTROY_MS);
+    268|       expect(down.lastLine, tail(down.output)).toBe("Error: the remova…
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 15 skipped (18)
+   Start at  10:20:01
+   Duration  34.39s (transform 76ms, setup 0ms, collect 102ms, tests 34.18s, environment 0ms, prepare 29ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
+### (6b above: red by a fault of the case's fixture — a container's inspect template prints <no value> for a label it lacks; the fixture now reads the labels as JSON. Run again:)
+
+### 6c. item 3 — instance.test.ts by name: a down that leaves the labelled network, again — 2026-12-08T10:21:11+01:00
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/instance.test.ts -t fresh makes an instance|the list holds one record|a container that is not the bench
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/instance.test.ts (18 tests | 1 failed | 15 skipped) 34058ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  31783ms
+   ✓ the instance — made, looked at and destroyed, in order > the list holds one record of it, and status says INSTANCE_STANDING with the same identifier 187ms
+   ↓ the instance — made, looked at and destroyed, in order > status answers the same with a hostile DOCKER_HOST in the caller's environment — the command hands it to no child
+   ↓ the instance — made, looked at and destroyed, in order > every published port is bound to 127.0.0.1 and nowhere else; the network the make made carries the project's label
+   ↓ the instance — made, looked at and destroyed, in order > the recorded identity is what the server answers on TCP and inside the database container
+   ↓ the instance — made, looked at and destroyed, in order > it holds the platform alone: public holds no relation and no routine, and auth.users and realtime.messages stand
+   ↓ the instance — made, looked at and destroyed, in order > it holds no foundation object: no schema os, os_chain or os_clock, no role named os_…
+   ↓ the instance — made, looked at and destroyed, in order > guarded refuses the real connection against an empty list — no work, no row — and runs the work against the real list
+   ↓ the instance — made, looked at and destroyed, in order > guarded refuses a throwaway database made in the same cluster
+   ↓ the instance — made, looked at and destroyed, in order > up while it stands says INSTANCE_STANDS and exits 3; makeInstance throws InstanceStands; the same instance still answers
+   ↓ the instance — made, looked at and destroyed, in order > makeInstance and destroyInstance refuse a held lock that is not the host lock, and the same instance still stands
+   ↓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long
+   ↓ the instance — made, looked at and destroyed, in order > with the list emptied, status says INSTANCE_FOREIGN and exits 5, down is refused and exits 4, and the instance still stands
+   × the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN 1734ms
+     → INSTANCE_DOWN
+
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+: expected 'INSTANCE_DOWN' to be 'Error: the removal left network dxb_f…' // Object.is equality
+   ↓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record
+   ↓ the instance — made, looked at and destroyed, in order > down again says INSTANCE_ABSENT and exits 0; destroyInstance answers absent
+   ↓ the instance — made, looked at and destroyed, in order > makeInstance and destroyInstance refuse a lock that has been released, and one held elsewhere — nothing is made
+   ↓ the instance — made, looked at and destroyed, in order > every container and volume that is not the bench's stands as it stood before the first step
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/instance.test.ts > the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN
+AssertionError: INSTANCE_DOWN
+
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+: expected 'INSTANCE_DOWN' to be 'Error: the removal left network dxb_f…' // Object.is equality
+
+Expected: "Error: the removal left network dxb_foundation_bench carrying the label; the list is kept as it was"
+Received: "INSTANCE_DOWN"
+
+ ❯ bench/instance.test.ts:267:48
+    265|       expect(stranger.project, "the stranger carries no project label"…
+    266|       const down = await command("down", DESTROY_MS);
+    267|       expect(down.lastLine, tail(down.output)).toBe("Error: the remova…
+       |                                                ^
+    268|       expect(down.code).toBe(1);
+    269|       expect(await benchContainers()).toEqual([]);
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 15 skipped (18)
+   Start at  10:21:11
+   Duration  34.27s (transform 76ms, setup 0ms, collect 105ms, tests 34.06s, environment 0ms, prepare 31ms)
+
+vitest exit=1
+$ env -i PATH=… HOME=… node foundation/bench/src/cli.ts status
+INSTANCE_ABSENT
