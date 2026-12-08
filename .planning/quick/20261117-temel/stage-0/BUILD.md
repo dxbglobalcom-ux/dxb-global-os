@@ -826,9 +826,10 @@ witness stood beside it:** lock 7, `separation/the-text-on-a-fresh-instance`, on
 driver's 10 s bound (the module that struck on 2026-11-30); in the same minutes the witness's every try, 500 ms
 apart, was answered or cleanly refused — 4,284 answers in the run, the slowest 23 ms, no timeout, no gap over
 0.53 s — and the machine's load was 1.5–2.6 (it had been 29 a quarter of an hour earlier, in lock 1's minutes,
-with no strike). So: **not the port, not the server's first byte, not the machine's load** — the stall is in that
-one connection after the first byte (the login's authentication or its backend's start) or in the test's own
-process; "it needs another session's load" (the hand-over's unmeasured reading) is refuted. Lock 7 judged again alone at the same revision: green, 175 cases
+with no strike). So, for a stranger's connection: **the port answered, the server gave its first byte, and the
+machine's load was low** through the strike's seconds — and no more than that (narrowed after the piece's audit,
+SPEC §9.5: whether the struck connection itself finished its handshake or read a byte was not measured; "after the
+first byte" is withdrawn); "it needs another session's load" (the hand-over's unmeasured reading) is refuted. Lock 7 judged again alone at the same revision: green, 175 cases
 (`piece-13/evidence/13d-verify-7-again.log`; the whole's lock output and witness log: `13d-whole-locks.stderr`, `13d-whole-witness.log`).
 Nothing was changed for it; PLAN §12's row carries the measurement, and the next instrument — what the server's
 own sessions and locks say at the second a test's connect is refused its bound — is the audit's to weigh.
