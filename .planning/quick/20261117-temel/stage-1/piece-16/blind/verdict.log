@@ -1,0 +1,8 @@
+23:17:07 tests' commit 00b19f74
+23:19:21 red check piece-16 exit=1 LOCK_RED piece=piece-16 lock=00b19f7402f0832464b82873630d92bdca57db24 candidate=d38589d5d916a601853a6da68472fb028cc8660f offences=45
+23:20:37 red check piece-15 exit=1 LOCK_RED piece=piece-15 lock=00b19f7402f0832464b82873630d92bdca57db24 candidate=d38589d5d916a601853a6da68472fb028cc8660f offences=14
+23:21:55 proof exit=0 BENCH_PROOF_GREEN rev=00b19f7402f0832464b82873630d92bdca57db24 tree=differs steps=24 seconds=78
+23:21:56 commit exit=0 3bf24ac6 feat(temel stage 1, piece 16): his sign-in and the 
+00:32:45 bench exit=0 BENCH_GREEN rev=3bf24ac67272e194c57089c279ccc4f020729417 steps=27 seconds=4248
+00:40:40 tools:test exit=0       Tests  967 passed (967)
+00:40:40 END

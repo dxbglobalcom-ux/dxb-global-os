@@ -1,0 +1,23 @@
+23:15:49 staged exit=0
+23:15:54 piece-1 exit=0 LOCK_WRITTEN piece=piece-1 cases=300 protected=85
+23:15:57 piece-5 exit=0 LOCK_WRITTEN piece=piece-5 cases=55 protected=73
+23:16:01 piece-6 exit=0 LOCK_WRITTEN piece=piece-6 cases=463 protected=130
+23:16:04 piece-7 exit=0 LOCK_WRITTEN piece=piece-7 cases=176 protected=116
+23:16:06 piece-8 exit=0 LOCK_WRITTEN piece=piece-8 cases=32 protected=91
+23:16:09 piece-9 exit=0 LOCK_WRITTEN piece=piece-9 cases=78 protected=104
+23:16:11 piece-10 exit=0 LOCK_WRITTEN piece=piece-10 cases=32 protected=81
+23:16:18 piece-13 exit=0 LOCK_WRITTEN piece=piece-13 cases=940 protected=155
+23:16:20 piece-15 exit=0 LOCK_WRITTEN piece=piece-15 cases=25 protected=100
+23:16:22 piece-16 exit=0 LOCK_WRITTEN piece=piece-16 cases=50 protected=93
+M  foundation/locks/inventory.json
+ M foundation/locks/piece-1.json
+ M foundation/locks/piece-10.json
+ M foundation/locks/piece-13.json
+ M foundation/locks/piece-15.json
+ M foundation/locks/piece-5.json
+ M foundation/locks/piece-6.json
+ M foundation/locks/piece-7.json
+ M foundation/locks/piece-8.json
+ M foundation/locks/piece-9.json
+?? foundation/locks/piece-16.json
+23:16:22 END

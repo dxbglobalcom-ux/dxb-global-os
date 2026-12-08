@@ -1,0 +1,8 @@
+CASE added foundation/tests/clock/on-a-platform-closed-to-public.test.ts > piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=4 standing=9 functions=4 reference=0 (count 1)
+CASE removed foundation/tests/clock/on-a-platform-closed-to-public.test.ts > piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=3 standing=8 functions=3 reference=0 (count 1)
+PROTECTED added foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts
+PROTECTED added foundation/tests/bench/fixtures/the-ceo-step.ts
+PROTECTED changed foundation/tests/clock/on-a-platform-closed-to-public.test.ts
+PROTECTED changed foundation/tests/snapshot/fixtures/changes.ts
+PROTECTED changed foundation/tests/snapshot/fixtures/the-chains.ts
+LOCK_WRITTEN piece=piece-10 cases=32 protected=81

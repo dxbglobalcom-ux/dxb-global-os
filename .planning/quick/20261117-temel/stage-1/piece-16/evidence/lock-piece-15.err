@@ -1,0 +1,25 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 544ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Lou3ru/candidate/foundation/tests
+
+ ↓ principals/upgraded.test.ts (5 tests | 5 skipped)
+ ↓ principals/on-a-fresh-instance.test.ts (20 tests | 20 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  25 skipped (25)
+   Start at  23:16:19
+   Duration  420ms (transform 138ms, setup 0ms, collect 215ms, tests 0ms, environment 0ms, prepare 60ms)
+

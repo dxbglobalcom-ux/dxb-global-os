@@ -220,3 +220,29 @@ chain's doors, the auditor's lists, the separation and outside texts, `foundatio
 The tests' commit and the code's commit stand; `BENCH_GREEN`; `tools:test` green; the audit's A and B findings fixed
 and each verified on its own case; `the-chain.md` brought up to the ninth file; PLAN.md §12's new rows; the Done
 note in BUILD.md with what the piece cost.
+
+## 9. Corrected during the build (2026-12-08, the lead)
+
+- §4, the first form of `os.fn_is_ceo()` in `0009`: closed (`select false`) — the first draft called `fn_actor()`
+  and failed on a clean build, where no function stands while schema files run. The hash in §4 is the corrected file's.
+- §5 T2, "`authenticator` not switched, with the claims — `false`": the catalogue answers **refused at the schema**
+  on both doors — `0009` gives USAGE to `authenticated` alone, and `authenticator` is its member without INHERIT.
+  The case is written to the catalogue (`principals/cases/the-platforms-own-logins.ts`).
+- §5 T2, "the fixture chains' drop list": a door a schema file's policy depends on cannot be dropped (`2BP01`), and
+  left alone it is an orphan of the fixture chain. The fixture chains carry the real `fn_actor.sql` and
+  `fn_is_ceo.sql`, read from `db/functions` as the real schema files are; the drop list holds the broadcast's door
+  and the beat's (T2-report.md §0). `the-chain.md` §8 item 2 is brought up to it with the piece's records.
+- §4, the texts: the separation text also gains a `depends` line — the policy on the function; the outside
+  inventory sees `authenticator`'s setting and the policy's dependency, and not `authenticated`'s timeout, whose
+  value is the platform's own (T2-report.md §3).
+- §5 T1.3: "no output carries a value of the file" means his password and his address; the answer line carries
+  `sign_in` and `sysid` by contract. The step's further refusals, within the contract: `platform-refused` when the
+  account its row is bound to no longer stands and when two accounts stand under his address with his row empty; a
+  file whose mode is not 600 names nothing, so a bound row is then `bound-to-another`; the file's reader refuses
+  `no-secret` when no file names the standing instance.
+- §5, the order of work: the code hand wrote the step before the tests were committed, from this contract; the two
+  test hands did not open its three new files; the tests' commit (`00b19f74`) is before the code's (`3bf24ac6`),
+  and the locks `piece-16` and `piece-15` were red at it (`evidence/verify-red-*.out`: 45 and 14 offences).
+- Found by the installer's membership: it holds EXECUTE on `os.fn_is_ceo()` through `authenticated` (INHERIT) and is
+  answered `false` as itself — nobody.
+- Measured since: the data API served `os` 314 ms after `chain up` (the cases wait up to 30 s).

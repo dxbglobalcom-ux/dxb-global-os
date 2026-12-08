@@ -1,0 +1,6 @@
+CASE added foundation/tests/roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it but authenticated its USAGE — the ninth file's (piece 16), anon and service_role nothing — PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it (count 1)
+CASE removed foundation/tests/roles/on-a-fresh-instance.test.ts > piece 5 — the roles and the schema os on a fresh instance, in order > B.4 the schema: os is os_owner's, no one outside the foundation's five holds a privilege on it, PUBLIC none and no login CREATE; outside os, the only schema os_owner may create in is its own os_clock; the ledger is the installer's and none of the five reaches it (count 1)
+PROTECTED added foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts
+PROTECTED added foundation/tests/bench/fixtures/the-ceo-step.ts
+PROTECTED changed foundation/tests/roles/cases/the-roles.ts
+LOCK_WRITTEN piece=piece-5 cases=55 protected=73
