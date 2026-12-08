@@ -8,8 +8,8 @@
   "config": "foundation/tests/vitest.config.ts",
   "protected": {
     "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
-    "foundation/lock/src/cli.ts": "2ef4730fa838b60e462ddf29b807bc3798d61632",
-    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
     "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
     "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
     "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
@@ -21,7 +21,8 @@
     "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
     "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
-    "foundation/lock/src/verify.ts": "7ec300978c64644ad9b4a849557748ae525c6294",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
     "foundation/tests/auditor/cases/before-the-call.ts": "5a2e1399254ca1679797a6c4f75cd12b4c7ccd87",
     "foundation/tests/auditor/cases/it-reads.ts": "60fb6883e06fc7257fa88c93aee7c1c8bec18c9f",
@@ -48,7 +49,7 @@
     "foundation/tests/auditor/without-the-bench.test.ts": "4834337d2d25751b928888d81fde2017edafa389",
     "foundation/tests/bench-command/a-failed-proof-on-a-real-instance.test.ts": "e2a0807c803a9422d10087166cfe88ec353ab6a2",
     "foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts": "51ace1c609c3d4f3120616476a1adfb92157dd05",
-    "foundation/tests/bench-command/every-step-red.test.ts": "5c3b97f3ba1215f7354bd1311113a9e3e373ad8b",
+    "foundation/tests/bench-command/every-step-red.test.ts": "c5ff397931b7675cc5957a2888f880ead082b5f5",
     "foundation/tests/bench-command/fixtures/a-command-that-throws.ts": "3789278d350fdaee9be834a9812b9e3635bb6241",
     "foundation/tests/bench-command/fixtures/a-program-that-leaves-a-child.ts": "a26450836bfaef7f3adef37f7efa79a37abd0c88",
     "foundation/tests/bench-command/fixtures/a-program-that-runs-on.ts": "be84dc204bfd0b76c86ee16c4b52d9cd588f3ec2",
@@ -63,39 +64,46 @@
     "foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt": "5295e67a78d4be182422ba51a7689faeeb39cf49",
     "foundation/tests/bench-command/fixtures/the-callers-variables.ts": "b13ceb178a91946753e25c0fd13fffe36092d75a",
     "foundation/tests/bench-command/fixtures/the-candidates-repository.ts": "7829be9f9acc0113f40eb485083913a2f65e8033",
-    "foundation/tests/bench-command/fixtures/the-model.ts": "06f26451dd4a22cabd8396c34fd533652a14f236",
+    "foundation/tests/bench-command/fixtures/the-docker.ts": "cdb2e6b71a4031e72f171890a9373518f83d9e40",
+    "foundation/tests/bench-command/fixtures/the-model.ts": "9c95ad963633be71f2989fb7ddc5a5e6e4874faa",
     "foundation/tests/bench-command/fixtures/the-package.ts": "33fe8f1bd11dd6a29e31c4cd53298d569a9002c7",
     "foundation/tests/bench-command/fixtures/the-plants.ts": "44bf0e8e28d05435fcd8729e4ba16bc37736802e",
     "foundation/tests/bench-command/fixtures/the-proof-run-by-itself.ts": "4583292f28223d6c3e656d3949dbd3073b8ca498",
-    "foundation/tests/bench-command/fixtures/the-run.ts": "c97371bfb1495132f61dab0037ac731ec43317b3",
-    "foundation/tests/bench-command/fixtures/the-steps.ts": "a74c2535b0112ed6f068d9ff3a734e17f9cfc775",
-    "foundation/tests/bench-command/fixtures/the-stops.ts": "0ffdf6eb8dfb9bf655d5c09e4552e2d2a637563c",
+    "foundation/tests/bench-command/fixtures/the-run.ts": "78a3ae850d3719b6ca513360b46fdd7fc3769f3a",
+    "foundation/tests/bench-command/fixtures/the-steps.ts": "ed880054604a2e5a7548e6aed2b8d179808aec72",
+    "foundation/tests/bench-command/fixtures/the-stops.ts": "29f6f3b31c6708bf301a25f5b507e4f28c1e81d4",
     "foundation/tests/bench-command/fixtures/the-texts.ts": "ed9c1b743bd2db5b62ca7671006be73835b88ec9",
     "foundation/tests/bench-command/fixtures/the-throwaway.ts": "654dc9d5e90dbe97dcdf13cd197c83043bdfbd3f",
-    "foundation/tests/bench-command/fixtures/the-ways.ts": "2458e268a5f6482a4af566c68915b01049c0c989",
-    "foundation/tests/bench-command/fixtures/the-world.ts": "aa5720bf14e20e9f473841048dd6f8ef579d5f78",
+    "foundation/tests/bench-command/fixtures/the-ways.ts": "464252e14f8a276469cbb6a6e0b232cba84915e0",
+    "foundation/tests/bench-command/fixtures/the-world.ts": "09a7b0a297ef3a6f39b112cbcdbaae815212da40",
+    "foundation/tests/bench-command/fixtures/what-the-run-keeps.ts": "8df4a0016c39b87511f841a0955e5aa43f2eb11f",
     "foundation/tests/bench-command/only-proof.test.ts": "f2822f4dcf6184953a60f8fd6282bb73b43c65a2",
+    "foundation/tests/bench-command/only-what-it-made.test.ts": "2f246f0a19807919d45e2f64dfac12c25067922b",
+    "foundation/tests/bench-command/the-guard-before-the-rows.test.ts": "d0d7b23c5573d119bef6e3d312a17085aa10154e",
+    "foundation/tests/bench-command/the-guard-on-a-real-instance.test.ts": "2e22aa944a4e4352ec7fa6cac67ccc898d878980",
     "foundation/tests/bench-command/the-inventories.test.ts": "f83fec79662485ea29b7d932c3cda1156a1adc21",
     "foundation/tests/bench-command/the-last-resort.test.ts": "f402792dc6f60716a112a396a8d0b2a9ce2ae627",
     "foundation/tests/bench-command/the-look.test.ts": "198c5bf509b7cb84aad94778bcda95abc48efde4",
-    "foundation/tests/bench-command/the-proof-on-a-real-instance.test.ts": "aaaa4b015ad1577590d732eca6656f4d2b90516f",
+    "foundation/tests/bench-command/the-proof-on-a-real-instance.test.ts": "4a91bf4168c19043e7c6f9bd43e101d21324d94e",
     "foundation/tests/bench-command/the-records.test.ts": "c1995cec2e04022ed2e6d859460d380708956b75",
     "foundation/tests/bench-command/the-refusals.test.ts": "11318e21943bc7840d86a571bb81e807cfe00390",
-    "foundation/tests/bench-command/the-removal.test.ts": "27319765e19e0803ceedae1db2f6d6b917d3ad56",
+    "foundation/tests/bench-command/the-removal.test.ts": "ed9641ff8a57888dc5409a7eedf1d910cd9ed5de",
     "foundation/tests/bench-command/the-revision.test.ts": "1faec01a375d3fc50e871c413e12f41d3c9a141e",
     "foundation/tests/bench-command/the-starter.test.ts": "1da48b247978d352b5913c743601eccc526d46ff",
     "foundation/tests/bench-command/the-stop-between.test.ts": "6135e174ee21a38421c3b0563f99a7ea441c4b4e",
     "foundation/tests/bench-command/the-stop.test.ts": "48832c3dfe823fa7b06834bd5b7b0181cb31068e",
-    "foundation/tests/bench-command/the-upgrade.test.ts": "b4fab93c69ef538ab14a128f184044acc2c460ba",
+    "foundation/tests/bench-command/the-upgrade.test.ts": "ed7d6046eaa2d967295b65e67eea7a980f238a1e",
     "foundation/tests/bench-command/the-whole.test.ts": "e8d3339d89d921606f93e27f35f55e36a20c046f",
     "foundation/tests/bench-command/the-witness.test.ts": "fd4e315ea3d2158a8368f4f00d665e6b395f9816",
     "foundation/tests/bench-command/the-words.test.ts": "68f6e31f8ac5af545a1f45c0b0792d0f630bd13f",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
-    "foundation/tests/bench/fixtures/real-bench.ts": "32d0bc74e371d6b14e4ade97c0ea8aaf5aff71e9",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
@@ -3113,7 +3121,7 @@
         "piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3)",
         "step 02 clean-up"
       ],
-      "name": "the right exit with a wrong last line from its program 1: \"LOCK_REFUSED\", exit 0 → BENCH_RED step=clean-up said=LOCK_REFUSED",
+      "name": "the right exit with a wrong last line from its program 1: \"ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522\", exit 0 → BENCH_RED step=clean-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522",
       "count": 1
     },
     {
@@ -3545,7 +3553,7 @@
         "piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3)",
         "step 16 upgrade-up"
       ],
-      "name": "the right exit with a wrong last line from its program 1: \"LOCK_REFUSED\", exit 0 → BENCH_RED step=upgrade-up said=LOCK_REFUSED",
+      "name": "the right exit with a wrong last line from its program 1: \"ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522\", exit 0 → BENCH_RED step=upgrade-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522",
       "count": 1
     },
     {
@@ -3967,7 +3975,7 @@
         "piece 13d — --only proof (SPEC §8.7 A.2)",
         "every script of A.3 for steps 02–25, run as the proof: red at the same step, never BENCH_GREEN"
       ],
-      "name": "step 02 clean-up: the right exit with a wrong last line from its program 1: \"LOCK_REFUSED\", exit 0 → BENCH_RED step=clean-up said=LOCK_REFUSED",
+      "name": "step 02 clean-up: the right exit with a wrong last line from its program 1: \"ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522\", exit 0 → BENCH_RED step=clean-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522",
       "count": 1
     },
     {
@@ -4489,7 +4497,7 @@
         "piece 13d — --only proof (SPEC §8.7 A.2)",
         "every script of A.3 for steps 02–25, run as the proof: red at the same step, never BENCH_GREEN"
       ],
-      "name": "step 16 upgrade-up: the right exit with a wrong last line from its program 1: \"LOCK_REFUSED\", exit 0 → BENCH_RED step=upgrade-up said=LOCK_REFUSED",
+      "name": "step 16 upgrade-up: the right exit with a wrong last line from its program 1: \"ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522\", exit 0 → BENCH_RED step=upgrade-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522",
       "count": 1
     },
     {
@@ -4866,6 +4874,352 @@
         "piece 13d — --only proof (SPEC §8.7 A.2)"
       ],
       "name": "the package exports what this file uses: theBenchCommand",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing",
+        "an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED"
+      ],
+      "name": "--only proof: step 02 clean-up's up answering LOCK_REFUSED, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing",
+        "an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED"
+      ],
+      "name": "--only proof: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing",
+        "an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED"
+      ],
+      "name": "the whole: step 02 clean-up's up answering LOCK_REFUSED, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing",
+        "an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED"
+      ],
+      "name": "the whole: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "a last line that only begins with the word — 'LOCK_REFUSED later', exit 2 — is no LOCK_REFUSED: red at 02, and the removal runs as after any red step once a make was started",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "a run red at its typecheck — the whole, the typecheck printing nothing, exit 2 — starts no down and no status: the judged programs are the opening's status and the typecheck alone; BENCH_STEP 01 red said=exit=2, BENCH_WITNESS, BENCH_INSTANCE none-made, BENCH_RED step=typecheck said=exit=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "a throw nobody expected at step 01 — its line cannot be said — BENCH_RED step=typecheck said=threw Error: stdout is gone; no make started: no down, BENCH_INSTANCE none-made",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "an up told to stop while it runs (step 02, the whole) was started, and ended by the stop with no answer of its own: the removal is owed — down and status after it, BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT; BENCH_STOPPED signal=SIGTERM step=clean-up",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "the answer is its whole last line, whatever its exit: step 02's up answering INSTANCE_STANDS with exit 143 — as an up told to stop says it — made nothing: no down, BENCH_INSTANCE not-this-runs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "the answer is its whole last line, whatever its exit: step 02's up answering LOCK_REFUSED with exit 143 — as an up told to stop says it — made nothing: no down, BENCH_INSTANCE not-this-runs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "told to stop once step 01's line is said (the whole): step 02's up never starts — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGINT step=clean-up, exit 130",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing"
+      ],
+      "name": "told to stop while the typecheck runs (the whole): the typecheck stopped, step 02's up never started — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGTERM step=typecheck, exit 143",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
+      ],
+      "name": "--only proof: step 02 clean-up's up answering INSTANCE_STANDS, exit 3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
+      ],
+      "name": "--only proof: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
+      ],
+      "name": "a last line that only begins with the word — 'INSTANCE_STANDS later', exit 3 — is no INSTANCE_STANDS: red at 16, and the removal runs as after any red step",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
+      ],
+      "name": "an instance that stands under the second leg's up (made beside the run, after step 14 removed its own): step 16 red, nothing removed — the model's instance still stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
+      ],
+      "name": "the whole: step 02 clean-up's up answering INSTANCE_STANDS, exit 3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)",
+        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
+      ],
+      "name": "the whole: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/only-what-it-made.test.ts",
+      "suite": [
+        "piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2)"
+      ],
+      "name": "the package exports what this file uses: theBenchCommand, toldToStop",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "proof: a letter among the digits — \"INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "proof: a quote and a comment after the digits — \"INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "proof: a sign before the digits — \"INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "proof: an empty sysid — \"INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "proof: digits of another script (full-width) — \"INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "proof: no sysid word — \"INSTANCE_UP db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "whole: a letter among the digits — \"INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "whole: a quote and a comment after the digits — \"INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "whole: a sign before the digits — \"INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "whole: an empty sysid — \"INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "whole: digits of another script (full-width) — \"INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)",
+        "step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid"
+      ],
+      "name": "whole: no sysid word — \"INSTANCE_UP db=127.0.0.1:54522 seconds=1.5\"",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)"
+      ],
+      "name": "proof: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)"
+      ],
+      "name": "proof: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)"
+      ],
+      "name": "the package exports what this file uses: theBenchCommand",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)"
+      ],
+      "name": "the sysid is step 16's alone: step 02's up answering another — 7700000000000000099 — changes nothing at step 19: the guard carries 7700000000000000002, the rows are given, green",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)"
+      ],
+      "name": "whole: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-before-the-rows.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows (SPEC §6.4 item 2)"
+      ],
+      "name": "whole: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-on-a-real-instance.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2)"
+      ],
+      "name": "step 16's answer made to name another cluster: psql fed the guard carrying it, then rows.sql's bytes; the server answers its own cluster and psql stops at the guard's error → BENCH_RED step=upgrade-rows-given said=another-cluster, exit 1; the rows read before the removal are the rows before the giving; the instance removed; status INSTANCE_ABSENT",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-guard-on-a-real-instance.test.ts",
+      "suite": [
+        "piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2)"
+      ],
+      "name": "the names this file uses are exported: theBenchCommand, startClosed, theWitness",
       "count": 1
     },
     {
@@ -5822,7 +6176,7 @@
       "suite": [
         "piece 13d — the proof on a real instance, green (SPEC §8.7 B.1)"
       ],
-      "name": "B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; the three looks stand in the run's directory and theLook explains them against the live committed texts; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT",
+      "name": "B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; steps 03 and 17 said in-lines=0, 12 explained, 19 rows=given; the looks hold the auditor's own lines, written out; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT",
       "count": 1
     },
     {
@@ -5830,7 +6184,7 @@
       "suite": [
         "piece 13d — the proof on a real instance, green (SPEC §8.7 B.1)"
       ],
-      "name": "the names this file uses are exported: theBenchCommand, startClosed, theWitness, theLook, and the chain's inLinesOf",
+      "name": "the names this file uses are exported: theBenchCommand, startClosed, theWitness",
       "count": 1
     },
     {
@@ -6161,7 +6515,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: down not ending",
@@ -6170,7 +6524,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: down refused (LOCK_REFUSED, exit 2)",
@@ -6179,7 +6533,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: down saying INSTANCE_ABSENT and more after it, exit 0",
@@ -6188,7 +6542,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole)",
@@ -6197,7 +6551,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: down saying INSTANCE_DOWN with exit 1",
@@ -6206,7 +6560,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: down that could not be started",
@@ -6215,7 +6569,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: status after it not ending",
@@ -6224,7 +6578,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12)",
@@ -6233,7 +6587,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: status after it saying a foreign instance (exit 5)",
@@ -6242,7 +6596,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "--only proof: status after it saying the instance still stands",
@@ -6251,7 +6605,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: down not ending",
@@ -6260,7 +6614,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: down refused (LOCK_REFUSED, exit 2)",
@@ -6269,7 +6623,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: down saying INSTANCE_ABSENT and more after it, exit 0",
@@ -6278,7 +6632,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole)",
@@ -6287,7 +6641,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: down saying INSTANCE_DOWN with exit 1",
@@ -6296,7 +6650,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: down that could not be started",
@@ -6305,7 +6659,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: status after it not ending",
@@ -6314,7 +6668,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12)",
@@ -6323,7 +6677,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: status after it saying a foreign instance (exit 5)",
@@ -6332,7 +6686,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
         "not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1"
       ],
       "name": "the whole: status after it saying the instance still stands",
@@ -6341,17 +6695,17 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
-      "name": "step 01 typecheck: its first program could not be started → BENCH_RED step=typecheck said=did-not-run ENOENT, the removal after it, the witness stopped",
+      "name": "step 01 typecheck: its first program could not be started → BENCH_RED step=typecheck said=did-not-run ENOENT, no make started: no down, no status after the opening's, BENCH_INSTANCE none-made, the witness stopped",
       "count": 1
     },
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 02 clean-up: its first program could not be started → BENCH_RED step=clean-up said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6359,8 +6713,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 03 clean-inventory: its first program could not be started → BENCH_RED step=clean-inventory said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6368,8 +6722,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 04 clean-chain: its first program could not be started → BENCH_RED step=clean-chain said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6377,8 +6731,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 05 clean-snapshot: its first program could not be started → BENCH_RED step=clean-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6386,8 +6740,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 06 clean-outside: its first program could not be started → BENCH_RED step=clean-outside said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6395,8 +6749,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 07 clean-separation: its first program could not be started → BENCH_RED step=clean-separation said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6404,8 +6758,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 08 clean-rows: its first program could not be started → BENCH_RED step=clean-rows said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6413,8 +6767,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 09 auditor: its first program could not be started → BENCH_RED step=auditor said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6422,8 +6776,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 10 look-snapshot: its first program could not be started → BENCH_RED step=look-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6431,8 +6785,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 11 look-outside: its first program could not be started → BENCH_RED step=look-outside said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6440,8 +6794,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 12 look-separation: its first program could not be started → BENCH_RED step=look-separation said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6449,8 +6803,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 13 look-rows: its first program could not be started → BENCH_RED step=look-rows said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6458,8 +6812,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 14 clean-down: its first program could not be started → BENCH_RED step=clean-down said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6467,8 +6821,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 15 upgrade-from: its chain-at could not be started → BENCH_RED step=upgrade-from said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6476,8 +6830,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 16 upgrade-up: its first program could not be started → BENCH_RED step=upgrade-up said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6485,8 +6839,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 17 upgrade-inventory: its first program could not be started → BENCH_RED step=upgrade-inventory said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6494,8 +6848,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 18 upgrade-chain-at-from: its first program could not be started → BENCH_RED step=upgrade-chain-at-from said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6503,8 +6857,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 19 upgrade-rows-given: its first program could not be started → BENCH_RED step=upgrade-rows-given said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6512,8 +6866,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 20 upgrade-chain: its first program could not be started → BENCH_RED step=upgrade-chain said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6521,8 +6875,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 21 upgrade-snapshot: its first program could not be started → BENCH_RED step=upgrade-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6530,8 +6884,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 22 upgrade-rows-kept: its first program could not be started → BENCH_RED step=upgrade-rows-kept said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6539,8 +6893,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 23 upgrade-outside: its first program could not be started → BENCH_RED step=upgrade-outside said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6548,8 +6902,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 24 upgrade-separation: its first program could not be started → BENCH_RED step=upgrade-separation said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6557,8 +6911,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 25 upgrade-down: its first program could not be started → BENCH_RED step=upgrade-down said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6566,8 +6920,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 26 battery: its first program could not be started → BENCH_RED step=battery said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6575,8 +6929,8 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "started after a program that could not be started — every step's in turn"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)",
+        "started after a program that could not be started — every step's in turn; before any make (step 01), none"
       ],
       "name": "step 27 locks: its first program could not be started → BENCH_RED step=locks said=did-not-run ENOENT, the removal after it, the witness stopped",
       "count": 1
@@ -6584,61 +6938,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
-      ],
-      "name": "--only proof: step 02 clean-up's up answering INSTANCE_STANDS, exit 3",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench-command/the-removal.test.ts",
-      "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
-      ],
-      "name": "--only proof: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench-command/the-removal.test.ts",
-      "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
-      ],
-      "name": "a last line that only begins with the word — 'INSTANCE_STANDS later', exit 3 — is no INSTANCE_STANDS: red at 16, and the removal runs as after any red step",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench-command/the-removal.test.ts",
-      "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
-      ],
-      "name": "an instance that stands under the second leg's up (made beside the run, after step 14 removed its own): step 16 red, nothing removed — the model's instance still stands",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench-command/the-removal.test.ts",
-      "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
-      ],
-      "name": "the whole: step 02 clean-up's up answering INSTANCE_STANDS, exit 3",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench-command/the-removal.test.ts",
-      "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)",
-        "§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS"
-      ],
-      "name": "the whole: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/bench-command/the-removal.test.ts",
-      "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)"
       ],
       "name": "after a red step while an instance stands (red at 09, auditor): the removal's down removes it — removed=INSTANCE_DOWN",
       "count": 1
@@ -6646,7 +6946,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)"
       ],
       "name": "after the last step of --only proof (25 removed the instance already): the removal is asked all the same, and says removed=INSTANCE_ABSENT",
       "count": 1
@@ -6654,7 +6954,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)"
       ],
       "name": "asked again after the battery and the locks: on a green whole the removal's down and status come after the locks — and an instance the battery left standing is removed, said removed=INSTANCE_DOWN, and the run is green",
       "count": 1
@@ -6662,7 +6962,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)"
       ],
       "name": "not proved after a red step: the instance's line says removal-failed, and the run is red at the first step that failed — BENCH_RED step=clean-snapshot",
       "count": 1
@@ -6670,7 +6970,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)"
       ],
       "name": "the package exports what this file uses: theBenchCommand",
       "count": 1
@@ -6678,7 +6978,7 @@
     {
       "file": "foundation/tests/bench-command/the-removal.test.ts",
       "suite": [
-        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)"
+        "piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)"
       ],
       "name": "§9.1 item 6: the removal's down, and no other program, is started with DXB_FOUNDATION_LOCK_WAIT=200 and bounded at 320 s; the legs' own downs are not",
       "count": 1
@@ -7239,6 +7539,15 @@
         "piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13)",
         "the rows given"
       ],
+      "name": "proof: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench-command/the-upgrade.test.ts",
+      "suite": [
+        "piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13)",
+        "the rows given"
+      ],
       "name": "the container labelled the bench's project but named otherwise: nothing is started in it → BENCH_RED step=upgrade-rows-given said=no-database-container",
       "count": 1
     },
@@ -7302,7 +7611,7 @@
         "piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13)",
         "the rows given"
       ],
-      "name": "with a rows file: its bytes given once, to psql inside the bench's database container — inspected first by its own id — as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green",
+      "name": "whole: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green",
       "count": 1
     },
     {

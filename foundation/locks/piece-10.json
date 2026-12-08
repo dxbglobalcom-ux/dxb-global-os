@@ -7,8 +7,8 @@
   "config": "foundation/tests/vitest.config.ts",
   "protected": {
     "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
-    "foundation/lock/src/cli.ts": "2ef4730fa838b60e462ddf29b807bc3798d61632",
-    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
     "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
     "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
     "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
@@ -20,14 +20,17 @@
     "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
     "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
-    "foundation/lock/src/verify.ts": "7ec300978c64644ad9b4a849557748ae525c6294",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
-    "foundation/tests/bench/fixtures/real-bench.ts": "32d0bc74e371d6b14e4ade97c0ea8aaf5aff71e9",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
@@ -45,7 +48,7 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/clock/cases/a-routine-fires-and-finishes.ts": "6dacc0b18e3c2023a9a454f84b941d29eed05d89",
     "foundation/tests/clock/cases/another-version-is-refused.ts": "1a8df3072655361dc6cab4e5167d11ffda5b9fd7",
-    "foundation/tests/clock/cases/how-it-is-opened.ts": "e19ac1ae6aa0bb6011075adc74c27cd7c32ee2d1",
+    "foundation/tests/clock/cases/how-it-is-opened.ts": "a851c294f65286af95e6b7f3d2643d61e7f4053c",
     "foundation/tests/clock/cases/the-file-is-the-librarys.ts": "c03f7424be724b8f0edb7a16e50aa498cc94abd4",
     "foundation/tests/clock/cases/the-logins-rights.ts": "c29005649cdad386e0ef5fbf5448feb382ee6edb",
     "foundation/tests/clock/cases/what-the-login-is-refused.ts": "b748ea816eae03de4653ae39c5bfaa5ef4f469a3",
@@ -205,6 +208,38 @@
         "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
       ],
       "name": "T1.6 a schema that is not the library's version is refused at the start: the owner sets version to 35 — openClock(…).start() rejects with `pg-boss database requires migrations`; to 37 — the same, also for a caller that hands openClock a second argument asking for migration; each attempt leaves the row as the owner set it; the row put back to 36 — it starts; and what stands in os_clock is what stood before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.7 (piece 14) an address no parser can read is refused by clockOptions and by openClock — the driver cannot read it either — the message exactly `the clock's connection names itself os_clock: the address must be one the driver can read`",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.7 (piece 14) an address that holds the word where the driver reads none — in the password, the path, a value, a longer word, after `#` — is not refused: clockOptions is the five keys with that address, and the driver names the clock's session os_clock",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.7 (piece 14) an address whose query word decodes to application_name — percent-encoded, given empty, without `=`, in any letter case, relative, of a socket, given twice — is refused by clockOptions and by openClock, the message exactly the one above",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/clock/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more"
+      ],
+      "name": "T1.7 (piece 14) the driver reads the address's query words decoded: the clock's library and this case run the same pg, and on each address below the name it gives the clock's session is the one written out — another name, or PGAPPNAME's when the word is given empty",
       "count": 1
     },
     {

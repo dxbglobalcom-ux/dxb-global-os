@@ -7,8 +7,8 @@
   "config": "foundation/tests/vitest.config.ts",
   "protected": {
     "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
-    "foundation/lock/src/cli.ts": "2ef4730fa838b60e462ddf29b807bc3798d61632",
-    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
     "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
     "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
     "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
@@ -20,13 +20,15 @@
     "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
     "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
-    "foundation/lock/src/verify.ts": "7ec300978c64644ad9b4a849557748ae525c6294",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
     "foundation/tests/lock/fixtures/anew.ts": "6b84353f1ebde679b7a7310aa56108995d510a16",
     "foundation/tests/lock/fixtures/expect-green.ts": "f8ce1c0d381ebc7ad12c6b668870ae66fc24a630",
     "foundation/tests/lock/fixtures/expectations.ts": "2db7b2c751bed757dc5a2635c048e85d04206c7d",
     "foundation/tests/lock/fixtures/fixture-files.ts": "41a0b01345e1e7eb40598ac943cac55ffaa0f80f",
     "foundation/tests/lock/fixtures/fixture-repo.ts": "48081fb165058e1cf9f3442e14bb3d9329bf7aed",
+    "foundation/tests/lock/fixtures/one-candidate.ts": "90df462b3a27d1d9787b29da2373192e8be72982",
     "foundation/tests/lock/judge-run.test.ts": "238d7aa5af1e5e394787a5062ce467e50d5a27ad",
     "foundation/tests/lock/judge-structure.test.ts": "bc1f1478ad159bd2bc7cbd4286365a03a88e006a",
     "foundation/tests/lock/lock-anew-refusals.test.ts": "7a53d8d7df6d868662d9d731d79a4088ee00e746",
@@ -35,11 +37,13 @@
     "foundation/tests/lock/lock-closure.test.ts": "04131e554aa5c8f807b3ed7bd21ebd38dd13c9bb",
     "foundation/tests/lock/lock-command.test.ts": "add1b7f79adf3cf46c06e49b720ec1072fe70f5a",
     "foundation/tests/lock/pure-texts.test.ts": "f329b6e4fa9cf811acdae9c9870f63924d841ce4",
-    "foundation/tests/lock/verify-all.test.ts": "1de8ab780edbb8ca8a2b2c591c350db95730fdd1",
+    "foundation/tests/lock/verify-all-whole.test.ts": "eab6d983143c4d7e957f52d56f7165f76a9ec96b",
+    "foundation/tests/lock/verify-all.test.ts": "abe0f77eac6e55785d8c0c76547e7e3489454d97",
     "foundation/tests/lock/verify-anew-reading.test.ts": "20d4f22917d611c8fd1bc722ed425f4bb7682ef4",
     "foundation/tests/lock/verify-anew.test.ts": "1ac1599a4fc0772cd391e87d9ee84e64f3f95575",
     "foundation/tests/lock/verify-copy.test.ts": "0766908e4d6ba23b9274f25e4459cadf6a7907e2",
     "foundation/tests/lock/verify-judge.test.ts": "a594b2a26a3d122ce40271d56262c15a2b4464c3",
+    "foundation/tests/lock/verify-one-candidate.test.ts": "bac5bf24303cc3bf0a87356578508a3ff1c101d1",
     "foundation/tests/lock/verify-run.test.ts": "f0e6a795fce1537ef037ec8e223dc63a97f21ea9",
     "foundation/tests/lock/verify-structure.test.ts": "94a56e9f78c3cb478475d7cbf9c3d10c201465d8",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
@@ -1461,6 +1465,62 @@
       "count": 1
     },
     {
+      "file": "foundation/tests/lock/verify-all-whole.test.ts",
+      "suite": [
+        "verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1)"
+      ],
+      "name": "--rev of a commit that adds a test directory no lock names — two test files and a helper → one test-unlocked line per test file, in the order of their paths; both pieces green; LOCKS_RED pieces=2 red=0 owed=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-all-whole.test.ts",
+      "suite": [
+        "verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1)"
+      ],
+      "name": "a lock file written and staged, not committed → it locks nothing: its directory's test is test-unlocked, and the piece verified is red by locks-touched; LOCKS_RED pieces=1 red=1 owed=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-all-whole.test.ts",
+      "suite": [
+        "verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1)"
+      ],
+      "name": "a test file staged and not committed → in the index's candidate: test-unlocked <it>, LOCKS_RED; with --rev HEAD it is no file of the candidate: LOCKS_GREEN pieces=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-all-whole.test.ts",
+      "suite": [
+        "verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1)"
+      ],
+      "name": "the fixture as built: the other subject's test lies under no lock → test-unlocked <it>, said first; the one piece still verified green; LOCKS_RED pieces=1 red=0 owed=0, exit 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-all-whole.test.ts",
+      "suite": [
+        "verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2)"
+      ],
+      "name": "a piece listed twice → piece-listed-twice <piece>, said first; each piece verified once, in the order of its first row; LOCKS_RED pieces=2 red=0 owed=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-all-whole.test.ts",
+      "suite": [
+        "verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2)"
+      ],
+      "name": "a row \"lock\": false whose lock file stands → lock-disowned <piece>, said first; that lock is not verified, and its directory is still a lock's; LOCKS_RED pieces=1 red=0 owed=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-all-whole.test.ts",
+      "suite": [
+        "verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2)"
+      ],
+      "name": "every fault at once → said in this order: listed twice, owed, unlisted, disowned, then the test files; a piece listed three times said once and verified once; LOCKS_RED pieces=1 red=0 owed=1",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/lock/verify-all.test.ts",
       "suite": [
         "verify --all — every piece the inventory says is locked"
@@ -1473,7 +1533,7 @@
       "suite": [
         "verify --all — every piece the inventory says is locked"
       ],
-      "name": "a piece the inventory says is locked and that has no lock file → lock-owed <piece>, LOCKS_RED, exit 1",
+      "name": "a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1",
       "count": 1
     },
     {
@@ -1489,7 +1549,7 @@
       "suite": [
         "verify --all — every piece the inventory says is locked"
       ],
-      "name": "one piece, present and green → LOCKS_GREEN pieces=1, exit 0",
+      "name": "one piece, present and green, every test file under its directory → LOCKS_GREEN pieces=1, exit 0",
       "count": 1
     },
     {
@@ -2026,6 +2086,118 @@
         "verify — which tool judges"
       ],
       "name": "the untouched tool → first line JUDGE extracted lock=<the lock commit>",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "--rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3)"
+      ],
+      "name": "verify --all --rev <the fixture's first commit> --rev HEAD — two revisions → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "--rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3)"
+      ],
+      "name": "verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "one candidate, pinned without writing: the working tree and the index as they were found (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "verify <piece>, then verify --all, in index mode, a change staged and another not → after each, the index's entries and the working tree's state are what they were before it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "handed --candidate-tree <the base's id>: a commit, not a tree → LOCK_REFUSED, exit 2, its reason saying it; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "handed --candidate-tree <the tree's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "handed --candidate-tree <the tree's id cut to twelve characters> → LOCK_REFUSED, exit 2, its reason saying it; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "handed --candidate-tree given twice → LOCK_REFUSED, exit 2, its reason saying it; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "handed --rev <the base's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "handed --rev HEAD: a name, not the full id → LOCK_REFUSED, exit 2, its reason saying it; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "handed no candidate at all — the index is not looked for → LOCK_REFUSED, exit 2, its reason saying it; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "verify <piece> --candidate-tree <the index's tree> by the caller, no judge between → LOCK_REFUSED, exit 2, naming extracted; nothing installed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/lock/verify-one-candidate.test.ts",
+      "suite": [
+        "verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4)"
+      ],
+      "name": "→ the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over",
       "count": 1
     },
     {

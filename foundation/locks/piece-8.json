@@ -7,8 +7,8 @@
   "config": "foundation/tests/vitest.config.ts",
   "protected": {
     "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
-    "foundation/lock/src/cli.ts": "2ef4730fa838b60e462ddf29b807bc3798d61632",
-    "foundation/lock/src/git.ts": "bc7bd877880e7886f0325a168a4bf15f65b4f14a",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
     "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
     "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
     "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
@@ -20,14 +20,17 @@
     "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
     "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
-    "foundation/lock/src/verify.ts": "7ec300978c64644ad9b4a849557748ae525c6294",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
-    "foundation/tests/bench/fixtures/real-bench.ts": "32d0bc74e371d6b14e4ade97c0ea8aaf5aff71e9",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
@@ -45,15 +48,16 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/liveness/cases/a-process-beats.ts": "ea9f58c6fd639407c01755216567ab0d038212ef",
     "foundation/tests/liveness/cases/at-first.ts": "45b5c994ba5447d9f4566973cc74cc8740eaf9ca",
+    "foundation/tests/liveness/cases/every-door-in-the-house-form.ts": "b1312511b9447e9cf61a47ead8d818c39df7e55a",
     "foundation/tests/liveness/cases/names-nothing-borrows-no-one.ts": "1695317e24ec3534f7f18ea22c134d7cd0fb4996",
     "foundation/tests/liveness/cases/no-login-reaches-the-table.ts": "d6640f53275399138394d4a7b5e0235947a2f954",
-    "foundation/tests/liveness/cases/the-chain-again.ts": "f0602373f6375fc207802516d9b591a75a342789",
+    "foundation/tests/liveness/cases/the-chain-again.ts": "277580a0fc4f34ad8523152d4e38b55ae87f7e47",
     "foundation/tests/liveness/cases/the-tables-rules.ts": "a8a1b14e5c7ad1488b4d4fc27f0c232a606f8165",
     "foundation/tests/liveness/cases/who-may-call.ts": "ad4cd6f3c4a347da0b0b76377f44d7d166543441",
     "foundation/tests/liveness/cases/who-reads-without-a-grant.ts": "2494a63929ca1f4116f8356ab9e42390fd7593bf",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "e032211ed886a0ff64596166dcff925a8d48f338",
+    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "6685fc8518dd5e5e5124ef1d7555f666879008e7",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -237,6 +241,22 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
+      "name": "piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's two doors, each in the form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
+      "name": "piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's two alone",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/liveness/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
+      ],
       "name": "piece 9 §9 A1 domains text, name and timestamptz of the caller's own in pg_temp whose check leaves a trace, and a clock_timestamp of its own, with search_path = '': for each of the three a beat writes the caller's own row alone and leaves no trace — and the caller's own bare types, and its clock_timestamp named whole, each leave theirs",
       "count": 1
     },
@@ -269,7 +289,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "§10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=7 functions=2 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again",
+      "name": "§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=7 functions=2 reference=0 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again",
       "count": 1
     },
     {
