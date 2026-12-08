@@ -47,13 +47,14 @@
     "foundation/tests/auditor/on-a-fresh-instance.test.ts": "a288eaa5bf3ca17f1f03e7d7e0a1c77730adc7ce",
     "foundation/tests/auditor/without-the-bench.test.ts": "4834337d2d25751b928888d81fde2017edafa389",
     "foundation/tests/bench-command/a-failed-proof-on-a-real-instance.test.ts": "e2a0807c803a9422d10087166cfe88ec353ab6a2",
-    "foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts": "aa78fdaf2d92dc7dafc1630743738545d6109e76",
+    "foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts": "51ace1c609c3d4f3120616476a1adfb92157dd05",
     "foundation/tests/bench-command/every-step-red.test.ts": "5c3b97f3ba1215f7354bd1311113a9e3e373ad8b",
     "foundation/tests/bench-command/fixtures/a-command-that-throws.ts": "3789278d350fdaee9be834a9812b9e3635bb6241",
     "foundation/tests/bench-command/fixtures/a-program-that-leaves-a-child.ts": "a26450836bfaef7f3adef37f7efa79a37abd0c88",
     "foundation/tests/bench-command/fixtures/a-program-that-runs-on.ts": "be84dc204bfd0b76c86ee16c4b52d9cd588f3ec2",
     "foundation/tests/bench-command/fixtures/a-slow-removal.ts": "a9eb4d75be9b222c8b0123ba1ed4179f5a9f4e6a",
     "foundation/tests/bench-command/fixtures/a-witness-stopped.ts": "e65d50210111589cb678f4db4db45851e6e893c1",
+    "foundation/tests/bench-command/fixtures/a-world-judging-a-throwaway.ts": "20810744451d8c863fdc2e6aac960c20eb340d48",
     "foundation/tests/bench-command/fixtures/measured/audited.outside.txt": "0947e7af928a333e806930baf6ba46f86ff0b051",
     "foundation/tests/bench-command/fixtures/measured/audited.separation.txt": "1f2551b7d4e7f58ce69e13bb667e95b8542e8d80",
     "foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt": "7658109b913afb0ffe9deb8908783d4852382802",
@@ -2905,7 +2906,7 @@
       "suite": [
         "piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3)"
       ],
-      "name": "§9.1 items 7, 15: the real cli.ts --only proof told SIGHUP once BENCH_ON is said → exit 129, last line BENCH_STOPPED signal=SIGHUP step=clean-up; whatever it made removed and proved — status INSTANCE_ABSENT, no container carrying the project's label",
+      "name": "§9.1 items 7, 15: the real cli.ts --only proof — a load hook imported before it giving its real world a throwaway repository with history to judge and a temporary runs, programs the candidate — told SIGHUP once BENCH_RUN is said, clean-up's up started in the same turn → exit 129; its lines exactly BENCH_ON, BENCH_REV rev=<the throwaway's HEAD> tree=clean, BENCH_RUN dir=<the one run's directory under runs>, no step line, BENCH_WITNESS, BENCH_INSTANCE removed=INSTANCE_DOWN|INSTANCE_ABSENT status=INSTANCE_ABSENT, last BENCH_STOPPED signal=SIGHUP step=clean-up, lines.txt the same; up stopped before it said INSTANCE_UP; status INSTANCE_ABSENT, no container carrying the project's label",
       "count": 1
     },
     {
