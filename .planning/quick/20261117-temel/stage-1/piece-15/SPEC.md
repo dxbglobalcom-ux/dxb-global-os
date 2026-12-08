@@ -91,8 +91,9 @@ above, none to PUBLIC; it takes no argument and reads no setting.
 
 After the piece the real chain answers `CHAIN_GREEN applied=8 standing=8 functions=3 reference=0` on a new
 instance; the snapshot gains the table's, the index's, the constraints', the comment's, the door's and the
-ledger's lines; the separation text gains a `definer` line only if a grant line names the door (it does: three
-logins inside — the hand settles at the text's own rule); the outside text does not move.
+ledger's lines; the separation text does not move — the door's grantees are all chain roles, so the text's own
+rule gives it no grant line and no `definer` line (settled by the test hand at the rule; an earlier form of this
+sentence expected one); the outside text does not move.
 
 ## 5. The tests, written before the files are committed
 
@@ -137,7 +138,8 @@ reading and the set-up are the owner's.
 8. **The rows after the real upgrade are the committed text, and the difference is exact.** On a second instance:
    `chain up` of a root that holds the first seven real schema files and the two function files that are not this
    piece's → `applied=7 standing=7 functions=2`; the logins; `foundation/tests/upgrade/real/rows.sql` given by the
-   installer as the bench gives it; `rows` taken (*before*); `chain up` of the repository's `db` →
+   platform's superuser, as the bench command gives it (the installer holds no UPDATE on `os.liveness` — the test
+   hand's correction of this line); `rows` taken (*before*); `chain up` of the repository's `db` →
    `CHAIN_GREEN applied=1 standing=8 functions=3 reference=0`; `rows --kept` on *before* says
    `ROWS_KEPT rows=4 sequences=0`; `rows` (*after*) equals `expected/real.upgraded.rows.txt` byte for byte; and
    the lines of *after* that *before* does not hold are exactly the lines of
