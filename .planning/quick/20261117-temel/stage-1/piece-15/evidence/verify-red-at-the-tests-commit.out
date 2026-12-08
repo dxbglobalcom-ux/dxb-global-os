@@ -1,0 +1,342 @@
+JUDGE extracted lock=17e4fe0a576b5aba0dd08e9b92d33e040a786a56
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 19h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 562ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-k7Xmov/candidate/foundation/tests
+
+ ❯ principals/upgraded.test.ts (5 tests | 2 failed) 33027ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  30462ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the anchor's chain: chain up --root <the seven schema files the anchor holds, the two function files that are not this piece's> → CHAIN_GREEN applied=7 standing=7 functions=2 reference=0; logins → LOGINS_SET logins=4  463ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the rows the upgrade is owed with: foundation/tests/upgrade/real/rows.sql given by the platform's superuser, as the bench command gives it; rows taken — before — exit 0, and different from the rows taken before the giving 276ms
+   × piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=1 standing=8 functions=3 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks 154ms
+     → CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+[chain] disk: 7 files
+[chain] ledger: 7 files
+[chain] pending: 0 files
+[chain] functions …
+[chain] functions: 2 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=0 standing=7 func…' to be 'CHAIN_GREEN applied=1 standing=8 func…' // Object.is equality
+   × piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=1 standing=8 functions=3 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks" failed before it
+ ❯ principals/on-a-fresh-instance.test.ts (15 tests | 12 failed) 32877ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > fresh makes an instance: INSTANCE_UP, listed  30312ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  484ms
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > the real chain is eight schema files and three function files: the set-up's chain up said CHAIN_GREEN applied=8 standing=8 functions=3 reference=0 5ms
+     → expected 'CHAIN_GREEN applied=7 standing=7 func…' to be 'CHAIN_GREEN applied=8 standing=8 func…' // Object.is equality
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.1 at first: exactly the five rows of SPEC §4, value for value — the CEO's, a human with no login and no sign-in, and the services os_engine, os_executor, os_intake and os_reader, none with a sign-in and none the CEO — and exactly one row is the CEO's: his; each login a row names is a role that can log in 9ms
+     → relation "os.principals" does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood 7ms
+     → relation "os.principals" does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it 7ms
+     → function os.fn_actor() does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; then as each of os_engine, os_executor and os_intake — request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, each for the session and for a transaction; set role to every other login and to os_owner, and set session authorization, each 42501; a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, saying the same, the answer is NULL; as the platform's API login become authenticated, saying the same, the call is refused at the schema (42501). The sign-in is taken off again 7ms
+     → relation "os.principals" does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.principals are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood; by the catalogue no login holds a privilege on the table or on a column of it, where os_owner holds every one 6ms
+     → relation "os.principals" does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.6 no login holds anything on any table of os: every ordinary table of os, read from the catalogue and none by name — the count said in the message — and for each of the four logins has_table_privilege of every privilege and has_any_column_privilege of every column privilege is false; red when the owner plants a grant of SELECT on one column of os.principals to os_engine — exactly that one — and equal again once the owner takes it back 14ms
+     → relation "os.principals" does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1 112ms
+     → expected 'rows-format 1\nrow os.liveness {"id":…' to be 'rows-format 1\nrow os.liveness {"id":…' // Object.is equality
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three 107ms
+     → before anything is planted: expected { onlyExpected: [ …(5) ], …(1) } to deeply equal { onlyExpected: [], …(1) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=9 sequences=0 (three rows of os.liveness, five of os.principals, the clock's version row) 7ms
+     → relation "os.principals" does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again 7ms
+     → relation "os.principals" does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > what the cases set up, they took back: the five rows of SPEC §4 stand value for value, and the rows compare equal to expected/real.clean.rows.txt 6ms
+     → relation "os.principals" does not exist
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > down → INSTANCE_DOWN  1574ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > the real chain is eight schema files and three function files: the set-up's chain up said CHAIN_GREEN applied=8 standing=8 functions=3 reference=0
+AssertionError: expected 'CHAIN_GREEN applied=7 standing=7 func…' to be 'CHAIN_GREEN applied=8 standing=8 func…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m8[27m standing=[7m8[27m functions=[7m3[27m reference=0"[39m
+Received: [31m"CHAIN_GREEN applied=[7m7[27m standing=[7m7[27m functions=[7m2[27m reference=0"[39m
+
+ ❯ principals/on-a-fresh-instance.test.ts:67:33
+     65|   // Not one of §5's ten: SPEC §4's count of the real chain after the …
+     66|   aCase("the real chain is eight schema files and three function files…
+     67|     expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=8 standing=8…
+       |                                 ^
+     68|   });
+     69| 
+ ❯ principals/on-a-fresh-instance.test.ts:37:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.1 at first: exactly the five rows of SPEC §4, value for value — the CEO's, a human with no login and no sign-in, and the services os_engine, os_executor, os_intake and os_reader, none with a sign-in and none the CEO — and exactly one row is the CEO's: his; each login a row names is a role that can log in
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ principalsOn principals/fixtures/the-principals.ts:47:20
+     45| /** Every row of the table, by key, as the owner's session reads it. */
+     46| export async function principalsOn(owner: Client): Promise<Read[]> {
+     47|   const { rows } = await owner.query<{ whole: string; written_by: stri…
+       |                    ^
+     48|   return rows.map(({ whole, written_by }) => ({ row: JSON.parse(whole)…
+     49| }
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/at-first.ts:19:18
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ principalsOn principals/fixtures/the-principals.ts:47:20
+     45| /** Every row of the table, by key, as the owner's session reads it. */
+     46| export async function principalsOn(owner: Client): Promise<Read[]> {
+     47|   const { rows } = await owner.query<{ whole: string; written_by: stri…
+       |                    ^
+     48|   return rows.map(({ whole, written_by }) => ({ row: JSON.parse(whole)…
+     49| }
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/the-tables-rules.ts:53:20
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it
+error: function os.fn_actor() does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ valueOf chain/fixtures/looking.ts:7:18
+      5| /** One value: the first column of the first row. */
+      6| export async function valueOf(client: Client, sql: string, values: unk…
+      7|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+      8|   return (answer.rows[0] as unknown[] | undefined)?.[0];
+      9| }
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ principals/cases/the-door-answers-the-caller.ts:55:22
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; then as each of os_engine, os_executor and os_intake — request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, each for the session and for a transaction; set role to every other login and to os_owner, and set session authorization, each 42501; a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, saying the same, the answer is NULL; as the platform's API login become authenticated, saying the same, the call is refused at the schema (42501). The sign-in is taken off again
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ liveness/fixtures/the-table.ts:56:45
+     54| /** One statement of the owner's, committed: what a case sets up, and …
+     55| export const theOwnerSays = (statement: string, values: unknown[] = []…
+     56|   inTheOwnersSession(async (owner) => void (await owner.query(statemen…
+       |                                             ^
+     57| 
+     58| /** The row of this id whole, as the server spells it: what a case kee…
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/nothing-makes-it-someone-else.ts:100:5
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.principals are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood; by the catalogue no login holds a privilege on the table or on a column of it, where os_owner holds every one
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ principalsOn principals/fixtures/the-principals.ts:47:20
+     45| /** Every row of the table, by key, as the owner's session reads it. */
+     46| export async function principalsOn(owner: Client): Promise<Read[]> {
+     47|   const { rows } = await owner.query<{ whole: string; written_by: stri…
+       |                    ^
+     48|   return rows.map(({ whole, written_by }) => ({ row: JSON.parse(whole)…
+     49| }
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/no-login-reaches-the-table.ts:40:20
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.6 no login holds anything on any table of os: every ordinary table of os, read from the catalogue and none by name — the count said in the message — and for each of the four logins has_table_privilege of every privilege and has_any_column_privilege of every column privilege is false; red when the owner plants a grant of SELECT on one column of os.principals to os_engine — exactly that one — and equal again once the owner takes it back
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ liveness/fixtures/the-table.ts:56:45
+     54| /** One statement of the owner's, committed: what a case sets up, and …
+     55| export const theOwnerSays = (statement: string, values: unknown[] = []…
+     56|   inTheOwnersSession(async (owner) => void (await owner.query(statemen…
+       |                                             ^
+     57| 
+     58| /** The row of this id whole, as the server spells it: what a case kee…
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/no-login-holds-a-table-of-os.ts:59:7
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1
+AssertionError: expected 'rows-format 1\nrow os.liveness {"id":…' to be 'rows-format 1\nrow os.liveness {"id":…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  rows-format 1[22m
+[2m  row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": null, "readiness": null, "observed_at": null}[22m
+[2m  row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": null, "observed": null, "readiness": null, "observed_at": null}[22m
+[2m  row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}[22m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null}[39m
+[2m  row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}[22m
+
+
+ ❯ expectRowsPrinted upgrade/fixtures/the-rows.ts:35:56
+     33| export async function expectRowsPrinted(text: string): Promise<void> {
+     34|   const printed = await rowsPrinted();
+     35|   expect(printed.stdout, printed.stderr.slice(-1_500)).toBe(text);
+       |                                                        ^
+     36|   expect(printed.code).toBe(0);
+     37| }
+ ❯ principals/cases/the-rows-after-a-clean-build.ts:20:5
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three
+AssertionError: before anything is planted: expected { onlyExpected: [ …(5) ], …(1) } to deeply equal { onlyExpected: [], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "onlyExpected": [],[39m
+[31m+   "onlyExpected": [[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000001\", \"kind\": \"human\", \"login\": null, \"is_ceo\": true, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000011\", \"kind\": \"service\", \"login\": \"os_engine\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000012\", \"kind\": \"service\", \"login\": \"os_executor\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000013\", \"kind\": \"service\", \"login\": \"os_intake\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000014\", \"kind\": \"service\", \"login\": \"os_reader\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+   ],[39m
+[2m    "onlyInTheDatabase": [],[22m
+[2m  }[22m
+
+ ❯ principals/cases/the-comparison-goes-red.ts:25:89
+
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=9 sequences=0 (three rows of os.liveness, five of os.principals, the clock's version row)
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ principalsOn principals/fixtures/the-principals.ts:47:20
+     45| /** Every row of the table, by key, as the owner's session reads it. */
+     46| export async function principalsOn(owner: Client): Promise<Read[]> {
+     47|   const { rows } = await owner.query<{ whole: string; written_by: stri…
+       |                    ^
+     48|   return rows.map(({ whole, written_by }) => ({ row: JSON.parse(whole)…
+     49| }
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/the-chain-again.ts:26:20
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ valueOf chain/fixtures/looking.ts:7:18
+      5| /** One value: the first column of the first row. */
+      6| export async function valueOf(client: Client, sql: string, values: unk…
+      7|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+      8|   return (answer.rows[0] as unknown[] | undefined)?.[0];
+      9| }
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/the-chain-again.ts:43:18
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > what the cases set up, they took back: the five rows of SPEC §4 stand value for value, and the rows compare equal to expected/real.clean.rows.txt
+error: relation "os.principals" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ principalsOn principals/fixtures/the-principals.ts:47:20
+     45| /** Every row of the table, by key, as the owner's session reads it. */
+     46| export async function principalsOn(owner: Client): Promise<Read[]> {
+     47|   const { rows } = await owner.query<{ whole: string; written_by: stri…
+       |                    ^
+     48|   return rows.map(({ whole, written_by }) => ({ row: JSON.parse(whole)…
+     49| }
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/on-a-fresh-instance.test.ts:81:22
+ ❯ principals/on-a-fresh-instance.test.ts:37:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=1 standing=8 functions=3 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks
+AssertionError: CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+[chain] disk: 7 files
+[chain] ledger: 7 files
+[chain] pending: 0 files
+[chain] functions …
+[chain] functions: 2 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=0 standing=7 func…' to be 'CHAIN_GREEN applied=1 standing=8 func…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m1[27m standing=[7m8[27m functions=[7m3[27m reference=0"[39m
+Received: [31m"CHAIN_GREEN applied=[7m0[27m standing=[7m7[27m functions=[7m2[27m reference=0"[39m
+
+ ❯ expectTheChainSaid principals/fixtures/the-runs.ts:17:87
+     15| /** The chain's answer is this verdict exactly, exit 0 — with what it …
+     16| export function expectTheChainSaid(said: Said, verdict: string): void {
+     17|   expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.s…
+       |                                                                                       ^
+     18|   expect(said.code).toBe(0);
+     19| }
+ ❯ principals/upgraded.test.ts:69:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=1 standing=8 functions=3 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  14 failed | 6 passed (20)
+   Start at  18:28:49
+   Duration  66.34s (transform 143ms, setup 0ms, collect 222ms, tests 65.90s, environment 0ms, prepare 63ms)
+
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.1 at first: exactly the five rows of SPEC §4, value for value — the CEO's, a human with no login and no sign-in, and the services os_engine, os_executor, os_intake and os_reader, none with a sign-in and none the CEO — and exactly one row is the CEO's: his; each login a row names is a role that can log in
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=9 sequences=0 (three rows of os.liveness, five of os.principals, the clock's version row)
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; then as each of os_engine, os_executor and os_intake — request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, each for the session and for a transaction; set role to every other login and to os_owner, and set session authorization, each 42501; a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, saying the same, the answer is NULL; as the platform's API login become authenticated, saying the same, the call is refused at the schema (42501). The sign-in is taken off again
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.principals are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood; by the catalogue no login holds a privilege on the table or on a column of it, where os_owner holds every one
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.6 no login holds anything on any table of os: every ordinary table of os, read from the catalogue and none by name — the count said in the message — and for each of the four logins has_table_privilege of every privilege and has_any_column_privilege of every column privilege is false; red when the owner plants a grant of SELECT on one column of os.principals to os_engine — exactly that one — and equal again once the owner takes it back
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > the real chain is eight schema files and three function files: the set-up's chain up said CHAIN_GREEN applied=8 standing=8 functions=3 reference=0
+OFFENCE case-not-passed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > what the cases set up, they took back: the five rows of SPEC §4 stand value for value, and the rows compare equal to expected/real.clean.rows.txt
+OFFENCE case-not-passed foundation/tests/principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=1 standing=8 functions=3 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks
+OFFENCE case-not-passed foundation/tests/principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > down → INSTANCE_DOWN
+OFFENCE file-failed foundation/tests/principals/on-a-fresh-instance.test.ts
+OFFENCE file-failed foundation/tests/principals/upgraded.test.ts
+OFFENCE exit-nonzero 1
+LOCK_RED piece=piece-15 lock=17e4fe0a576b5aba0dd08e9b92d33e040a786a56 candidate=17306808fb19f0a332d8bbb19cb0780e2efc2e96 offences=17

@@ -6,3 +6,6 @@
 17:38:38 tools:test exit=1       Tests  1 failed | 966 passed (967)
 17:38:38 END
 18:10:05 verify exit=0 LOCKS_GREEN pieces=13
+18:29:56 verify piece-15 at the tests' commit exit=0 LOCK_RED piece=piece-15 lock=17e4fe0a576b5aba0dd08e9b92d33e040a786a56 candidate=17306808fb19f0a332d8bbb19cb0780e2efc2e96 offences=17
+19:00:23 verify --all at e6c94408 exit=0 LOCKS_GREEN pieces=13
+19:00:26 typecheck exit=0

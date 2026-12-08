@@ -178,6 +178,26 @@ rows and the upgrade's expected exact difference are committed with the file. *T
 an extra one and a changed earlier value each red, apart; a service login writes no table of `os` directly, while
 the engine's eighteen narrow rights in `os_clock` still work.
 
+*Done 2026-12-08* (`piece-15/SPEC.md`; tests `17e4fe0a` and `ea88ab62`, files `287ef299`, the inventory's row
+`7bc194d5`). `os.principals` with its five seeded rows and `os.fn_actor()` stand; the real chain is eight schema
+files and three doors. The lead's verdict: the new lock red at the tests' commit with the files absent
+(`LOCK_RED … offences=17`), `BENCH_PROOF_GREEN` on the tree with the files, `LOCKS_GREEN pieces=13` at `e6c94408`
+— not at the files' commit, where the check answered `lock-unlisted piece-15` with twelve locks green — the
+typecheck, and `foundation:test` 2,994 of 2,994. One blind pass by two (`piece-15/SOL.md`, `fable-audit.md`): no
+defect in the two files; taken and fixed — T1.4 tried each claim setting alone (seen red against a door that
+believes one), the inventory's row, the chain's contract brought up to the eighth file, three sentences of the
+SPEC. Older than this work and fixed beside it: one hook-order case of `tools:test` (`b174031d`); the whole
+`tools:test` was not run again after it — its hooks directory was, 181 of 181.
+**What the piece cost, and what it says of the cut:** one lead session from 22 % to 43 % of its context, about
+four and a half hours on the clock, the week's quota from 55 % to 58 %. Hands: two reading helpers (Opus at
+medium, before his word on helpers), two test hands and one fixing hand (Opus at max: 383k, 528k and 211k
+tokens), the GPT auditor at xhigh (191k) and Fable 5.2 at high. The lead wrote the two chain files in the
+contract. The eighth file moved 37 locked test files under six locks — an hour of one test hand — and every
+whole check is long: `verify --all` 30 minutes, the battery 31, `tools:test` 8. **Every chain piece pays that**,
+whatever its own size: the pieces 17 to 30 are sixteen chain changes. The next lead weighs, at piece 16's SPEC,
+whether two small neighbouring chain files may share one test commit and one round of whole checks (§3, choice 2
+keeps one chain change in flight; it does not forbid one piece from holding two files).
+
 **16 — his sign-in, and the way to a door.** [F-x] On the bench: sign-up closed and every other way to an account
 closed or held by the install step alone; one generated identity bound to the CEO's principal, and `fn_actor()`
 taught to answer it — which platform login carries a token, what it sets, what may be believed, measured first; the data API given
