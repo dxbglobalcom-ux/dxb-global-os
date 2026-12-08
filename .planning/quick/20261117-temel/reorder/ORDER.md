@@ -9,6 +9,13 @@ is in git); what he approved is written into the board, the plan, STATE and the 
 on the board that night, their row files (section 6 says which), B64's plan, the rival synthesis (§7) and the
 foundation's plan (`PLAN.md` §2 M and N, §5, §6).
 
+*Note 2026-12-08 (the foundation's lead, with the re-scan before stage 1 — `stage-1/rescan/WEIGHED.md`): the order
+below stands as he approved it and is not rewritten. Facts that moved since: C41 is closed (2026-12-07); C52's
+question is answered — his yes of 2026-11-22 is in the plan (§2 A); B87 (opened 2026-11-28), B88 (2026-12-01) and
+B89 (2026-12-07) were opened after this order and have no line here — B87 stands at stage 3 (its row), B88's plan is
+read before stage 2's contracts (PLAN §6), B89 waits for his talk; B64's HR leg rides stage 2's lifecycle door and
+stage 4's lines; B05's books leg needs stage 3's money records.*
+
 ## 1. The principle
 
 **The foundation (B85) is the first job of the build, and its six stages are the spine** — the board's head says so,

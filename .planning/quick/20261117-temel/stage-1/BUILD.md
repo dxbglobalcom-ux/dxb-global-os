@@ -1,0 +1,481 @@
+# B85 — stage 1, one job end to end: the build cut
+
+**What will be on his screen when stage 1 closes:** the first living screen. He opens it and touches nothing: a
+sample client's mail arrives, becomes a job, its master is named and shown working, three designs appear, and the job
+stops and waits for his choice; when he picks, the merged version is checked and delivered once. While nothing runs
+the liveness line still advances and no model is called; with the engine stopped the screen says stopped, not
+resting (`reorder/ORDER.md`, "What he sees first"). It is the bench's data — two example companies — not the company.
+**Which command proves it:** `pnpm foundation:bench` prints `BENCH_GREEN` with the stage's story inside it; the
+stage's verdict is the whole evidence set of piece 45, the live job's two deliveries before his eye among it.
+
+This file cuts PLAN.md §6 "stage 1" into pieces a session can finish. It designs nothing PLAN.md has not decided; a
+choice PLAN.md left to the build is marked **[choice]** with its reason. Written on 2026-12-08 after the re-scan's
+weighing (`rescan/WEIGHED.md`) and the plan's adaptation of the same day (PLAN.md, the sentences marked `[1b]`);
+audited blind by two the same day (`ASTRA.md`, `fable-audit.md`; the audited draft is `blind/BUILD.md`) and
+rewritten to both (§10). The rewrite itself is unaudited; its first test is piece 15.
+
+## 1. What stage 1 must leave standing
+
+PLAN.md §6 names it; §5's table says which parts arrive thin. In one list:
+
+- **Who acts:** principals; his one sign-in on the bench and the way it reaches a door; sign-up and every other way
+  to an account closed; authority checked at every door (§2 A, §2 C; parts 3, 27).
+- **The holding's shape, thin:** companies, clients, contacts, channels, departments, agents, seat roles, the
+  job-type menu, the library's and the model register's rows (§2 B, §2 G; part 2). *Read with §5's "thin at stage
+  1":* the story needs no project and no lifecycle door, and none is built.
+- **The work model:** jobs, parts, the law of their moves, one birth door, the desk written whole and read in slices,
+  versioned artifacts in a store of their own, his verdict and his choice, a deal as one thin row (§2 D, §3; parts
+  4, 16, 30).
+- **The run:** runs and attempts, the claim and the ownership protocol, the attempt cap (§2 F, §2 G; part 5).
+- **What the system tells:** events; a "look" for a surface; liveness read with its states; an alert as a row (§2 E,
+  N.1, N.2; parts 6, 18, 19, 28).
+- **The three resident processes:** the engine with a seat runner, one due time and no model call at rest; the
+  outbox executor with a test handler; the intake with one real reader (§2 F, N.4, N.5; parts 7, 8, 10, 20).
+- **The doors of a seat:** the model door for a subscription seat; the tool door bound to the run; the seat's wall;
+  the gates no flag skips — the quality gate and the halal screen (§2 C, §2 G, §2 H; parts 9, 12, 13, 23).
+- **Context:** the assembler, the one shared standing text, the stage's one book in its thin form, context measured
+  per run, a handover (§2 I, §3, §4; parts 14, 29).
+- **Memory's door** with one plain store behind it (part 15); **one conversation** with his turn and the answering
+  run (N.3; part 21).
+- **The outward path:** request, class, his decision, outbox, the act — with his release of a delivery (§2 H, N.9).
+- **The first office's place** (§2 M; part 24) and **the first living screen** on these rows (B32; part 25).
+- **Every trial of PLAN.md §6 and every row of §12 that names stage 1** — each has its piece in §7's tables.
+
+**Not in stage 1** (stages 2 and 3, by PLAN.md §6): the rule table's full set, relay and override, the approval
+card's acts beyond approve and reject, the executor's retry ladder, the key-holding proxy, the router's rules,
+capacity per lane, stop, cancel and his stop, patterns, value tiers above *normal*, lines, the clock's catch-up, cost
+and expense rows, the "look" window, settings and his policy doors, change sets, projects, prospects, the lifecycle
+door, `surface_show`, Hamza, embeddings, budgets, objectives, the deal's chain. Where the story needs a thing of this
+list to exist as a column or one row, the piece says so and builds no door for it.
+
+## 2. What is measured, and what is not
+
+**Measured, and standing** (stage 0; `stage-0/piece-14/SPEC.md` §7, `foundation/contracts/the-chain.md`):
+the bench — a disposable local platform stack with the real sign-in and broadcast; the chain's runner, its passes,
+the four texts and their proofs; the lock; five roles — `os_owner`, the three resident services' logins and the
+read login — and the schemas `os`, `os_chain`, `os_clock`; `os.liveness` with its beat door; the broadcast's door;
+the clock; the report of additions; the bench command — 27 steps, `BENCH_GREEN` at `3aeee3e7` in 3,491 seconds with
+2,955 cases and twelve locks. The seat's trial (piece 12): a tool served in the runner's process is bound to its
+run in code; a turn's usage is its main loop alone; a bare seat reads the runner's environment through `/proc`, the
+repository and the bench's port. `bubblewrap 0.11.1` is on the machine and is named in no row of STACK.md yet.
+On the bench today (read 2026-12-08): `enable_signup = true`; the data API serves `public` and `graphql_public`
+only; `authenticated` holds no USAGE on `os`; the local mail server is off; `logins=4` is spelled in seventeen
+locked test files.
+
+**Not measured — each before the contract that rests on it is signed:** the maker's line on its subscription login
+in third-party products, for a resident seat doing client work (M1); what the session runtime offers to wall its
+shell, whether a walled process carries the subscription's login, what the runtime's messaging token and socket
+open (M2); how the bench's platform closes every way to an account and what its admin key can still do (16); how a
+resident engine reads a subscription's window without a session (M1; PLAN.md §8 item 3); the pool's ceiling (33);
+the beat interval, whether a "look" is lost between an acknowledged and a live subscription (19, 34, 35); the
+slice's budget and a result's length limit as starting values (22); a real mail reader's isolation (42); what the
+halal screen catches and wrongly refuses (25, before any live job); what a part costs in quota (44); whether a
+piece of this cut fits a session — measured on pieces 15 and 16, and the cut is corrected by what they show.
+
+## 3. Choices this cut makes [choice]
+
+1. **One story, three times.** The stage's story is one set of assertions, locked under `foundation/tests/story/`
+   at piece 31 and passed three times: *on paper* (31 — every act through the real doors under the real logins,
+   the actors scripted behind one interface), *by itself* (43 — the three processes and the seat runner act; the
+   driver gives only what comes from outside and the acts that are a human's), and *live* (44 — real seats; the
+   same assertions replayed over the rows as a receipt). *Why:* the doors are proven to compose before any process
+   can hide which side is wrong. *What the paper pass does not prove,* said in its SPEC: whatever lives outside
+   the database — the gates in the runner, the wake, a lease's timing, the assembler, a reader or an executor that
+   is down.
+2. **The database first, then the processes** — and inside the database, **a table before the door that needs
+   it**: events and alerts before the law; runs before the doors that check a run; memory before the birth that
+   reads it. Every chain change moves the hand-written texts and remakes locks (`the-chain.md` §8), so **one chain
+   change is in flight at a time**. A door built after the claim carries its own refusal of a stale attempt.
+3. **The anchor.** A schema file of this stage is not yet "applied" in `the-chain.md` §3's sense, so an audit's
+   correction to it is an edit of that file — on a new instance, with every text and count it moves written again
+   by the test hand and each lock made again; never a hash changed alone. The anchor stays at `a32292c9` until the
+   story on paper is green; then the lead moves it to that revision with the story's own rows, so that every chain
+   file after it is carried over real rows; it moves again at the stage's verdict. Each move is a lock commit of
+   its own with its reason.
+4. **The job type is a one-page site for a small business** (`reorder/ORDER.md`: "the thin site job"). Its office
+   folder is `offices/web-studio/`. It is B85's trial and never the web office's measure; its menu row is the
+   trial's and is renamed or removed before B84 joins.
+5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a registered client, on that
+   company's channel, that matches exactly one open signed deal without a job opens the deal's job; a second mail
+   on that deal goes to the open job's desk; anything unclear opens nothing and waits as an inbound message.
+6. **The one real reader reads a real mailbox protocol from a mail server the bench starts, on the loopback, with
+   no credential of the holding's.** It proves the reader's isolation (decision 8). It does not prove a provider's
+   origin check, rate limit or redelivery: those stay UNVERIFIED after the stage (§8 item 13). A reader on a
+   provider's mailbox needs his identity step and is offered to him as an on-demand trial.
+7. **His counterpart in stage 1's one conversation is the office's master** — PLAN.md N.3 names Hamza or a job's
+   master; no third role is made. His one-line order is born as a job through that master's own tool, on his
+   behalf; the SPEC of piece 29 says which menu row an advertisement lands on.
+8. **The screen.** At piece 35 it shows what is real without any stand-in — the beats advancing, the engine
+   stopped shown as stopped — and he is offered that look. The story on it is shown to him at piece 43 (the
+   processes real, the model stubbed, named so) and judged by him at 44, where real seats do the work. The script
+   that drives the story for our own tests is a test fixture; the surface has no switch for it.
+9. **Alerts at stage 1 are rows the first screen shows**, with when the screen last could read. The phone and the
+   watch outside the database are stage 2's.
+10. **Names.** New packages under `foundation/`: `engine`, `executor`, `intake`, `runner`, `model-door`, `wall`,
+    `assembler`, `story`. `foundation/seat` stays piece 12's trial; no piece imports it. Locks continue the count
+    (`piece-15.json` onward). A test of a package that does not exist yet reaches it through a fixed entry or a
+    command's contract, so the lock can collect it. PLAN.md's door names are kept; every other name is its piece's.
+    The surface's stack is chosen by the lead with B32, measured, and named in STACK.md before piece 36.
+11. **Who audits a piece.** The GPT auditor on every piece. Fable 5.2 beside it by what an error costs — authority,
+    an outward effect, lost data, what his eye meets — the lead's call per piece, said in its SPEC; the read
+    contract of his screen is such a piece whatever its writer's class.
+12. **When the whole bench command runs.** After pieces 31, 43 and 45, and after every piece that changes the
+    bench or its command (16, 31, 42). A piece's own verdict is its lock, `verify --all --rev HEAD`, the typecheck
+    and the battery; a chain file is tried with `--only proof` before its commit.
+
+## 4. How a piece is built
+
+As stage 0 (`stage-0/BUILD.md` §5): the contract (the piece's SPEC, by the lead, from PLAN.md, his wishes, this cut
+and PLAN.md §12 with the rows of `stage-0/piece-14/OPEN-CONDITIONS.md` it names) · what is unmeasured, measured
+first · the tests, from the contract, by a hand that will not write the code, run as the service logins, seen red
+for the right reason, committed with their lock alone · the code, by another hand, of the class §6 names (PLAN.md
+§5: **F-x** Fable 5.2 at xhigh · **F-h** Fable 5.2 at high · **M** Fable 5.2 at medium, or Opus 5.5 at high or max ·
+**o** Opus 5.5 at medium) · the lead's verdict — the lock tool on a clean copy, the diff read, the commit, `verify`
+· one blind audit pass (§3, choice 11), its fixes verified on the finding's own case · the Done note here.
+
+A chain file obeys `foundation/contracts/the-chain.md` whole. A test that must see a secret-bearing path refused
+uses a planted canary and never prints what it read. A piece ends inside one session before 45 % of its context and
+is never handed over in its middle; a piece its SPEC shows too large is cut again there.
+
+## 5. At the stage's opening
+
+- **E1 — two texts for his eye** (PLAN.md §6: the stage opens with them). The one shared standing text
+  (`E1/STANDING-TEXT.md`; that the holding's four sentences stand in every seat's text is the lead's proposal, shown
+  there) and the halal screen's first rulings, written from wishes §12 and his registered rulings. Until he has
+  looked, the rulings in the chain are test rows and no live seat runs.
+- **E2 — the drawing of the first living screen** (B32's method: the look on pictures first). *One line goes to
+  him with it:* the order file and the board keep that he reads the rival synthesis before the first screen is
+  drawn with him, and the board says he has not; his word of 2026-11-29 says when screens are drawn, not that the
+  reading is lifted. He decides. No technical piece waits for it.
+- **M1 — the maker's terms, read now** [the lead]: its line on the subscription login in third-party products,
+  for a resident seat that does client work; and how a window is read without a session. If the line does not
+  carry such a seat, it goes to him once — the other road is a key route, which is money and a later stage's
+  proxy.
+- **M2 — the wall, measured now** [a helper]: the real launcher inside `bwrap`, harmlessly — whether the
+  subscription's login works there, what the runtime itself offers, which of the session process and its shell can
+  be walled apart, what the messaging token and socket open (a receipt; no locked case can hold it).
+
+## 6. The pieces
+
+Each: what it builds, at its thinnest · *tests first* · *measured first* · *left to* a later stage.
+
+**15 — principals.** [F-x] `principals` (human, service, agent, external; what each stands for; one row flagged as
+the CEO), the rows of the three resident services and the read login seeded, `fn_actor()` — an unknown sign-in is
+nobody; no code path sets a claim to become someone. The stage's first seeded rows: the clean build's expected
+rows and the upgrade's expected exact difference are committed with the file. *Tests first:* a missing seeded row,
+an extra one and a changed earlier value each red, apart; a service login writes no table of `os` directly, while
+the engine's eighteen narrow rights in `os_clock` still work.
+
+**16 — his sign-in, and the way to a door.** [F-x] On the bench: sign-up closed and every other way to an account
+closed or held by the install step alone; one generated identity bound to the CEO's principal; the data API given
+the foundation's read schema, `authenticated`'s USAGE and its statement timeout fixed; the read policy admits his
+principal and no other signed-in client; the broadcast's read policy the same; a text or case that is red when the
+platform's baseline moves (§12). *Tests first, over HTTP with tokens the bench's sign-in issued:* on one endpoint
+and one topic, he reads the marked row, a second account made by the install step does not, an anonymous client
+does not; a stranger cannot sign up by any way the platform offers; the same CEO on two clients; stage 0's
+broadcast cases that leaned on open sign-up, turned. *Measured first:* each way to an account and how it closes;
+what the admin key does and where the bench keeps it. Changes the bench: the whole command after it.
+
+**17 — the shape: who the holding serves.** [F-h] `companies` (the holding as root; legal company or brand;
+currency, jurisdiction), `clients`, `contacts` (who may speak for a client), `channels` (platform, country, whose
+account, who pays). No constraint says a client has a deal. *Tests first:* a client unique inside its company; two
+example companies with two clients each, made by the test for itself.
+
+**18 — the shape: who works.** [F-h] `departments`, `agents` (home department, status), seat roles (what a role
+does, its tools, its wall's profile as M2 showed a profile can be), the tool rows a role is given, the job-type
+menu with its owning seat role — an office's job types under one owning master, tried with two types — the
+library's rows (a book: path, version, hash, what it needs), the model register's rows (status, tier floor).
+The code's types generated from the schema, with their owner named. *Left to:* every change door (stage 2).
+
+**19 — events, alerts, and the one writer.** [F-h] `events` with its closed catalogue as a vocabulary; `alerts`;
+append-only enforced for everyone, the owner and TRUNCATE included, as one mechanism every later log reuses. One
+internal writer that every door calls: it writes the event of a state change in the door's transaction and says
+"look" on the job's topic through the broadcast's door, with no content — a failed send never undoes the door's
+work. *Tests first:* the owner's UPDATE, DELETE and TRUNCATE of a log; a send that fails; the envelope, a burst,
+the event names and characters the service treats specially, the topic's length, the row's day, the lock a sending
+door holds; a client's "ok" is no proof of delivery (§12's sender rows).
+
+**20 — jobs, parts and the law.** [F-h] `jobs`, `parts`, `part_dependencies`; `part_transition` and
+`job_transition` hold the allowed moves through the one writer; a status column refuses any other write. A job is
+not delivered or closed while a mandatory part is open or failed, or while it waits on a choice; a part whose
+dependency failed is blocked with an event. A *work* part its owner opens for another seat carries the caller's
+reason and the inputs its spec names, and is refused without the reason; a part the job's class fixes — a check,
+the screening, a second plan and its judge — carries the rule that made it instead. `wake_at`, `not_after` as
+columns. *Tests first:* a job's client of another company refused by the database; each forbidden move; the direct
+write; the missing reason; a class-fixed part without one, accepted.
+
+**21 — runs, attempts and the claim.** [F-h] `runs`, `run_attempts` (model — a register row — outcome, tokens, cost:
+NULL when unknown, never zero), `tool_calls`. The first claim is atomic; every claim makes a new attempt; renewing
+and finishing are accepted only from the part's current attempt; an expired lease returns the part to ready with
+its attempt counted — time the engine was down counts toward none; at the cap the part is blocked with an alert.
+The wake is a statement NOTIFY and only a hint. What a login needs of the lock functions and `pg_notify()` is
+granted by name by the bench's privileged set-up and tried with PUBLIC's taken away. *Tests first:* a lease passed
+to a successor while the first worker returns late; two claims at once; two events committing in reverse order, a
+lost and a false wake, and the reader of state missing nothing; the cap; an engine's outage against a worker's
+real failure. *Measured first, on paper:* whether a model check of the protocol earns its place beside the cases.
+
+**22 — the desk.** [F-h] `desk_entries`, append-only, in two layers — the record, and what is in force. The write
+door limits a result's length. `desk_read(job, part)` — code — hands a seat the brief, the plan and the decisions
+in force, its part's spec, the short results of what it depends on and the notes addressed to it, **plus** the
+inputs its spec names where the caller's authority reaches them, inside a budget, headlines in place of bodies when
+the budget would be passed; one entry opened at a time by id, counted. *Tests first:* a desk grown very large, a
+slice under its budget that still carries a decision made at the start; a named input of another client's, left
+out; a seat asking for another client's desk; a write from a stale attempt.
+
+**23 — memory's door and the plain store.** [F-h] One write door and one read door; one store of accepted entries,
+each with its company, client, kind and source job, found by exact key. A proposal by the job's master; acceptance
+on the bench by his principal — never by the proposer. A secret is refused; his personal requests have no kind to
+enter under. *Tests first:* a seat asking for another client's memory; a lesson of one client offered for another's
+card; an entry accepted by its proposer; a recall across companies.
+
+**24 — the birth door.** [F-h; the deal's row F-x] `job_open` takes the source's own key; the job, its brief and
+its first parts are born together or not at all. The brief as the desk's first entry — the giver's words verbatim,
+the done criteria, the value tier, the expected output and its measure, the budget estimate, the due date; a field
+for the assumptions made, tried at stage 1 as the lead's candidate. A deal as one thin row. The read of memory at
+birth that writes the client's card on the desk, its short front first. A job whose seat lacks a tool its book
+names **is born and waits** on the named need with an alert; the check runs again at its move into working (at
+stage 1 only tools can be checked — connections, skills and data have no rows yet). *Tests first:* the same key
+twice; a birth that fails half-way leaves nothing, the inbound record and its key kept; a second job for the same
+client starting with what the first one learned; a deal of another client; the missing tool.
+
+**25 — the halal screen, thin.** [F-h] His rulings as rows only his door writes (test rows until his look at E1);
+the code step as one function with two call sites — the birth door, and the outward door by the content's hash —
+so that nothing is born or leaves unscreened; a hit refuses and records the refusal with its source and key; a
+doubt stops and waits for him; the screening part as the job's first part. *Tests first:* a brief that matches a
+ruling; a delivery whose content changed after its brief passed; a doubt; a refusal's record showing the ruling
+and never the matched words. *Measured first, before any live job rests on it:* what the step catches and wrongly
+refuses on a set of briefs the lead writes (§8 item 16).
+
+**26 — artifacts, their store, his verdict and his choice.** [F-h] `artifacts` versioned and immutable; the store —
+files under their hash, outside every seat's working folder; the function that moves a part's output in at the
+part's end, from the part's current attempt only. His verdict on a version. His choice among versions, given over
+his own sign-in. A check, a choice, a release and a client's approval are four different records, each naming its
+version; a new version makes an earlier check stale. *Tests first:* three designs, his pick, the merged version,
+the one delivered — four traceable rows; a file changed after registration; a choice by a signed-in account that
+is not his; a check of a version that then changed; a part waiting on the client's approval of the sample.
+
+**27 — the outward path, in the database.** [F-x] `action_requests` — a key stable across retries and the hash of
+what is to be done; frozen once it leaves draft; asked only by a part's current attempt. The class comes from the
+rule table: a delivery to a client is gated to him for its exact version, **whatever name the act carries**; the
+test act is autonomous. The decision door accepts his principal alone, over his sign-in; decision and enqueue are
+one transaction; a second identical request joins the first; a change after approval voids it. The outbox row; the
+handler registry as a vocabulary. *Tests first:* a decision from a signed-in account that is not the CEO; an agent
+naming its own class; a delivery under another act's name; an approved row removed or edited; a release naming a
+version that then changed.
+
+**28 — what comes in: the reader's login and the inbound record.** [F-h] The reader's login class (a fifth login:
+its chain file, its liveness row, the separation line, the bench's logins step, and the stage-0 locks it moves,
+named in the SPEC), the source token bound to its company and channel, `inbound_messages`, `inbound_receive` —
+refused for any other source or company; the source's own key makes a replay the same record. *Tests first:* the
+same mail twice; a reader filing for another source; two clients in one company; an unverified sender.
+
+**29 — what comes in: his turns.** [F-h] `conversations` and `turns` — the speaker's principal, the text, where he
+stood as the surface reported it, the run that answered, where the answer pointed; the door his turn enters by,
+over his sign-in, which wakes the answering run. *Tests first:* a turn from a signed-in account that is not his; a
+turn that carries the page he is on; turn → run → a job whose brief holds his sentence verbatim, on his behalf.
+
+**30 — the first office's place.** [M] `offices/web-studio/` and its subject in the chain: the site job type's menu
+row in both locales, its owning seat role, the checks its class fixes as parts, its first parts, and its book in
+the thin form — the bar, the done-checks, the tools' places, what it needs, no steps; one check tool as a tool of
+the seat, so that the arm without the book has it too. The report of additions run on it; the subject grammar
+frozen (§12). *Tests first:* the menu row seeded once and not overwritten after a change; a job pinned to the
+book's version it started on; the report's receipt.
+
+**31 — the story on paper.** [the lead; M] The story's assertions, locked (§3, choice 1), and the scripted actors:
+the mail, the birth, the plan, three designs, his choice, the merge, the check by another seat, his release, the
+delivery recorded once, the close, the lesson proposed and accepted, the second job with its card; inside it every
+trial of PLAN.md §6 that needs no process. The bench command gains the story as a step. *Done when:* the whole
+bench command is green with the story inside it; C60's data read from the rows. Then the anchor's move (§3, 3).
+
+**32 — the seat's wall.** [F-h; its tests need no chain] `foundation/wall`, in the two layers M2 measured — the
+session's process and its shell: the part's working folder writable; the repository and the construction's home
+write-denied; secrets read-denied; no route to either database and, at stage 1, no network from the shell at all;
+the artifact store out of reach; the runtime's own tools held to an allow-list; the runtime's sub-agents off; a
+seat that dies with its runner. *Tests first, with planted canaries, by a plain process started the way the seat's
+shell is started:* the runner's environment through `/proc`; the bench's password file; the login file; the
+bench's port; the repository; an outbound connection; a tool outside the list; the runner killed. What the
+messaging token and socket open stays M2's receipt.
+
+**33 — the engine.** [F-h] `foundation/engine`: the resident process under its own login and pool, started after
+the database and restarting by itself. It LISTENs and sweeps once a minute; claims, starts the part's seat through
+the runner's interface — a scripted seat until piece 39 — renews, and reports. Its beat is written by the loop that
+claims. At its start it ends the seat processes a dead engine left — those of its own bench run only. One due time:
+it wakes its owner once and advances nothing. Reception's rule (§3, choice 5). An unknown or stale window admits
+one seat and raises an alert. After a refused start the process ends; only `foundation/clock` imports the clock
+library, kept by a case. *Tests first:* a crash in the middle of a part — back in ready, nothing lost, no attempt
+counted for the outage; a seat process left behind; the due time, and one due while the engine was down; a lost
+notification covered by the sweep; a second mail on an open deal. *Measured first:* the pool's ceiling; the
+clock's version row and its two loops.
+
+**34 — liveness read.** [M] The reader derives, on its own clock: stopped — an open run on it shown as stranded
+work, never as working — working, resting, unknown. (A failed link needs a probe; probes are stage 2's, and the
+state is named and unwritten until then.) A login with no row; a beat that counts when its transaction commits; a
+second process of one login; the beat's wait bound (§12). *Measured first:* the beat interval.
+
+**35 — the screen's read contract.** [F-h] What his principal reads of jobs, parts, runs, artifacts, alerts and
+liveness — functions or views behind the policy of piece 16 — and the subscription to his topics. *Tests first,
+over HTTP:* each read by him, by the second account and by an anonymous client, on the same endpoint; after a
+disconnect the first read is the current state; a "look" from a later writer — a tool call, the executor — reaches
+the same topic; whether a "look" is lost between an acknowledged and a live subscription (measured). *Done when:*
+a bare page shows the beats advancing and a stopped engine as stopped, with no stand-in — the look he is offered.
+
+**36 — the screen's face.** [M, after the lead's map; B32 and the surface door; after his yes to E2] One screen in
+both locales on piece 35's contract, re-reading state on every "look" and on its own slow timer; a site's preview
+shown where it cannot carry his session. *Tests first:* with the engine stopped it says stopped; a "look" carries
+no content; a real browser's check in both locales at two widths (B03-bis) — ⚠ UNVERIFIED until his eye.
+
+**37 — the model door.** [F-h] `foundation/model-door`: no run row, no call; each provider attempt its own row,
+subscription work as tokens and quota, `is_error` a failure; a model that is not active in the register refused;
+the master's choice of brain and effort per part with its reason, at or above the seat's floor. Two carriers
+behind one interface: Anthropic's session runtime for a subscription seat, and a stub that can be constructed
+only on an instance the bench made and writes `stub` on every attempt. The window read — readiness's first
+writer (§12). A ruler in the battery fails when a model is called anywhere else. *Tests first:* a call without a
+run; a banned model; a failed attempt's spend kept; a readiness never observed; the two routes of N.11 recorded
+with the master's reason.
+
+**38 — the assembler.** [F-h] `foundation/assembler`: what never changes first and in the same order — the seat's
+card, the standing text, the book's short part, the fixed tool set — then the slice, then the conversation, last
+what changes per turn; his turn's page as untrusted, per-turn material. A gate fails a run whose context lacks the
+standing text. Per run, recorded: each share; what the runtime does not expose is "not observed", never zero.
+*Tests first:* the order's stability across two runs of one job type; the missing text; the arm without the book
+differing by the book's text alone.
+
+**39 — the seat runner and the tool door.** [F-h] `foundation/runner`: a seat in its own process inside the wall;
+the session opened through the model door; the tool door served in the runner's process, bound to the run in code
+— the desk's read and write, an artifact's hand-in, a part's result, new parts with their specs, inputs and
+reasons, an outward request, a memory entry opened, a lesson proposed, and, for his counterpart, a job's birth on
+his behalf. Every tool call leaves its row. A new server per run only after the old one is removed (§12).
+*Tests first:* two runs and their two bindings; a call naming another run, another job, another client, another
+actor; a tool the seat role was not given.
+
+**40 — the gates and the handover.** [F-h] The quality gate, code no flag skips: a part is not reported done
+unless its result names what was made, where it lies and how it was checked, and — where its seat has a check
+tool — the tool door's own row of that check, for that artifact version, passed; and the checks its class fixes
+exist as parts. A failed check returns the part to its owner with its notes. The author of a part never approves
+it. A handover, thin and forced: the successor continues from the desk and the old session can act no more.
+*Tests first:* a result without evidence; a check's row copied from another version; no argument, variable or
+setting of the runner that lets either pass (B70's proof, thin); a failed check's return; a handover in the middle
+of a part.
+
+**41 — the executor.** [F-x] `foundation/executor`: the resident process alone with the outward credentials — a
+test receiver's; its own beat; started after the database. It claims in order, marks the row executing and
+commits, hands the request's key to the receiver outside the lock, verifies the artifact's hash at sending,
+records the result; it refuses to start when its handlers and the registry differ. The test receiver counts, by
+key, what it received and the digest of the bytes. *Tests first:* a death before the act and a death after it,
+told apart by the receiver's count — neither repeated by itself, the unknown one shown as unknown and parked; the
+same request once; a voided approval; the executor down and nothing lost.
+
+**42 — the intake and its one reader.** [F-h] `foundation/intake`: the supervisor with its liveness, and one reader
+as its own child process with one credential and the login of piece 28. The provider is acknowledged only after
+the record is durably received; content and attachments are data. *Tests first:* the client's mail read under the
+reader's login; a cut before and after the durable record, and the reread; a reader that dies; a mail whose text
+orders the system about. *Measured first:* the mail server the bench starts, named in STACK.md; the three
+processes' load on the bench. Changes the bench: the whole command after it.
+
+**43 — the story by itself.** [the lead; M] The locked story with the three processes and the runner acting behind
+the model door's stub. Inside it the remaining trials of PLAN.md §6, and a locked idle case on the stub's own call
+counter and the attempt rows, which a planted idle caller turns red. An instance that can be opened again for a
+look; the screen on it shown to him as what it is — real processes, a stubbed model. Then the whole bench command.
+
+**44 — the story live.** [the lead; on demand, its receipt bound to a revision] After his look at E1 and M1's
+answer. Real seats on the one site job. §4's two arms from the same starting state, walled from each other — the
+same master, model and tools, differing by the book's text — delivered under hidden labels; "put before him" and
+"his blind verdict recorded" are two different lines. His one-line order for an advertisement, live: his sentence
+verbatim, the creative demands, the page, the assumptions. One hour at rest measured on the carrier's own usage
+beside the advancing beats. The quota a part costs; where a money cost is unknown it is written unknown.
+
+**45 — the stage's verdict.** `BENCH_GREEN` at the final revision; one blind audit pass by two over the stage's
+commits; the fixes; the bench command again on the fixed revision; the anchor's second move. Then the records: the
+contracts' texts the stage's parts have earned (PLAN.md §2 L), PLAN.md §8 and §12, the board's rows (B85; B73's,
+B70's and C60's first proofs), STATE; and the first figure of what a part costs, told to him with the weeks it
+implies.
+
+## 7. Where each trial and each note lands
+
+| Trial of PLAN.md §6 | Piece |
+|---|---|
+| a lease passing to a successor while the first worker returns late | 21; each later door its own stale case; again in 43 |
+| two events committing in reverse order | 21 |
+| a crash after the outward act | 41 |
+| the same mail twice | 24 (the key), 28 (the record), 42 (the reader) |
+| a wrong-company client | 20 |
+| a seat asking for another client's desk and memory | 22, 23; again in 39 and at the wall, 32 |
+| a service login writing a table directly | 15, and the snapshot of every chain piece |
+| a decision from someone who is not the CEO, with a real sign-in; a stranger who tries to sign up | 16, 26, 27 |
+| a desk grown very large | 22 |
+| his one-line order as a full brief, his turn carrying the page he is on | 29, 39 (the plumbing); 44 (the brief, live) |
+| a second job for the same client starting with what the first one learned | 24, 31 |
+| an idle hour with zero model calls; a stopped engine with an open run shown as stopped | 34, 35; the idle case in 43; the hour in 44 |
+| the client's mail read by one real reader under its own login, refused for another source | 28, 42 |
+| one due time that wakes its owner once and advances nothing | 33 |
+| §4's two arms, for his blind judgement | 44 |
+| N.11's two routes | 37; live in 44 |
+| `[1b]`: the missing tool; the check's row on a result; the spec's inputs in the slice; the caller's reason; the brief's assumptions; the card's short front | 24, 40, 22, 20, 24, 24 |
+
+| Left by (PLAN.md §12) | What | Piece |
+|---|---|---|
+| 12 | what the bare seat reaches | M2, 32 |
+| 12 | a tool server never set again under a held key | 39 |
+| 12 | the maker's line on its subscription login | M1 |
+| 6b; 14 | the first seeding file's rows proof; forced row security lifted and put back in the same file | 15, and every later seeding file |
+| 7b, 10 | the lock functions and `pg_notify()` by name, PUBLIC's taken away | 21 |
+| 8 | a login with no row; a beat counts at commit; a second process of one login | 34 |
+| 9 | sign-up open | 16 |
+| 9 | the first sender's cases; a policy evaluated as `authenticated` | 19, 16; the lost "look" in 35 |
+| 10 | the pool's ceiling; the clock's version row and loops; a refused start; who imports the clock library | 33 |
+| 14 | `pg_maintain` on the liveness table: the beat's wait bound | 34 |
+| 14 | the platform's baseline no committed text holds | 16 |
+| 14; 8 | a readiness on a row never observed | 37 (its first writer) |
+| 14; 11 | the additions report's subject grammar; the first office runs the report | 30 |
+| 7b | the API half of the stranger's proof | 16 |
+
+## 8. Order
+
+At the opening, beside each other: `E1`, `E2`, `M1`, `M2`. Then, one at a time:
+`15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27 → 28 → 29 → 30 → 31`, then
+`32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45`. Piece 32 touches no chain file and may be
+built beside the chain lane once M2 has answered. Piece 36 waits for his yes to E2; 44 for his look at E1 and for
+M1's answer. Nothing else waits on him.
+
+## 9. Risks
+
+1. **Thirty-one pieces.** What holds the stage is the order — the story green on paper at 31, life at rest on his
+   screen at 35, the story by itself at 43 — and that every piece ends with locked tests green. No date is
+   promised before pieces 15 and 16 have shown what a piece costs.
+2. **The hand-written texts grow with every table.** That is the discipline that stops a writer judging itself;
+   its cost is the test hand's on every chain piece and is measured on piece 15.
+3. **The wall may not hold around the maker's runtime as it is; the maker's terms may not carry a resident seat.**
+   Both are measured at the opening (M1, M2), before anything rests on them; either comes to him as what it is.
+4. **A scripted story taken for a living one.** The script is a test fixture; what he is shown is named each time.
+5. **The quota.** The F-x and F-h pieces are Fable 5.2's and are not lowered to fit a week; the first real figure
+   is told to him at 45, earlier if two pieces already show it.
+6. **The bench run's length** grows with the battery; it is recorded at every whole run.
+
+## 10. What the audits changed, and what was not taken
+
+One blind pass each on 2026-12-08: GPT-6.2 Astra at xhigh (`ASTRA.md`: 8 A, 19 B) and Fable 5.2 at high
+(`fable-audit.md`: 3 A, 15 B, on the cut; 8 on the adaptation). They agree on what matters.
+
+**Taken from both:** the chain lane's order — a table before the door that needs it (events and alerts before the
+law, runs before the desk, memory before the birth), the register's rows early, the wrong-company case moved to
+the jobs piece; the maker's terms and the wall measured at the opening; E1 and E2 at the opening, and the rival
+synthesis named to him as his decision instead of being set aside; the pieces cut again (15, 16, 17, 18, 24, 30 and
+33 of the draft); the anchor moved after the story on paper and again at the verdict, and the seeded rows proven
+by their exact difference; the story's assertions locked and its paper pass said for what it is; the needs check
+moved from the birth to the move into working, the order and its key kept; the gate's evidence as the tool door's
+own row; the caller's reason asked of work parts only; the idle proof moved to where a model carrier exists; the
+reader's login as a fifth login of its own piece; the counterpart as the office's master with a birth tool; the
+screen offered first for what is real at rest.
+**From Fable alone:** his sign-in's way to a door built in piece 16 and used over HTTP by every later piece that
+needs his act; the wall's two layers, canaries, no shell network, die-with-parent; the stub constructible only on
+the bench; B70's proof as a case over the runner's configuration, not a hook switched off; the halal step as one
+function with two call sites.
+**From Astra alone:** the two crash windows of the executor told apart by a counting receiver; an outage that
+consumes no attempt; a delivery gated under any name; four records kept apart at the artifact (check, choice,
+release, the client's approval); the two arms walled from each other; the second auditor chosen by what an error
+costs; a positive and a negative read on the same endpoint; the generated types and the runtime's sub-agents.
+
+**Not taken, with the reason:** Fable's note that a model check of the claim is more than the stage needs — it
+stays a question answered on paper in piece 21's SPEC, and nothing is installed without his word. Astra's reading
+that every `[1b]` rule be proven by a machine — where code can hold only the form (independence, a thin book, an
+assumption's truth), PLAN.md now says so and the judgement stays the master's and the checker's.

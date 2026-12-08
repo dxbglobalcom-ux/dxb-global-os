@@ -7,7 +7,9 @@ plan's, as he approved it and as its blind audits and the rival synthesis shaped
 leaned on the earlier build: nothing is carried, read as a contract, repaired or moved. The blind audits of this
 rewrite lie in `zero/` (`ASTRA.raw`, `fable-audit.md`; what each found and what was done with it: `zero/WEIGHED.md`;
 the audited draft: `zero/blind/PLAN.md`). What is not measured is marked UNVERIFIED and listed in §8. A sentence marked
-**[lead, 2026-12-07]** is this rewrite's own addition, listed for his yes in §10.
+**[lead, 2026-12-07]** is this rewrite's own addition, listed for his yes in §10. A sentence marked **[1b]** entered
+with the adaptation of 2026-12-08, written before stage 1 was cut: his rulings of 2026-12-07 evening and night, and
+what the board's rows ask since the scan of 2026-11-22 (`stage-1/rescan/WEIGHED.md`; listed in §10, landed in §13).
 
 ## 0. What this is, in one paragraph
 
@@ -82,7 +84,9 @@ is for his eye: the first living screen is stage 1's.
   whole period moves to the archive by a versioned change. The one exception is a conversation he orders deleted
   (C52): the conversation, its turns and its share of the day summary are removed, the deletion itself is one audit
   line with its count, and the job with its brief, approvals and money rows stay
-  <!-- CEO-OK: board-reordered-on-the-foundation-six-decisions-his-yes-2026-11-22 -->. Tests do not sweep rows: each
+  <!-- CEO-OK: board-reordered-on-the-foundation-six-decisions-his-yes-2026-11-22 -->. **[1b · C52]** What the
+  holding learned from it and already keeps as memory stays too, unless he says that goes as well (the same yes;
+  the boundary as the order file drew it). Tests do not sweep rows: each
   creates a company of its own and asserts inside it. A person's data — a client's contact, a shop's buyer — sits
   in columns that can be blanked by one audited door while the row and its money stay (a tombstone), so a lawful
   request to erase can be met without breaking append-only.
@@ -98,7 +102,11 @@ is for his eye: the first living screen is stage 1's.
   account can be made — anonymous, a one-time code, an invitation, the platform's admin key — is closed or held
   by the install step alone. Stage 1's identity piece does it on the bench and turns the case that today holds it
   as OPEN. It follows that a client's own workspace (wishes §7, the social-media department) is not a sign-in to
-  this instance; where clients sign in is designed with that office.
+  this instance; where clients sign in is designed with that office. **[1b · B32]** The guest of the entrance —
+  someone who is shown a set dashboard and can press nothing, and later his own staff (his note of 2026-11-28, B32)
+  — is designed with the entrance, which is drawn last (B32). A separate copy shown with example data stays inside
+  what he approved; a second identity on a real instance, or anyone else's sight of real data, is his decision,
+  asked with the entrance. One human signs in.
 - **Construction and company are separate instances** (wishes §14). The bench's guard refuses every database the
   bench did not make; nothing of the construction — no test, no test row, no stale item — ever connects to the
   company's instance.
@@ -110,7 +118,7 @@ company or a brand, flagged which; currency, jurisdiction), `clients` (a company
 client's people, and which of them may speak for it — N.5), `channels` (a company's shop front or account on a
 platform — its own site, a marketplace, TikTok, Instagram, a mailbox; each row says its platform, the country it is
 opened and run in, whose account it is and who pays — N.6), `projects` (a company's; they gather jobs and lines
-under a budget and an objective), the deal's chain (N.10), then the shared org: `departments` (a cupboard of specialists, checklists, examples
+under a budget and an objective), the deal's chain (N.10), then the shared org: `departments` (a cupboard of skills, checklists, examples
 and lessons — no head on a job's path), `agents`, the library, tools, settings. The shared org is the holding's and its slugs are unique in the holding; what a company owns —
 clients, channels, projects — is unique inside that company. A job's client must belong to the job's company, and every row hanging from a job carries the same
 company — by composite keys, so the database refuses a mismatch. One truth each for a tool (one row that pins and library entries point at) and an agent's status. An agent's home
@@ -140,8 +148,9 @@ possible are there. What is built now is the boundary a seat meets (C).
 - **Every door checks authority, not only identity:** the run is the part's current attempt (F), the agent is
   active, its seat on that job allows the act, and what it reaches — a desk, a file, a library item, a memory entry,
   an event — lies inside that job's company and client or is shared by grant. The role ceilings are reference data.
-- A seat's runtime starts no worker the run does not record: the runtime's own sub-agents are off, and a specialist
-  is called through the desk, where it shows by name with its cost (wishes §7).
+- A seat's runtime starts no worker the run does not record: the runtime's own sub-agents are off, and a separate
+  hand — a specialist for a part that does not depend on the rest (§4, rule 2 **[1b]**) — is called through the
+  desk, where it shows by name with its cost (wishes §7).
 - An agent holds no database login and no credentials. The tool door runs inside the seat runner's own process, bound
   to the run in code the model cannot reach (the session runtime's in-process tool server; tried at stage 0 — piece 12:
   the binding lives in the handler's closure and nothing the model writes moves it; a server is replaced only by
@@ -358,7 +367,12 @@ decided and why. His own choice for an employee is never overwritten (N.11).
   then the desk read taken at the start; then conversation, appended only; last what changes per turn — recalled
   memory, new desk entries, the open-items list. No clock in the standing layer.
 - **The standing layer is one shared text** **[lead, 2026-12-07]** — the constitutional discipline and the Islamic
-  conduct every agent inherits, Hamza included, with the holding's mission and vision (wishes §0, §7, §12). It
+  conduct every agent inherits, Hamza included, with the holding's mission and vision (wishes §0, §7, §12) —
+  **[1b · B64, C41]** and with them, on the lead's proposal shown to him with the text (stage 1, E1), its driving
+  force and its principle: the four sentences are his and stand as he wrote them, and his K9 sent them to the site
+  and to Hamza's briefing — that every seat carries them is the proposal (his K9 of
+  2026-11-02 <!-- CEO-OK: rapor2-decisions-his-yes-and-rulings-2026-11-02 -->; the three rewritten on
+  2026-11-23 <!-- CEO-OK: holding-mission-vision-principle-rewritten-2026-11-23 -->). It
   reaches every seat on every model word for word from one source, and a gate fails a run whose context lacks it.
   The text is written from his wishes, his directives and the ledger, and shown to him before the first live seat
   reads it (stage 1). Hamza's own name, character and authority, as the wishes file describes them (§6), are his
@@ -483,7 +497,9 @@ types, its seats and tools, the outward acts it may ask for, what it spent and w
 
 **The test reports; it does not forbid.** When an office is added or changed, a ruler lists every hand-written change
 that fell outside the office's own place. Each is then either moved in, or named as a change to the foundation — a
-new lane, a new event type, a new kind of artifact, a change to the proxy — versioned and said as such. Known now:
+new lane, a new event type, a new kind of artifact, a change to the proxy — versioned and said as such. **[1b · B86]**
+Once the holding writes its own code as a job type, a change to the foundation itself stops at his approval — which changes count as such is B86's own plan's to say (the recommendation he
+took on 2026-11-22, B86 <!-- CEO-OK: holding-builds-on-itself-row-opened-2026-11-22 -->). Known now:
 B43's remote lane (provider concurrency, restart and poll) and its pass-through paths in the proxy. So "yama
 istemiyoruz" is measured on every addition: nothing reaches the base unseen. The new "media" event channel stays his
 open decision at B43's rank (2026-10-26).
@@ -725,7 +741,7 @@ earlier to inherit, each area is given its home here; its screen is B32's, drawn
 | 2 | Departments | `departments` — the cupboards of specialists (§2 B) | stage 2 |
 | 3 | Masters and standing owners | the owning seat role of each job type; the owner of each line (§2 D) | stage 2 |
 | 4 | Specialist employees | `agents` — home department, extra assignments, status, model and effort; the lifecycle door HR works through | stage 2 |
-| 5 | Sub-agents | the runs a seat opens for a specialist it called, each with the caller's reason (§2 D, §4) — seen, stopped like any run, and bounded by which specialists a job type's master may call | seen from stage 1; its stop at stage 2 |
+| 5 | Sub-agents | the runs opened for a separate hand the master called for an independent part (§4, rule 2 **[1b]**), each with the caller's reason (§2 D) — seen, stopped like any run, and bounded by which hands a job type's master may call | seen from stage 1; its stop at stage 2 |
 | 6 | Projects | `projects` — a company's, over jobs and lines, with budget and objective (§2 B, N.7) | stage 2 |
 | 7 | Tasks | jobs and parts — why each exists, who does it, on which model; priority, owner, stop, cancel (§2 D, §2 F) | thin at stage 1, full at stage 2 |
 | 8 | Model usage | attempts; the register, the router's rules, the per-employee choice (§2 G) | stage 2 |
@@ -781,7 +797,11 @@ design therefore rests on one rule: **the desk is written whole and read in slic
 2. **A part leaves two things:** its artifact, as a file, and a short result on the desk — what was made, what was
    decided, where it lies — whose length the door limits. A session's transcript never enters the desk.
 3. **The desk read is cut by code, for one part, inside a budget.** A seat receives the brief, the plan in force, its
-   own part's spec, the short results of the parts it depends on, and the notes addressed to it. Everything else is on
+   own part's spec, the short results of the parts it depends on, and the notes addressed to it. **[1b · B41]** When
+   the master cuts a large job, a part's spec carries its inputs — what to read, which section of it, and why — and
+   the slice is the code's cut above plus those inputs, where the seat's authority reaches them and inside the
+   budget; the brief and the decisions in force are never dropped for them, and never another planner's entries
+   (§4, rule 5). Everything else is on
    the desk by id and is opened one entry at a time when needed. When the slice would pass its budget the assembler
    hands headlines in place of bodies. On a desk of a million tokens a seat still reads a few thousand.
 4. **A large job folds.** Parts are grouped; the master sees a group's summary, not a hundred results.
@@ -809,7 +829,11 @@ lives for a part and is disposable. The desk lives as long as its job and holds 
 what is true of a client, of a company, of the holding; the job type's book is its curated part, the craft. They meet
 at three points and nowhere else. (1) **At a job's birth memory is read once:** the few entries that match the client
 and the company are written on the desk as the client's card, so every seat receives them in its slice and no seat
-runs its own recall. (2) **While the job runs, seats work from the desk;** memory is opened one entry at a time when
+runs its own recall. **[1b · B87]** The card has a short front — who the client is, its brand, its language, what it
+liked, what it does not want — that reaches the master at every job's start; the rest stands behind it by address
+(the logo file, approved work, correspondence) and is opened on need; the fixed things are asked of the client once,
+at its first job (his yes of 2026-12-07 night
+<!-- CEO-OK: three-links-additions-and-the-clients-card-his-yes-2026-12-07 -->; the form is input for B87's design). (2) **While the job runs, seats work from the desk;** memory is opened one entry at a time when
 a seat needs it. (3) **At the job's close what lasts is proposed into memory** — what was learned of the client into
 memory, a lesson of the craft into the book's notes; the desk goes to the archive. Who accepts (the lead's rule,
 2026-11-28): what a job learned of a client is proposed by the job's master and accepted by Hamza, as a department's
@@ -842,7 +866,16 @@ here in this plan's words, because the files that numbered them are gone:
 2. **The master of the job's type owns the job** — chosen by the job, not by the department. It plans, builds the
    whole, and calls a specialist with a recorded reason, through the holding's own desk, shown by name with its cost
    on the job; no department head stands on a job's path. When it splits work it writes the seams first and tries
-   the whole itself.
+   the whole itself. **[1b]** His ruling of 2026-12-07 evening, taken with the engineers on the evidence below
+   <!-- CEO-OK: one-master-per-office-a-library-of-skills-no-agent-chains-2026-12-07 --> (wishes §7): work whose
+   parts depend on each other stays with that one master from start to end — no chain of agents or specialists is
+   put on it, and what a specialist knows reaches the master as a skill from the library. A second maker is opened
+   only for work that does not depend on the rest, with the caller's recorded reason; the parts a job's class fixes
+   — a check, the screening, a second plan and its judge (rules 3 and 5) — stand beside this and are not makers
+   called by the master. What code can hold of it is the form — the owner, the declared dependencies, the versions
+   of the inputs a part's spec names, the reason; whether a piece of work is in truth independent is the master's
+   judgement, and the check tries it (the lead's, not his sentence). Every office is run by one master; the lead reads "the office's master" and "the master
+   of the job's type" as one, an office's job types all having that one owning master (the lead's reading, not his sentence; the row that carries it is decided with the shape's full contract, stage 2).
 3. **Checks are parts fixed by the job's class, and they verify.** A fresh eye checks against the brief and never
    competes with it. Client work is checked by one seat that reads it and tries what runs; a second, blind check is
    added only on valuable or risky work and on money and contracts. Visual work is held beside what the client
@@ -864,7 +897,30 @@ here in this plan's words, because the files that numbered them are gone:
    unchanged (§2 H).
 
 The job type's book is B64's (`B64.md`, the playbook note): prepared ahead and checked, signed by the type's master,
-a liking or a rejection on one job staying that job's feedback. This section adds no mechanism to these rules. It
+a liking or a rejection on one job staying that job's feedback.
+
+**[1b · B41] The book's form and its life** — his yes of 2026-12-07 night to the proposals drawn from the three
+system links <!-- CEO-OK: three-links-additions-and-the-clients-card-his-yes-2026-12-07 --> (their full text: `B41.md`,
+"A second reading"; a yes to proposals told in plain words, and unaudited until this adaptation's own audit).
+(1) Every job type's book starts thin: the bar — his approved examples — the done-checks and the tools' places, and
+no steps; steps are written only where a trial showed the bare master failing. (2) At each new model generation a
+book is first run switched off, whole, on its trial cases, and only the sections the bare master still needs are put
+back. (3) A script the master wrote twice enters the book as a tool, on the lesson path B64 already has (the cause,
+a trial case, the master signs). (4) A size limit — a starting value, unmeasured — and no rule standing in two
+books, both checked at signing. (5) The trial cases travel with the book's version. (6) The book names what it needs
+— tools, connections, other skills, data — and code checks that list before the work starts: the job is born and
+its order is kept, it waits on what is missing and says so, and the check runs again at its move into working. (7)
+Every done-check that can be measured is a tool, and the part's result carries the check's own record — the tool
+door's row for that artifact version, not a text the seat writes. (8) When the master cuts a large job, a part's
+spec carries its inputs (§3, item 3). Beside these eight, the lead's candidate, tried at stage 1 and not part of his
+yes: the brief lists the assumptions it made. The foundation carries the rows and the checks that are code; the
+books' content is B64's and B41's, and where code can hold only a form — that a book has no steps, that a script
+was written twice — the judgement stays the master's at signing. At stage 1, on the stage's one book: its thin
+form, (6) for tools — connections, skills and data have no rows yet — (7) with one check tool, (8), and the
+candidate. With the library's full contract (stage 3): (3), (4) as a count and a textual match that warns, (5), and
+the trial contract of (2); its running line is one of HR's lines (stage 4).
+
+This section adds no further mechanism to these rules. It
 records what the evidence gathered on 2026-11-22 says about them — `workers/blind/EVIDENCE.md`, audited blind by
 Astra and by Fable 5.2 (`workers/ASTRA.md`, `workers/fable-audit.md`) — and what the foundation must carry. The
 evidence is about how a model works a job — one master or a team, a fresh checker, a small start — measured on the
@@ -880,9 +936,9 @@ construction's own jobs and trials. Grades are the evidence file's.
 
 **What follows.**
 
-1. **The rules stand as written above.** Nothing in the record contradicts them. A closed list of grounds for
-   opening a second worker, a ban on specialists and any new mechanism for lessons are not supported by the evidence
-   and are not written.
+1. **The rules stand as written above** — rule 2 as his ruling of 2026-12-07 sharpened it **[1b]**: tied work is one
+   master's, and independence of the rest is the one ground for a second maker. Nothing in the record
+   contradicts them. No further list of grounds and no new mechanism for lessons is written.
 2. **The workers are agents in seats, without personas** — his order of 2026-11-22 (§10, decision 6; wishes §7). A
    worker is an agent in a seat: what it does, the tools and data it may touch, the skills attached, a model and an
    effort the owner chooses. No character file is written, loaded or shown. Departments stay; what a job needs to
@@ -892,16 +948,19 @@ construction's own jobs and trials. Grades are the evidence file's.
 3. **The foundation carries this and no more:** the job's owner; parts, each with its caller's recorded reason; parts
    in parallel, a choice that waits on him and a merge part (B84 decision 4, "three hands"); the check path chosen
    from §2 D's inputs as rules 3 and 5 say; a seat's tools as part of what it is given (on 18 Nov the first measured
-   cause of a failed job was a missing tool); the book's version on the job; his verdict as a record (§2 D).
+   cause of a failed job was a missing tool); the book's version on the job; his verdict as a record (§2 D);
+   **[1b]** the inputs a part's spec names, the book's list of what it needs checked before the job starts, a check
+   tool's output on the part's result, and the assumptions on the brief.
 4. **What is unproven is tried inside stage 1 and called what it is.** On the stage's one live job the same master,
    with the same tools and skills, works twice: without a book for the job type, and with one. He judges the two
    deliveries blind; time, tokens and cost are recorded per arm. One job is an indication, for that job type only.
    After it, the rows every job leaves — who was called and why, what a check changed, his verdict — carry the
    measuring. No standing rule is drawn from the one run.
 
-**Not decided here, because nothing proves it:** whether a working team's result is better than one master's; whether
-three hands yields work he praises; whether a one-line order becomes a brief that yields such work — stage 1's test of
-the brief (§6) stays a test, and its remedy is untried.
+**Not decided here, because nothing proves it:** whether three hands yields work he praises; whether a one-line
+order becomes a brief that yields such work — stage 1's test of the brief (§6) stays a test, and its remedy is
+untried. **[1b]** That tied work is one master's is decided (rule 2). The table's own limit stands beside the
+decision: the studies show speed and cost in one direction, and no blind comparison of quality by his eye exists.
 
 ## 5. The parts, and who writes them
 
@@ -1005,7 +1064,11 @@ are read first.
   run shown as stopped; the client's mail read by one real reader under its own login, refused when it files for
   another source; one due time that wakes its owner once and advances nothing. On the live job, §4's two arms —
   without the job type's book and with it — are delivered for his blind judgement, each with its time, tokens and
-  cost: an indication, not a proof.
+  cost: an indication, not a proof. **[1b · B41, B87]** The stage's one book is written in its thin form; tried with
+  it: a job whose book names a tool its seat lacks is born, waits and says what is missing; a part's result carries
+  its check's own record; a slice cut from the inputs its part's spec names; a work part handed to a separate hand
+  refused without its caller's reason; the brief of his one-line order with its assumptions, as a trial; the client's card
+  reaches the master with its short front. The stage's own cut is `stage-1/BUILD.md`.
 - **Stage 2 — each part to its full contract:** rules and locked rules, the three carriers, relay and override, his
   release at the outward door, the approval card's acts; the executor's retry and park; the proxy, the register,
   the router and attempts; capacity per lane; stop, cancel and his stop; patterns, value tiers and checks as parts;
@@ -1233,6 +1296,35 @@ and settled the same day: see n.
 - k. **The board's law 3 names a spec that no longer exists.** Proposed wording, his to decide: "New design goes
   into the plan and the contract text that own the part, as a registered adaptation — never into a second plan."
 
+**The adaptation of 2026-12-08 — written before stage 1 was cut.** The 26 board rows changed since the scan of
+2026-11-22 were read against this plan and every item that asked something was checked at its source
+(`stage-1/rescan/WEIGHED.md`). The adaptation writes into this plan what he had already decided and what the lead
+proposes inside the approved scope. It was audited blind by two on 2026-12-08 and corrected to both
+(`stage-1/ASTRA.md`, `stage-1/fable-audit.md`). Items o to q rest on words of his already given; item r is the
+lead's own and is listed here for his yes, as §10's rule for a lead's addition asks. Its sentences are marked **[1b]**:
+
+- o. **His ruling of 2026-12-07 evening — one master per office, a library of skills, no chain of agents on tied
+  work** <!-- CEO-OK: one-master-per-office-a-library-of-skills-no-agent-chains-2026-12-07 --> — §4, rule 2, "What
+  follows" 1 and 3, "Not decided here". Gone with it (LAW A): the sentence that left "whether a working team's
+  result is better than one master's" undecided for tied work, and "a closed list of grounds for opening a second
+  worker, a ban on specialists … not supported by the evidence and … not written" — his ruling gives the one ground
+  for a second maker. Wishes §7 still says beside it that the master "calls specialists with a reason" and that a
+  specialist shows by name: this plan reads a specialist as that separate hand for independent work, and the two
+  lines of the wishes file are named to him once. His confirmation of the same night that the way of
+  working of §3 and §4 stands as written <!-- CEO-OK: working-system-as-written-confirmed-again-2026-12-07 --> is
+  about the cut into parts, the fresh sessions and the desk, and changes no text.
+- p. **His yes of 2026-12-07 night to the eight points of the book's form and life and to the form of the client's
+  card** <!-- CEO-OK: three-links-additions-and-the-clients-card-his-yes-2026-12-07 --> — §4, §3, §6 stage 1.
+- q. **Three sentences that complete what he had already said:** the driving force and the principle beside the
+  mission and the vision in the standing text (§2 I); what the holding learned from a deleted conversation stays as
+  memory unless he says otherwise (§2 A); a change to the foundation made by the holding's own code work stops at
+  his approval (§2 M).
+- r. **The lead's own, for his yes:** the four sentences of the holding in every seat's standing text, shown to
+  him with that text (§2 I); the brief's list of assumptions as a trial of stage 1 (§4); the guest of the entrance
+  named and left to his decision with the entrance (§2 A); where each later need of the rows lands (§13) — a
+  sorting that designs nothing. Where a prospect, a subscriber and a buyer's data live is not decided here: it is
+  an open question of §13, and a solution that widens who counts as a client or what is made before a deal is his.
+
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
 ## 11. Not in this job
@@ -1283,3 +1375,28 @@ company database still stood is read as a duty of the company's first install.
 | 5, 6b, 6c, 7, 7b, 9, 9b, 10 | the points of the company's platform no row above names, each read at its source in `stage-0/piece-14/OPEN-CONDITIONS.md`: a login's own persistent setting; the anchor never moved once a database that is not disposable holds the chain; a role named `os_…` that stood before the chain; the texts' reading under a role that may not read every table; where the passwords of the three platform roles that read everything live; the selection run before the chain's first file; what the installer holds on `os` before a file runs; what a policy's names resolve to and who passes row security without a policy; the rows proof with the engine stopped | stage 5 (§6) | each on the twin, then on the instance |
 | 14; 13 | the bench's own named limits, none a later stage's: the stop cases and the lock runner do not contain their process trees on a path that is already red; a make that loses the host lock in its middle also answers `LOCK_REFUSED`, and an `up` killed as it is refused dies without its line — what it made stands and the next run refuses `instance-stands`; a cluster made after 2038-01-19 has a signed identifier and the rows' guard fails closed; the lockfile's optional peers (`jiti`, `jsdom`, `lightningcss`) are pruned at the next lockfile change; and the limits each piece named with its reason (`OPEN-CONDITIONS.md`, the rows marked limit) | whoever next changes that part of the bench | read there before the change |
 
+
+## 13. What the board's rows ask since the scan, and where each lands [1b]
+
+The re-scan of 2026-12-08 (`stage-1/rescan/`). What belongs to stage 1 or to a decision of his already given is
+written into the sections above. What follows is later stages' and later rows': each has its home here, and nothing
+is designed for it before its rank. A row's own state is said, because most of these are designs or ideas their rows
+mark as untried.
+
+| Rows | What the row holds | Its state in the row | Lands in |
+|---|---|---|---|
+| B28 | Postiz keeps the platforms' channel tokens in its own sealed store; its numbers are read while its one key can publish; nine containers with a store, a queue and a workflow engine of their own; comments and messages answered by a boxed tool by itself | Postiz: to be built, on his word; the rest inputs | B28's rank — held against §2 M's boxed-product sentence and the harmony rule, N.5's "a credential that can also write", and the stack's refusals: a named change to the foundation or another hand is decided there |
+| B84, B83, B28 | a box or a tool that calls a model itself (a headless session run by the tool); a local trained ranker | not tried | the first such box's rank: how its calls get a run and their attempts at the model door (§2 G) is a named change; until then no such box runs inside a job |
+| B43 | paid generation through a subscription connected over MCP first, an API second | in force (his word of 2026-12-07) | B43's rank, with its remote lane (§2 M): where the sign-in lives, its run row, its enforceable maximum (N.6) |
+| B30 | a spare search service: spending past its free balance stops at him | in force, at its rank | B30's rank (stage 3): N.6 gates a paid call that is not generation singly until a row brings a card — the row brings its balance as a named change |
+| B84 | outreach: an opt-out that stops every later send, the recipient's country and consent as the classifier's inputs, a stop on bounce or complaint rate; public measuring tools a stranger uses | "not now" (the row's decision 9) | stage 2's outward door, at B84's client-finding leg (N.6); the public tools with the server's row (N.5) |
+| B83 | the customer desk: every edit a row; sending alone per path and client after a count of unedited sends; a sector lesson only where the client's contract allows; a spoken order from a page | designs; the spoken order an idea | the customer desk's rank (stages 2 to 4): named changes to §2 H and to memory's door (§2 I); the page with the server's row |
+| B83 | a measured before and after kept beyond its job; the cost of winning a client; one ledger per title | ideas; the lead's design | stage 3 — the money records and the measurement record's readers, read before that stage's contracts |
+| B05 | invoices numbered without a gap, with buyer, country and tax line; received invoices as documents on expense rows; a month closed on a fixed day; tax figures per country | the lead's design, not audited; the row frozen | stage 3, part 16 — read against B05's leg before its contracts are signed |
+| B88 | what the goods kind asks — a provision for expected returns and chargebacks entered with each sale (not the refund itself), who releases money per order, volume | nothing planned | the Trade Office's own plan, read before stage 2's contracts (§2 M, §6) — unchanged |
+| B89 | the device farm: a pool of devices each holding one lease, acts by driving a phone, a device's own health and stop, some three hundred accounts | the row's own words: virtual phones, fifteen first, for advertising and sales; no plan yet — the talk comes first | nothing enters before his talk, and no place is reserved for it here |
+| B64 | the seat's life (HR): a seat role created whole or not at all with its policies; the status moves, a suspended seat's open parts returning to the queue; an autonomy step on a seat; an owner and a deputy per critical capability | the lead's design, not audited | stage 2, the lifecycle door (§2 O, area 4); its daily lines at stage 4. Stage 1 already holds what a first job needs: an active seat, its narrow grant, the company-and-client boundary |
+| B72 | a restore clears the image's default privileges on `public`; the vault's root key travels with the backup once the vault is used | measured; open | stage 5 (§6), beside the points of §12 |
+| B32 | the guest of the entrance; his own staff later | his note | the entrance's design, drawn last (§2 A) |
+| B84, B83, B28, B88 | people and businesses who are neither a client nor a buyer — a prospect approached or given a sample, a list's subscribers, opt-ins | inputs; client-finding is held "not now"; B88 leaves prospects' data to its legal study | an open question for the shape's full contract (stage 2): where they live, what may be kept of them, and whether work is made before a deal. A solution that widens who counts as a client, or opens work before a deal, goes to him. Stage 1 bakes in no rule that a client has a deal |
+| B28, B84, B43, B30 | of the rows above, what stage 1 already binds | — | two boundaries proven at stage 1 and not waiting for those rows: no model is called outside the model door, and no credential that can write is given to a reader |
