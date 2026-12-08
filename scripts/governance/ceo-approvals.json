@@ -4632,5 +4632,13 @@
     "verbatim": "Tamam, evet. Devam edebilirsin. Ben bilgisayarın başındayım. Yani bir şey istedim benden. Şifre kutusunu getir önüme. Çünkü gideceğim.",
     "conditions": "Said in the conversation with the foundation's lead (session 10ea15d2) at about 12:00, asked as: the one-line correction of the machine's security wall, one password box. The first run on it was refused by the kernel's own check and changed nothing; the corrected script asks for his password once more and does the same edit, with the kernel part it needs loaded first and named for the restart.",
     "where": ".planning/quick/20261117-temel/stage-0/piece-14/SPEC.md §6.6, §7 · .planning/quick/20261117-temel/stage-0/piece-14/evidence/fix-the-wall.sh · .planning/quick/20261117-temel/PLAN.md §12"
+  },
+  "system-stands-on-the-subscription-and-the-sdk-not-raised-again-2026-12-08": {
+    "date": "2026-12-08",
+    "what": "The holding's system is built, as the plan has it, on the subscription, on the maker's SDK and on everything Claude offers; the plan stands. Nobody is offered a subscription: the holding works as every builder on a subscription does, and other subscriptions come when the work has grown. The question of the maker's terms for a subscription seat is not brought to him again. On the same word: very important things are written by Fable 5.2 at high only; the lead decides by the situation whether it manages at xhigh or at high.",
+    "verbatim": "Ya biz kimseye abonelik şey yapmıyoruz. Öyle bir şeyimiz yok. … Bunu bana getirmene gerek yok. 7/24 açık olan ama sürekli %7/24 token harcayan şey yapan bir şey değil yani. Bütün vibe coder'lar abonelikle çalışıyor. Biz de vibe coder'ız. O kadar. … Şimdilik biz planımızı devam ettirelim. … Sistemi biz abonelik üzerine, SDK sistemi üzerine ve Claude'un bütün her şeyini, özelliklerini kullanacak üzere kuruyoruz. … biz şeyimize bağlı kal, tamam mı? Hani önceki planımıza. || Yani çok önemli şeyler sadece Fable High ile yazılsın. Ve kişi karar versin. Fable X High ile mi yönetecek yoksa Fable High ile mi? Yönetimi de kendisi karar verir durumuna göre.",
+    "conditions": "Said when the lead reported the reading of the maker's pages (stage 1, M1). The reading stays as a record of what the pages say; no risk, choice or recommendation is drawn from it.",
+    "session": "Fable 5.2 session 6c52e4a4 (the foundation's lead) — dictated by him in the conversation, 2026-12-08 about 15:05.",
+    "where": ".planning/quick/20261117-temel/stage-1/M1/MEASURED.md · .planning/quick/20261117-temel/stage-1/BUILD.md §5"
   }
 }

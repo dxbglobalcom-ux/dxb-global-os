@@ -42,32 +42,10 @@ helper's full report is in the lead's conversation of 2026-12-08 (session 6c52e4
 - An experimental, undocumented `usage_…` method exists in the installed package only. The status line's input
   carries `rate_limits` after the first response; whether it runs headless: not found.
 
-## The lead's weighing (session 6c52e4a4, 2026-12-08)
+## Settled by him, 2026-12-08 <!-- CEO-OK: system-stands-on-the-subscription-and-the-sdk-not-raised-again-2026-12-08 -->
 
-1. **The road is not closed, and the plan does not change.** His standing word (2026-12-07) is that a
-   commercial-use clause is one line of fact, never the reason a road is closed; the holding uses its tools for its
-   own work and for the clients who come to it. Stage 1 runs on the bench, with the holding's own subscription, for
-   the holding's own trial: nothing of it is offered to anyone, and no third party signs in — the one thing the
-   maker's pages plainly forbid is not what the holding does.
-2. **The fact, in one line, for him:** the maker's pages point anyone who *builds a product* on its agent runtime
-   to a key or a business plan, call the subscription a plan for "ordinary, individual use", and reserve the right
-   to act "without prior notice" — so a holding whose workers all stand on one personal subscription can lose them
-   in one day. That is a risk to continuity, not a question of permission.
-3. **What the design already does about it, and what piece 37 must keep:** PLAN.md §2 G makes a maker and its
-   connector rows, not code — "a key route through the one proxy, or a subscription through that maker's own session
-   runtime" — and moves a failed model's work to an equal brain of another maker. Piece 37's contract therefore
-   holds the seat's carrier behind one interface, so that the same seat runs on the subscription, on a business
-   plan's sign-in or on a key by a change of a register row; no door, test or gate may assume the subscription.
-4. **What is his, and when:** before the key turns and real client work rests on the seats (stage 5), which of the
-   three the company's workers stand on — the subscription as it is, a business plan (the commercial terms allow
-   powering what a company offers its own clients), or a key with a prepaid balance. Each is money and his click.
-   The lead's recommendation then comes with the measured cost of a part (piece 44) — not before.
-5. **Reading the window without a session** is answered well enough for piece 37: the runtime's own
-   `rate_limit_event` (status, reset time, utilisation, the window's kind) is the engine's reading; the
-   experimental usage method is not built on.
-6. Not settled by a reading: which regional terms bind the holding. It changes nothing in what is built.
-
-## Owed
-
-Point 2 is said to him once, in one line, at the next report. Point 4 comes to him before the key, with the cost
-measured.
+The plan stands as written: the holding's system is built on the subscription, on the maker's SDK and on everything
+Claude offers. Nobody is offered a subscription; the holding works as every builder on a subscription does. Other
+subscriptions come when the work has grown. This reading is kept as a record of what the pages say and is not
+brought to him again; no risk, choice or recommendation is drawn from it. For piece 37 only one technical fact is
+used: the runtime's own `rate_limit_event` is how the engine reads a window without a session.

@@ -147,10 +147,9 @@ is never handed over in its middle; a piece its SPEC shows too large is cut agai
   him with it:* the order file and the board keep that he reads the rival synthesis before the first screen is
   drawn with him, and the board says he has not; his word of 2026-11-29 says when screens are drawn, not that the
   reading is lifted. He decides. No technical piece waits for it.
-- **M1 — the maker's terms, read now** [the lead]: its line on the subscription login in third-party products,
-  for a resident seat that does client work; and how a window is read without a session. If the line does not
-  carry such a seat, it goes to him once — the other road is a key route, which is money and a later stage's
-  proxy.
+- **M1 — the maker's pages, read** (2026-12-08, `M1/MEASURED.md`): the plan stands on the subscription and the SDK
+  — his word of the same day; nothing of it waits on him. The engine reads a window from the runtime's own
+  rate-limit event.
 - **M2 — the wall, measured now** [a helper]: the real launcher inside `bwrap`, harmlessly — whether the
   subscription's login works there, what the runtime itself offers, which of the session process and its shell can
   be walled apart, what the messaging token and socket open (a receipt; no locked case can hold it).
@@ -377,8 +376,7 @@ the model door's stub. Inside it the remaining trials of PLAN.md §6, and a lock
 counter and the attempt rows, which a planted idle caller turns red. An instance that can be opened again for a
 look; the screen on it shown to him as what it is — real processes, a stubbed model. Then the whole bench command.
 
-**44 — the story live.** [the lead; on demand, its receipt bound to a revision] After his look at E1 and M1's
-answer. Real seats on the one site job. §4's two arms from the same starting state, walled from each other — the
+**44 — the story live.** [the lead; on demand, its receipt bound to a revision] After his look at E1. Real seats on the one site job. §4's two arms from the same starting state, walled from each other — the
 same master, model and tools, differing by the book's text — delivered under hidden labels; "put before him" and
 "his blind verdict recorded" are two different lines. His one-line order for an advertisement, live: his sentence
 verbatim, the creative demands, the page, the assumptions. One hour at rest measured on the carrier's own usage
@@ -434,8 +432,7 @@ implies.
 At the opening, beside each other: `E1`, `E2`, `M1`, `M2`. Then, one at a time:
 `15 → 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24 → 25 → 26 → 27 → 28 → 29 → 30 → 31`, then
 `32 → 33 → 34 → 35 → 36 → 37 → 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45`. Piece 32 touches no chain file and may be
-built beside the chain lane once M2 has answered. Piece 36 waits for his yes to E2; 44 for his look at E1 and for
-M1's answer. Nothing else waits on him.
+built beside the chain lane once M2 has answered. Piece 36 waits for his yes to E2; 44 for his look at E1. Nothing else waits on him.
 
 ## 9. Risks
 
@@ -444,8 +441,8 @@ M1's answer. Nothing else waits on him.
    promised before pieces 15 and 16 have shown what a piece costs.
 2. **The hand-written texts grow with every table.** That is the discipline that stops a writer judging itself;
    its cost is the test hand's on every chain piece and is measured on piece 15.
-3. **The wall may not hold around the maker's runtime as it is; the maker's terms may not carry a resident seat.**
-   Both are measured at the opening (M1, M2), before anything rests on them; either comes to him as what it is.
+3. **The wall may not hold around the maker's runtime as it is.** Measured at the opening (M2, `M2/RECEIPT.md`),
+   before anything rests on it; piece 32's contract is written from that receipt.
 4. **A scripted story taken for a living one.** The script is a test fixture; what he is shown is named each time.
 5. **The quota.** The F-x and F-h pieces are Fable 5.2's and are not lowered to fit a week; the first real figure
    is told to him at 45, earlier if two pieces already show it.
