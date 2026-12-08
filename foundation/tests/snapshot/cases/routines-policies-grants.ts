@@ -77,7 +77,7 @@ export function routinesPoliciesGrants(step: Step): void {
     change: () => asTheOwner("grant select on os.parts to os_executor"),
     undo: () => asTheOwner("revoke select on os.parts from os_executor"),
     red: async () => {
-      expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=0 standing=9 functions=3 reference=1", 0);
+      expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=0 standing=10 functions=3 reference=1", 0);
       await expectRedBy(EXPECTED_FIXTURE, { actualOnly: ["grant relation os.parts to os_executor SELECT option f by os_owner stored"] });
     },
   });

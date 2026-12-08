@@ -5,7 +5,7 @@ import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 
 // Piece 14's SPEC §6.3 item 3 (Sol A2, Fable B4): every function of os keeps the house form of BUILD.md's rule for every
-// door of os — read from the catalogue, none by name, so a door a later stage adds is held as today's two are:
+// door of os — read from the catalogue, none by name, so a door a later stage adds is held as today's three are:
 //   SECURITY DEFINER; its search_path setting exactly search_path=pg_catalog, pg_temp — another setting beside it is a
 //   door's own (the rule: "a setting its work depends on is fixed by the door, by name"); no EXECUTE for PUBLIC — an ACL
 //   never written stands for the built-in default, PUBLIC's EXECUTE among it; no grant option on it; and, where a role
@@ -66,8 +66,8 @@ select d.door || ': ' || coalesce(o.offence, 'in the house form') as verdict
  */
 export const doorsJudged = (client: Client): Promise<string[]> => columnOf(client, THE_JUDGEMENT);
 
-/** The real chain's two doors, each in the form: what the judgement says of an instance the real chain built. */
-const THE_REAL_CHAINS_DOORS = ["os.broadcast(text,text,jsonb): in the house form", "os.liveness_beat(): in the house form"];
+/** The real chain's three doors, each in the form: what the judgement says of an instance the real chain built. */
+const THE_REAL_CHAINS_DOORS = ["os.broadcast(text,text,jsonb): in the house form", "os.fn_actor(): in the house form", "os.liveness_beat(): in the house form"];
 
 /** A planted function's head and body in the house form: a definer, its search path fixed as the rule says. */
 const HOUSE = "language plpgsql security definer set search_path = pg_catalog, pg_temp as $f$ begin end $f$";
@@ -106,6 +106,7 @@ const PLANTED = [
 /** What the judgement says once PLANTED stands beside the real chain's doors, written out. */
 const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.broadcast(text,text,jsonb): in the house form",
+  "os.fn_actor(): in the house form",
   "os.liveness_beat(): in the house form",
   "os.planted_any(anyelement): a login may call it, and argument 1 is anyelement",
   "os.planted_born_open(): PUBLIC may execute it",
@@ -138,11 +139,11 @@ const judgedWithThePlanted = (): Promise<string[]> =>
   });
 
 export function everyDoorInTheHouseForm(aCase: Step): void {
-  aCase("piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's two doors, each in the form", LOOK_MS, async () => {
+  aCase("piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's three doors, each in the form", LOOK_MS, async () => {
     expect(await onTheInstance(doorsJudged)).toEqual(THE_REAL_CHAINS_DOORS);
   });
 
-  aCase("piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's two alone", LOOK_MS, async () => {
+  aCase("piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's three alone", LOOK_MS, async () => {
     expect(await judgedWithThePlanted()).toEqual(THE_VERDICTS_WITH_THE_PLANTED);
     expect(await onTheInstance(doorsJudged)).toEqual(THE_REAL_CHAINS_DOORS);
   });

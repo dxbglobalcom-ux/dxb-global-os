@@ -43,17 +43,19 @@ export function whatTheChainDoesNotSee(step: Step): void {
     await expectEqual(EXPECTED_REAL, linesOf(EXPECTED_REAL));
   });
 
-  // Piece 8: the real chain holds a function file since its fourth file, and two since its fifth (piece 9). With os not
+  // Piece 8: the real chain holds a function file since its fourth file, two since its fifth (piece 9) and three since
+  // its eighth (piece 15). With os not
   // os_owner's the runner does not become os_owner, and the installer may not replace a function os_owner owns — so the
   // chain is red at the first door's file by name, broadcast.sql, by the server's words, and still names no owner. The schema's ACL is stored since 0004 granted on it: the
   // new owner takes the old one's place in every item, as grantee and as grantor.
   // A schema's new owner is not its functions' (measured by the check below: no function line differs), and the pass
   // stops at its first refusal — so the second door's file is reached only when the first is the installer's to
-  // replace: os.broadcast alone given to the installer, the pass rolled back again, now at liveness_beat.sql. Since
+  // replace: os.broadcast alone given to the installer, the pass rolled back again, now at fn_actor.sql — the second in
+  // the pass's order of names since piece 15. Since
   // piece 14 (its SPEC §6.3 item 2) the pass first takes back every grant on a door but its owner's: the installer, not
-  // os_owner and holding nothing on the beat, may take back none of the three — the pass names each and stops there,
+  // os_owner and holding nothing on that door, may take back none of its three — the pass names each and stops there,
   // before the file's text would have met "must be owner" (piece 14's evidence/14fix-N-measured.out, M6a).
-  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, liveness_beat.sql; put back: equal", 4 * COMMAND_MS, async () => {
+  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, fn_actor.sql; put back: equal", 4 * COMMAND_MS, async () => {
     await asTheSuperuser("alter schema os owner to postgres");
     try {
       const said = await chainCommand(["up"], COMMAND_MS);
@@ -80,7 +82,7 @@ export function whatTheChainDoesNotSee(step: Step): void {
       await asTheSuperuser("alter function os.broadcast(text,text,jsonb) owner to postgres");
       const again = await chainCommand(["up"], COMMAND_MS);
       expect(again.lines, again.stderr.slice(-1_500)).toEqual([
-        "FAILED functions/liveness_beat.sql the pass cannot revoke these grants on os.liveness_beat: [os.liveness_beat() to os_engine by os_owner, os.liveness_beat() to os_executor by os_owner, os.liveness_beat() to os_intake by os_owner]",
+        "FAILED functions/fn_actor.sql the pass cannot revoke these grants on os.fn_actor: [os.fn_actor() to os_engine by os_owner, os.fn_actor() to os_executor by os_owner, os.fn_actor() to os_intake by os_owner]",
         "CHAIN_RED functions-failed applied=0",
       ]);
       expect(again.code).toBe(1);

@@ -1,0 +1,22 @@
+import { expect } from "vitest";
+import { COMMAND_MS, type Step } from "../../roles/fixtures/the-run.ts";
+import { rowsOffencesOf } from "../../upgrade/fixtures/the-rows-form.ts";
+import { expectRowsPrinted, textOf } from "../../upgrade/fixtures/the-rows.ts";
+import { EXPECTED_CLEAN, linesIn } from "../fixtures/the-comparison.ts";
+
+// Piece 15's SPEC §5 T1.7 (the-chain.md §9 row 1, ASTRA A2): the real chain's rows after a clean build are a committed
+// text, written by hand from SPEC §4 and the rows' form (piece 6b's SPEC §4) — and `rows` prints it byte for byte.
+
+/** How many lines of the text are rows of this table. */
+const rowsOfTheTable = (text: string, table: string): number => linesIn(text).filter((line) => line.startsWith(`row ${table} {`)).length;
+
+export function theRowsAfterACleanBuild(aCase: Step): void {
+  aCase("T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1", COMMAND_MS, async () => {
+    const committed = textOf(EXPECTED_CLEAN);
+    // The committed text is what SPEC §5 says it holds, in the rows' form.
+    expect(rowsOffencesOf(committed)).toEqual([]);
+    expect([rowsOfTheTable(committed, "os.liveness"), rowsOfTheTable(committed, "os.principals"), rowsOfTheTable(committed, "os_clock.version")]).toEqual([3, 5, 1]);
+    expect(linesIn(committed)).toHaveLength(10);
+    await expectRowsPrinted(committed);
+  });
+}

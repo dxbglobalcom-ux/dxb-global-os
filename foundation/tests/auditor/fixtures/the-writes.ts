@@ -69,9 +69,14 @@ function onARelation(relation: Relation): Write[] {
   ];
 }
 
-/** What each function answers its owner when called with a NULL of every argument's type: past EXECUTE, its own answer. */
+/**
+ * What each function answers its owner when called with a NULL of every argument's type: past EXECUTE, its own answer.
+ * os.fn_actor takes none: said in the installer's session become os_owner, it answers the principal of the session's
+ * login, postgres, which has none — NULL, no refusal.
+ */
 const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.broadcast": "22023 os.broadcast: the topic NULL is not a topic of os",
+  "os.fn_actor": ALLOWED,
   "os.liveness_beat": "P0002 liveness_beat: the login postgres has no row in os.liveness",
   "os_clock.create_queue": '23502 null value in column "name" of relation "queue" violates not-null constraint',
   "os_clock.delete_queue": "22004 null values cannot be formatted as an SQL identifier",

@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "piece": "piece-15",
+  "dirs": [
+    "foundation/tests/principals"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/principals/cases/at-first.ts": "89c0b46cfcf80034a1ac185c25811d8a9e5852ee",
+    "foundation/tests/principals/cases/no-login-holds-a-table-of-os.ts": "fc03b5df4ba9c32dc3d723c185417520de020a63",
+    "foundation/tests/principals/cases/no-login-reaches-the-table.ts": "213ba06049b9bec44e4ccfdcdf821182c9ae129f",
+    "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "e6e32c292a0d260f2e5c198448d75baa66fca8b1",
+    "foundation/tests/principals/cases/the-chain-again.ts": "b04cc9b7aae5a0cbf5b30adb803d58078db40860",
+    "foundation/tests/principals/cases/the-comparison-goes-red.ts": "26229597d1dca9ef3741a89450042bce2910db77",
+    "foundation/tests/principals/cases/the-door-answers-the-caller.ts": "0366c86384c96e170982329b7b2cf41a8fe60420",
+    "foundation/tests/principals/cases/the-rows-after-a-clean-build.ts": "98c02a42cc82484950cfe2d67a7f440cf4ecc0e2",
+    "foundation/tests/principals/cases/the-tables-rules.ts": "7dfc0956735f9335e7efd66697f6180ce44665ac",
+    "foundation/tests/principals/expected/real.clean.rows.txt": "5b53a17dfa2f7c3503ff4ba87e528e9dfcb2ca9e",
+    "foundation/tests/principals/expected/real.upgrade.difference.txt": "64b57a027f4e54df64b857cd4411f3198a2bf515",
+    "foundation/tests/principals/expected/real.upgraded.rows.txt": "e96f4ea58000c43b0ae0506581ad3d7fca2b65a9",
+    "foundation/tests/principals/fixtures/the-comparison.ts": "93d9bee9d11a254c9ae072252c17e650cb5f22e8",
+    "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
+    "foundation/tests/principals/fixtures/the-runs.ts": "fb99e494084e4d086708b50570040084ed5be50c",
+    "foundation/tests/principals/on-a-fresh-instance.test.ts": "09fabef2039eec88e49eb1cede0591b1f0f480cb",
+    "foundation/tests/principals/upgraded.test.ts": "37a6c694fd4eab98819728c856843064baf65c93",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/snapshot/fixtures/changes.ts": "fd58206704570f9f28b6fa709460250c86c16fa6",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "56d9cb5801b2579e2a8d0ba789a58017473a1670",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
+    "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
+    "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
+    "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "17b570eeb52a78e0404cc5accc41d4e98bb7dd4f",
+    "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
+    "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
+    "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
+    "foundation/tests/upgrade/real/from.txt": "8e960a8ff70d8ee9a4fab41095a40016e9093acf",
+    "foundation/tests/upgrade/real/rows.sql": "1e0979381060632597e10526f66f5f58f08a27c9",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
+    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.1 at first: exactly the five rows of SPEC §4, value for value — the CEO's, a human with no login and no sign-in, and the services os_engine, os_executor, os_intake and os_reader, none with a sign-in and none the CEO — and exactly one row is the CEO's: his; each login a row names is a role that can log in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=9 sequences=0 (three rows of os.liveness, five of os.principals, the clock's version row)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=8 functions=3 reference=0 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon, authenticated and service_role, each on the installer's session set to it, refused at the schema; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; then as each of os_engine, os_executor and os_intake — request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, each for the session and for a transaction; set role to every other login and to os_owner, and set session authorization, each 42501; a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, saying the same, the answer is NULL; as the platform's API login become authenticated, saying the same, the call is refused at the schema (42501). The sign-in is taken off again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.principals are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood; by the catalogue no login holds a privilege on the table or on a column of it, where os_owner holds every one",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.6 no login holds anything on any table of os: every ordinary table of os, read from the catalogue and none by name — the count said in the message — and for each of the four logins has_table_privilege of every privilege and has_any_column_privilege of every column privilege is false; red when the owner plants a grant of SELECT on one column of os.principals to os_engine — exactly that one — and equal again once the owner takes it back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "the real chain is eight schema files and three function files: the set-up's chain up said CHAIN_GREEN applied=8 standing=8 functions=3 reference=0",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "what the cases set up, they took back: the five rows of SPEC §4 stand value for value, and the rows compare equal to expected/real.clean.rows.txt",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/upgraded.test.ts",
+      "suite": [
+        "piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order"
+      ],
+      "name": "T1.8 the anchor's chain: chain up --root <the seven schema files the anchor holds, the two function files that are not this piece's> → CHAIN_GREEN applied=7 standing=7 functions=2 reference=0; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/upgraded.test.ts",
+      "suite": [
+        "piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order"
+      ],
+      "name": "T1.8 the rows the upgrade is owed with: foundation/tests/upgrade/real/rows.sql given by the platform's superuser, as the bench command gives it; rows taken — before — exit 0, and different from the rows taken before the giving",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/upgraded.test.ts",
+      "suite": [
+        "piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order"
+      ],
+      "name": "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=1 standing=8 functions=3 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/upgraded.test.ts",
+      "suite": [
+        "piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/upgraded.test.ts",
+      "suite": [
+        "piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    }
+  ]
+}

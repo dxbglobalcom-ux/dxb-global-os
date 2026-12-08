@@ -34,7 +34,7 @@ const B_ONLY = [
   ...["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"].map((privilege) => `grant relation os.notes to os_owner ${privilege} option f by os_owner stored`),
   "grant relation os.notes to os_reader SELECT option f by os_owner stored",
   "index os.parts valid t replident f clustered f def CREATE INDEX parts_code_idx ON os.parts USING btree (code)",
-  "ledger 10 9005-grade-size-notes.sql schema 84045c55951c232b139cd8a61ce7840d4d8051e0cf32b430fb055ec0dd56a20d runner 1",
+  "ledger 11 9005-grade-size-notes.sql schema 84045c55951c232b139cd8a61ce7840d4d8051e0cf32b430fb055ec0dd56a20d runner 1",
   'reference os.kinds {"name": "bolt", "label": "Bolt, steel", "weight": 0.1}',
   'reference os.kinds {"name": "pin", "label": "Pin", "weight": 2.5}',
   "relation os.notes kind r owner os_owner persistence p rowsecurity f force f replident d options -",
@@ -69,10 +69,10 @@ export function theTextsCases(): void {
       expect(rowsOffencesOf(readFileSync(path, "utf8"))).toEqual([]);
     });
 
-    it("a.rows.txt holds the three rows of os.liveness, the five rows given, the clock's version row and the two sequences; b.rows.txt the same three, five and one, the seeded row and the same two", () => {
+    it("a.rows.txt holds the three rows of os.liveness, the five rows given, the five rows of os.principals the real chain seeds, the clock's version row and the two sequences; b.rows.txt the same three, five, five and one, the seeded row and the same two", () => {
       const kinds = (path: string): string[] => readFileSync(path, "utf8").split("\n").slice(1, -1).map((line) => line.split(" ").slice(0, 2).join(" "));
-      expect(kinds(EXPECTED_A_ROWS)).toEqual([...Array(3).fill("row os.liveness"), ...Array(5).fill("row os.parts"), "row os_clock.version", "sequence-position os.parts_id_seq", "sequence-position os.ticket_seq"]);
-      expect(kinds(EXPECTED_B_ROWS)).toEqual([...Array(3).fill("row os.liveness"), "row os.notes", ...Array(5).fill("row os.parts"), "row os_clock.version", "sequence-position os.parts_id_seq", "sequence-position os.ticket_seq"]);
+      expect(kinds(EXPECTED_A_ROWS)).toEqual([...Array(3).fill("row os.liveness"), ...Array(5).fill("row os.parts"), ...Array(5).fill("row os.principals"), "row os_clock.version", "sequence-position os.parts_id_seq", "sequence-position os.ticket_seq"]);
+      expect(kinds(EXPECTED_B_ROWS)).toEqual([...Array(3).fill("row os.liveness"), "row os.notes", ...Array(5).fill("row os.parts"), ...Array(5).fill("row os.principals"), "row os_clock.version", "sequence-position os.parts_id_seq", "sequence-position os.ticket_seq"]);
     });
 
     // Piece 8's SPEC §5 T2.4: what was observed before the upgrade is what the upgraded rows say, byte for byte.
@@ -92,13 +92,13 @@ export function theTextsCases(): void {
       expect(differenceOf(readFileSync(EXPECTED_FIXTURE, "utf8"), readFileSync(EXPECTED_B, "utf8"))).toEqual({ expectedOnly: A_ONLY, actualOnly: B_ONLY });
     });
 
-    it("its ledger carries each schema file's SHA-256, as the runner writes it: the real seven, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 stands before ledger 2", () => {
+    it("its ledger carries each schema file's SHA-256, as the runner writes it: the real eight, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 and ledger 11 stand before ledger 2", () => {
       const ledger = readFileSync(EXPECTED_B, "utf8").split("\n").filter((line) => line.startsWith("ledger ") && !line.startsWith("ledger 0 "));
       const a = [...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES].map((name, at) => `ledger ${at + 1} ${name} schema ${sha256(schemaFileOfTheFixture(name))} runner 1`);
-      expect(ledger).toEqual(sortedByBytes([...a, `ledger 10 ${B_SCHEMA_FILE} schema ${sha256(bFile("schema", B_SCHEMA_FILE))} runner 1`]));
+      expect(ledger).toEqual(sortedByBytes([...a, `ledger 11 ${B_SCHEMA_FILE} schema ${sha256(bFile("schema", B_SCHEMA_FILE))} runner 1`]));
     });
 
-    it("B's root and C's, assembled, read with no offence: ten and eleven schema files, A's three function files with B's two, B's reference file", () => {
+    it("B's root and C's, assembled, read with no offence: eleven and twelve schema files, A's three function files with B's two, B's reference file", () => {
       for (const [root, last] of [
         [rootB(), B_SCHEMA_FILE],
         [rootC(), "9006-rows-decide.sql"],

@@ -26,13 +26,13 @@ const linesOf = (kind: string): string[] =>
     .map((line) => line.slice(kind.length + 1));
 
 describe("§7.4 the written-out lists are the chain's committed expected text's (real.snapshot.txt)", () => {
-  it("the thirteen relations, their kinds and owners, are the text's relation lines; the one partition its partition-of line", () => {
+  it("the fourteen relations, their kinds and owners, are the text's relation lines; the one partition its partition-of line", () => {
     const relations = linesOf("relation").map((line) => line.split(" ").filter((_, at) => [0, 2, 4].includes(at)).join(" "));
     expect(relations).toEqual(RELATIONS.map((relation) => `${relation.name} ${relation.kind} ${relation.owner}`).sort());
     expect(linesOf("partition-of")).toEqual([`${THE_PARTITION.name} ${THE_PARTITION.of} DEFAULT`]);
   });
 
-  it("the seven functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines", () => {
+  it("the eight functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines", () => {
     expect(linesOf("function").map((line) => line.split(" ").filter((_, at) => [0, 4].includes(at)).join(" "))).toEqual(
       FUNCTIONS.map((routine) => `${routine.name}(${routine.args.join(",")}) os_owner`).sort(),
     );

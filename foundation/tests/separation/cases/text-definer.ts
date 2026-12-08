@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
 import { asTheInstaller, asTheOwner } from "../../snapshot/fixtures/changes.ts";
-import { THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR } from "../../snapshot/fixtures/the-chains.ts";
+import { THE_ACTOR_DOOR, THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR } from "../../snapshot/fixtures/the-chains.ts";
 import { rolledBack } from "../fixtures/attempts-forms.ts";
 import { COMMAND_MS, realText } from "../fixtures/text-check.ts";
 import { grantOf, linesOfKind } from "../fixtures/text-form.ts";
@@ -34,7 +34,7 @@ const routinesAsALineSpells = (): Promise<[string, boolean][]> =>
   );
 
 export function noDefinerLineStandsToday(step: Step): void {
-  step("C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 8 SECURITY DEFINER routines of the database — the real chain's two doors among them (pieces 8 and 9), the platform's six beside them — none is named by one of the real text's 84 grant function lines — each of which names a routine this reading spells the same way", COMMAND_MS, async () => {
+  step("C3 (piece 7b §9.1) no definer line stands today, by a query of the test's own: of the 9 SECURITY DEFINER routines of the database — the real chain's three doors among them (pieces 8, 9 and 15), the platform's six beside them — none is named by one of the real text's 84 grant function lines — each of which names a routine this reading spells the same way", COMMAND_MS, async () => {
     const grants = linesOfKind(realText(), "grant").flatMap((line) => grantOf(line) ?? []);
     const named = new Set(grants.filter((grant) => grant.kind === "function").map((grant) => grant.object));
     expect(named.size).toBe(84);
@@ -42,9 +42,10 @@ export function noDefinerLineStandsToday(step: Step): void {
     const spelled = new Set(routines.map(([routine]) => routine));
     expect([...named].filter((routine) => !spelled.has(routine))).toEqual([]);
     const definers = routines.filter(([, definer]) => definer).map(([routine]) => routine);
-    expect(definers.length).toBe(8);
+    expect(definers.length).toBe(9);
     expect(definers).toContain(THE_REAL_CHAINS_DOOR);
     expect(definers).toContain(THE_BROADCAST_DOOR);
+    expect(definers).toContain(THE_ACTOR_DOOR);
     expect(definers.filter((routine) => named.has(routine))).toEqual([]);
   });
 }

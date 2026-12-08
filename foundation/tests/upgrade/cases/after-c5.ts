@@ -40,7 +40,8 @@ const MADE_BY_THE_SUPERUSER = [
  * under the parent's; the parent's own row and the child's each under its own table; two equal `{}` lines; the quoted
  * table as `regclass` spells it, its key `a"b` escaped by JSON and its backslash doubled by the text. Beside them, what
  * C.5 left: the three rows of os.liveness as they were given (piece 8), B's seeded row, os.parts without P-3 and with
- * P-2's grade 4, the clock's version row (piece 10), os.ticket_seq at its start. jsonb orders a row's keys shorter first.
+ * P-2's grade 4, the five rows of os.principals the real chain's 0008 seeds (piece 15), the clock's version row (piece
+ * 10), os.ticket_seq at its start. jsonb orders a row's keys shorter first.
  */
 const C6_TEXT = [
   "rows-format 1",
@@ -59,6 +60,11 @@ const C6_TEXT = [
   'row os.parts {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 4, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}',
   String.raw`row os.parts {"id": 40, "qty": 4, "code": "P-4 one\\ntwo\\\\three\\rfour ş", "kind": "bolt", "size": 40, "grade": 3, "amount": -7.0001, "ratio4": 1.25, "ratio8": -0.000000025}`,
   'row os.parts {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "size": 50, "grade": 3, "amount": 0.0000, "ratio4": -0.75, "ratio8": 100}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null}',
   'row os.scratch {"id": 7}',
   'row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}',
   "sequence-position os.parts_id_seq 50 called t ascending t",
@@ -116,7 +122,7 @@ export function afterC5(step: Step, cLostAndBack: readonly string[]): void {
     const before = join(aTemporaryDirectory("dxb-foundation-upgrade-c6-"), "c6.rows.txt");
     writeFileSync(before, C6_TEXT);
     const kept = await rowsPrinted(["--kept", before]);
-    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=17 sequences=2\n");
+    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=22 sequences=2\n");
     expect(kept.code).toBe(0);
     const red = await rowsPrinted(["--kept", EXPECTED_B_ROWS]);
     expect(red.stdout, red.stderr.slice(-1_500)).toBe(`${cLostAndBack.join("\n")}\n`);

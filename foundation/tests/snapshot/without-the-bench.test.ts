@@ -8,7 +8,7 @@ import { differenceOf, readChain, readPasses } from "@dxb-foundation/chain";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { removeTheChainRoots } from "../chain/fixtures/chain-on-disk.ts";
 import { REAL_ROOT } from "../roles/fixtures/the-run.ts";
-import { COMMAND_MS } from "./fixtures/the-check.ts";
+import { COMMAND_MS, sortedByBytes } from "./fixtures/the-check.ts";
 import { EXPECTED_FIXTURE, EXPECTED_REAL, FIXTURE_SCHEMA_FILES, REAL_SCHEMA_FILES, fixtureRoot, schemaFileOfTheFixture } from "./fixtures/the-chains.ts";
 import { offencesOf } from "./fixtures/the-form.ts";
 
@@ -240,8 +240,8 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
     expect(ledgerLines(EXPECTED_REAL)).toEqual(expectedLedger(names));
   });
 
-  it("fixture: the real seven, then the fixture's own", () => {
-    expect(ledgerLines(EXPECTED_FIXTURE)).toEqual(expectedLedger([...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES]));
+  it("fixture: the real eight, then the fixture's own — in the text's order of bytes, where ledger 10 stands before ledger 2", () => {
+    expect(ledgerLines(EXPECTED_FIXTURE)).toEqual(sortedByBytes(expectedLedger([...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES])));
   });
 
   it("the fixture chain, assembled, reads with no offence: its schema files, its function files and its reference file", () => {

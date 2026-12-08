@@ -32,9 +32,10 @@ export type Relation = { name: string; schema: string; bare: string; word: "tabl
 const ofOs = (bare: string, kind: "r" | "p" | "v", column: string): Relation => ({ name: `os.${bare}`, schema: "os", bare, word: kind === "v" ? "view" : "table", kind, column, owner: "os_owner" });
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
-/** The thirteen relations (real.snapshot.txt, `relation` lines): os — 1 table, 1 view; os_chain — the ledger; os_clock — 8 tables and 2 partitioned. */
+/** The fourteen relations (real.snapshot.txt, `relation` lines): os — 2 tables, 1 view; os_chain — the ledger; os_clock — 8 tables and 2 partitioned. */
 export const RELATIONS: readonly Relation[] = [
   ofOs("liveness", "r", "id"),
+  ofOs("principals", "r", "id"),
   ofOs("realtime_messages", "v", "id"),
   { name: "os_chain.ledger", schema: "os_chain", bare: "ledger", word: "table", kind: "r", column: '"position"', owner: "postgres" },
   ofTheClock("bam", "r", "id"),
@@ -55,12 +56,13 @@ export const THE_VIEW = "os.realtime_messages";
 /** The one partition (real.snapshot.txt, `partition-of`): os_clock.job_common, the DEFAULT partition of os_clock.job. */
 export const THE_PARTITION = { name: "os_clock.job_common", of: "os_clock.job" };
 
-/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All seven are os_owner's. */
+/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All eight are os_owner's. */
 export type Routine = { name: string; bare: string; args: readonly string[] };
 
-/** The seven functions (real.snapshot.txt, `function` lines). */
+/** The eight functions (real.snapshot.txt, `function` lines). */
 export const FUNCTIONS: readonly Routine[] = [
   { name: "os.broadcast", bare: "broadcast", args: ["text", "text", "jsonb"] },
+  { name: "os.fn_actor", bare: "fn_actor", args: [] },
   { name: "os.liveness_beat", bare: "liveness_beat", args: [] },
   { name: "os_clock.create_queue", bare: "create_queue", args: ["text", "jsonb"] },
   { name: "os_clock.delete_queue", bare: "delete_queue", args: ["text"] },
@@ -109,7 +111,7 @@ export const ITEMS_IN_THE_THREE: readonly string[] = [
   ...RELATIONS.map((relation) => `table ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
 ].sort();
 
-/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these sixteen, in this database, and nothing else — no owner's, no policy's, no other database's. */
+/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these seventeen, in this database, and nothing else — no owner's, no policy's, no other database's. */
 export const ITS_SHARED_DEPENDENCIES: readonly string[] = [
   ...SCHEMAS.map((schema) => `a schema ${schema.name}`),
   ...RELATIONS.map((relation) => `a ${relation.word} ${relation.name}`),
