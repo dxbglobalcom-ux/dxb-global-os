@@ -1,0 +1,79 @@
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 533ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ncA4JF/candidate/foundation/tests
+
+ ✓ separation/the-attempts-on-a-fresh-instance.test.ts (32 tests) 37918ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > fresh makes an instance: INSTANCE_UP, listed  32232ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  453ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time  343ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 one privilege at a time, each login: SELECT, INSERT, UPDATE, DELETE or TRUNCATE alone on the table allows its own form and no other — the update names one column and reads none, the insert asks nothing of the identity's sequence; on the sequence SELECT alone allows the read, USAGE alone nextval, UPDATE alone nextval and setval; everything given again: allowed  726ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.2 the sweep, each login: every relation, sequence and function outside — public.sep_swept and a function beside it planted in public by the installer among them — each operation: no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it; by the test's own hand besides, each login is refused SELECT on the planted table and EXECUTE on the planted function, 42501, after the same forms succeeded on the fixture on that connection; the plant dropped  402ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal  470ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > down → INSTANCE_DOWN  1449ms
+ ✓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests) 33801ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > fresh makes an instance: INSTANCE_UP, listed  31561ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > down → INSTANCE_DOWN  1481ms
+ ✓ separation/the-text-on-a-fresh-instance.test.ts (45 tests) 59338ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > fresh makes an instance: INSTANCE_UP, listed  31347ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.1 read twice by the library, and once by the command's stdout: the same bytes, the committed text's  553ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on it to os_engine → that grant's line, to a chain role outside; dropped → equal  779ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant authenticated to os_reader → its member line, and the becomes line of a chain role that may now SET ROLE outward; revoked → equal  510ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated → a member line and a power line; revoked → equal  508ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant usage on schema os to anon (the owner) → that grant's line, on the new side to a role outside; revoked → equal  514ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner with no grant adds no line; one with select granted to authenticated adds that grant's line; both dropped → equal  775ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in os by the owner adds no line — the owner's default closes it to PUBLIC; granted to PUBLIC → that grant's line; dropped → equal  768ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema planted outside by the installer adds no line; grant usage on it to public → that grant's line, to PUBLIC outside; dropped → equal  790ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a new role → its role line, and the member line its maker is given with it; dropped → equal  512ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal  625ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a default privilege of os_owner in os for anon → its default-acl line; taken back → equal  515ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on one column of it to os_reader → its grant column line, to a chain role outside; dropped → equal  783ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant select on one column of os_chain.ledger to anon (the installer owns the ledger) → its grant column line, on the new side to a role outside; revoked → equal  516ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 the schema os_chain given to the superuser, by the superuser → its owner line and its owner's two default items change hands; given back → equal  625ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function put into os by the superuser → an owner function line, and its owner's default items: EXECUTE to PUBLIC and to itself; dropped → equal  622ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in public and given to os_owner, by the superuser → an owner line of a chain role outside, and its eight items; dropped → equal  623ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema made outside for os_engine, by the superuser → an owner schema line of a chain role outside, and its owner's two default items; dropped → equal  625ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 os_owner's global default privileges on sequences emptied (it revokes its own) → a default-acl-none line; granted back → equal  518ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to authenticated with set true (the installer holds ADMIN) → its member line, and a becomes line for authenticated and for each role that may become it; revoked → equal  522ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to os_engine with set true → its member line and becomes os_engine os_reader, from one chain role to another; revoked → equal  516ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated with inherit false, set true → its member line and no power line: SET alone gives no power to a role outside; revoked → equal  518ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to os_engine with inherit false, set true → its member line, no power line, and becomes os_engine pg_signal_backend; revoked → equal  521ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_write_all_data to authenticated, by the superuser → a member line, and a power writes-all line for authenticated and for the installer who inherits from it; revoked → equal  624ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to authenticated (the installer holds ADMIN) → a member line and a power signals line; revoked → equal  518ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a role made with BYPASSRLS by the superuser → its role line and a power passes-row-security line, by attribute; dropped → equal  630ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant connect on database postgres to os_reader → that grant's line, a chain role's item on a database; revoked → equal  517ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trusted language made by the superuser and granted to os_reader → that grant's line, a chain role's item on a language, and PUBLIC's item on it; dropped → equal  621ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 authenticated given REPLICATION by the superuser → its role line changed, and a power reads-changes line, by attribute; taken back → equal  618ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; two views made over it in public by the installer → a depends line for each column the first names and one for the table the second counts; dropped → equal  785ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; a view made in os by the owner over a column of it, with no grant → its depends line, the new side built on what stands outside; dropped → equal  777ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trigger function planted in public by the installer and granted to PUBLIC → its grant line alone; a table made in os by the owner adds no line; a trigger on it that executes public.sep_text_touch() → its depends line; dropped → equal  1043ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.8 a table planted in public by the installer and a table made in os by the owner add no line; a foreign key from the second to the first, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal  1088ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in public by the installer adds no line; an event trigger made on it by the installer → its event-trigger line; dropped → equal  771ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; added to supabase_realtime by the installer → its publishes line; dropped → equal  784ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a publication of all tables and one of the schema os, made by the installer → publishes … all-tables and publishes … schema os; dropped → equal  515ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.7 a definer function made in public by the installer after the chain is born closed — its ACL the installer's item alone — and adds no line; EXECUTE on it granted to PUBLIC → its grant function … to PUBLIC line and its definer line, SEPARATION_RED; dropped → equal  778ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 an invoker function planted in public by the installer and granted to PUBLIC → its grant line alone; alter function public.sep_text_ranked(text) security definer → SEPARATION_RED by exactly its definer line beside it; dropped → equal  773ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function made in os by the owner, with no grant → no line: no grant line names it; EXECUTE on it granted to anon and to authenticated → the two grant lines and its definer line, once; dropped → equal  769ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function and a definer procedure made in public by the installer, born closed → no line: no grant line names either; EXECUTE on the procedure granted to os_engine → its grant line and its definer procedure line, and none for the function; dropped → equal  774ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > down → INSTANCE_DOWN  1434ms
+ ✓ separation/without-the-bench.test.ts (91 tests) 1908ms
+
+ Test Files  4 passed (4)
+      Tests  175 passed (175)
+   Start at  02:11:41
+   Duration  133.85s (transform 279ms, setup 0ms, collect 478ms, tests 132.97s, environment 1ms, prepare 118ms)
+
+LOCK_GREEN piece=piece-7 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=175

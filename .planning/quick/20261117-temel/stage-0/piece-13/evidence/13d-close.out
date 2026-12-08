@@ -1,0 +1,97 @@
+== HEAD c858d347bf647998cd32d9bf072248bb9a99f9aa 2026-12-08T01:19:01+01:00
+the-proof-on-a-real-instance exit=0
+a-failed-proof-on-a-real-instance exit=0
+a-stopped-proof-on-a-real-instance exit=0
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+LOCK_WRITTEN piece=piece-1 cases=156 protected=62
+LOCK_WRITTEN piece=piece-2 cases=255 protected=41
+LOCK_WRITTEN piece=piece-3 cases=131 protected=42
+LOCK_WRITTEN piece=piece-4 cases=219 protected=53
+LOCK_WRITTEN piece=piece-5 cases=55 protected=63
+LOCK_WRITTEN piece=piece-6 cases=462 protected=121
+LOCK_WRITTEN piece=piece-7 cases=175 protected=108
+LOCK_WRITTEN piece=piece-8 cases=30 protected=82
+LOCK_WRITTEN piece=piece-9 cases=77 protected=95
+LOCK_WRITTEN piece=piece-10 cases=28 protected=73
+LOCK_WRITTEN piece=piece-11 cases=242 protected=42
+removed=0
+     11 SCRIPT changed foundation:bench
+     11 PROTECTED changed pnpm-lock.yaml
+     11 PROTECTED changed foundation/tsconfig.json
+     11 PROTECTED changed foundation/tests/package.json
+cases added: 0
+== locks at cff98b09efa0e2f33057f121982c5f40ca786011:  11 files changed, 44 insertions(+), 44 deletions(-)
+== the proof alone 2026-12-08T01:21:57+01:00
+proof exit=0
+BENCH_ON git=2.53.0 node=v22.23.3 pnpm=11.10.0
+BENCH_REV rev=cff98b09efa0e2f33057f121982c5f40ca786011 tree=clean
+BENCH_RUN dir=/home/dxb/.local/state/dxb/foundation-bench/runs/20261208-002158-cff98b09efa0
+BENCH_STEP 02 clean-up ok seconds=30.0 said=INSTANCE_UP sysid=7716721868177952807 db=127.0.0.1:54522 seconds=30.0
+BENCH_STEP 03 clean-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 04 clean-chain ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 05 clean-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 06 clean-outside ok seconds=1.2 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 07 clean-separation ok seconds=0.2 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 08 clean-rows ok seconds=0.1 said=row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
+BENCH_STEP 09 auditor ok seconds=0.2 said=AUDITOR_SET role=dxb_bench_auditor sysid=7716721868177952807
+BENCH_STEP 10 look-snapshot ok seconds=0.2 said=view os.realtime_messages 00007| FROM realtime.messages;
+BENCH_STEP 11 look-outside ok seconds=1.2 said=added row pg_policy policy os_broadcast_send_only on realtime.messages
+BENCH_STEP 12 look-separation ok seconds=0.2 said=explained
+BENCH_STEP 13 look-rows ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 14 clean-down ok seconds=1.6 said=INSTANCE_ABSENT
+BENCH_STEP 15 upgrade-from ok seconds=0.0 said=from=a32292c9d039b0e2f050e7ad57f70037e027dd4b files=11
+BENCH_STEP 16 upgrade-up ok seconds=30.2 said=INSTANCE_UP sysid=7716722024662069287 db=127.0.0.1:54522 seconds=30.1
+BENCH_STEP 17 upgrade-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 18 upgrade-chain-at-from ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 19 upgrade-rows-given ok seconds=0.3 said=rows=given
+BENCH_STEP 20 upgrade-chain ok seconds=0.1 said=CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+BENCH_STEP 21 upgrade-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 22 upgrade-rows-kept ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 23 upgrade-outside ok seconds=1.1 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 24 upgrade-separation ok seconds=0.2 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 25 upgrade-down ok seconds=1.5 said=INSTANCE_ABSENT
+BENCH_WITNESS answered=128 slowest_ms=2 timeouts=0 lag_max_ms=1
+BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT
+BENCH_PROOF_GREEN rev=cff98b09efa0e2f33057f121982c5f40ca786011 tree=clean steps=24 seconds=72
+== the whole 2026-12-08T01:23:10+01:00
+whole exit=1
+BENCH_ON git=2.53.0 node=v22.23.3 pnpm=11.10.0
+BENCH_REV rev=cff98b09efa0e2f33057f121982c5f40ca786011 tree=clean
+BENCH_RUN dir=/home/dxb/.local/state/dxb/foundation-bench/runs/20261208-002310-cff98b09efa0
+BENCH_STEP 01 typecheck ok seconds=2.4 said=exit=0
+BENCH_STEP 02 clean-up ok seconds=29.7 said=INSTANCE_UP sysid=7716722189366042663 db=127.0.0.1:54522 seconds=29.6
+BENCH_STEP 03 clean-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 04 clean-chain ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 05 clean-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 06 clean-outside ok seconds=1.1 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 07 clean-separation ok seconds=0.3 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 08 clean-rows ok seconds=0.1 said=row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
+BENCH_STEP 09 auditor ok seconds=0.2 said=AUDITOR_SET role=dxb_bench_auditor sysid=7716722189366042663
+BENCH_STEP 10 look-snapshot ok seconds=0.1 said=view os.realtime_messages 00007| FROM realtime.messages;
+BENCH_STEP 11 look-outside ok seconds=1.1 said=added row pg_policy policy os_broadcast_send_only on realtime.messages
+BENCH_STEP 12 look-separation ok seconds=0.2 said=explained
+BENCH_STEP 13 look-rows ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 14 clean-down ok seconds=1.6 said=INSTANCE_ABSENT
+BENCH_STEP 15 upgrade-from ok seconds=0.0 said=from=a32292c9d039b0e2f050e7ad57f70037e027dd4b files=11
+BENCH_STEP 16 upgrade-up ok seconds=29.8 said=INSTANCE_UP sysid=7716722343894224935 db=127.0.0.1:54522 seconds=29.7
+BENCH_STEP 17 upgrade-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 18 upgrade-chain-at-from ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 19 upgrade-rows-given ok seconds=0.3 said=rows=given
+BENCH_STEP 20 upgrade-chain ok seconds=0.1 said=CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+BENCH_STEP 21 upgrade-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 22 upgrade-rows-kept ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 23 upgrade-outside ok seconds=1.1 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 24 upgrade-separation ok seconds=0.2 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 25 upgrade-down ok seconds=1.5 said=INSTANCE_ABSENT
+BENCH_STEP 26 battery ok seconds=1457.3 said=Duration 1457.10s (transform 1.10s, setup 0ms, collect 4.14s, tests 1443.80s, environment 7ms, prepare 2.77s)
+BENCH_STEP 27 locks red seconds=1320.4 said=LOCKS_RED pieces=11 red=1 owed=1
+BENCH_WITNESS answered=4284 slowest_ms=23 timeouts=0 lag_max_ms=6
+BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT
+BENCH_RED step=locks said=LOCKS_RED pieces=11 red=1 owed=1
+== ended 2026-12-08T02:10:41+01:00
+INSTANCE_ABSENT

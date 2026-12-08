@@ -1,0 +1,417 @@
+== HEAD c858d347bf647998cd32d9bf072248bb9a99f9aa 2026-12-08T01:19:01+01:00
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 543ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-cuMRJn/candidate/foundation/tests
+
+ ↓ bench/instance.test.ts (17 tests | 17 skipped)
+ ↓ bench/pure-decisions.test.ts (21 tests | 21 skipped)
+ ↓ bench/guard-connection.test.ts (20 tests | 20 skipped)
+ ↓ bench/removal-authority.test.ts (17 tests | 17 skipped)
+ ↓ bench/closed-to-the-environment.test.ts (8 tests | 8 skipped)
+ ↓ bench/no-unchecked-removal.test.ts (14 tests | 14 skipped)
+ ↓ bench/host-lock.test.ts (12 tests | 12 skipped)
+ ↓ bench/the-removal-proved.test.ts (6 tests | 6 skipped)
+ ↓ bench/planted-on-the-logins.test.ts (8 tests | 8 skipped)
+ ↓ bench/instance-unfinished.test.ts (6 tests | 6 skipped)
+ ↓ bench/status-of.test.ts (9 tests | 9 skipped)
+ ↓ bench/planted-on-the-make.test.ts (4 tests | 4 skipped)
+ ↓ bench/state-directory.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-decision.test.ts (8 tests | 8 skipped)
+
+ Test Files  14 skipped (14)
+      Tests  156 skipped (156)
+   Start at  01:21:25
+   Duration  2.08s (transform 147ms, setup 0ms, collect 703ms, tests 0ms, environment 1ms, prepare 420ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-1 cases=156 protected=62
+== lock piece-1 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 589ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-SjDFmM/candidate/foundation/tests
+
+ ↓ lock/lock-anew.test.ts (19 tests | 19 skipped)
+ ↓ lock/verify-structure.test.ts (19 tests | 19 skipped)
+ ↓ lock/verify-anew.test.ts (16 tests | 16 skipped)
+ ↓ lock/verify-run.test.ts (14 tests | 14 skipped)
+ ↓ lock/pure-texts.test.ts (25 tests | 25 skipped)
+ ↓ lock/judge-structure.test.ts (28 tests | 28 skipped)
+ ↓ lock/lock-command.test.ts (27 tests | 27 skipped)
+ ↓ lock/judge-run.test.ts (20 tests | 20 skipped)
+ ↓ lock/verify-copy.test.ts (6 tests | 6 skipped)
+ ↓ lock/lock-anew-refusals.test.ts (25 tests | 25 skipped)
+ ↓ lock/lock-closure.test.ts (10 tests | 10 skipped)
+ ↓ lock/verify-anew-reading.test.ts (27 tests | 27 skipped)
+ ↓ lock/verify-judge.test.ts (6 tests | 6 skipped)
+ ↓ lock/lock-baseline.test.ts (8 tests | 8 skipped)
+ ↓ lock/verify-all.test.ts (5 tests | 5 skipped)
+
+ Test Files  15 skipped (15)
+      Tests  255 skipped (255)
+   Start at  01:21:29
+   Duration  1.68s (transform 116ms, setup 0ms, collect 230ms, tests 0ms, environment 1ms, prepare 448ms)
+
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./a.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/b.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./types.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./side-effect.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./c.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./d.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./many.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/refusal-of.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/ordered-steps.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./later.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./x.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./y.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./z.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/late.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second.js
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/third.mjs
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/fourth
+NOTE unresolved-import foundation/tests/lock/fixtures/fixture-files.ts ../shared/doubled.ts
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-2 cases=255 protected=41
+== lock piece-2 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 527ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-bNueRS/candidate/foundation/tests
+
+ ↓ chain/read-chain.test.ts (33 tests | 33 skipped)
+ ↓ chain/compare.test.ts (13 tests | 13 skipped)
+ ↓ chain/on-the-bench.test.ts (72 tests | 72 skipped)
+ ↓ chain/answer.test.ts (13 tests | 13 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  131 skipped (131)
+   Start at  01:21:33
+   Duration  766ms (transform 187ms, setup 0ms, collect 370ms, tests 0ms, environment 0ms, prepare 119ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-3 cases=131 protected=42
+== lock piece-3 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 526ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-oxq9Pn/candidate/foundation/tests
+
+ ↓ passes/read-passes.test.ts (92 tests | 92 skipped)
+ ↓ passes/answer.test.ts (10 tests | 10 skipped)
+ ↓ passes/on-the-bench.test.ts (117 tests | 117 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  219 skipped (219)
+   Start at  01:21:35
+   Duration  682ms (transform 214ms, setup 0ms, collect 375ms, tests 0ms, environment 0ms, prepare 91ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-4 cases=219 protected=53
+== lock piece-4 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 545ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-FK3QQ9/candidate/foundation/tests
+
+ ↓ roles/without-the-bench.test.ts (20 tests | 20 skipped)
+ ↓ roles/on-a-fresh-instance.test.ts (35 tests | 35 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  55 skipped (55)
+   Start at  01:21:38
+   Duration  527ms (transform 206ms, setup 0ms, collect 323ms, tests 0ms, environment 0ms, prepare 58ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-5 cases=55 protected=63
+== lock piece-5 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 534ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-V0wKK1/candidate/foundation/tests
+
+ ↓ snapshot/without-the-bench.test.ts (45 tests | 45 skipped)
+ ↓ upgrade/upgraded.test.ts (13 tests | 13 skipped)
+ ↓ upgrade/chain-at-bent.test.ts (18 tests | 18 skipped)
+ ↓ upgrade/chain-at.test.ts (24 tests | 24 skipped)
+ ↓ snapshot/a-file-left-out.test.ts (6 tests | 6 skipped)
+ ↓ upgrade/clean.test.ts (5 tests | 5 skipped)
+ ↓ snapshot/on-a-fresh-instance.test.ts (68 tests | 68 skipped)
+ ↓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests | 8 skipped)
+ ↓ outside/on-a-fresh-instance.test.ts (27 tests | 27 skipped)
+ ↓ upgrade/without-the-bench.test.ts (102 tests | 102 skipped)
+ ↓ outside/without-the-bench.test.ts (146 tests | 146 skipped)
+
+ Test Files  11 skipped (11)
+      Tests  462 skipped (462)
+   Start at  01:21:40
+   Duration  1.92s (transform 306ms, setup 0ms, collect 816ms, tests 0ms, environment 1ms, prepare 328ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-6 cases=462 protected=121
+== lock piece-6 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 523ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-yzVQhu/candidate/foundation/tests
+
+ ↓ separation/the-attempts-on-a-fresh-instance.test.ts (32 tests | 32 skipped)
+ ↓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests | 7 skipped)
+ ↓ separation/the-text-on-a-fresh-instance.test.ts (45 tests | 45 skipped)
+ ↓ separation/without-the-bench.test.ts (91 tests | 91 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  175 skipped (175)
+   Start at  01:21:44
+   Duration  850ms (transform 254ms, setup 0ms, collect 448ms, tests 0ms, environment 0ms, prepare 121ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-7 cases=175 protected=108
+== lock piece-7 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 532ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-Q4556f/candidate/foundation/tests
+
+ ↓ liveness/on-a-fresh-instance.test.ts (30 tests | 30 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  30 skipped (30)
+   Start at  01:21:47
+   Duration  260ms (transform 113ms, setup 0ms, collect 154ms, tests 0ms, environment 0ms, prepare 30ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-8 cases=30 protected=82
+== lock piece-8 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 526ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-y0RiFV/candidate/foundation/tests
+
+ ↓ broadcast/delivery-watch-without-the-bench.test.ts (14 tests | 14 skipped)
+ ↓ broadcast/delivery-on-a-fresh-instance.test.ts (22 tests | 22 skipped)
+ ↓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests | 41 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  77 skipped (77)
+   Start at  01:21:49
+   Duration  608ms (transform 160ms, setup 0ms, collect 304ms, tests 0ms, environment 0ms, prepare 89ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-9 cases=77 protected=95
+== lock piece-9 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 527ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-WGwDmp/candidate/foundation/tests
+
+ ↓ clock/on-a-platform-closed-to-public.test.ts (9 tests | 9 skipped)
+ ↓ clock/on-a-fresh-instance.test.ts (19 tests | 19 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  28 skipped (28)
+   Start at  01:21:52
+   Duration  413ms (transform 113ms, setup 0ms, collect 209ms, tests 0ms, environment 0ms, prepare 60ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-10 cases=28 protected=73
+== lock piece-10 exit=0
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 2h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 534ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-oS46dZ/candidate/foundation/tests
+
+ ↓ additions/git-failures.test.ts (13 tests | 13 skipped)
+ ↓ additions/index-not-read.test.ts (12 tests | 12 skipped)
+ ↓ additions/report-kinds-and-places.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-range.test.ts (17 tests | 17 skipped)
+ ↓ additions/command-reads-only-commits.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-text.test.ts (6 tests | 6 skipped)
+ ↓ additions/place-of-a-path.test.ts (74 tests | 74 skipped)
+ ↓ additions/command-order-and-no-git.test.ts (11 tests | 11 skipped)
+ ↓ additions/command-exits.test.ts (18 tests | 18 skipped)
+ ↓ additions/caller-environment.test.ts (17 tests | 17 skipped)
+ ↓ additions/commit-graph-not-obeyed.test.ts (3 tests | 3 skipped)
+ ↓ additions/history-not-whole.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-octopus-and-gitlink.test.ts (2 tests | 2 skipped)
+ ↓ additions/the-throwaway-repository.test.ts (4 tests | 4 skipped)
+ ↓ additions/office-words.test.ts (37 tests | 37 skipped)
+ ↓ additions/reader-gone.test.ts (3 tests | 3 skipped)
+ ↓ additions/negated-side.test.ts (4 tests | 4 skipped)
+
+ Test Files  17 skipped (17)
+      Tests  242 skipped (242)
+   Start at  01:21:54
+   Duration  1.87s (transform 92ms, setup 0ms, collect 221ms, tests 0ms, environment 1ms, prepare 512ms)
+
+PROTECTED changed foundation/tests/package.json
+PROTECTED changed foundation/tsconfig.json
+PROTECTED changed pnpm-lock.yaml
+SCRIPT changed foundation:bench
+LOCK_WRITTEN piece=piece-11 cases=242 protected=42
+== lock piece-11 exit=0

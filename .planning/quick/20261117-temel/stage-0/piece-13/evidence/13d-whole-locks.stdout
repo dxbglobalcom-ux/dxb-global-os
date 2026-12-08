@@ -1,0 +1,28 @@
+OFFENCE lock-owed piece-13
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-1 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=156
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-2 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=255
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-3 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=131
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-4 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=219
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-5 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=55
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-6 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=462
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+OFFENCE case-not-passed foundation/tests/separation/the-text-on-a-fresh-instance.test.ts > piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function and a definer procedure made in public by the installer, born closed → no line: no grant line names either; EXECUTE on the procedure granted to os_engine → its grant line and its definer procedure line, and none for the function; dropped → equal
+OFFENCE case-not-passed foundation/tests/separation/the-text-on-a-fresh-instance.test.ts > piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > down → INSTANCE_DOWN
+OFFENCE file-failed foundation/tests/separation/the-text-on-a-fresh-instance.test.ts
+OFFENCE exit-nonzero 1
+LOCK_RED piece=piece-7 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 offences=4
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-8 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=30
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-9 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=77
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-10 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=28
+JUDGE extracted lock=cff98b09efa0e2f33057f121982c5f40ca786011
+LOCK_GREEN piece=piece-11 lock=cff98b09efa0e2f33057f121982c5f40ca786011 candidate=766ad0d288b10ad3d6d3468dd6385c7b8b4664a2 cases=242
+LOCKS_RED pieces=11 red=1 owed=1

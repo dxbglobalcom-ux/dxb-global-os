@@ -796,6 +796,53 @@ reads that the auditor holds SELECT on every relation of the three schemas; the 
 run (§6.1); `auditor.json` and `logins.json` outlive the instance they name and are replaced by the next call —
 whether `down` removes them is 13d's to weigh. Costs: two Opus 5.5 hands at max (697k the tests, 405k the code).*
 
+*Done, part 13d of five (2026-12-08; the contract: `piece-13/SPEC.md` §8, read with §8.9) — the command.
+`pnpm foundation:bench` stands in a package of its own, `foundation/bench-command/` (the chain already depends on
+the bench; a command inside the bench that imports the chain would close a circle — SPEC §8.1, a departure from
+13a's "final" path, paid by one round of locks). It says what it runs on and the revision it judges; refuses a tree
+that differs from HEAD and an instance it did not make (it never starts `down` on one); runs §8.4's 27 steps, which
+stand once as data — the typecheck; a new instance, the fresh inventory kept and refused on a line marked `in`, the
+chain from nothing, the three committed texts equal and the rows kept; the auditor made and **the last look**: the
+three texts read again and every difference explained by rule (the auditor's 16 grants, its role, its membership,
+its two catalogue rows, and a `default` grant line become `stored` on an object it was granted — measured wider
+than §7.6 item 8 said: every object whose ACL the platform had not stored), a widened auditor red by its own line;
+the real upgrade from `from.txt` (an ancestor of HEAD, the chain at it written by `chainAt`), `rows.sql` given by
+the platform's superuser and seen given by its effect, the delivery, the four texts again; the whole battery; every
+lock — the first red step ending the run, the instance removed and its removal proved on every path, the port's
+witness beside it from the first step to the last. `--only proof` is steps 02–25 and never says `BENCH_GREEN`.
+Commits: `f55cdb74` · `482fc210` · `8ac40b75` the contract with what was measured before and after the tests ·
+`23e213b8` the frame · `8e5a3ef9` the tests (423 cases in a new directory, `foundation/tests/bench-command/`, no
+standing lock's input touched; seen green against a throwaway stand-in and red under twelve deliberate breaks) ·
+`c858d347` the code (15 files, 1,255 lines; the lead read every line; `git diff 8e5a3ef9 -- foundation/tests/`
+empty) · `cff98b09` locks 1–11 made again once, nothing removed. **Measured by the tests' hand and built in:** a stop
+that kills the bench's `up` outright leaves an instance (its make outlives the kill and keeps the host lock) — a
+program is stopped by SIGTERM to its group and waited for, SIGKILL only after a grace (§8.9 item 1). **The
+command's own first runs, at `cff98b09`** (`piece-13/evidence/13d-close.out`, `13d-bench-proof.out`,
+`13d-bench-whole.out`): the proof alone `BENCH_PROOF_GREEN … tree=clean steps=24 seconds=72` — **the real upgrade
+from today's anchor `a32292c9`, its first run by the command**; the whole: steps 01–26 ok (the battery 93 files,
+2,582 cases, 1,457 s — its first timed whole run), step 27 `LOCKS_RED pieces=11 red=1 owed=1`, the instance removed,
+`BENCH_RED step=locks`. `owed=1` is piece 13's own lock (13e's). **`red=1` is the timeout, and this time the
+witness stood beside it:** lock 7, `separation/the-text-on-a-fresh-instance`, one case's connect ended at the
+driver's 10 s bound (the module that struck on 2026-11-30); in the same minutes the witness's every try, 500 ms
+apart, was answered or cleanly refused — 4,284 answers in the run, the slowest 23 ms, no timeout, no gap over
+0.53 s — and the machine's load was 1.5–2.6 (it had been 29 a quarter of an hour earlier, in lock 1's minutes,
+with no strike). So: **not the port, not the server's first byte, not the machine's load** — the stall is in that
+one connection after the first byte (the login's authentication or its backend's start) or in the test's own
+process; "it needs another session's load" (the hand-over's unmeasured reading) is refuted. Lock 7 judged again alone at the same revision: green, 175 cases
+(`piece-13/evidence/13d-verify-7-again.log`; the whole's lock output and witness log: `13d-whole-locks.stderr`, `13d-whole-witness.log`).
+Nothing was changed for it; PLAN §12's row carries the measurement, and the next instrument — what the server's
+own sessions and locks say at the second a test's connect is refused its bound — is the audit's to weigh.
+**Open, for piece 13's one audit:** five small rules of §8.9 item 7 hold no case (the verdict told to stop between
+steps and during a green run's removal; `pnpm=absent`; a run directory's name taken; a rows answer that is no rows
+text); the chain's git variables are spelled a second time in the command (`called.ts` — the chain does not export
+them); steps 08, 10 and 11 say a line of their text in their step line (the contract's rule, poor to read); the
+command's whole is 47 minutes, and one strike of the timeout turns it red — until its cause is found a red at
+`battery` or `locks` whose only failure is `timeout expired` is run again and both runs are kept; `cli.ts` itself
+is under no lock (read by the lead, run for real three times). Not removed, with the reason: `logins.json` and
+`auditor.json` after an instance is gone (§8.3). Costs: one lead session; two Opus 5.5 hands at max (663k the
+tests, 573k the code). **For 13e:** piece 13's own lock over `foundation/tests/auditor/` and
+`foundation/tests/bench-command/`, in a commit that holds nothing else; then the whole again — `BENCH_GREEN`.*
+
 **14 — the stage's verdict.** All of: `BENCH_GREEN` at the final revision; pieces 9, 10 and 12 passed, or each open
 finding named as an open condition; one blind audit pass by two auditors over the stage's commits — its GPT auditor's
 pass is the one pieces 1 and 2 are owed, and it answers what piece 8 left open (whether the functions pass strips a

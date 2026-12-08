@@ -1,0 +1,34 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests) 72108ms
+   ✓ piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; the three looks stand in the run's directory and theLook explains them against the live committed texts; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT  71914ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:19:01
+   Duration  72.53s (transform 218ms, setup 0ms, collect 303ms, tests 72.11s, environment 0ms, prepare 30ms)
+
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests) 66525ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.4 an instance standing before the call → BENCH_REFUSED instance-stands, exit 2, and the same instance still stands; then it is removed and proved gone  31959ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.2 a failed run leaves no instance: one line of the repository's committed snapshot changed → BENCH_RED step=clean-snapshot said=SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the instance removed, proved; status INSTANCE_ABSENT  34377ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:20:14
+   Duration  66.89s (transform 185ms, setup 0ms, collect 253ms, tests 66.52s, environment 0ms, prepare 32ms)
+
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (2 tests) 2179ms
+   ✓ piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > B.3 told to stop while the instance is being made (SIGTERM once a container of the project shows) → exit 143, last line BENCH_STOPPED signal=SIGTERM step=clean-up, the removal proved; status INSTANCE_ABSENT, no container carrying the project's label  1995ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:21:21
+   Duration  2.54s (transform 183ms, setup 0ms, collect 251ms, tests 2.18s, environment 0ms, prepare 30ms)
+

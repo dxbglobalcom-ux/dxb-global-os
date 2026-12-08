@@ -6,6 +6,13 @@ echo 100 > /proc/self/oom_score_adj 2>/dev/null
 R="/home/dxb/DxB Global OS"; E="$R/.planning/quick/20261117-temel/stage-0/piece-13/evidence"
 cd "$R" || exit 1
 echo "== HEAD $(git rev-parse HEAD) $(date -Is)" | tee "$E/13d-lock-all.log"
+: > "$E/13d-green-with-the-code.log"
+for f in the-proof-on-a-real-instance a-failed-proof-on-a-real-instance a-stopped-proof-on-a-real-instance; do
+  pnpm exec vitest run --config foundation/tests/vitest.config.ts "foundation/tests/bench-command/$f.test.ts" >> "$E/13d-green-with-the-code.log" 2>&1; code=$?
+  echo "$f exit=$code"
+  [ "$code" = 0 ] || { echo "STOPPED: a real-instance file of the command is red — nothing is locked"; tail -30 "$E/13d-green-with-the-code.log" | cut -c1-200; pnpm -s foundation:instance status; exit 1; }
+done
+grep -E "^\s*(Test Files|Tests)\s" "$E/13d-green-with-the-code.log"
 for n in 1 2 3 4 5 6 7 8 9 10 11; do
   pnpm -s foundation:lock "piece-$n" >> "$E/13d-lock-all.log" 2>&1; code=$?
   echo "== lock piece-$n exit=$code" >> "$E/13d-lock-all.log"
