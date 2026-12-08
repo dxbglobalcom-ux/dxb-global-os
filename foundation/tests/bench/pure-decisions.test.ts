@@ -9,13 +9,22 @@ import {
   InstanceStands,
   RemovalRefused,
   acquireHostLock,
+  adoptedVolumes,
   answerOf,
   assertFoundationTarget,
   configMismatch,
   exposedBeyondLoopback,
+  networkMismatch,
+  recordedDatabaseMismatch,
+  twoServersAnswer,
   type BenchContainer,
+  type BenchNetwork,
+  type Identity,
+  type InstanceRecord,
+  type PendingRecord,
   type Queryable,
   type RefusalReason,
+  type VolumeFacts,
 } from "@dxb-foundation/bench";
 import { refusalOf } from "./fixtures/refusal-of.ts";
 
@@ -205,5 +214,160 @@ describe("answerOf — the line and the exit code of a call that did not end wel
     expect(answer.exit).toBe(1);
     expect(answer.line).toContain(said);
     expect(answer.line).not.toContain("\n");
+  });
+});
+
+// ---- the three refusals no case reached (piece 14's SPEC §6.2 item 5; Fable B5): each guard's decision, planted
+
+/** The network the make made, as Docker describes it — the bench's own unless a case says otherwise. */
+const madeNetwork = (over: Partial<BenchNetwork> = {}): BenchNetwork => ({
+  id: "ffff6666ffff",
+  name: "dxb_foundation_bench",
+  createdAt: "2026-11-23T01:10:00.500000000+01:00",
+  labelled: true,
+  hostBinding: "127.0.0.1",
+  attached: 0,
+  ...over,
+});
+
+describe("networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1", () => {
+  it("answers undefined for the bench's own: the label, and 127.0.0.1", () => {
+    expect(networkMismatch(madeNetwork())).toBeUndefined();
+  });
+
+  it.each<[string, string | undefined, string]>([
+    ["every IPv4 address", "0.0.0.0", "the network dxb_foundation_bench binds 0.0.0.0; it must bind 127.0.0.1"],
+    ["the LAN address", "192.168.1.20", "the network dxb_foundation_bench binds 192.168.1.20; it must bind 127.0.0.1"],
+    ["no address at all — Docker's default, which is every address", undefined, "the network dxb_foundation_bench binds every address; it must bind 127.0.0.1"],
+  ])("refuses a network that binds %s, in these words", (_what, hostBinding, said) => {
+    expect(networkMismatch(madeNetwork({ hostBinding }))).toBe(said);
+  });
+
+  it("refuses a network that is absent after it was made", () => {
+    expect(networkMismatch(undefined)).toBe("the network dxb_foundation_bench is absent after it was made; it must bind 127.0.0.1");
+  });
+
+  it("refuses a network that carries no label, and says the binding first when it also binds another address", () => {
+    expect(networkMismatch(madeNetwork({ labelled: false }))).toBe(
+      "the network dxb_foundation_bench carries no label com.supabase.cli.project=DxB_Foundation; it must carry it",
+    );
+    expect(networkMismatch(madeNetwork({ labelled: false, hostBinding: "0.0.0.0" }))).toBe(
+      "the network dxb_foundation_bench binds 0.0.0.0; it must bind 127.0.0.1",
+    );
+  });
+});
+
+const identity = (sysid: string, dboid = "5", dbname = "postgres"): Identity => ({ sysid, dboid, dbname });
+const THE_ONE = identity("7700000000000000001");
+/** The bench's database container as Docker would describe it: its name, and an id of which a refusal says the first twelve characters. */
+const DATABASE: BenchContainer = { ...DB_ON_LOOPBACK, id: "aaaa1111aaaa2222bbbb3333" };
+
+describe("twoServersAnswer — the database read inside its container and the one read over TCP must be one", () => {
+  it("answers undefined when both paths answer the same database of the same cluster", () => {
+    expect(twoServersAnswer(THE_ONE, identity("7700000000000000001"), DATABASE)).toBeUndefined();
+  });
+
+  it.each<[string, Identity, string]>([
+    [
+      "another cluster",
+      identity("7700000000000000002"),
+      "two servers answer: cluster 7700000000000000001, database 5 postgres inside supabase_db_DxB_Foundation; cluster 7700000000000000002, database 5 postgres at 127.0.0.1:54522",
+    ],
+    [
+      "another database of the same cluster",
+      identity("7700000000000000001", "16384"),
+      "two servers answer: cluster 7700000000000000001, database 5 postgres inside supabase_db_DxB_Foundation; cluster 7700000000000000001, database 16384 postgres at 127.0.0.1:54522",
+    ],
+    [
+      "a database of the same oid by another name",
+      identity("7700000000000000001", "5", "template1"),
+      "two servers answer: cluster 7700000000000000001, database 5 postgres inside supabase_db_DxB_Foundation; cluster 7700000000000000001, database 5 template1 at 127.0.0.1:54522",
+    ],
+  ])("refuses, saying both whole, when TCP answers %s", (_what, overTcp, said) => {
+    expect(twoServersAnswer(THE_ONE, overTcp, DATABASE)).toBe(said);
+  });
+});
+
+describe("recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity", () => {
+  const recorded: InstanceRecord = {
+    ...THE_ONE,
+    project: "DxB_Foundation",
+    dbContainer: DATABASE.id,
+    containers: [DATABASE.id],
+    volumes: ["supabase_db_DxB_Foundation"],
+    madeAt: "2026-11-23T00:10:30.000Z",
+  };
+
+  it("answers undefined when it answers the recorded identity", () => {
+    expect(recordedDatabaseMismatch(identity("7700000000000000001"), recorded, DATABASE)).toBeUndefined();
+  });
+
+  it.each<[string, Identity, string]>([
+    [
+      "another cluster",
+      identity("7700000000000000002"),
+      "the database container supabase_db_DxB_Foundation (aaaa1111aaaa) answers cluster 7700000000000000002, database 5 postgres; the record says cluster 7700000000000000001, database 5 postgres",
+    ],
+    [
+      "another database of the recorded cluster",
+      identity("7700000000000000001", "16384"),
+      "the database container supabase_db_DxB_Foundation (aaaa1111aaaa) answers cluster 7700000000000000001, database 16384 postgres; the record says cluster 7700000000000000001, database 5 postgres",
+    ],
+  ])("refuses, saying both whole, when it answers %s", (_what, answered, said) => {
+    expect(recordedDatabaseMismatch(answered, recorded, DATABASE)).toBe(said);
+  });
+});
+
+// ---- adoptedVolumes: a make adopts no volume (piece 14's SPEC §6.2 item 1; Fable B8, Sol A4)
+
+const MAKE_STARTED: PendingRecord = { project: "DxB_Foundation", pending: true, startedAt: "2026-11-23T00:10:00.123Z" };
+/** A container the make made, mounting these volumes. */
+const mounting = (name: string, ...volumes: string[]): BenchContainer => ({ ...publishing(name), volumes });
+/** A volume that carries the bench's label, as Docker describes it: to the whole second, in the host's offset. */
+const carrying = (name: string, createdAt: string): VolumeFacts => ({ name, createdAt });
+
+describe("adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started", () => {
+  it("answers nothing when each mounted volume carries the label and was made since — one in the start's own second among them — and a container that mounts nothing adds nothing", () => {
+    const made = [
+      mounting("supabase_db_DxB_Foundation", "supabase_db_DxB_Foundation"),
+      mounting("supabase_kong_DxB_Foundation"),
+      // 03:10:00+03:00 is 00:10:00Z: before 00:10:00.123Z as a moment, the start's own second.
+      mounting("supabase_edge_runtime_DxB_Foundation", "supabase_edge_runtime_DxB_Foundation"),
+    ];
+    const labelled = [
+      carrying("supabase_db_DxB_Foundation", "2026-11-23T03:10:05+03:00"),
+      carrying("supabase_edge_runtime_DxB_Foundation", "2026-11-23T03:10:00+03:00"),
+    ];
+    expect(adoptedVolumes(made, labelled, MAKE_STARTED)).toEqual([]);
+  });
+
+  it("names a mounted volume that carries no label — one that stood before the make, which the start only mounted", () => {
+    const made = [mounting("supabase_db_DxB_Foundation", "supabase_db_DxB_Foundation"), mounting("supabase_kong_DxB_Foundation")];
+    expect(adoptedVolumes(made, [], MAKE_STARTED)).toEqual([
+      "volume supabase_db_DxB_Foundation, mounted by supabase_db_DxB_Foundation, carries no label com.supabase.cli.project=DxB_Foundation",
+    ]);
+  });
+
+  it("names a mounted volume that carries the label and was made in a second before the make started", () => {
+    // 03:09:59+03:00 is 00:09:59Z, one second early — and as a text it sorts after the start.
+    const made = [mounting("supabase_db_DxB_Foundation", "supabase_db_DxB_Foundation")];
+    expect(adoptedVolumes(made, [carrying("supabase_db_DxB_Foundation", "2026-11-23T03:09:59+03:00")], MAKE_STARTED)).toEqual([
+      "volume supabase_db_DxB_Foundation, mounted by supabase_db_DxB_Foundation, was created at 2026-11-23T03:09:59+03:00, before the make started at 2026-11-23T00:10:00.123Z",
+    ]);
+  });
+
+  it("names each volume once, by the first container that mounts it, and every one that is not this make's", () => {
+    const made = [
+      mounting("supabase_db_DxB_Foundation", "an_anonymous_volume_0f0f", "supabase_db_DxB_Foundation"),
+      mounting("supabase_rest_DxB_Foundation", "an_anonymous_volume_0f0f"),
+    ];
+    expect(adoptedVolumes(made, [carrying("supabase_db_DxB_Foundation", "2026-11-23T03:10:05+03:00")], MAKE_STARTED)).toEqual([
+      "volume an_anonymous_volume_0f0f, mounted by supabase_db_DxB_Foundation, carries no label com.supabase.cli.project=DxB_Foundation",
+    ]);
+  });
+
+  it("judges what is mounted only: a labelled volume no container mounts is the removal's to judge, not the make's", () => {
+    const made = [mounting("supabase_kong_DxB_Foundation")];
+    expect(adoptedVolumes(made, [carrying("supabase_db_DxB_Foundation", "2026-11-23T03:09:59+03:00")], MAKE_STARTED)).toEqual([]);
   });
 });

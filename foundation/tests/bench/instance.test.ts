@@ -24,10 +24,14 @@ import {
   command,
   expectNothingStands,
   identityOn,
+  imageOf,
   listenersOnTheBenchPorts,
+  networksCarryingTheLabel,
   PROVED_GONE_MS,
   publishedPorts,
+  putAStrangerOnTheBenchsNetwork,
   removeTheInstanceAndProveItGone,
+  removeTheStranger,
   tail,
   theRestOfTheHostStandsAsBefore,
   valueOf,
@@ -120,13 +124,15 @@ describe("the instance — made, looked at and destroyed, in order", () => {
     expect(status.code).toBe(0);
   });
 
-  step("every published port is bound to 127.0.0.1 and nowhere else", LOOK_MS, async () => {
+  step("every published port is bound to 127.0.0.1 and nowhere else; the network the make made carries the project's label", LOOK_MS, async () => {
     const published = await publishedPorts();
     expect(published).toContain("5432/tcp -> 127.0.0.1:54522");
     expect(published.filter((line) => line.endsWith(" -> 127.0.0.1:54521"))).toHaveLength(1);
     expect(published.filter((line) => !/ -> 127\.0\.0\.1:\d+$/.test(line))).toEqual([]);
     expect(await listenersOnTheBenchPorts()).toEqual(["127.0.0.1:54521", "127.0.0.1:54522"]);
-    expect(await benchNetwork()).toEqual(["dxb_foundation_bench 127.0.0.1"]);
+    // Piece 14's SPEC §6.2 item 3: the network is the bench's by its label, which the make gives it.
+    expect(await benchNetwork()).toEqual(["dxb_foundation_bench 127.0.0.1 DxB_Foundation"]);
+    expect(await networksCarryingTheLabel()).toEqual(["dxb_foundation_bench"]);
   });
 
   step("the recorded identity is what the server answers on TCP and inside the database container", LOOK_MS, async () => {
@@ -250,6 +256,24 @@ describe("the instance — made, looked at and destroyed, in order", () => {
       renameSync(list + SET_ASIDE, list);
     }
     await expectTheSameInstanceStands();
+  });
+
+  step("a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN", DESTROY_MS + LOOK_MS * 3, async () => {
+    // Piece 14's SPEC §6.2 item 3: a down that leaves the labelled network standing is not INSTANCE_DOWN.
+    const stranger = await putAStrangerOnTheBenchsNetwork(await imageOf(record.dbContainer));
+    try {
+      expect(stranger.project, "the stranger carries no project label").toBe("");
+      const down = await command("down", DESTROY_MS);
+      expect(down.lastLine, tail(down.output)).toBe("Error: the removal left network dxb_foundation_bench carrying the label; the list is kept as it was");
+      expect(down.code).toBe(1);
+      expect(await benchContainers()).toEqual([]);
+      expect(readInstances()).toEqual([record]);
+      const status = await command("status", LOOK_MS);
+      expect(status.lastLine, tail(status.output)).toBe(`INSTANCE_FOREIGN of the ${record.containers.length} recorded containers, 0 are running`);
+      expect(status.code).toBe(5);
+    } finally {
+      await removeTheStranger();
+    }
   });
 
   step("down says INSTANCE_DOWN and leaves no container, volume, network, listener or record", DESTROY_MS + LOOK_MS, async () => {

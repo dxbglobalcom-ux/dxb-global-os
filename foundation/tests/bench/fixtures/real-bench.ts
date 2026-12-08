@@ -1,7 +1,10 @@
 // How the instance test looks at the real bench from outside: the command as it
 // is run, Docker and the kernel as they see the stack, the server as it answers.
-// Everything here runs the command or reads. One Docker object is made and
-// removed here, by its literal name and no other: the stray volume at the end.
+// Everything here runs the command or reads. The Docker objects a test makes by
+// itself are made and removed at the end, each by its literal name or the id it
+// was given and no other: the stray volume, and — piece 14's SPEC §6.2 items 1
+// and 3 — a volume and networks planted where the bench's would stand, and a
+// stranger container put on the bench's network.
 import { execFile, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { Client } from "pg";
@@ -137,13 +140,22 @@ export async function benchVolumes(): Promise<string[]> {
   return [...new Set([...labelled, ...named])].sort();
 }
 
-/** The bench's network when it exists — `<name> <the host address its published ports bind>` — else nothing. */
+/**
+ * The bench's network when it exists — `<name> <the host address its published ports bind> <the project its label
+ * names>`, the last left out when it carries no label — else nothing.
+ */
 export async function benchNetwork(): Promise<string[]> {
   const names = await docker(["network", "ls", "--filter", "name=dxb_foundation_bench", "--format", "{{.Name}}"]);
   if (!names.includes("dxb_foundation_bench")) return [];
-  const format = '{{.Name}} {{index .Options "com.docker.network.bridge.host_binding_ipv4"}}';
+  const format = '{{.Name}} {{index .Options "com.docker.network.bridge.host_binding_ipv4"}} {{index .Labels "com.supabase.cli.project"}}';
   return docker(["network", "inspect", "dxb_foundation_bench", "--format", format]);
 }
+
+/** The networks that carry the project's label, whatever their name. */
+export const networksCarryingTheLabel = (): Promise<string[]> => docker(["network", "ls", "--filter", PROJECT_LABEL, "--format", "{{.Name}}"]);
+
+/** The volumes that carry the project's label, whatever their name. */
+export const volumesCarryingTheLabel = (): Promise<string[]> => docker(["volume", "ls", "--filter", PROJECT_LABEL, "--format", "{{.Name}}"]);
 
 /** `docker port` of every container of the project: lines such as `5432/tcp -> 127.0.0.1:54522`. */
 export async function publishedPorts(): Promise<string[]> {
@@ -207,11 +219,12 @@ export async function valueOf(client: Client, sql: string): Promise<unknown> {
   return (answer.rows[0] as unknown[] | undefined)?.[0];
 }
 
-/** Nothing of the bench stands: no container, no volume by label or by name, no network, no listener, no record. */
+/** Nothing of the bench stands: no container, no volume by label or by name, no network by its name or its label, no listener, no record. */
 export async function expectNothingStands(): Promise<void> {
   expect(await benchContainers()).toEqual([]);
   expect(await benchVolumes()).toEqual([]);
   expect(await benchNetwork()).toEqual([]);
+  expect(await networksCarryingTheLabel()).toEqual([]);
   expect(await listenersOnTheBenchPorts()).toEqual([]);
   expect(readInstances()).toEqual([]);
   expect(await instanceStatus()).toEqual({ state: "absent" });
@@ -255,3 +268,66 @@ export function theRestOfTheHostStandsAsBefore(): void {
 export const createTheStrayVolume = (): Promise<string[]> =>
   docker(["volume", "create", "--label", "com.supabase.cli.project=DxB_Foundation", "dxb_foundation_test_stray"]);
 export const removeTheStrayVolume = (): Promise<string[]> => docker(["volume", "rm", "dxb_foundation_test_stray"]);
+
+/** The name the stack's CLI gives its database volume (SPEC §2). */
+const THE_DATABASE_VOLUME = "supabase_db_DxB_Foundation";
+
+/** A volume of that name that carries no label, standing before a make — as one an earlier stack left would (piece 14's SPEC §6.2 item 1). */
+export const plantTheDatabaseVolumeWithoutALabel = (): Promise<string[]> => docker(["volume", "create", THE_DATABASE_VOLUME]);
+
+/**
+ * Removes the volume planted so, by its literal name — only while it carries no label: one that carries it is the
+ * stack's, never the one planted, and is left standing. Answers whether one was removed.
+ */
+export async function removeThePlantedDatabaseVolume(): Promise<boolean> {
+  if (!(await docker(["volume", "ls", "--format", "{{.Name}}"])).includes(THE_DATABASE_VOLUME)) return false;
+  const [labels] = await docker(["volume", "inspect", "--format", "{{len .Labels}}", THE_DATABASE_VOLUME]);
+  if (labels !== "0") return false;
+  await docker(["volume", "rm", THE_DATABASE_VOLUME]);
+  return true;
+}
+
+/**
+ * A network of the bench's name made by the test itself, binding the loopback address as the bench's does — carrying
+ * the project's label, or not, as the make made it before piece 14 (SPEC §6.2 item 3). Answers its id.
+ */
+export async function plantTheBenchsNetwork(labelled: boolean): Promise<string> {
+  const label = labelled ? ["--label", "com.supabase.cli.project=DxB_Foundation"] : [];
+  const [id] = await docker(["network", "create", ...label, "--opt", "com.docker.network.bridge.host_binding_ipv4=127.0.0.1", "dxb_foundation_bench"]);
+  if (id === undefined) throw new Error("docker network create answered no id");
+  return id;
+}
+
+/** Removes a network the test planted, by the id it was given, while it stands. */
+export async function removeThePlantedNetwork(id: string): Promise<void> {
+  if ((await docker(["network", "ls", "--no-trunc", "--format", "{{.ID}}"])).includes(id)) await docker(["network", "rm", id]);
+}
+
+/** The name of the one container a test runs by itself. */
+const THE_STRANGER = "dxb_foundation_test_stranger";
+
+/** The image a container runs. */
+export async function imageOf(container: string): Promise<string> {
+  const [image] = await docker(["inspect", "--format", "{{.Config.Image}}", container]);
+  if (image === undefined) throw new Error(`docker inspect ${container} answered no image`);
+  return image;
+}
+
+/**
+ * A container that is not the bench's — it carries no project label — put on the bench's network: the bench's own
+ * database image, told only to sleep, removed by Docker when it ends. Answers its id and the project its label names,
+ * empty when it carries none.
+ */
+export async function putAStrangerOnTheBenchsNetwork(image: string): Promise<{ id: string; project: string }> {
+  const [id] = await docker(["run", "--detach", "--rm", "--name", THE_STRANGER, "--network", "dxb_foundation_bench", "--entrypoint", "sleep", image, "300"]);
+  if (id === undefined) throw new Error("docker run answered no id");
+  // Read as JSON: a template's `index` of a label the container lacks prints `<no value>` here.
+  const [labels] = await docker(["inspect", "--format", "{{json .Config.Labels}}", id]);
+  const project = (JSON.parse(labels ?? "null") as Record<string, string> | null)?.["com.supabase.cli.project"] ?? "";
+  return { id, project };
+}
+
+/** Removes the stranger by its literal name, while it stands. */
+export async function removeTheStranger(): Promise<void> {
+  if ((await docker(["ps", "--all", "--format", "{{.Names}}"])).includes(THE_STRANGER)) await docker(["rm", "--force", THE_STRANGER]);
+}
