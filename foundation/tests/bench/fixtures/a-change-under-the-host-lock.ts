@@ -4,11 +4,14 @@
 // bench's own Docker calls that make or remove — with whatever `docker` comes first on the PATH it was started with
 // (the case puts a stand-in there). The case kills it while the call is in flight. Given `stop-on-sigterm`, it answers
 // SIGTERM as the command does (cli.ts) — it tells the work to stop — and says how its call ended: `CALL_ENDED`, or
-// `CALL_FAILED <the error on one line>`. The calls are the bench's own, reached in its source: they are not the
-// package's contract, and this is the one place a test makes them.
-import { createBenchNetwork, removeBenchNetwork, removeContainer, removeVolume } from "../../../bench/src/docker.ts";
-import { acquireHostLock, type HostLock } from "../../../bench/src/lock.ts";
-import { oneLine, stopTheWork } from "../../../bench/src/run.ts";
+// `CALL_FAILED <the error on one line>`. The calls are the bench's own, reached through the package's second entry,
+// which stands for this proof alone: they are no caller's contract, and this is the one place a test makes them
+// (a relative import that leaves foundation/tests/ is one no lock can protect — the lock tool refuses it).
+import { acquireHostLock, type HostLock } from "@dxb-foundation/bench";
+import { createBenchNetwork, removeBenchNetwork, removeContainer, removeVolume, stopTheWork } from "@dxb-foundation/bench/changes-under-the-lock";
+
+/** An error on one line, as the bench says its own. */
+const oneLine = (text: string): string => text.replace(/\s+/g, " ").trim();
 
 const CALLS: Record<string, (lock: HostLock) => Promise<unknown>> = {
   "network-create": (lock) => createBenchNetwork(lock),
