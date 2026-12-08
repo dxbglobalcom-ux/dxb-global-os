@@ -3,6 +3,7 @@
 // in instance.ts; the exposure, config, network and two-servers checks in make.ts; the volumes a make would adopt in
 // removal.ts. answerOf lives here — it stands above them all, and the command's file runs the command when loaded.
 import { AuditorRefused } from "./auditor.ts";
+import { CeoRefused } from "./ceo.ts";
 import { TargetRefused } from "./guard.ts";
 import { LockRefused } from "./lock.ts";
 import { LoginsRefused } from "./logins.ts";
@@ -24,5 +25,7 @@ export function answerOf(failure: unknown): { line: string; exit: number } {
   if (failure instanceof LoginsRefused) return { line: `LOGINS_REFUSED ${failure.reason}`, exit: 6 };
   // The auditor's call is refused as the install step is, with its own word (piece 13's SPEC §7.1).
   if (failure instanceof AuditorRefused) return { line: `AUDITOR_REFUSED ${failure.reason}`, exit: 6 };
+  // The step of his sign-in is refused as the install step is, with its own word (piece 16's SPEC §4).
+  if (failure instanceof CeoRefused) return { line: `CEO_REFUSED ${failure.reason}`, exit: 6 };
   return { line: oneLine(String(failure)), exit: 1 };
 }

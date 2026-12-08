@@ -40,3 +40,5 @@ export type { FoundationLogin } from "./logins.ts";
 export { FOUNDATION_LOGINS, LoginsRefused, defaultLoginsPath, scramVerifier, setLogins, loginConnectionString } from "./logins.ts";
 
 export { AUDITOR, AuditorRefused, auditorConnectionString, setTheAuditor } from "./auditor.ts";
+
+export { CEO_ADDRESS, CeoRefused, bindTheCeo, ceoSignIn, defaultCeoPath } from "./ceo.ts";
