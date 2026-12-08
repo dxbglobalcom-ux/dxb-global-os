@@ -88,7 +88,7 @@
     "foundation/tests/bench-command/the-stop.test.ts": "48832c3dfe823fa7b06834bd5b7b0181cb31068e",
     "foundation/tests/bench-command/the-upgrade.test.ts": "b4fab93c69ef538ab14a128f184044acc2c460ba",
     "foundation/tests/bench-command/the-whole.test.ts": "e8d3339d89d921606f93e27f35f55e36a20c046f",
-    "foundation/tests/bench-command/the-witness.test.ts": "673905e0081615d66792a592591418879f2838a2",
+    "foundation/tests/bench-command/the-witness.test.ts": "fd4e315ea3d2158a8368f4f00d665e6b395f9816",
     "foundation/tests/bench-command/the-words.test.ts": "68f6e31f8ac5af545a1f45c0b0792d0f630bd13f",
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",

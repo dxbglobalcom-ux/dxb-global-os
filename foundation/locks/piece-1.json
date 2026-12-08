@@ -51,7 +51,7 @@
     "foundation/tests/bench/state-directory.test.ts": "e9d082ff103162fb722922efe08b3644b10291d8",
     "foundation/tests/bench/status-of.test.ts": "384fee32e2cd30ec69ecb85c91ac50b81f11442a",
     "foundation/tests/bench/the-removal-proved.test.ts": "0bd99181921a870502de8900a7c6ffa415f363fc",
-    "foundation/tests/bench/where-a-connect-stopped.test.ts": "7f33603cfba76535f30aa710b7d03a54c6718b1e",
+    "foundation/tests/bench/where-a-connect-stopped.test.ts": "582c5f1632fd071e6fc026ca81a473ea77de50b5",
     "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
     "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
     "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
@@ -1826,7 +1826,7 @@
       "suite": [
         "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
       ],
-      "name": "a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try",
+      "name": "a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try",
       "count": 1
     },
     {
@@ -1834,7 +1834,7 @@
       "suite": [
         "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
       ],
-      "name": "a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try",
+      "name": "a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try",
       "count": 1
     },
     {
@@ -1842,7 +1842,7 @@
       "suite": [
         "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
       ],
-      "name": "a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try",
+      "name": "a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try",
       "count": 1
     },
     {
@@ -1850,7 +1850,7 @@
       "suite": [
         "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
       ],
-      "name": "a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try",
+      "name": "a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try",
       "count": 1
     },
     {
@@ -1858,7 +1858,7 @@
       "suite": [
         "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
       ],
-      "name": "a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try",
+      "name": "a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try",
       "count": 1
     },
     {
