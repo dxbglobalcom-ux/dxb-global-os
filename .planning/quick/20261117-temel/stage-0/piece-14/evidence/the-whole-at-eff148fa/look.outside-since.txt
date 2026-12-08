@@ -1,0 +1,3 @@
+outside-format 1
+added row pg_auth_members role membership membership of role postgres in role dxb_bench_auditor
+added row pg_authid role dxb_bench_auditor

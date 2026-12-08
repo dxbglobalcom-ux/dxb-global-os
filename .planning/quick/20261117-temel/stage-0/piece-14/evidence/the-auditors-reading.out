@@ -1,0 +1,498 @@
+
+## who reads
+-- select session_user, current_user, version(), current_setting('transaction_read_only') as read_only
+{"session_user":"dxb_bench_auditor","current_user":"dxb_bench_auditor","version":"PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit","read_only":"on"}
+-- rows=1
+
+## roles — every role of the cluster, its attributes
+-- select rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil, rolconfig from pg_roles order by rolname
+{"rolname":"anon","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["statement_timeout=3s"]}
+{"rolname":"authenticated","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["statement_timeout=8s"]}
+{"rolname":"authenticator","rolsuper":false,"rolinherit":false,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["session_preload_libraries=supautils, safeupdate","statement_timeout=8s","lock_timeout=8s"]}
+{"rolname":"dashboard_user","rolsuper":false,"rolinherit":true,"rolcreaterole":true,"rolcreatedb":true,"rolcanlogin":false,"rolreplication":true,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"dxb_bench_auditor","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"os_engine","rolsuper":false,"rolinherit":false,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"os_executor","rolsuper":false,"rolinherit":false,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"os_intake","rolsuper":false,"rolinherit":false,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"os_owner","rolsuper":false,"rolinherit":false,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"os_reader","rolsuper":false,"rolinherit":false,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_checkpoint","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_create_subscription","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_database_owner","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_execute_server_program","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_maintain","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_monitor","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_read_all_data","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_read_all_settings","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_read_all_stats","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_read_server_files","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_signal_backend","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_stat_scan_tables","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_use_reserved_connections","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_write_all_data","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pg_write_server_files","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"pgbouncer","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"postgres","rolsuper":false,"rolinherit":true,"rolcreaterole":true,"rolcreatedb":true,"rolcanlogin":true,"rolreplication":true,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["search_path=\"\\$user\", public, extensions"]}
+{"rolname":"service_role","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"supabase_admin","rolsuper":true,"rolinherit":true,"rolcreaterole":true,"rolcreatedb":true,"rolcanlogin":true,"rolreplication":true,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["search_path=\"\\$user\", public, auth, extensions","log_statement=none"]}
+{"rolname":"supabase_auth_admin","rolsuper":false,"rolinherit":false,"rolcreaterole":true,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["search_path=auth","idle_in_transaction_session_timeout=60000","log_statement=none"]}
+{"rolname":"supabase_etl_admin","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":true,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"supabase_functions_admin","rolsuper":false,"rolinherit":false,"rolcreaterole":true,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["search_path=supabase_functions"]}
+{"rolname":"supabase_privileged_role","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"supabase_read_only_user","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["default_transaction_read_only=on"]}
+{"rolname":"supabase_realtime_admin","rolsuper":false,"rolinherit":false,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":false,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"supabase_replication_admin","rolsuper":false,"rolinherit":true,"rolcreaterole":false,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":true,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":null}
+{"rolname":"supabase_storage_admin","rolsuper":false,"rolinherit":false,"rolcreaterole":true,"rolcreatedb":false,"rolcanlogin":true,"rolreplication":false,"rolbypassrls":false,"rolconnlimit":-1,"rolvaliduntil":null,"rolconfig":["search_path=storage","log_statement=none"]}
+-- rows=37
+
+## memberships
+-- select r.rolname as role, m.rolname as member, g.rolname as grantor, a.admin_option, a.inherit_option, a.set_option from pg_auth_members a join pg_roles r on r.oid=a.roleid join pg_roles m on m.oid=a.member left join pg_roles g on g.oid=a.grantor order by 1,2
+{"role":"anon","member":"authenticator","grantor":"supabase_admin","admin_option":false,"inherit_option":false,"set_option":true}
+{"role":"anon","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"authenticated","member":"authenticator","grantor":"supabase_admin","admin_option":false,"inherit_option":false,"set_option":true}
+{"role":"authenticated","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"authenticator","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"authenticator","member":"supabase_storage_admin","grantor":"supabase_admin","admin_option":false,"inherit_option":false,"set_option":true}
+{"role":"dxb_bench_auditor","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":false,"set_option":false}
+{"role":"os_engine","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":false,"set_option":false}
+{"role":"os_executor","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":false,"set_option":false}
+{"role":"os_intake","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":false,"set_option":false}
+{"role":"os_owner","member":"postgres","grantor":"postgres","admin_option":false,"inherit_option":false,"set_option":true}
+{"role":"os_owner","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":false,"set_option":false}
+{"role":"os_reader","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":false,"set_option":false}
+{"role":"pg_create_subscription","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"pg_monitor","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"pg_monitor","member":"supabase_etl_admin","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"pg_monitor","member":"supabase_read_only_user","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"pg_read_all_data","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"pg_read_all_data","member":"supabase_etl_admin","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"pg_read_all_data","member":"supabase_read_only_user","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"pg_read_all_settings","member":"pg_monitor","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"pg_read_all_stats","member":"pg_monitor","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"pg_signal_backend","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"pg_stat_scan_tables","member":"pg_monitor","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"service_role","member":"authenticator","grantor":"supabase_admin","admin_option":false,"inherit_option":false,"set_option":true}
+{"role":"service_role","member":"postgres","grantor":"supabase_admin","admin_option":true,"inherit_option":true,"set_option":true}
+{"role":"supabase_functions_admin","member":"postgres","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"supabase_privileged_role","member":"postgres","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"supabase_privileged_role","member":"supabase_etl_admin","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+{"role":"supabase_realtime_admin","member":"postgres","grantor":"supabase_admin","admin_option":false,"inherit_option":true,"set_option":true}
+-- rows=30
+
+## the database
+-- select d.datname, o.rolname as owner, d.datacl from pg_database d join pg_roles o on o.oid=d.datdba order by 1
+{"datname":"_supabase","owner":"postgres","datacl":null}
+{"datname":"postgres","owner":"postgres","datacl":"{=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}"}
+{"datname":"template0","owner":"supabase_admin","datacl":"{=c/supabase_admin,supabase_admin=CTc/supabase_admin}"}
+{"datname":"template1","owner":"supabase_admin","datacl":"{=c/supabase_admin,supabase_admin=CTc/supabase_admin}"}
+-- rows=4
+
+## schemas — every schema, its owner and grants
+-- select n.nspname, o.rolname as owner, n.nspacl from pg_namespace n join pg_roles o on o.oid=n.nspowner where n.nspname !~ '^pg_(toast|temp)' order by 1
+{"nspname":"_realtime","owner":"postgres","nspacl":null}
+{"nspname":"auth","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_auth_admin=UC/supabase_admin,dashboard_user=UC/supabase_admin,postgres=U/supabase_admin}"}
+{"nspname":"extensions","owner":"postgres","nspacl":"{postgres=UC/postgres,anon=U/postgres,authenticated=U/postgres,service_role=U/postgres,dashboard_user=UC/postgres}"}
+{"nspname":"graphql","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}"}
+{"nspname":"graphql_public","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}"}
+{"nspname":"information_schema","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,=U/supabase_admin}"}
+{"nspname":"net","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,=U/supabase_admin,supabase_functions_admin=U/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin}"}
+{"nspname":"os","owner":"os_owner","nspacl":"{os_owner=UC/os_owner,os_engine=U/os_owner,os_executor=U/os_owner,os_intake=U/os_owner,dxb_bench_auditor=U/os_owner}"}
+{"nspname":"os_chain","owner":"postgres","nspacl":"{postgres=UC/postgres,dxb_bench_auditor=U/postgres}"}
+{"nspname":"os_clock","owner":"os_owner","nspacl":"{os_owner=UC/os_owner,os_engine=U/os_owner,dxb_bench_auditor=U/os_owner}"}
+{"nspname":"pg_catalog","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,=U/supabase_admin}"}
+{"nspname":"pgbouncer","owner":"pgbouncer","nspacl":null}
+{"nspname":"public","owner":"pg_database_owner","nspacl":"{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,postgres=U/pg_database_owner,anon=U/pg_database_owner,authenticated=U/pg_database_owner,service_role=U/pg_database_owner}"}
+{"nspname":"realtime","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_realtime_admin=UC/supabase_admin}"}
+{"nspname":"storage","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_storage_admin=U*C*/supabase_admin,dashboard_user=UC/supabase_admin}"}
+{"nspname":"supabase_functions","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,postgres=U/supabase_admin,anon=U/supabase_admin,authenticated=U/supabase_admin,service_role=U/supabase_admin,supabase_functions_admin=UC/supabase_admin}"}
+{"nspname":"vault","owner":"supabase_admin","nspacl":"{supabase_admin=UC/supabase_admin,postgres=U*/supabase_admin,service_role=U/supabase_admin}"}
+-- rows=17
+
+## relations of the three schemas
+-- select n.nspname, c.relname, c.relkind, o.rolname as owner, c.relacl, c.relrowsecurity, c.relforcerowsecurity, c.reloptions, c.relispartition from pg_class c join pg_namespace n on n.oid=c.relnamespace join pg_roles o on o.oid=c.relowner where n.nspname in ('os','os_clock','os_chain') order by 1,2
+{"nspname":"os","relname":"liveness","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os","relname":"liveness_login_key","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os","relname":"liveness_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os","relname":"realtime_messages","relkind":"v","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_chain","relname":"ledger","relkind":"r","owner":"postgres","relacl":"{postgres=arwdDxtm/postgres,dxb_bench_auditor=r/postgres}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_chain","relname":"ledger_file_key","relkind":"i","owner":"postgres","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_chain","relname":"ledger_pkey","relkind":"i","owner":"postgres","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"bam","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"bam_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job","relkind":"p","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,os_engine=arw/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,os_engine=arwd/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":true}
+{"nspname":"os_clock","relname":"job_common_i1","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i2","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i3","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i4","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i5","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i6","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i7","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i8","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_i9","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_common_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":true}
+{"nspname":"os_clock","relname":"job_dep_parent_idx","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_dependency","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,os_engine=rd/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_dependency_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"job_pkey","relkind":"I","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"queue","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,os_engine=arw/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"queue_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"queue_stats","relkind":"p","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"queue_stats_i1","relkind":"I","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"queue_stats_pkey","relkind":"I","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"schedule","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,os_engine=r/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"schedule_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"subscription","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"subscription_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"version","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,os_engine=r/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"version_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"warning","relkind":"r","owner":"os_owner","relacl":"{os_owner=arwdDxtm/os_owner,dxb_bench_auditor=r/os_owner}","relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"warning_i1","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+{"nspname":"os_clock","relname":"warning_pkey","relkind":"i","owner":"os_owner","relacl":null,"relrowsecurity":false,"relforcerowsecurity":false,"reloptions":null,"relispartition":false}
+-- rows=39
+
+## column grants in the three schemas
+-- select n.nspname, c.relname, a.attname, a.attacl from pg_attribute a join pg_class c on c.oid=a.attrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('os','os_clock','os_chain') and a.attacl is not null order by 1,2,3
+{"nspname":"os_clock","relname":"version","attname":"cron_on","attacl":"{os_engine=w/os_owner}"}
+{"nspname":"os_clock","relname":"version","attname":"flow_on","attacl":"{os_engine=w/os_owner}"}
+-- rows=2
+
+## views of the three schemas, their text
+-- select schemaname, viewname, viewowner, definition from pg_views where schemaname in ('os','os_clock','os_chain') order by 1,2
+{"schemaname":"os","viewname":"realtime_messages","viewowner":"os_owner","definition":" SELECT id,\n    payload,\n    event,\n    topic,\n    private,\n    extension\n   FROM realtime.messages;"}
+-- rows=1
+
+## functions of the three schemas
+-- select n.nspname, p.proname, pg_get_function_identity_arguments(p.oid) as args, pg_get_function_result(p.oid) as result, o.rolname as owner, l.lanname, p.prokind, p.prosecdef, p.provolatile, p.proleakproof, p.proconfig, p.proacl from pg_proc p join pg_namespace n on n.oid=p.pronamespace join pg_roles o on o.oid=p.proowner join pg_language l on l.oid=p.prolang where n.nspname in ('os','os_clock','os_chain') order by 1,2,3
+{"nspname":"os","proname":"broadcast","args":"topic text, event text, payload jsonb","result":"void","owner":"os_owner","lanname":"plpgsql","prokind":"f","prosecdef":true,"provolatile":"v","proleakproof":false,"proconfig":["search_path=pg_catalog, pg_temp"],"proacl":"{os_owner=X/os_owner}"}
+{"nspname":"os","proname":"liveness_beat","args":"","result":"void","owner":"os_owner","lanname":"plpgsql","prokind":"f","prosecdef":true,"provolatile":"v","proleakproof":false,"proconfig":["search_path=pg_catalog, pg_temp"],"proacl":"{os_owner=X/os_owner,os_engine=X/os_owner,os_executor=X/os_owner,os_intake=X/os_owner}"}
+{"nspname":"os_clock","proname":"create_queue","args":"queue_name text, options jsonb","result":"void","owner":"os_owner","lanname":"plpgsql","prokind":"f","prosecdef":false,"provolatile":"v","proleakproof":false,"proconfig":null,"proacl":"{os_owner=X/os_owner,os_engine=X/os_owner}"}
+{"nspname":"os_clock","proname":"delete_queue","args":"queue_name text","result":"void","owner":"os_owner","lanname":"plpgsql","prokind":"f","prosecdef":false,"provolatile":"v","proleakproof":false,"proconfig":null,"proacl":"{os_owner=X/os_owner}"}
+{"nspname":"os_clock","proname":"job_table_format","args":"command text, table_name text","result":"text","owner":"os_owner","lanname":"sql","prokind":"f","prosecdef":false,"provolatile":"i","proleakproof":false,"proconfig":null,"proacl":"{os_owner=X/os_owner}"}
+{"nspname":"os_clock","proname":"job_table_run","args":"command text, tbl_name text, queue_name text","result":"void","owner":"os_owner","lanname":"plpgsql","prokind":"f","prosecdef":false,"provolatile":"v","proleakproof":false,"proconfig":null,"proacl":"{os_owner=X/os_owner}"}
+{"nspname":"os_clock","proname":"job_table_run_async","args":"command_name text, version integer, command text, tbl_name text, queue_name text","result":"void","owner":"os_owner","lanname":"plpgsql","prokind":"f","prosecdef":false,"provolatile":"v","proleakproof":false,"proconfig":null,"proacl":"{os_owner=X/os_owner}"}
+-- rows=7
+
+## functions of the three schemas, their text
+-- select n.nspname, p.proname, pg_get_functiondef(p.oid) as def from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in ('os','os_clock','os_chain') and p.prokind in ('f','p') order by 1,2
+{"nspname":"os","proname":"broadcast","def":"CREATE OR REPLACE FUNCTION os.broadcast(topic text, event text, payload jsonb)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\ndeclare\n  made_id pg_catalog.uuid := pg_catalog.gen_random_uuid();\nbegin\n  if topic is null or pg_catalog.left(topic, 3) <> 'os:' or pg_catalog.length(topic) < 4 then\n    raise exception 'os.broadcast: the topic % is not a topic of os', pg_catalog.quote_nullable(topic)\n      using errcode = 'invalid_parameter_value';\n  end if;\n  if event is null or event = '' then\n    raise exception 'os.broadcast: a message names its event' using errcode = 'invalid_parameter_value';\n  end if;\n  if payload is null or pg_catalog.jsonb_typeof(payload) <> 'object' then\n    raise exception 'os.broadcast: the payload is an object' using errcode = 'invalid_parameter_value';\n  end if;\n  insert into os.realtime_messages (id, payload, event, topic, private, extension)\n  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast');\nend\n$function$\n"}
+{"nspname":"os","proname":"liveness_beat","def":"CREATE OR REPLACE FUNCTION os.liveness_beat()\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'pg_temp'\nAS $function$\nbegin\n  update os.liveness\n     set observed_at = pg_catalog.clock_timestamp(), observed = 'answers', failure = null\n   where login = session_user;\n  if not found then\n    raise exception 'liveness_beat: the login % has no row in os.liveness', session_user\n      using errcode = 'no_data_found';\n  end if;\nend\n$function$\n"}
+{"nspname":"os_clock","proname":"create_queue","def":"CREATE OR REPLACE FUNCTION os_clock.create_queue(queue_name text, options jsonb)\n RETURNS void\n LANGUAGE plpgsql\nAS $function$\n    DECLARE\n      tablename varchar := CASE WHEN options->>'partition' = 'true'\n                            THEN 'j' || encode(sha224(queue_name::bytea), 'hex')\n                            ELSE 'job_common'\n                            END;\n      queue_created_on timestamptz;\n    BEGIN\n\n      WITH q as (\n        INSERT INTO os_clock.queue (\n          name,\n          policy,\n          retry_limit,\n          retry_delay,\n          retry_backoff,\n          retry_delay_max,\n          expire_seconds,\n          retention_seconds,\n          deletion_seconds,\n          warning_queued,\n          dead_letter,\n          partition,\n          table_name,\n          heartbeat_seconds,\n          notify\n        )\n        VALUES (\n          queue_name,\n          options->>'policy',\n          COALESCE((options->>'retryLimit')::int, 2),\n          COALESCE((options->>'retryDelay')::int, 0),\n          COALESCE((options->>'retryBackoff')::bool, false),\n          (options->>'retryDelayMax')::int,\n          COALESCE((options->>'expireInSeconds')::int, 900),\n          COALESCE((options->>'retentionSeconds')::int, 1209600),\n          COALESCE((options->>'deleteAfterSeconds')::int, 604800),\n          COALESCE((options->>'warningQueueSize')::int, 0),\n          options->>'deadLetter',\n          COALESCE((options->>'partition')::bool, false),\n          tablename,\n          (options->>'heartbeatSeconds')::int,\n          COALESCE((options->>'notify')::bool, false)\n        )\n        ON CONFLICT DO NOTHING\n        RETURNING created_on\n      )\n      SELECT created_on into queue_created_on from q;\n\n      IF queue_created_on IS NULL OR options->>'partition' IS DISTINCT FROM 'true' THEN\n        RETURN;\n      END IF;\n\n      EXECUTE format('CREATE TABLE os_clock.%I (LIKE os_clock.job INCLUDING DEFAULTS)', tablename);\n\n      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD PRIMARY KEY (name, id)$cmd$, tablename);\n      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT q_fkey FOREIGN KEY (name) REFERENCES os_clock.queue (name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED$cmd$, tablename);\n      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT dlq_fkey FOREIGN KEY (dead_letter) REFERENCES os_clock.queue (name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED$cmd$, tablename);\n\n      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i5 ON os_clock.job (name, start_after) WHERE state < 'active' AND NOT blocked$cmd$, tablename);\n      EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i4 ON os_clock.job (name, singleton_on, COALESCE(singleton_key, '')) WHERE state <> 'cancelled' AND singleton_on IS NOT NULL$cmd$, tablename);\n      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i7 ON os_clock.job (name, group_id) WHERE state = 'active' AND group_id IS NOT NULL$cmd$, tablename);\n      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i9 ON os_clock.job (name, id) WHERE blocking AND state = 'completed'$cmd$, tablename);\n\n      IF options->>'policy' = 'short' THEN\n        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i1 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state = 'created' AND policy = 'short'$cmd$, tablename);\n      ELSIF options->>'policy' = 'singleton' THEN\n        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i2 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state = 'active' AND policy = 'singleton'$cmd$, tablename);\n      ELSIF options->>'policy' = 'stately' THEN\n        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i3 ON os_clock.job (name, state, COALESCE(singleton_key, '')) WHERE state <= 'active' AND policy = 'stately'$cmd$, tablename);\n      ELSIF options->>'policy' = 'exclusive' THEN\n        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i6 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state <= 'active' AND policy = 'exclusive'$cmd$, tablename);\n      ELSIF options->>'policy' = 'key_strict_fifo' THEN\n        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i8 ON os_clock.job (name, singleton_key) WHERE state IN ('active', 'retry', 'failed') AND policy = 'key_strict_fifo'$cmd$, tablename);\n        EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT job_key_strict_fifo_singleton_key_check CHECK (NOT (policy = 'key_strict_fifo' AND singleton_key IS NULL))$cmd$, tablename);\n      END IF;\n\n      EXECUTE format('ALTER TABLE os_clock.%I ADD CONSTRAINT cjc CHECK (name=%L)', tablename, queue_name);\n      EXECUTE format('ALTER TABLE os_clock.job ATTACH PARTITION os_clock.%I FOR VALUES IN (%L)', tablename, queue_name);\n    END;\n    $function$\n"}
+{"nspname":"os_clock","proname":"delete_queue","def":"CREATE OR REPLACE FUNCTION os_clock.delete_queue(queue_name text)\n RETURNS void\n LANGUAGE plpgsql\nAS $function$\n    DECLARE\n      v_table varchar;\n      v_partition bool;\n    BEGIN\n      \n      SELECT table_name, partition\n      FROM os_clock.queue\n      WHERE name = queue_name\n      INTO v_table, v_partition;\n\n      IF v_partition THEN\n        EXECUTE format('DROP TABLE IF EXISTS os_clock.%I', v_table);\n      ELSE\n        EXECUTE format('DELETE FROM os_clock.%I WHERE name = %L', v_table, queue_name);\n      END IF;\n    \n      DELETE FROM os_clock.queue WHERE name = queue_name;\n    END;\n    $function$\n"}
+{"nspname":"os_clock","proname":"job_table_format","def":"CREATE OR REPLACE FUNCTION os_clock.job_table_format(command text, table_name text)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE\nAS $function$\n      SELECT format(\n        replace(\n          replace(command, '.job', '.%1$I'),\n          'job_i', '%1$s_i'\n        ),\n        table_name\n      );\n    $function$\n"}
+{"nspname":"os_clock","proname":"job_table_run","def":"CREATE OR REPLACE FUNCTION os_clock.job_table_run(command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text)\n RETURNS void\n LANGUAGE plpgsql\nAS $function$\n    DECLARE\n      tbl RECORD;\n    BEGIN\n      IF queue_name IS NOT NULL THEN\n        SELECT table_name INTO tbl_name FROM os_clock.queue WHERE name = queue_name;\n      END IF;\n\n      IF tbl_name IS NOT NULL THEN\n        EXECUTE os_clock.job_table_format(command, tbl_name);\n        RETURN;\n      END IF;\n\n      EXECUTE os_clock.job_table_format(command, 'job_common');\n\n      FOR tbl IN SELECT table_name FROM os_clock.queue WHERE partition = true\n      LOOP\n        EXECUTE os_clock.job_table_format(command, tbl.table_name);\n      END LOOP;\n    END;\n    $function$\n"}
+{"nspname":"os_clock","proname":"job_table_run_async","def":"CREATE OR REPLACE FUNCTION os_clock.job_table_run_async(command_name text, version integer, command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text)\n RETURNS void\n LANGUAGE plpgsql\nAS $function$\n    BEGIN\n      IF queue_name IS NOT NULL THEN\n        SELECT table_name INTO tbl_name FROM os_clock.queue WHERE name = queue_name;\n      END IF;\n\n      IF tbl_name IS NOT NULL THEN\n        INSERT INTO os_clock.bam (name, version, status, queue, table_name, command)\n        VALUES (\n          command_name,\n          version,\n          'pending',\n          queue_name,\n          tbl_name,\n          os_clock.job_table_format(command, tbl_name)\n        );\n        RETURN;\n      END IF;\n\n      INSERT INTO os_clock.bam (name, version, status, queue, table_name, command)\n      SELECT\n        command_name,\n        version,\n        'pending',\n        NULL,\n        'job_common',\n        os_clock.job_table_format(command, 'job_common')\n      UNION ALL\n      SELECT\n        command_name,\n        version,\n        'pending',\n        queue.name,\n        queue.table_name,\n        os_clock.job_table_format(command, queue.table_name)\n      FROM os_clock.queue\n      WHERE partition = true;\n    END;\n    $function$\n"}
+-- rows=7
+
+## who may EXECUTE each function of the three schemas (effective, memberships included)
+-- select n.nspname, p.proname, pg_get_function_identity_arguments(p.oid) as args, array_agg(r.rolname order by r.rolname) filter (where has_function_privilege(r.oid, p.oid, 'EXECUTE')) as may_execute from pg_proc p join pg_namespace n on n.oid=p.pronamespace cross join pg_roles r where n.nspname in ('os','os_clock','os_chain') group by 1,2,3 order by 1,2,3
+{"nspname":"os","proname":"broadcast","args":"topic text, event text, payload jsonb","may_execute":"{os_owner,supabase_admin}"}
+{"nspname":"os","proname":"liveness_beat","args":"","may_execute":"{os_engine,os_executor,os_intake,os_owner,supabase_admin}"}
+{"nspname":"os_clock","proname":"create_queue","args":"queue_name text, options jsonb","may_execute":"{os_engine,os_owner,supabase_admin}"}
+{"nspname":"os_clock","proname":"delete_queue","args":"queue_name text","may_execute":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","proname":"job_table_format","args":"command text, table_name text","may_execute":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","proname":"job_table_run","args":"command text, tbl_name text, queue_name text","may_execute":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","proname":"job_table_run_async","args":"command_name text, version integer, command text, tbl_name text, queue_name text","may_execute":"{os_owner,supabase_admin}"}
+-- rows=7
+
+## who holds what on each relation of the three schemas (effective, memberships and predefined roles included)
+-- select n.nspname, c.relname, pr.p as privilege, array_agg(r.rolname order by r.rolname) filter (where has_table_privilege(r.oid, c.oid, pr.p)) as holders from pg_class c join pg_namespace n on n.oid=c.relnamespace cross join pg_roles r cross join (values ('SELECT'),('INSERT'),('UPDATE'),('DELETE'),('TRUNCATE'),('REFERENCES'),('TRIGGER'),('MAINTAIN')) pr(p) where n.nspname in ('os','os_clock','os_chain') and c.relkind in ('r','p','v','m','f') group by 1,2,3 order by 1,2,3
+{"nspname":"os","relname":"liveness","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os","relname":"liveness","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os","relname":"liveness","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os","relname":"liveness","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os","relname":"liveness","privilege":"SELECT","holders":"{dxb_bench_auditor,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os","relname":"liveness","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os","relname":"liveness","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os","relname":"liveness","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"SELECT","holders":"{dxb_bench_auditor,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os","relname":"realtime_messages","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"DELETE","holders":"{pg_write_all_data,postgres,supabase_admin}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"INSERT","holders":"{pg_write_all_data,postgres,supabase_admin}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"MAINTAIN","holders":"{pg_maintain,postgres,supabase_admin}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"REFERENCES","holders":"{postgres,supabase_admin}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"SELECT","holders":"{dxb_bench_auditor,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"TRIGGER","holders":"{postgres,supabase_admin}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"TRUNCATE","holders":"{postgres,supabase_admin}"}
+{"nspname":"os_chain","relname":"ledger","privilege":"UPDATE","holders":"{pg_write_all_data,postgres,supabase_admin}"}
+{"nspname":"os_clock","relname":"bam","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"bam","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"bam","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"bam","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"bam","privilege":"SELECT","holders":"{dxb_bench_auditor,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"bam","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"bam","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"bam","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job","privilege":"INSERT","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"job","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job","privilege":"SELECT","holders":"{dxb_bench_auditor,os_engine,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"job","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job","privilege":"UPDATE","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"DELETE","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"INSERT","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"SELECT","holders":"{dxb_bench_auditor,os_engine,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_common","privilege":"UPDATE","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"DELETE","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"SELECT","holders":"{dxb_bench_auditor,os_engine,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"job_dependency","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue","privilege":"INSERT","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue","privilege":"SELECT","holders":"{dxb_bench_auditor,os_engine,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"queue","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue","privilege":"UPDATE","holders":"{os_engine,os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"SELECT","holders":"{dxb_bench_auditor,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"queue_stats","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"SELECT","holders":"{dxb_bench_auditor,os_engine,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"schedule","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"SELECT","holders":"{dxb_bench_auditor,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"subscription","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"version","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"version","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"version","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"version","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"version","privilege":"SELECT","holders":"{dxb_bench_auditor,os_engine,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"version","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"version","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"version","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"warning","privilege":"DELETE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"warning","privilege":"INSERT","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+{"nspname":"os_clock","relname":"warning","privilege":"MAINTAIN","holders":"{os_owner,pg_maintain,supabase_admin}"}
+{"nspname":"os_clock","relname":"warning","privilege":"REFERENCES","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"warning","privilege":"SELECT","holders":"{dxb_bench_auditor,os_owner,pg_read_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","relname":"warning","privilege":"TRIGGER","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"warning","privilege":"TRUNCATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","relname":"warning","privilege":"UPDATE","holders":"{os_owner,pg_write_all_data,supabase_admin}"}
+-- rows=104
+
+## who holds what on each of the three schemas (effective)
+-- select n.nspname, pr.p as privilege, array_agg(r.rolname order by r.rolname) filter (where has_schema_privilege(r.oid, n.oid, pr.p)) as holders from pg_namespace n cross join pg_roles r cross join (values ('USAGE'),('CREATE')) pr(p) where n.nspname in ('os','os_clock','os_chain') group by 1,2 order by 1,2
+{"nspname":"os","privilege":"CREATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os","privilege":"USAGE","holders":"{dxb_bench_auditor,os_engine,os_executor,os_intake,os_owner,pg_read_all_data,pg_write_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_chain","privilege":"CREATE","holders":"{postgres,supabase_admin}"}
+{"nspname":"os_chain","privilege":"USAGE","holders":"{dxb_bench_auditor,pg_read_all_data,pg_write_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+{"nspname":"os_clock","privilege":"CREATE","holders":"{os_owner,supabase_admin}"}
+{"nspname":"os_clock","privilege":"USAGE","holders":"{dxb_bench_auditor,os_engine,os_owner,pg_read_all_data,pg_write_all_data,postgres,supabase_admin,supabase_etl_admin,supabase_read_only_user}"}
+-- rows=6
+
+## row policies — the three schemas and every table a chain role is named on
+-- select schemaname, tablename, policyname, permissive, roles, cmd, qual, with_check from pg_policies where schemaname in ('os','os_clock','os_chain') or policyname ~ '^(os|dxb)' or roles::text ~ 'os_' order by 1,2,3
+{"schemaname":"realtime","tablename":"messages","policyname":"os_broadcast_read","permissive":"PERMISSIVE","roles":"{authenticated}","cmd":"SELECT","qual":"((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text))","with_check":null}
+{"schemaname":"realtime","tablename":"messages","policyname":"os_broadcast_send","permissive":"PERMISSIVE","roles":"{os_owner}","cmd":"INSERT","qual":null,"with_check":"((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))"}
+{"schemaname":"realtime","tablename":"messages","policyname":"os_broadcast_send_only","permissive":"RESTRICTIVE","roles":"{os_owner}","cmd":"INSERT","qual":null,"with_check":"((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))"}
+-- rows=3
+
+## default privileges
+-- select o.rolname as of_role, n.nspname as in_schema, d.defaclobjtype, d.defaclacl from pg_default_acl d join pg_roles o on o.oid=d.defaclrole left join pg_namespace n on n.oid=d.defaclnamespace order by 1,2,3
+{"of_role":"os_owner","in_schema":null,"defaclobjtype":"T","defaclacl":"{os_owner=U/os_owner}"}
+{"of_role":"os_owner","in_schema":null,"defaclobjtype":"f","defaclacl":"{os_owner=X/os_owner}"}
+{"of_role":"postgres","in_schema":"public","defaclobjtype":"S","defaclacl":"{postgres=rwU/postgres,anon=w/postgres,authenticated=w/postgres,service_role=w/postgres}"}
+{"of_role":"postgres","in_schema":"public","defaclobjtype":"f","defaclacl":"{postgres=X/postgres}"}
+{"of_role":"postgres","in_schema":"public","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}"}
+{"of_role":"postgres","in_schema":"storage","defaclobjtype":"S","defaclacl":"{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"}
+{"of_role":"postgres","in_schema":"storage","defaclobjtype":"f","defaclacl":"{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"}
+{"of_role":"postgres","in_schema":"storage","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"}
+{"of_role":"postgres","in_schema":null,"defaclobjtype":"f","defaclacl":"{postgres=X/postgres}"}
+{"of_role":"supabase_admin","in_schema":"extensions","defaclobjtype":"S","defaclacl":"{postgres=r*w*U*/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"extensions","defaclobjtype":"f","defaclacl":"{postgres=X*/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"extensions","defaclobjtype":"r","defaclacl":"{postgres=a*r*w*d*D*x*t*m*/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"graphql","defaclobjtype":"S","defaclacl":"{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"graphql","defaclobjtype":"f","defaclacl":"{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"graphql","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"graphql_public","defaclobjtype":"S","defaclacl":"{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"graphql_public","defaclobjtype":"f","defaclacl":"{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"graphql_public","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"public","defaclobjtype":"S","defaclacl":"{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"public","defaclobjtype":"f","defaclacl":"{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"public","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"realtime","defaclobjtype":"S","defaclacl":"{postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"realtime","defaclobjtype":"f","defaclacl":"{postgres=X/supabase_admin,dashboard_user=X/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"realtime","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"supabase_functions","defaclobjtype":"S","defaclacl":"{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"supabase_functions","defaclobjtype":"f","defaclacl":"{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"}
+{"of_role":"supabase_admin","in_schema":"supabase_functions","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"}
+{"of_role":"supabase_auth_admin","in_schema":"auth","defaclobjtype":"S","defaclacl":"{postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}"}
+{"of_role":"supabase_auth_admin","in_schema":"auth","defaclobjtype":"f","defaclacl":"{postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}"}
+{"of_role":"supabase_auth_admin","in_schema":"auth","defaclobjtype":"r","defaclacl":"{postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}"}
+-- rows=30
+
+## triggers on relations of the three schemas
+-- select n.nspname, c.relname, t.tgname, t.tgenabled, pg_get_triggerdef(t.oid) as def from pg_trigger t join pg_class c on c.oid=t.tgrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('os','os_clock','os_chain') and not t.tgisinternal order by 1,2,3
+-- rows=0
+
+## event triggers
+-- select e.evtname, e.evtevent, o.rolname as owner, e.evtenabled, e.evtfoid::regproc::text as function from pg_event_trigger e join pg_roles o on o.oid=e.evtowner order by 1
+{"evtname":"issue_graphql_placeholder","evtevent":"sql_drop","owner":"supabase_admin","evtenabled":"O","function":"extensions.set_graphql_placeholder"}
+{"evtname":"issue_pg_cron_access","evtevent":"ddl_command_end","owner":"supabase_admin","evtenabled":"O","function":"extensions.grant_pg_cron_access"}
+{"evtname":"issue_pg_graphql_access","evtevent":"ddl_command_end","owner":"supabase_admin","evtenabled":"O","function":"extensions.grant_pg_graphql_access"}
+{"evtname":"issue_pg_net_access","evtevent":"ddl_command_end","owner":"supabase_admin","evtenabled":"O","function":"extensions.grant_pg_net_access"}
+{"evtname":"pgrst_ddl_watch","evtevent":"ddl_command_end","owner":"supabase_admin","evtenabled":"O","function":"extensions.pgrst_ddl_watch"}
+{"evtname":"pgrst_drop_watch","evtevent":"sql_drop","owner":"supabase_admin","evtenabled":"O","function":"extensions.pgrst_drop_watch"}
+-- rows=6
+
+## types of the three schemas (not a table's row type)
+-- select n.nspname, t.typname, t.typtype, o.rolname as owner, t.typacl from pg_type t join pg_namespace n on n.oid=t.typnamespace join pg_roles o on o.oid=t.typowner where n.nspname in ('os','os_clock','os_chain') and (t.typrelid=0 or (select relkind from pg_class where oid=t.typrelid)='c') and t.typelem=0 order by 1,2
+{"nspname":"os_clock","typname":"job_state","typtype":"e","owner":"os_owner","typacl":"{os_owner=U/os_owner}"}
+-- rows=1
+
+## sequences of the three schemas
+-- select schemaname, sequencename, sequenceowner from pg_sequences where schemaname in ('os','os_clock','os_chain') order by 1,2
+-- rows=0
+
+## extensions
+-- select e.extname, e.extversion, n.nspname as schema, o.rolname as owner, e.extrelocatable from pg_extension e join pg_namespace n on n.oid=e.extnamespace join pg_roles o on o.oid=e.extowner order by 1
+{"extname":"pg_net","extversion":"0.20.3","schema":"extensions","owner":"supabase_admin","extrelocatable":false}
+{"extname":"pg_stat_statements","extversion":"1.11","schema":"extensions","owner":"supabase_admin","extrelocatable":true}
+{"extname":"pgcrypto","extversion":"1.3","schema":"extensions","owner":"supabase_admin","extrelocatable":true}
+{"extname":"plpgsql","extversion":"1.0","schema":"pg_catalog","owner":"supabase_admin","extrelocatable":false}
+{"extname":"supabase_vault","extversion":"0.3.1","schema":"vault","owner":"supabase_admin","extrelocatable":false}
+{"extname":"uuid-ossp","extversion":"1.1","schema":"extensions","owner":"supabase_admin","extrelocatable":true}
+-- rows=6
+
+## what a chain role or the auditor owns or is granted, by the shared dependencies
+-- select r.rolname, s.deptype, s.classid::regclass::text as catalogue, case when s.classid='pg_class'::regclass then s.objid::regclass::text when s.classid='pg_proc'::regclass then s.objid::regprocedure::text when s.classid='pg_namespace'::regclass then (select nspname from pg_namespace where oid=s.objid) else s.objid::text end as object, s.objsubid from pg_shdepend s join pg_roles r on r.oid=s.refobjid where s.refclassid='pg_authid'::regclass and (r.rolname ~ '^os_' or r.rolname='dxb_bench_auditor') and s.dbid in (0,(select oid from pg_database where datname=current_database())) order by 1,3,4,5
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os.liveness","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os.realtime_messages","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_chain.ledger","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.bam","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.job","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.job_common","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.job_dependency","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.queue","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.queue_stats","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.schedule","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.subscription","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.version","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_class","object":"os_clock.warning","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_namespace","object":"os","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_namespace","object":"os_chain","objsubid":0}
+{"rolname":"dxb_bench_auditor","deptype":"a","catalogue":"pg_namespace","object":"os_clock","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.job","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.job_common","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.job_dependency","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.queue","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.schedule","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.version","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.version","objsubid":2}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_class","object":"os_clock.version","objsubid":4}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_namespace","object":"os","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_namespace","object":"os_clock","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_proc","object":"os.liveness_beat()","objsubid":0}
+{"rolname":"os_engine","deptype":"a","catalogue":"pg_proc","object":"os_clock.create_queue(text,jsonb)","objsubid":0}
+{"rolname":"os_executor","deptype":"a","catalogue":"pg_namespace","object":"os","objsubid":0}
+{"rolname":"os_executor","deptype":"a","catalogue":"pg_proc","object":"os.liveness_beat()","objsubid":0}
+{"rolname":"os_intake","deptype":"a","catalogue":"pg_namespace","object":"os","objsubid":0}
+{"rolname":"os_intake","deptype":"a","catalogue":"pg_proc","object":"os.liveness_beat()","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os.liveness","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os.realtime_messages","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.bam","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.job","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.job_common","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.job_dependency","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.queue","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.queue_stats","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.schedule","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.subscription","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.version","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_class","object":"os_clock.warning","objsubid":0}
+{"rolname":"os_owner","deptype":"a","catalogue":"pg_class","object":"realtime.messages","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_default_acl","object":"17644","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_default_acl","object":"17645","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_namespace","object":"os","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_namespace","object":"os_clock","objsubid":0}
+{"rolname":"os_owner","deptype":"r","catalogue":"pg_policy","object":"17664","objsubid":0}
+{"rolname":"os_owner","deptype":"r","catalogue":"pg_policy","object":"17665","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_proc","object":"os.broadcast(text,text,jsonb)","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_proc","object":"os.liveness_beat()","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_proc","object":"os_clock.create_queue(text,jsonb)","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_proc","object":"os_clock.delete_queue(text)","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_proc","object":"os_clock.job_table_format(text,text)","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_proc","object":"os_clock.job_table_run(text,text,text)","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_proc","object":"os_clock.job_table_run_async(text,integer,text,text,text)","objsubid":0}
+{"rolname":"os_owner","deptype":"o","catalogue":"pg_type","object":"17672","objsubid":0}
+-- rows=59
+
+## settings fixed per role or database
+-- select coalesce(r.rolname,'(all)') as role, coalesce(d.datname,'(all)') as database, s.setconfig from pg_db_role_setting s left join pg_roles r on r.oid=s.setrole left join pg_database d on d.oid=s.setdatabase order by 1,2
+{"role":"(all)","database":"postgres","setconfig":["app.settings.jwt_secret=<the platform's local default — not kept>","app.settings.jwt_exp=604800"]}
+{"role":"anon","database":"(all)","setconfig":["statement_timeout=3s"]}
+{"role":"authenticated","database":"(all)","setconfig":["statement_timeout=8s"]}
+{"role":"authenticator","database":"(all)","setconfig":["session_preload_libraries=supautils, safeupdate","statement_timeout=8s","lock_timeout=8s"]}
+{"role":"postgres","database":"(all)","setconfig":["search_path=\"\\$user\", public, extensions"]}
+{"role":"supabase_admin","database":"(all)","setconfig":["search_path=\"\\$user\", public, auth, extensions","log_statement=none"]}
+{"role":"supabase_auth_admin","database":"(all)","setconfig":["search_path=auth","idle_in_transaction_session_timeout=60000","log_statement=none"]}
+{"role":"supabase_functions_admin","database":"(all)","setconfig":["search_path=supabase_functions"]}
+{"role":"supabase_read_only_user","database":"(all)","setconfig":["default_transaction_read_only=on"]}
+{"role":"supabase_storage_admin","database":"(all)","setconfig":["search_path=storage","log_statement=none"]}
+-- rows=10
+
+## rows per table of the three schemas
+{"nspname":"os","relname":"liveness","rows":3}
+{"nspname":"os_chain","relname":"ledger","rows":8}
+{"nspname":"os_clock","relname":"bam","rows":0}
+{"nspname":"os_clock","relname":"job","rows":0}
+{"nspname":"os_clock","relname":"job_common","rows":0}
+{"nspname":"os_clock","relname":"job_dependency","rows":0}
+{"nspname":"os_clock","relname":"queue","rows":0}
+{"nspname":"os_clock","relname":"queue_stats","rows":0}
+{"nspname":"os_clock","relname":"schedule","rows":0}
+{"nspname":"os_clock","relname":"subscription","rows":0}
+{"nspname":"os_clock","relname":"version","rows":1}
+{"nspname":"os_clock","relname":"warning","rows":0}
+
+## os.liveness — every row
+{"id":"engine","kind":"process","login":"os_engine","observed_at":null,"observed":null,"failure":null,"readiness":null}
+{"id":"executor","kind":"process","login":"os_executor","observed_at":null,"observed":null,"failure":null,"readiness":null}
+{"id":"intake","kind":"process","login":"os_intake","observed_at":null,"observed":null,"failure":null,"readiness":null}
+
+## os_chain.ledger — every row
+{"position":0,"file":"(ledger)","kind":"ledger","hash":"2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0debe74fced00","applied_at":"2026-12-08T07:57:24.213Z","applied_by":"postgres","runner_version":"1"}
+{"position":1,"file":"0001-roles.sql","kind":"schema","hash":"6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9","applied_at":"2026-12-08T07:57:24.224Z","applied_by":"postgres","runner_version":"1"}
+{"position":2,"file":"0002-os.sql","kind":"schema","hash":"5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f","applied_at":"2026-12-08T07:57:24.231Z","applied_by":"postgres","runner_version":"1"}
+{"position":3,"file":"0003-definer-functions-closed.sql","kind":"schema","hash":"3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c","applied_at":"2026-12-08T07:57:24.240Z","applied_by":"postgres","runner_version":"1"}
+{"position":4,"file":"0004-liveness.sql","kind":"schema","hash":"25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88","applied_at":"2026-12-08T07:57:24.255Z","applied_by":"postgres","runner_version":"1"}
+{"position":5,"file":"0005-broadcast.sql","kind":"schema","hash":"d8a0702b656eaae008a7f9f918e204f3ec240dde7b490d47edea678056a875e8","applied_at":"2026-12-08T07:57:24.264Z","applied_by":"postgres","runner_version":"1"}
+{"position":6,"file":"0006-clock.sql","kind":"schema","hash":"1a51c518b8fd93a47b85232138fb17bf10ad70b4d82cc6aa06877da566d052e5","applied_at":"2026-12-08T07:57:24.274Z","applied_by":"postgres","runner_version":"1"}
+{"position":7,"file":"0007-clock-engine.sql","kind":"schema","hash":"2d3190790fdc0482a0b0dd833655436b3d4368f7bacb0f29d92ae12b0f516965","applied_at":"2026-12-08T07:57:24.300Z","applied_by":"postgres","runner_version":"1"}
+
+## a write tried: refused 42501 permission denied for table liveness
+
+READING_DONE refused_statements=0
