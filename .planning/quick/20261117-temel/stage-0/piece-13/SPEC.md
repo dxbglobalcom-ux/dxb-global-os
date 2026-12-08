@@ -788,3 +788,161 @@ open, the tests' reading and this section hold.
    the step is red (`no-rows-text`) — the tests' hand found that garbage with exit 0 would read as "seen given".
 8. **Not tested, said:** that the command reads neither `logins.json` nor `auditor.json` (not observable from
    outside; the lead reads the code for it); the witness's default bound of 10 s.
+
+## 9. What the piece's one audit changed — the contract of the fixes **[lead, 2026-12-08]**
+
+Written by the lead (session d0863605, Fable 5.2) from the two blind passes of 2026-12-08 over 13a–13d — `SOL.md`
+(GPT-6.2 Sol, xhigh: A 7 · B 14 · C 1) and `fable-audit.md` (Fable 5.2, high: A 1 · B 12 · C 3), beside this file.
+Where a sentence of §5–§8 disagrees with this section, this section holds. One pass: nothing here is audited again;
+the lead verifies each finding's own case. `S` = Sol's number, `F` = Fable's.
+
+**Measured for this section** (2026-12-08, a throwaway instance, `evidence/13-fix-measure.out`): bench `up` while an
+instance stands answers `INSTANCE_STANDS`, exit 3; an inventory taken after the chain is up is accepted by
+`outside --before` (945 lines marked `in`); `outside --before <that inventory>` right after `auditor` is the form's
+first line and exactly the two lines of §8.5 item 4, and the same bytes after a second `auditor`.
+
+### 9.1 The command (13d) — taken
+
+1. **One revision (S A01, F A1).** Step 27 is `verify --all --rev <the opening's full id>`, never the word `HEAD`.
+   After the removal, when every step was `ok`: `git rev-parse HEAD` and the opening's status question are asked
+   again (through `start`, git's bound). HEAD moved → `BENCH_RED step=revision said=head-moved`, in both modes; in
+   the whole, a tree that now differs → `BENCH_RED step=revision said=tree-differs`. **Left, said:** a change made
+   and undone inside the run is not seen; the installed `node_modules` are trusted by the battery (the locks judge
+   clean copies with an install of their own).
+2. **Not this run's (S A02).** A bench `up` that answers `INSTANCE_STANDS` is red at its step, and the run then owns
+   no instance: no `down` is started, the instance's line is `BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS`.
+   An instance replaced under a running command by a second runner stays excluded by the machine's rule (§6.3.4).
+3. **A program that leaves something running (S A03).** After a program ends by itself its group is asked (signal
+   0): members left → the group is stopped as §8.9 item 1 stops one, and the step is red, `said=left-running`. A
+   group that still stands 10 s after SIGKILL: the starter rejects with `did-not-die`, the step is red by that
+   word. **Not taken:** a grandchild in a group of its own cannot be followed without a control group — the one
+   known case, the bench's make, ends in order on SIGTERM (§8.9 item 1) and is waited for by 6 below; `stop.ts`
+   serving several runs in one process — the command is one run per process.
+4. **The anchor inside the bounds (S A04).** `chainAt` is not called in the command's process: the package gains a
+   program of its own, `src/chain-at.ts` (`<repository> <from> <out directory>`; says `CHAIN_AT files=<n>`, exit 0),
+   started through `start` at git's bound and kept among step 15's programs. `git rev-parse --verify
+   <from>^{commit}` must answer `<from>` itself — anything else is `from-not-a-commit`. The stop is asked before
+   every program a step starts (the opening, 15 and 19 among them). `BENCH_REV` is said whenever `rev-parse`
+   answered, also when a stop arrived right after it.
+5. **The last resort (S A05, F B5).** From the moment a run directory stands, one boundary holds the run: a throw
+   nobody expected does not skip the removal (when the run may own an instance), the lines of §8.2 are said as far
+   as they are known, and the verdict is `BENCH_RED step=<the step that ran, or command> said=threw <the error's
+   first line, one line, at most 200 characters>`, exit 1. `cli.ts` turns a rejection of `theBenchCommand` into
+   that same last line and exit 1. §8.2's table gains `BENCH_REFUSED no-run-directory` (it was said and not
+   listed). **Precedence, stated:** a run already red stays red — `BENCH_RED` names its first red step, exit 1 —
+   when it is told to stop afterwards.
+6. **The removal waits for the host lock (F B1)** — built only after its measurement: bench `up` killed outright
+   mid-make (SIGKILL to the command's group, the make living on with the host lock), then `down` given
+   `DXB_FOUNDATION_LOCK_WAIT=200` → `INSTANCE_DOWN` and `status` `INSTANCE_ABSENT`. If so: the removal's `down`
+   (and no other program) is started with that variable through `Called.env`, its bound 320 s. If not: reported to
+   the lead with what happened, nothing built.
+7. **SIGHUP is a stop (F B2):** `BENCH_STOPPED signal=SIGHUP step=…`, exit 129.
+8. **The look reads what the auditor's call itself changed outside (S A06).** Step 09 starts chain `inventory`
+   first — kept as `<run>/before-auditor.inventory.txt`; it must be an inventory, its `in` lines are not judged —
+   then bench `auditor`. Step 11 starts its program of today and then `outside --before
+   <run>/before-auditor.inventory.txt`, kept as `<run>/look.outside-since.txt`. Step 12's look holds, beside §8.5:
+   **that text is the form's first line and exactly item 4's two lines.** `theLook`'s looked texts gain
+   `outsideSince`. The step numbers do not move.
+9. **The look and a chain that grows (S B04, F B3).** A `relation` line of the composite kind owes no line of the
+   auditor's and may carry none. On one object the grant lines flip from ` default` to ` stored` all together or
+   not at all — a part flipped is red. **Kept on purpose:** a fourth schema in the snapshot is red at the look —
+   the auditor's reach is three named schemas (§3 decision 2), and a fourth is a decision, not growth.
+10. **A step judged by its exit alone says no line of what it kept (F B4):** steps 08, 10, 11 say
+    `said=kept=<the file's name> lines=<n>`.
+11. **One node, and the lock runner's guards (F B6, F B7).** The typecheck and the battery are started as the
+    running node's own executable with the tool's script (`node_modules/typescript/bin/tsc`,
+    `foundation/tests/node_modules/vitest/vitest.mjs`), not through a `.bin` shim that finds a `node` on `PATH`.
+    The battery's arguments gain `--allowOnly=false --retry=0 --expect.requireAssertions`, as the lock's runner
+    says them.
+12. **Exact words (S B01).** `status`, the removal's `down` and `status`, and steps 14 and 25 are judged by a last
+    line equal to the word, not beginning with it.
+13. **The rows seen given (S B02).** Both answers of step 19 are read by the chain's own strict reader of a rows
+    text (exported by the chain package for this), and "seen given" is a difference in what they hold, not in
+    their bytes.
+14. **A record that was not kept (S B03).** A program's output file, `lines.txt` or `witness.log` that could not
+    be written is counted, never thrown; a run otherwise green with one lost is `BENCH_RED step=records
+    said=not-kept=<n>`.
+15. **Cases owed before 13e locks the directory (F B12, S B11–B13):** the five rules of §8.9 item 7; every item
+    above; through the real `cli.ts` — the usage line, a stop, a throw; red and then told to stop; the run
+    directory's name tried up to `-100` (said: the 100th taken name is `BENCH_REFUSED no-run-directory`). And the
+    tests' own weak places: a `said=` the fixtures compute from the output they judge is written out
+    (`fixtures/the-ways.ts`); the stand-in chain answers a malformed kept text as the real one does; "the
+    container is looked at first" is held by the `docker inspect` call itself; the real-instance proof holds one
+    expectation the product's own functions do not compute.
+
+### 9.2 The auditor's login (13c) — taken
+
+1. **`AUDITOR_SET` is said after a read-back (S A07).** Before it answers, the call reads the catalogue: the
+   role's attributes are §7.2's — and now also put back on every call: `INHERIT`, no connection limit, no
+   `VALID UNTIL` —, `USAGE` stands on the three schemas and `SELECT` on every relation of them that takes one,
+   each granted to the auditor. Anything else: `AUDITOR_REFUSED not-granted`, exit 6, nothing said of which
+   object in the line (the log names it). Cases: a relation in `os` owned by another role; a role left with
+   `VALID UNTIL`; the real `cannot-log-in` answer (its line, exit 6, no secret).
+2. **`BYPASSRLS` outside the three schemas (S B06, F B11).** One case writes out the list of relations outside
+   them that carry row security and that a bare login may read — as the server says it today — and holds that the
+   auditor reads there what the bare login reads, row for row. The Done note's sentence is amended to say so.
+3. **Not taken (S B05):** the state directory's own identity and a file changed between two openings — the
+   directory is this user's, mode 700; who can change a file there can read it. A verifier whose transaction
+   fails after the file was published is repaired by the next call, and the call's last step (the login itself)
+   refuses meanwhile (`cannot-log-in`).
+
+### 9.3 The one rule (13b) — taken
+
+1. **An address is read as the driver reads it (S B07, F B8).** `closedToTheEnvironment` refuses (the same
+   `RangeError`, naming words and never values): a scheme that is not `postgres:` or `postgresql:`; a query word
+   given twice; a query word the rule itself answers (the hand reads `pg` 8.22.0 and `pg-connection-string`
+   2.14.0 in `node_modules` and writes the list out in the code and in the cases — `application_name`, `options`,
+   `replication`, `client_encoding`, `sslnegotiation` among them), empty or not. Cases for each, and for the
+   chain's own refusal of such an address through its real command, **its words pinned**. That the server sees
+   `dxb-foundation-bench` and `dxb-foundation-chain` is read once from `pg_stat_activity` in a case.
+2. **The reader of unchecked removals (S B10, F B9)** also knows `makeInstance` and `theBenchCommand` as makers,
+   and names a call of the proving helper that is neither awaited nor returned. What it still cannot see is said
+   in its own header (a wrapper, a computed name, a rejection kept in a variable): it reads spellings, and the
+   proof that a failed cleanup turns a lock red is the real case beside it.
+
+### 9.4 The lock made anew (13a) — taken
+
+1. **`lock --anew` reads HEAD's lock as `verify` does (S B08):** a file whose `piece` is not the piece asked for
+   is no lock of it — `LOCK_REFUSED`, the file left as it stood.
+2. **A reason holds no format character and no lone surrogate (S B08, F's table):** Unicode's `Cf` and an
+   ill-formed string are refused where a reason is given and are no lock file where one is read.
+3. **Not taken (S B09):** an older judge reading a newer lock file whose `remade` is not one — every standing lock
+   is made by the tool of today (and is made again after these fixes); no older judge judges a standing piece.
+
+### 9.5 The timeout — measured where it happens, and the working rule made safe (S B14, F B10)
+
+1. **The sentence is narrowed** (BUILD.md, PLAN §12): the witness shows the port answered *a stranger's* connection
+   through the strike's seconds; whether the struck connection finished its own handshake or read a byte was not
+   measured. "After the first byte" is withdrawn.
+2. **The struck connection says where it stopped.** One helper in `foundation/tests/bench/fixtures/` makes every
+   connection the tests open in their own process; when a connect fails it throws the driver's error with one
+   line added: the milliseconds waited, the socket's local port, whether TCP was established, bytes written and
+   read, the last protocol message seen, and the largest event-loop delay of the process in that time. No secret,
+   no address beyond the port. **It changes no bound, retries nothing, and a connect that succeeds is untouched**
+   (§3 decision 3 stands).
+3. **Beside every whole run the lead runs an outside sidecar** (`evidence/timeout-sidecar.sh`: the kernel's view
+   of every socket to the bench's port five times a second, and the database container's own log) — outside the
+   command, touching nothing it judges.
+4. **The working rule:** `BENCH_GREEN` is one whole run's word, never a red whole joined to a lock judged again;
+   a whole that is red is run again once only when its single root failure is the driver's `timeout expired` at
+   a connect (and the cases that say `not run` after it), both runs kept and the strike written into
+   `evidence/timeout-strikes.md` with what the helper and the sidecar said; a second strike in the second run is
+   a red to explain, not to run a third time; the rule ends when the cause is named.
+
+### 9.6 Older than this piece — for the stage's audit (piece 14), not fixed here
+
+`INSTANCE_ABSENT` says nothing of the bench's network or of a listener left (S C01); no rule holds that every
+`*.test.ts` stands under a lock — the inventory is kept by hand (F C1); `foundation/tsconfig.json` lists packages by
+hand (F C2); the lock tool stops its runner by SIGKILL (F C3 — the cause under 9.1 item 6); `--rev` given twice
+keeps the last; the git variables spelled a second time in `called.ts`; the real upgrade of today applies nothing
+(`applied=0`) — the first change that does carries its own rows proof (PLAN §12, "Left by 6b").
+
+### 9.7 The order **[lead]**
+
+Two Opus 5.5 hands at max, at the same time, no file shared: **hand C** — §9.1 (`foundation/bench-command/src/`,
+`foundation/tests/bench-command/`, and the one export of the rows reader in `foundation/chain/src/`); **hand L** —
+§9.2–§9.4 and §9.5 item 2 (`foundation/lock/src/`, `foundation/bench/src/`, `foundation/tests/lock/`,
+`foundation/tests/bench/`, `foundation/tests/auditor/`, and the fixtures of other test directories only where a
+connection is opened). Each writes its cases first and sees them red, then the code. One bench runner at a time:
+every command that makes an instance runs under the one `flock` the briefs name. The lead reads every line and
+commits tests and code apart; then every lock is made again once (one commit of lock files alone), then 13e.

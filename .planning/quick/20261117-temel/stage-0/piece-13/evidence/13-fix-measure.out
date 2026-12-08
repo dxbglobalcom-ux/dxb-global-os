@@ -1,0 +1,17 @@
+== before: INSTANCE_ABSENT
+== up: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=31.4
+== up again while it stands: INSTANCE_STANDS exit=0
+up-again exit=3
+CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+pre inventory lines=38681 in=945
+outside pre→pre (nothing done) exit=0 lines=1
+outside-format 1
+== auditor: AUDITOR_SET role=dxb_bench_auditor sysid=<n>
+outside pre→audited exit=0 lines=3
+outside-format 1
+added row pg_auth_members role membership membership of role postgres in role dxb_bench_auditor
+added row pg_authid role dxb_bench_auditor
+== auditor again: AUDITOR_SET role=dxb_bench_auditor sysid=<n>
+same bytes after a second call
+== down: INSTANCE_DOWN
+== INSTANCE_ABSENT
