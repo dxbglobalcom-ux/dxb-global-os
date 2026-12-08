@@ -148,6 +148,8 @@ real product photos — the setting must belong to the product.
 
 ## Waiting on his approval
 
+- **The machine's kernel wall, one root edit (2026-12-08):** its four port rules drop answers returning to a port of that number, which now and then hangs a connection to a local container — the measured cause of the foundation bench's intermittent timeout (`.planning/quick/20261117-temel/stage-0/piece-13/evidence/timeout-cause/MEASURED.md`). The edit is prepared and not run (`fix-the-wall.sh` there; the wall keeps refusing strangers). It is the machine's security rule and needs his password: his yes, then one password box.
+
 - Watch-links 2026-12-07: what is his is in `JUDGE-AND-ARCHITECTURE.md` §9 (rewritten the same day; nothing is to be bought).
 
 - His, when he wishes: "Daybreak" access on the OpenAI account (the provider's remedy for the content flag that twice stopped a GPT audit of the foundation's security pieces) — looked into on 2026-11-29: the individual route needs a physical FIDO2 key and changes how the account signs in, the organisation route points to a Business plan; the lead's recommendation is to wait, the audits ran to their end since.
