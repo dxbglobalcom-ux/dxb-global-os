@@ -17,32 +17,16 @@ stood is read as a duty of the company's first install.
 ## 1. The adaptation — the foundation gets a bench of its own [adaptation]
 
 *2026-12-07:* since the cut of 2026-11-30 the bench makes the platform alone; there is no earlier schema beside `os`,
-no company database and no move (PLAN.md §1, §6).
+no company database and no move (PLAN.md §1, §6). *2026-12-08:* this section's sentences of a schema beside an old
+one, of an old battery and of a move were deleted with the stage's verdict — the cut ended them (piece 14's SPEC
+§6.7).
 
-PLAN.md §6 says: the new schema "beside the old one in the construction engine … with the old battery running beside
-it". Two measured facts made that unsound on the old bench:
-
-- **The old battery rewrites privileges for every role in the cluster on each run.** Its host half runs
-  `scripts/b36/prove-window-escapes.mjs`, which re-seals with `company-one-way-window.sql`; that file hands grants
-  back by name to every role that held them through PUBLIC, and writes every existing role into two roles' default
-  privileges. A foundation login would gain named grants each time the old battery ran, and "the two do not meet"
-  would be true or false by which battery ran last (`fable-audit.md` finding 1; read at the source, not run).
-- **Proving a clean install on a shared bench means removing things by their name**, and a name is not authority to
-  remove (`ASTRA.md` A2): an unrelated object may carry the prefix, a role is cluster-wide, a dependent may sit in
-  another schema. One old test also pins the exact policy set on `realtime.messages`
-  (`tests/phase8/broadcast-triggers.test.ts:106-119`), which the new broadcast must extend.
-
-**What is built instead.**
+**What is built.**
 
 - **The foundation's bench** — a local Supabase stack, made and destroyed by one script. The platform is real
-  (sign-in, broadcast). It is disposable by construction: a clean install is a new instance, never a removal.
-
-Decision 1 stands as he approved it: one database, the new schema beside the old one, the company untouched until
-stage 5. What changes is one clause of stage 0's text: the old battery does not run against the database that holds
-`os`. What that gives up: a proof that the old battery passes on a database that also holds `os`. It proves the
-things that matter instead — the old system is not touched at all, and the two schemas are measured side by side.
-**Carried to stage 5's move:** the company's engine has the window installed; its installer names every existing role,
-so the move reads that installer before the foundation's roles are created there.
+  (sign-in, broadcast). It is disposable by construction: a clean install is a new instance, never a removal — a
+  name is not authority to remove (`ASTRA.md` A2): an unrelated object may carry the prefix, a role is cluster-wide,
+  a dependent may sit in another schema.
 
 ## 2. What stage 0 must leave standing (PLAN.md §6, §2 A, §2 K, §2 C, §2 M, N.1, §8)
 
@@ -872,7 +856,8 @@ hand, in a session of the chain's own that the helper does not reach), and the w
 Commits: `80b13f82` · `5cd71466` the audits and the contract · `66514722` · `7d2e8a20` the cases (two Opus 5.5 hands
 at max, each its cases first and red: `13fix-C-red-before.log`, `13fix-L-red-before.log`) · `359ee066` the code (the
 lead read every line; narrowed §9.3 item 1 itself; split `command.ts` into `a-run.ts`, `opening.ts` and itself for
-the commit's size rule, moved verbatim) · `1a0f2eb2` · `38e5771d` locks 1–11 made again once, nothing removed ·
+the commit's size rule — its helpers that can be compared moved verbatim; the commit holds the fixes and the split
+together) · `1a0f2eb2` · `38e5771d` locks 1–11 made again once, nothing removed ·
 `b4cafc6a` · **`c39eb5ec` piece 13's own lock — `foundation/tests/auditor` and `foundation/tests/bench-command`, 881
 cases, committed alone.** Before any commit, both hands' work together: the typecheck 0, the battery 97 files, 2,804
 cases (`13fix-battery.stdout`). **The command's whole, five runs kept (`13e-bench-whole-1…5.out`), and the verdict:** runs 1 and 2 at
@@ -913,6 +898,40 @@ finding named as an open condition; one blind audit pass by two auditors over th
 pass is the one pieces 1 and 2 are owed, and it answers what piece 8 left open (whether the functions pass strips a
 function's grants before its file runs); the fixes; the bench command again on the fixed revision. Then the records:
 the chain's contract text (PLAN.md §2 L), PLAN.md §8, the board row, STATE.
+
+*Done 2026-12-08 (sessions 0cf13ea3, f5599614, 10ea15d2; the contract and the verdict are `piece-14/SPEC.md`, its §7
+the verdict). **The stage stands: `BENCH_GREEN rev=1264d636c8c4e102340fbf073f7700139b2ee8b3 steps=27 seconds=3541` —
+measured with the four port numbers held by the holder; the machine's wall is the stage's one open condition of its
+own.** One blind pass by two auditors over the stage (`b45c2d5d`): GPT-6.2 Sol at xhigh, with probes — 15 blocking, 9
+older — and Fable 5.2 at high in its walled box — 8 to fix, 6 older (`SOL.md`, `fable-audit.md`); it is the GPT pass
+pieces 1 and 2 were owed. Every finding weighed (SPEC §6): taken with its rule or left with its reason. **Taken, by
+four Opus 5.5 hands at max, each its cases first and red:** the lock tool — `verify --all` is red for a test no lock
+holds and for an inventory that hides a lock, an argument given twice is refused, every judge of one `verify` judges
+one tree; the bench — a make adopts no volume, a volume and the network are removed on their own evidence and never
+by a name, every Docker call that makes or removes holds the host lock, three refusals got their cases, every
+package is typechecked; the clock's address read as the driver reads it; the chain — a ledger with a gap is
+`ledger-unknown`, **a function's grants are what its file says** (PLAN §12's question, answered yes and built: the
+pass takes back every grant but the owner's before a file runs, and fails on one it cannot take back), every
+function of `os` is held to the house form by a case over the catalogue, a function file holds its function and
+nothing else by a case over the real files; the command — it removes only an instance this run made, and gives the
+rows only to the cluster this run made. Commits, tests and code apart: `2ba06cd4`/`ce3cc892` · `4c58257c`/`c20bdc2d`
+· `28b4423f`/`f212bb21` · `a1766656`/`05f31055` · `c5e5e7d4`/`631a7bd2` (the host-lock proof reaches the bench
+through its package's second entry: piece 1's lock refused the fixture's path into the bench's source) · **`2c08d132`
+every lock made again once — nothing protected removed, 227 cases added, 76 removed and each accounted for;
+`LOCKS_GREEN pieces=12`** · `1264d636` the chain's contract text, `foundation/contracts/the-chain.md`. The whole at
+`1264d636`: the proof clean and upgraded from `a32292c9`, the battery 107 files and 2,955 cases, the twelve locks,
+the witness 5,020 answers and no timeout, the instance removed and proved. Piece 12's trial run again there:
+`SEAT_TRIAL_DONE findings=25 … dirty=no`, 19 readings the same to the letter, the others different as that piece said
+they would be. **The wall:** the audit corrected the prepared edit (one line before the four drops, a tracked answer
+alone passes); his yes came on 2026-12-08; the first run was refused by the kernel's own check and changed nothing —
+measured: this machine's kernel loads no module by itself and the rule's module stood unloaded, and the wall would
+not have loaded at the next restart; the script now loads the module by name and names it for the boot; it waits for
+his password once more, then the measurements of SPEC §6.6 and the whole again with nothing held. **Every open
+finding of stage 0 has its home:** `piece-14/OPEN-CONDITIONS.md` and PLAN.md §12's new rows. **Said plainly:** the
+closing run's own script lost its opening lines to a quoting fault of the lead's — no sidecar ran beside that run;
+no strike happened. Costs: three lead sessions; Sol and Fable one pass each (20 minutes); four Opus 5.5 hands at max
+(440k, 570k, 583k, 605k tokens); a Fable 5.2 hand at high for the contract text's draft (562k); two Opus 5.5 helpers
+at medium (243k the table of open conditions; 83k an errand of his).*
 
 ## 7. Order
 

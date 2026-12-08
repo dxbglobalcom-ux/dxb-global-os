@@ -1,5 +1,34 @@
 # Stage 0 — what the pieces left open, and where each lands (cross-check, 2026-12-08)
 
+## The lead's reading of this table (sessions f5599614 and 10ea15d2, 2026-12-08) — it holds where the table and it differ
+
+The table below is the helper's, read at the sources and kept as it was written; its rows `FOR 14` are answered by
+piece 14's SPEC §6 and §6.9. Its 44 rows `NO HOME` were each read at the source lines they cite and sorted. After
+this piece's records every one of them has a home:
+
+| The helper's rows | What they are | Where each lands |
+|---|---|---|
+| 3, 73, 75, 87, 88, 129, 146 | they speak of a system that no longer stands — the old identity ledger's test, the frozen archive, the old schemas' routines, the old window, the old clock | they fall away with it: the holding's system is built from zero; nothing is owed |
+| 30, 48, 65, 66, 80, 86, 123, 130, 132, 137 | points of the company's platform | PLAN §12, the row "the points of the company's platform no row above names" → stage 5 |
+| 61 | what the installer may do outside the chain's schemas (`grant select on auth.users to anon`) — a reach, not a grant that stands: neither committed text holds such a line | PLAN §12, the row of piece 7 "nothing of any runtime logs in as the installer" → stage 5; a chain file that used the reach is a line of the outside text |
+| 89 | the API half of the stranger's proof | PLAN §12 → stage 1, the first screen |
+| 99 | a readiness on a row never observed | PLAN §12 → stage 1, readiness's first writer |
+| 118, 119, 120, 121, 122 | the first sender and topics by principal | PLAN §12 → stage 1 |
+| 143, 145 | the engine after a refused start; who may import the clock library | PLAN §12 → stage 1, the engine |
+| 144 | a routine never deletes a queue | PLAN §12 → stage 2, the clock |
+| 149, 153 | the additions report's subject grammar; the first real office runs the report | PLAN §12 → stage 1, the first office |
+| 50 | "a changed signature is `drop function if exists`" | a rule of the chain's contract text (`foundation/contracts/the-chain.md` §3) |
+| 10, 19, 45, 56, 131, 140, 151, 155, 175, 201, 202, 203 | limits named with their reason at the source, no owner: each stays as its piece wrote it | PLAN §12, the row "the bench's own named limits" — read here before that part is changed |
+| 200 | the construction door's craft reference does not stand in the tree | outside the foundation: the door's owner — named to him once |
+
+Its 22 rows `RULE` were checked against the chain's contract text: the ones that bind a builder of the chain are in
+it (§3, §8); 17 — "stage and commit in one command" — was added to §8 item 5; 44, 135, 150, 154, 159 and 163 are
+not the chain's and stand where they were written (piece 6's contract, PLAN §6, piece 11's and piece 12's
+contracts, BUILD.md).
+
+What the stage's two audits added (piece 14's SPEC §6.5, §6.7, §6.9) has its rows in PLAN §12 beside these.
+
+
 Sources: `stage-0/BUILD.md` (§6, lines 119–915; header 13–15) = **B**; `PLAN.md` = **P**; `stage-0/piece-N/SPEC.md` = **SN**.
 Classes: HOME §12 / HOME §8 / HOME §6 / CLOSED / FOR 14 / RULE / NOT TAKEN / NO HOME.
 NO HOME rows carry a sub-tag: **(owner named)** = the source names a later stage/piece and PLAN §12/§8/§6 does not carry it;

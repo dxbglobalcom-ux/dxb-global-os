@@ -1,0 +1,11 @@
+HEAD 1264d636c8c4e102340fbf073f7700139b2ee8b3 2026-12-08T12:40:17+01:00 holder: 1
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+INSTANCE_UP sysid=7716896670850785319 db=127.0.0.1:54522 seconds=30.4
+up exit=0
+trial exit=0
+[bench] removing networks (1) — 0.1 s
+INSTANCE_DOWN
+down exit=0
+SEAT_TRIAL_DONE findings=25 revision=1264d636c8c4e102340fbf073f7700139b2ee8b3 dirty=no
+ended 2026-12-08T12:41:27+01:00 INSTANCE_ABSENT

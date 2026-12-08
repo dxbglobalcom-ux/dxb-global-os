@@ -21,13 +21,15 @@ door it passes; **the unit of work is the job** — with its owner, its client, 
 these: one door for each kind of act, an engine that wakes on events and keeps no truth in memory, state changes
 written together with their events, and contexts kept small by structure.
 
-**What stands today** (stage 0, pieces 1–10; `stage-0/BUILD.md` keeps each piece's record): the foundation's own
+**What stands today** (stage 0, its fourteen pieces; `stage-0/BUILD.md` keeps each piece's record): the foundation's own
 bench — a disposable local platform stack with the real sign-in and broadcast; the test lock; the chain's runner with
 its schema, functions and reference passes; the five roles and the schema `os`; the snapshot, the rows text, the
 outside text and the separation text with their proofs (a clean install, upgraded equals clean, rows kept, nothing
 changed outside); `os.liveness` and its beat door; the broadcast's door on a private `os:` topic; the clock in
-`os_clock`. Seven schema files and two door functions; ten locks green. Nothing of it is for his eye: the first
-living screen is stage 1's.
+`os_clock`; the report of additions; the seat's trial; the bench command and the auditor's read login; the chain's
+contract text (`foundation/contracts/the-chain.md`). Seven schema files and two door functions; twelve locks green;
+`BENCH_GREEN` at `1264d636` (2026-12-08, the machine's wall held off — `stage-0/piece-14/SPEC.md` §7). Nothing of it
+is for his eye: the first living screen is stage 1's.
 
 ## 1. The eight decisions everything hangs on
 
@@ -954,7 +956,7 @@ Each stage ends with something that runs. Before a stage starts it is cut into p
 BUILD file of its own that is audited blind (stage 0's is `stage-0/BUILD.md`); the notes earlier pieces left for it
 are read first.
 
-- **Stage 0 — the bench.** Pieces 1–10 stand (§0). Left: 11 and 12, which may run beside each other; then 13; then 14.
+- **Stage 0 — the bench.** Its fourteen pieces stand; its verdict is `stage-0/piece-14/SPEC.md` §7 (2026-12-08), and what it leaves to later stages is §12. The pieces as they were cut:
   - **11 — the report of additions (§2 M), thin.** Given an office's folder and chain subject and a range of
     commits: every path changed outside them. It reports and forbids nothing.
   - **12 — the seat's tool door and per-turn usage, tried live.** One tool served in the runner's process, bound to
@@ -1113,7 +1115,8 @@ the model and the level are not lowered to fit a week.
    `stage-0/piece-13/evidence/timeout-cause/MEASURED.md`): this machine's kernel wall drops any packet to ports 54321,
    54322, 54421, 54422 that does not come from loopback, an answer returning to a source port of that number among
    them; when the kernel gives Docker's proxy one of the four for its dial to the bench's database, the dial never
-   completes. Nothing of the foundation is at fault. The remedy is a root edit of the wall (`ct state new`), his to allow.
+   completes. Nothing of the foundation is at fault. The remedy is a root edit of the wall, his to allow: one line before its
+   four drops that lets a tracked answer to a connection this machine opened pass (`stage-0/piece-14/SPEC.md` §6.6).
 3. How a resident engine reads the subscriptions' windows without a session.
 4. The unit of the proxy's recorded spend, once the proxy is installed.
 5. The handover threshold per model, and §3's comparison.
@@ -1249,12 +1252,12 @@ company database still stood is read as a duty of the company's first install.
 | 2 | a lock cannot be made anew on purpose | piece 13 | a lock remade with its recorded reason |
 | 6b, 6c | the bench command runs the real upgrade from its anchor with rows; keeps the fresh instance's inventory and checks the outside text after the build and after the upgrade | piece 13 | `BENCH_GREEN` shows both, clean and upgraded |
 | 6a | the bench modules' cleanup after a failure | piece 13 | a failed run leaves no instance |
-| the cut, stage 3; 13b, 13d, 13e | the intermittent connection timeout of a full run — **its cause found** (2026-12-08, `piece-13/evidence/timeout-cause/MEASURED.md`): the machine's kernel wall drops answers that return to source ports 54321, 54322, 54421, 54422; caught by the outside sidecar in a whole run (Docker's proxy's dial in SYN-SENT for 28 s from port 54322) and reproduced at will, three of three on each of the four ports | the machine, not the foundation: one root edit of the wall, waiting on his word (`timeout-cause/fix-the-wall.sh`); until it is made, the working rule of `piece-13/SPEC.md` §9.5 item 4 with this signature | its cause found — done; after the edit, the four ports dialled again and the wall's own purpose measured again |
-| 1, 2 | the GPT auditor's pass on pieces 1 and 2 | piece 14 | the stage's audit names it |
+| the cut, stage 3; 13b, 13d, 13e | the intermittent connection timeout of a full run — **its cause found** (2026-12-08, `piece-13/evidence/timeout-cause/MEASURED.md`): the machine's kernel wall drops answers that return to source ports 54321, 54322, 54421, 54422; caught by the outside sidecar in a whole run (Docker's proxy's dial in SYN-SENT for 28 s from port 54322) and reproduced at will, three of three on each of the four ports | the machine, not the foundation: one root edit of the wall, waiting on his word — the four drops stay and one line before them lets a tracked answer to a connection this machine opened pass (`stage-0/piece-14/evidence/fix-the-wall.sh`, piece 14's SPEC §6.6; the first form was withdrawn by the stage's audit); until it is made, a holder keeps the four port numbers beside every run that talks to the bench, and the run's record keeps the holder's own line | its cause found — done; after the edit, the four ports dialled again (all `ok`) and the wall's own purpose measured with a throwaway listener published on one of the four ports, dialled from another network — refused, the rule's counter moved; then the whole run again with nothing held |
+| 1, 2 | the GPT auditor's pass on pieces 1 and 2 | piece 14 | the stage's audit names it — done 2026-12-08 (`stage-0/piece-14/SOL.md`); what it found in the bench and the lock tool is taken (piece 14's SPEC §6.1, §6.2) |
 | 12 | what the bare seat reaches: the runner's environment through `/proc`, the bench's password file, the login file, the bench's port, the repository, what the runtime's own messaging token and socket open | stage 1, the wall (0b) | the wall's locked cases, by a plain process started as the seat's shell is |
 | 12 | a tool server is never set again under a held key; the trial's files are no interface of the seat | stage 1, the seat runner | the runner's case with two runs |
 | 12 | the maker's line on claude.ai login in third-party products | stage 1, the model door's contract | read at the maker's terms, and to him if it does not hold |
-| 8 | whether the functions pass strips a function's grants before its file runs | piece 14 | the audit's answer, taken or written down with its reason |
+| 8 | whether the functions pass strips a function's grants before its file runs | piece 14 | the audit's answer, taken or written down with its reason — answered yes and built (piece 14's SPEC §6.3 item 2, §6.9): after a green run a function's grants are what its file says |
 | 6b | the first versioned change to a populated table commits the difference in rows it expects; forced row security lifted and put back in the same file | stage 1, the first such piece | the rows proof on that change |
 | 7b, 10 | what a login needs of the lock functions and `pg_notify()` is granted by name and tried with PUBLIC's taken away | stage 1, the piece that builds the claim and the wake | the case on a platform closed to PUBLIC |
 | 8 | the liveness reader shows a login with no row; a beat counts when its transaction commits; a second process of one login | stage 1, liveness | the reader's cases |
@@ -1263,7 +1266,19 @@ company database still stood is read as a duty of the company's first install.
 | 5, 7, 7b, 8, 9, 10 | every point of the company's platform | stage 5 (§6) | each on the twin, then on the instance |
 | 6c | no inventory of the instance before its digests are keyed | stage 5 | the keyed inventory |
 | 6c, 8 | the bench command refuses a fresh inventory that holds a line marked `in`; its verdict on a database is the snapshot's, never the chain's alone | piece 13 | two cases |
-| 8; the cut, stage 3 | `pg_maintain` on the liveness table; the four older findings the cut's status names | piece 14 | the stage's audit |
+| 8; the cut, stage 3 | `pg_maintain` on the liveness table; the four older findings the cut's status names | piece 14 | the stage's audit — answered (piece 14's SPEC §6.2, §6.5, §6.7): `pg_maintain` has no member on the bench and gets the two rows below; a removal's authority and the two refusals without a case are taken; piece 7's fixtures under piece 6's lock are left with the reason; the lockfile's optional peers are resolved and never loaded |
 | 5, 13c | temporary objects, large objects and the privileged extensions open to every login — measured in 13c: a login with no grant sets its own default privileges in the chain's schemas, creates an extension into them, moves `pgcrypto` into `os` and drops it | stage 5 (closed in the platform's configuration, or pinned by a case) | on the twin; the chain's four logins and the auditor each refused |
-| 7 | nothing of any runtime logs in as the installer; `alter role all … set` stops the server | stage 5 | the logins' own cases; the fault tried on the twin only |
+| 7 | nothing of any runtime logs in as the installer — it can grant on the platform's own tables (measured in 6c: `select` on `auth.users` to `anon`); `alter role all … set` stops the server | stage 5 | the logins' own cases; the fault tried on the twin only |
+| 14 | `pg_maintain` on the liveness table: no login is a member on the bench, and a new membership is red at the separation text | stage 1, liveness; stage 5 | the beat's wait bound; the membership read on the twin |
+| 14 | the platform's baseline that no committed text holds — per-role settings (`authenticated`'s 8 s statement timeout among them), the extension set and its versions, an event trigger's filter | stage 1, identity; stage 5 | a text or a case that is red when it moves |
+| 14; 6b | the first real upgrade: the first schema file that seeds or changes rows brings the real rows' expected text for the clean build and the expected difference for the upgrade, with data in the table it touches, the anchor not moved past it | stage 1, the first such piece | the rows proof on that change |
+| 14; 8 | whether a readiness may stand on a row never observed | stage 1, readiness's first writer | the writer's case |
+| 14; 10 | the clock's one version row at install, and its two loops, measured and not locked; after a refused start the library's pool stays open — the engine ends the process and does not retry in place; only `foundation/clock` imports the clock library | stage 1, the engine | the engine's cases; the dependency rule kept by a case |
+| 10 | a queue is never deleted by a routine: the library's `deleteQueue()` hides a refusal | stage 2, the clock | the routines' cases |
+| 14; 11 | the additions report's subject grammar against the chain's file names — two subjects where one opens with the other are not told apart; the first real office runs the report, reads every chain and generated line, and names each outside path | stage 1, the first office (the job type) | the grammar frozen in the joining contract; the report's receipt |
+| 9 | the first sender: the envelope; whether a failed send undoes the door's work; a wake is the statement NOTIFY and a hint; a client's send answers before the service has judged it; a burst, the characters and event names the service treats specially; a read policy that looks into a table of `os` is evaluated as `authenticated` | stage 1 — the first sender; topics by principal | the sender's cases; the policy's case |
+| 7b | the API half of the stranger's proof — no HTTP call was made on the bench | stage 1, the first screen | the API tried as a stranger |
+| 14 | the chain is never run behind a transaction pooler (its session lock means nothing there); a TLS target is verified explicitly, the caller's environment no say; the company's stack never carries the bench's project id on one daemon | stage 5 | each on the twin |
+| 5, 6b, 6c, 7, 7b, 9, 9b, 10 | the points of the company's platform no row above names, each read at its source in `stage-0/piece-14/OPEN-CONDITIONS.md`: a login's own persistent setting; the anchor never moved once a database that is not disposable holds the chain; a role named `os_…` that stood before the chain; the texts' reading under a role that may not read every table; where the passwords of the three platform roles that read everything live; the selection run before the chain's first file; what the installer holds on `os` before a file runs; what a policy's names resolve to and who passes row security without a policy; the rows proof with the engine stopped | stage 5 (§6) | each on the twin, then on the instance |
+| 14; 13 | the bench's own named limits, none a later stage's: the stop cases and the lock runner do not contain their process trees on a path that is already red; a make that loses the host lock in its middle also answers `LOCK_REFUSED`, and an `up` killed as it is refused dies without its line — what it made stands and the next run refuses `instance-stands`; a cluster made after 2038-01-19 has a signed identifier and the rows' guard fails closed; the lockfile's optional peers (`jiti`, `jsdom`, `lightningcss`) are pruned at the next lockfile change; and the limits each piece named with its reason (`OPEN-CONDITIONS.md`, the rows marked limit) | whoever next changes that part of the bench | read there before the change |
 

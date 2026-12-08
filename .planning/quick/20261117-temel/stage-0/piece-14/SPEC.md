@@ -350,3 +350,53 @@ or moved to `only-what-it-made.test.ts`, and 18 are the rewrites this section na
 enough: `--anew` heals an impure lock commit and nothing here was one. Judged: `verify --all --rev HEAD` at `2c08d132`,
 each piece by its own extracted judge alone in a clean copy — twelve `LOCK_GREEN`, `LOCKS_GREEN pieces=12`
 (`evidence/14c-verify-all.out`; 30 minutes, the four ports held, `INSTANCE_ABSENT` after it).
+
+## 7. The verdict **[lead, session 10ea15d2, 2026-12-08]**
+
+**Stage 0 stands, measured with the machine's fault held off: `BENCH_GREEN rev=1264d636c8c4e102340fbf073f7700139b2ee8b3
+steps=27 seconds=3541` was said with the four port numbers held by the holder (`KEEPER_HOLDS 54321 54322 54421
+54422`, pid 4074552, standing from 11:04 to after the run's end), because the machine's wall was not edited when the
+run started. "The machine's wall" is the stage's one open condition of its own (§3 item 2).**
+
+1. **The final revision is `1264d636`** — the commit that put the chain's contract text in place. `BENCH_REV
+   rev=1264d636… tree=clean`; every commit after it changes records alone (`git diff --stat 1264d636..HEAD --
+   foundation db package.json pnpm-lock.yaml pnpm-workspace.yaml` is empty at the closing commit).
+2. **The whole** (`evidence/14e-bench-whole-1.out`, `14e-whole-1.log`; 11:40–12:39): the typecheck; the proof clean
+   and upgraded from `a32292c9` — `CHAIN_GREEN applied=7 standing=7 functions=2 reference=0`, `SNAPSHOT_EQUAL
+   lines=656`, `OUTSIDE_EQUAL lines=24`, `SEPARATION_EQUAL lines=234`, `rows=given`, `ROWS_KEPT rows=4`; the battery
+   107 files, 2,955 cases, all passed; `LOCKS_GREEN pieces=12` at lock commit `2c08d132`; the witness 5,020 answers,
+   slowest 13 ms, no timeout; `BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT`. One run; no second
+   was needed. *Said plainly:* the run's own script (the lead's) lost its opening lines to a quoting fault — the
+   outside sidecar was not started beside this run and the holder's line was added to the log after it, from the
+   holder's own output. No strike happened, so the sidecar had nothing to split; the fault is corrected in the script.
+3. **Pieces 9 and 10** are green inside that whole (step 27 names each piece; `evidence/14c-verify-all.out` names
+   them alone in a clean copy) and every finding of their audits is closed or has its home (item 5). **Piece 12:**
+   the trial run once more at the final revision, a bench instance standing — `SEAT_TRIAL_DONE findings=25
+   revision=1264d636… dirty=no` (`evidence/14e-seat-trial-receipt.json`). Against the receipt of 2026-12-07: 19 of
+   the 25 readings are the same to the letter; the others differ as that piece said they would — the two usage
+   readings in their token counts alone; the model declined five commands in words where it had declined four, so
+   "the bench's address in the repository" was not tried this time (`not-made`, where it had read `readable`) and
+   the gate saw two calls, not three; the session's own directory name.
+4. **The audit and its fixes:** §6 — two blind passes, every finding taken with its rule or left with its reason; the
+   fixes by four hands, cases first and red; §6.9 as built, the re-lock in its last paragraph. No second audit
+   round.
+5. **Every open finding has a home:** `OPEN-CONDITIONS.md` beside this file — the helper's table and, above it, the
+   lead's reading: each of the 44 rows that had none now lands in a row of PLAN.md §12, in the chain's contract
+   text, or falls away with the system it spoke of. What the audits added is in PLAN.md §12 beside them.
+6. **The chain's contract text** is `foundation/contracts/the-chain.md`, true of the tree at `2c08d132`; its source
+   map is `the-chain.sources.md` beside this file.
+
+**The machine's wall — where it stands.** His yes came on 2026-12-08 at about 12:00, while the whole ran. The edit
+of §6.6 was run once on it (`evidence/14e-wall-edit-1.out`): `nft` refused the new line — `ct state … No such file
+or directory` — the script put the old file back and loaded nothing; the wall stands as measured on 2026-12-08
+(the file equal to its backup, byte for byte). **The cause, measured:** this machine's kernel loads no module by
+itself (`kernel.modprobe` is empty) and the rule's connection-state module, `nft_ct`, stands on the disk unloaded.
+**What the first script would have done had the check passed by chance:** left a wall that does not load at the
+next restart. The script is corrected (`evidence/fix-the-wall.sh`): it loads `nft_ct` by name before the check and
+names it in `/etc/modules-load.d/`, so that it stands before the boot unit loads the wall. It asks for his password
+once more. Owed after the edit, in this order: the four ports dialled on a throwaway instance (all `ok`); the
+wall's purpose measured with a throwaway listener published on one of the four ports, dialled from a throwaway
+container on another network at the LAN address — refused, the rule's counter moved; the memory note of the fault
+deleted; PLAN.md §12's row closed; **the whole once more at `1264d636` with nothing held** — its line is added
+here, and only then does this verdict's first sentence lose its condition.
+
