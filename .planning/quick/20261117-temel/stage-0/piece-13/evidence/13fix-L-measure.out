@@ -1,0 +1,60 @@
+== 2026-12-08T02:20:19Z fresh, chain up, logins
+INSTANCE_UP sysid=7716752366732840999 db=127.0.0.1:54522 seconds=31.8
+CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+LOGINS_SET logins=4 sysid=7716752366732840999
+== 1. the auditor's attributes as the call leaves them
+auditor → AUDITOR_SET role=dxb_bench_auditor sysid=7716752366732840999 (exit 0)
+attributes: {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":null}
+== 2. VALID UNTIL, CONNECTION LIMIT, NOINHERIT left by a hand, and the call of today run after each
+valid until a day past: {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":"2001-01-01 00:00:00+00"}
+  auditor → AUDITOR_REFUSED cannot-log-in (exit 6); then {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":"2001-01-01 00:00:00+00"}
+valid until 'infinity': {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":"infinity"}
+  auditor → AUDITOR_SET role=dxb_bench_auditor sysid=7716752366732840999 (exit 0); then {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":"infinity"}
+connection limit 0: {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":0,"rolvaliduntil":"infinity"}
+  auditor → AUDITOR_REFUSED cannot-log-in (exit 6); then {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":0,"rolvaliduntil":"infinity"}
+noinherit: {"rolcanlogin":true,"rolsuper":false,"rolinherit":false,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":"infinity"}
+  auditor → AUDITOR_SET role=dxb_bench_auditor sysid=7716752366732840999 (exit 0); then {"rolcanlogin":true,"rolsuper":false,"rolinherit":false,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":"infinity"}
+alter role … valid until null: 42601 syntax error at or near "null"
+after valid until 'infinity': {"rolcanlogin":true,"rolsuper":false,"rolinherit":true,"rolcreatedb":false,"rolcreaterole":false,"rolreplication":false,"rolbypassrls":true,"rolconnlimit":-1,"rolvaliduntil":"infinity"}
+== 3. relations outside os, os_clock, os_chain that carry row security — all, and those a login with no grant may read
+  {"relation":"auth.audit_log_entries","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.flow_state","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.identities","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.instances","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.mfa_amr_claims","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.mfa_challenges","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.mfa_factors","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.one_time_tokens","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.refresh_tokens","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.saml_providers","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.saml_relay_states","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.schema_migrations","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.sessions","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.sso_domains","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.sso_providers","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"auth.users","kind":"r","forced":false,"usage":false,"selects":false}
+  {"relation":"realtime.messages","kind":"p","forced":false,"usage":false,"selects":false}
+  readable by the bare login: []
+== 4. a relation of os owned by another role than os_owner: does the call of today grant it?
+superuser makes os.aud_probe_other: exit 0
+its owner: [{"owner":"supabase_admin"}]
+auditor → Error: permission denied for table aud_probe_other (42501) (exit 1)
+auditor holds SELECT on it: [{"selects":false}]
+its ACL: [{"acl":null}]
+superuser drops it: exit 0
+== 5. pg_stat_activity: a session waiting on a lock the probe holds, asked from a session of its own
+  logins, os_reader's row held: seen waiting after 159 ms: [{"application_name":"dxb-foundation-bench","backend_type":"client backend","usename":"postgres","wait_event_type":"Lock","wait_event":"transactionid"}]
+  logins, os_reader's row held: then LOGINS_SET logins=4 sysid=7716752366732840999 (exit 0)
+  chain up, the ledger held: seen waiting after 98 ms: [{"application_name":"dxb-foundation-chain","backend_type":"client backend","usename":"postgres","wait_event_type":"Lock","wait_event":"relation"}]
+  chain up, the ledger held: then CHAIN_GREEN applied=0 standing=7 functions=2 reference=0 (exit 0)
+== done
+probe exit=0
+== the instance removed
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing the network dxb_foundation_bench …
+[bench] removing the network dxb_foundation_bench — 0.1 s
+INSTANCE_DOWN
+INSTANCE_ABSENT

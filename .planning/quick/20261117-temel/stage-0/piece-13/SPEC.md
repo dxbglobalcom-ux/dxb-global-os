@@ -946,3 +946,46 @@ Two Opus 5.5 hands at max, at the same time, no file shared: **hand C** — §9.
 connection is opened). Each writes its cases first and sees them red, then the code. One bench runner at a time:
 every command that makes an instance runs under the one `flock` the briefs name. The lead reads every line and
 commits tests and code apart; then every lock is made again once (one commit of lock files alone), then 13e.
+
+### 9.8 What the fixes' hands measured and fixed, and how §9 reads after it **[lead, 2026-12-08]**
+
+Where a sentence of §9.1–§9.5 leaves a thing open or disagrees with this section, this section holds.
+
+1. **§9.3 item 1 is narrowed — "empty or not" is withdrawn.** Three standing proofs give the chain's readers an
+   address with an `options` word on purpose (the snapshot's hostile session settings and its `client_encoding`
+   row, the rows' proof of the upgrade): refused, they turned locks 6a and 6b red (65 and 11 cases). A word with a
+   value is the address's own say — the driver lays it over the rule's, and the caller's shell still says nothing;
+   the leak the audit named is the **empty** word, which the driver fills from the environment. So the rule
+   refuses: a scheme that is not `postgres:` / `postgresql:`; a query word given twice; and one of its twelve
+   words given empty — `application_name`, `options`, `replication`, `client_encoding`, `sslnegotiation`, `ssl`,
+   `sslmode`, `sslcert`, `sslkey`, `sslrootcert`, `uselibpqcompat`, `connectionTimeoutMillis`. Its words:
+   "the target's address must be a postgresql: or postgres: URL", "… must give the query word W once", "… must give
+   the query word W a value or leave it out", each ending ": the environment says nothing of a session". The
+   chain's command takes no target, so its refusal is pinned through `applyChain` and `snapshotOf`.
+2. **§9.2, measured on the platform:** `valid until null` is refused (42601) — `'infinity'` is put back, and only
+   to a role that holds a date, so a role that never held one keeps none (the look's `validuntil -` holds); the
+   read-back accepts none or `infinity`. A grant the server refuses (42501) no longer ends the call by itself: each
+   grant stands in a savepoint and the read-back says the verdict. Before the fix the call answered `AUDITOR_SET`
+   for a relation of `os` it had not been able to grant. The real `cannot-log-in` is shown by a login event
+   trigger of the platform's superuser. **Outside the three schemas 17 relations carry row security today (16 of
+   `auth`, and `realtime.messages`) and a bare login may read none of them** — the list is written out in the case.
+3. **§9.4:** one reading, `parseLockOf(piece, text)`, serves `verify` and `lock`. A lone surrogate cannot be given
+   on a command line (the platform reads its bytes as U+FFFD), so that case is proved where a reason is read.
+4. **§9.5 item 2:** the helper is `connectSayingWhereItStopped` (`foundation/tests/bench/fixtures/
+   where-a-connect-stopped.ts`); its line begins `CONNECT_STOPPED`. Left outside it, said: the two fixtures that
+   pin the driver's message as their exact answer, and **the product's own sessions opened in a test's process**
+   (the chain's, the bench's) — the helper is the tests'. The sidecar sees those from outside.
+5. **§9.1, readings taken by the command's hand:** no program whose text is kept says a line of it — on a failed
+   exit `exit=<n>`; the revision is asked again only when every step was ok, no stop came and the removal was
+   proved, its programs kept as `revision.<k>`; `INSTANCE_STANDS` is the `up`'s whole last line, whatever its exit;
+   `from-unknown` when git does not know the id (a tree's id among them), `from-not-a-commit` when it answers
+   another id; chain-at says `CHAIN_AT files=<n>` or `CHAIN_AT_REFUSED <reason>`, exit 2; the verdict's order —
+   the first red step, a stop, a throw outside the steps, a removal not proved, the revision, the records, green;
+   a throw is said `threw <the first line of the error as text, its name with it>`; "seen given" is that one rows
+   text does not keep the other, either way, by the chain's own `keptOf`; `left-running` asks the group once, when
+   the program's output closes (measured: the typecheck and the battery end with their group, six runs of six);
+   `did-not-die` cannot be produced by a real group of this user's and is proved with the kernel's answer faked.
+   **§9.1 item 6 held when measured** (`evidence/13fix-C-lock-wait.out`): after `up` was killed outright, `down`
+   given the wait waited 10.2 s and answered `INSTANCE_DOWN`.
+6. The door's craft reference (`references/engineering-craft/codebase-design.md`) does not stand in the tree: both
+   hands checked their lines against the same book's list from memory. Named for the door's owner.

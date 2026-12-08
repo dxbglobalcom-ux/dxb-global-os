@@ -1,0 +1,22 @@
+13fix hand L — a `timeout expired` met at a connect, written down as it was met (2026-12-08). Not retried silently.
+
+When:    the run began 03:37:59 CET (02:37:59Z) and lasted 58.3 s; its log was last written 03:38:57.49 CET. The struck
+         step took 10,189 ms and was the last that ran before the module's own removal (about 3 s), so the strike's
+         ten seconds lay at about 02:38:44Z–02:38:54Z.
+File:    foundation/tests/roles/on-a-fresh-instance.test.ts (lock: roles), on an instance made for it, under the bench lock.
+Case:    "B.14 a schema os whose owner the runner may not SET ROLE to → pass-failed at the first function file, permission
+         denied to set role; nothing is made" — cases/passes-as-the-owner.ts, withAnOwnerTheRunnerMayNotBecome →
+         metByTheFunctionsPass → applyChain({ target: db.target, root }) in the test's own process.
+What:    Error: timeout expired
+           ❯ Timeout._onTimeout ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:165:28
+         The six steps after it said "not run: the step … failed before it"; the module's afterAll removed the instance
+         (status after the run: INSTANCE_ABSENT).
+The line: none. The error holds the driver's message alone: the struck connect was not one of the tests' own — every one of
+         those now goes through fixtures/where-a-connect-stopped.ts, which adds CONNECT_STOPPED … to a failure. Its only
+         frame is the driver's timer; the connections the step opens are onTheInstance's and inAThrowawayDatabase's (the
+         helper's) and applyChain's sessions (chain/src/session.ts, sessionsOn: `new Client(closedToTheEnvironment(…))`,
+         `conn.connect()` — product code, outside the helper's reach). So the strike was in a session of the chain's own,
+         opened in the test's process — the kind of connect §9.5 item 2's helper does not make.
+Beside:  no sidecar ran (the lead's, §9.5 item 3). Hand C worked in the same tree meanwhile; what ran on the machine at
+         that second is not known to this hand.
+Then:    the module run once more at once, openly, under the bench lock: 35 tests passed (49.5 s), status after the run INSTANCE_ABSENT.

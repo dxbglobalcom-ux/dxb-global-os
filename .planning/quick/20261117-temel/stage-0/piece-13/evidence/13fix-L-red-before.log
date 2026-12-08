@@ -1,0 +1,347 @@
+13fix hand L — red before: every new case run against the code as it stood (HEAD 5cd71466 plus hand C's tree), 2026-12-08.
+Format, control and replacement characters in what a command printed are shown as <U+XXXX>.
+
+===== A (§9.4) — lock --anew reads HEAD's lock as verify does; a reason holds no format character and no lone surrogate
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts lock/lock-anew-refusals.test.ts lock/verify-anew-reading.test.ts lock/lock-anew.test.ts
+ ✓ lock/lock-anew.test.ts (21 tests) 27377ms
+ ❯ lock/verify-anew-reading.test.ts (38 tests | 7 failed) 19438ms
+ ❯ lock/lock-anew-refusals.test.ts (36 tests | 9 failed) 16880ms
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a right-to-left override — a format character that turns what follows it around> → refused: it is no reason (SPEC §5.2)
+    AssertionError: REMADE 1 made anew <U+202E> gol.ecnedive
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a zero-width space — a format character that shows nothing> → refused: it is no reason (SPEC §5.2)
+    AssertionError: REMADE 1 made<U+200B>anew
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a soft hyphen — a format character> → refused: it is no reason (SPEC §5.2)
+    AssertionError: REMADE 1 made a<U+00AD>new
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a tag character beyond the basic plane — a format character of two code units> → refused: it is no reason (SPEC §5.2)
+    AssertionError: REMADE 1 made anew <U+E0041>
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > HEAD's lock file holding a record whose reason holds a format character (a right-to-left override) is no lock: --anew
+    AssertionError: REMADE 2 made anew on purpose: the lock commit was pushed with an evidence log
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > HEAD's lock file holding a record whose reason holds a surrogate standing alone, as JSON's escape spells it in the fi
+    AssertionError: REMADE 2 made anew on purpose: the lock commit was pushed with an evidence log
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock reads HEAD's lock as verify does: a lock file whose piece is another's is no lock of the piece asked for (SPEC §9.4 item 1) > lock <piece> --anew <reason>, its directory given → refused: no lock; the file as it sto
+    AssertionError: REMADE 2 made anew on purpose: the lock commit was pushed with an evidence log
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock reads HEAD's lock as verify does: a lock file whose piece is another's is no lock of the piece asked for (SPEC §9.4 item 1) > lock <piece> without --anew and without a directory → refused as a first lock is: it nam
+    AssertionError: LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/lock-anew-refusals.test.ts > lock reads HEAD's lock as verify does: a lock file whose piece is another's is no lock of the piece asked for (SPEC §9.4 item 1) > lock <piece> <dir> without --anew → LOCK_WRITTEN, a first lock of piece-a: its piece pie
+    AssertionError: expected [ 'piece-a', …(1) ] to deeply equal [ 'piece-a', undefined ]
+    [32m- Expected[39m
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a right-to-left override — a format character that turns what 
+    AssertionError: JUDGE extracted lock=88a63ff8761b557de56afe5f032d5957cc563d12
+    NOTE lock-remade 2 made anew <U+202E> gol.ecnedive
+    OFFENCE install-failed pnpm ended with 1
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a zero-width space — a format character that shows nothing → L
+    AssertionError: JUDGE extracted lock=0198c392c477ed9dc6f2dd1341af9cf6902b3504
+    NOTE lock-remade 2 made<U+200B>anew
+    OFFENCE install-failed pnpm ended with 1
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a soft hyphen — a format character → LOCK_REFUSED, exit 2, as 
+    AssertionError: JUDGE extracted lock=42284938bdc4d2c958d77c2552b301a164d7f8c1
+    NOTE lock-remade 2 made a<U+00AD>new
+    OFFENCE install-failed pnpm ended with 1
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a tag character beyond the basic plane — a format character of
+    AssertionError: JUDGE extracted lock=ed3ef1c4018fdfe0e05a1734bb6c722a20af9733
+    NOTE lock-remade 2 made anew <U+E0041>
+    OFFENCE install-failed pnpm ended with 1
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a high surrogate alone → LOCK_REFUSED, exit 2, as for any text
+    AssertionError: JUDGE extracted lock=f703f8a25c33255d7dcd96d99f984ee8176339b9
+    NOTE lock-remade 2 made anew <U+FFFD> here
+    OFFENCE install-failed pnpm ended with 1
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a low surrogate alone → LOCK_REFUSED, exit 2, as for any text 
+    AssertionError: JUDGE extracted lock=3f5756452c28266314fc57d6acbd8b65d35d67df
+    NOTE lock-remade 2 made anew <U+FFFD> here
+    OFFENCE install-failed pnpm ended with 1
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a low surrogate before a high one — two halves, no pair → LOCK
+    AssertionError: JUDGE extracted lock=36e0676493f276457844c722ee62889a7657f945
+    NOTE lock-remade 2 made anew <U+FFFD><U+FFFD> here
+    OFFENCE install-failed pnpm ended with 1
+ Test Files  2 failed | 1 passed (3)
+      Tests  16 failed | 79 passed (95)
+exit=1
+
+===== A (§9.4) — the byte order mark moved inside its text (at its start the language's white space refuses it already), run again
+$ … lock/lock-anew-refusals.test.ts lock/verify-anew-reading.test.ts -t 'byte order mark'
+ ❯ lock/verify-anew-reading.test.ts (38 tests | 1 failed | 37 skipped) 1922ms
+ ❯ lock/lock-anew-refusals.test.ts (36 tests | 1 failed | 35 skipped) 2824ms
+ FAIL  lock/lock-anew-refusals.test.ts > lock --anew — refused (SPEC §5.3 item 5) > --anew <a text holding a byte order mark inside — a format character> → refused: it is no reason (SPEC §5.2)
+    AssertionError: REMADE 1 made<U+FEFF>anew
+    LOCK_WRITTEN piece=piece-a cases=12 protected=30
+ FAIL  lock/verify-anew-reading.test.ts > verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: a list holding, after a reason, a text holding a byte order mark inside — a format character → LOCK_REFUSED, 
+    AssertionError: JUDGE extracted lock=3a1814bcd45fc96960d9917833cf62bca36f4093
+    NOTE lock-remade 2 made<U+FEFF>anew
+    OFFENCE install-failed pnpm ended with 1
+ Test Files  2 failed (2)
+      Tests  2 failed | 72 skipped (74)
+exit=1
+
+===== C (§9.3 item 2) — the reader knows makeInstance and theBenchCommand, takes destroyInstance as the in-process modules' checked removal, and names a helper's call thrown away (4 standing cases red only for the offence's new words: '… does not end by removeTheInstanceAndProveItGone or destroyInstance')
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/no-unchecked-removal.test.ts
+ ❯ bench/no-unchecked-removal.test.ts (24 tests | 11 failed) 395ms
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the form the sixteen held
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the same respelled: other quotes, spaces, another bound, the catch o
+    AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the same respelled: other quotes, spaces, another bound, the catch on a line of its own
+    AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+    [32m- Expected[39m
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — an afterAll that removes another way, checked or not, in a module that makes an instance by up
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — two afterAlls in a module that makes an instance after a signal, one
+    AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — two afterAlls in a module that makes an instance after a signal, one of them without the helper
+    AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+    [32m- Expected[39m
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — an instance made in the module's own process by makeInstance, and no afterAll
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — makeInstance in a module whose afterAll removes nothing
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the bench command taken by theBenchCommand, in a module with no afte
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the helper called in the afterAll and thrown away — neither awaited 
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — makeInstance in a module whose afterAll removes nothing
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the bench command taken by theBenchCommand, in a module with no afte
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the helper called in the afterAll and thrown away — neither awaited 
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — destroyInstance thrown away in the afterAll of a module that makes i
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the bench command taken by theBenchCommand, in a module with no afterAll
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the helper called in the afterAll and thrown away — neither awaited 
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — destroyInstance thrown away in the afterAll of a module that makes i
+    AssertionError: expected [] to deeply equal [ Array(1) ]
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the helper called in the afterAll and thrown away — neither awaited nor returned
+     FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — destroyInstance thrown away in the afterAll of a module that makes i
+    AssertionError: expected [] to deeply equal [ Array(1) ]
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — destroyInstance thrown away in the afterAll of a module that makes in its own process
+    AssertionError: expected [] to deeply equal [ Array(1) ]
+    [32m- Expected[39m
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > the reader is seen to work first — the helper thrown away at the end of its chain, and behind a condition
+    AssertionError: expected [] to deeply equal [ …(3) ]
+    [32m- Expected[39m
+ FAIL  bench/no-unchecked-removal.test.ts > piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to
+    AssertionError: expected [ …(22) ] to deeply equal ArrayContaining{…}
+    [32m- Expected[39m
+ Test Files  1 failed (1)
+      Tests  11 failed | 13 passed (24)
+exit=1
+
+===== E (§9.5 item 2) — the connect that says where it stopped: its cases, the helper standing as today's plain connect (client.connect())
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/where-a-connect-stopped.test.ts
+ ❯ bench/where-a-connect-stopped.test.ts (11 tests | 9 failed) 8233ms
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Er
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRA
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM mess
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature 
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a b
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM mess
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature 
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and 
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound o
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature 
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and 
+    AssertionError: timeout expired: expected 1 to be 2 // Object.is equality
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 60
+     FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and 
+    AssertionError: timeout expired: expected 1 to be 2 // Object.is equality
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 6
+    AssertionError: timeout expired: expected 1 to be 2 // Object.is equality
+    [32m- Expected[39m
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that refuses the login (28P01, after the client's first SCRAM message): the driver's own DatabaseError
+    AssertionError: password authentication failed for user "the_cases_user": expected 1 to be 2 // Object.is equality
+    [32m- Expected[39m
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a closed port: the driver's own Error — `connect ECONNREFUSED 127.0.0.1:<the port>`, its code and errno kept — 
+    AssertionError: connect ECONNREFUSED 127.0.0.1:38585: expected 1 to be 2 // Object.is equality
+    [32m- Expected[39m
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the line holds no password and no address but the local port: not the server's host, not its port, not the user
+    AssertionError: expected 0 to be greater than 0
+     ❯ bench/where-a-connect-stopped.test.ts:133:26
+        131|     const { thrown } = await thrownBy(() => connectSayingWhereItStoppe…
+ FAIL  bench/where-a-connect-stopped.test.ts > piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the event loop held up for 250 ms while the connect waits: the line says the loop ran at least 200 ms late
+    AssertionError: timeout expired: expected 1 to be 2 // Object.is equality
+    [32m- Expected[39m
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 passed (11)
+exit=1
+
+===== B (§9.3 item 1) — the one rule reads an address as the driver reads it: its pure cases and the chain's own refusal, against the rule as it stood (the 7 seen-first rows, the 4 forms taken and the unsaid port's words are green by design)
+$ foundation/tests/node_modules/.bin/vitest run --config foundation/tests/vitest.config.ts bench/closed-to-the-environment.test.ts
+ ❯ bench/closed-to-the-environment.test.ts (54 tests | 34 failed) 189ms
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a socket: URL — its host from its path, its port from the environment is refused, every variable planted: a RangeError of these wor
+    AssertionError: expected 'the target\'s address must itself say…' to be 'the target\'s address must be a postg…' // Object.is equality
+    Expected: [32m"the target's address must [7mbe a postgresql: or postgres: URL[27m: the environment says nothing of a session"[39m
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with an http: URL is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put ba
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a URL of a scheme the driver does not know is refused, every variable planted: a RangeError
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with user given twice — the rule would read the first, the driver takes the last is refused, eve
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with password given twice is refused, every variable planted: a RangeError of these words, showi
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a URL of a scheme the driver does not know is refused, every variable planted: a RangeError of these words, showing no part of the 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with user given twice — the rule would read the first, the driver takes the last is refused, eve
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with password given twice is refused, every variable planted: a RangeError of these words, showi
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule does not answer, given twice is refused, every variable planted: a RangeErr
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with user given twice — the rule would read the first, the driver takes the last is refused, every variable planted: a RangeError of the
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with password given twice is refused, every variable planted: a RangeError of these words, showi
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule does not answer, given twice is refused, every variable planted: a RangeErr
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule answers, given twice — said as given twice is refused, every variable plant
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with password given twice is refused, every variable planted: a RangeError of these words, showing no part of the address; every variabl
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule does not answer, given twice is refused, every variable planted: a RangeErr
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule answers, given twice — said as given twice is refused, every variable plant
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given empty is refused, every variable planted: a RangeError of these word
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule does not answer, given twice is refused, every variable planted: a RangeError of these words, showing no part of th
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule answers, given twice — said as given twice is refused, every variable plant
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given empty is refused, every variable planted: a RangeError of these word
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given a value is refused, every variable planted: a RangeError of these wo
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with a word the rule answers, given twice — said as given twice is refused, every variable planted: a RangeError of these words, showing
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given empty is refused, every variable planted: a RangeError of these word
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given a value is refused, every variable planted: a RangeError of these wo
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given empty is refused, every variable planted: a RangeError of these words, showin
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given a value is refused, every variable planted: a RangeError of these wo
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given empty is refused, every variable planted: a RangeError of these words, showin
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given a value is refused, every variable planted: a RangeError of these words, show
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with application_name given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; eve
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given empty is refused, every variable planted: a RangeError of these words, showin
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given a value is refused, every variable planted: a RangeError of these words, show
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given empty is refused, every variable planted: a RangeError of these words, sh
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given a value is refused, every variable planted: a RangeError of these words, show
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given empty is refused, every variable planted: a RangeError of these words, sh
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given a value is refused, every variable planted: a RangeError of these words, 
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with options given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every variab
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given empty is refused, every variable planted: a RangeError of these words, sh
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given a value is refused, every variable planted: a RangeError of these words, 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given empty is refused, every variable planted: a RangeError of these words
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every vari
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given a value is refused, every variable planted: a RangeError of these words, 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given empty is refused, every variable planted: a RangeError of these words
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given a value is refused, every variable planted: a RangeError of these wor
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with replication given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every va
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given empty is refused, every variable planted: a RangeError of these words
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given a value is refused, every variable planted: a RangeError of these wor
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given empty is refused, every variable planted: a RangeError of these words,
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given a value is refused, every variable planted: a RangeError of these wor
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given empty is refused, every variable planted: a RangeError of these words,
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given a value is refused, every variable planted: a RangeError of these word
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with client_encoding given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; ever
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given empty is refused, every variable planted: a RangeError of these words,
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given a value is refused, every variable planted: a RangeError of these word
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given empty is refused, every variable planted: a RangeError of these words, showing no
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every v
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given a value is refused, every variable planted: a RangeError of these word
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given empty is refused, every variable planted: a RangeError of these words, showing no
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given a value is refused, every variable planted: a RangeError of these words, showing 
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslnegotiation given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given empty is refused, every variable planted: a RangeError of these words, showing no
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given a value is refused, every variable planted: a RangeError of these words, showing 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given empty is refused, every variable planted: a RangeError of these words, showin
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given a value is refused, every variable planted: a RangeError of these words, showing 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given empty is refused, every variable planted: a RangeError of these words, showin
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given a value is refused, every variable planted: a RangeError of these words, show
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with ssl given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable p
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given empty is refused, every variable planted: a RangeError of these words, showin
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given a value is refused, every variable planted: a RangeError of these words, show
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given empty is refused, every variable planted: a RangeError of these words, showin
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given a value is refused, every variable planted: a RangeError of these words, show
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given empty is refused, every variable planted: a RangeError of these words, showin
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given a value is refused, every variable planted: a RangeError of these words, show
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslmode given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every variab
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given empty is refused, every variable planted: a RangeError of these words, showin
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given a value is refused, every variable planted: a RangeError of these words, show
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given empty is refused, every variable planted: a RangeError of these words, showing
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given a value is refused, every variable planted: a RangeError of these words, show
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given empty is refused, every variable planted: a RangeError of these words, showing
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given a value is refused, every variable planted: a RangeError of these words, showi
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslcert given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every variab
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given empty is refused, every variable planted: a RangeError of these words, showing
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given a value is refused, every variable planted: a RangeError of these words, showi
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given empty is refused, every variable planted: a RangeError of these words, sh
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given a value is refused, every variable planted: a RangeError of these words, showi
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given empty is refused, every variable planted: a RangeError of these words, sh
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given a value is refused, every variable planted: a RangeError of these words, 
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslkey given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every variabl
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given empty is refused, every variable planted: a RangeError of these words, sh
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given a value is refused, every variable planted: a RangeError of these words, 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given empty is refused, every variable planted: a RangeError of these words,
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every vari
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given a value is refused, every variable planted: a RangeError of these words, 
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given empty is refused, every variable planted: a RangeError of these words,
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given a value is refused, every variable planted: a RangeError of these word
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with sslrootcert given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every va
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given empty is refused, every variable planted: a RangeError of these words,
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given a value is refused, every variable planted: a RangeError of these word
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given empty is refused, every variable planted: a RangeError of the
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every v
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given a value is refused, every variable planted: a RangeError of these word
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given empty is refused, every variable planted: a RangeError of the
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given a value is refused, every variable planted: a RangeError of t
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with uselibpqcompat given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given empty is refused, every variable planted: a RangeError of the
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given a value is refused, every variable planted: a RangeError of t
+    Error: the call threw nothing
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given empty is refused, every variable planted: a RangeError of these words, showing no part of the address
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given a value is refused, every variable planted: a RangeError of t
+    Error: the call threw nothing
+     ❯ thrownBy bench/fixtures/the-callers-shell.ts:97:9
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — an address read as the driver reads it > an address with connectionTimeoutMillis given a value is refused, every variable planted: a RangeError of these words, showing no part of the addre
+    Error: the call threw nothing
+     ❯ thrownBy bench/fixtures/the-callers-shell.ts:97:9
+         95|     return thrown;
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot > an address that is a socket: URL: applyChain and snapshotOf each refused by a RangeError of exactly these wor
+    AssertionError: expected [ [ true, …(1) ], [ true, …(1) ] ] to deeply equal [ [ true, …(1) ], [ true, …(1) ] ]
+    [32m- Expected[39m
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot > an address that gives user twice: applyChain and snapshotOf each refused by a RangeError of exactly these wor
+     FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot > an address that gives options empty: applyChain and snapshotOf each r
+    AssertionError: expected [ [ false, …(1) ], [ false, …(1) ] ] to deeply equal [ [ true, …(1) ], [ true, …(1) ] ]
+ FAIL  bench/closed-to-the-environment.test.ts > piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot > an address that gives options empty: applyChain and snapshotOf each refused by a RangeError of exactly these 
+    AssertionError: expected [ [ false, …(1) ], [ false, …(1) ] ] to deeply equal [ [ true, …(1) ], [ true, …(1) ] ]
+    [32m- Expected[39m
+ Test Files  1 failed (1)
+      Tests  34 failed | 20 passed (54)
+exit=1
+
+===== B (§9.3 item 1) — the two names read from pg_stat_activity, on a real instance, against the code as it stood: green by design (13b gave the names; the case pins what the server sees) — under flock, ending with the status line
+$ flock -w 20 …/bench.flock run-bench-vitest.sh … bench/planted-on-the-logins.test.ts
+ ✓ bench/planted-on-the-logins.test.ts (9 tests) 35298ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+exit=0
+
+status after the run: INSTANCE_ABSENT
+
+===== D (§9.2) — the auditor's read-back, attributes put back, the real cannot-log-in, BYPASSRLS outside: against the code as it stood, on a real instance (the set-up steps and the new cases by -t). The BYPASSRLS case was red here by an error of the case's own SQL (ORDER BY an alias inside an expression) — corrected, and run again below
+$ flock -w 20 …/bench.flock run-bench-vitest.sh … auditor/on-a-fresh-instance.test.ts -t 'fresh makes an instance|the chain: foundation:chain up|a throwaway login of the module's own|§7.1 the call: auditor|§9.2 item|what the module made, it removed|down → INSTANCE_DOWN'
+ ❯ auditor/on-a-fresh-instance.test.ts (311 tests | 6 failed | 297 skipped) 35981ms
+ FAIL  auditor/on-a-fresh-instance.test.ts > piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a relation of os owned by the platform's superuser, the owner of os given SELECT on
+    AssertionError: AUDITOR_SET role=dxb_bench_auditor sysid=7716754440170111015
+    [bench] the auditor's role, its verifier and its grants …
+ FAIL  auditor/on-a-fresh-instance.test.ts > piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a relation of os owned by the platform's superuser, the owner of os given nothing o
+    AssertionError: Error: permission denied for table aud_owned_elsewhere (42501)
+    [bench] the auditor's role, its verifier and its grants …
+ FAIL  auditor/on-a-fresh-instance.test.ts > piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a role left NOINHERIT by a hand: auditor → AUDITOR_SET; INHERIT put back, nothing e
+    AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+    [32m- Expected[39m
+ FAIL  auditor/on-a-fresh-instance.test.ts > piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a role left with a connection limit of 0 by a hand — it cannot come in: auditor → A
+    AssertionError: AUDITOR_REFUSED cannot-log-in
+    [bench] the auditor's role, its verifier and its grants …
+ FAIL  auditor/on-a-fresh-instance.test.ts > piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 2 BYPASSRLS outside the three schemas: the relations outside them that carry row secu
+    error: column "said" does not exist
+     ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+     ❯ columnOf chain/fixtures/looking.ts:16:18
+ FAIL  auditor/on-a-fresh-instance.test.ts > piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a role left VALID UNTIL a day past by a hand — it cannot come in: auditor → AUDITOR
+    AssertionError: AUDITOR_REFUSED cannot-log-in
+    [bench] the auditor's role, its verifier and its grants …
+ Test Files  1 failed (1)
+      Tests  6 failed | 8 passed | 297 skipped (311)
+exit=1
+
+status after the run: INSTANCE_ABSENT
+
+===== D (§9.2 item 2) — the BYPASSRLS case corrected, run again against the code as it stood: green by design (a measurement: 17 row-secured relations outside, none a bare login may read)
+$ … auditor/on-a-fresh-instance.test.ts -t '…|§9.2 item 2|…'
+ ✓ auditor/on-a-fresh-instance.test.ts (311 tests | 304 skipped) 33504ms
+ Test Files  1 passed (1)
+      Tests  7 passed | 304 skipped (311)
+exit=0
+
+status after the run: INSTANCE_ABSENT
+

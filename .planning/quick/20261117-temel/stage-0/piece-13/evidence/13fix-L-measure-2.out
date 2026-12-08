@@ -1,0 +1,24 @@
+== 2026-12-08T02:22:54Z fresh, chain up, logins
+INSTANCE_UP sysid=7716753032835563559 db=127.0.0.1:54522 seconds=35.6
+CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+LOGINS_SET logins=4 sysid=7716753032835563559
+auditor → AUDITOR_SET role=dxb_bench_auditor sysid=7716753032835563559 (exit 0)
+== 1. a relation of os owned by supabase_admin, SELECT on it granted to os_owner without the grant option
+  made: ok 
+  auditor → AUDITOR_SET role=dxb_bench_auditor sysid=7716753032835563559 (exit 0)
+  auditor holds SELECT on it: [{"selects":false,"acl":"{supabase_admin=arwdDxtm/supabase_admin,os_owner=r/supabase_admin}"}]
+  dropped: ok 
+== 2. the database postgres: its owner and ACL; may the installer take CONNECT from PUBLIC
+  [{"owner":"postgres","acl":"{=Tc/postgres,postgres=CTc/postgres,supabase_etl_admin=C/postgres,supabase_storage_admin=C/postgres,dashboard_user=CTc/postgres}"}]
+  explicit CONNECT holders: [{"holders":"dashboard_user,postgres"}]
+== 3. a login event trigger of the superuser's that turns the auditor alone away
+  made: ok 
+  the installer comes in: [{"who":"postgres"}]
+  auditor → AUDITOR_REFUSED cannot-log-in (exit 6) stderr: [bench] dxb_bench_auditor did not come in as itself (P0001) | [bench] the auditor comes in — failed after 0.0 s | [bench] AuditorRefused: AUDITOR_REFUSED cannot-log-in
+  dropped: ok 
+  auditor → AUDITOR_SET role=dxb_bench_auditor sysid=7716753032835563559 (exit 0)
+== done
+probe exit=0
+== the instance removed
+INSTANCE_DOWN
+INSTANCE_ABSENT

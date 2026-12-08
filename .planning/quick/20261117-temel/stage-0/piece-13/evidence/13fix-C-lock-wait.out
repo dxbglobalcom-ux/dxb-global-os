@@ -1,0 +1,25 @@
+01:58:48.224 status before: INSTANCE_ABSENT
+01:58:48.531 up started: pid=1086638 pgid=1086638 (a group of its own: yes)
+01:58:49.186 containers of the project shown: 1
+01:58:49.188 the processes of up's group and of the make, before the kill:
+        PID    PGID    PPID STAT ELAPSED COMMAND
+    1086638 1086638 1086603 Ssl        0 node /home/dxb/DxB Global OS/foundation/bench/src/cli.ts up
+    1086762 1086748 1086748 Sl         0 /home/dxb/DxB Global OS/node_modules/.pnpm/@supabase+cli-linux-x64@2.109.0/node_modules/@supabase/cli-linux-x64/bin/supabase start --workdir /home/dxb/DxB Global OS/foundation/bench --network-id dxb_foundation_bench
+01:58:49.218 host lock before the kill: held
+01:58:49.221 up killed outright: SIGKILL to its group 1086638
+/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-0/piece-13/evidence/13fix-C-lock-wait.sh: line 56: 1086638 Killed                     setsid env -i PATH="$PATH" HOME="$HOME" node "$B" up > "$S/up.out" 2> "$S/up.err"
+01:58:50.244 after the kill — up's group alive: 0 processes; the make:
+        PID    PGID    PPID STAT ELAPSED COMMAND
+    1086762 1086748 1086748 Sl         1 /home/dxb/DxB Global OS/node_modules/.pnpm/@supabase+cli-linux-x64@2.109.0/node_modules/@supabase/cli-linux-x64/bin/supabase start --workdir /home/dxb/DxB Global OS/foundation/bench --network-id dxb_foundation_bench
+01:58:50.272 host lock after the kill: held
+01:58:50.385 status after the kill: INSTANCE_FOREIGN a make started at 2026-12-08T01:58:48.384Z has not finished (containers carrying the label: 1, volumes: 1)
+01:59:00.581 down given DXB_FOUNDATION_LOCK_WAIT=200: last line 'INSTANCE_DOWN' exit=0 seconds=10187ms
+01:59:00.684 status after the down: INSTANCE_ABSENT — containers of the project: 0
+01:59:00.686 the down's stderr:
+    [bench] removing containers (1) …
+    [bench] removing containers (1) — 0.2 s
+    [bench] removing volumes (1) …
+    [bench] removing volumes (1) — 0.0 s
+    [bench] removing the network dxb_foundation_bench …
+    [bench] removing the network dxb_foundation_bench — 0.1 s
+01:59:00.876 end: INSTANCE_ABSENT

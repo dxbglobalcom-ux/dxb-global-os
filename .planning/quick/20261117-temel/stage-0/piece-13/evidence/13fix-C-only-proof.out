@@ -1,0 +1,32 @@
+BENCH_ON git=2.53.0 node=v22.23.3 pnpm=11.10.0
+BENCH_REV rev=66514722d1babd5b62e1e5f0beab8a34684a2e52 tree=differs
+BENCH_RUN dir=/home/dxb/.local/state/dxb/foundation-bench/runs/20261208-025139-66514722d1ba
+BENCH_STEP 02 clean-up ok seconds=31.4 said=INSTANCE_UP sysid=7716760440720511015 db=127.0.0.1:54522 seconds=31.3
+BENCH_STEP 03 clean-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 04 clean-chain ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 05 clean-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 06 clean-outside ok seconds=1.2 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 07 clean-separation ok seconds=0.2 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 08 clean-rows ok seconds=0.1 said=kept=clean.rows.txt lines=5
+BENCH_STEP 09 auditor ok seconds=1.2 said=AUDITOR_SET role=dxb_bench_auditor sysid=7716760440720511015
+BENCH_STEP 10 look-snapshot ok seconds=0.2 said=kept=look.snapshot.txt lines=672
+BENCH_STEP 11 look-outside ok seconds=2.3 said=kept=look.outside-since.txt lines=3
+BENCH_STEP 12 look-separation ok seconds=0.2 said=explained
+BENCH_STEP 13 look-rows ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 14 clean-down ok seconds=1.6 said=INSTANCE_ABSENT
+BENCH_STEP 15 upgrade-from ok seconds=0.1 said=from=a32292c9d039b0e2f050e7ad57f70037e027dd4b files=11
+BENCH_STEP 16 upgrade-up ok seconds=31.2 said=INSTANCE_UP sysid=7716760612799868967 db=127.0.0.1:54522 seconds=31.1
+BENCH_STEP 17 upgrade-inventory ok seconds=1.0 said=in-lines=0
+BENCH_STEP 18 upgrade-chain-at-from ok seconds=0.2 said=CHAIN_GREEN applied=7 standing=7 functions=2 reference=0
+BENCH_STEP 19 upgrade-rows-given ok seconds=0.3 said=rows=given
+BENCH_STEP 20 upgrade-chain ok seconds=0.1 said=CHAIN_GREEN applied=0 standing=7 functions=2 reference=0
+BENCH_STEP 21 upgrade-snapshot ok seconds=0.2 said=SNAPSHOT_EQUAL lines=656
+BENCH_STEP 22 upgrade-rows-kept ok seconds=0.1 said=ROWS_KEPT rows=4 sequences=0
+BENCH_STEP 23 upgrade-outside ok seconds=1.2 said=OUTSIDE_EQUAL lines=24
+BENCH_STEP 24 upgrade-separation ok seconds=0.2 said=SEPARATION_EQUAL lines=234
+BENCH_STEP 25 upgrade-down ok seconds=1.6 said=INSTANCE_ABSENT
+BENCH_WITNESS answered=137 slowest_ms=3 timeouts=0 lag_max_ms=1
+BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT
+BENCH_PROOF_GREEN rev=66514722d1babd5b62e1e5f0beab8a34684a2e52 tree=differs steps=24 seconds=77
+exit=0
+status: INSTANCE_ABSENT

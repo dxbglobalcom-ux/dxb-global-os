@@ -1,0 +1,8 @@
+== 2026-12-08T02:46:22Z node foundation/tests/bench-command/zz-measure-left-running.ts (a copy of 13fix-C-left-running.ts, placed there for the run so that the package resolves; removed after)
+typecheck #1: exit=0 2551 ms — ended, its group with it
+typecheck #2: exit=0 2504 ms — ended, its group with it
+typecheck #3: exit=0 2670 ms — ended, its group with it
+battery (two pure files) #1: exit=0 6993 ms — ended, its group with it
+battery (two pure files) #2: exit=0 7004 ms — ended, its group with it
+battery (two pure files) #3: exit=0 6998 ms — ended, its group with it
+== exit=0
