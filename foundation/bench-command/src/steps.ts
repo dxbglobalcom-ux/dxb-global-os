@@ -44,7 +44,11 @@ export type Program = {
   keep?: string;
   /** What its stdout must be besides: an inventory with no line marked `in` (§8.6), an inventory (§9.1 item 8), or a rows' text (§9.1 item 13). */
   reading?: "fresh-inventory" | "inventory" | "rows-text";
-  /** It makes the instance: INSTANCE_STANDS from it is an instance this run did not make (§9.1 item 2). */
+  /**
+   * It makes the instance: from the moment it is started the run owes the instance's removal — unless its answer says it
+   * made nothing (MADE_NOTHING): then the instance that stands, or the host lock it was refused, is another's (§9.1 item
+   * 2, piece 14's SPEC §6.4 item 1).
+   */
   makes?: true;
   /** Beside PATH and HOME: the removal's `down` alone is given anything (§9.1 item 6). */
   env?: Readonly<Record<string, string>>;
@@ -71,8 +75,20 @@ const bench = (call: "up" | "down" | "status" | "auditor", says: string): Progra
 /** `chain up` and each of the chain's texts are bounded alike (§8.3). */
 const chain = (words: readonly Word[], how: Pick<Program, "says" | "keep" | "reading">): Program => ({ of: "chain", words, timeoutMs: words[0] === "up" ? BOUND.chainUp : BOUND.text, ...how });
 
-/** What a bench `up` answers when an instance stands already: one it did not make (§9.1 item 2). */
+/** What a bench `up` answers when an instance stands already: one it did not make (§9.1 item 2). Exit 3. */
 export const INSTANCE_STANDS = "INSTANCE_STANDS";
+
+/**
+ * What a bench `up` answers when another holds the host lock — another runner making or removing an instance: it made
+ * nothing. Exit 2 (measured with a second `up` while the first held the lock: piece-14/evidence/14fix-C-lock-refused.out).
+ */
+export const LOCK_REFUSED = "LOCK_REFUSED";
+
+/**
+ * The answers of an act that makes the instance which say it made nothing (piece 14's SPEC §6.4 item 1): each read as
+ * the act's whole last line, whatever its exit — an `up` told to stop as it answers says its word with the stop's exit.
+ */
+export const MADE_NOTHING = [INSTANCE_STANDS, LOCK_REFUSED] as const;
 
 const UP: Program = { ...bench("up", "INSTANCE_UP "), makes: true };
 
