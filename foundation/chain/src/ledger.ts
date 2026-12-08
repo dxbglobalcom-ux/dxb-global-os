@@ -113,8 +113,8 @@ type Written = { position: number; file: string; kind: "ledger" | "schema"; hash
 /**
  * The ledger's rows of kind `schema`, by position — or undefined when no ledger stands. Only reads. A schema
  * `os_chain` whose table is absent, of another shape or held by other constraints, whose row 0 is absent or carries
- * another hash, or that holds a second row of kind `ledger`, is a ledger this runner does not know (SPEC §5, §12.2):
- * ChainRefused("ledger-unknown").
+ * another hash, that holds a second row of kind `ledger`, or whose positions are not 0…n without a gap, is a ledger
+ * this runner does not know (SPEC §5, §12.2; piece 14's SPEC §6.3 item 1): ChainRefused("ledger-unknown").
  */
 export async function readLedger(conn: Client): Promise<LedgerRow[] | undefined> {
   const { rows: schemas } = await conn.query(SHAPE);
@@ -127,9 +127,11 @@ export async function readLedger(conn: Client): Promise<LedgerRow[] | undefined>
   const { rows } = await conn.query(ROWS);
   const [bootstrap] = rows;
   const known = bootstrap !== undefined && Object.entries(ROW_0).every(([column, value]) => bootstrap[column] === value);
-  // After row 0 the runner writes rows of kind `schema` and no other: a row of another kind was not written by it.
+  // After row 0 the runner writes rows of kind `schema` and no other, each at the next position under its lock: a row
+  // of another kind, or a position that is not the next — a gap, which no next row need ever meet (piece 14's SPEC
+  // §6.3 item 1, Sol A9) — was not written by it. Row 0's own position is ROW_0's; the rows come by position.
   const files = rows.slice(1);
-  if (!known || files.some((row) => row.kind !== "schema")) throw new ChainRefused("ledger-unknown");
+  if (!known || files.some((row, at) => row.kind !== "schema" || row.position !== at + 1)) throw new ChainRefused("ledger-unknown");
   return files.map(({ position, file, hash }) => ({ position, file, hash }));
 }
 

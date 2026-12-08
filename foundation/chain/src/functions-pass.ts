@@ -1,5 +1,6 @@
-// The functions pass (piece 4's SPEC §6 step 8): every file of `functions/` applied again, each held to its own function, then the manifest.
+// The functions pass (piece 4's SPEC §6 step 8): every file of `functions/` applied again, its function's grants taken back first (piece 14's SPEC §6.3 item 2), each held to its own function, then the manifest.
 import type { Client } from "pg";
+import { takeBackTheGrants } from "./functions-grants.ts";
 import type { AssertHeld } from "./lock.ts";
 import { asTheFiles, becomingTheOwnerOfOs, endThePass, inOnePass } from "./one-pass.ts";
 import type { NotGreen } from "./one-pass.ts";
@@ -86,12 +87,16 @@ function manifestOffences(files: readonly PassFile[], standing: readonly Standin
 
 /**
  * The files of `functions/`, in the order given — by name — each executed as a schema file's text is, in one
- * session and one transaction. Answers how many files were applied, or how the pass ended instead: nothing of it
- * is left then. `assertHeld` is asked as the pass's last act, before its commit.
+ * session and one transaction, after its function's grants but its owner's were taken back (piece 14's SPEC §6.3
+ * item 2). Answers how many files were applied, or how the pass ended instead: nothing of it is left then.
+ * `assertHeld` is asked as the pass's last act, before its commit.
  */
 export async function functionsPass(inASession: InASession, files: readonly PassFile[], assertHeld: AssertHeld): Promise<number | NotGreen> {
   const ended = await inOnePass(inASession, assertHeld, async (conn) => {
     for (const file of files) {
+      // The grants first, the rows read after them: a revoke writes its function's row anew, also one that takes
+      // nothing (measured), and the check below is of what the FILE made or changed.
+      await takeBackTheGrants(conn, file);
       const before = await everyRoutine(conn);
       await applyThenPutBack(conn, file);
       const message = notItsOwn(namedBy(file), before, await everyRoutine(conn));
