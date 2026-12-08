@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./changes-under-the-lock": "./src/changes-under-the-lock.ts"
   },
   "dependencies": {
     "pg": "catalog:",
