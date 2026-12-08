@@ -292,3 +292,20 @@ Sixteen. Looked: `grep -r` over `foundation/tests` for the words named, and the 
 21. Costs, hands, audits, dates of pieces, commit ids of the build — history.
 22. The line counts of the three real texts (656, 24, 234 today) but the outside text's — they move with every
     file and change nothing a builder does.
+
+## Corrected after the audit's fixes — 2026-12-08, at `2c08d132` (the lead, session 10ea15d2)
+
+The draft became `foundation/contracts/the-chain.md`. What changed against the map above, each read at its source:
+
+| Text | Why | True by |
+|---|---|---|
+| the head — the revision | every lock made again after the fixes | `git log -1 2c08d132` |
+| §1 step 3, the ledger's paragraph — positions 0…n, a second `ledger` row | piece 14's SPEC §6.3 item 1, §6.9 | `C/ledger.ts:113-136` (`row.position !== at + 1`); `T/chain/cases/the-positions.ts` |
+| §3 a function file — other routines fail the pass; other statements are the case's | SPEC §6.3 item 4, §6.9 | `C/functions-pass.ts` (`notItsOwn`, `EVERY_ROUTINE`); `T/passes/function-files-hold-their-function.test.ts`; `T/passes/fixtures/the-statements-of-a-file.ts:207-225` (`on function os.<name>(…)`) |
+| §3 its grants are what its file says; the refusal's sentence | SPEC §6.3 item 2, §6.9 | `C/functions-grants.ts` whole (`THE_REVOKES`, `STILL_STANDING`, `takeBackTheGrants`); `T/passes/cases/functions-grants-taken-back.ts`; `T/liveness/cases/the-chain-again.ts` |
+| §3 what a machine judges of the door rule | SPEC §6.3 item 3, §6.9 | `T/liveness/cases/every-door-in-the-house-form.ts:1-17` |
+| §5 who can take a grant back | measured by the chain's hand | `evidence/14fix-N-measured.out`, `-2.out`; SPEC §6.9 |
+| §8 item 5 — a test reaches product code through its package; one command, explicit paths | met at this piece's re-lock; BUILD's rule for whoever commits beside another session | `foundation/lock/src/making.ts:83`; `evidence/14fix-B2-red-before.log`; B 223–225 |
+| §8 the lock — the collection whole; `verify --rev` before the re-lock | SPEC §6.1, §6.9 | `foundation/lock/src/whole.ts`; `T/lock/verify-all-whole.test.ts`, `verify-one-candidate.test.ts` |
+| §8 the bench — `BENCH_STOPPED`, `BENCH_INSTANCE …`, the rows' guard | SPEC §6.4, §6.9; piece 13's SPEC §8.2 | `foundation/bench-command/src/command.ts:38,231,261`; `rows-given.ts:89-107` |
+| §9 — the strip's row gone; the company's row, the platform's baseline, the first seed, `pg_maintain`, the wall | SPEC §6.5, §6.6, §6.7 | the rows named there |

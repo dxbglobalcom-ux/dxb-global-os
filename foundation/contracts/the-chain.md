@@ -1,7 +1,8 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-`b45c2d5d`. Where this text and the locked tests disagree, the tests bind and this text is corrected.
+`2c08d132` (2026-12-08): stage 0 after its audit's fixes, every lock made again. Where this text and the locked
+tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
 
@@ -16,7 +17,8 @@ A run, in order:
 
 1. It reads the three directories with no connection open. An offence ends the run.
 2. It takes one advisory lock on the database — one runner at a time — and reads the disk again under it.
-3. It reads the ledger and compares disk and ledger in both directions. An offence ends the run with nothing
+3. It reads the ledger — one whose rows do not stand at positions 0…n without a gap is not the runner's
+   (`ledger-unknown`) — and compares disk and ledger in both directions. An offence ends the run with nothing
    written, the ledger's own making included.
 4. It makes the ledger when none stands.
 5. Each pending schema file runs in a session of its own and in one transaction: the file's ledger row is written
@@ -30,8 +32,8 @@ instances the bench made. The caller's shell chooses nothing of a session.
 The ledger is `os_chain.ledger`; schema and table are the installer's, and the chain gives nobody else a
 privilege on them. A row holds `position`, `file`, `kind` (`ledger` or `schema`), `hash`, `applied_at`,
 `applied_by` (the session's login) and `runner_version` (`1`). A file's hash is the SHA-256 of its bytes. Row 0
-is the ledger's own, its hash that of the text that made it; a ledger of another shape, other constraints or
-another row 0 is unknown to the runner.
+is the ledger's own, its hash that of the text that made it; a ledger of another shape, other constraints,
+another row 0, a second row of kind `ledger` or a gap in its positions is unknown to the runner.
 
 A schema file the server refuses is rolled back with its row; the files before it stay and the run stops. A pass
 that fails is rolled back whole; the schema files of that run stay. `CHAIN_GREEN` says that every file is applied
@@ -109,19 +111,35 @@ role reads the catalogue.
 - It stands in `db/functions/` alone. Its name matches `^[a-z][a-z0-9_]{0,62}\.sql$` and is the function's.
 - After white space and `--` comments only, it begins `create or replace function os.<name>(` (or `procedure`,
   `aggregate`); otherwise it is `malformed`.
-- It makes or replaces exactly `os.<name>`, in one signature, and may carry the revoke, the grants and the comment
-  of that function alone. Whatever else it makes, changes or removes, in any schema, fails the pass.
-- `security definer set search_path = pg_catalog, pg_temp`.
+- It makes or replaces exactly `os.<name>`, in one signature. A file that makes, changes or removes any other
+  routine, in any schema, fails the pass — the pass watches the routines and nothing else.
+- After the function's own statement, whose body is dollar-quoted, every further statement is a `revoke`, a
+  `grant` or a `comment` said `on function os.<name>(…)` — that function alone. The pass would apply any other
+  statement on every run, under no ledger row, and would not see it: a locked case reads the real files for it
+  (`foundation/tests/passes/function-files-hold-their-function.test.ts`).
+- **Its grants are what its file says.** Before a file's text, in the pass's one transaction, the pass takes back
+  every EXECUTE on `os.<name>` but its owner's — PUBLIC's and every grant option with it. A grant that leaves a
+  file leaves the database at the next run; a file that names no grant leaves the function to its owner alone. A
+  grant the pass's role cannot take back — one another role made — fails the pass at that file and is named: `the
+  pass cannot revoke these grants on os.<name>: [<routine> to <grantee> by <grantor>, …]`. `create or replace`
+  keeps the function's owner. Schema USAGE is not the pass's: the snapshot judges it.
+- `security definer set search_path = pg_catalog, pg_temp`. No EXECUTE for PUBLIC, and no grant option on it.
 - Every relation and every type, in the signature and in the body, is named with its schema.
 - It names objects of the foundation's own schemas and of `pg_catalog` only — never `pg_temp`, never a schema a
   login may create in.
 - No SQL is built from an argument.
-- A door a login may call takes no polymorphic, `reg*` or `refcursor` parameter.
+- A door a login may call takes no polymorphic or other pseudo-type, `reg*` or `refcursor` parameter — nor a
+  domain or an array of one.
 - A setting its work depends on is fixed by the door, by name.
 - After the pass every routine in `os` has a file, or it is an `orphan`; a name under two signatures is a
   `second-signature`.
-- `create or replace` keeps a function's owner and grants, and the pass strips none: a grant that only leaves a
-  file stays in the database, and only the snapshot shows it.
+- **What a machine judges of this rule.** On an instance with the real chain up, a locked case reads every
+  function of `os` from the catalogue, none by name
+  (`foundation/tests/liveness/cases/every-door-in-the-house-form.ts`): SECURITY DEFINER; its `search_path`
+  setting exactly the one above; no EXECUTE for PUBLIC; no grant option; and, where a login that is no superuser
+  holds EXECUTE, no such parameter. The rest — names with their schema, no built SQL, the schemas a door may
+  name, the settings it fixes — is the writer's and the reader's. Who may call a door is a line of the snapshot,
+  written by hand.
 
 **Reference.** PLAN §2 A names two kinds. *Vocabularies the code owns:* the file is the truth — a JSON array of
 objects that all carry the same keys: the columns the file owns, the table's primary key among them. The pass
@@ -183,6 +201,11 @@ Measured on the bench — PostgreSQL 17.6, a local Supabase stack — between 20
   own password and settings; hold the chain's advisory lock (`CHAIN_REFUSED busy`); NOTIFY on any channel. A bare
   name in a door is looked for in the caller's temporary schema first — hence the door rule.
 - A sequence does not give its numbers back on rollback.
+- **Who can take a grant back.** A revoke by a function's owner takes a grant the owner made or a superuser made
+  (a superuser grants as the owner); where the grantee passed it on, only with `cascade`. A revoke by any other
+  role takes nothing — an error when that role holds nothing on the function, a warning when it holds EXECUTE,
+  silence when it holds the grant option. An ACL never written reads as NULL and stands for the built-in default,
+  PUBLIC's EXECUTE among it.
 
 ## 6. The four texts
 
@@ -260,7 +283,9 @@ the same is not seen; with an engine running the clock's rows move, so it is tak
 4. Run every directory of `foundation/tests` with the file present, not only the ones you expect to move.
 5. The lock commit: the tests and expected texts with each lock made again (`pnpm foundation:lock <piece>`, on
    the staged tree; it answers `LOCK_WRITTEN piece=… cases=… protected=…`) and nothing else. A chain file never
-   rides in it. A test that imports a module by name cannot be locked before that module is committed.
+   rides in it. A test that imports a module by name cannot be locked before that module is committed, and a test
+   reaches product code through its package: a relative import that leaves `foundation/tests/` is refused by
+   `lock`. Beside another session, stage and commit in one command, by explicit paths.
 6. The code commit: the file. Then `pnpm foundation:verify --all --rev HEAD`: `LOCKS_GREEN pieces=<n>`, or a
    `LOCK_RED piece=<piece> … offences=<n>` and `LOCKS_RED pieces=<n> red=<r> owed=<o>`. A newly locked directory
    is judged alone first (`verify <piece>`).
@@ -269,12 +294,20 @@ the same is not seen; with an engine running the clock's rows move, so it is tak
 directories. `verify` runs the locked tests itself on a clean copy of a git tree and is red when a protected
 file differs or a locked case is missing, skipped or not passed. The expected texts lie inside locked
 directories and the snapshot carries each schema file's hash: a writer cannot change a file and the text that
-judges it in one commit.
+judges it in one commit. `verify --all` is red, before any piece is judged, when the collection is not whole:
+`piece-listed-twice`, `lock-owed`, `lock-unlisted`, `lock-disowned`, and `test-unlocked <path>` — a `*.test.ts`
+under `foundation/tests/` that no committed lock's directory holds; a new test directory gets its lock, or joins
+a piece's, before the whole can be green. `verify --rev` of a revision before `2c08d132` is `LOCK_REFUSED`: the
+tool of those lock commits does not know how today's judge hands it the tree.
 
 **`pnpm foundation:bench`** runs 27 steps and ends `BENCH_GREEN rev=<id> steps=27 seconds=<n>` (exit 0),
-`BENCH_RED step=<name> said=<…>` (1) or `BENCH_REFUSED <no-repository|tree-differs|instance-stands|no-run-directory>`
-(2). Of the chain it runs proofs 1 and 3 of §7 on instances it makes and removes; the anchor must be a full
-commit id and an ancestor of the judged revision, and the rows must be seen given. Then the whole battery, then
+`BENCH_RED step=<name> said=<…>` (1), `BENCH_REFUSED <no-repository|tree-differs|instance-stands|no-run-directory>`
+(2) or, told to stop, `BENCH_STOPPED signal=<…> step=<name>` (130, 143). Before the verdict it says what became
+of the instance — `BENCH_INSTANCE removed=… status=INSTANCE_ABSENT`, `removal-failed said=…`, `not-this-runs
+said=…` or `none-made`: it removes only an instance this run made. Of the chain it runs proofs 1 and 3 of §7 on
+instances it makes and removes; the anchor must be a full commit id and an ancestor of the judged revision, and
+the rows must be seen given — to the instance this run made: the giving session first proves the cluster's
+identity and gives nothing otherwise (`said=another-cluster`, `said=no-sysid`). Then the whole battery, then
 every lock at that revision. Its verdict on a database is the snapshot's, never `CHAIN_GREEN` alone. `--only
 proof` runs the chain's steps on a tree that differs from HEAD — the way to try a file before its commit — and
 ends `BENCH_PROOF_GREEN`, never `BENCH_GREEN`. A fourth covered schema is red at the bench's last look on
@@ -284,12 +317,13 @@ purpose: its read login reads three named schemas, and a fourth is the lead's de
 
 | Open | Until it lands | PLAN §12 row → where |
 |---|---|---|
-| The functions pass strips no grant | a withdrawn grant is revoked by name; the snapshot is the judge | 8 → piece 14 |
-| The first change to a populated table | it commits the difference in rows it expects; forced row security lifted and put back in the same file | 6b → stage 1 |
+| The first change to a populated table, and the first file that seeds rows | it commits what it expects of the rows — the real rows' expected text for the clean build, the expected difference for the upgrade, with data in the table it touches; forced row security lifted and put back in the same file | 6b, 14 → stage 1 |
 | What a login needs of the lock functions and `pg_notify()` | granted by name, tried with PUBLIC's taken away; on the company a superuser's grant (§5) | 7b, 10 → stage 1; stage 5 |
 | Temporary objects, large objects and privileged extensions open to every login | the door rule; a stranger's routine in `os` turns the chain red | 5, 13c → stage 5 |
 | Nothing of any runtime logs in as the installer; `alter role all … set` | the installer's login is the chain's alone; the statement is tried on a disposable twin only | 7 → stage 5 |
 | No inventory of the company's instance before its digests are keyed | `inventory` and `outside` run on the bench only | 6c → stage 5 |
-| The company's own expected texts, its installing role, a pooler in front | the committed texts are the bench's | 5, 7, 7b, 8, 9, 10 → stage 5 |
+| The company's own expected texts, its installing role, a pooler in front, TLS to it | the committed texts are the bench's; the chain's session lock means nothing behind a transaction pooler; the bench connects to loopback without TLS and no command takes a target | 5, 7, 7b, 8, 9, 10, 14 → stage 5 |
+| The platform's baseline no committed text holds — per-role settings (`authenticated`'s 8 s statement timeout among them), the extension set and its versions, an event trigger's filter | no committed text holds it: a change of it turns nothing red | 14 → stage 1; stage 5 |
+| `pg_maintain` on the liveness table | no login is a member on the bench and a new membership is red at the separation text; the beat gets a wait bound, and the membership is read on the company's twin | 8, 14 → stage 1; stage 5 |
 | The clock library's upgrade | a new schema file carrying the library's migration text, rehearsed | 10 → stage 2 |
-| This machine's kernel wall can strike a whole bench run (`timeout expired` at a connect) | such a red is run again once, and both runs are kept | the cut, 13b–13e → the machine |
+| This machine's kernel wall can strike a whole bench run (`timeout expired` at a connect) | until the wall's one line is edited, on his word, a holder keeps the four port numbers beside every run that talks to the bench, and the run's record keeps the holder's own line; no retry and no longer bound is added for it | the cut, 13b–13e, 14 → the machine |
