@@ -12,43 +12,47 @@
     "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
     "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
     "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
-    "foundation/lock/src/lock.ts": "d589a54c58b117d0ba64cdc840c1e98abad781ce",
-    "foundation/lock/src/lockfile.ts": "0e108c30237dd1e2cc45ce146fece58270122be4",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
     "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
     "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
     "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
     "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
     "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
     "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
-    "foundation/lock/src/verify.ts": "ba7fbe37b0f563a78305afe39d6f0264823af2c8",
+    "foundation/lock/src/verify.ts": "7ec300978c64644ad9b4a849557748ae525c6294",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/bench/closed-to-the-environment.test.ts": "1ce37d9a8067f3508e99ac4a3f954204afde5936",
+    "foundation/tests/bench/closed-to-the-environment.test.ts": "fbe69e0146088a95d31da46b4966e676490de867",
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/modules/a-step-before-the-end-fails.module.ts": "43a3dfe264921bed5020ebcca035c24fbf32cef8",
     "foundation/tests/bench/fixtures/modules/every-case-passes.module.ts": "55bc63582acd48c912539abfde6b11aaab6f0e4e",
     "foundation/tests/bench/fixtures/modules/vitest.config.ts": "93092baac68eb1fc669cbb30e60440918000d219",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
-    "foundation/tests/bench/fixtures/real-bench.ts": "9c0dbb31fcdd20bb491fb417209513923d1c392d",
+    "foundation/tests/bench/fixtures/real-bench.ts": "32d0bc74e371d6b14e4ade97c0ea8aaf5aff71e9",
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
-    "foundation/tests/bench/fixtures/unchecked-removals.ts": "c36ab87711abe8fa1d2d2d93b54a25f5fd5b25b5",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
     "foundation/tests/bench/guard-connection.test.ts": "59f45f198fed15bb71282831fd5e00db359d2d4c",
     "foundation/tests/bench/guard-decision.test.ts": "20ce944a9b60ce6f0af95263f7bd2f82f7bcb7d9",
     "foundation/tests/bench/host-lock.test.ts": "5ddd496d588617011861286ffd51a000586df163",
     "foundation/tests/bench/instance-unfinished.test.ts": "10e759e5a3dca31c1ab8eb4e5f440c9399ef0331",
     "foundation/tests/bench/instance.test.ts": "e93d4dfaabe4fe3ab859cdbb9927705fefb7ab0a",
-    "foundation/tests/bench/no-unchecked-removal.test.ts": "2bea69c71ab27fcdedc8c57de865635367561f30",
-    "foundation/tests/bench/planted-on-the-logins.test.ts": "a41d538cfa8e642c333259615e202b9569a534f5",
+    "foundation/tests/bench/no-unchecked-removal.test.ts": "7c5d660146f4adaf943d26159f53d727484e5de9",
+    "foundation/tests/bench/planted-on-the-logins.test.ts": "227ed5801c2b29f1d70c61a3b15a3a7efb57fcda",
     "foundation/tests/bench/planted-on-the-make.test.ts": "bd232297f2dc673c7692a16aaa4e7f93c484a2bd",
     "foundation/tests/bench/pure-decisions.test.ts": "13c00a1216a5782056e4b76e56bcd112493a1039",
     "foundation/tests/bench/removal-authority.test.ts": "f3c5d53f7fe244baa841f450b0602af47b75125c",
     "foundation/tests/bench/state-directory.test.ts": "e9d082ff103162fb722922efe08b3644b10291d8",
     "foundation/tests/bench/status-of.test.ts": "384fee32e2cd30ec69ecb85c91ac50b81f11442a",
     "foundation/tests/bench/the-removal-proved.test.ts": "0bd99181921a870502de8900a7c6ffa415f363fc",
-    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "9444c5a0366276b6fe0961ac1cab87c815219b18",
+    "foundation/tests/bench/where-a-connect-stopped.test.ts": "7f33603cfba76535f30aa710b7d03a54c6718b1e",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
     "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
     "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
     "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
@@ -56,12 +60,12 @@
     "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
-    "foundation/tests/chain/fixtures/throwaway-database.ts": "57226327de683d5261f0b8ddbaf51e191f6ed109",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
-    "foundation/tests/roles/fixtures/tcp-logins.ts": "75fc7e102faa076159015dd1a4422de93e1528cb",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
@@ -81,6 +85,382 @@
     "foundation:verify": "node foundation/lock/src/cli.ts verify"
   },
   "cases": [
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives application_name a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives client_encoding a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives connectionTimeoutMillis a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives options a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives replication a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives ssl a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives sslcert a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives sslkey a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives sslmode a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives sslnegotiation a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives sslrootcert a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address that gives uselibpqcompat a value is taken as it stands, every variable planted",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with a URL of a scheme the driver does not know is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with a socket: URL — its host from its path, its port from the environment is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with a space in its password, which the driver encodes before it reads is taken: every variable planted, the client holds what the address and the rule say",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with a word the rule answers given empty behind one given a value is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with a word the rule answers, given twice — said as given twice is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with a word the rule does not answer, given twice is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with a word the rule does not answer, once — statement_timeout is taken: every variable planted, the client holds what the address and the rule say",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with an http: URL is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with application_name given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with client_encoding given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with connectionTimeoutMillis given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with its user, password, host and port in words, its database in its path is taken: every variable planted, the client holds what the address and the rule say",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with options given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with password given twice is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with replication given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with ssl given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with sslcert given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with sslkey given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with sslmode given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with sslnegotiation given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with sslrootcert given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with the scheme postgres: is taken: every variable planted, the client holds what the address and the rule say",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with uselibpqcompat given empty is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "an address with user given twice — the rule would read the first, the driver takes the last is refused, every variable planted: a RangeError of these words, showing no part of the address; every variable put back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "seen first, with every variable planted: the driver given an address that gives application_name a name of its own, and the rule's own answer beside it → { application_name: 'dxb-foundation-bench', connectionString: 'postgresql://said_user:said-password-5512@said-host.example:6432/said_database?application_name=named-by-the-address' } is what the address or the shell says, not the rule",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "seen first, with every variable planted: the driver given an address that gives application_name empty, and the rule's own answer beside it → { application_name: 'dxb-foundation-bench', connectionString: 'postgresql://said_user:said-password-5512@said-host.example:6432/said_database?application_name=' } is what the address or the shell says, not the rule",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "seen first, with every variable planted: the driver given an address that gives client_encoding empty, and the rule's own answer beside it → { client_encoding: 'utf8', connectionString: 'postgresql://said_user:said-password-5512@said-host.example:6432/said_database?client_encoding=' } is what the address or the shell says, not the rule",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "seen first, with every variable planted: the driver given an address that gives options empty, and the rule's own answer beside it → { options: '-c client_encoding=UTF8', connectionString: 'postgresql://said_user:said-password-5512@said-host.example:6432/said_database?options=' } is what the address or the shell says, not the rule",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "seen first, with every variable planted: the driver given an address that gives replication empty, and the rule's own answer beside it → { replication: 'false', connectionString: 'postgresql://said_user:said-password-5512@said-host.example:6432/said_database?replication=' } is what the address or the shell says, not the rule",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "seen first, with every variable planted: the driver given an address that gives user twice, and the rule's own answer beside it → { connectionString: 'postgresql://said_user:said-password-5512@said-host.example:6432/said_database?user=first_user&user=second_user' } is what the address or the shell says, not the rule",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — an address read as the driver reads it"
+      ],
+      "name": "seen first, with every variable planted: the driver given an address that is a socket: URL with its database in a word, and the rule's own answer beside it → { connectionString: 'socket://said_user:said-password-5512@/var/run/said?db=said_database' } is what the address or the shell says, not the rule",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot"
+      ],
+      "name": "an address that gives options empty: applyChain and snapshotOf each refused by a RangeError of exactly these words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot"
+      ],
+      "name": "an address that gives user twice: applyChain and snapshotOf each refused by a RangeError of exactly these words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot"
+      ],
+      "name": "an address that is a socket: URL: applyChain and snapshotOf each refused by a RangeError of exactly these words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
+      "suite": [
+        "piece 13 §9.3 item 1 — the chain's own refusal of such an address, through its run and its snapshot"
+      ],
+      "name": "an address that leaves its port unsaid: applyChain and snapshotOf each refused by a RangeError of exactly these words",
+      "count": 1
+    },
     {
       "file": "foundation/tests/bench/closed-to-the-environment.test.ts",
       "suite": [
@@ -718,6 +1098,54 @@
       "suite": [
         "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
       ],
+      "name": "the reader is seen to work first — an instance made in the module's own process by makeInstance, and no afterAll",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — destroyInstance thrown away in the afterAll of a module that makes in its own process",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — makeInstance in a module whose afterAll awaits destroyInstance under its own host lock — the in-process modules' checked removal (SPEC 13b §6.3.2)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — makeInstance in a module whose afterAll removes nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — the bench command taken by theBenchCommand, in a module whose afterAll ends by the helper",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — the bench command taken by theBenchCommand, in a module with no afterAll",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
       "name": "the reader is seen to work first — the checked form: the helper in the afterAll, under a try with a finally, and the module's own down checked",
       "count": 1
     },
@@ -742,7 +1170,31 @@
       "suite": [
         "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
       ],
+      "name": "the reader is seen to work first — the helper called in the afterAll and thrown away — neither awaited nor returned",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
       "name": "the reader is seen to work first — the helper itself swallowed, in the afterAll of a module that makes an instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — the helper thrown away at the end of its chain, and behind a condition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — the helper's promise returned — by an arrow's body, by a return, awaited at the end of its chain",
       "count": 1
     },
     {
@@ -759,6 +1211,14 @@
         "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
       ],
       "name": "the reader is seen to work first — two afterAlls in a module that makes an instance after a signal, one of them without the helper",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/no-unchecked-removal.test.ts",
+      "suite": [
+        "piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d)"
+      ],
+      "name": "the reader is seen to work first — what it does not follow, as its header says: the helper's promise kept in a variable — not judged, whatever is done with it after",
       "count": 1
     },
     {
@@ -823,6 +1283,14 @@
         "piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4)"
       ],
       "name": "seen first, on this instance — a session nobody guards: with nothing planted a client backend, under no name, answering a query with parameters; PGAPPNAME alone — under the planted name; PGOPTIONS alone — refused by the server, 42704; PGSSLMODE=require and PGSSLNEGOTIATION=direct alone — ended by the driver; PGREPLICATION=database alone — a walsender, refusing a query with parameters, 08P01; every variable together — ended",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/planted-on-the-logins.test.ts",
+      "suite": [
+        "piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4)"
+      ],
+      "name": "the server sees the names the one rule gives — each read from pg_stat_activity as the one session waiting on a lock the case holds: logins, held at os_reader's row, is dxb-foundation-bench, and then says LOGINS_SET logins=4; chain up, held at the chain's ledger, is dxb-foundation-chain, and then says CHAIN_GREEN applied=0",
       "count": 1
     },
     {
@@ -1327,6 +1795,94 @@
         "piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3)"
       ],
       "name": "— the same module run by itself with the host lock free: its case passed with nothing on it, the module passed, and the judge finds nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a closed port: the driver's own Error — `connect ECONNREFUSED 127.0.0.1:<the port>`, its code and errno kept — and one line: tcp=not-established, the port the attempt was made from, nothing written or read, last=none; at once, not at the bound",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a connect that succeeds is untouched: it answers the client, as the driver's does, and leaves on the client, its connection and its socket the very listeners a plain connect leaves",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a server that refuses the login (28P01, after the client's first SCRAM message): the driver's own DatabaseError — its code, severity and message the server's — and one line, last=authentication-request; no password in it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited ≥ 600 ms, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "the error thrown is the driver's own object: the stack's first line says the line too, and the stack's frames are the driver's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "the event loop held up for 250 ms while the connect waits: the line says the loop ran at least 200 ms late",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/where-a-connect-stopped.test.ts",
+      "suite": [
+        "piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench)"
+      ],
+      "name": "the line holds no password and no address but the local port: not the server's host, not its port, not the user or the database",
       "count": 1
     }
   ]
