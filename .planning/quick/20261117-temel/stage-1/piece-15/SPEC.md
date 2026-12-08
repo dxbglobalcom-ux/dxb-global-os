@@ -98,8 +98,9 @@ sentence expected one); the outside text does not move.
 ## 5. The tests, written before the files are committed
 
 Two hands, neither wrote §4. Every run on the bench goes through `evidence/bench-run.sh`. Every case carries an
-assertion. A hand-written file stays under 20,000 bytes; no test file's name holds `secret`, `token`, `password`
-or `key`. A committed text is written by hand from this contract, never copied from what the code prints; a
+assertion. A new hand-written code file stays under 20,000 bytes and no new test file's name holds `secret`,
+`token`, `password` or `key` — the commit hook's rule for code; the locked expected texts T2 moves are larger and
+keep their own form. A committed text is written by hand from this contract, never copied from what the code prints; a
 difference is settled at the catalogue and said in the hand's report.
 
 ### T1 — the new directory `foundation/tests/principals/` (lock `piece-15`)
@@ -173,8 +174,9 @@ Then every directory of `foundation/tests` is run with the files present, not on
 
 ## 6. The lock and the order of commits [the lead]
 
-1. The tests' commit: T1 with the lock `piece-15` made (`pnpm foundation:lock piece-15 foundation/tests/principals`),
-   T2 with each of the six locks made again — and nothing else. Seen red without the files for the right reason,
+1. The tests' commit: T1 with the lock `piece-15` made (`pnpm foundation:lock piece-15 foundation/tests/principals`)
+   and its row in `foundation/locks/inventory.json` (left out at first — the audit's finding; added in a commit of
+   its own), T2 with each of the six locks made again — and nothing else. Seen red without the files for the right reason,
    green with them, by the lead.
 2. The files' commit: `db/schema/0008-principals.sql`, `db/functions/fn_actor.sql`, byte for byte the contract's.
 3. `pnpm foundation:verify --all --rev HEAD` → `LOCKS_GREEN pieces=13`; `pnpm foundation:typecheck`; the battery
@@ -192,6 +194,9 @@ Then every directory of `foundation/tests` is run with the files present, not on
 - The upgrade's exact proof starts from the seven files as the tree holds them. That they are the anchor's bytes
   is the chain's own refusal of a changed file and the bench command's proof 3, not this case's.
 - A human who is not the CEO can be a row; nothing lets one sign in (PLAN.md §2 A: one human signs in).
+- The table holds at most one CEO, not exactly one: the owner can remove the row and the chain stays green — the
+  snapshot does not see rows, and off the bench rows are never believed. Whether a guard is owed is piece 16's
+  contract, which binds his sign-in to that row.
 
 ## 8. Done when
 

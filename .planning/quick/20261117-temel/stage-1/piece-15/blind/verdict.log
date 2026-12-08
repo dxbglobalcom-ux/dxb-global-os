@@ -1,0 +1,7 @@
+16:30:33 proof exit=0 BENCH_PROOF_GREEN rev=17e4fe0a576b5aba0dd08e9b92d33e040a786a56 tree=differs steps=24 seconds=77
+16:30:34 commit exit=0 287ef299 feat(temel stage 1, piece 15): principals
+16:59:48 verify exit=1 LOCKS_RED pieces=12 red=0 owed=0
+16:59:52 typecheck exit=0
+17:30:31 foundation:test exit=0  Test Files  109 passed (109)       Tests  2994 passed (2994) 
+17:38:38 tools:test exit=1       Tests  1 failed | 966 passed (967)
+17:38:38 END

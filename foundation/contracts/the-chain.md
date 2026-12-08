@@ -1,7 +1,7 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-`2c08d132` (2026-12-08): stage 0 after its audit's fixes, every lock made again. Where this text and the locked
+`35f90447` (2026-12-08): stage 0 after its audit's fixes, and stage 1's first chain file — `0008`, principals. Where this text and the locked
 tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
@@ -102,8 +102,9 @@ role reads the catalogue.
   reference onto a vocabulary is NO ACTION or RESTRICT.
 - A file that writes rows of a table whose row security is forced lifts the force for its own statements and puts
   it back in the same file.
-- A row a login needs — today its row in `os.liveness` — is written by the schema file that makes the login. (The
-  first three logins are older than the table: `0004` writes theirs.)
+- A row a login needs — today its row in `os.liveness`, where it is a resident process, and its row in
+  `os.principals` — is written by the schema file that makes the login. (The first logins are older than the
+  tables: `0004` writes the three liveness rows, `0008` the four principals.)
 - No range type and no extension in `os`: their functions have no file and turn every run red. No write into
   `realtime.messages`: the row lands in a partition named for the day.
 
@@ -133,6 +134,9 @@ role reads the catalogue.
 - A setting its work depends on is fixed by the door, by name.
 - After the pass every routine in `os` has a file, or it is an `orphan`; a name under two signatures is a
   `second-signature`.
+- **A door that needs an actor refuses nobody by an explicit test.** `os.fn_actor()` answers NULL for a session
+  that is no principal; a comparison with NULL neither matches nor refuses, so the door tests `is null` and
+  raises — it never lets a NULL actor fall through a comparison.
 - **What a machine judges of this rule.** On an instance with the real chain up, a locked case reads every
   function of `os` from the catalogue, none by name
   (`foundation/tests/liveness/cases/every-door-in-the-house-form.ts`): SECURITY DEFINER; its `search_path`
@@ -159,12 +163,14 @@ From the files, and from the catalogue of a fresh instance read 2026-12-08 (Post
 | Role | What it is | What it holds |
 |---|---|---|
 | `os_owner` | no login, no attribute, member of nothing | owns `os`, `os_clock` and all that stands in them. Outside them: INSERT on `realtime.messages`, granted by that table's owner, under two INSERT policies that name it — nothing else. Its default privileges give PUBLIC no EXECUTE and no USAGE on a type. |
-| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
-| `os_executor`, `os_intake` | logins | USAGE on `os`; EXECUTE on `os.liveness_beat()` |
+| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()` and on `os.fn_actor()`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
+| `os_executor`, `os_intake` | logins | USAGE on `os`; EXECUTE on `os.liveness_beat()` and on `os.fn_actor()` |
 | `os_reader` | login | nothing |
 
 The four logins have no attribute but LOGIN and are members of nothing. No login is granted a table of `os`: a
-table is reached through a door. `os.broadcast(text, text, jsonb)` is granted to no one; doors call it. The
+table is reached through a door. `os.broadcast(text, text, jsonb)` is granted to no one; doors call it. Each of
+the four logins has a row in `os.principals`; `os.fn_actor()` answers a session's principal by its login, and
+NULL for every other session. The
 installer (`postgres` on the bench) owns `os_chain`, is a member of `os_owner` with SET and without INHERIT, and
 reads every schema through the platform's `pg_read_all_data`.
 
@@ -259,8 +265,10 @@ the same is not seen; with an engine running the clock's rows move, so it is tak
    advanced.
 3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
    `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
-   texts are equal and the rows are kept. Today the anchor's chain is today's chain and the delivery applies
-   nothing: the next schema file is the first to carry rows through a change. The proof's parts, and its ways to
+   texts are equal and the rows are kept. The anchor holds seven schema files; the delivery applies the files after
+   them — today `0008`, which seeds five rows. That the rows after it are *exactly* the expected ones — none
+   missing, none extra, no earlier value changed — is judged by locked cases against hand-written texts
+   (`foundation/tests/principals/`, lock `piece-15`), not by this proof, which holds that earlier rows are kept. The proof's parts, and its ways to
    go red, are locked on two revisions of a fixture chain.
 4. **A database not built here from nothing** — restored, copied, left alone for a time — is believed, as to its
    structure, only when `chain up` is green *and* `snapshot --check` on the committed text says `SNAPSHOT_EQUAL`;
@@ -274,7 +282,11 @@ the same is not seen; with an engine running the clock's rows move, so it is tak
    `upgrade/expected/b.snapshot.txt` (the fixture chains open with the real schema files); `REAL_SCHEMA_FILES`;
    every `applied=`, `standing=` and `functions=` a case spells. With a relation, a function or a type: the
    auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`); with rows, the rows' texts of
-   `upgrade/expected/`. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`). With anything
+   `upgrade/expected/`. **Every later schema file also moves the real chain's own rows proof** in
+   `foundation/tests/principals/` (lock `piece-15`, made again): the count its upgrade case spells
+   (`applied=<files after the anchor's seven> standing=<all>`), and — when the file seeds or changes rows — the
+   three texts of `principals/expected/`: the rows after a clean build, the rows after the upgrade, and their
+   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`). With anything
    outside the covered schemas: `real.outside.txt` and the fixtures' outside texts, and for each accepted line a
    case that reads that thing's final state. With a grant, an owner or a dependency across the line:
    `real.separation.txt`.
@@ -282,7 +294,9 @@ the same is not seen; with an engine running the clock's rows move, so it is tak
    reading in the piece's own contract first.
 4. Run every directory of `foundation/tests` with the file present, not only the ones you expect to move.
 5. The lock commit: the tests and expected texts with each lock made again (`pnpm foundation:lock <piece>`, on
-   the staged tree; it answers `LOCK_WRITTEN piece=… cases=… protected=…`) and nothing else. A chain file never
+   the staged tree; it answers `LOCK_WRITTEN piece=… cases=… protected=…`) and nothing else. A new lock's row in
+   `foundation/locks/inventory.json` rides in the same commit: without it `verify --all` answers
+   `OFFENCE lock-unlisted` (piece 15 met it). A chain file never
    rides in it. A test that imports a module by name cannot be locked before that module is committed, and a test
    reaches product code through its package: a relative import that leaves `foundation/tests/` is refused by
    `lock`. Beside another session, stage and commit in one command, by explicit paths.
@@ -317,7 +331,7 @@ purpose: its read login reads three named schemas, and a fourth is the lead's de
 
 | Open | Until it lands | PLAN §12 row → where |
 |---|---|---|
-| The first change to a populated table, and the first file that seeds rows | it commits what it expects of the rows — the real rows' expected text for the clean build, the expected difference for the upgrade, with data in the table it touches; forced row security lifted and put back in the same file | 6b, 14 → stage 1 |
+| The first change to a populated table | the seeding half landed with `0008` (the rows' texts of `foundation/tests/principals/expected/`). Still open: the first file that changes a table already holding rows builds that table's earlier form with data and carries the change over it; a file that writes into a table whose row security is forced lifts the force and puts it back in the same file | 6b, 14 → stage 1 (`stage-1/BUILD.md` §11) |
 | What a login needs of the lock functions and `pg_notify()` | granted by name, tried with PUBLIC's taken away; on the company a superuser's grant (§5) | 7b, 10 → stage 1; stage 5 |
 | Temporary objects, large objects and privileged extensions open to every login | the door rule; a stranger's routine in `os` turns the chain red | 5, 13c → stage 5 |
 | Nothing of any runtime logs in as the installer; `alter role all … set` | the installer's login is the chain's alone; the statement is tried on a disposable twin only | 7 → stage 5 |
