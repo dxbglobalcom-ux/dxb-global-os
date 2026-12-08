@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect } from "vitest";
 import { aTemporaryDirectory } from "../../upgrade/fixtures/a-repository.ts";
-import { dockerAnswer } from "./the-model.ts";
+import { dockerAnswer } from "./the-docker.ts";
 import { startClosed, toldToStop, type Signal } from "./the-package.ts";
 import { STEP_LINE, WITNESS_LINE, expectTheRemoval, expectTheWitnessAround, judgedOf, type Outcome } from "./the-run.ts";
 import { NODE, judgedCalls, stepsOf, theStep, type Mode } from "./the-steps.ts";

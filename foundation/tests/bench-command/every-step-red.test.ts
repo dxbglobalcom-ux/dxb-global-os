@@ -10,8 +10,9 @@ import { aMadeWorld, answering, at, notStarting } from "./fixtures/the-world.ts"
 // Piece 13's SPEC §8.7 A.3, generated over §8.4's table (fixtures/the-steps.ts, fixtures/the-ways.ts): every step in
 // turn made red, three ways — the right exit with a wrong last line, the right last line with a wrong exit, a program
 // that did not end — each case: BENCH_RED step=<that step>, exit 1, no step started after it (the judged programs are
-// those up to the red one and then the removal's alone), the removal started after it and proved, the witness stopped
-// after it (fixtures/the-run.ts, expectRedAt); what it says written out (§9.1 item 15). Where §8.4 judges a step by its
+// those up to the red one and then the removal's alone), the removal started after it and proved — once step 02's up
+// was started; red at the typecheck, no removal and BENCH_INSTANCE none-made (piece 14's SPEC §6.4 item 1) — the witness
+// stopped after it (fixtures/the-run.ts, expectRedAt); what it says written out (§9.1 item 15). Where §8.4 judges a step by its
 // exit alone, the wrong line is no red of it, and what follows is pinned instead. Beyond the three ways: a last line
 // that begins as the step's word without its closing space, or holds a word judged whole and more after it (§9.1 item
 // 12); the second program of 14, 19 and 25 made red as the first is; and the starter's other two words (§9.1 item 3).

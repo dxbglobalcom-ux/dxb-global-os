@@ -175,11 +175,24 @@ export function theStep(nn: string): Step {
 }
 
 /**
+ * The first judged program that makes the instance: step 02's `up`, in the whole and in `--only proof` alike (piece
+ * 14's SPEC §6.4 item 1). Until it is started a run owes no removal — a run red at its typecheck, or told to stop before
+ * it, starts no `down` and no `status` after the opening's.
+ */
+export const THE_FIRST_MAKE = { nn: "02", k: 1 } as const;
+
+/** Whether a run that ends after the `k`-th judged program of step `nn` (k 0: none of that step's) — or after every step — has started the first make. */
+export const aMakeStarted = (through?: { nn: string; k: number }): boolean =>
+  through === undefined || through.nn > THE_FIRST_MAKE.nn || (through.nn === THE_FIRST_MAKE.nn && through.k >= THE_FIRST_MAKE.k);
+
+/**
  * Every judged program a run starts, in order: `status` asked first (§8.2), then each step's — through the `k`-th
  * program of step `through.nn` when a step ends the run there (k 0: none of that step's) — and last the removal, its
- * `down` and then `status` (§8.4); none when the run owns no instance (§9.1 item 2: `up` answered INSTANCE_STANDS).
+ * `down` and then `status` (§8.4); none when the run started no make (piece 14's §6.4 item 1: red, stopped or thrown
+ * before step 02's `up`), and none when the run owns no instance — an `up` answered INSTANCE_STANDS or LOCK_REFUSED
+ * (§9.1 item 2, piece 14's §6.4 item 1), which the case says with `removal: false`.
  */
-export function judgedCalls(at: At, mode: Mode, through?: { nn: string; k: number }, { removal = true }: { removal?: boolean } = {}): Program[] {
+export function judgedCalls(at: At, mode: Mode, through?: { nn: string; k: number }, { removal = aMakeStarted(through) }: { removal?: boolean } = {}): Program[] {
   const theRemoval = removal ? [removalDown(at), bench(at, "status")] : [];
   const calls: Program[] = [bench(at, "status")];
   for (const step of stepsOf(mode)) {

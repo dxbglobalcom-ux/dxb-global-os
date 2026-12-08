@@ -16,7 +16,8 @@ import type { Model } from "./fixtures/the-model.ts";
 // red at upgrade-from, each said; the chain at it is written by the package's own chain-at, started as a program at
 // git's bound, and `chain up --root` is given the directory it wrote, each file the bytes of the `from` commit; with a
 // rows file, its bytes are given to psql inside the container first inspected to be the bench's database container, as
-// supabase_admin, ON_ERROR_STOP on, and each rows answer must be a rows' text by the chain's own strict reader, the
+// supabase_admin, ON_ERROR_STOP on — after the guard, in the same input (piece 14's SPEC §6.4 item 2, whose refusals
+// are the-guard-before-the-rows.test.ts's) — and each rows answer must be a rows' text by the chain's own strict reader, the
 // rows seen given by a difference in what the two answers hold, not in their bytes; without one, `rows=none`, and steps
 // 20–24 still run.
 
@@ -42,6 +43,19 @@ const MALFORMED: [string, Made["fromTxt"]][] = [
 
 /** The step-19 rows answers (k 1 and 2) printed as given — the giving as the model does it. */
 const theRowsAnswering = (first: string, second: string): Script => together(at("19", 1, () => printing(first)), at("19", 2, () => printing(second)));
+
+/**
+ * The guard psql must be fed first (piece 14's SPEC §6.4 item 2), written out: it carries the sysid this run's
+ * upgrade-up answered — the made bench's second instance, step 16's, never step 02's 7700000000000000001.
+ */
+const THE_GUARD_OF_THE_SECOND_INSTANCE =
+  "do $guard$\n" +
+  "begin\n" +
+  "  if (select system_identifier::pg_catalog.text from pg_catalog.pg_control_system()) is distinct from '7700000000000000002' then\n" +
+  "    raise exception 'the rows refused: this cluster is not the instance the upgrade-up of this run made';\n" +
+  "  end if;\n" +
+  "end\n" +
+  "$guard$;\n";
 
 describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13)", () => {
   it("the package exports what this file uses: theBenchCommand", () => {
@@ -138,15 +152,17 @@ describe("piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6
       expect([read(reversed), read(CLEAN_ROWS.slice(0, -1)), read(CLEAN_ROWS.replace("\nrow os.liveness", "\n\nrow os.liveness")), read("rows-format 1\nrow os.liveness [1]\n"), read("inventory-format 1\n")]).toEqual([false, false, false, false, false]);
     });
 
-    it("with a rows file: its bytes given once, to psql inside the bench's database container — inspected first by its own id — as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green", async () => {
-      const { outcome, from, head } = await theRun({});
+    // Piece 14's §6.4 item 2 rewrote this case: psql's one input is the guard carrying step 16's sysid, then the bytes.
+    it.each<["whole" | "proof"]>([["whole"], ["proof"]])("%s: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green", async (mode) => {
+      const { outcome, from, head } = await theRun({}, { mode });
       expectGreen(outcome, { rev: head, fromSaid: `from=${from} files=3` });
       const { givings } = outcome.made.model;
       expect(givings.length, "psql started once").toBe(1);
       const [giving] = givings;
       expect({ name: giving?.container?.name, project: giving?.container?.project }).toEqual({ name: "supabase_db_DxB_Foundation", project: "DxB_Foundation" });
       expect({ user: giving?.user, onErrorStop: giving?.onErrorStop, interactive: giving?.interactive, readsStdin: giving?.readsStdin }).toEqual({ user: "supabase_admin", onErrorStop: true, interactive: true, readsStdin: true });
-      expect(giving?.input?.equals(Buffer.from(ROWS_SQL)), "psql fed the rows file's bytes").toBe(true);
+      expect(giving?.input?.toString("utf8"), "psql fed the guard first, then the rows file").toBe(`${THE_GUARD_OF_THE_SECOND_INSTANCE}${ROWS_SQL}`);
+      expect(giving?.input?.subarray(Buffer.byteLength(THE_GUARD_OF_THE_SECOND_INSTANCE)).equals(Buffer.from(ROWS_SQL)), "after the guard, the rows file's bytes exactly").toBe(true);
       const calls = outcome.made.calls;
       const exec = calls.find((call) => call.kind === "docker" && call.words.includes("psql"));
       expect(exec?.called.timeoutMs).toBe(BOUND.giving);

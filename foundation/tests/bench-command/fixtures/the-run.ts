@@ -12,9 +12,10 @@ import { basename, dirname, join } from "node:path";
 import { expect } from "vitest";
 import { theBenchCommand, type Ended, type WitnessSummary } from "./the-package.ts";
 import { SUMMARY } from "./the-model.ts";
-import { BOUND, THE_REMOVALS_WAIT, bench, judgedCalls, removalDown, stepsOf, theStep, type At, type Mode, type Program } from "./the-steps.ts";
+import { BOUND, THE_REMOVALS_WAIT, aMakeStarted, bench, judgedCalls, removalDown, stepsOf, theStep, type At, type Mode, type Program } from "./the-steps.ts";
 import { lastLineOf } from "./the-texts.ts";
 import type { Call, MadeWorld } from "./the-world.ts";
+import { expectTheKeptTexts, expectTheProgramsOutputs } from "./what-the-run-keeps.ts";
 
 export type Outcome = { ended: Ended; made: MadeWorld; said: string[]; at: At; began: number; finished: number };
 
@@ -160,6 +161,17 @@ export function expectTheRemoval(outcome: Outcome): string {
   return `BENCH_INSTANCE removed=${down} status=INSTANCE_ABSENT`;
 }
 
+/**
+ * BENCH_INSTANCE of a run that started a step and no make — red, told to stop or thrown before step 02's `up` was
+ * started (piece 14's SPEC §6.4 item 1): it made none, so it removes none and asks no `status` after the opening's.
+ */
+export const NONE_MADE = "BENCH_INSTANCE none-made";
+
+/** No program started for a removal, and none for the revision asked again. */
+export function expectNoRemoval(outcome: Outcome): void {
+  expect(outcome.made.calls.filter((call) => call.phase === "removal" || call.phase === "revision").map(named), "programs started for a removal").toEqual([]);
+}
+
 /** The last program of the run that ended: the removal's or the revision's asked again (§9.1 item 1). */
 const lastEndOfTheRun = (calls: readonly Call[]): number =>
   Math.max(...calls.filter((call) => call.phase === "removal" || call.phase === "revision").map((call) => call.ended ?? Number.POSITIVE_INFINITY));
@@ -194,41 +206,6 @@ export function expectTheRevisionAskedAgain(outcome: Outcome): void {
   expect(asked, "the revision asked again after the removal").toEqual(mode === "whole" ? [head, tree] : [head]);
   const opening = calls.filter((call) => call.phase === "start" && call.kind === "git").map((call) => call.called.args);
   expect(opening, "the same questions the opening asked").toEqual(expect.arrayContaining(asked.map((call) => call.args)));
-}
-
-// ——— What the run's directory keeps ———
-
-/** Each text the proof keeps, under §8.4's name, holding the bytes its program printed — and the file a later step is given, the same bytes when that step started. */
-export function expectTheKeptTexts(outcome: Outcome): void {
-  const { calls, mode } = outcome.made;
-  for (const step of stepsOf(mode)) {
-    for (const [k, name] of step.keeps ?? []) {
-      const call = calls.find((one) => one.judged && one.nn === step.nn && one.k === k);
-      if (call?.ran === undefined) continue;
-      expect(readFileSync(join(outcome.at.run, name), "utf8"), `${name}: what step ${step.nn}'s program ${k} printed`).toBe(call.ran.stdout);
-      const usedBy = calls.filter((one) => one.judged && one.called.args.includes(join(outcome.at.run, name)));
-      for (const later of usedBy) expect(later.fileBytes?.toString("utf8"), `${name} as ${named(later)} was given it`).toBe(call.ran.stdout);
-    }
-  }
-}
-
-/**
- * Each started program's stdout and stderr (§8.3, §8.9 item 3), under its step's number and name: `<nn>-<name>.<k>.stdout`
- * and `.stderr`, `<k>` its place among every program the step started, auxiliary ones counted, from 1; the removal's
- * as `removal.<k>`, and the revision asked again as `revision.<k>` (§9.1 item 1).
- */
-export function expectTheProgramsOutputs(outcome: Outcome): void {
-  const { calls, mode } = outcome.made;
-  const kept = (base: string, call: Call): void => {
-    if (call.ran === undefined) return;
-    expect(readFileSync(join(outcome.at.run, `${base}.stdout`), "utf8"), `${base}.stdout: ${named(call)}`).toBe(call.ran.stdout);
-    expect(readFileSync(join(outcome.at.run, `${base}.stderr`), "utf8"), `${base}.stderr: ${named(call)}`).toBe(call.ran.stderr);
-  };
-  for (const step of stepsOf(mode)) {
-    calls.filter((call) => call.nn === step.nn).forEach((call, at) => kept(`${step.nn}-${step.name}.${at + 1}`, call));
-  }
-  calls.filter((call) => call.phase === "removal").forEach((call, at) => kept(`removal.${at + 1}`, call));
-  calls.filter((call) => call.phase === "revision").forEach((call, at) => kept(`revision.${at + 1}`, call));
 }
 
 /**
@@ -294,7 +271,8 @@ export function expectGreen(outcome: Outcome, { rev, tree = "clean", fromSaid, p
 /**
  * A run red at step `nn` (A.3): its verdict `BENCH_RED step=<name> said=<…>` — the same said as its step's line, and
  * `said` when the case pins one — exit 1; the judged programs in order through the step's `k`-th and then the
- * removal's alone; every step before it `ok`; the removal proved; the witness around it all; no revision asked again.
+ * removal's alone; every step before it `ok`; the removal proved — or, red before step 02's `up` was started, no
+ * removal and BENCH_INSTANCE none-made (piece 14's §6.4 item 1); the witness around it all; no revision asked again.
  */
 export function expectRedAt(outcome: Outcome, nn: string, k: number, said?: string): void {
   const { mode } = outcome.made;
@@ -306,7 +284,9 @@ export function expectRedAt(outcome: Outcome, nn: string, k: number, said?: stri
   const before = stepsOf(mode).filter((one) => one.nn < nn);
   const redLine = outcome.said.find((line) => line.startsWith(`BENCH_STEP ${nn} `)) ?? "";
   expect(STEP_LINE.exec(redLine)?.[5], "the verdict's said is its step's").toBe(outcome.ended.line.slice(`BENCH_RED step=${step.name} said=`.length));
-  expectTheLines(outcome, [...before.map((one): StepSaid => [one.nn, "ok"]), [nn, "red", said]], expectTheRemoval(outcome), outcome.ended.line);
+  const made = aMakeStarted({ nn, k });
+  if (!made) expectNoRemoval(outcome);
+  expectTheLines(outcome, [...before.map((one): StepSaid => [one.nn, "ok"]), [nn, "red", said]], made ? expectTheRemoval(outcome) : NONE_MADE, outcome.ended.line);
   expectTheWitnessAround(outcome);
   expect(outcome.made.calls.filter((call) => call.phase === "revision"), "no revision asked again after a red step").toEqual([]);
 }

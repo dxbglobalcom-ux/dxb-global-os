@@ -1,5 +1,5 @@
-// The made World of group A (SPEC §8.7 A): a `start` that answers each program from the model (fixtures/the-model.ts)
-// unless the case's script answers it, and records what was started — git and step 15's chain-at alone really run,
+// The made World of group A (SPEC §8.7 A): a `start` that answers each program from the model (fixtures/the-model.ts;
+// Docker's from fixtures/the-docker.ts, over the model's state) unless the case's script answers it, and records what was started — git and step 15's chain-at alone really run,
 // on the throwaway repository, with what the command gives them (chain-at the candidate's own file: `programs` holds
 // none); a witness that records its start and its stop; a temporary `runs`; and `say`, kept. Everything lands on one
 // timeline, in the order it happened, so that a case can ask what came before what: a program and the lines said, the
@@ -20,7 +20,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { aTemporaryDirectory } from "../../upgrade/fixtures/a-repository.ts";
 import type { Called, Ran, WitnessSummary, World } from "./the-package.ts";
-import { LOCKS_ANSWER, SUMMARY, TYPECHECK_ANSWER, aModel, batteryAnswer, benchAnswer, chainAnswer, dockerAnswer, filesUnder, type Model } from "./the-model.ts";
+import { dockerAnswer } from "./the-docker.ts";
+import { LOCKS_ANSWER, SUMMARY, TYPECHECK_ANSWER, aModel, batteryAnswer, benchAnswer, chainAnswer, filesUnder, type Model } from "./the-model.ts";
 import { NODE, benchCli, chainAtCli, chainCli, lockCli, stepsOf, tscScript, vitestScript, type At, type Mode, type Program } from "./the-steps.ts";
 
 export type Kind = "bench" | "chain" | "lock" | "tsc" | "vitest" | "git" | "docker" | "pnpm" | "chain-at" | "node" | "other";

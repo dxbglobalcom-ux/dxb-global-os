@@ -183,15 +183,18 @@ export function waysOf(step: Step): Way[] {
         notEnded(),
       ];
     default: {
+      // An up's wrong line is neither INSTANCE_STANDS nor LOCK_REFUSED: either answer says the up made nothing, and the
+      // run then owns no instance (§9.1 item 2, piece 14's §6.4 item 1) — the-removal.test.ts's. It is the make's own
+      // refusal, as the bench says a refusal its table does not name (bench/src/decisions.ts, answerOf).
+      const AN_UP_REFUSED = "ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522";
       const WRONG: Readonly<Record<string, string>> = {
-        // Not INSTANCE_STANDS: that answer means the run owns no instance (§9.1 item 2), the-removal.test.ts's.
-        "02": "LOCK_REFUSED",
+        "02": AN_UP_REFUSED,
         "04": "CHAIN_REFUSED lock-held",
         "05": "SNAPSHOT_RED expected_only=1 database_only=1",
         "06": "OUTSIDE_RED expected_only=0 database_only=1",
         "07": "SEPARATION_RED expected_only=1 database_only=0",
         "13": "ROWS_RED lost=1 back=0",
-        "16": "LOCK_REFUSED",
+        "16": AN_UP_REFUSED,
         "18": "CHAIN_REFUSED lock-held",
         "20": "CHAIN_REFUSED lock-held",
         "21": "SNAPSHOT_RED expected_only=1 database_only=1",

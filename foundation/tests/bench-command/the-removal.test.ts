@@ -1,18 +1,19 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { removeTheRepositories } from "../upgrade/fixtures/a-repository.ts";
 import { expectExported } from "./fixtures/the-package.ts";
-import { STEP_LINE, WITNESS_LINE, expectGreen, expectRedAt, expectTheLines, expectTheWitnessAround, judgedOf, runTheCommand, type Outcome, type StepSaid } from "./fixtures/the-run.ts";
-import { STEPS, bench, judgedCalls, removalDown, stepsOf, theStep, type Mode } from "./fixtures/the-steps.ts";
+import { STEP_LINE, WITNESS_LINE, expectGreen, expectRedAt, expectTheWitnessAround, judgedOf, runTheCommand, type Outcome } from "./fixtures/the-run.ts";
+import { STEPS, bench, judgedCalls, removalDown, stepsOf, type Mode } from "./fixtures/the-steps.ts";
 import { aThrowaway } from "./fixtures/the-throwaway.ts";
 import { aMadeWorld, answering, at, atTheRemoval, notEnding, notStarting, together, type Call, type Script } from "./fixtures/the-world.ts";
 
-// Piece 13's SPEC §8.4 "The removal" and §8.7 A.7, as §9.1 items 2, 6 and 12 change them, in a made World. After the
+// Piece 13's SPEC §8.4 "The removal" and §8.7 A.7, as §9.1 items 6 and 12 change them, in a made World. After the
 // last step, after the first red step, after a program that could not be started, and when told to stop
 // (the-stop.test.ts), the removal runs: bench `down` — bounded at 320 s and given the bench's lock wait, it alone — must
 // answer exactly INSTANCE_DOWN or INSTANCE_ABSENT with exit 0, and `status` after it exactly INSTANCE_ABSENT. A removal
 // not proved is `BENCH_INSTANCE removal-failed said=<…>`, and a red run: `step=removal` when every step was ok. After
-// the battery and the locks it is asked again: whatever they left standing is this run's. A bench `up` that answers
-// INSTANCE_STANDS leaves the run owning no instance: nothing is removed, and the instance's line says so.
+// the battery and the locks it is asked again: whatever they left standing is this run's. That it runs only once the run
+// has started an act that makes the instance, and never after an `up` that answered it made nothing, is
+// only-what-it-made.test.ts's (§9.1 item 2, piece 14's SPEC §6.4 item 1).
 
 afterAll(() => removeTheRepositories());
 
@@ -44,20 +45,7 @@ const NOT_PROVED: [string, Script, string][] = [
   ["status after it not ending", atTheRemoval(2, notEnding), "did-not-end"],
 ];
 
-/** The run red at `nn`'s `up` answering INSTANCE_STANDS (§9.1 item 2): no removal started, the instance's line says the run owns none. */
-function expectNotThisRuns(outcome: Outcome, nn: string): void {
-  const { mode } = outcome.made;
-  const step = theStep(nn);
-  expect(outcome.ended).toEqual({ line: `BENCH_RED step=${step.name} said=INSTANCE_STANDS`, exit: 1 });
-  expect(judgedOf(outcome), "no down, no status after the up that found an instance standing").toEqual(judgedCalls(outcome.at, mode, { nn, k: 1 }, { removal: false }));
-  expect(outcome.made.calls.filter((call) => call.phase === "removal" || call.phase === "revision"), "nothing started for a removal").toEqual([]);
-  const before = stepsOf(mode).filter((one) => one.nn < nn);
-  expectTheLines(outcome, [...before.map((one): StepSaid => [one.nn, "ok"]), [nn, "red", "INSTANCE_STANDS"]], "BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS", outcome.ended.line);
-  const events = outcome.made.events;
-  expect(events.filter((event) => event.kind === "witness-stop").length, "the witness stopped").toBe(1);
-}
-
-describe("piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12)", () => {
+describe("piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12)", () => {
   it("the package exports what this file uses: theBenchCommand", () => {
     expectExported(["theBenchCommand"]);
   });
@@ -97,10 +85,12 @@ describe("piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12
     expect(judgedOf(outcome).slice(-2)).toEqual([removalDown(outcome.at), bench(outcome.at, "status")]);
   });
 
-  describe("started after a program that could not be started — every step's in turn", () => {
+  describe("started after a program that could not be started — every step's in turn; before any make (step 01), none", () => {
     for (const step of STEPS) {
       const script: Script = step.nn === "15" ? (call) => (call.kind === "chain-at" ? notStarting() : undefined) : at(step.nn, 1, notStarting);
-      it(`step ${step.nn} ${step.name}: its ${step.nn === "15" ? "chain-at" : "first program"} could not be started → BENCH_RED step=${step.name} said=did-not-run ENOENT, the removal after it, the witness stopped`, async () => {
+      // Piece 14's §6.4 item 1 rewrote step 01's case: red at the typecheck, the run has made nothing and removes nothing.
+      const after = step.nn === "01" ? "no make started: no down, no status after the opening's, BENCH_INSTANCE none-made" : "the removal after it";
+      it(`step ${step.nn} ${step.name}: its ${step.nn === "15" ? "chain-at" : "first program"} could not be started → BENCH_RED step=${step.name} said=did-not-run ENOENT, ${after}, the witness stopped`, async () => {
         const repository = aThrowaway();
         const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", script }));
         expectRedAt(outcome, step.nn, step.nn === "15" ? 0 : 1, "did-not-run ENOENT");
@@ -130,36 +120,5 @@ describe("piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12
     const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", script: at("09", 2, () => answering(["AUDITOR_REFUSED no-chain"], 6)) }));
     expectRedAt(outcome, "09", 2, "AUDITOR_REFUSED no-chain");
     expect(outcome.said.at(-2)).toBe("BENCH_INSTANCE removed=INSTANCE_DOWN status=INSTANCE_ABSENT");
-  });
-
-  describe("§9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS", () => {
-    for (const mode of ["whole", "proof"] as Mode[]) {
-      for (const nn of ["02", "16"]) {
-        it(`${mode === "whole" ? "the whole" : "--only proof"}: step ${nn} ${theStep(nn).name}'s up answering INSTANCE_STANDS, exit 3`, async () => {
-          const repository = aThrowaway();
-          const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode, script: at(nn, 1, () => answering(["INSTANCE_STANDS"], 3)) }));
-          expectNotThisRuns(outcome, nn);
-        });
-      }
-    }
-
-    it("an instance that stands under the second leg's up (made beside the run, after step 14 removed its own): step 16 red, nothing removed — the model's instance still stands", async () => {
-      const repository = aThrowaway();
-      const standsBeside: Script = (call, model) => {
-        if (!(call.judged && call.nn === "16" && call.k === 1)) return undefined;
-        model.instance = "standing";
-        model.made += 1;
-        return answering(["INSTANCE_STANDS"], 3);
-      };
-      const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", script: standsBeside }));
-      expectNotThisRuns(outcome, "16");
-      expect(outcome.made.model.instance, "the instance the run did not make still stands").toBe("standing");
-    });
-
-    it("a last line that only begins with the word — 'INSTANCE_STANDS later', exit 3 — is no INSTANCE_STANDS: red at 16, and the removal runs as after any red step", async () => {
-      const repository = aThrowaway();
-      const outcome = await runTheCommand(aMadeWorld({ repository: repository.repo, mode: "whole", script: at("16", 1, () => answering(["INSTANCE_STANDS later"], 3)) }));
-      expectRedAt(outcome, "16", 1, "INSTANCE_STANDS later");
-    });
   });
 });
