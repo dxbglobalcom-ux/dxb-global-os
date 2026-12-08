@@ -28,7 +28,7 @@ outside text and the separation text with their proofs (a clean install, upgrade
 changed outside); `os.liveness` and its beat door; the broadcast's door on a private `os:` topic; the clock in
 `os_clock`; the report of additions; the seat's trial; the bench command and the auditor's read login; the chain's
 contract text (`foundation/contracts/the-chain.md`). Seven schema files and two door functions; twelve locks green;
-`BENCH_GREEN` at `1264d636` (2026-12-08, the machine's wall held off — `stage-0/piece-14/SPEC.md` §7). Nothing of it
+`BENCH_GREEN` at `3aeee3e7` (2026-12-08, nothing held — `stage-0/piece-14/SPEC.md` §7). Nothing of it
 is for his eye: the first living screen is stage 1's.
 
 ## 1. The eight decisions everything hangs on
@@ -1115,8 +1115,9 @@ the model and the level are not lowered to fit a week.
    `stage-0/piece-13/evidence/timeout-cause/MEASURED.md`): this machine's kernel wall drops any packet to ports 54321,
    54322, 54421, 54422 that does not come from loopback, an answer returning to a source port of that number among
    them; when the kernel gives Docker's proxy one of the four for its dial to the bench's database, the dial never
-   completes. Nothing of the foundation is at fault. The remedy is a root edit of the wall, his to allow: one line before its
-   four drops that lets a tracked answer to a connection this machine opened pass (`stage-0/piece-14/SPEC.md` §6.6).
+   completes. Nothing of the foundation is at fault. The remedy — one line before the wall's four drops that lets a tracked
+   answer to a connection this machine opened pass — was made on his word and measured on 2026-12-08
+   (`stage-0/piece-14/SPEC.md` §7).
 3. How a resident engine reads the subscriptions' windows without a session.
 4. The unit of the proxy's recorded spend, once the proxy is installed.
 5. The handover threshold per model, and §3's comparison.
@@ -1252,7 +1253,7 @@ company database still stood is read as a duty of the company's first install.
 | 2 | a lock cannot be made anew on purpose | piece 13 | a lock remade with its recorded reason |
 | 6b, 6c | the bench command runs the real upgrade from its anchor with rows; keeps the fresh instance's inventory and checks the outside text after the build and after the upgrade | piece 13 | `BENCH_GREEN` shows both, clean and upgraded |
 | 6a | the bench modules' cleanup after a failure | piece 13 | a failed run leaves no instance |
-| the cut, stage 3; 13b, 13d, 13e | the intermittent connection timeout of a full run — **its cause found** (2026-12-08, `piece-13/evidence/timeout-cause/MEASURED.md`): the machine's kernel wall drops answers that return to source ports 54321, 54322, 54421, 54422; caught by the outside sidecar in a whole run (Docker's proxy's dial in SYN-SENT for 28 s from port 54322) and reproduced at will, three of three on each of the four ports | the machine, not the foundation: one root edit of the wall, waiting on his word — the four drops stay and one line before them lets a tracked answer to a connection this machine opened pass (`stage-0/piece-14/evidence/fix-the-wall.sh`, piece 14's SPEC §6.6; the first form was withdrawn by the stage's audit); until it is made, a holder keeps the four port numbers beside every run that talks to the bench, and the run's record keeps the holder's own line | its cause found — done; after the edit, the four ports dialled again (all `ok`) and the wall's own purpose measured with a throwaway listener published on one of the four ports, dialled from another network — refused, the rule's counter moved; then the whole run again with nothing held |
+| the cut, stage 3; 13b, 13d, 13e | the intermittent connection timeout of a full run — **its cause found** (2026-12-08, `piece-13/evidence/timeout-cause/MEASURED.md`): the machine's kernel wall drops answers that return to source ports 54321, 54322, 54421, 54422; caught by the outside sidecar in a whole run (Docker's proxy's dial in SYN-SENT for 28 s from port 54322) and reproduced at will, three of three on each of the four ports | the machine, not the foundation — **closed 2026-12-08**: on his word the wall got one line before its four drops (a tracked answer to a connection this machine opened passes; `stage-0/piece-14/evidence/fix-the-wall.sh`), with the module it needs loaded and named for the restart | done (`stage-0/piece-14/SPEC.md` §7): the four ports dialled, all `ok`; a stranger from another network refused on the four and let through on two neighbours; the whole run again with nothing held, `BENCH_GREEN`, no timeout. The chain text's §9 loses its wall row at that text's next change |
 | 1, 2 | the GPT auditor's pass on pieces 1 and 2 | piece 14 | the stage's audit names it — done 2026-12-08 (`stage-0/piece-14/SOL.md`); what it found in the bench and the lock tool is taken (piece 14's SPEC §6.1, §6.2) |
 | 12 | what the bare seat reaches: the runner's environment through `/proc`, the bench's password file, the login file, the bench's port, the repository, what the runtime's own messaging token and socket open | stage 1, the wall (0b) | the wall's locked cases, by a plain process started as the seat's shell is |
 | 12 | a tool server is never set again under a held key; the trial's files are no interface of the seat | stage 1, the seat runner | the runner's case with two runs |

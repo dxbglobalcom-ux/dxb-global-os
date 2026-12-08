@@ -1,0 +1,30 @@
+== 2026-12-08T12:51:22+01:00 HEAD 3aeee3e7; holders standing: 0; the wall file holds the line: 1; nft_ct loaded: 1
+== A. before: INSTANCE_ABSENT
+== up: INSTANCE_UP sysid=<n> db=127.0.0.1:54522 seconds=30.2
+db container ip and gateway: 172.18.0.2 172.18.0.1
+54320 ok EADDRNOTAVAIL EADDRNOTAVAIL
+54321 ok EADDRNOTAVAIL EADDRNOTAVAIL
+54322 ok EADDRNOTAVAIL EADDRNOTAVAIL
+54323 ok EADDRNOTAVAIL EADDRNOTAVAIL
+54420 ok EADDRNOTAVAIL EADDRNOTAVAIL
+54421 ok EADDRNOTAVAIL EADDRNOTAVAIL
+54422 ok EADDRNOTAVAIL EADDRNOTAVAIL
+54423 ok EADDRNOTAVAIL EADDRNOTAVAIL
+== B. the purpose
+LAN address: 192.168.178.44
+listener published: 8080/tcp -> 0.0.0.0:54321 8080/tcp -> 0.0.0.0:54322 8080/tcp -> 0.0.0.0:54323 8080/tcp -> 0.0.0.0:54421 8080/tcp -> 0.0.0.0:54422 8080/tcp -> 0.0.0.0:54423 8080/tcp -> [::]:54321 8080/tcp -> [::]:54322 8080/tcp -> [::]:54323 8080/tcp -> [::]:54421 8080/tcp -> [::]:54422 8080/tcp -> [::]:54423 
+another network: dxb-wall-probe-net 172.19.0.0/16
+-- from a container on dxb-wall-probe-net, to 192.168.178.44:
+54321 refused
+54322 refused
+54421 refused
+54422 refused
+54323 CONNECTED
+54423 CONNECTED
+-- from this machine over loopback:
+54321 CONNECTED
+54322 CONNECTED
+54421 CONNECTED
+54422 CONNECTED
+== 2026-12-08T12:52:06+01:00 ended
+== down: INSTANCE_DOWN / INSTANCE_ABSENT

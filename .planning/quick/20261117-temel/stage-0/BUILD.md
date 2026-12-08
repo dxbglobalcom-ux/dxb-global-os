@@ -901,8 +901,8 @@ the chain's contract text (PLAN.md §2 L), PLAN.md §8, the board row, STATE.
 
 *Done 2026-12-08 (sessions 0cf13ea3, f5599614, 10ea15d2; the contract and the verdict are `piece-14/SPEC.md`, its §7
 the verdict). **The stage stands: `BENCH_GREEN rev=1264d636c8c4e102340fbf073f7700139b2ee8b3 steps=27 seconds=3541` —
-measured with the four port numbers held by the holder; the machine's wall is the stage's one open condition of its
-own.** One blind pass by two auditors over the stage (`b45c2d5d`): GPT-6.2 Sol at xhigh, with probes — 15 blocking, 9
+measured with the four port numbers held by the holder, and then, the machine's wall edited on his word, once more
+with nothing held (`3aeee3e7`, below).** One blind pass by two auditors over the stage (`b45c2d5d`): GPT-6.2 Sol at xhigh, with probes — 15 blocking, 9
 older — and Fable 5.2 at high in its walled box — 8 to fix, 6 older (`SOL.md`, `fable-audit.md`); it is the GPT pass
 pieces 1 and 2 were owed. Every finding weighed (SPEC §6): taken with its rule or left with its reason. **Taken, by
 four Opus 5.5 hands at max, each its cases first and red:** the lock tool — `verify --all` is red for a test no lock
@@ -925,8 +925,10 @@ the witness 5,020 answers and no timeout, the instance removed and proved. Piece
 they would be. **The wall:** the audit corrected the prepared edit (one line before the four drops, a tracked answer
 alone passes); his yes came on 2026-12-08; the first run was refused by the kernel's own check and changed nothing —
 measured: this machine's kernel loads no module by itself and the rule's module stood unloaded, and the wall would
-not have loaded at the next restart; the script now loads the module by name and names it for the boot; it waits for
-his password once more, then the measurements of SPEC §6.6 and the whole again with nothing held. **Every open
+not have loaded at the next restart; the script now loads the module by name and names it for the boot. On his
+password it ran; the four ports dialled, all `ok`; a stranger from another network refused on the four and let
+through on two neighbours; **the whole again with nothing held: `BENCH_GREEN rev=3aeee3e706f212d4cb5d32c8f1b98f047ecadbc8
+steps=27 seconds=3491`, no timeout** — the same judged tree as `1264d636`. **Every open
 finding of stage 0 has its home:** `piece-14/OPEN-CONDITIONS.md` and PLAN.md §12's new rows. **Said plainly:** the
 closing run's own script lost its opening lines to a quoting fault of the lead's — no sidecar ran beside that run;
 no strike happened. Costs: three lead sessions; Sol and Fable one pass each (20 minutes); four Opus 5.5 hands at max

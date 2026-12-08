@@ -353,10 +353,12 @@ each piece by its own extracted judge alone in a clean copy — twelve `LOCK_GRE
 
 ## 7. The verdict **[lead, session 10ea15d2, 2026-12-08]**
 
-**Stage 0 stands, measured with the machine's fault held off: `BENCH_GREEN rev=1264d636c8c4e102340fbf073f7700139b2ee8b3
-steps=27 seconds=3541` was said with the four port numbers held by the holder (`KEEPER_HOLDS 54321 54322 54421
-54422`, pid 4074552, standing from 11:04 to after the run's end), because the machine's wall was not edited when the
-run started. "The machine's wall" is the stage's one open condition of its own (§3 item 2).**
+**Stage 0 stands: `BENCH_GREEN rev=3aeee3e706f212d4cb5d32c8f1b98f047ecadbc8 steps=27 seconds=3491`, with nothing held
+— the machine's wall edited on his word and measured (the last paragraph). The run before it, at `1264d636` and under
+the holder (`KEEPER_HOLDS 54321 54322 54421 54422`, pid 4074552, standing from 11:04 to after that run's end), said
+`BENCH_GREEN rev=1264d636c8c4e102340fbf073f7700139b2ee8b3 steps=27 seconds=3541`; items 1 to 3 describe that run. The
+judged paths of the two revisions are the same (`git diff --stat 1264d636..3aeee3e7 -- foundation db package.json
+pnpm-lock.yaml pnpm-workspace.yaml`: empty): the final revision of §3 item 1 is `3aeee3e7`.**
 
 1. **The final revision is `1264d636`** — the commit that put the chain's contract text in place. `BENCH_REV
    rev=1264d636… tree=clean`; every commit after it changes records alone (`git diff --stat 1264d636..HEAD --
@@ -386,17 +388,25 @@ run started. "The machine's wall" is the stage's one open condition of its own (
 6. **The chain's contract text** is `foundation/contracts/the-chain.md`, true of the tree at `2c08d132`; its source
    map is `the-chain.sources.md` beside this file.
 
-**The machine's wall — where it stands.** His yes came on 2026-12-08 at about 12:00, while the whole ran. The edit
-of §6.6 was run once on it (`evidence/14e-wall-edit-1.out`): `nft` refused the new line — `ct state … No such file
-or directory` — the script put the old file back and loaded nothing; the wall stands as measured on 2026-12-08
-(the file equal to its backup, byte for byte). **The cause, measured:** this machine's kernel loads no module by
-itself (`kernel.modprobe` is empty) and the rule's connection-state module, `nft_ct`, stands on the disk unloaded.
-**What the first script would have done had the check passed by chance:** left a wall that does not load at the
-next restart. The script is corrected (`evidence/fix-the-wall.sh`): it loads `nft_ct` by name before the check and
-names it in `/etc/modules-load.d/`, so that it stands before the boot unit loads the wall. It asks for his password
-once more. Owed after the edit, in this order: the four ports dialled on a throwaway instance (all `ok`); the
-wall's purpose measured with a throwaway listener published on one of the four ports, dialled from a throwaway
-container on another network at the LAN address — refused, the rule's counter moved; the memory note of the fault
-deleted; PLAN.md §12's row closed; **the whole once more at `1264d636` with nothing held** — its line is added
-here, and only then does this verdict's first sentence lose its condition.
-
+**The machine's wall — edited, measured, closed (2026-12-08).** His yes came at about 12:00, while the first whole
+ran. The edit of §6.6 was run once on it (`evidence/14e-wall-edit-1.out`): `nft` refused the new line — `ct state … No
+such file or directory` — the script put the old file back and loaded nothing. **The cause, measured:** this
+machine's kernel loads no module by itself (`kernel.modprobe` is empty) and the rule's connection-state module,
+`nft_ct`, stood on the disk unloaded; had the check passed by chance, the wall would not have loaded at the next
+restart. The script was corrected (`evidence/fix-the-wall.sh`): it loads `nft_ct` by name before the check and names
+it in `/etc/modules-load.d/dxb-company-wall.conf`, so that it stands before the boot unit loads the wall. On his
+password it ran (`evidence/14e-wall-edit-2.out`: `WALL_EDITED`, the chain listed with the new line before the four
+drops). **Measured after it, the holder stopped** (`evidence/14e-wall-measured.out`): on a throwaway instance a
+socket bound to each of 54320–54323 and 54420–54423 on the bridge's gateway dialled the database container — all
+eight `ok` at the first try (on the morning of the fault the four were `TIMEOUT` three of three); a throwaway
+listener published on the four ports and on two neighbours, dialled from a throwaway container on another network at
+the LAN address — the four refused, the two neighbours connected (the control), and loopback reached all four.
+*Not measured:* the drop rules' counters — listing the wall needs root; the control on the neighbouring ports stands
+in their place. *Not tried:* a restart of the machine; that the wall loads at boot rests on the module's line in
+`/etc/modules-load.d/` and the unit's order after `sysinit`, read and not run. **Then the whole with nothing held**
+(`evidence/14e-bench-whole-2.out`, `14e-whole-2.log`; 12:52–13:50, no holder at its start or its end, the sidecar
+beside it): `BENCH_REV rev=3aeee3e7… tree=clean`; 27 steps `ok`; the battery 107 files, 2,955 cases; `LOCKS_GREEN
+pieces=12`; the witness 4,925 answers, slowest 13 ms, **no timeout**; the instance removed and proved. One run. The
+memory note of the fault is deleted and PLAN.md §12's row is closed. Left, named: `foundation/contracts/the-chain.md`
+§9 still holds the wall's row as it was written before the edit — a judged path, so it is deleted at that text's
+next change, not here.

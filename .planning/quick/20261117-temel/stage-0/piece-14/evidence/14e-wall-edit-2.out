@@ -1,0 +1,12 @@
+table inet dxb_wall {
+	chain company_front_door {
+		type filter hook prerouting priority mangle; policy accept;
+		iifname "lo" return
+		tcp dport { 54321, 54322, 54421, 54422 } ct state established ct direction reply return comment "an answer to a connection this machine opened is not a stranger at the door"
+		tcp dport 54322 counter packets 0 bytes 0 drop comment "the holding's database is for this machine, not for the network"
+		tcp dport 54321 counter packets 0 bytes 0 drop comment "the holding's API gateway is for this machine, not for the network"
+		tcp dport 54422 counter packets 0 bytes 0 drop comment "the construction engine is for this machine, not for the network"
+		tcp dport 54421 counter packets 0 bytes 0 drop comment "the construction gateway is for this machine, not for the network"
+	}
+}
+WALL_EDITED backup=/usr/local/share/dxb-company-wall.nft.before-2026-12-08
