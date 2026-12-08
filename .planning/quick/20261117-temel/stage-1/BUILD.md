@@ -484,6 +484,33 @@ release, the client's approval); the two arms walled from each other; the second
 costs; a positive and a negative read on the same endpoint; the generated types and the runtime's sub-agents.
 
 **Not taken, with the reason:** Fable's note that a model check of the claim is more than the stage needs — it
-stays a question answered on paper in piece 21's SPEC, and nothing is installed without his word. Astra's reading
-that every `[1b]` rule be proven by a machine — where code can hold only the form (independence, a thin book, an
-assumption's truth), PLAN.md now says so and the judgement stays the master's and the checker's.
+stays a question answered on paper in piece 21's SPEC, and nothing is installed without his word. (An earlier
+form of this paragraph said Astra asked for every `[1b]` rule to be proven by a machine; Astra's A3 says the
+opposite — code verifies ownership, the declared dependency, the input's version and the reason, and the master
+judges independence, the checker testing it — which is what PLAN.md says. Corrected 2026-12-08 by the successor
+lead.)
+
+## 11. What a piece's SPEC still owes the audits
+
+The rewrite carried every finding; some only in a clause. A reading helper (Opus 5.5 at medium, before his word
+of 2026-12-08 that the foundation's helpers are Opus at high or max) compared each finding with this text; the
+lead read A2 and B2 of `ASTRA.md` at their lines and none of the others. **This list is an index, not a
+verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (AS) or `fable-audit.md` (FA).
+
+| Finding | What the piece's text does not yet say | SPEC of |
+|---|---|---|
+| AS A2 | the comparison of the seeded rows is independent of the bench command's own record; forced row security lifted and put back, said in the piece; the first change to a table that already holds rows builds that table's earlier form with data and passes the change | 15; the first piece whose file changes a table an earlier stage-1 file made (18 or 28) |
+| the draft's own case | "no code path sets a claim to become someone" as a test, not a sentence | 15 |
+| AS A1 | the delivered row and the release record are tried before the piece that builds the release door | 26, 27 |
+| AS A3 | which class the three designs and the merge after his choice fall in; the input's version in the cases | 20 |
+| AS B4, B8 | the story red when a real reader or executor is down; the mail arriving untouched, the stop until his choice, choice and release apart — counted | 43 |
+| AS B6 | the executor's and the intake's start after the database and their restart, as cases; the unknown window as a case | 33, 41, 42 |
+| AS B10 | the one check tool is the site's real browser check | 30, 40 |
+| AS B16 | no sub-agent can be opened in a seat, as a case; the generated types at their first consumer | 32 or 39; 18 or 33 |
+| AS B17 | the API billing of a sold access service | PLAN.md §13, at its next change |
+| AS B18 | a door refusing an agent that is not active | 21 or 39 |
+| AS, the book 1, 2 | the source of the approval of an example in the bar; which case a section put back repairs | 30; stage 3's library contract |
+| FA B11 | his turn's page reaching the assembler's input, as a case | 38, 39 |
+| FA B15 | the stub's own cases; piece 28 changes the bench (the whole command after it); the `steps=27` lock moves at 31 | 37, 28, 31 |
+| FA, a C note | which piece names `bubblewrap` in STACK.md | 32 |
+| AS B14, FA D4 | the wishes file's "calls a specialist" beside his ruling of 2026-12-07 — named to him once, unanswered; PLAN.md keeps his wording until he answers | his word |

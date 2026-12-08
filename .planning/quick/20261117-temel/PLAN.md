@@ -949,7 +949,7 @@ construction's own jobs and trials. Grades are the evidence file's.
    in parallel, a choice that waits on him and a merge part (B84 decision 4, "three hands"); the check path chosen
    from §2 D's inputs as rules 3 and 5 say; a seat's tools as part of what it is given (on 18 Nov the first measured
    cause of a failed job was a missing tool); the book's version on the job; his verdict as a record (§2 D);
-   **[1b]** the inputs a part's spec names, the book's list of what it needs checked before the job starts, a check
+   **[1b]** the inputs a part's spec names, the book's list of what it needs checked before the work starts (the job is born and waits), a check
    tool's output on the part's result, and the assumptions on the brief.
 4. **What is unproven is tried inside stage 1 and called what it is.** On the stage's one live job the same master,
    with the same tools and skills, works twice: without a book for the job type, and with one. He judges the two
