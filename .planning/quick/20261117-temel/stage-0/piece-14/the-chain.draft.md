@@ -1,0 +1,295 @@
+# The chain and its discipline
+
+How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
+`b45c2d5d`. Where this text and the locked tests disagree, the tests bind and this text is corrected.
+
+## 1. What the chain is
+
+Files under `db/`, applied by one runner (`foundation/chain`), each schema file recorded in a ledger inside the
+database.
+
+- `db/schema/NNNN-name.sql` — versioned changes, applied once each, in the order of their four-digit number.
+- `db/functions/<name>.sql` — one file per function `os.<name>`; every file is applied again on every run.
+- `db/reference/<table>.json` — one file per code-owned vocabulary `os.<table>`; made equal on every run.
+
+A run, in order:
+
+1. It reads the three directories with no connection open. An offence ends the run.
+2. It takes one advisory lock on the database — one runner at a time — and reads the disk again under it.
+3. It reads the ledger and compares disk and ledger in both directions. An offence ends the run with nothing
+   written, the ledger's own making included.
+4. It makes the ledger when none stands.
+5. Each pending schema file runs in a session of its own and in one transaction: the file's ledger row is written
+   first, then the file's text is executed.
+6. The functions pass, then the reference pass — each when its directory stands, each in one session and one
+   transaction, each acting as the owner of `os`. A pass writes no ledger row.
+
+Every session first passes the bench's guard: the database's identity must stand on this machine's list of
+instances the bench made. The caller's shell chooses nothing of a session.
+
+The ledger is `os_chain.ledger`; schema and table are the installer's, and the chain gives nobody else a
+privilege on them. A row holds `position`, `file`, `kind` (`ledger` or `schema`), `hash`, `applied_at`,
+`applied_by` (the session's login) and `runner_version` (`1`). A file's hash is the SHA-256 of its bytes. Row 0
+is the ledger's own, its hash that of the text that made it; a ledger of another shape, other constraints or
+another row 0 is unknown to the runner.
+
+A schema file the server refuses is rolled back with its row; the files before it stay and the run stops. A pass
+that fails is rolled back whole; the schema files of that run stay. `CHAIN_GREEN` says that every file is applied
+and the passes ran. It says nothing of an owner, a grant or an object no file names: that is the snapshot's (§6).
+
+## 2. The commands
+
+`node foundation/chain/src/cli.ts <call>`, or `pnpm -s foundation:chain <call>` — without `-s`, `pnpm` adds a line
+of its own to stdout after a non-zero exit. The target is the bench's own instance; no argument and no variable
+names another. Progress goes to stderr; the last line of stdout is the verdict.
+
+| Call | stdout | Exit |
+|---|---|---|
+| `up [--root <dir>] [--wait <seconds>]` | `CHAIN_GREEN applied=<n> standing=<n>`, then ` functions=<n>` and ` reference=<n>`, each when its pass ran | 0 |
+| | one `OFFENCE <kind> <detail>` each, then `CHAIN_RED offences=<n>` | 1 |
+| | `FAILED <file> <the server's message>`, then `CHAIN_RED file-failed applied=<n>` | 1 |
+| | `FAILED <pass>/<file> <message>`, then `CHAIN_RED functions-failed applied=<n>` or `CHAIN_RED reference-failed applied=<n>` | 1 |
+| | one `OFFENCE …` each, then `CHAIN_RED manifest offences=<n> applied=<n>` | 1 |
+| | `CHAIN_REFUSED <reason>`: `no-chain`, `busy`, `ledger-unknown`, `ledger-moved`, `target-moved`, `target-not-listed`, `target-unreadable` | 2 |
+| `snapshot`, `rows`, `inventory`, `separation`, `outside --before <inventory>` | the text, and nothing else | 0 |
+| `snapshot --check <file>` | `SNAPSHOT_EQUAL lines=<n>` · or each differing line as `- <line>` (the file's) or `+ <line>` (the database's), then `SNAPSHOT_RED expected_only=<a> database_only=<b>` | 0 · 1 |
+| `separation --check <file>`, `outside --before <inventory> --check <file>` | the same with `SEPARATION_` and `OUTSIDE_` | 0 · 1 |
+| `rows --kept <file>` | `ROWS_KEPT rows=<n> sequences=<m>` · or the lost rows and the sequences gone back, then `ROWS_RED lost=<n> back=<n>` | 0 · 1 |
+| a file absent or misspelled — judged before any connection | `<SNAPSHOT\|SEPARATION\|OUTSIDE>_REFUSED no-expected` or `expected-malformed`; `<ROWS\|OUTSIDE>_REFUSED no-before` or `before-malformed` | 2 |
+| the guard refuses the target | `<SNAPSHOT\|ROWS\|INVENTORY\|OUTSIDE\|SEPARATION>_REFUSED target-<reason>` | 2 |
+| any other words | the call's usage line | 2 |
+| any other failure | nothing on stdout; the error on stderr | 1 |
+
+`--root` defaults to this repository's `db`. `--wait` is a positive whole number of seconds, five digits at most,
+to wait for the lock; without it a held lock is `busy` at once. No command writes a file; no difference is cut
+short. The offence kinds, in the order they are said: `unknown-entry`, `duplicated-number`, `duplicated-content`,
+`empty`, `unreadable`, `changed`, `renamed`, `missing`, `before-applied`, `reordered`, `malformed`, `orphan`,
+`second-signature`.
+
+Beside the chain: `pnpm foundation:instance logins` gives the four logins their passwords — `LOGINS_SET logins=4
+sysid=<n>`, exit 0, or `LOGINS_REFUSED <reason>`, exit 6. On a new instance the order is `foundation:instance
+up`, `foundation:chain up`, `foundation:instance logins`.
+
+## 3. What a file obeys
+
+**Every file.** UTF-8, not empty. Its text reaches the server as data and is executed there inside the runner's
+transaction: a text that opens or closes a transaction (`begin`, `commit`, `rollback`, `savepoint`, a block that
+commits) fails and leaves nothing, and so does `create index concurrently`. Nothing an earlier file set in its
+session reaches a later file. No file sets a password. No secret stands in a body, a comment or a default: every
+role reads the catalogue.
+
+**A schema file.**
+- Its name matches `^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*\.sql$`. Any other entry of `db/schema/` — a `.gitkeep`, a
+  link, a directory — is `unknown-entry`. No two files share a number or their content.
+- Forward only: a new file's number is greater than every applied one, or it is `before-applied`.
+- Never edited once applied: a changed hash is `changed` and stops every run. For the real chain "applied" means
+  *held by the chain at the upgrade's anchor* — the commit named in `foundation/tests/upgrade/real/from.txt`,
+  today `a32292c9`, which holds all seven schema files. A correction is a new file. Only the lead moves the
+  anchor, in a lock commit that holds nothing else, with the reason recorded — and never once a database that is
+  not disposable holds the chain.
+- It runs as the installer. To make or change anything of `os_owner`'s it says `set local role os_owner` itself; a
+  file that forgets is refused by the server.
+- A schema beside `os` is made `authorization os_owner`: the texts then cover it whole.
+- What needs a function when it is made — a trigger, a policy, a default, a view — gets it from the same schema
+  file, in its first form, and the function has its file in `db/functions/` from the same commit. While schema
+  files run, the functions are whatever stood before the run.
+- A function removed, or changed in its argument types, its return type or a parameter's name, is a schema file
+  that says `drop function if exists`.
+- His policy data is seeded by a schema file, once; from then on the database is the truth.
+- A vocabulary's table carries a comment that begins with the word `vocabulary`, set by the file that makes it. A
+  reference onto a vocabulary is NO ACTION or RESTRICT.
+- A file that writes rows of a table whose row security is forced lifts the force for its own statements and puts
+  it back in the same file.
+- A row a login needs — today its row in `os.liveness` — is written by the schema file that makes the login. (The
+  first three logins are older than the table: `0004` writes theirs.)
+- No range type and no extension in `os`: their functions have no file and turn every run red. No write into
+  `realtime.messages`: the row lands in a partition named for the day.
+
+**A function file — the rule for every door of `os`, whole.**
+- It stands in `db/functions/` alone. Its name matches `^[a-z][a-z0-9_]{0,62}\.sql$` and is the function's.
+- After white space and `--` comments only, it begins `create or replace function os.<name>(` (or `procedure`,
+  `aggregate`); otherwise it is `malformed`.
+- It makes or replaces exactly `os.<name>`, in one signature, and may carry the revoke, the grants and the comment
+  of that function alone. Whatever else it makes, changes or removes, in any schema, fails the pass.
+- `security definer set search_path = pg_catalog, pg_temp`.
+- Every relation and every type, in the signature and in the body, is named with its schema.
+- It names objects of the foundation's own schemas and of `pg_catalog` only — never `pg_temp`, never a schema a
+  login may create in.
+- No SQL is built from an argument.
+- A door a login may call takes no polymorphic, `reg*` or `refcursor` parameter.
+- A setting its work depends on is fixed by the door, by name.
+- After the pass every routine in `os` has a file, or it is an `orphan`; a name under two signatures is a
+  `second-signature`.
+- `create or replace` keeps a function's owner and grants, and the pass strips none: a grant that only leaves a
+  file stays in the database, and only the snapshot shows it.
+
+**Reference.** PLAN §2 A names two kinds. *Vocabularies the code owns:* the file is the truth — a JSON array of
+objects that all carry the same keys: the columns the file owns, the table's primary key among them. The pass
+refuses a table that is no ordinary table of `os`, is not marked, or has a reference onto it that writes. It
+adds the rows that are not there, changes those that read differently (as text, byte by byte), removes those
+whose key the file does not hold (`[]` empties the table) and proves the table equal to its file before it
+commits. Columns the file does not name are the table's own. *His policy:* seeded once by a schema file; it has
+no file here, and the pass touches no table that has none. `db/reference/` holds only a `.gitkeep` today, on
+purpose: no vocabulary exists yet. `os.liveness` is not one — the snapshot prints a vocabulary's rows whole, and
+that table changes with every beat. The `.gitkeep` files keep `db/functions/` and `db/reference/` standing: a
+pass whose directory is gone does not run and checks nothing.
+
+## 4. The roles the chain makes
+
+From the files, and from the catalogue of a fresh instance read 2026-12-08 (PostgreSQL 17.6).
+
+| Role | What it is | What it holds |
+|---|---|---|
+| `os_owner` | no login, no attribute, member of nothing | owns `os`, `os_clock` and all that stands in them. Outside them: INSERT on `realtime.messages`, granted by that table's owner, under two INSERT policies that name it — nothing else. Its default privileges give PUBLIC no EXECUTE and no USAGE on a type. |
+| `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
+| `os_executor`, `os_intake` | logins | USAGE on `os`; EXECUTE on `os.liveness_beat()` |
+| `os_reader` | login | nothing |
+
+The four logins have no attribute but LOGIN and are members of nothing. No login is granted a table of `os`: a
+table is reached through a door. `os.broadcast(text, text, jsonb)` is granted to no one; doors call it. The
+installer (`postgres` on the bench) owns `os_chain`, is a member of `os_owner` with SET and without INHERIT, and
+reads every schema through the platform's `pg_read_all_data`.
+
+The chain writes no password. On the bench `foundation:instance logins` mints one per login, keeps them in a file
+outside the repository (mode 600) and sends the server a SCRAM verifier; on the company it is an install step
+from the secret store.
+
+What PUBLIC lost: whatever `os_owner` makes is born closed to it (`0002`). `0003` takes PUBLIC's EXECUTE on every
+SECURITY DEFINER routine outside the chain's schemas and the system's, after handing it by name to each role that
+holds it at that moment (no `pg_…` and no `os_…` role) — or it fails and names what it could not close; and what the
+installer makes later is born with no EXECUTE for PUBLIC. On today's bench it finds nothing to close. What
+PUBLIC still holds on the bench stands line by line in the separation text — CONNECT and TEMPORARY on the
+database, USAGE on `public` and `net`, every privilege on the two tables of `net` among it.
+
+## 5. The platform's facts a builder writes by
+
+Measured on the bench — PostgreSQL 17.6, a local Supabase stack — between 2026-11-23 and 2026-12-08.
+
+- **The installer is not a superuser** (CREATEROLE, CREATEDB, BYPASSRLS, REPLICATION). It acts as `os_owner` only
+  by saying so. It cannot change an owner. A grant or a revoke of its on what it does not own can be answered with
+  a warning and change nothing (seen on `net` and on `realtime`).
+- **Only a superuser grants EXECUTE on a function of `pg_catalog`.** Where PUBLIC holds none on the lock functions
+  (the company), a superuser gives three, outside the chain: `pg_try_advisory_lock(bigint)` to the installer before
+  the chain starts, and `pg_advisory_xact_lock(bigint)` to `os_owner` and to `os_engine` after `0001`. Without
+  `os_owner`'s the chain stops at `0006` (`CHAIN_RED file-failed applied=5`) and goes on after the grant.
+- **Nobody the installer reaches may grant USAGE on schema `realtime`.** So `os_owner` writes
+  `realtime.messages` through the view `os.realtime_messages`, which the installer makes and hands over. The view
+  and the three policies rest on six columns of that table: the platform cannot retype or drop one of them until
+  a chain file drops the view and the policies.
+- **`alter role all … set` crashes the server** (signal 11; by the installer and by a plain login). Nobody runs
+  it — not a file, not a test, not a hand.
+- **Every login, with no grant, may:** make temporary objects and large objects; create and drop the platform's
+  privileged extensions, into `os` too (the chain is then `CHAIN_RED manifest` until it is dropped); change its
+  own password and settings; hold the chain's advisory lock (`CHAIN_REFUSED busy`); NOTIFY on any channel. A bare
+  name in a door is looked for in the caller's temporary schema first — hence the door rule.
+- A sequence does not give its numbers back on rollback.
+
+## 6. The four texts
+
+Each is read in one guarded session, as the login the bench connects with, in one `repeatable read, read only`
+transaction with ten settings fixed; it is whole or the call fails. First line `<name>-format 1`; every other
+line stands alone; lines sorted by their bytes; no oid. **Covered** means `os`, `os_chain` and every schema
+`os_owner` owns; **the chain's roles** are every role named `os_…`. A committed text is written by hand from the
+contract, never copied from what the code prints; a difference is settled at the catalogue.
+
+**The snapshot — what the database is.** Committed: `foundation/tests/snapshot/expected/real.snapshot.txt`.
+Lines: every object of the covered schemas with its definition, its owner and each effective grant; the chain's
+roles, their memberships, settings and default privileges; the database's own grants; whatever a chain role owns,
+is granted or is named in a policy of anywhere else — and, of such a table, every policy and its row-security
+flags; every vocabulary's rows; the ledger's rows without when and by whom. *It does not see:* passwords; rows
+that are no vocabulary's; a sequence's position; the value of a setting whose name holds a dot; what an operator,
+a collation or an aggregate does (it says that one stands, and whose); the definition of an object a chain role
+owns outside the covered schemas; what the names in a policy of a platform table resolve to; grants to platform
+roles on that table; anything outside that names no chain role.
+
+**The outside text — what a build changed outside the covered schemas.** It is the difference of two
+*inventories* of one instance — the catalogue's rows (five catalogues left out by name), owners and ACL items,
+and a digest of what every outside table and sequence holds — taken before and after. Committed:
+`foundation/tests/outside/expected/real.outside.txt`, 24 lines: the installer's default privilege of `0003`, the
+three policies and the grant of `0005`. *It does not see:* what was done — a line says that a thing was added,
+removed or changed, and where; what a build made and undid; what leaves no catalogue row (a NOTIFY, a lock, a
+slot); another database. An inventory is never committed, and none is taken of a database that holds the
+company's secrets (§9).
+
+**The separation text — what crosses the line between the covered side and everything else.** Committed:
+`foundation/tests/separation/expected/real.separation.txt`, the one allow-list. Lines: every role and membership
+of the cluster; each grant outside to PUBLIC or to a chain role, and each grant inside to anyone else; owners
+across the line; `power` (who reads all, writes all, signals, passes row security, reads changes); `becomes`
+(who may SET ROLE to whom); `depends` (a catalogue dependency with its ends on different sides); `event-trigger`;
+`publishes`; `definer` (a definer routine a grant line names). *It does not see:* what a permitted function does
+when it runs, nor a plpgsql body that names the other side; USAGE on types; `pg_catalog`; other databases; and
+what no privilege separates — NOTIFY, advisory locks, the catalogue's visibility.
+
+**The rows' text — what the covered tables hold.** Every row of every ordinary table but the ledger and the
+vocabularies, and where each sequence stands. It is taken before a change and compared after (`rows --kept`):
+kept means every earlier row is still held, key for key, each value as the server printed it, and no sequence
+stands behind or was turned round. New columns and new rows cost nothing. *Its limits:* a column dropped or
+retyped, a value rewritten and a table renamed are `ROWS_RED` by design; a retype under which every value prints
+the same is not seen; with an engine running the clock's rows move, so it is taken with the engine stopped.
+
+## 7. The proofs
+
+1. **Built from nothing equals the snapshot.** A new instance whose fresh inventory holds no line marked `in`,
+   the real chain, then the snapshot, the outside text and the separation text each equal to its committed text.
+2. **A failed file leaves nothing of itself** — no object, no row, no ledger row; the files before it stay and a
+   retry is safe. As PostgreSQL allows it: a sequence that stood before the file and that the file drew from stays
+   advanced.
+3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
+   `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
+   texts are equal and the rows are kept. Today the anchor's chain is today's chain and the delivery applies
+   nothing: the next schema file is the first to carry rows through a change. The proof's parts, and its ways to
+   go red, are locked on two revisions of a fixture chain.
+4. **A database not built here from nothing** — restored, copied, left alone for a time — is believed, as to its
+   structure, only when `chain up` is green *and* `snapshot --check` on the committed text says `SNAPSHOT_EQUAL`;
+   never as to its passwords, its sequences' positions or its rows.
+
+## 8. Changing the chain, and how the change is judged
+
+1. Write the file first: the expected snapshot's ledger line carries its SHA-256. Keep it out of the tree while
+   the tests are seen red.
+2. Write by hand what moves. Always: `real.snapshot.txt`; `fixture.snapshot.txt` and
+   `upgrade/expected/b.snapshot.txt` (the fixture chains open with the real schema files); `REAL_SCHEMA_FILES`;
+   every `applied=`, `standing=` and `functions=` a case spells. With a relation, a function or a type: the
+   auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`); with rows, the rows' texts of
+   `upgrade/expected/`. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`). With anything
+   outside the covered schemas: `real.outside.txt` and the fixtures' outside texts, and for each accepted line a
+   case that reads that thing's final state. With a grant, an owner or a dependency across the line:
+   `real.separation.txt`.
+3. A kind the texts have no lines for — an aggregate, an operator, a collation, a `json` column — gets its
+   reading in the piece's own contract first.
+4. Run every directory of `foundation/tests` with the file present, not only the ones you expect to move.
+5. The lock commit: the tests and expected texts with each lock made again (`pnpm foundation:lock <piece>`, on
+   the staged tree; it answers `LOCK_WRITTEN piece=… cases=… protected=…`) and nothing else. A chain file never
+   rides in it. A test that imports a module by name cannot be locked before that module is committed.
+6. The code commit: the file. Then `pnpm foundation:verify --all --rev HEAD`: `LOCKS_GREEN pieces=<n>`, or a
+   `LOCK_RED piece=<piece> … offences=<n>` and `LOCKS_RED pieces=<n> red=<r> owed=<o>`. A newly locked directory
+   is judged alone first (`verify <piece>`).
+
+**The lock** (`foundation/locks/piece-N.json`) records every protected file and every case of a piece's test
+directories. `verify` runs the locked tests itself on a clean copy of a git tree and is red when a protected
+file differs or a locked case is missing, skipped or not passed. The expected texts lie inside locked
+directories and the snapshot carries each schema file's hash: a writer cannot change a file and the text that
+judges it in one commit.
+
+**`pnpm foundation:bench`** runs 27 steps and ends `BENCH_GREEN rev=<id> steps=27 seconds=<n>` (exit 0),
+`BENCH_RED step=<name> said=<…>` (1) or `BENCH_REFUSED <no-repository|tree-differs|instance-stands|no-run-directory>`
+(2). Of the chain it runs proofs 1 and 3 of §7 on instances it makes and removes; the anchor must be a full
+commit id and an ancestor of the judged revision, and the rows must be seen given. Then the whole battery, then
+every lock at that revision. Its verdict on a database is the snapshot's, never `CHAIN_GREEN` alone. `--only
+proof` runs the chain's steps on a tree that differs from HEAD — the way to try a file before its commit — and
+ends `BENCH_PROOF_GREEN`, never `BENCH_GREEN`. A fourth covered schema is red at the bench's last look on
+purpose: its read login reads three named schemas, and a fourth is the lead's decision.
+
+## 9. What is open, and binds
+
+| Open | Until it lands | PLAN §12 row → where |
+|---|---|---|
+| The functions pass strips no grant | a withdrawn grant is revoked by name; the snapshot is the judge | 8 → piece 14 |
+| The first change to a populated table | it commits the difference in rows it expects; forced row security lifted and put back in the same file | 6b → stage 1 |
+| What a login needs of the lock functions and `pg_notify()` | granted by name, tried with PUBLIC's taken away; on the company a superuser's grant (§5) | 7b, 10 → stage 1; stage 5 |
+| Temporary objects, large objects and privileged extensions open to every login | the door rule; a stranger's routine in `os` turns the chain red | 5, 13c → stage 5 |
+| Nothing of any runtime logs in as the installer; `alter role all … set` | the installer's login is the chain's alone; the statement is tried on a disposable twin only | 7 → stage 5 |
+| No inventory of the company's instance before its digests are keyed | `inventory` and `outside` run on the bench only | 6c → stage 5 |
+| The company's own expected texts, its installing role, a pooler in front | the committed texts are the bench's | 5, 7, 7b, 8, 9, 10 → stage 5 |
+| The clock library's upgrade | a new schema file carrying the library's migration text, rehearsed | 10 → stage 2 |
+| This machine's kernel wall can strike a whole bench run (`timeout expired` at a connect) | such a red is run again once, and both runs are kept | the cut, 13b–13e → the machine |
