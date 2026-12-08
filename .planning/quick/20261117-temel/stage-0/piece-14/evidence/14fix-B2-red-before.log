@@ -1,0 +1,275 @@
+== HEAD 2d31f8e84d884aa17bf8f52e65216ee0dda02447 2026-12-08T11:05:33+01:00 — lock piece-1 against the fixture that imports the bench's source by path
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 532ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-KRsY1i/candidate/foundation/tests
+
+ ↓ bench/pure-decisions.test.ts (39 tests | 39 skipped)
+ ↓ bench/closed-to-the-environment.test.ts (55 tests | 55 skipped)
+ ↓ bench/instance.test.ts (18 tests | 18 skipped)
+ ↓ bench/removal-authority.test.ts (25 tests | 25 skipped)
+ ↓ bench/no-unchecked-removal.test.ts (24 tests | 24 skipped)
+ ↓ bench/where-a-connect-stopped.test.ts (11 tests | 11 skipped)
+ ↓ bench/guard-connection.test.ts (20 tests | 20 skipped)
+ ↓ bench/planted-on-the-logins.test.ts (9 tests | 9 skipped)
+ ↓ bench/a-change-keeps-the-host-lock.test.ts (6 tests | 6 skipped)
+ ↓ bench/host-lock.test.ts (12 tests | 12 skipped)
+ ↓ bench/status-of.test.ts (15 tests | 15 skipped)
+ ↓ bench/the-removal-proved.test.ts (6 tests | 6 skipped)
+ ↓ bench/what-a-make-meets.test.ts (5 tests | 5 skipped)
+ ↓ bench/instance-unfinished.test.ts (6 tests | 6 skipped)
+ ↓ bench/every-package-is-typechecked.test.ts (7 tests | 7 skipped)
+ ↓ bench/planted-on-the-make.test.ts (4 tests | 4 skipped)
+ ↓ bench/state-directory.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-decision.test.ts (8 tests | 8 skipped)
+
+ Test Files  18 skipped (18)
+      Tests  276 skipped (276)
+   Start at  11:05:34
+   Duration  2.88s (transform 262ms, setup 0ms, collect 1.11s, tests 0ms, environment 1ms, prepare 543ms)
+
+LOCK_REFUSED foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts imports ../../../bench/src/docker.ts, which leaves foundation/tests/
+exit=2
+== the fixture reaches the calls through the package's second entry, which does not stand yet 2026-12-08T11:06:04+01:00
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ❯ bench/a-change-keeps-the-host-lock.test.ts (6 tests | 6 failed) 488ms
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench` 84ms
+     → the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container` 81ms
+     → the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume` 80ms
+     → the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network` 81ms
+     → the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well 81ms
+     → the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+   × piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so 80ms
+     → the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`
+Error: the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+ ❯ theStandInStarted bench/a-change-keeps-the-host-lock.test.ts:79:83
+     77|   const deadline = Date.now() + 10_000;
+     78|   while (!existsSync(join(directory, "started"))) {
+     79|     if (parent.child.exitCode !== null || parent.child.signalCode !== …
+       |                                                                                   ^
+     80|     if (Date.now() > deadline) throw new Error(`the stand-in did not s…
+     81|     await new Promise((resolve) => setTimeout(resolve, 25));
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:104:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well
+Error: the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+ ❯ theStandInStarted bench/a-change-keeps-the-host-lock.test.ts:79:83
+     77|   const deadline = Date.now() + 10_000;
+     78|   while (!existsSync(join(directory, "started"))) {
+     79|     if (parent.child.exitCode !== null || parent.child.signalCode !== …
+       |                                                                                   ^
+     80|     if (Date.now() > deadline) throw new Error(`the stand-in did not s…
+     81|     await new Promise((resolve) => setTimeout(resolve, 25));
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:122:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so
+Error: the parent ended before the stand-in started: node:internal/modules/esm/resolve:318
+  return new ERR_PACKAGE_PATH_NOT_EXPORTED(
+         ^
+
+Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './changes-under-the-lock' is not defined by "exports" in /home/dxb/DxB Global OS/foundation/tests/node_modules/@dxb-foundation/bench/package.json imported from /home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+    at exportsNotFound (node:internal/modules/esm/resolve:318:10)
+    at packageExportsResolve (node:internal/modules/esm/resolve:665:9)
+    at packageResolve (node:internal/modules/esm/resolve:778:12)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
+}
+
+Node.js v22.23.3
+
+ ❯ theStandInStarted bench/a-change-keeps-the-host-lock.test.ts:79:83
+     77|   const deadline = Date.now() + 10_000;
+     78|   while (!existsSync(join(directory, "started"))) {
+     79|     if (parent.child.exitCode !== null || parent.child.signalCode !== …
+       |                                                                                   ^
+     80|     if (Date.now() > deadline) throw new Error(`the stand-in did not s…
+     81|     await new Promise((resolve) => setTimeout(resolve, 25));
+ ❯ bench/a-change-keeps-the-host-lock.test.ts:131:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  11:06:04
+   Duration  689ms (transform 64ms, setup 0ms, collect 88ms, tests 488ms, environment 0ms, prepare 31ms)
+
+exit=1

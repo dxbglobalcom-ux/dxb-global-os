@@ -1,0 +1,20 @@
+== the second entry stands 2026-12-08T11:06:14+01:00
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ bench/a-change-keeps-the-host-lock.test.ts (6 tests) 25507ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`  4078ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`  4083ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`  4083ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`  4082ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well  4087ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so  5093ms
+ ✓ bench/every-package-is-typechecked.test.ts (7 tests) 24ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  11:06:14
+   Duration  26.11s (transform 73ms, setup 0ms, collect 360ms, tests 25.53s, environment 0ms, prepare 64ms)
+
+exit=0
+typecheck exit=0

@@ -335,3 +335,18 @@ built:* a make that loses the host lock in its middle also answers `LOCK_REFUSED
 it made then stands unremoved and the next run refuses `instance-stands`; an `up` killed in the instant it is refused
 the lock dies without its line and the removal is owed; a cluster made after 2038-01-19 has a signed identifier and
 the guard fails closed (`no-sysid`).
+
+**The re-lock (14c's end; session 10ea15d2, 2026-12-08).** Piece 1's lock could not be made over the host-lock
+proof's fixture as the bench's hand left it: it reached the bench's four Docker calls by a path into
+`foundation/bench/src/`, and the lock tool refuses a relative import that leaves `foundation/tests/` — no lock can
+protect it (`evidence/14fix-B2-red-before.log`: `LOCK_REFUSED … which leaves foundation/tests/`). Decided by the lead
+and written by it, the case's side first and seen red (six of six), then the code: the bench's package gains a second
+entry, `@dxb-foundation/bench/changes-under-the-lock` — the four calls and `stopTheWork`, for that proof alone;
+`index.ts` stays the whole of a caller's contract, and a removal made through the second entry is checked by nothing
+(said at its head). Not taken: exporting the calls from the index — an unchecked removal would stand among what every
+caller may use. Then every lock made once (`evidence/14c-lock-all.log`; lock commit `2c08d132`): no protected path,
+directory or script removed; 227 cases added; 76 removed, of which 58 are said again under their describe's new title
+or moved to `only-what-it-made.test.ts`, and 18 are the rewrites this section names. A plain `lock <piece>` was
+enough: `--anew` heals an impure lock commit and nothing here was one. Judged: `verify --all --rev HEAD` at `2c08d132`,
+each piece by its own extracted judge alone in a clean copy — twelve `LOCK_GREEN`, `LOCKS_GREEN pieces=12`
+(`evidence/14c-verify-all.out`; 30 minutes, the four ports held, `INSTANCE_ABSENT` after it).

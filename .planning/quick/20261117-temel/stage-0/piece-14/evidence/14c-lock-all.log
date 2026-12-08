@@ -1,0 +1,857 @@
+== HEAD 631a7bd2bb5c34eb95df6b10410113896ca4d8ce 2026-12-08T11:07:18+01:00
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 550ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-xZypvx/candidate/foundation/tests
+
+ ↓ bench/pure-decisions.test.ts (39 tests | 39 skipped)
+ ↓ bench/closed-to-the-environment.test.ts (55 tests | 55 skipped)
+ ↓ bench/instance.test.ts (18 tests | 18 skipped)
+ ↓ bench/removal-authority.test.ts (25 tests | 25 skipped)
+ ↓ bench/no-unchecked-removal.test.ts (24 tests | 24 skipped)
+ ↓ bench/where-a-connect-stopped.test.ts (11 tests | 11 skipped)
+ ↓ bench/guard-connection.test.ts (20 tests | 20 skipped)
+ ↓ bench/planted-on-the-logins.test.ts (9 tests | 9 skipped)
+ ↓ bench/a-change-keeps-the-host-lock.test.ts (6 tests | 6 skipped)
+ ↓ bench/host-lock.test.ts (12 tests | 12 skipped)
+ ↓ bench/status-of.test.ts (15 tests | 15 skipped)
+ ↓ bench/the-removal-proved.test.ts (6 tests | 6 skipped)
+ ↓ bench/what-a-make-meets.test.ts (5 tests | 5 skipped)
+ ↓ bench/instance-unfinished.test.ts (6 tests | 6 skipped)
+ ↓ bench/every-package-is-typechecked.test.ts (7 tests | 7 skipped)
+ ↓ bench/planted-on-the-make.test.ts (4 tests | 4 skipped)
+ ↓ bench/state-directory.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-decision.test.ts (8 tests | 8 skipped)
+
+ Test Files  18 skipped (18)
+      Tests  276 skipped (276)
+   Start at  11:07:20
+   Duration  2.94s (transform 274ms, setup 0ms, collect 1.12s, tests 0ms, environment 2ms, prepare 547ms)
+
+CASE added foundation/tests/bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench` (count 1)
+CASE added foundation/tests/bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container` (count 1)
+CASE added foundation/tests/bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume` (count 1)
+CASE added foundation/tests/bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network` (count 1)
+CASE added foundation/tests/bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well (count 1)
+CASE added foundation/tests/bench/a-change-keeps-the-host-lock.test.ts > piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so (count 1)
+CASE added foundation/tests/bench/every-package-is-typechecked.test.ts > piece 14 — every package of the foundation is typechecked (SPEC §6.2 item 6) > the reader is seen to work first — each package named: nothing to say (count 1)
+CASE added foundation/tests/bench/every-package-is-typechecked.test.ts > piece 14 — every package of the foundation is typechecked (SPEC §6.2 item 6) > the reader is seen to work first — a package left out: named, with its file (count 1)
+CASE added foundation/tests/bench/every-package-is-typechecked.test.ts > piece 14 — every package of the foundation is typechecked (SPEC §6.2 item 6) > the reader is seen to work first — a package named in part, its top directory only: named, with what is left out (count 1)
+CASE added foundation/tests/bench/every-package-is-typechecked.test.ts > piece 14 — every package of the foundation is typechecked (SPEC §6.2 item 6) > the reader is seen to work first — one pattern for every package: judged as TypeScript reads it — nothing to say (count 1)
+CASE added foundation/tests/bench/every-package-is-typechecked.test.ts > piece 14 — every package of the foundation is typechecked (SPEC §6.2 item 6) > the reader is seen to work first — a node_modules under a package's src is not the package's (count 1)
+CASE added foundation/tests/bench/every-package-is-typechecked.test.ts > piece 14 — every package of the foundation is typechecked (SPEC §6.2 item 6) > the reader is seen to work first — a directory that holds no src is no package (count 1)
+CASE added foundation/tests/bench/every-package-is-typechecked.test.ts > piece 14 — every package of the foundation is typechecked (SPEC §6.2 item 6) > the tree: every foundation/*/src is named by foundation/tsconfig.json's include — each .ts file of each among the files TypeScript's reading of it includes (count 1)
+CASE added foundation/tests/bench/instance.test.ts > the instance — made, looked at and destroyed, in order > every published port is bound to 127.0.0.1 and nowhere else; the network the make made carries the project's label (count 1)
+CASE added foundation/tests/bench/instance.test.ts > the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > answers undefined for the bench's own: the label, and 127.0.0.1 (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds every IPv4 address, in these words (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds the LAN address, in these words (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that binds no address at all — Docker's default, which is every address, in these words (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that is absent after it was made (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > networkMismatch — the network the make made must carry the label and bind every published port to 127.0.0.1 > refuses a network that carries no label, and says the binding first when it also binds another address (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > answers undefined when both paths answer the same database of the same cluster (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers another cluster (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers another database of the same cluster (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > twoServersAnswer — the database read inside its container and the one read over TCP must be one > refuses, saying both whole, when TCP answers a database of the same oid by another name (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > answers undefined when it answers the recorded identity (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > refuses, saying both whole, when it answers another cluster (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > recordedDatabaseMismatch — the server in the recorded database container must answer the record's identity > refuses, saying both whole, when it answers another database of the recorded cluster (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > answers nothing when each mounted volume carries the label and was made since — one in the start's own second among them — and a container that mounts nothing adds nothing (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names a mounted volume that carries no label — one that stood before the make, which the start only mounted (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names a mounted volume that carries the label and was made in a second before the make started (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > names each volume once, by the first container that mounts it, and every one that is not this make's (count 1)
+CASE added foundation/tests/bench/pure-decisions.test.ts > adoptedVolumes — every volume a container the make made mounts carries the label and was made in or after the second the make started > judges what is mounted only: a labelled volume no container mounts is the removal's to judge, not the make's (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with the record of a made instance > answers the found containers' ids, the volumes that carry the label and the bench's network — not a volume a found container mounts that carries no label (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with the record of a made instance > a volume that carries no label is never a target, whatever mounts it — an anonymous one, and one the record names and the database container mounts (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with the record of a made instance > a network that carries no label is never a target, and refuses nothing — the old form, beside the instance's containers and volume (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with the record of a made instance > refuses a network that carries the label and is not the bench's network, and names it (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > answers the containers created at or after the make started, and the labelled volume and the bench's network made since (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > a volume a container of the make mounts that carries no label is no target — the volume stood before, and the make only mounted it (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > refuses the bench's network created before the make started, as a moment — 01:10:00.1+01:00 is before 00:10:00.123Z — and names it (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > a network of the bench's name that carries no label is no target, and refuses nothing (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > refuses a network that carries the label and is not the bench's network, and names it (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > with nothing found, no labelled volume and no network, answers nothing to remove (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with no record > refuses the bench's network though it carries the label — with no record, no network is removed — and names it (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with no record > refuses a network of the bench's name that carries no label, and names it: a name never authorises a removal (count 1)
+CASE added foundation/tests/bench/removal-authority.test.ts > removal authority — with no record > answers nothing to remove when no container was found and no volume or network carries the label or the bench's name (count 1)
+CASE added foundation/tests/bench/status-of.test.ts > statusOf — absent is nothing at all > says absent with no container, no labelled volume, no network and an empty list (count 1)
+CASE added foundation/tests/bench/status-of.test.ts > statusOf — absent is nothing at all > says foreign, naming it, for the bench's network that carries the label when the list holds no record — a network stands like a container does (count 1)
+CASE added foundation/tests/bench/status-of.test.ts > statusOf — absent is nothing at all > says foreign, naming it, for a network of the bench's name that carries no label: never absent while it stands, and never the bench's (count 1)
+CASE added foundation/tests/bench/status-of.test.ts > statusOf — standing is one record that explains everything labelled, every recorded container running > says standing, with the record, beside the bench's network that carries the label (count 1)
+CASE added foundation/tests/bench/status-of.test.ts > statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign, naming it, when a network carries the label and is not the bench's network (count 1)
+CASE added foundation/tests/bench/status-of.test.ts > statusOf — standing is one record that explains everything labelled, every recorded container running > says foreign, naming it, when the bench's network carries no label — the instance's network is the bench's by its label (count 1)
+CASE added foundation/tests/bench/status-of.test.ts > statusOf — a make that has not finished, and what no record explains, are foreign > says, for a pending record, what carries the label: the containers, the volumes and the networks, each counted (count 1)
+CASE added foundation/tests/bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > it begins with nothing standing (count 1)
+CASE added foundation/tests/bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood (count 1)
+CASE added foundation/tests/bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was (count 1)
+CASE added foundation/tests/bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name (count 1)
+CASE added foundation/tests/bench/what-a-make-meets.test.ts > what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > every container and volume that is not the bench's stands as it stood before the first step (count 1)
+CASE removed foundation/tests/bench/instance.test.ts > the instance — made, looked at and destroyed, in order > every published port is bound to 127.0.0.1 and nowhere else (count 1)
+CASE removed foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > answers the containers created at or after the make started, with their volumes (count 1)
+CASE removed foundation/tests/bench/removal-authority.test.ts > removal authority — with a pending record, a make that died before it wrote its record > with nothing found and no labelled volume, answers nothing to remove (count 1)
+CASE removed foundation/tests/bench/removal-authority.test.ts > removal authority — with no record > answers nothing to remove when no container was found and no volume carries the label (count 1)
+CASE removed foundation/tests/bench/removal-authority.test.ts > removal authority — with the record of a made instance > a volume a found container mounts is removed, though it carries no label and the record does not name it (count 1)
+CASE removed foundation/tests/bench/removal-authority.test.ts > removal authority — with the record of a made instance > answers the found containers' ids, and the volumes that carry the label joined with the found containers' own (count 1)
+CASE removed foundation/tests/bench/status-of.test.ts > statusOf — absent is nothing at all > says absent with no container, no labelled volume and an empty list (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/a-change-keeps-the-host-lock.test.ts
+PROTECTED added foundation/tests/bench/every-package-is-typechecked.test.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED changed foundation/tests/bench/instance.test.ts
+PROTECTED changed foundation/tests/bench/pure-decisions.test.ts
+PROTECTED changed foundation/tests/bench/removal-authority.test.ts
+PROTECTED changed foundation/tests/bench/status-of.test.ts
+PROTECTED added foundation/tests/bench/what-a-make-meets.test.ts
+LOCK_WRITTEN piece=piece-1 cases=276 protected=72
+== lock piece-1 exit=0 11:07:23
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 536ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ZLiJQg/candidate/foundation/tests
+
+ ↓ lock/lock-anew.test.ts (21 tests | 21 skipped)
+ ↓ lock/verify-structure.test.ts (19 tests | 19 skipped)
+ ↓ lock/verify-anew.test.ts (16 tests | 16 skipped)
+ ↓ lock/verify-run.test.ts (14 tests | 14 skipped)
+ ↓ lock/verify-one-candidate.test.ts (14 tests | 14 skipped)
+ ↓ lock/lock-anew-refusals.test.ts (36 tests | 36 skipped)
+ ↓ lock/verify-all-whole.test.ts (7 tests | 7 skipped)
+ ↓ lock/pure-texts.test.ts (25 tests | 25 skipped)
+ ↓ lock/judge-structure.test.ts (28 tests | 28 skipped)
+ ↓ lock/lock-command.test.ts (27 tests | 27 skipped)
+ ↓ lock/judge-run.test.ts (20 tests | 20 skipped)
+ ↓ lock/verify-copy.test.ts (6 tests | 6 skipped)
+ ↓ lock/verify-anew-reading.test.ts (38 tests | 38 skipped)
+ ↓ lock/lock-closure.test.ts (10 tests | 10 skipped)
+ ↓ lock/verify-judge.test.ts (6 tests | 6 skipped)
+ ↓ lock/lock-baseline.test.ts (8 tests | 8 skipped)
+ ↓ lock/verify-all.test.ts (5 tests | 5 skipped)
+
+ Test Files  17 skipped (17)
+      Tests  300 skipped (300)
+   Start at  11:07:24
+   Duration  1.91s (transform 141ms, setup 0ms, collect 270ms, tests 0ms, environment 2ms, prepare 499ms)
+
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./a.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/b.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./types.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./side-effect.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./c.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./d.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./many.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/refusal-of.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/ordered-steps.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./later.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./x.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./y.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./z.ts
+NOTE unresolved-import foundation/tests/lock/pure-texts.test.ts ./fixtures/late.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/doubled.ts
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second.js
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/second
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/third.mjs
+NOTE unresolved-import foundation/tests/lock/lock-closure.test.ts ../shared/fourth
+NOTE unresolved-import foundation/tests/lock/fixtures/fixture-files.ts ../shared/doubled.ts
+CASE added foundation/tests/lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > the fixture as built: the other subject's test lies under no lock → test-unlocked <it>, said first; the one piece still verified green; LOCKS_RED pieces=1 red=0 owed=0, exit 1 (count 1)
+CASE added foundation/tests/lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > --rev of a commit that adds a test directory no lock names — two test files and a helper → one test-unlocked line per test file, in the order of their paths; both pieces green; LOCKS_RED pieces=2 red=0 owed=0 (count 1)
+CASE added foundation/tests/lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a test file staged and not committed → in the index's candidate: test-unlocked <it>, LOCKS_RED; with --rev HEAD it is no file of the candidate: LOCKS_GREEN pieces=2 (count 1)
+CASE added foundation/tests/lock/verify-all-whole.test.ts > verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a lock file written and staged, not committed → it locks nothing: its directory's test is test-unlocked, and the piece verified is red by locks-touched; LOCKS_RED pieces=1 red=1 owed=0 (count 1)
+CASE added foundation/tests/lock/verify-all-whole.test.ts > verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a piece listed twice → piece-listed-twice <piece>, said first; each piece verified once, in the order of its first row; LOCKS_RED pieces=2 red=0 owed=0 (count 1)
+CASE added foundation/tests/lock/verify-all-whole.test.ts > verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a row "lock": false whose lock file stands → lock-disowned <piece>, said first; that lock is not verified, and its directory is still a lock's; LOCKS_RED pieces=1 red=0 owed=0 (count 1)
+CASE added foundation/tests/lock/verify-all-whole.test.ts > verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > every fault at once → said in this order: listed twice, owed, unlisted, disowned, then the test files; a piece listed three times said once and verified once; LOCKS_RED pieces=1 red=0 owed=1 (count 1)
+CASE added foundation/tests/lock/verify-all.test.ts > verify --all — every piece the inventory says is locked > one piece, present and green, every test file under its directory → LOCKS_GREEN pieces=1, exit 0 (count 1)
+CASE added foundation/tests/lock/verify-all.test.ts > verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1 (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify --all --rev <the fixture's first commit> --rev HEAD — two revisions → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4) > → the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2 (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > one candidate, pinned without writing: the working tree and the index as they were found (piece 14 SPEC §6.1 item 4) > verify <piece>, then verify --all, in index mode, a change staged and another not → after each, the index's entries and the working tree's state are what they were before it (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > verify <piece> --candidate-tree <the index's tree> by the caller, no judge between → LOCK_REFUSED, exit 2, naming extracted; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed no candidate at all — the index is not looked for → LOCK_REFUSED, exit 2, its reason saying it; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --rev <the base's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the tree's full id> alone → LOCK_REFUSED, exit 2, its reason saying it; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the base's id>: a commit, not a tree → LOCK_REFUSED, exit 2, its reason saying it; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree <the tree's id cut to twelve characters> → LOCK_REFUSED, exit 2, its reason saying it; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --rev HEAD: a name, not the full id → LOCK_REFUSED, exit 2, its reason saying it; nothing installed (count 1)
+CASE added foundation/tests/lock/verify-one-candidate.test.ts > the candidate a judge hands the tool it extracted, given by hand (piece 14 SPEC §6.1 item 4) > handed --candidate-tree given twice → LOCK_REFUSED, exit 2, its reason saying it; nothing installed (count 1)
+CASE removed foundation/tests/lock/verify-all.test.ts > verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, LOCKS_RED, exit 1 (count 1)
+CASE removed foundation/tests/lock/verify-all.test.ts > verify --all — every piece the inventory says is locked > one piece, present and green → LOCKS_GREEN pieces=1, exit 0 (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/lock/fixtures/one-candidate.ts
+PROTECTED added foundation/tests/lock/verify-all-whole.test.ts
+PROTECTED changed foundation/tests/lock/verify-all.test.ts
+PROTECTED added foundation/tests/lock/verify-one-candidate.test.ts
+LOCK_WRITTEN piece=piece-2 cases=300 protected=45
+== lock piece-2 exit=0 11:07:27
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 530ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-UhnlhH/candidate/foundation/tests
+
+ ↓ chain/read-chain.test.ts (33 tests | 33 skipped)
+ ↓ chain/compare.test.ts (16 tests | 16 skipped)
+ ↓ chain/on-the-bench.test.ts (76 tests | 76 skipped)
+ ↓ chain/answer.test.ts (13 tests | 13 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  138 skipped (138)
+   Start at  11:07:28
+   Duration  796ms (transform 202ms, setup 0ms, collect 392ms, tests 0ms, environment 0ms, prepare 120ms)
+
+CASE added foundation/tests/chain/compare.test.ts > compare — the rows' order, never their positions > rows at 1 and 3 answer as rows at 1 and 2: no offence, and the file after them pending (count 1)
+CASE added foundation/tests/chain/compare.test.ts > compare — the rows' order, never their positions > one file's row at 8 answers as at 1: no offence, and the second file pending — the probe of the stage's audit (count 1)
+CASE added foundation/tests/chain/compare.test.ts > compare — the rows' order, never their positions > rows given out of order are read by position: a row at 8 given before the row at 1 is said reordered when its number is the lower (count 1)
+CASE added foundation/tests/chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 1 3 — the second file\'s …': ledger-unknown, and nothing is written (count 1)
+CASE added foundation/tests/chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 1 3 and a third file pend…': ledger-unknown, and nothing is written (count 1)
+CASE added foundation/tests/chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 8 — the one file\'s row m…': ledger-unknown, and nothing is written (count 1)
+CASE added foundation/tests/chain/on-the-bench.test.ts > the ledger's positions are whole — piece 14's SPEC §6.3 item 1 > 'positions 0 2 3 — no row at 1 — and n…': ledger-unknown, and nothing is written (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/chain/cases/the-positions.ts
+PROTECTED changed foundation/tests/chain/compare.test.ts
+PROTECTED changed foundation/tests/chain/on-the-bench.test.ts
+LOCK_WRITTEN piece=piece-3 cases=138 protected=58
+== lock piece-3 exit=0 11:07:29
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 539ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-xOOnGH/candidate/foundation/tests
+
+ ↓ passes/read-passes.test.ts (92 tests | 92 skipped)
+ ↓ passes/function-files-hold-their-function.test.ts (24 tests | 24 skipped)
+ ↓ passes/answer.test.ts (10 tests | 10 skipped)
+ ↓ passes/on-the-bench.test.ts (125 tests | 125 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  251 skipped (251)
+   Start at  11:07:31
+   Duration  827ms (transform 245ms, setup 0ms, collect 418ms, tests 0ms, environment 0ms, prepare 119ms)
+
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > every real file of db/functions holds its function and nothing else — piece 14's SPEC §6.3 item 4 > each file, read from the tree and none by name: its function's own statement first, then revokes, grants and comments on that function alone — and the reader is seen to read further than the first statement of each (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > the planted door alone holds its function and nothing else: four statements, the body's `;`, `--`, `/*` and `$x$` and the comment's `;` ending none (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a grant on a table after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > an update after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a second create of the function after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a grant on another function after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a statement hidden after a line comment after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a statement hidden after a block comment on its line after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a statement with no semicolon after it after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > its own function and another in one grant after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > every function of the schema after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a grant on a procedure of its name after the door → red (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a statement inside a nested block comment — no statement at all after the door → nothing said (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > an E'…' comment whose backslash-escaped quote does not end it after the door → nothing said (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > the names quoted after the door → nothing said (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a revoke of the grant option, granted by its owner, restricted after the door → nothing said (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a comment that removes the comment after the door → nothing said (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > the door's text under another file's name: its own statement is not that file's function, nor is anything after it (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a body that is not dollar-quoted is red: a BEGIN ATOMIC body's own `;` ends the statement there, and what follows is no statement of its own function's (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a dollar quote never closed → the text cannot be read (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a string never closed → the text cannot be read (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a block comment never closed → the text cannot be read (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a quoted name never closed → the text cannot be read (count 1)
+CASE added foundation/tests/passes/function-files-hold-their-function.test.ts > the reader on planted texts — red for each, by the statement that is not the function's own > a file of no statement, and one that only grants (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant no file says, given by hand between two runs, is gone after the next run: green, the function answers as its file says, and its owner alone holds EXECUTE — PUBLIC's, which the ACL not written stood for, is taken as well (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant a file said at one revision and no longer says is gone after the next run — and the grant it says stands after each run, taken and given again in the one transaction (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > PUBLIC's EXECUTE that an ACL not written stands for: twice.sql says nothing of grants — after its first run its ACL is not written and PUBLIC may execute it; after the next run its owner alone may (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a grant option and what was given on it go together: a role given EXECUTE with the grant option gives it on to pg_monitor; the next run leaves the owner alone — and the role's USAGE on os stands: a schema's grants are the snapshot's to judge (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a procedure's and an aggregate's grants are taken back as a function's are (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > the functions pass makes a function's grants what its file says — piece 14's SPEC §6.3 item 2 > a name that stands under two signatures: both are stripped and the manifest refuses the pass — rolled back whole, so the grant on the second stands; the check of the file's own row reads the rows after the strip, else it would have said the two rows' name (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > a grant the pass's role cannot take back fails the pass — piece 14's SPEC §6.3 item 2 > the role holds EXECUTE through pg_monitor and no grant option: the server takes nothing back — pass-failed at that file, naming the function, the grantee and the grantor; nothing of the pass is left (count 1)
+CASE added foundation/tests/passes/on-the-bench.test.ts > a grant the pass's role cannot take back fails the pass — piece 14's SPEC §6.3 item 2 > the role holds nothing on the function: the server refuses each revoke — pass-failed at that file, naming the function, the grantee and the grantor; nothing of the pass is left (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/passes/cases/functions-grants-taken-back.ts
+PROTECTED added foundation/tests/passes/fixtures/a-role-of-its-own.ts
+PROTECTED added foundation/tests/passes/fixtures/the-statements-of-a-file.ts
+PROTECTED added foundation/tests/passes/function-files-hold-their-function.test.ts
+PROTECTED changed foundation/tests/passes/on-the-bench.test.ts
+PROTECTED added foundation/tests/roles/fixtures/bench-command.ts
+PROTECTED added foundation/tests/roles/fixtures/catalogue.ts
+PROTECTED added foundation/tests/roles/fixtures/server-log.ts
+PROTECTED added foundation/tests/roles/fixtures/tcp-logins.ts
+PROTECTED added foundation/tests/roles/fixtures/the-logins-file.ts
+PROTECTED added foundation/tests/roles/fixtures/the-run.ts
+LOCK_WRITTEN piece=piece-4 cases=251 protected=78
+== lock piece-4 exit=0 11:07:32
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 547ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-SLxaMV/candidate/foundation/tests
+
+ ↓ roles/without-the-bench.test.ts (20 tests | 20 skipped)
+ ↓ roles/on-a-fresh-instance.test.ts (35 tests | 35 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  55 skipped (55)
+   Start at  11:07:34
+   Duration  544ms (transform 205ms, setup 0ms, collect 328ms, tests 0ms, environment 0ms, prepare 62ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/passes/fixtures/a-role-of-its-own.ts
+PROTECTED added foundation/tests/passes/fixtures/the-statements-of-a-file.ts
+LOCK_WRITTEN piece=piece-5 cases=55 protected=71
+== lock piece-5 exit=0 11:07:35
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 541ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-TuXHH6/candidate/foundation/tests
+
+ ↓ snapshot/without-the-bench.test.ts (45 tests | 45 skipped)
+ ↓ upgrade/upgraded.test.ts (13 tests | 13 skipped)
+ ↓ upgrade/chain-at-bent.test.ts (18 tests | 18 skipped)
+ ↓ upgrade/chain-at.test.ts (24 tests | 24 skipped)
+ ↓ snapshot/a-file-left-out.test.ts (6 tests | 6 skipped)
+ ↓ upgrade/clean.test.ts (5 tests | 5 skipped)
+ ↓ snapshot/on-a-fresh-instance.test.ts (68 tests | 68 skipped)
+ ↓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests | 8 skipped)
+ ↓ outside/on-a-fresh-instance.test.ts (27 tests | 27 skipped)
+ ↓ upgrade/without-the-bench.test.ts (102 tests | 102 skipped)
+ ↓ outside/without-the-bench.test.ts (146 tests | 146 skipped)
+
+ Test Files  11 skipped (11)
+      Tests  462 skipped (462)
+   Start at  11:07:36
+   Duration  1.97s (transform 312ms, setup 0ms, collect 870ms, tests 0ms, environment 1ms, prepare 332ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED changed foundation/tests/snapshot/cases/what-the-chain-does-not-see.ts
+LOCK_WRITTEN piece=piece-6 cases=462 protected=127
+== lock piece-6 exit=0 11:07:39
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 539ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-M5rNKo/candidate/foundation/tests
+
+ ↓ separation/the-attempts-on-a-fresh-instance.test.ts (32 tests | 32 skipped)
+ ↓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests | 7 skipped)
+ ↓ separation/the-text-on-a-fresh-instance.test.ts (45 tests | 45 skipped)
+ ↓ separation/without-the-bench.test.ts (91 tests | 91 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  175 skipped (175)
+   Start at  11:07:40
+   Duration  886ms (transform 267ms, setup 0ms, collect 474ms, tests 0ms, environment 0ms, prepare 122ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+LOCK_WRITTEN piece=piece-7 cases=175 protected=114
+== lock piece-7 exit=0 11:07:42
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 537ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-n67NCd/candidate/foundation/tests
+
+ ↓ liveness/on-a-fresh-instance.test.ts (32 tests | 32 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  32 skipped (32)
+   Start at  11:07:43
+   Duration  281ms (transform 125ms, setup 0ms, collect 169ms, tests 0ms, environment 0ms, prepare 33ms)
+
+CASE added foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's two doors, each in the form (count 1)
+CASE added foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's two alone (count 1)
+CASE added foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=7 functions=2 reference=0 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again (count 1)
+CASE removed foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=7 functions=2 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED added foundation/tests/liveness/cases/every-door-in-the-house-form.ts
+PROTECTED changed foundation/tests/liveness/cases/the-chain-again.ts
+PROTECTED changed foundation/tests/liveness/on-a-fresh-instance.test.ts
+LOCK_WRITTEN piece=piece-8 cases=32 protected=89
+== lock piece-8 exit=0 11:07:44
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 552ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-IHhaB2/candidate/foundation/tests
+
+ ↓ broadcast/delivery-watch-without-the-bench.test.ts (14 tests | 14 skipped)
+ ↓ broadcast/delivery-on-a-fresh-instance.test.ts (22 tests | 22 skipped)
+ ↓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests | 41 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  77 skipped (77)
+   Start at  11:07:45
+   Duration  622ms (transform 167ms, setup 0ms, collect 318ms, tests 0ms, environment 0ms, prepare 89ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+LOCK_WRITTEN piece=piece-9 cases=77 protected=101
+== lock piece-9 exit=0 11:07:46
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 532ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-QarWxn/candidate/foundation/tests
+
+ ↓ clock/on-a-platform-closed-to-public.test.ts (9 tests | 9 skipped)
+ ↓ clock/on-a-fresh-instance.test.ts (23 tests | 23 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  32 skipped (32)
+   Start at  11:07:48
+   Duration  429ms (transform 123ms, setup 0ms, collect 220ms, tests 0ms, environment 0ms, prepare 60ms)
+
+CASE added foundation/tests/clock/on-a-fresh-instance.test.ts > piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) the driver reads the address's query words decoded: the clock's library and this case run the same pg, and on each address below the name it gives the clock's session is the one written out — another name, or PGAPPNAME's when the word is given empty (count 1)
+CASE added foundation/tests/clock/on-a-fresh-instance.test.ts > piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address whose query word decodes to application_name — percent-encoded, given empty, without `=`, in any letter case, relative, of a socket, given twice — is refused by clockOptions and by openClock, the message exactly the one above (count 1)
+CASE added foundation/tests/clock/on-a-fresh-instance.test.ts > piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address no parser can read is refused by clockOptions and by openClock — the driver cannot read it either — the message exactly `the clock's connection names itself os_clock: the address must be one the driver can read` (count 1)
+CASE added foundation/tests/clock/on-a-fresh-instance.test.ts > piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.7 (piece 14) an address that holds the word where the driver reads none — in the password, the path, a value, a longer word, after `#` — is not refused: clockOptions is the five keys with that address, and the driver names the clock's session os_clock (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+PROTECTED changed foundation/tests/clock/cases/how-it-is-opened.ts
+LOCK_WRITTEN piece=piece-10 cases=32 protected=79
+== lock piece-10 exit=0 11:07:48
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 531ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-j2OUy9/candidate/foundation/tests
+
+ ↓ additions/git-failures.test.ts (13 tests | 13 skipped)
+ ↓ additions/index-not-read.test.ts (12 tests | 12 skipped)
+ ↓ additions/report-kinds-and-places.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-range.test.ts (17 tests | 17 skipped)
+ ↓ additions/command-reads-only-commits.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-text.test.ts (6 tests | 6 skipped)
+ ↓ additions/place-of-a-path.test.ts (74 tests | 74 skipped)
+ ↓ additions/command-order-and-no-git.test.ts (11 tests | 11 skipped)
+ ↓ additions/command-exits.test.ts (18 tests | 18 skipped)
+ ↓ additions/caller-environment.test.ts (17 tests | 17 skipped)
+ ↓ additions/commit-graph-not-obeyed.test.ts (3 tests | 3 skipped)
+ ↓ additions/history-not-whole.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-octopus-and-gitlink.test.ts (2 tests | 2 skipped)
+ ↓ additions/the-throwaway-repository.test.ts (4 tests | 4 skipped)
+ ↓ additions/office-words.test.ts (37 tests | 37 skipped)
+ ↓ additions/reader-gone.test.ts (3 tests | 3 skipped)
+ ↓ additions/negated-side.test.ts (4 tests | 4 skipped)
+
+ Test Files  17 skipped (17)
+      Tests  242 skipped (242)
+   Start at  11:07:50
+   Duration  1.89s (transform 97ms, setup 0ms, collect 227ms, tests 0ms, environment 1ms, prepare 511ms)
+
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+LOCK_WRITTEN piece=piece-11 cases=242 protected=43
+== lock piece-11 exit=0 11:07:52
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 11h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 535ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ruhWZU/candidate/foundation/tests
+
+ ↓ bench-command/the-upgrade.test.ts (35 tests | 35 skipped)
+ ↓ bench-command/only-what-it-made.test.ts (19 tests | 19 skipped)
+ ↓ bench-command/the-whole.test.ts (9 tests | 9 skipped)
+ ↓ bench-command/the-starter.test.ts (15 tests | 15 skipped)
+ ↓ bench-command/the-witness.test.ts (8 tests | 8 skipped)
+ ↓ auditor/without-the-bench.test.ts (26 tests | 26 skipped)
+ ↓ bench-command/the-stop-between.test.ts (11 tests | 11 skipped)
+ ↓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/the-removal.test.ts (53 tests | 53 skipped)
+ ↓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests | 2 skipped)
+ ↓ bench-command/the-inventories.test.ts (52 tests | 52 skipped)
+ ↓ bench-command/the-records.test.ts (10 tests | 10 skipped)
+ ↓ bench-command/the-guard-on-a-real-instance.test.ts (2 tests | 2 skipped)
+ ↓ bench-command/the-refusals.test.ts (27 tests | 27 skipped)
+ ↓ bench-command/the-revision.test.ts (12 tests | 12 skipped)
+ ↓ bench-command/the-guard-before-the-rows.test.ts (18 tests | 18 skipped)
+ ↓ bench-command/the-words.test.ts (19 tests | 19 skipped)
+ ↓ auditor/on-a-fresh-instance.test.ts (311 tests | 311 skipped)
+ ↓ bench-command/the-look.test.ts (49 tests | 49 skipped)
+ ↓ bench-command/the-stop.test.ts (7 tests | 7 skipped)
+ ↓ bench-command/the-last-resort.test.ts (6 tests | 6 skipped)
+ ↓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/every-step-red.test.ts (115 tests | 115 skipped)
+ ↓ bench-command/only-proof.test.ts (103 tests | 103 skipped)
+
+ Test Files  24 skipped (24)
+      Tests  915 skipped (915)
+   Start at  11:07:54
+   Duration  4.09s (transform 402ms, setup 0ms, collect 1.72s, tests 0ms, environment 2ms, prepare 723ms)
+
+CASE added foundation/tests/bench-command/every-step-red.test.ts > piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 02 clean-up > the right exit with a wrong last line from its program 1: "ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522", exit 0 → BENCH_RED step=clean-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522 (count 1)
+CASE added foundation/tests/bench-command/every-step-red.test.ts > piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 16 upgrade-up > the right exit with a wrong last line from its program 1: "ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522", exit 0 → BENCH_RED step=upgrade-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522 (count 1)
+CASE added foundation/tests/bench-command/only-proof.test.ts > piece 13d — --only proof (SPEC §8.7 A.2) > every script of A.3 for steps 02–25, run as the proof: red at the same step, never BENCH_GREEN > step 02 clean-up: the right exit with a wrong last line from its program 1: "ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522", exit 0 → BENCH_RED step=clean-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522 (count 1)
+CASE added foundation/tests/bench-command/only-proof.test.ts > piece 13d — --only proof (SPEC §8.7 A.2) > every script of A.3 for steps 02–25, run as the proof: red at the same step, never BENCH_GREEN > step 16 upgrade-up: the right exit with a wrong last line from its program 1: "ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522", exit 0 → BENCH_RED step=upgrade-up said=ExposureRefused: published beyond 127.0.0.1: supabase_db_DxB_Foundation 5432 -> every address:54522 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > the package exports what this file uses: theBenchCommand, toldToStop (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > the whole: step 02 clean-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > the whole: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > --only proof: step 02 clean-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > --only proof: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > an instance that stands under the second leg's up (made beside the run, after step 14 removed its own): step 16 red, nothing removed — the model's instance still stands (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > a last line that only begins with the word — 'INSTANCE_STANDS later', exit 3 — is no INSTANCE_STANDS: red at 16, and the removal runs as after any red step (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a run red at its typecheck — the whole, the typecheck printing nothing, exit 2 — starts no down and no status: the judged programs are the opening's status and the typecheck alone; BENCH_STEP 01 red said=exit=2, BENCH_WITNESS, BENCH_INSTANCE none-made, BENCH_RED step=typecheck said=exit=2 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > told to stop while the typecheck runs (the whole): the typecheck stopped, step 02's up never started — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGTERM step=typecheck, exit 143 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > told to stop once step 01's line is said (the whole): step 02's up never starts — no down, no status after the opening's; BENCH_INSTANCE none-made; BENCH_STOPPED signal=SIGINT step=clean-up, exit 130 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a throw nobody expected at step 01 — its line cannot be said — BENCH_RED step=typecheck said=threw Error: stdout is gone; no make started: no down, BENCH_INSTANCE none-made (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > the whole: step 02 clean-up's up answering LOCK_REFUSED, exit 2 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > the whole: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > --only proof: step 02 clean-up's up answering LOCK_REFUSED, exit 2 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up that answers LOCK_REFUSED — its whole last line, exit 2, as measured with a second up while the first held the host lock (piece-14/evidence/14fix-C-lock-refused.out) — is red at its step and starts no down: BENCH_INSTANCE not-this-runs said=LOCK_REFUSED > --only proof: step 16 upgrade-up's up answering LOCK_REFUSED, exit 2 (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > the answer is its whole last line, whatever its exit: step 02's up answering INSTANCE_STANDS with exit 143 — as an up told to stop says it — made nothing: no down, BENCH_INSTANCE not-this-runs (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > the answer is its whole last line, whatever its exit: step 02's up answering LOCK_REFUSED with exit 143 — as an up told to stop says it — made nothing: no down, BENCH_INSTANCE not-this-runs (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > a last line that only begins with the word — 'LOCK_REFUSED later', exit 2 — is no LOCK_REFUSED: red at 02, and the removal runs as after any red step once a make was started (count 1)
+CASE added foundation/tests/bench-command/only-what-it-made.test.ts > piece 14 — the command removes only what it made (SPEC §6.4 item 1; piece 13's §9.1 item 2) > §6.4 item 1: the removal only once the run has started an act that makes the instance, and not when that act answers it made nothing > an up told to stop while it runs (step 02, the whole) was started, and ended by the stop with no answer of its own: the removal is owed — down and status after it, BENCH_INSTANCE removed=INSTANCE_ABSENT status=INSTANCE_ABSENT; BENCH_STOPPED signal=SIGTERM step=clean-up (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > the package exports what this file uses: theBenchCommand (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > whole: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > proof: step 16's up answering a sysid that is not its instance's — 7700000000000000099 — psql is fed the guard carrying it, then the rows; the server answers another cluster, psql stops at the guard → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given, the second rows not started (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > whole: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > proof: the instance replaced under the run once step 16 answered — another made beside it while step 18 ran: the guard carries the sysid step 16 answered, 7700000000000000002, the server is 7700000000000000003 → BENCH_RED step=upgrade-rows-given said=another-cluster; nothing given (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > the sysid is step 16's alone: step 02's up answering another — 7700000000000000099 — changes nothing at step 19: the guard carries 7700000000000000002, the rows are given, green (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: no sysid word — "INSTANCE_UP db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: an empty sysid — "INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a letter among the digits — "INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a sign before the digits — "INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: a quote and a comment after the digits — "INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > whole: digits of another script (full-width) — "INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: no sysid word — "INSTANCE_UP db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: an empty sysid — "INSTANCE_UP sysid= db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a letter among the digits — "INSTANCE_UP sysid=77000000000000000x2 db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a sign before the digits — "INSTANCE_UP sysid=-7700000000000000002 db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: a quote and a comment after the digits — "INSTANCE_UP sysid=7700000000000000002';-- db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-before-the-rows.test.ts > piece 14 — the guard before the rows (SPEC §6.4 item 2) > step 16's answer without a sysid of digits alone: the guard cannot be written, psql is never started → BENCH_RED step=upgrade-rows-given said=no-sysid > proof: digits of another script (full-width) — "INSTANCE_UP sysid=７７００００００００００００００００２ db=127.0.0.1:54522 seconds=1.5" (count 1)
+CASE added foundation/tests/bench-command/the-guard-on-a-real-instance.test.ts > piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > the names this file uses are exported: theBenchCommand, startClosed, theWitness (count 1)
+CASE added foundation/tests/bench-command/the-guard-on-a-real-instance.test.ts > piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > step 16's answer made to name another cluster: psql fed the guard carrying it, then rows.sql's bytes; the server answers its own cluster and psql stops at the guard's error → BENCH_RED step=upgrade-rows-given said=another-cluster, exit 1; the rows read before the removal are the rows before the giving; the instance removed; status INSTANCE_ABSENT (count 1)
+CASE added foundation/tests/bench-command/the-proof-on-a-real-instance.test.ts > piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > the names this file uses are exported: theBenchCommand, startClosed, theWitness (count 1)
+CASE added foundation/tests/bench-command/the-proof-on-a-real-instance.test.ts > piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; steps 03 and 17 said in-lines=0, 12 explained, 19 rows=given; the looks hold the auditor's own lines, written out; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > the package exports what this file uses: theBenchCommand (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down refused (LOCK_REFUSED, exit 2) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_DOWN with exit 1 (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_ABSENT and more after it, exit 0 (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down not ending (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down that could not be started (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying the instance still stands (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying a foreign instance (exit 5) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it not ending (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down refused (LOCK_REFUSED, exit 2) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_DOWN with exit 1 (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_ABSENT and more after it, exit 0 (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down not ending (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down that could not be started (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying the instance still stands (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying a foreign instance (exit 5) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12) (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it not ending (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > not proved after a red step: the instance's line says removal-failed, and the run is red at the first step that failed — BENCH_RED step=clean-snapshot (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > §9.1 item 6: the removal's down, and no other program, is started with DXB_FOUNDATION_LOCK_WAIT=200 and bounded at 320 s; the legs' own downs are not (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 01 typecheck: its first program could not be started → BENCH_RED step=typecheck said=did-not-run ENOENT, no make started: no down, no status after the opening's, BENCH_INSTANCE none-made, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 02 clean-up: its first program could not be started → BENCH_RED step=clean-up said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 03 clean-inventory: its first program could not be started → BENCH_RED step=clean-inventory said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 04 clean-chain: its first program could not be started → BENCH_RED step=clean-chain said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 05 clean-snapshot: its first program could not be started → BENCH_RED step=clean-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 06 clean-outside: its first program could not be started → BENCH_RED step=clean-outside said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 07 clean-separation: its first program could not be started → BENCH_RED step=clean-separation said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 08 clean-rows: its first program could not be started → BENCH_RED step=clean-rows said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 09 auditor: its first program could not be started → BENCH_RED step=auditor said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 10 look-snapshot: its first program could not be started → BENCH_RED step=look-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 11 look-outside: its first program could not be started → BENCH_RED step=look-outside said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 12 look-separation: its first program could not be started → BENCH_RED step=look-separation said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 13 look-rows: its first program could not be started → BENCH_RED step=look-rows said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 14 clean-down: its first program could not be started → BENCH_RED step=clean-down said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 15 upgrade-from: its chain-at could not be started → BENCH_RED step=upgrade-from said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 16 upgrade-up: its first program could not be started → BENCH_RED step=upgrade-up said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 17 upgrade-inventory: its first program could not be started → BENCH_RED step=upgrade-inventory said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 18 upgrade-chain-at-from: its first program could not be started → BENCH_RED step=upgrade-chain-at-from said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 19 upgrade-rows-given: its first program could not be started → BENCH_RED step=upgrade-rows-given said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 20 upgrade-chain: its first program could not be started → BENCH_RED step=upgrade-chain said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 21 upgrade-snapshot: its first program could not be started → BENCH_RED step=upgrade-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 22 upgrade-rows-kept: its first program could not be started → BENCH_RED step=upgrade-rows-kept said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 23 upgrade-outside: its first program could not be started → BENCH_RED step=upgrade-outside said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 24 upgrade-separation: its first program could not be started → BENCH_RED step=upgrade-separation said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 25 upgrade-down: its first program could not be started → BENCH_RED step=upgrade-down said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 26 battery: its first program could not be started → BENCH_RED step=battery said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > started after a program that could not be started — every step's in turn; before any make (step 01), none > step 27 locks: its first program could not be started → BENCH_RED step=locks said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > asked again after the battery and the locks: on a green whole the removal's down and status come after the locks — and an instance the battery left standing is removed, said removed=INSTANCE_DOWN, and the run is green (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > after the last step of --only proof (25 removed the instance already): the removal is asked all the same, and says removed=INSTANCE_ABSENT (count 1)
+CASE added foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 6, 12) > after a red step while an instance stands (red at 09, auditor): the removal's down removes it — removed=INSTANCE_DOWN (count 1)
+CASE added foundation/tests/bench-command/the-upgrade.test.ts > piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > whole: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green (count 1)
+CASE added foundation/tests/bench-command/the-upgrade.test.ts > piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > proof: with a rows file — one input to psql: first the guard carrying the sysid step 16 answered, 7700000000000000002, then the file's bytes unchanged — inside the bench's database container, inspected first by its own id, as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green (count 1)
+CASE removed foundation/tests/bench-command/every-step-red.test.ts > piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 02 clean-up > the right exit with a wrong last line from its program 1: "LOCK_REFUSED", exit 0 → BENCH_RED step=clean-up said=LOCK_REFUSED (count 1)
+CASE removed foundation/tests/bench-command/every-step-red.test.ts > piece 13d — every step in turn made red, three ways (SPEC §8.7 A.3) > step 16 upgrade-up > the right exit with a wrong last line from its program 1: "LOCK_REFUSED", exit 0 → BENCH_RED step=upgrade-up said=LOCK_REFUSED (count 1)
+CASE removed foundation/tests/bench-command/only-proof.test.ts > piece 13d — --only proof (SPEC §8.7 A.2) > every script of A.3 for steps 02–25, run as the proof: red at the same step, never BENCH_GREEN > step 02 clean-up: the right exit with a wrong last line from its program 1: "LOCK_REFUSED", exit 0 → BENCH_RED step=clean-up said=LOCK_REFUSED (count 1)
+CASE removed foundation/tests/bench-command/only-proof.test.ts > piece 13d — --only proof (SPEC §8.7 A.2) > every script of A.3 for steps 02–25, run as the proof: red at the same step, never BENCH_GREEN > step 16 upgrade-up: the right exit with a wrong last line from its program 1: "LOCK_REFUSED", exit 0 → BENCH_RED step=upgrade-up said=LOCK_REFUSED (count 1)
+CASE removed foundation/tests/bench-command/the-proof-on-a-real-instance.test.ts > piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; the three looks stand in the run's directory and theLook explains them against the live committed texts; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT (count 1)
+CASE removed foundation/tests/bench-command/the-proof-on-a-real-instance.test.ts > piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > the names this file uses are exported: theBenchCommand, startClosed, theWitness, theLook, and the chain's inLinesOf (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down not ending (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down refused (LOCK_REFUSED, exit 2) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_ABSENT and more after it, exit 0 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down saying INSTANCE_DOWN with exit 1 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: down that could not be started (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it not ending (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying a foreign instance (exit 5) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > --only proof: status after it saying the instance still stands (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down not ending (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down refused (LOCK_REFUSED, exit 2) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_ABSENT and more after it, exit 0 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_DOWN and more after it, exit 0 (§9.1 item 12: the word whole) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down saying INSTANCE_DOWN with exit 1 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: down that could not be started (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it not ending (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying INSTANCE_ABSENT and more after it, exit 0 (§9.1 item 12) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying a foreign instance (exit 5) (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after an all-green run → BENCH_INSTANCE removal-failed said=<what said so>, BENCH_RED step=removal, exit 1 > the whole: status after it saying the instance still stands (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 01 typecheck: its first program could not be started → BENCH_RED step=typecheck said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 02 clean-up: its first program could not be started → BENCH_RED step=clean-up said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 03 clean-inventory: its first program could not be started → BENCH_RED step=clean-inventory said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 04 clean-chain: its first program could not be started → BENCH_RED step=clean-chain said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 05 clean-snapshot: its first program could not be started → BENCH_RED step=clean-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 06 clean-outside: its first program could not be started → BENCH_RED step=clean-outside said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 07 clean-separation: its first program could not be started → BENCH_RED step=clean-separation said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 08 clean-rows: its first program could not be started → BENCH_RED step=clean-rows said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 09 auditor: its first program could not be started → BENCH_RED step=auditor said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 10 look-snapshot: its first program could not be started → BENCH_RED step=look-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 11 look-outside: its first program could not be started → BENCH_RED step=look-outside said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 12 look-separation: its first program could not be started → BENCH_RED step=look-separation said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 13 look-rows: its first program could not be started → BENCH_RED step=look-rows said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 14 clean-down: its first program could not be started → BENCH_RED step=clean-down said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 15 upgrade-from: its chain-at could not be started → BENCH_RED step=upgrade-from said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 16 upgrade-up: its first program could not be started → BENCH_RED step=upgrade-up said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 17 upgrade-inventory: its first program could not be started → BENCH_RED step=upgrade-inventory said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 18 upgrade-chain-at-from: its first program could not be started → BENCH_RED step=upgrade-chain-at-from said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 19 upgrade-rows-given: its first program could not be started → BENCH_RED step=upgrade-rows-given said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 20 upgrade-chain: its first program could not be started → BENCH_RED step=upgrade-chain said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 21 upgrade-snapshot: its first program could not be started → BENCH_RED step=upgrade-snapshot said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 22 upgrade-rows-kept: its first program could not be started → BENCH_RED step=upgrade-rows-kept said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 23 upgrade-outside: its first program could not be started → BENCH_RED step=upgrade-outside said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 24 upgrade-separation: its first program could not be started → BENCH_RED step=upgrade-separation said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 25 upgrade-down: its first program could not be started → BENCH_RED step=upgrade-down said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 26 battery: its first program could not be started → BENCH_RED step=battery said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > started after a program that could not be started — every step's in turn > step 27 locks: its first program could not be started → BENCH_RED step=locks said=did-not-run ENOENT, the removal after it, the witness stopped (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > --only proof: step 02 clean-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > --only proof: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > a last line that only begins with the word — 'INSTANCE_STANDS later', exit 3 — is no INSTANCE_STANDS: red at 16, and the removal runs as after any red step (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > an instance that stands under the second leg's up (made beside the run, after step 14 removed its own): step 16 red, nothing removed — the model's instance still stands (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > the whole: step 02 clean-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 2: a bench up that answers INSTANCE_STANDS is red at its step, and the run then owns no instance — no down is started, BENCH_INSTANCE not-this-runs said=INSTANCE_STANDS > the whole: step 16 upgrade-up's up answering INSTANCE_STANDS, exit 3 (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > after a red step while an instance stands (red at 09, auditor): the removal's down removes it — removed=INSTANCE_DOWN (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > after the last step of --only proof (25 removed the instance already): the removal is asked all the same, and says removed=INSTANCE_ABSENT (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > asked again after the battery and the locks: on a green whole the removal's down and status come after the locks — and an instance the battery left standing is removed, said removed=INSTANCE_DOWN, and the run is green (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > not proved after a red step: the instance's line says removal-failed, and the run is red at the first step that failed — BENCH_RED step=clean-snapshot (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > the package exports what this file uses: theBenchCommand (count 1)
+CASE removed foundation/tests/bench-command/the-removal.test.ts > piece 13d — the removal (SPEC §8.4, §8.7 A.7, §9.1 items 2, 6, 12) > §9.1 item 6: the removal's down, and no other program, is started with DXB_FOUNDATION_LOCK_WAIT=200 and bounded at 320 s; the legs' own downs are not (count 1)
+CASE removed foundation/tests/bench-command/the-upgrade.test.ts > piece 13d — the upgrade's rules (SPEC §8.4 steps 15–19, §8.7 A.6, §9.1 items 4, 13) > the rows given > with a rows file: its bytes given once, to psql inside the bench's database container — inspected first by its own id — as supabase_admin, ON_ERROR_STOP on, read from stdin, within 60 s; the rows seen given; green (count 1)
+PROTECTED changed foundation/lock/src/cli.ts
+PROTECTED changed foundation/lock/src/git.ts
+PROTECTED changed foundation/lock/src/verify.ts
+PROTECTED added foundation/lock/src/whole.ts
+PROTECTED changed foundation/tests/bench-command/every-step-red.test.ts
+PROTECTED added foundation/tests/bench-command/fixtures/the-docker.ts
+PROTECTED changed foundation/tests/bench-command/fixtures/the-model.ts
+PROTECTED changed foundation/tests/bench-command/fixtures/the-run.ts
+PROTECTED changed foundation/tests/bench-command/fixtures/the-steps.ts
+PROTECTED changed foundation/tests/bench-command/fixtures/the-stops.ts
+PROTECTED changed foundation/tests/bench-command/fixtures/the-ways.ts
+PROTECTED changed foundation/tests/bench-command/fixtures/the-world.ts
+PROTECTED added foundation/tests/bench-command/fixtures/what-the-run-keeps.ts
+PROTECTED added foundation/tests/bench-command/only-what-it-made.test.ts
+PROTECTED added foundation/tests/bench-command/the-guard-before-the-rows.test.ts
+PROTECTED added foundation/tests/bench-command/the-guard-on-a-real-instance.test.ts
+PROTECTED changed foundation/tests/bench-command/the-proof-on-a-real-instance.test.ts
+PROTECTED changed foundation/tests/bench-command/the-removal.test.ts
+PROTECTED changed foundation/tests/bench-command/the-upgrade.test.ts
+PROTECTED added foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts
+PROTECTED added foundation/tests/bench/fixtures/package-sources.ts
+PROTECTED changed foundation/tests/bench/fixtures/real-bench.ts
+LOCK_WRITTEN piece=piece-13 cases=915 protected=153
+== lock piece-13 exit=0 11:07:58
