@@ -16,6 +16,7 @@ import { oneRunnerAtATime } from "./cases/one-runner.ts";
 import { sessionsAndUpgrade } from "./cases/sessions-and-upgrade.ts";
 import { theCheck } from "./cases/the-check.ts";
 import { theCommand } from "./cases/the-command.ts";
+import { thePositions } from "./cases/the-positions.ts";
 import { theTarget } from "./cases/the-target.ts";
 import { removeTheChainRoots } from "./fixtures/chain-on-disk.ts";
 import { valueOf } from "./fixtures/looking.ts";
@@ -91,6 +92,7 @@ describe("the harness — seen to work before a case rests on it", { timeout: CA
 
 builtFromNothing();
 theBootstrap();
+thePositions();
 theCheck();
 failingFiles();
 sessionsAndUpgrade();

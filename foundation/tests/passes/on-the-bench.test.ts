@@ -5,6 +5,7 @@ import { CASE_MS, databasesLeft, databasesMade } from "../chain/fixtures/throwaw
 import { functionsBeginWithTheirOwn } from "./cases/functions-begin-with-their-own.ts";
 import { functionsBuiltAndReplaced } from "./cases/functions-built-and-replaced.ts";
 import { functionsFailing } from "./cases/functions-failing.ts";
+import { functionsGrantsTakenBack } from "./cases/functions-grants-taken-back.ts";
 import { functionsManifest } from "./cases/functions-manifest.ts";
 import { functionsOneSessionEach } from "./cases/functions-one-session-each.ts";
 import { passesInOneRun } from "./cases/passes-in-one-run.ts";
@@ -61,6 +62,7 @@ functionsBeginWithTheirOwn();
 functionsManifest();
 functionsFailing();
 functionsOneSessionEach();
+functionsGrantsTakenBack();
 referenceReconciled();
 referenceMarkedAndJudged();
 referenceReadsTheSame();

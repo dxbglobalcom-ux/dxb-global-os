@@ -7,6 +7,7 @@ import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { aProcessBeats } from "./cases/a-process-beats.ts";
 import { atFirst } from "./cases/at-first.ts";
+import { everyDoorInTheHouseForm } from "./cases/every-door-in-the-house-form.ts";
 import { namesNothingBorrowsNoOne } from "./cases/names-nothing-borrows-no-one.ts";
 import { noLoginReachesTheTable } from "./cases/no-login-reaches-the-table.ts";
 import { theChainAgain } from "./cases/the-chain-again.ts";
@@ -67,6 +68,7 @@ describe("piece 8 — the liveness table and the first door on a fresh instance:
     expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=7 standing=7 functions=2 reference=0");
   });
 
+  everyDoorInTheHouseForm(aCase);
   atFirst(aCase);
   aProcessBeats(aCase);
   namesNothingBorrowsNoOne(aCase);

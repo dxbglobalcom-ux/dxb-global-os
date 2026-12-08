@@ -18,9 +18,12 @@ import { theOwnerSays, theRows } from "../fixtures/the-table.ts";
 // The real chain is seven schema files and two function files (piece 9 added the fifth and the second, piece 10 the
 // sixth and the seventh); a second run
 // applies none of the schema files, runs both function files again, and the rows the fourth file wrote stand as the beats left them — read whole by the owner, and by the chain's own `rows --kept`.
-// §10.2.2 adds the beats after such a run, which makes the door again. §10.1 is the chain's named limit: a run
+// §10.2.2 adds the beats after such a run, which makes the door again. §10.1 was the chain's named limit: a run
 // applies and does not judge what stands, so a grant the door's file does not take back, and one the ledgered schema
-// file does not give again, both outlive a green run — and the snapshot's check names each.
+// file does not give again, both outlived a green run. Piece 14 (its SPEC §6.3 item 2) turned the first half: the
+// functions pass takes every grant on a door but its owner's before the door's file runs, so the next run leaves the
+// door's grants what its file says. The schema's half stands as it was — a schema file runs once — and the snapshot's
+// check names it.
 
 /** `chain up` on an instance the chain already built: nothing to apply, the seven files standing, the two function files run again — exit 0. */
 async function expectTheChainGreenAgain(): Promise<void> {
@@ -39,6 +42,10 @@ const THE_DRIFTS_TAKEN_BACK = ["revoke execute on function os.liveness_beat() fr
 
 /** One beat tried on the login's own session, in a transaction rolled back: its answer. */
 const aBeatTriedBy = (login: FoundationLogin): Promise<string[]> => asItself(login, (client) => answersTo(client, [BEAT]));
+
+/** Whether os_reader may execute the door, by the server's own judgement, asked by the installer. */
+const theReaderMayCallTheDoor = (): Promise<unknown> =>
+  onTheInstance((installer) => valueOf(installer, "select pg_catalog.has_function_privilege('os_reader', 'os.liveness_beat()'::pg_catalog.regprocedure, 'EXECUTE')"));
 
 export function theChainAgain(aCase: Step): void {
   aCase("T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=7 functions=2 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the three of os.liveness and the clock's version row) → ROWS_KEPT rows=4 sequences=0", 4 * COMMAND_MS + LOOK_MS, async () => {
@@ -74,7 +81,7 @@ export function theChainAgain(aCase: Step): void {
     for (const login of CALLERS) await expectOwnRowAlone(login, () => beatBy(login));
   });
 
-  aCase("§10.1 the chain's named limit, with what sees it: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is still CHAIN_GREEN applied=0 standing=7 functions=2 reference=0; snapshot --check on the text taken before says exactly those two grant lines and SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the intake's beat is 42501 at the schema, and os_reader's too; the owner puts both back: SNAPSHOT_EQUAL, and the intake beats again", 5 * COMMAND_MS + LOOK_MS, async () => {
+  aCase("§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=7 functions=2 reference=0 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again", 5 * COMMAND_MS + LOOK_MS, async () => {
     const directory = mkdtempSync(join(tmpdir(), "dxb-foundation-liveness-"));
     try {
       const taken = await snapshotPrinted();
@@ -83,17 +90,14 @@ export function theChainAgain(aCase: Step): void {
       writeFileSync(asItStood, taken.stdout);
       try {
         for (const drift of THE_DRIFTS) await theOwnerSays(drift);
+        // The planting is seen: the door's grant stands before the run.
+        expect(await theReaderMayCallTheDoor()).toBe(true);
         await expectTheChainGreenAgain();
+        expect(await theReaderMayCallTheDoor()).toBe(false);
         const said = await check(asItStood);
-        expect(said.lines, shown(said)).toEqual([
-          "+ grant function os.liveness_beat() to os_reader EXECUTE option f by os_owner stored",
-          "- grant schema os to os_intake USAGE option f by os_owner stored",
-          "SNAPSHOT_RED expected_only=1 database_only=1",
-        ]);
+        expect(said.lines, shown(said)).toEqual(["- grant schema os to os_intake USAGE option f by os_owner stored", "SNAPSHOT_RED expected_only=1 database_only=0"]);
         expect(said.code).toBe(1);
         expect(await aBeatTriedBy("os_intake")).toEqual([refusedAtTheSchema("os")]);
-        // EXECUTE alone opens nothing: the reader holds no USAGE on os.
-        expect(await aBeatTriedBy("os_reader")).toEqual([refusedAtTheSchema("os")]);
       } finally {
         for (const statement of THE_DRIFTS_TAKEN_BACK) await theOwnerSays(statement);
       }

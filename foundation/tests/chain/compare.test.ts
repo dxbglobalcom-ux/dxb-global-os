@@ -113,6 +113,29 @@ describe("compare — each offence of the disk against the ledger", () => {
   });
 });
 
+// Piece 14's SPEC §6.3 item 1: the positions are judged where the ledger is read — a ledger whose positions are not
+// 0…n without a gap is ledger-unknown before compare is asked (cases/the-positions.ts, on the bench). compare is given
+// the rows of kind schema and reads their order alone; these pin what it says of the row sets it can be given.
+describe("compare — the rows' order, never their positions", () => {
+  it("rows at 1 and 3 answer as rows at 1 and 2: no offence, and the file after them pending", () => {
+    const gapped = [ledgered(1, "0001-a.sql", HASH_A), ledgered(3, "0002-b.sql", HASH_B)];
+    expect(compare([A, B, C], gapped)).toEqual({ offences: [], pending: [C] });
+    expect(compare([A, B, C], [ledgered(1, "0001-a.sql", HASH_A), ledgered(2, "0002-b.sql", HASH_B)])).toEqual({ offences: [], pending: [C] });
+  });
+
+  it("one file's row at 8 answers as at 1: no offence, and the second file pending — the probe of the stage's audit", () => {
+    expect(compare([A, B], [ledgered(8, "0001-a.sql", HASH_A)])).toEqual({ offences: [], pending: [B] });
+  });
+
+  it("rows given out of order are read by position: a row at 8 given before the row at 1 is said reordered when its number is the lower", () => {
+    expect(compare([A, B, C], [ledgered(8, "0002-b.sql", HASH_B), ledgered(1, "0001-a.sql", HASH_A)])).toEqual({ offences: [], pending: [C] });
+    expect(compare([A, B, C], [ledgered(8, "0001-a.sql", HASH_A), ledgered(1, "0002-b.sql", HASH_B)])).toEqual({
+      offences: [{ kind: "reordered", detail: "0001-a.sql" }],
+      pending: [],
+    });
+  });
+});
+
 describe("compare — several faults at once", () => {
   it("says every one, by kind as SPEC §4 lists them, and nothing is pending", () => {
     const ledger = [
