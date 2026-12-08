@@ -4640,5 +4640,13 @@
     "conditions": "Said when the lead reported the reading of the maker's pages (stage 1, M1). The reading stays as a record of what the pages say; no risk, choice or recommendation is drawn from it.",
     "session": "Fable 5.2 session 6c52e4a4 (the foundation's lead) — dictated by him in the conversation, 2026-12-08 about 15:05.",
     "where": ".planning/quick/20261117-temel/stage-1/M1/MEASURED.md · .planning/quick/20261117-temel/stage-1/BUILD.md §5"
+  },
+  "foundation-helpers-opus-high-or-max-medium-only-simple-reading-2026-12-08": {
+    "date": "2026-12-08",
+    "what": "In the build of the holding's foundation the helpers are Opus 5.5 at high or at max. Opus at medium, or Sonnet at high, is for simple work only — simple reading and bringing the lead something. The construction door's helper seat, which said medium, is corrected to high on his yes.",
+    "verbatim": "Bak bu temeli oluştururken sadece Opus High, Opus Max yardımcılar olarak kullanılıyor. … Opus Medium'a ne yaptırıyorsun sen? Opus Medium zeki biri değil ki … Kota hassasiyetiyle çalışın ama kaliteden de ödün vermeyin. || Opus sadece çok basit işlerde, yani basit okunabilecek işlerde size bir şeyler getirmede güzel, yani normal işlerde Opus Medium'u kullanabilirsiniz. Basit işlerde. Veya Sonnet High. … Tamam, düzelt. Opus High olarak düzelt.",
+    "conditions": "Said after the lead had opened two reading helpers at Opus medium, as the door's seat then read. The lead asked whether the door's line should be corrected to Opus high for the foundation; his answer was yes. His question in the same message — whether the way of managing the lead described should be saved as a door of its own — is not decided by this entry.",
+    "session": "Fable 5.2 session 44f48551 (the foundation's lead) — dictated by him in the conversation, 2026-12-08 about 15:17 and 15:21.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §3 (the Helper seat)"
   }
 }
