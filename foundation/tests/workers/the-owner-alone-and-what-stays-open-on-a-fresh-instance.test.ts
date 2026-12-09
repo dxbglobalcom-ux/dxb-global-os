@@ -5,16 +5,19 @@ import { PROVED_GONE_MS, command, removeTheInstanceAndProveItGone, tail } from "
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
+import { nobodyButTheOwnerOverEveryLogin } from "./cases/nobody-but-the-owner-over-every-login.ts";
 import { nobodyButTheOwner } from "./cases/nobody-but-the-owner.ts";
+import { whatStaysOpenOnceWritten } from "./cases/what-stays-open-once-written.ts";
 import { whatStaysOpen } from "./cases/what-stays-open.ts";
 import { CHAIN_UP } from "./fixtures/the-root.ts";
 
-// Piece 18's SPEC §5 T1.12 and T1.14 — nobody but the owner, and what stays open, held as it is — with the count of the
-// real chain after the piece. One module on an instance made for it: it begins with `fresh` and ends with `down`. The
-// set-up — the instance, the real chain, the logins — is ordered steps: once one has failed, the later ones fail at once
-// and do nothing. The cases are in order but are not steps of one another: each runs once the set-up stood, and puts
-// back what it changed — a grant it planted, inside a `finally` — or acts in transactions it rolls back. So a case that
-// fails stops no other, and without the piece's files each case is red by itself and says why.
+// Piece 18's SPEC §5 T1.12 and T1.14 — nobody but the owner, over every login too, and what stays open, held as it is,
+// once written too — with the count of the real chain after the piece. One module on an instance made for it: it begins
+// with `fresh` and ends with `down`. The set-up — the instance, the real chain, the logins — is ordered steps: once one
+// has failed, the later ones fail at once and do nothing. The cases are in order but are not steps of one another: each
+// runs once the set-up stood, and puts back what it changed — a grant it planted, inside a `finally` — or acts in
+// transactions it rolls back. So a case that fails stops no other, and without the piece's files each case is red by
+// itself and says why.
 
 const step = orderedSteps();
 let theSetUpStood = false;
@@ -59,7 +62,9 @@ describe("piece 18 — the owner alone and what stays open, on a fresh instance:
   });
 
   nobodyButTheOwner(aCase);
+  nobodyButTheOwnerOverEveryLogin(aCase);
   whatStaysOpen(aCase);
+  whatStaysOpenOnceWritten(aCase);
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);

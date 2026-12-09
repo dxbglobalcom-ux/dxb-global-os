@@ -76,6 +76,13 @@ describe("piece 18 — the shape's two files, without the bench", () => {
     }
   });
 
+  it("neither file makes a subtransaction — outside its comments and its string literals, no `do` block and no savepoint — so each table it makes is written in its ledger row's own transaction, as T1.12's reading of the catalogue asks (cases/nobody-but-the-owner.ts, its limit). The instrument: the same matcher finds a `do` block with an exception handler, and a savepoint, in a text that holds them", () => {
+    const aSubtransaction = /\bdo\b|\bsavepoint\b/gi;
+    for (const name of SCHEMA_FILES) expect(statementsOf(name).match(aSubtransaction), name).toBeNull();
+    const holdingBoth = "do $$ begin create table os.t (id uuid); exception when others then null; end $$;\nsavepoint a; create table os.u (id uuid); release savepoint a;";
+    expect(holdingBoth.match(aSubtransaction)).toEqual(["do", "savepoint", "savepoint"]);
+  });
+
   it("every key of the two files is NO ACTION, as the removals T1 refuses ask — neither file says on delete or on update, deferrable or initially; and no file of db/reference names one of the ten tables: no vocabulary is made (SPEC §2 decision 4)", () => {
     for (const name of SCHEMA_FILES) {
       const code = statementsOf(name);

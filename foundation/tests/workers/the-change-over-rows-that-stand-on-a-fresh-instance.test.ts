@@ -93,26 +93,29 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
     });
   });
 
-  aCase("T3 the rewritten rule holds for the rows that stood: an agent made by the case — a department, a walled seat role, the agent, under keys of the case's own — given to each of the six rows that stood before the delivery, the CEO's, the four logins' and the second human's, is refused at the rule, each (23514 principals_stands_for_check); every constraint asked; in a transaction rolled back, the six then read by their keys, each with no agent", LOOK_MS, async () => {
+  aCase("T3 the rewritten rule holds for the rows that stood: six agents made by the case — a department, a walled seat role and the six agents in it, under keys of the case's own — and each of the six rows that stood before the delivery, the CEO's, the four logins' and the second human's, given an agent of its own, no other try's, is refused at the rule, each (23514 principals_stands_for_check): a try wrongly taken leaves the other five judged at the rule, not at the agent's unique key; every constraint asked; in a transaction rolled back, the six then read by their keys, each with no agent, and the six agents read back", LOOK_MS, async () => {
     const K = keysOf(33, 2);
     const { slug } = slugsOf(33, 2);
-    const theAgent = agent(K(3), slug("agent"), K(2), K(1), "active");
-    const givenTheAgent = (whose: string, id: string): Act => [`${whose} given the case's agent`, ["update os.principals set agent_id = $2 where id = $1", [id, K(3)]], "23514 principals_stands_for_check"];
+    const theSix: readonly (readonly [whose: string, id: string])[] = [
+      ["the CEO's row", THE_CEOS],
+      ["os_engine's row", THE_LOGINS_ROWS.os_engine],
+      ["os_executor's row", THE_LOGINS_ROWS.os_executor],
+      ["os_intake's row", THE_LOGINS_ROWS.os_intake],
+      ["os_reader's row", THE_LOGINS_ROWS.os_reader],
+      ["the second human's row", THE_SECOND_HUMANS],
+    ];
+    /** The agent of the `nth` try, under the case's key 10 + nth: no two tries name one agent. */
+    const agents = theSix.map((_, nth) => agent(K(10 + nth), slug(`agent-${nth + 1}`), K(2), K(1), "active"));
     const acts: Act[] = [
       ["set-up: a department", inserted("departments", department(K(1), slug("studio"))), ACCEPTED],
       ["set-up: a walled seat role", inserted("seat_roles", seatRole(K(2), slug("walled"), "walled")), ACCEPTED],
-      ["set-up: an agent in it", inserted("agents", theAgent), ACCEPTED],
-      givenTheAgent("the CEO's row", THE_CEOS),
-      givenTheAgent("os_engine's row", THE_LOGINS_ROWS.os_engine),
-      givenTheAgent("os_executor's row", THE_LOGINS_ROWS.os_executor),
-      givenTheAgent("os_intake's row", THE_LOGINS_ROWS.os_intake),
-      givenTheAgent("os_reader's row", THE_LOGINS_ROWS.os_reader),
-      givenTheAgent("the second human's row", THE_SECOND_HUMANS),
+      ...agents.map((one, nth): Act => [`set-up: agent ${nth + 1} in it`, inserted("agents", one), ACCEPTED]),
+      ...theSix.map(([whose, id], nth): Act => [`${whose} given agent ${nth + 1}`, ["update os.principals set agent_id = $2 where id = $1", [id, K(10 + nth)]], "23514 principals_stands_for_check"]),
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
       expect(rowsWithoutHim(await byKeys(owner, "os.principals", THE_SIX_KEYS), road.bound)).toEqual(THE_SIX_AFTER);
-      expect(await byKeys(owner, "os.agents", [K(3)])).toEqual([theAgent]);
+      expect(await byKeys(owner, "os.agents", agents.map((one) => String(one.id)))).toEqual(agents);
     });
   });
 

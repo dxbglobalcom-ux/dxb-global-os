@@ -8,7 +8,6 @@ import { ACCEPTED, asExpected, committed, type Act } from "../../shape/fixtures/
 import { rowsPrinted } from "../../upgrade/fixtures/the-rows.ts";
 import {
   AT_FILE_ELEVEN,
-  BOUND,
   THE_ROWS_AT_FILE_ELEVEN,
   THE_SECOND_HUMAN,
   THE_SIX_AT_FILE_ELEVEN,
@@ -17,6 +16,7 @@ import {
   theChainAtFileEleven,
   theChainSaid,
   theSixRead,
+  withNoSignIn,
   withoutHim,
   type TheRoad,
 } from "../fixtures/the-rows-that-stand.ts";
@@ -53,9 +53,8 @@ export function theRoadToFileEleven(step: Step, road: TheRoad): void {
     expect(said.lastLine, tailOf(said)).toMatch(/^LOGINS_SET logins=4 /);
     expect(said.code).toBe(0);
     const bound = await ceo();
-    // Asked as a boolean, the step's own output shown with the sign-in its answer carries said <bound>: a red here prints none.
-    const shownWithoutTheSignIn = tailOf(bound).replace(/sign_in=[0-9a-f-]{36}/g, `sign_in=${BOUND}`);
-    expect(boundOn(road.sysid).test(bound.lastLine), `CEO_BOUND sign_in=<uuid> sysid=${road.sysid}, said: ${shownWithoutTheSignIn}`).toBe(true);
+    // Asked as a boolean, the step's own output shown with every value of a sign-in's form masked: a red here prints none.
+    expect(boundOn(road.sysid).test(bound.lastLine), `CEO_BOUND sign_in=<uuid> sysid=${road.sysid}, said: ${withNoSignIn(tailOf(bound))}`).toBe(true);
     expect(bound.code).toBe(0);
     road.bound = boundOn(road.sysid).exec(bound.lastLine)?.[1] ?? "";
   });

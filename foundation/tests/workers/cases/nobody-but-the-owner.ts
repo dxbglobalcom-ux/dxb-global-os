@@ -27,6 +27,9 @@ import { HASH } from "../fixtures/the-workers.ts";
 // wrote the ledger row of a schema file numbered after 0011 AND not after 0013: bounded on both sides, so that the next
 // piece's tables do not move this lock (the first case shows the upper bound at work). The ten names are literals of
 // the assertions, never of the selection. The transaction ids are compared with xid's own equality: no order is read.
+// Its limit: a table a file made inside a subtransaction — a `do` block with an exception handler, or a savepoint —
+// would carry that subtransaction's id, not the ledger row's, and would be read as older; no file of the chain makes a
+// table so, and without-the-bench.test.ts holds that 0012 and 0013 have no `do` block and no savepoint.
 
 /** Every ordinary table of os; `made` is true for those whose making transaction wrote the ledger row of a schema file numbered after 0011 and not after `upTo`. */
 const THE_TABLES = (upTo: string) => `

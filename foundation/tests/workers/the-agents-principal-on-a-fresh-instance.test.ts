@@ -10,6 +10,7 @@ import { COMMAND_MS, DESTROY_MS, MAKE_MS, type Step } from "../roles/fixtures/th
 import { COMMITTED_UNDER, noSessionIsAnsweredAnAgentsRow } from "./cases/no-session-is-answered-an-agents-row.ts";
 import { theAgentsPrincipal, whatTheCasesTookBack } from "./cases/the-agents-principal.ts";
 import { CHAIN_UP } from "./fixtures/the-root.ts";
+import { withNoSignIn } from "./fixtures/the-rows-that-stand.ts";
 
 // Piece 18's SPEC §5 T1.7 — the agent's principal: os.principals as db/schema/0012-who-works.sql leaves it, its rule
 // rewritten to admit an agent's principal, and no session answered an agent's row. One module on an instance made for
@@ -63,7 +64,8 @@ describe("piece 18 — the agent's principal, on a fresh instance: the seeded ro
     expect(said.lastLine, tailOf(said)).toMatch(/^LOGINS_SET logins=4 /);
     expect(said.code).toBe(0);
     const bound = await ceo();
-    expect(bound.lastLine, tailOf(bound)).toMatch(boundOn(sysid));
+    // Asked as a boolean, the step's own output shown with every value of a sign-in's form masked: a red here prints none.
+    expect(boundOn(sysid).test(bound.lastLine), `CEO_BOUND sign_in=<uuid> sysid=${sysid}, said: ${withNoSignIn(tailOf(bound))}`).toBe(true);
     expect(bound.code).toBe(0);
     hisBoundSignIn = boundOn(sysid).exec(bound.lastLine)?.[1] ?? "";
     theSetUpStood = true;

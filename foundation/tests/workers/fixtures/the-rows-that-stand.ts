@@ -48,6 +48,23 @@ export const THE_FOUR_FUNCTION_FILES = ["broadcast.sql", "fn_actor.sql", "fn_is_
 /** Its three vocabularies, piece 17's, by name — piece 18 brings none; a later piece's would not reach the root. */
 export const THE_THREE_VOCABULARY_FILES = ["channel_kinds.json", "platforms.json", "relationship_kinds.json"] as const;
 
+/**
+ * The bytes of the root's four function files and three vocabulary files as they stood at file 11, by their SHA-256 —
+ * measured 2026-12-09 by sha256sum on db/'s files, which no piece after 11 has changed. The root reads them from db/ as
+ * they are today: when one is no longer these bytes the root is no longer the chain as it stood at file 11, and the
+ * piece that changes such a file gives this root the earlier bytes as a fixture. The eleven schema files need no such
+ * literal: the ledger lines of the text at file 11 carry their hashes.
+ */
+export const THE_BYTES_AT_FILE_ELEVEN: Readonly<Record<string, string>> = {
+  "functions/broadcast.sql": "d1239101196b16b9fa81fd5e7d9bb20f103721f126d5338e0546524065a6a2ec",
+  "functions/fn_actor.sql": "e771849ccef095c8d728db56d6553f6f6bcd010d8adbcaf1b8faa5b644816ab1",
+  "functions/fn_is_ceo.sql": "5c29c450d716222ca33cc1b40225b22c24f8cc6d9faf17aa6af75b3f7f4c7645",
+  "functions/liveness_beat.sql": "e8e57949e3bad75158ab6c007471fbe96866901ee9587890512758f229bc7cbe",
+  "reference/channel_kinds.json": "569a3d3c63478e697a2a88f3d527e6071577252996fdfc47532b9cd04a6a3081",
+  "reference/platforms.json": "85a21a4a6b7161b171288d932069919632ac6efaea9109a1648384ea88b0ce22",
+  "reference/relationship_kinds.json": "cebebde03c88f673fbaa94d83b888a65c0ccd7c34420f4f9f18ff618377f8120",
+};
+
 /** A root of its own: schema/, functions/ and reference/ holding the files named above, each read from the repository's db/. */
 export function theChainAtFileEleven(): string {
   const root = chainRoot(Object.fromEntries(THE_ELEVEN_SCHEMA_FILES.map((name) => [name, readFileSync(join(REAL_ROOT, "schema", name))])));
@@ -95,9 +112,23 @@ export function withoutHim(text: string, bound: string): string {
   return text.split(bound).join(BOUND);
 }
 
-/** Rows read back, the CEO's sign-in said `<bound>` where it is the one the install bound, and `<another sign-in>` where it is another: no row shown prints an account's key. */
+/**
+ * Rows read back as a case may show them: the sign-in the install bound said `<bound>` wherever it stands — in every row,
+ * in every column, whole or inside a text — and the CEO's own sign-in said `<another sign-in>` where it is not the bound
+ * one, so that no row shown prints an account's key even when the bound value a case holds is not his row's. A bound
+ * value not kept as a uuid is refused with nothing of any row said.
+ */
 export const rowsWithoutHim = (rows: readonly Record<string, unknown>[], bound: string): Record<string, unknown>[] =>
-  rows.map((row) => (row.id !== THE_CEOS || row.sign_in === null ? row : { ...row, sign_in: row.sign_in === bound ? BOUND : "<another sign-in>" }));
+  rows.map((row) => {
+    const masked = JSON.parse(withoutHim(JSON.stringify(row), bound)) as Record<string, unknown>;
+    return row.id !== THE_CEOS || row.sign_in === null || row.sign_in === bound ? masked : { ...masked, sign_in: "<another sign-in>" };
+  });
+
+/** A sign-in's form — a uuid, with its hyphens or without, in either case. */
+const A_SIGN_INS_FORM = /\b[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\b/gi;
+
+/** A text with every value of a sign-in's form said `<a uuid>`: how a step's output is shown when the sign-in it bound is not known — when the step's own answer is what failed. */
+export const withNoSignIn = (text: string): string => text.replace(A_SIGN_INS_FORM, "<a uuid>");
 
 /** The six as they stand at file 11, as the contract writes them: the five as 0008 seeded them, the CEO's sign-in the install's, and the second human's as written — none with an agent. */
 export const THE_SIX_AT_FILE_ELEVEN: readonly Record<string, unknown>[] = [

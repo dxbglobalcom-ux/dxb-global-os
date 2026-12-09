@@ -6,7 +6,7 @@
 // own (`keysOf`, `slugsOf`) — no two cases meet on a key, a slug, a book's path or a model's name, and none is a seeded
 // row's. The five rows the chain seeds in os.principals are written here by hand from 0008 and SPEC §2 decision 10 —
 // not taken from the principals' own fixture, whose rows piece 18's T2 brings up after these tests are written.
-import { ACCEPTED, type Act, type Statement } from "../../shape/fixtures/the-owners-acts.ts";
+import { ACCEPTED, type Act, type ReadBack, type Statement } from "../../shape/fixtures/the-owners-acts.ts";
 
 const digits = (n: number, width: number): string => String(n).padStart(width, "0");
 
@@ -40,14 +40,26 @@ const KEY_OF: Readonly<Record<string, readonly string[]>> = {
   models: ["id"],
 };
 
+/** The row a statement must leave in os.<table>, read back by the table's key: `row`, whole. */
+const leaving = (table: string, row: Row): ReadBack => {
+  const key = KEY_OF[table];
+  if (key === undefined) throw new Error(`no key is written here for os.${table}`);
+  return { relation: `os.${table}`, key: Object.fromEntries(key.map((column) => [column, row[column]])), row };
+};
+
 /** The insert of `row` into os.<table>: its columns in the order written, each value a parameter — and the row it must leave, read back by the table's key when the insert is taken: the row as written. */
 export const inserted = (table: string, row: Row): Statement => {
   const columns = Object.keys(row);
   const sql = `insert into os.${table} (${columns.join(", ")}) values (${columns.map((_, at) => `$${at + 1}`).join(", ")})`;
-  const key = KEY_OF[table];
-  if (key === undefined) throw new Error(`no key is written here for os.${table}`);
-  return [sql, Object.values(row), { relation: `os.${table}`, key: Object.fromEntries(key.map((column) => [column, row[column]])), row }];
+  return [sql, Object.values(row), leaving(table, row)];
 };
+
+/**
+ * A change of one row of os.<table> — `sql` with its `values` — and the row it must leave, read back whole by the
+ * table's key as soon as the change is taken: `row`. Said in an act with `1`, the rows it must touch, the change is
+ * judged on both — so a step that touched its row and changed nothing is seen at that step, not hidden by the next.
+ */
+export const changed = (table: string, sql: string, values: readonly unknown[], row: Row): Statement => [sql, values, leaving(table, row)];
 
 export const department = (id: string, slug: string, name: string = "A department"): Row => ({ id, slug, name });
 

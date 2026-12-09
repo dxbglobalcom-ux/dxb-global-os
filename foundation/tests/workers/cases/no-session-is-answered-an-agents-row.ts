@@ -5,14 +5,18 @@ import { anAccountMade, hisSession, say, signedIn, theAccountRemoved, type Reque
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { answerOnItsOwn, refusedAtTheSchema, rolledBack, whoIs } from "../../separation/fixtures/attempts-forms.ts";
-import { ACCEPTED, asExpected, asTheOwner, byKeys, committed, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { ACCEPTED, asExpected, asTheOwner, byKeys, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { committedWhole, removedByKey, type Removal } from "../fixtures/rows-a-case-commits.ts";
 import { THE_LOGINS_ROWS, WHO_AM_I, agent, department, inserted, keysOf, principal, seatRole, slugsOf } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.7, its last sentence (§2 decision 10: os.fn_actor() does not change — an agent never opens a
 // session): no session is answered an agent's row. A real session of a login cannot see a row no transaction has
 // committed, so this case commits an agent and its principal under keys of its own — a department, a seat role, the
-// agent, the principal — and removes them in a `finally`, by key, the principal first, each removal touching its one
-// row. Every session is asked before the agent's principal is written and while it stands, and answers alike: each of
+// agent, the principal — its set-up judged before the commit, so that nothing half-written is committed
+// (fixtures/rows-a-case-commits.ts); and removes them in a `finally`, by key, the principal first, each removal tolerant
+// of a row never written and saying how many rows it touched. Whatever failed before the `finally`, what the removals
+// touched and what stands after them are judged after it — softly, beside each other — and only then is the first
+// failure thrown. Every session is asked before the agent's principal is written and while it stands, and answers alike: each of
 // os_engine, os_executor and os_intake its own seeded row; os_reader refused at the schema; the installer itself
 // refused the door (42501 — it holds no EXECUTE on os.fn_actor()), and answered nobody only under `set local role
 // os_owner`; and over HTTP, as piece 16's cases ask the data API (rpc/fn_is_ceo, the one door of os a signed-in client
@@ -62,7 +66,7 @@ async function theAnswers(second: Token): Promise<string[]> {
 }
 
 export function noSessionIsAnsweredAnAgentsRow(aCase: Step): void {
-  aCase("T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own, and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false; the four rows are then removed, each touching its one, and nothing stands under the case's keys", 6 * LOOK_MS, async () => {
+  aCase("T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own — the set-up judged before its commit, committed only whole — and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false; the four rows are then removed, each removal saying it touched its one, and nothing stands under the case's keys — both judged after the finally whatever failed before it", 6 * LOOK_MS, async () => {
     const K = keysOf(7, 5);
     const { slug } = slugsOf(7, 5);
     const theAgent = agent(K(3), slug("agent"), K(2), K(1), "active");
@@ -73,11 +77,11 @@ export function noSessionIsAnsweredAnAgentsRow(aCase: Step): void {
       ["an agent in it", inserted("agents", theAgent), ACCEPTED],
       ["the agent's principal", inserted("principals", itsPrincipal), ACCEPTED],
     ];
-    const removing: Act[] = [
-      ["removed by key: the agent's principal", ["delete from os.principals where id = $1", [K(4)]], ACCEPTED],
-      ["removed by key: the agent", ["delete from os.agents where id = $1", [K(3)]], ACCEPTED],
-      ["removed by key: the seat role", ["delete from os.seat_roles where id = $1", [K(2)]], ACCEPTED],
-      ["removed by key: the department", ["delete from os.departments where id = $1", [K(1)]], ACCEPTED],
+    const removals: Removal[] = [
+      ["removed by key: the agent's principal", "os.principals", K(4)],
+      ["removed by key: the agent", "os.agents", K(3)],
+      ["removed by key: the seat role", "os.seat_roles", K(2)],
+      ["removed by key: the department", "os.departments", K(1)],
     ];
     const standing = () =>
       asTheOwner(async (owner) => ({
@@ -91,15 +95,21 @@ export function noSessionIsAnsweredAnAgentsRow(aCase: Step): void {
       const secondsSession = await signedIn(second);
       expect.soft(await theAnswers(secondsSession), "before the agent's principal is written").toEqual(AS_BEFORE);
       let removed: string[] = [];
+      let failed: { error: unknown } | undefined;
       try {
-        expect(await committed(written), "the agent and its principal, committed").toEqual([...asExpected(written), `commit: ${ACCEPTED}`]);
+        // Judged before the commit: a set-up that does not answer as expected is rolled back whole, and the case fails here.
+        expect(await committedWhole(written), "the agent and its principal, committed whole or not at all").toEqual([...asExpected(written), `commit: ${ACCEPTED}`]);
         expect(await standing(), "the agent's principal stands").toEqual({ principals: [itsPrincipal], agents: [theAgent], seat_roles: 1, departments: 1 });
         expect.soft(await theAnswers(secondsSession), "with the agent's principal standing").toEqual(AS_BEFORE);
+      } catch (error) {
+        failed = { error };
       } finally {
-        removed = await committed(removing);
+        removed = await removedByKey(removals);
       }
-      expect(removed, "each removal by key took its one row").toEqual([...asExpected(removing), `commit: ${ACCEPTED}`]);
-      expect(await standing(), "nothing stands under the case's keys").toEqual({ principals: [], agents: [], seat_roles: 0, departments: 0 });
+      // Run whatever failed above: each is soft, so the two are said side by side; the first failure is thrown after them.
+      expect.soft(removed, "each removal by key, and the rows it touched").toEqual([...removals.map(([what]) => `${what}: touched 1`), `commit: ${ACCEPTED}`]);
+      expect.soft(await standing(), "nothing stands under the case's keys").toEqual({ principals: [], agents: [], seat_roles: 0, departments: 0 });
+      if (failed !== undefined) throw failed.error;
     } finally {
       expect(await theAccountRemoved(second.id), "the second account removed").toMatch(/^200 /);
     }

@@ -26,15 +26,17 @@ export function theDepartments(aCase: Step): void {
     });
   });
 
-  aCase("T1.1 the slug's forms: small letters, digits and single hyphens accepted, and one letter alone — each read back; a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, a letter outside a to z, or no slug at all refused (23514 departments_slug_check)", LOOK_MS, async () => {
+  aCase("T1.1 the slug's forms: small letters, digits and single hyphens accepted, one letter alone, and one that begins with a digit — each read back (a tool's slug may not begin so; a department's may); a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, a letter outside a to z, or no slug at all refused (23514 departments_slug_check)", LOOK_MS, async () => {
     const K = keysOf(1, 2);
     const { slug } = slugsOf(1, 2);
     const withDigits = department(K(1), slug("studio-2"), "A studio");
     const oneLetter = department(K(2), "d", "A studio");
+    const digitFirst = department(K(11), "1-t1-2-studio", "A studio");
     const sluggedAs = (n: number, form: string) => inserted("departments", department(K(n), form, "A studio"));
     const acts: Act[] = [
       ["small letters, digits and single hyphens", inserted("departments", withDigits), ACCEPTED],
       ["one letter alone", inserted("departments", oneLetter), ACCEPTED],
+      ["one that begins with a digit", inserted("departments", digitFirst), ACCEPTED],
       ["a capital", sluggedAs(3, "T1-1-2-studio"), "23514 departments_slug_check"],
       ["an underscore", sluggedAs(4, "t1_1_2_studio"), "23514 departments_slug_check"],
       ["a space", sluggedAs(5, "t1-1-2 studio"), "23514 departments_slug_check"],
@@ -45,7 +47,7 @@ export function theDepartments(aCase: Step): void {
       ["no slug at all", sluggedAs(10, ""), "23514 departments_slug_check"],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.departments", Array.from({ length: 10 }, (_, at) => K(at + 1)))).toEqual([withDigits, oneLetter]);
+      expect(await byKeys(owner, "os.departments", Array.from({ length: 11 }, (_, at) => K(at + 1)))).toEqual([withDigits, oneLetter, digitFirst]);
     });
   });
 

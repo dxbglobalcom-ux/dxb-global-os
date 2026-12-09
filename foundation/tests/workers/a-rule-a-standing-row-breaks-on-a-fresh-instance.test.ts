@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterAll, describe, expect } from "vitest";
 import { readInstances } from "@dxb-foundation/bench";
 import { orderedSteps } from "../bench/fixtures/ordered-steps.ts";
@@ -7,6 +9,7 @@ import { chainCommand } from "../chain/fixtures/command.ts";
 import { columnOf, standingOf } from "../chain/fixtures/looking.ts";
 import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
+import { ACCEPTED, actedOut } from "../shape/fixtures/the-owners-acts.ts";
 import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
 import { gated, theRoadToFileEleven } from "./cases/the-road-to-file-eleven.ts";
 import { CHAIN_UP } from "./fixtures/the-root.ts";
@@ -34,13 +37,18 @@ import {
 // human's written, the rows' text taken. Then a copy of the whole root, made by the case in a temporary directory, whose
 // 0012 differs from the true file in ONE place — its rewritten check asks an agent of a service's row, which each of the
 // four service rows that stand breaks — is delivered and refused at that file; what the refused file left is read, each
-// fact a case of its own; then the true files go up over it. Expected values from the contract and evidence/TRIAL-2.md.
+// fact a case of its own, the server's SQLSTATE among them — said apart, since the chain's line carries the message and
+// no code; then the true files go up over it. Expected values from the contract and evidence/TRIAL-2.md.
 // What the road does not prove is said in the green file (the-change-over-rows-that-stand-on-a-fresh-instance.test.ts).
 
 const step = orderedSteps();
 const road = aRoad();
 let theRefusalStood = false;
 let theTrueFilesStood = false;
+/** The copy twin one delivered, kept for the case that says its rule again. */
+let theTwinsCopy = "";
+/** The opening of 0012's rewritten rule, its statement to the end of the file. */
+const THE_RULES_OWN_STATEMENT = "alter table os.principals add constraint principals_stands_for_check check (";
 const afterTheRefusal = gated(() => theRefusalStood, "the refused delivery");
 const afterTheTrueFiles = gated(() => theTrueFilesStood, "the true files' delivery");
 
@@ -75,6 +83,7 @@ describe("piece 18 — red twin one, on a fresh instance: a 0012 whose rule a st
     const copy = aCopyOfTheWholeRoot(THE_SERVICE_BRANCH, THE_SERVICE_BRANCH_ASKING_AN_AGENT);
     expect(whereTheCopyDiffers(copy), "the copy's 0012 against the true file").toEqual([`86 ${THE_SERVICE_BRANCH} → ${THE_SERVICE_BRANCH_ASKING_AN_AGENT}`]);
     theChainSaid(await chainCommand(["up", "--root", copy], COMMAND_MS), [FAILED_AT_0012, "CHAIN_RED file-failed applied=0"], 1);
+    theTwinsCopy = copy;
     theRefusalStood = true;
   });
 
@@ -128,6 +137,18 @@ describe("piece 18 — red twin one, on a fresh instance: a 0012 whose rule a st
 
   afterTheRefusal(`T3 red twin one, after the refusal: the snapshot equals the chain's form at file 11 — snapshot --check foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt → ${EQUAL_AT_FILE_ELEVEN}, exit 0, and nothing else`, COMMAND_MS, async () => {
     await theSnapshotSays(THE_TEXT_AT_FILE_ELEVEN, EQUAL_AT_FILE_ELEVEN);
+  });
+
+  afterTheRefusal("T3 red twin one, its SQLSTATE apart: the chain's line carries the server's message and no code, so the twin's own 0012 is said again by the owner on the same instance, in a transaction rolled back — its statements before the rewritten rule taken whole, then its own alter table os.principals add constraint principals_stands_for_check refused 23514 at principals_stands_for_check, the constraint the delivery's FAILED line names; nothing of it stays: none of the ten tables stands after, where os.principals does", LOOK_MS, async () => {
+    const twins = readFileSync(join(theTwinsCopy, "schema", "0012-who-works.sql"), "utf8");
+    const at = twins.indexOf(THE_RULES_OWN_STATEMENT);
+    expect(at, "the twin's 0012 holds its rewritten rule's statement").toBeGreaterThan(0);
+    expect(twins.slice(at), "the rule's statement is the file's last").toMatch(/^alter table os\.principals add constraint principals_stands_for_check check \([^;]*;\n?$/);
+    await actedOut([
+      ["the twin's 0012, its statements before the rewritten rule", twins.slice(0, at), ACCEPTED],
+      ["the twin's rewritten rule, as its 0012 says it", twins.slice(at), "23514 principals_stands_for_check"],
+    ]);
+    expect(await onTheInstance((installer) => standingOf(installer, "os.principals", ...THE_TEN.map((table) => `os.${table}`)))).toEqual(["os.principals"]);
   });
 
   step(`T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0`, COMMAND_MS, async () => {

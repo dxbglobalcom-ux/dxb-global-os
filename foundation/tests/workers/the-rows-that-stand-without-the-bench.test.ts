@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -6,8 +7,10 @@ import { REAL_ROOT } from "../roles/fixtures/the-run.ts";
 import { EXPECTED_REAL } from "../snapshot/fixtures/the-chains.ts";
 import { THE_ROOT } from "./fixtures/the-root.ts";
 import {
+  THE_BYTES_AT_FILE_ELEVEN,
   THE_CHECKS_END,
   THE_CHECKS_END_NOT_VALID,
+  THE_ELEVEN_SCHEMA_FILES,
   THE_RULE_AS_0008_WROTE_IT,
   THE_RULE_AS_0012_REWRITES_IT,
   THE_SERVICE_BRANCH,
@@ -25,8 +28,10 @@ import {
 // Piece 18's SPEC §5 T3, the half that needs no instance: what its files on an instance stand on, held to disk — the
 // text of the chain's form at file 11 (the real snapshot's committed text as this system's last commit before piece 18
 // holds it, taken by `git show HEAD:foundation/tests/snapshot/expected/real.snapshot.txt` and kept as an expected text of
-// this directory), the hand-listed root of the chain as it stood at file 11, and the copies the two red twins deliver.
-// Nothing started, nothing connected; the roots are temporary directories of the system's, removed when the file ends.
+// this directory), the hand-listed root of the chain as it stood at file 11 and the bytes it reads — its function and
+// vocabulary files pinned by their hashes as they stood at file 11, its schema files by the ledger lines of that text —
+// and the copies the two red twins deliver. Nothing started, nothing connected; the roots are temporary directories of
+// the system's, removed when the file ends.
 
 /** Every file under a directory, by its path from it, sorted. */
 function filesUnder(directory: string, under = ""): string[] {
@@ -43,7 +48,7 @@ const opening = (line: string): string => line.split(" ").slice(0, 4).join(" ");
 /** The rule's line of a snapshot text. */
 const theRulesLines = (lines: readonly string[]): string[] => lines.filter((line) => line.startsWith("constraint os.principals principals_stands_for_check "));
 
-describe("piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root, and the twins' copies", () => {
+describe("piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies", () => {
   afterAll(() => {
     removeTheChainRoots();
   });
@@ -107,6 +112,25 @@ describe("piece 18 — the first change over rows that stand, without the bench:
     ]);
     expect(held.filter((path) => !sameBytes(join(root, path), join(REAL_ROOT, path))), "a file of the root that is not db/'s byte for byte").toEqual([]);
     expect(filesUnder(REAL_ROOT).filter((path) => !held.includes(path))).toEqual(expect.arrayContaining(["schema/0012-who-works.sql", "schema/0013-the-menu-and-the-register.sql"]));
+  });
+
+  it("T3 the root's four function files and three vocabulary files are the bytes that stood at file 11: each, by name, hashed SHA-256 and equal to its literal (fixtures/the-rows-that-stand.ts) — red by name when one is not, the root then no longer the chain as it stood at file 11, and the piece that changes such a file gives this root the earlier bytes as a fixture; the literals name exactly those seven files of the root. The eleven schema files need no literal: the ledger lines of the text at file 11 carry their hashes — each schema file of the root hashes to the hash its ledger line carries", () => {
+    const root = theChainAtFileEleven();
+    const hashOf = (path: string): string => createHash("sha256").update(readFileSync(join(root, path))).digest("hex");
+    const held = filesUnder(root);
+    expect(Object.keys(THE_BYTES_AT_FILE_ELEVEN).sort(), "the literals name the root's function and vocabulary files").toEqual(held.filter((path) => !path.startsWith("schema/")));
+    const notThose = Object.entries(THE_BYTES_AT_FILE_ELEVEN)
+      .filter(([path, hash]) => hashOf(path) !== hash)
+      .map(([path]) => path);
+    expect(notThose, "a file whose bytes are no longer those that stood at file 11: the root is then no longer the chain as it stood at file 11 — the piece that changes it gives this root the earlier bytes as a fixture").toEqual([]);
+    const carried = new Map(
+      readFileSync(THE_TEXT_AT_FILE_ELEVEN, "utf8")
+        .split("\n")
+        .filter((line) => line.startsWith("ledger "))
+        .map((line) => line.split(" "))
+        .map(([, , file, , hash]) => [String(file), String(hash)] as const),
+    );
+    expect(THE_ELEVEN_SCHEMA_FILES.map((name) => `${name} ${hashOf(join("schema", name))}`)).toEqual(THE_ELEVEN_SCHEMA_FILES.map((name) => `${name} ${String(carried.get(name))}`));
   });
 
   it("T3 each red twin's copy is the whole root — every file of db/ under the same path — byte for byte but its 0012-who-works.sql, which differs from the true file in exactly one line: twin one's, line 86, the service branch asking an agent; twin two's, line 90, the rewritten check added not valid; and a copy with no line changed differs nowhere — the instrument", () => {

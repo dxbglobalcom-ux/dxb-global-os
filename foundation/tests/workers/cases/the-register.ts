@@ -12,14 +12,16 @@ import { inserted, keysOf, maker, model, slugsOf } from "../fixtures/the-workers
 // The owner's acts, in a transaction rolled back.
 
 export function theRegister(aCase: Step): void {
-  aCase("T1.11 a maker accepted and read back whole — its key and its slug, no other column; its slug again, under another key, refused (23505 model_makers_slug_key); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 model_makers_slug_check), and an absent one (23502 at model_makers.slug)", LOOK_MS, async () => {
+  aCase("T1.11 a maker accepted and read back whole — its key and its slug, no other column; its slug again, under another key, refused (23505 model_makers_slug_key); a slug that begins with a digit accepted — read back (a tool's slug may not begin so; a maker's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 model_makers_slug_check), and an absent one (23502 at model_makers.slug)", LOOK_MS, async () => {
     const K = keysOf(11, 1);
     const { slug } = slugsOf(11, 1);
     const anthropic = maker(K(1), slug("anthropic"));
+    const digitFirst = maker(K(11), "1-t11-1-maker");
     const sluggedAs = (n: number, form: string | null) => inserted("model_makers", maker(K(n), form));
     const acts: Act[] = [
       ["a maker", inserted("model_makers", anthropic), ACCEPTED],
       ["its slug again, under another key", sluggedAs(2, slug("anthropic")), "23505 model_makers_slug_key"],
+      ["a slug that begins with a digit", inserted("model_makers", digitFirst), ACCEPTED],
       ["a slug with a capital", sluggedAs(3, "T11-1-Anthropic"), "23514 model_makers_slug_check"],
       ["a slug with an underscore", sluggedAs(4, "t11_1_open_ai"), "23514 model_makers_slug_check"],
       ["a slug with a space", sluggedAs(5, "t11-1 open"), "23514 model_makers_slug_check"],
@@ -31,7 +33,7 @@ export function theRegister(aCase: Step): void {
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.model_makers", Array.from({ length: 10 }, (_, at) => K(at + 1)))).toEqual([anthropic]);
+      expect(await byKeys(owner, "os.model_makers", Array.from({ length: 11 }, (_, at) => K(at + 1)))).toEqual([anthropic, digitFirst]);
     });
   });
 

@@ -66,14 +66,16 @@ export function theSeatRoles(aCase: Step): void {
     });
   });
 
-  aCase("T1.3 the slug's forms and the name's: small letters, digits and single hyphens accepted, and a name with a space inside — read back; a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 seat_roles_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 seat_roles_name_check)", LOOK_MS, async () => {
+  aCase("T1.3 the slug's forms and the name's: small letters, digits and single hyphens accepted, and a name with a space inside — read back; a slug that begins with a digit accepted — read back (a tool's slug may not begin so; a seat role's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 seat_roles_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 seat_roles_name_check)", LOOK_MS, async () => {
     const K = keysOf(3, 4);
     const { slug } = slugsOf(3, 4);
     const formed = seatRole(K(1), slug("web-master-2"), "walled", "Builds.", "Web Master Two");
+    const digitFirst = seatRole(K(16), "1-t3-4-web", "walled");
     const sluggedAs = (n: number, form: string) => inserted("seat_roles", seatRole(K(n), form, "walled"));
     const namedAs = (n: number, name: string) => inserted("seat_roles", seatRole(K(n), slug(`r${n}`), "walled", "Builds.", name));
     const acts: Act[] = [
       ["a slug of small letters, digits and single hyphens, a name with a space inside", inserted("seat_roles", formed), ACCEPTED],
+      ["a slug that begins with a digit", inserted("seat_roles", digitFirst), ACCEPTED],
       ["a slug with a capital", sluggedAs(2, "T3-4-web"), "23514 seat_roles_slug_check"],
       ["a slug with an underscore", sluggedAs(3, "t3_4_web"), "23514 seat_roles_slug_check"],
       ["a slug with a space", sluggedAs(4, "t3-4 web"), "23514 seat_roles_slug_check"],
@@ -90,7 +92,7 @@ export function theSeatRoles(aCase: Step): void {
       ["a name that ends with a line end", namedAs(15, "Web\n"), "23514 seat_roles_name_check"],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.seat_roles", Array.from({ length: 15 }, (_, at) => K(at + 1)))).toEqual([formed]);
+      expect(await byKeys(owner, "os.seat_roles", Array.from({ length: 16 }, (_, at) => K(at + 1)))).toEqual([formed, digitFirst]);
     });
   });
 }

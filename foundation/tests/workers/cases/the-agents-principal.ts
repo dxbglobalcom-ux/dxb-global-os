@@ -2,6 +2,7 @@ import { expect } from "vitest";
 import { UUID } from "../../bench/fixtures/the-ceo-step.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { ACCEPTED, actedOut, asTheOwner, byKeys, rowsOf, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { BOUND, rowsWithoutHim } from "../fixtures/the-rows-that-stand.ts";
 import { THE_CEOS, THE_FIVE_KEYS, THE_LOGINS_ROWS, agent, inserted, principal, theSeats } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.7, the table's half (§2 decision 10): a principal of kind agent stands for exactly one agent's
@@ -11,10 +12,7 @@ import { THE_CEOS, THE_FIVE_KEYS, THE_LOGINS_ROWS, agent, inserted, principal, t
 // row breaks the one rule it is named for; the expected answers are written here by hand from the contract and settled
 // at evidence/trial-2-cases.txt. The owner's acts, in a transaction rolled back: the seeded rows stay as they stand.
 
-/** The sign-in the install bound to the CEO's row, said so wherever a row read back holds it: it is not printed. */
-const BOUND = "<bound>";
-
-/** The five seeded rows after 0012, by key — the CEO's with the sign-in the install bound, each standing for no agent. */
+/** The five seeded rows after 0012, by key — the CEO's with the sign-in the install bound, said `<bound>`, each standing for no agent. */
 const THE_FIVE_AS_THEY_STAND = [
   { id: THE_CEOS, kind: "human", login: null, sign_in: BOUND, is_ceo: true, agent_id: null },
   { id: THE_LOGINS_ROWS.os_engine, kind: "service", login: "os_engine", sign_in: null, is_ceo: false, agent_id: null },
@@ -23,9 +21,8 @@ const THE_FIVE_AS_THEY_STAND = [
   { id: THE_LOGINS_ROWS.os_reader, kind: "service", login: "os_reader", sign_in: null, is_ceo: false, agent_id: null },
 ];
 
-/** Rows read back, the CEO's bound sign-in said `<bound>`. */
-const withHisSignInSaid = (rows: readonly Record<string, unknown>[], bound: string) =>
-  rows.map((row) => (row.id === THE_CEOS && row.sign_in === bound ? { ...row, sign_in: BOUND } : row));
+/** Rows read back as a case shows them: the bound sign-in said `<bound>` in every row and column, and the CEO's own said `<another sign-in>` where it is not the bound one (fixtures/the-rows-that-stand.ts) — no expectation here prints an account's key. */
+const withHisSignInSaid = rowsWithoutHim;
 
 export function theAgentsPrincipal(aCase: Step, hisSignIn: () => string): void {
   aCase("T1.7 the five seeded rows as they stand, each with no agent — read by their own keys, each whole: the CEO's, a human with no login, the sign-in the install bound (said <bound>) and the CEO's flag; and os_engine's, os_executor's, os_intake's and os_reader's, each a service with its login, no sign-in, not the CEO — every one with agent_id null and no other column", LOOK_MS, async () => {

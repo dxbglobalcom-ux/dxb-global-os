@@ -56,10 +56,11 @@ export function theAgents(aCase: Step): void {
     });
   });
 
-  aCase("T1.5 the slug's forms and the name's: one slug twice refused (23505 agents_slug_key); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 agents_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 agents_name_check); two agents of one name, one seat role and one department accepted, each read back by its key — a guard against a later unique on the name, said as that (§7)", LOOK_MS, async () => {
+  aCase("T1.5 the slug's forms and the name's: one slug twice refused (23505 agents_slug_key); a slug that begins with a digit accepted — read back (a tool's slug may not begin so; an agent's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 agents_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 agents_name_check); two agents of one name, one seat role and one department accepted, each read back by its key — a guard against a later unique on the name, said as that (§7)", LOOK_MS, async () => {
     const S = theSeats(5, 3);
     const one = agent(S.K(10), S.slug("web-master-1"), S.id.walled, S.id.home, "active", "Web Master One");
     const sameName = agent(S.K(11), S.slug("web-master-2"), S.id.walled, S.id.home, "active", "Web Master One");
+    const digitFirst = agent(S.K(27), "1-t5-3-web", S.id.walled, S.id.home, "active");
     const sluggedAs = (n: number, form: string) => inserted("agents", agent(S.K(n), form, S.id.walled, S.id.home, "active"));
     const namedAs = (n: number, name: string) => inserted("agents", agent(S.K(n), S.slug(`a${n}`), S.id.walled, S.id.home, "active", name));
     const acts: Act[] = [
@@ -67,6 +68,7 @@ export function theAgents(aCase: Step): void {
       ["an agent", inserted("agents", one), ACCEPTED],
       ["a second agent of the same name, seat role and department", inserted("agents", sameName), ACCEPTED],
       ["the first one's slug again, under another key", sluggedAs(12, S.slug("web-master-1")), "23505 agents_slug_key"],
+      ["a slug that begins with a digit", inserted("agents", digitFirst), ACCEPTED],
       ["a slug with a capital", sluggedAs(13, "T5-3-web"), "23514 agents_slug_check"],
       ["a slug with an underscore", sluggedAs(14, "t5_3_web"), "23514 agents_slug_check"],
       ["a slug with a space", sluggedAs(15, "t5-3 web"), "23514 agents_slug_check"],
@@ -84,7 +86,7 @@ export function theAgents(aCase: Step): void {
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.agents", Array.from({ length: 17 }, (_, at) => S.K(at + 10)))).toEqual([one, sameName]);
+      expect(await byKeys(owner, "os.agents", Array.from({ length: 18 }, (_, at) => S.K(at + 10)))).toEqual([one, sameName, digitFirst]);
     });
   });
 }

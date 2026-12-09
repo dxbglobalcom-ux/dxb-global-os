@@ -1,16 +1,20 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { ACCEPTED, actedOut, byKeys, rowsOf, type Act } from "../../shape/fixtures/the-owners-acts.ts";
-import { ANOTHER_HASH, agent, book, grant, inserted, jobType, keysOf, maker, model, need, principal, seatRole, slugsOf, theSeats, tool } from "../fixtures/the-workers.ts";
+import { ANOTHER_HASH, agent, book, changed, grant, inserted, jobType, keysOf, maker, model, need, principal, seatRole, slugsOf, theSeats, tool } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.14 and §7: what the database still takes after a row is written, held as it is — each case
-// named OPEN, with the door that closes it: stage 2's lifecycle door (an agent's seat role where nothing names the
-// agent, an agent's status in any direction), stage 2's policy doors (a model's tier and status), stage 3's library (a
-// book's needs, a version withdrawn), piece 19's one mechanism for the two a record's meaning hangs on (a book
-// version's path and hash, since a job pins the version; a principal's kind and agent, since every actor column names
-// the principal), and — decision 12's limit — the runner of pieces 32 and 39 for a tool's reach, which here is what its
-// row declares. Each is the owner's act in a transaction rolled back: nothing of it stays. When its door lands, the
-// case is turned, by that door's contract, into the refusal it then owes.
+// named OPEN, with what closes it: stage 2's lifecycle door (an agent's seat role where nothing names the agent, an
+// agent's status in any direction), stage 2's policy doors (a model's tier and status), stage 3's library (a version
+// withdrawn), piece 24's contract (who keeps a signed version's needs, named before its needs check reads them), piece
+// 19's one mechanism — fixed columns, enforced for everyone, the owner included — for what a record's meaning hangs on
+// (a book's row whole, since a job pins the version; a principal's kind and agent, since every actor column names the
+// principal; cases/what-stays-open-once-written.ts holds the rest it is given), and — decision 12's limit — the runner
+// of pieces 32 and 39 for a tool's reach, which here is what its row declares. Each is the owner's act in a transaction
+// rolled back: nothing of it stays. A case named OPEN is turned by the piece that closes it — into a refusal where the
+// change must not be made, or into that door's own act where the change is a rightful one (an agent suspended, archived
+// or brought back by the lifecycle, decision 7; a model's tier and status set by his policy) — so not every OPEN case
+// becomes a refusal.
 
 /** A case's own seat role, a job type it owns and the type's book, version 1 — under its keys 1, 2 and 3. */
 const aTypeWithABook = (item: number, nth: number) => {
@@ -54,7 +58,7 @@ export function whatStaysOpen(aCase: Step): void {
     });
   });
 
-  aCase("T1.14 OPEN until piece 19's one mechanism (a book version's path and hash, fixed once written — a job pins the version, §7) and stage 3's library: a signed version's path and its hash changed after the row is written — accepted, read back with the new path and the new hash", LOOK_MS, async () => {
+  aCase("T1.14 OPEN until piece 19's one mechanism, which holds a book's row whole — its job type, version, path and hash — fixed once written: a signed version's path and its hash changed after the row is written — accepted, read back with the new path and the new hash", LOOK_MS, async () => {
     const T = aTypeWithABook(14, 3);
     const moved = { ...T.signed, path: "offices/t14-3/books/site/v1-moved.md", hash: ANOTHER_HASH };
     const acts: Act[] = [
@@ -68,49 +72,60 @@ export function whatStaysOpen(aCase: Step): void {
     });
   });
 
-  aCase("T1.14 OPEN until stage 3's library: a need is added to a version that stands — a signed version that named no tool is given one: accepted, read back", LOOK_MS, async () => {
+  aCase("T1.14 OPEN until piece 24's contract, which names the keeper of a signed version's needs before its needs check reads them: a need is added to a version that stands, and a need is removed from one — a signed version that names a tool whose reach is the machine is given a door's tool as a second need: accepted, read back by its book and its tool; its first need then removed: accepted, touching its one row; read back, the version names the door's tool alone", LOOK_MS, async () => {
     const T = aTypeWithABook(14, 4);
     const { toolSlug } = slugsOf(14, 4);
-    const siteCheck = tool(T.K(4), toolSlug("site_check"), "door");
+    const shell = tool(T.K(4), toolSlug("shell"), "machine");
+    const siteCheck = tool(T.K(5), toolSlug("site_check"), "door");
     const acts: Act[] = [
       ...T.acts,
+      ["set-up: a tool whose reach is the machine", inserted("tools", shell), ACCEPTED],
       ["set-up: a door's tool", inserted("tools", siteCheck), ACCEPTED],
-      ["the standing version given a need", inserted("book_tools", need(T.K(3), T.K(4))), ACCEPTED],
+      ["set-up: the signed version names the machine's tool", inserted("book_tools", need(T.K(3), T.K(4))), ACCEPTED],
+      ["a need added to the standing version: the door's tool", inserted("book_tools", need(T.K(3), T.K(5))), ACCEPTED],
+      ["a need removed from the standing version: the machine's tool", ["delete from os.book_tools where book_id = $1 and tool_id = $2", [T.K(3), T.K(4)]], ACCEPTED],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [T.K(3)])).toEqual([need(T.K(3), T.K(4))]);
+      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [T.K(3)])).toEqual([need(T.K(3), T.K(5))]);
     });
   });
 
-  aCase("T1.14 OPEN until stage 3's library (§7: a version is withdrawn by no row here — a newer one is signed): an unpinned version is removed — versions 1 and 2 of a type, version 2 removed: accepted; version 1 alone stands, the type's highest again, read back", LOOK_MS, async () => {
+  aCase("T1.14 OPEN until stage 3's library (§7: a version is withdrawn by no row here — a newer one is signed): an unpinned version that names no need is removed — versions 1 and 2 of a type, version 1 naming a door's tool as a need and version 2 none: version 2 removed, accepted; version 1 alone stands, the type's highest again, read back; beside it, version 1 — unpinned too, but naming a need — is not removed (23503 book_tools_book_id_fkey): it stands with its need, read back", LOOK_MS, async () => {
     const T = aTypeWithABook(14, 5);
+    const { toolSlug } = slugsOf(14, 5);
     const second = book(T.K(4), T.K(2), 2, "offices/t14-5/books/site/v2.md");
+    const siteCheck = tool(T.K(5), toolSlug("site_check"), "door");
     const acts: Act[] = [
       ...T.acts,
       ["set-up: its second version", inserted("books", second), ACCEPTED],
-      ["the second version removed", ["delete from os.books where id = $1", [T.K(4)]], ACCEPTED],
+      ["set-up: a door's tool", inserted("tools", siteCheck), ACCEPTED],
+      ["set-up: version 1 names it as a need", inserted("book_tools", need(T.K(3), T.K(5))), ACCEPTED],
+      ["the second version, which names no need, removed", ["delete from os.books where id = $1", [T.K(4)]], ACCEPTED],
+      ["the first version, which names a need, removed", ["delete from os.books where id = $1", [T.K(3)]], "23503 book_tools_book_id_fkey"],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
       expect(await rowsOf(owner, "os.books", "t.job_type_id = $1 order by t.version", [T.K(2)])).toEqual([T.signed]);
+      expect(await rowsOf(owner, "os.book_tools", "t.book_id = $1", [T.K(3)])).toEqual([need(T.K(3), T.K(5))]);
     });
   });
 
-  aCase("T1.14 OPEN until stage 2's policy doors (the register is his policy, §2 G): a model's tier and status are changed by the owner — an active model of tier 20 given tier 10, then turned retired, then testing with its tier emptied: each accepted, read back so", LOOK_MS, async () => {
+  aCase("T1.14 OPEN until stage 2's policy doors (the register is his policy, §2 G): a model's tier and status are changed by the owner — an active model of tier 20 given tier 10, then turned retired, then testing with its tier emptied: each step accepted, touching its one row, and read back whole at once — active of tier 10, retired of tier 10, testing with no tier — so that a step that changed nothing is seen at that step; read back so at the end", LOOK_MS, async () => {
     const K = keysOf(14, 6);
     const { slug } = slugsOf(14, 6);
     const theModel = model(K(2), K(1), "t14-6-model", "active", 20);
+    const [tierTen, retired, testing] = [{ ...theModel, tier: 10 }, { ...theModel, tier: 10, status: "retired" }, { ...theModel, status: "testing", tier: null }];
     const acts: Act[] = [
       ["set-up: a maker", inserted("model_makers", maker(K(1), slug("anthropic"))), ACCEPTED],
       ["set-up: an active model of tier 20", inserted("models", theModel), ACCEPTED],
-      ["its tier changed to 10", ["update os.models set tier = 10 where id = $1", [K(2)]], ACCEPTED],
-      ["its status turned retired", ["update os.models set status = 'retired' where id = $1", [K(2)]], ACCEPTED],
-      ["turned testing, its tier emptied", ["update os.models set status = 'testing', tier = null where id = $1", [K(2)]], ACCEPTED],
+      ["its tier changed to 10", changed("models", "update os.models set tier = 10 where id = $1", [K(2)], tierTen), ACCEPTED, 1],
+      ["its status turned retired", changed("models", "update os.models set status = 'retired' where id = $1", [K(2)], retired), ACCEPTED, 1],
+      ["turned testing, its tier emptied", changed("models", "update os.models set status = 'testing', tier = null where id = $1", [K(2)], testing), ACCEPTED, 1],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.models", [K(2)])).toEqual([{ ...theModel, status: "testing", tier: null }]);
+      expect(await byKeys(owner, "os.models", [K(2)])).toEqual([testing]);
     });
   });
 

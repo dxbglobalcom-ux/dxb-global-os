@@ -39,9 +39,10 @@ export function theJobTypes(aCase: Step): void {
     });
   });
 
-  aCase("T1.8 the owner and the slug: no owning seat role (23502 at job_types.owner_seat_role_id) and one no row holds (23503 job_types_owner_seat_role_id_fkey) refused; one slug twice (23505 job_types_slug_key) refused; a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 job_types_slug_check); a seat role that owns a type cannot be removed (23503 job_types_owner_seat_role_id_fkey) — the type and its owner read back", LOOK_MS, async () => {
+  aCase("T1.8 the owner and the slug: no owning seat role (23502 at job_types.owner_seat_role_id) and one no row holds (23503 job_types_owner_seat_role_id_fkey) refused; one slug twice (23505 job_types_slug_key) refused; a slug that begins with a digit accepted — read back (a tool's slug may not begin so; a job type's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 job_types_slug_check); a seat role that owns a type cannot be removed (23503 job_types_owner_seat_role_id_fkey) — the type and its owner read back", LOOK_MS, async () => {
     const O = theOwners(8, 2);
     const site = jobType(O.K(10), O.slug("site"), O.K(1));
+    const digitFirst = jobType(O.K(21), "1-t8-2-site", O.K(1));
     const sluggedAs = (n: number, form: string) => inserted("job_types", jobType(O.K(n), form, O.K(1)));
     const acts: Act[] = [
       ...O.acts,
@@ -49,6 +50,7 @@ export function theJobTypes(aCase: Step): void {
       ["no owning seat role", inserted("job_types", jobType(O.K(11), O.slug("j11"), null)), "23502 column job_types.owner_seat_role_id"],
       ["an owning seat role no row holds", inserted("job_types", jobType(O.K(12), O.slug("j12"), O.K(99))), "23503 job_types_owner_seat_role_id_fkey"],
       ["the first one's slug again, under another key", sluggedAs(13, O.slug("site")), "23505 job_types_slug_key"],
+      ["a slug that begins with a digit", inserted("job_types", digitFirst), ACCEPTED],
       ["a slug with a capital", sluggedAs(14, "T8-2-site"), "23514 job_types_slug_check"],
       ["a slug with an underscore", sluggedAs(15, "t8_2_site"), "23514 job_types_slug_check"],
       ["a slug with a space", sluggedAs(16, "t8-2 site"), "23514 job_types_slug_check"],
@@ -60,7 +62,7 @@ export function theJobTypes(aCase: Step): void {
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.job_types", Array.from({ length: 11 }, (_, at) => O.K(at + 10)))).toEqual([site]);
+      expect(await byKeys(owner, "os.job_types", Array.from({ length: 12 }, (_, at) => O.K(at + 10)))).toEqual([site, digitFirst]);
       expect((await byKeys(owner, "os.seat_roles", [O.K(1)])).map((row) => row.id)).toEqual([O.K(1)]);
     });
   });

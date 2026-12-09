@@ -101,35 +101,38 @@
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts": "e4877d7f5a853abc7a635f76fbceebf4e5386f0d",
-    "foundation/tests/workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts": "b441eeb3a745e751872d9255d8ead2edee7ec7b0",
-    "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "44061a1f9d645c322375906888c3172b3662755b",
-    "foundation/tests/workers/cases/nobody-but-the-owner.ts": "998b4935386403480272fb729d857173179d43ab",
-    "foundation/tests/workers/cases/the-agents-principal.ts": "a4fbc9971e64deb3d1538e8c55486e170f910722",
-    "foundation/tests/workers/cases/the-agents.ts": "5f85a3a84c71407df6302b18246e9eb030886fe4",
+    "foundation/tests/workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts": "6691410eae4b87a9333a01675be7b52c41c055f1",
+    "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "c3720955a15501878c59aaaefd2d4bea6bcbcbc6",
+    "foundation/tests/workers/cases/nobody-but-the-owner-over-every-login.ts": "5c8be67a21217fc96b3a210f2198a65b54043350",
+    "foundation/tests/workers/cases/nobody-but-the-owner.ts": "59353b680d9bd0e7916b3bfffe2a30fa8d65a77c",
+    "foundation/tests/workers/cases/the-agents-principal.ts": "6307c12a93fd0fa261596315e8a47520a8ee21be",
+    "foundation/tests/workers/cases/the-agents.ts": "0ea87b83891b4d1add94516044ee9cc226642019",
     "foundation/tests/workers/cases/the-books.ts": "4d2a4258da1587654f338b4463ae7f504216d04c",
-    "foundation/tests/workers/cases/the-departments.ts": "a695f5ca6edadfa24b6cc1642d0b13a7d1a97b23",
+    "foundation/tests/workers/cases/the-departments.ts": "a8d9695769e52848a840172df0e37b4eaaad4f44",
     "foundation/tests/workers/cases/the-empty-columns-and-the-doubles.ts": "264e94a16cae35bb08867ac08f4f431fcb836d83",
     "foundation/tests/workers/cases/the-grants.ts": "87ca833316823338f769eea29dad270d34beaa5a",
-    "foundation/tests/workers/cases/the-job-types.ts": "92ac8c1ec49972922fb99529f1f0641edd7cabbc",
-    "foundation/tests/workers/cases/the-register.ts": "de6f6847abccc3331d071b62ea4191497f118f34",
-    "foundation/tests/workers/cases/the-road-to-file-eleven.ts": "7271e3d67dc9dd85499a685abebb5b91fc4259aa",
-    "foundation/tests/workers/cases/the-seat-roles.ts": "c39ba9139884e45287c363501b108d37f05b6ea8",
+    "foundation/tests/workers/cases/the-job-types.ts": "43a1fc925afc6f3e3f111176be7860f3aa8c8ee0",
+    "foundation/tests/workers/cases/the-register.ts": "ba8f5a791558d14ee7a16fa7b5dc633f3985244e",
+    "foundation/tests/workers/cases/the-road-to-file-eleven.ts": "4cb69ac38d17f5660bd9783ca52911fa18a811af",
+    "foundation/tests/workers/cases/the-seat-roles.ts": "37b9e16db13fce02d85cb39209a2665b214a5978",
     "foundation/tests/workers/cases/the-tools.ts": "214952e4899d5170ff364d9dd5946cdd80ca59ca",
     "foundation/tests/workers/cases/what-a-book-needs.ts": "163094d4a4cab230b5c87ab2747d5f8dd16f3922",
-    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "82bd97d0dca33400e831ba9a5b14aab3a6cb4d5b",
-    "foundation/tests/workers/cases/what-a-part-will-point-at.ts": "0bfc1c9256af8403088aca537dc20225962ba8ac",
-    "foundation/tests/workers/cases/what-stays-open.ts": "113550154964003a625be98369973331627487b2",
+    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "00506ccb527d9c730ce2d289481e31c576617e2c",
+    "foundation/tests/workers/cases/what-a-part-will-point-at.ts": "0d7b9fb2440fe96c5249cf8cc380f61d458f7f71",
+    "foundation/tests/workers/cases/what-stays-open-once-written.ts": "29a43208ac4989145e79625dc59d04ec1de58b1e",
+    "foundation/tests/workers/cases/what-stays-open.ts": "205c7f266975f340ad30a3af6294372fe23b5b31",
     "foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt": "08de20c5b3ff07ffe51ec8e061f83abdd911906d",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "1817a2db01cdd9b8de365b43ff67c26646d07fb0",
-    "foundation/tests/workers/fixtures/the-workers.ts": "31c6fe583f5700cfcc0e507974020f5a34848e1a",
-    "foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts": "6f0e82e5d85d53d59aaa466557f69ccbf68e81b4",
-    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "52b470329c42059379f09f59c137063b6365f79c",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "9d7633a5878105373ff04314b72eb7ff44f78c4c",
+    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
+    "foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts": "dc802231a1804547563f67156f044d1d40fcd995",
+    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "e37a7e43d8d763fb6ede524481b65702d06a789c",
     "foundation/tests/workers/the-menu-and-the-register-on-a-fresh-instance.test.ts": "2252a34b13a68a0c2fff682eb24827821b4f59f2",
-    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "48ae25c90d2406fd1210234dae2ffd972133bdee",
-    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "d6d48b8729b09b72973d0e107fdc9994cc101168",
+    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "d4d1525e9d88c3542f1b506a2e7f0f6f6a959e41",
+    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "2ddfaec8487ba5d5705f5b6e858e73cad92eeb21",
     "foundation/tests/workers/who-works-on-a-fresh-instance.test.ts": "6f7d259650b7a5e5462e1ae25d2b8330ec8be4f2",
-    "foundation/tests/workers/without-the-bench.test.ts": "68f71686d6137917752bcbe222e769de1c5d55c5",
+    "foundation/tests/workers/without-the-bench.test.ts": "26080cfc2e7a3f3014046121275d41d9bb440c65",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
@@ -263,6 +266,14 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
+      "name": "T3 red twin one, its SQLSTATE apart: the chain's line carries the server's message and no code, so the twin's own 0012 is said again by the owner on the same instance, in a transaction rolled back — its statements before the rewritten rule taken whole, then its own alter table os.principals add constraint principals_stands_for_check refused 23514 at principals_stands_for_check, the constraint the delivery's FAILED line names; nothing of it stays: none of the ten tables stands after, where os.principals does",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
+      ],
       "name": "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=2 standing=13 functions=4 reference=3, exit 0",
       "count": 1
     },
@@ -327,7 +338,7 @@
       "suite": [
         "piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row"
       ],
-      "name": "T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own, and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false; the four rows are then removed, each touching its one, and nothing stands under the case's keys",
+      "name": "T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own — the set-up judged before its commit, committed only whole — and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false; the four rows are then removed, each removal saying it touched its one, and nothing stands under the case's keys — both judged after the finally whatever failed before it",
       "count": 1
     },
     {
@@ -415,7 +426,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the rewritten rule holds for the rows that stood: an agent made by the case — a department, a walled seat role, the agent, under keys of the case's own — given to each of the six rows that stood before the delivery, the CEO's, the four logins' and the second human's, is refused at the rule, each (23514 principals_stands_for_check); every constraint asked; in a transaction rolled back, the six then read by their keys, each with no agent",
+      "name": "T3 the rewritten rule holds for the rows that stood: six agents made by the case — a department, a walled seat role and the six agents in it, under keys of the case's own — and each of the six rows that stood before the delivery, the CEO's, the four logins' and the second human's, given an agent of its own, no other try's, is refused at the rule, each (23514 principals_stands_for_check): a try wrongly taken leaves the other five judged at the rule, not at the agent's unique key; every constraint asked; in a transaction rolled back, the six then read by their keys, each with no agent, and the six agents read back",
       "count": 1
     },
     {
@@ -479,7 +490,7 @@
       "suite": [
         "piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers"
       ],
-      "name": "T1.11 a maker accepted and read back whole — its key and its slug, no other column; its slug again, under another key, refused (23505 model_makers_slug_key); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 model_makers_slug_check), and an absent one (23502 at model_makers.slug)",
+      "name": "T1.11 a maker accepted and read back whole — its key and its slug, no other column; its slug again, under another key, refused (23505 model_makers_slug_key); a slug that begins with a digit accepted — read back (a tool's slug may not begin so; a maker's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 model_makers_slug_check), and an absent one (23502 at model_makers.slug)",
       "count": 1
     },
     {
@@ -519,7 +530,7 @@
       "suite": [
         "piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers"
       ],
-      "name": "T1.8 the owner and the slug: no owning seat role (23502 at job_types.owner_seat_role_id) and one no row holds (23503 job_types_owner_seat_role_id_fkey) refused; one slug twice (23505 job_types_slug_key) refused; a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 job_types_slug_check); a seat role that owns a type cannot be removed (23503 job_types_owner_seat_role_id_fkey) — the type and its owner read back",
+      "name": "T1.8 the owner and the slug: no owning seat role (23502 at job_types.owner_seat_role_id) and one no row holds (23503 job_types_owner_seat_role_id_fkey) refused; one slug twice (23505 job_types_slug_key) refused; a slug that begins with a digit accepted — read back (a tool's slug may not begin so; a job type's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 job_types_slug_check); a seat role that owns a type cannot be removed (23503 job_types_owner_seat_role_id_fkey) — the type and its owner read back",
       "count": 1
     },
     {
@@ -559,7 +570,7 @@
       "suite": [
         "piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers"
       ],
-      "name": "T1.9 the key a job will use, on an ordinary table of the case's own made in its transaction and rolled back — a job type and a book under one key onto os.books (id, job_type_id), and the type under its own key onto os.job_types (id): a type with its own book taken; a type with another type's book refused (23503 t1_9_jobs_fkey); a type with no book taken — the pair's key skipped, the type held by its own key alone, which refuses a type no row holds (23503 t1_9_jobs_job_type_fkey); the type of a pinned book changed, refused (23503 t1_9_jobs_fkey); the rows read back; the table does not stand after",
+      "name": "T1.9 the key a job will use — piece 20's table carries it whole, its type empty where a job is \"unclear\": two keys and the check book_id is null or job_type_id is not null; on a table of the case's own made so in its transaction and rolled back, each act its own: no type and no book taken; a type and no book taken — the pair's key skipped, the type held by its own key; a type with its own book taken; a type with another type's book refused at the pair's key (23503 t1_9_jobs_fkey); a type no row holds refused at the table's own key onto os.job_types (23503 t1_9_jobs_job_type_fkey); no type and a book — the hazard: on a second table of the case's own with the two keys alone it is TAKEN and read back, MATCH SIMPLE skipping the pair's key when the type is empty, so a job with no type would pin a book of any type; on the whole table refused at the check (23514 t1_9_jobs_book_needs_a_type_check); the type of a pinned book changed, refused (23503 t1_9_jobs_fkey); the rows and the books read back; neither table stands after",
       "count": 1
     },
     {
@@ -631,6 +642,22 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
+      "name": "T1.12 over every login, red apart: in a transaction rolled back, os_engine is given membership in os_owner with INHERIT — inside it the sweep finds os_engine holding every privilege on each of the ten and on each of their columns, beside what may be held and nothing else; rolled back, os_engine inherits nothing of os_owner and the sweep answers what may be held, as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
+      ],
+      "name": "T1.12 over every login: of every role of the cluster that can log in, and os_owner, each privilege on each of the ten and on each of their columns, effective as the server counts it — has_table_privilege for select, insert, update, delete, truncate, references, trigger and maintain, has_column_privilege for select, insert, update and references, by membership too, a superuser holding all — is held exactly by: os_owner and the superusers the catalogue marks, every privilege; the roles the committed separation text says read everything (each `power <role> reads-all by …` line), select; the roles it says write everything (each `power <role> writes-all by …` line), insert, update and delete — each on all ten and every column of them, and by no other role, of any privilege, on any",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
+      ],
       "name": "T1.12 red, apart: the owner grants SELECT on the first table of the reading to os_engine — the reading still finds the ten; what is held directly is exactly that grant (os.<table> os_engine holds select); what the nine hold is exactly os_engine's SELECT on that table and on its columns; and os_engine's own session reads it. The owner takes it back, in a finally — the reading is as before, and os_engine is refused at the table again",
       "count": 1
     },
@@ -647,7 +674,7 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "T1.14 OPEN until piece 19's one mechanism (a book version's path and hash, fixed once written — a job pins the version, §7) and stage 3's library: a signed version's path and its hash changed after the row is written — accepted, read back with the new path and the new hash",
+      "name": "T1.14 OPEN until piece 19's one mechanism (a principal's kind and agent, fixed once written — every actor column names the principal, §7): a principal's agent is re-pointed to another agent — accepted, read back naming the other; and an agent's principal is turned into a human's, its agent emptied — accepted, read back a human with no login, no sign-in and no agent",
       "count": 1
     },
     {
@@ -655,7 +682,39 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "T1.14 OPEN until piece 19's one mechanism (a principal's kind and agent, fixed once written — every actor column names the principal, §7): a principal's agent is re-pointed to another agent — accepted, read back naming the other; and an agent's principal is turned into a human's, its agent emptied — accepted, read back a human with no login, no sign-in and no agent",
+      "name": "T1.14 OPEN until piece 19's one mechanism, which holds a book's row whole — its job type, version, path and hash — fixed once written: a signed version's path and its hash changed after the row is written — accepted, read back with the new path and the new hash",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
+      ],
+      "name": "T1.14 OPEN until piece 19's one mechanism, which holds a book's row whole — its job type, version, path and hash — fixed once written: on a job's table of the case's own, as piece 20's will hold it (cases/what-a-job-will-point-at.ts), made in the transaction and rolled back, a job pins version 1 of a type's book, which has versions 1, 2 and 3; version 1 is renumbered 9, a number no version of its type holds — accepted, touching its one row, read back with the new number; and version 3, which no job pins, is moved to another job type — accepted, touching its one row, read back under it; then the pin still standing, read back as it was written, and the pinned row the type's highest version — the one in force — above version 2; the table does not stand after",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
+      ],
+      "name": "T1.14 OPEN until piece 19's one mechanism, which holds the identity a later record names fixed once written — a tool's slug is the name its handler is registered under and a seat calls it by (§2 decision 11): a door's tool, granted to a walled seat role and named as a need by a version of a book, has its slug changed after it is written — accepted, touching its one row, read back with the new slug; the grant and the need still standing, each read back naming the tool",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
+      ],
+      "name": "T1.14 OPEN until piece 19's one mechanism, which holds the identity a later record names fixed once written — an attempt names a model, which is known by its maker and the maker's own name for it (§2 decision 17): a model's maker changed after it is written, to another maker — accepted, touching its one row, read back under the other maker; then the maker's name for it changed, to another name — accepted, touching its one row, read back with the other name",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
+      ],
+      "name": "T1.14 OPEN until piece 24's contract, which names the keeper of a signed version's needs before its needs check reads them: a need is added to a version that stands, and a need is removed from one — a signed version that names a tool whose reach is the machine is given a door's tool as a second need: accepted, read back by its book and its tool; its first need then removed: accepted, touching its one row; read back, the version names the door's tool alone",
       "count": 1
     },
     {
@@ -679,7 +738,7 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "T1.14 OPEN until stage 2's policy doors (the register is his policy, §2 G): a model's tier and status are changed by the owner — an active model of tier 20 given tier 10, then turned retired, then testing with its tier emptied: each accepted, read back so",
+      "name": "T1.14 OPEN until stage 2's policy doors (the register is his policy, §2 G): a model's tier and status are changed by the owner — an active model of tier 20 given tier 10, then turned retired, then testing with its tier emptied: each step accepted, touching its one row, and read back whole at once — active of tier 10, retired of tier 10, testing with no tier — so that a step that changed nothing is seen at that step; read back so at the end",
       "count": 1
     },
     {
@@ -687,15 +746,7 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "T1.14 OPEN until stage 3's library (§7: a version is withdrawn by no row here — a newer one is signed): an unpinned version is removed — versions 1 and 2 of a type, version 2 removed: accepted; version 1 alone stands, the type's highest again, read back",
-      "count": 1
-    },
-    {
-      "file": "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts",
-      "suite": [
-        "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
-      ],
-      "name": "T1.14 OPEN until stage 3's library: a need is added to a version that stands — a signed version that named no tool is given one: accepted, read back",
+      "name": "T1.14 OPEN until stage 3's library (§7: a version is withdrawn by no row here — a newer one is signed): an unpinned version that names no need is removed — versions 1 and 2 of a type, version 1 naming a door's tool as a need and version 2 none: version 2 removed, accepted; version 1 alone stands, the type's highest again, read back; beside it, version 1 — unpinned too, but naming a need — is not removed (23503 book_tools_book_id_fkey): it stands with its need, read back",
       "count": 1
     },
     {
@@ -741,7 +792,7 @@
     {
       "file": "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts",
       "suite": [
-        "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root, and the twins' copies"
+        "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies"
       ],
       "name": "T3 each red twin's copy is the whole root — every file of db/ under the same path — byte for byte but its 0012-who-works.sql, which differs from the true file in exactly one line: twin one's, line 86, the service branch asking an agent; twin two's, line 90, the rewritten check added not valid; and a copy with no line changed differs nowhere — the instrument",
       "count": 1
@@ -749,7 +800,7 @@
     {
       "file": "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts",
       "suite": [
-        "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root, and the twins' copies"
+        "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies"
       ],
       "name": "T3 the hand-listed root of the chain as it stood at file 11 holds exactly its eleven schema files, four function files and three vocabulary files, by name, each byte-equal to db/'s file of that name — and nothing else: db/'s files numbered after 0011, 0012 and 0013 among them, do not reach it",
       "count": 1
@@ -757,7 +808,15 @@
     {
       "file": "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts",
       "suite": [
-        "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root, and the twins' copies"
+        "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies"
+      ],
+      "name": "T3 the root's four function files and three vocabulary files are the bytes that stood at file 11: each, by name, hashed SHA-256 and equal to its literal (fixtures/the-rows-that-stand.ts) — red by name when one is not, the root then no longer the chain as it stood at file 11, and the piece that changes such a file gives this root the earlier bytes as a fixture; the literals name exactly those seven files of the root. The eleven schema files need no literal: the ledger lines of the text at file 11 carry their hashes — each schema file of the root hashes to the hash its ledger line carries",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts",
+      "suite": [
+        "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies"
       ],
       "name": "T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 and 13; no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0012 rewrites it and ledger 12 with the true 0012's hash",
       "count": 1
@@ -783,7 +842,7 @@
       "suite": [
         "piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use"
       ],
-      "name": "T1.1 the slug's forms: small letters, digits and single hyphens accepted, and one letter alone — each read back; a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, a letter outside a to z, or no slug at all refused (23514 departments_slug_check)",
+      "name": "T1.1 the slug's forms: small letters, digits and single hyphens accepted, one letter alone, and one that begins with a digit — each read back (a tool's slug may not begin so; a department's may); a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, a letter outside a to z, or no slug at all refused (23514 departments_slug_check)",
       "count": 1
     },
     {
@@ -839,7 +898,7 @@
       "suite": [
         "piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use"
       ],
-      "name": "T1.3 the slug's forms and the name's: small letters, digits and single hyphens accepted, and a name with a space inside — read back; a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 seat_roles_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 seat_roles_name_check)",
+      "name": "T1.3 the slug's forms and the name's: small letters, digits and single hyphens accepted, and a name with a space inside — read back; a slug that begins with a digit accepted — read back (a tool's slug may not begin so; a seat role's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 seat_roles_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 seat_roles_name_check)",
       "count": 1
     },
     {
@@ -919,7 +978,7 @@
       "suite": [
         "piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use"
       ],
-      "name": "T1.5 the slug's forms and the name's: one slug twice refused (23505 agents_slug_key); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 agents_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 agents_name_check); two agents of one name, one seat role and one department accepted, each read back by its key — a guard against a later unique on the name, said as that (§7)",
+      "name": "T1.5 the slug's forms and the name's: one slug twice refused (23505 agents_slug_key); a slug that begins with a digit accepted — read back (a tool's slug may not begin so; an agent's may); a slug with a capital, an underscore, a space, two hyphens in a row, a hyphen at its start or at its end, or none at all refused (23514 agents_slug_check); a name empty, or opening or ending with a space, a tab or a line end refused (23514 agents_name_check); two agents of one name, one seat role and one department accepted, each read back by its key — a guard against a later unique on the name, said as that (§7)",
       "count": 1
     },
     {
@@ -927,7 +986,7 @@
       "suite": [
         "piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use"
       ],
-      "name": "T1.6 the key a part will use, on an ordinary table of the case's own made in its transaction and rolled back — a seat role and an agent under one key onto os.agents (id, seat_role_id), and the seat role under its own key onto os.seat_roles (id): an agent with its own seat role taken; the same agent with another seat role refused (23503 t1_6_parts_fkey); a seat role with no agent taken — the pair's key skipped, so the seat role is held by its own key alone, which refuses a seat role no row holds (23503 t1_6_parts_seat_role_fkey); the seat role of the agent the table names changed, refused (23503 t1_6_parts_fkey), while an agent no part names is moved to another seat role (the OPEN case of T1.14 asks it alone); the rows read back; the table does not stand after",
+      "name": "T1.6 the key a part will use, on an ordinary table of the case's own made in its transaction and rolled back — a seat role and an agent under one key onto os.agents (id, seat_role_id), and the seat role under its own key onto os.seat_roles (id): an agent with its own seat role taken; the same agent with another seat role refused (23503 t1_6_parts_fkey); a seat role with no agent taken — the pair's key skipped, so the seat role is held by its own key alone, which refuses a seat role no row holds (23503 t1_6_parts_seat_role_fkey); no seat role, with no agent and with the agent, refused at the column (23502 column t1_6_parts.seat_role_id) — a part's seat role is never empty, so the pair's key is never skipped while an agent is named; the seat role of the agent the table names changed, refused (23503 t1_6_parts_fkey), while an agent no part names is moved to another seat role (the OPEN case of T1.14 asks it alone); the rows read back; the table does not stand after",
       "count": 1
     },
     {
@@ -976,6 +1035,14 @@
         "piece 18 — the shape's two files, without the bench"
       ],
       "name": "every key of the two files is NO ACTION, as the removals T1 refuses ask — neither file says on delete or on update, deferrable or initially; and no file of db/reference names one of the ten tables: no vocabulary is made (SPEC §2 decision 4)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/without-the-bench.test.ts",
+      "suite": [
+        "piece 18 — the shape's two files, without the bench"
+      ],
+      "name": "neither file makes a subtransaction — outside its comments and its string literals, no `do` block and no savepoint — so each table it makes is written in its ledger row's own transaction, as T1.12's reading of the catalogue asks (cases/nobody-but-the-owner.ts, its limit). The instrument: the same matcher finds a `do` block with an exception handler, and a savepoint, in a text that holds them",
       "count": 1
     },
     {
