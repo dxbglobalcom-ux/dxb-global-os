@@ -1,0 +1,105 @@
+\echo '### M2h-3 the owner turns the guard back on (enable always), and commits'
+### M2h-3 the owner turns the guard back on (enable always), and commits
+begin;
+BEGIN
+set local role os_owner;
+SET
+alter table os.tools enable always trigger tools_fixed;
+ALTER TABLE
+commit;
+COMMIT
+\echo '### M2h-4 in ONE transaction the owner switches the guard off, changes a fixed column, switches it back on (rolled back here)'
+### M2h-4 in ONE transaction the owner switches the guard off, changes a fixed column, switches it back on (rolled back here)
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-0000000000f1', 'trial_h', 'door');
+INSERT 0 1
+alter table os.tools disable trigger tools_fixed;
+ALTER TABLE
+update os.tools set slug = 'trial_h_two' where id = 'b0000000-0000-4000-8000-0000000000f1';
+UPDATE 1
+alter table os.tools enable always trigger tools_fixed;
+ALTER TABLE
+select slug from os.tools where id = 'b0000000-0000-4000-8000-0000000000f1';
+    slug     
+-------------
+ trial_h_two
+(1 row)
+
+rollback;
+ROLLBACK
+\echo '### M2h-5 session_replication_role = replica, as the owner'
+### M2h-5 session_replication_role = replica, as the owner
+begin;
+BEGIN
+set local role os_owner;
+SET
+set local session_replication_role = replica;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2h-2.sql:18: ERROR:  42501: permission denied to set parameter "session_replication_role"
+LOCATION:  set_config_with_handle, guc.c:3601
+rollback;
+ROLLBACK
+\echo '### M2h-6 session_replication_role = replica, as the installer itself'
+### M2h-6 session_replication_role = replica, as the installer itself
+begin;
+BEGIN
+set local session_replication_role = replica;
+SET
+show session_replication_role;
+ session_replication_role 
+--------------------------
+ replica
+(1 row)
+
+\echo '### M2h-7 under replica (set by the installer), as the owner: a fixed column changed'
+### M2h-7 under replica (set by the installer), as the owner: a fixed column changed
+set local role os_owner;
+SET
+insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-0000000000f1', 'trial_h', 'door');
+INSERT 0 1
+savepoint p;
+SAVEPOINT
+update os.tools set slug = 'trial_h_two' where id = 'b0000000-0000-4000-8000-0000000000f1';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2h-2.sql:28: ERROR:  23001: os.fn_fixed: slug of os.tools is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2h-8 under replica: a key the guard comes after (contact_authorities party_id): who answers?'
+### M2h-8 under replica: a key the guard comes after (contact_authorities party_id): who answers?
+insert into os.companies (id, slug, name, kind) values ('b0000000-0000-4000-8000-000000000001','trial-c1','Trial brand one','brand');
+INSERT 0 1
+insert into os.parties (id, kind, name) values ('b0000000-0000-4000-8000-000000000011','organisation','P one'), ('b0000000-0000-4000-8000-000000000012','organisation','P two');
+INSERT 0 2
+insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at) values ('b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','partner',null,'2026-01-01T00:00:00+00:00');
+INSERT 0 1
+insert into os.contacts (id, party_id, name) values ('b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000011','Ann');
+INSERT 0 1
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at) values ('b0000000-0000-4000-8000-000000000041','b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000011','2026-01-01T00:00:00+00:00');
+INSERT 0 1
+savepoint p;
+SAVEPOINT
+update os.contact_authorities set party_id = 'b0000000-0000-4000-8000-000000000012' where id = 'b0000000-0000-4000-8000-000000000041';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2h-2.sql:37: ERROR:  23001: os.fn_fixed: party_id of os.contact_authorities is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2h-9 under replica: a key alone (an authority naming a contact no row holds) is it checked?'
+### M2h-9 under replica: a key alone (an authority naming a contact no row holds) is it checked?
+savepoint p;
+SAVEPOINT
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at) values ('b0000000-0000-4000-8000-000000000049','b0000000-0000-4000-8000-0000000000ff','b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000011','2026-01-01T00:00:00+00:00');
+INSERT 0 1
+rollback to savepoint p;
+ROLLBACK
+rollback;
+ROLLBACK
+select tgname, tgenabled from pg_catalog.pg_trigger where tgrelid = 'os.tools'::regclass and not tgisinternal;
+   tgname    | tgenabled 
+-------------+-----------
+ tools_fixed | A
+(1 row)
+

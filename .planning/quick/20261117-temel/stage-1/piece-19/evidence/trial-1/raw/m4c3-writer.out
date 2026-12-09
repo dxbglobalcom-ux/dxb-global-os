@@ -1,0 +1,42 @@
+select pg_sleep(1);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+\echo '### M4c(iii) the writer runs while another session holds ACCESS EXCLUSIVE on realtime.messages'
+### M4c(iii) the writer runs while another session holds ACCESS EXCLUSIVE on realtime.messages
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind) values ('b0000000-0000-4000-8000-000000000001','trial-before-the-call','Before the call','brand');
+INSERT 0 1
+select clock_timestamp() as t0 \gset
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000001', null, '{}'::jsonb, false) as made \gset
+select clock_timestamp() - :'t0'::timestamptz as the_writer_waited;
+ the_writer_waited 
+-------------------
+ 00:00:00.251828
+(1 row)
+
+select * from os.events where id = :made;
+ id |          happened_at          |      type      |               actor_id               |              company_id              | client_id | payload | look_failed 
+----+-------------------------------+----------------+--------------------------------------+--------------------------------------+-----------+---------+-------------
+ 30 | 2026-12-09 21:02:46.012832+00 | trial.happened | 00000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000001 |           | {}      | 55P03
+(1 row)
+
+select id, slug from os.companies where id = 'b0000000-0000-4000-8000-000000000001';
+                  id                  |         slug          
+--------------------------------------+-----------------------
+ b0000000-0000-4000-8000-000000000001 | trial-before-the-call
+(1 row)
+
+show lock_timeout;
+ lock_timeout 
+--------------
+ 0
+(1 row)
+
+rollback;
+ROLLBACK

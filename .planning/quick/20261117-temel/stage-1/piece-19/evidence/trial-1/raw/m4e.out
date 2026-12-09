@@ -1,0 +1,301 @@
+\echo '### M4e a burst of 100 calls of os.fn_event in one transaction'
+### M4e a burst of 100 calls of os.fn_event in one transaction
+begin;
+BEGIN
+set local role os_owner;
+SET
+select coalesce(max(id), 0) as before_id from os.events \gset
+select clock_timestamp() as t0 \gset
+select count(os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false)) as calls from generate_series(1, 100);
+ calls 
+-------
+   100
+(1 row)
+
+select clock_timestamp() - :'t0'::timestamptz as elapsed;
+     elapsed     
+-----------------
+ 00:00:00.006567
+(1 row)
+
+select count(*) as event_rows_written, count(*) filter (where look_failed is not null) as with_look_failed from os.events where id > :before_id;
+ event_rows_written | with_look_failed 
+--------------------+------------------
+                100 |                0
+(1 row)
+
+reset role;
+RESET
+select count(*) as look_rows_written from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+ look_rows_written 
+-------------------
+               100
+(1 row)
+
+select locktype, count(*) from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() group by 1 order by 1;
+   locktype    | count 
+---------------+-------
+ relation      |    34
+ transactionid |     1
+ virtualxid    |     1
+(3 rows)
+
+select relation::regclass as relation, mode, granted from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() and locktype = 'relation' and (relation::regclass::text like 'realtime.messages%' or relation::regclass::text like 'os.%') order by 1, 2;
+                      relation                      |       mode       | granted 
+----------------------------------------------------+------------------+---------
+ realtime.messages                                  | AccessShareLock  | t
+ realtime.messages                                  | RowExclusiveLock | t
+ realtime.messages_pkey                             | AccessShareLock  | t
+ realtime.messages_inserted_at_topic_index          | AccessShareLock  | t
+ realtime.messages_2026_12_08                       | AccessShareLock  | t
+ realtime.messages_2026_12_08_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_08_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_09                       | AccessShareLock  | t
+ realtime.messages_2026_12_09                       | RowExclusiveLock | t
+ realtime.messages_2026_12_09_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_09_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_10                       | AccessShareLock  | t
+ realtime.messages_2026_12_10_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_10_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_11                       | AccessShareLock  | t
+ realtime.messages_2026_12_11_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_11_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_12                       | AccessShareLock  | t
+ realtime.messages_2026_12_12_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_12_inserted_at_topic_idx | AccessShareLock  | t
+ os.realtime_messages                               | RowExclusiveLock | t
+ os.principals                                      | RowShareLock     | t
+ os.principals_pkey                                 | RowShareLock     | t
+ os.principals_login_key                            | RowShareLock     | t
+ os.principals_sign_in_key                          | RowShareLock     | t
+ os.principals_one_ceo                              | RowShareLock     | t
+ os.principals_agent_id_key                         | RowShareLock     | t
+ os.event_types                                     | RowShareLock     | t
+ os.event_types_pkey                                | RowShareLock     | t
+ os.events_id_seq                                   | RowExclusiveLock | t
+ os.events                                          | AccessShareLock  | t
+ os.events                                          | RowExclusiveLock | t
+ os.events_pkey                                     | AccessShareLock  | t
+(33 rows)
+
+rollback;
+ROLLBACK
+\echo '### M4e a burst of 300 calls of os.fn_event in one transaction'
+### M4e a burst of 300 calls of os.fn_event in one transaction
+begin;
+BEGIN
+set local role os_owner;
+SET
+select coalesce(max(id), 0) as before_id from os.events \gset
+select clock_timestamp() as t0 \gset
+select count(os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false)) as calls from generate_series(1, 300);
+ calls 
+-------
+   300
+(1 row)
+
+select clock_timestamp() - :'t0'::timestamptz as elapsed;
+     elapsed     
+-----------------
+ 00:00:00.013805
+(1 row)
+
+select count(*) as event_rows_written, count(*) filter (where look_failed is not null) as with_look_failed from os.events where id > :before_id;
+ event_rows_written | with_look_failed 
+--------------------+------------------
+                300 |                0
+(1 row)
+
+reset role;
+RESET
+select count(*) as look_rows_written from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+ look_rows_written 
+-------------------
+               300
+(1 row)
+
+select locktype, count(*) from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() group by 1 order by 1;
+   locktype    | count 
+---------------+-------
+ relation      |    29
+ transactionid |     1
+ virtualxid    |     1
+(3 rows)
+
+select relation::regclass as relation, mode, granted from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() and locktype = 'relation' and (relation::regclass::text like 'realtime.messages%' or relation::regclass::text like 'os.%') order by 1, 2;
+                      relation                      |       mode       | granted 
+----------------------------------------------------+------------------+---------
+ realtime.messages                                  | AccessShareLock  | t
+ realtime.messages                                  | RowExclusiveLock | t
+ realtime.messages_pkey                             | AccessShareLock  | t
+ realtime.messages_inserted_at_topic_index          | AccessShareLock  | t
+ realtime.messages_2026_12_08                       | AccessShareLock  | t
+ realtime.messages_2026_12_08_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_08_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_09                       | AccessShareLock  | t
+ realtime.messages_2026_12_09                       | RowExclusiveLock | t
+ realtime.messages_2026_12_09_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_09_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_10                       | AccessShareLock  | t
+ realtime.messages_2026_12_10_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_10_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_11                       | AccessShareLock  | t
+ realtime.messages_2026_12_11_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_11_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_12                       | AccessShareLock  | t
+ realtime.messages_2026_12_12_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_12_inserted_at_topic_idx | AccessShareLock  | t
+ os.realtime_messages                               | RowExclusiveLock | t
+ os.principals                                      | RowShareLock     | t
+ os.event_types                                     | RowShareLock     | t
+ os.event_types_pkey                                | RowShareLock     | t
+ os.events_id_seq                                   | RowExclusiveLock | t
+ os.events                                          | AccessShareLock  | t
+ os.events                                          | RowExclusiveLock | t
+ os.events_pkey                                     | AccessShareLock  | t
+(28 rows)
+
+rollback;
+ROLLBACK
+\echo '### M4e a burst of 1000 calls of os.fn_event in one transaction'
+### M4e a burst of 1000 calls of os.fn_event in one transaction
+begin;
+BEGIN
+set local role os_owner;
+SET
+select coalesce(max(id), 0) as before_id from os.events \gset
+select clock_timestamp() as t0 \gset
+select count(os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false)) as calls from generate_series(1, 1000);
+ calls 
+-------
+  1000
+(1 row)
+
+select clock_timestamp() - :'t0'::timestamptz as elapsed;
+     elapsed     
+-----------------
+ 00:00:00.046017
+(1 row)
+
+select count(*) as event_rows_written, count(*) filter (where look_failed is not null) as with_look_failed from os.events where id > :before_id;
+ event_rows_written | with_look_failed 
+--------------------+------------------
+               1000 |                0
+(1 row)
+
+reset role;
+RESET
+select count(*) as look_rows_written from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+ look_rows_written 
+-------------------
+              1000
+(1 row)
+
+select locktype, count(*) from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() group by 1 order by 1;
+   locktype    | count 
+---------------+-------
+ relation      |    29
+ transactionid |     1
+ virtualxid    |     1
+(3 rows)
+
+select relation::regclass as relation, mode, granted from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() and locktype = 'relation' and (relation::regclass::text like 'realtime.messages%' or relation::regclass::text like 'os.%') order by 1, 2;
+                      relation                      |       mode       | granted 
+----------------------------------------------------+------------------+---------
+ realtime.messages                                  | AccessShareLock  | t
+ realtime.messages                                  | RowExclusiveLock | t
+ realtime.messages_pkey                             | AccessShareLock  | t
+ realtime.messages_inserted_at_topic_index          | AccessShareLock  | t
+ realtime.messages_2026_12_08                       | AccessShareLock  | t
+ realtime.messages_2026_12_08_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_08_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_09                       | AccessShareLock  | t
+ realtime.messages_2026_12_09                       | RowExclusiveLock | t
+ realtime.messages_2026_12_09_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_09_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_10                       | AccessShareLock  | t
+ realtime.messages_2026_12_10_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_10_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_11                       | AccessShareLock  | t
+ realtime.messages_2026_12_11_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_11_inserted_at_topic_idx | AccessShareLock  | t
+ realtime.messages_2026_12_12                       | AccessShareLock  | t
+ realtime.messages_2026_12_12_pkey                  | AccessShareLock  | t
+ realtime.messages_2026_12_12_inserted_at_topic_idx | AccessShareLock  | t
+ os.realtime_messages                               | RowExclusiveLock | t
+ os.principals                                      | RowShareLock     | t
+ os.event_types                                     | RowShareLock     | t
+ os.event_types_pkey                                | RowShareLock     | t
+ os.events_id_seq                                   | RowExclusiveLock | t
+ os.events                                          | AccessShareLock  | t
+ os.events                                          | RowExclusiveLock | t
+ os.events_pkey                                     | AccessShareLock  | t
+(28 rows)
+
+rollback;
+ROLLBACK
+\echo '### M4e 1,000 calls of os.broadcast alone through a door of my own (no exception block), in one transaction'
+### M4e 1,000 calls of os.broadcast alone through a door of my own (no exception block), in one transaction
+begin;
+BEGIN
+set local role os_owner;
+SET
+create function os.trial_send(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql security definer set search_path = pg_catalog, pg_temp as $door$ begin perform os.broadcast(topic, event, payload); end $door$;
+CREATE FUNCTION
+select clock_timestamp() as t0 \gset
+select count(os.trial_send('os:holding', 'look', '{}'::jsonb)) as calls from generate_series(1, 1000);
+ calls 
+-------
+  1000
+(1 row)
+
+select clock_timestamp() - :'t0'::timestamptz as elapsed;
+     elapsed     
+-----------------
+ 00:00:00.018641
+(1 row)
+
+reset role;
+RESET
+select count(*) as look_rows_written from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+ look_rows_written 
+-------------------
+              1000
+(1 row)
+
+select locktype, count(*) from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() group by 1 order by 1;
+   locktype    | count 
+---------------+-------
+ object        |     1
+ relation      |    22
+ transactionid |     1
+ virtualxid    |     1
+(4 rows)
+
+rollback;
+ROLLBACK
+\echo '### M4e reading: 1,000 calls of my door plus 1,000 plain inserts into os.events (the writer without its exception block), in one transaction'
+### M4e reading: 1,000 calls of my door plus 1,000 plain inserts into os.events (the writer without its exception block), in one transaction
+begin;
+BEGIN
+set local role os_owner;
+SET
+create function os.trial_send(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql security definer set search_path = pg_catalog, pg_temp as $door$ begin perform os.broadcast(topic, event, payload); end $door$;
+CREATE FUNCTION
+select clock_timestamp() as t0 \gset
+select count(os.trial_send('os:holding', 'look', '{}'::jsonb)) as calls from generate_series(1, 1000);
+ calls 
+-------
+  1000
+(1 row)
+
+insert into os.events (type, actor_id, payload) select 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}'::jsonb from generate_series(1, 1000);
+INSERT 0 1000
+select clock_timestamp() - :'t0'::timestamptz as elapsed;
+     elapsed     
+-----------------
+ 00:00:00.025216
+(1 row)
+
+rollback;
+ROLLBACK

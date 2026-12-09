@@ -1,0 +1,24 @@
+begin;
+BEGIN
+lock table realtime.messages in access exclusive mode;
+LOCK TABLE
+select 'holder: lock taken at ' || clock_timestamp()::text;
+                      ?column?                       
+-----------------------------------------------------
+ holder: lock taken at 2026-12-09 21:02:44.759499+00
+(1 row)
+
+select pg_sleep(4);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+select 'holder: releasing at ' || clock_timestamp()::text;
+                      ?column?                      
+----------------------------------------------------
+ holder: releasing at 2026-12-09 21:02:48.763964+00
+(1 row)
+
+commit;
+COMMIT

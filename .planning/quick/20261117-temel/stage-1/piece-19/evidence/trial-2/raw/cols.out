@@ -1,0 +1,28 @@
+select table_name, string_agg(column_name||':'||data_type||coalesce(' def='||column_default,'')||case when is_generated='ALWAYS' then ' GEN' else '' end, ', ' order by ordinal_position) from information_schema.columns where table_schema='os' and table_name in ('seat_role_tools','book_tools','clients','principals','tools','books','model_makers','models','relationships','contact_authorities','channel_uses','events','alerts') group by 1 order by 1;
+     table_name      |                                                                            string_agg                                                                             
+---------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ alerts              | id:uuid, event_id:bigint
+ book_tools          | book_id:uuid, tool_id:uuid
+ books               | id:uuid, job_type_id:uuid, version:integer, path:text, hash:text
+ channel_uses        | id:uuid, channel_id:uuid, company_id:uuid, serves:text, client_id:uuid, role:text, starts_at:timestamp with time zone def=now(), ends_at:timestamp with time zone
+ clients             | id:uuid, company_id:uuid, party_id:uuid, kind:text def='client'::text
+ contact_authorities | id:uuid, contact_id:uuid, relationship_id:uuid, party_id:uuid, starts_at:timestamp with time zone def=now(), ends_at:timestamp with time zone
+ events              | id:bigint, happened_at:timestamp with time zone def=clock_timestamp(), type:text, actor_id:uuid, company_id:uuid, client_id:uuid, payload:jsonb, look_failed:text
+ model_makers        | id:uuid, slug:text
+ models              | id:uuid, maker_id:uuid, maker_ref:text, status:text, tier:integer
+ principals          | id:uuid, kind:text, login:text, sign_in:uuid, is_ceo:boolean def=false, agent_id:uuid
+ relationships       | id:uuid, company_id:uuid, party_id:uuid, kind:text, client_id:uuid, starts_at:timestamp with time zone def=now(), ends_at:timestamp with time zone
+ seat_role_tools     | seat_role_id:uuid, seat_role_wall:text, tool_id:uuid, tool_reach:text
+ tools               | id:uuid, slug:text, reach:text
+(13 rows)
+
+select id, kind, login, sign_in is not null as signed, is_ceo, agent_id from os.principals order by kind, login;
+                  id                  |  kind   |    login    | signed | is_ceo | agent_id 
+--------------------------------------+---------+-------------+--------+--------+----------
+ 00000000-0000-4000-8000-000000000001 | human   |             | f      | t      | 
+ 00000000-0000-4000-8000-000000000011 | service | os_engine   | f      | f      | 
+ 00000000-0000-4000-8000-000000000012 | service | os_executor | f      | f      | 
+ 00000000-0000-4000-8000-000000000013 | service | os_intake   | f      | f      | 
+ 00000000-0000-4000-8000-000000000014 | service | os_reader   | f      | f      | 
+(5 rows)
+

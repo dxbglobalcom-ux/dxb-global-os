@@ -1,0 +1,143 @@
+\echo '### M4c(i) the two INSERT policies of 0005 dropped by the installer first, in the transaction'
+### M4c(i) the two INSERT policies of 0005 dropped by the installer first, in the transaction
+begin;
+BEGIN
+select current_user;
+ current_user 
+--------------
+ postgres
+(1 row)
+
+drop policy os_broadcast_send on realtime.messages;
+DROP POLICY
+drop policy os_broadcast_send_only on realtime.messages;
+DROP POLICY
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind) values ('b0000000-0000-4000-8000-000000000001','trial-before-the-call','Before the call','brand');
+INSERT 0 1
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000001', null, '{}'::jsonb, true) as made \gset
+select * from os.events where id = :made;
+ id |          happened_at          |      type      |               actor_id               |              company_id              | client_id | payload | look_failed 
+----+-------------------------------+----------------+--------------------------------------+--------------------------------------+-----------+---------+-------------
+ 27 | 2026-12-09 21:02:36.990658+00 | trial.happened | 00000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000001 |           | {}      | 42501
+(1 row)
+
+select count(*) as its_alert from os.alerts where event_id = :made;
+ its_alert 
+-----------
+         1
+(1 row)
+
+select id, slug from os.companies where id = 'b0000000-0000-4000-8000-000000000001';
+                  id                  |         slug          
+--------------------------------------+-----------------------
+ b0000000-0000-4000-8000-000000000001 | trial-before-the-call
+(1 row)
+
+reset role;
+RESET
+select count(*) as look_rows_on_its_topic from realtime.messages where topic = 'os:company:b0000000-0000-4000-8000-000000000001';
+ look_rows_on_its_topic 
+------------------------
+                      0
+(1 row)
+
+\echo '### M4c(i) control in the same transaction: os.broadcast called directly by the owner'
+### M4c(i) control in the same transaction: os.broadcast called directly by the owner
+set local role os_owner;
+SET
+savepoint p;
+SAVEPOINT
+select os.broadcast('os:company:b0000000-0000-4000-8000-000000000001', 'look', '{}'::jsonb);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4c12.sql:17: ERROR:  42501: new row violates row-level security policy for table "messages"
+CONTEXT:  SQL statement "insert into os.realtime_messages (id, payload, event, topic, private, extension)
+  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast')"
+PL/pgSQL function os.broadcast(text,text,jsonb) line 15 at SQL statement
+LOCATION:  ExecWithCheckOptions, execMain.c:2158
+rollback to savepoint p;
+ROLLBACK
+rollback;
+ROLLBACK
+\echo '### M4c(ii) the day partition detached by the installer (a member of supabase_realtime_admin, its owner), in the transaction'
+### M4c(ii) the day partition detached by the installer (a member of supabase_realtime_admin, its owner), in the transaction
+begin;
+BEGIN
+select (pg_catalog.now() at time zone 'UTC')::date as the_utc_day;
+ the_utc_day 
+-------------
+ 2026-12-09
+(1 row)
+
+alter table realtime.messages detach partition realtime.messages_2026_12_09;
+ALTER TABLE
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind) values ('b0000000-0000-4000-8000-000000000001','trial-before-the-call','Before the call','brand');
+INSERT 0 1
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000001', null, '{}'::jsonb, false) as made \gset
+select * from os.events where id = :made;
+ id |          happened_at          |      type      |               actor_id               |              company_id              | client_id | payload | look_failed 
+----+-------------------------------+----------------+--------------------------------------+--------------------------------------+-----------+---------+-------------
+ 28 | 2026-12-09 21:02:36.993423+00 | trial.happened | 00000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000001 |           | {}      | 23514
+(1 row)
+
+select id, slug from os.companies where id = 'b0000000-0000-4000-8000-000000000001';
+                  id                  |         slug          
+--------------------------------------+-----------------------
+ b0000000-0000-4000-8000-000000000001 | trial-before-the-call
+(1 row)
+
+savepoint p;
+SAVEPOINT
+select os.broadcast('os:company:b0000000-0000-4000-8000-000000000001', 'look', '{}'::jsonb);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4c12.sql:30: ERROR:  23514: no partition of relation "messages" found for row
+CONTEXT:  SQL statement "insert into os.realtime_messages (id, payload, event, topic, private, extension)
+  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast')"
+PL/pgSQL function os.broadcast(text,text,jsonb) line 15 at SQL statement
+SCHEMA NAME:  realtime
+TABLE NAME:  messages
+LOCATION:  ExecFindPartition, execPartition.c:325
+rollback to savepoint p;
+ROLLBACK
+rollback;
+ROLLBACK
+\echo '### M4c(ii) the day partition dropped by the installer, in the transaction'
+### M4c(ii) the day partition dropped by the installer, in the transaction
+begin;
+BEGIN
+drop table realtime.messages_2026_12_09;
+DROP TABLE
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind) values ('b0000000-0000-4000-8000-000000000001','trial-before-the-call','Before the call','brand');
+INSERT 0 1
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000001', null, '{}'::jsonb, false) as made \gset
+select * from os.events where id = :made;
+ id |         happened_at          |      type      |               actor_id               |              company_id              | client_id | payload | look_failed 
+----+------------------------------+----------------+--------------------------------------+--------------------------------------+-----------+---------+-------------
+ 29 | 2026-12-09 21:02:36.99468+00 | trial.happened | 00000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000001 |           | {}      | 23514
+(1 row)
+
+select id, slug from os.companies where id = 'b0000000-0000-4000-8000-000000000001';
+                  id                  |         slug          
+--------------------------------------+-----------------------
+ b0000000-0000-4000-8000-000000000001 | trial-before-the-call
+(1 row)
+
+rollback;
+ROLLBACK
+select count(*) as partitions_after from pg_catalog.pg_inherits where inhparent = 'realtime.messages'::regclass;
+ partitions_after 
+------------------
+                5
+(1 row)
+
+select polname from pg_catalog.pg_policy where polrelid = 'realtime.messages'::regclass order by 1;
+        polname         
+------------------------
+ os_broadcast_read
+ os_broadcast_send
+ os_broadcast_send_only
+(3 rows)
+

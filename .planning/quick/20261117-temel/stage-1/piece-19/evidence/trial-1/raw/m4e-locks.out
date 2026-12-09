@@ -1,0 +1,84 @@
+\echo '### M4e locks held by the writer transaction, read BEFORE anything else reads realtime.messages (1,000 calls)'
+### M4e locks held by the writer transaction, read BEFORE anything else reads realtime.messages (1,000 calls)
+begin;
+BEGIN
+set local role os_owner;
+SET
+select count(os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false)) as calls from generate_series(1, 1000);
+ calls 
+-------
+  1000
+(1 row)
+
+reset role;
+RESET
+select relation::regclass as relation, mode, granted from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() and locktype = 'relation' and relation <> 'pg_catalog.pg_locks'::regclass order by 1, 2;
+           relation           |       mode       | granted 
+------------------------------+------------------+---------
+ realtime.messages            | RowExclusiveLock | t
+ realtime.messages_2026_12_09 | RowExclusiveLock | t
+ os.realtime_messages         | RowExclusiveLock | t
+ os.principals                | RowShareLock     | t
+ os.principals_pkey           | RowShareLock     | t
+ os.principals_login_key      | RowShareLock     | t
+ os.principals_sign_in_key    | RowShareLock     | t
+ os.principals_one_ceo        | RowShareLock     | t
+ os.principals_agent_id_key   | RowShareLock     | t
+ os.event_types               | RowShareLock     | t
+ os.event_types_pkey          | RowShareLock     | t
+ os.events_id_seq             | RowExclusiveLock | t
+ os.events                    | RowExclusiveLock | t
+(13 rows)
+
+select locktype, count(*) from pg_catalog.pg_locks where pid = pg_catalog.pg_backend_pid() group by 1 order by 1;
+   locktype    | count 
+---------------+-------
+ relation      |    14
+ transactionid |     1
+ virtualxid    |     1
+(3 rows)
+
+rollback;
+ROLLBACK
+\echo '### M4e reading: a second burst of 1,000 timed again (warm)'
+### M4e reading: a second burst of 1,000 timed again (warm)
+begin;
+BEGIN
+set local role os_owner;
+SET
+select clock_timestamp() as t0 \gset
+select count(os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false)) as calls from generate_series(1, 1000);
+ calls 
+-------
+  1000
+(1 row)
+
+select clock_timestamp() - :'t0'::timestamptz as elapsed;
+     elapsed     
+-----------------
+ 00:00:00.046161
+(1 row)
+
+rollback;
+ROLLBACK
+begin;
+BEGIN
+set local role os_owner;
+SET
+create function os.trial_send(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql security definer set search_path = pg_catalog, pg_temp as $door$ begin perform os.broadcast(topic, event, payload); end $door$;
+CREATE FUNCTION
+select clock_timestamp() as t0 \gset
+select count(os.trial_send('os:holding', 'look', '{}'::jsonb)) as calls from generate_series(1, 1000);
+ calls 
+-------
+  1000
+(1 row)
+
+select clock_timestamp() - :'t0'::timestamptz as elapsed_door_alone;
+ elapsed_door_alone 
+--------------------
+ 00:00:00.017688
+(1 row)
+
+rollback;
+ROLLBACK

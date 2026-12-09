@@ -1,0 +1,218 @@
++ column os.alerts 1 id type uuid not-null t identity - generated - collation - default -
++ column os.alerts 2 event_id type bigint not-null t identity - generated - collation - default -
++ column os.event_types 1 slug type text not-null t identity - generated - collation - default -
++ column os.events 1 id type bigint not-null t identity a generated - collation - default -
++ column os.events 2 happened_at type timestamp with time zone not-null t identity - generated - collation - default clock_timestamp()
++ column os.events 3 type type text not-null t identity - generated - collation - default -
++ column os.events 4 actor_id type uuid not-null t identity - generated - collation - default -
++ column os.events 5 company_id type uuid not-null f identity - generated - collation - default -
++ column os.events 6 client_id type uuid not-null f identity - generated - collation - default -
++ column os.events 7 payload type jsonb not-null t identity - generated - collation - default -
++ column os.events 8 look_failed type text not-null f identity - generated - collation - default -
++ column os.events_id_seq 1 last_value type bigint not-null t identity - generated - collation - default -
++ column os.events_id_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
++ column os.events_id_seq 3 is_called type boolean not-null t identity - generated - collation - default -
++ comment function os.fn_event(pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.jsonb,boolean) 00001|door of doors: the one writer of an event — it says "look", writes the row and, asked to, raises the alert
++ comment function os.fn_fixed() 00001|guard: the columns a trigger names are fixed once written, and an end is written once, never ahead
++ comment function os.fn_keep() 00001|guard: the statement its trigger names — UPDATE, DELETE, TRUNCATE — is refused for everyone
++ comment function os.fn_look(pg_catalog.text) 00001|door of doors: says "look" on a topic of os and never undoes its caller's work — it answers the code of a send that failed
++ comment table os.alerts 00001|what his eye is asked for: an alert names the one event it was raised for, and never leaves
++ comment table os.event_types 00001|vocabulary: the closed catalogue of what an event can say has happened
++ comment table os.events 00001|what happened: one row for one happening a door records, kept whole for everyone — a gap in its numbers is a door that was undone, never a row removed
++ comment table os.seat_role_tools 00001|the tools a seat role is given: a row is the grant, and no row pairs a seat role declared unwalled with a tool whose declared reach is the machine
+- comment table os.seat_role_tools 00001|the tools a seat role is given: a row is the grant, and no row pairs an unwalled seat role with a tool whose reach is the machine
++ comment table os.seat_roles 00001|the kinds of seat: what a seat of this role does, and whether it is declared walled — no row gives a seat role declared unwalled a tool whose declared reach is the machine
+- comment table os.seat_roles 00001|the kinds of seat: what a seat of this role does, and whether it is walled — an unwalled seat role is given no shell and no file tool
++ constraint os.alerts alerts_event_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (event_id) REFERENCES os.events(id)
++ constraint os.alerts alerts_event_id_key type u deferrable f deferred f validated t def UNIQUE (event_id)
++ constraint os.alerts alerts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+- constraint os.book_tools book_tools_book_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (book_id) REFERENCES os.books(id)
++ constraint os.book_tools book_tools_book_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (book_id) REFERENCES os.books(id) ON DELETE RESTRICT
+- constraint os.book_tools book_tools_tool_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id) REFERENCES os.tools(id)
++ constraint os.book_tools book_tools_tool_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id) REFERENCES os.tools(id) ON DELETE RESTRICT
+- constraint os.clients clients_relationship_fkey type f deferrable f deferred f validated t def FOREIGN KEY (id, company_id, party_id, kind) REFERENCES os.relationships(id, company_id, party_id, kind)
++ constraint os.clients clients_relationship_fkey type f deferrable f deferred f validated t def FOREIGN KEY (id, company_id, party_id, kind) REFERENCES os.relationships(id, company_id, party_id, kind) ON DELETE RESTRICT
+- constraint os.contact_authorities contact_authorities_relationship_fkey type f deferrable f deferred f validated t def FOREIGN KEY (relationship_id, party_id) REFERENCES os.relationships(id, party_id)
++ constraint os.contact_authorities contact_authorities_relationship_fkey type f deferrable f deferred f validated t def FOREIGN KEY (relationship_id, party_id) REFERENCES os.relationships(id, party_id) ON DELETE RESTRICT
++ constraint os.event_types event_types_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
++ constraint os.event_types event_types_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*(\\.[a-z][a-z0-9]*(_[a-z0-9]+)*)+$'::text))
++ constraint os.events events_actor_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (actor_id) REFERENCES os.principals(id) ON DELETE RESTRICT
++ constraint os.events events_client_check type c deferrable f deferred f validated t def CHECK (((client_id IS NULL) OR (company_id IS NOT NULL)))
++ constraint os.events events_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, client_id) REFERENCES os.clients(company_id, id)
++ constraint os.events events_company_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id) REFERENCES os.companies(id)
++ constraint os.events events_happened_at_check type c deferrable f deferred f validated t def CHECK (isfinite(happened_at))
++ constraint os.events events_look_failed_check type c deferrable f deferred f validated t def CHECK ((look_failed ~ '^[0-9A-Z]{5}$'::text))
++ constraint os.events events_payload_check type c deferrable f deferred f validated t def CHECK (\nCASE\n    WHEN (jsonb_typeof(payload) = 'object'::text) THEN ((NOT jsonb_path_exists(payload, 'strict $.*?(@.type() == "object" || @.type() == "array")'::jsonpath)) AND (NOT jsonb_path_exists(payload, 'strict $.*?(@.type() == "string" && @ like_regex ".{65}" flag "s")'::jsonpath)) AND (octet_length((payload)::text) <= 1024))\n    ELSE false\nEND)
++ constraint os.events events_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
++ constraint os.events events_type_fkey type f deferrable f deferred f validated t def FOREIGN KEY (type) REFERENCES os.event_types(slug)
+- constraint os.models models_maker_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (maker_id) REFERENCES os.model_makers(id)
++ constraint os.models models_maker_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (maker_id) REFERENCES os.model_makers(id) ON DELETE RESTRICT
+- constraint os.seat_role_tools seat_role_tools_tool_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id, tool_reach) REFERENCES os.tools(id, reach)
++ constraint os.seat_role_tools seat_role_tools_tool_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id, tool_reach) REFERENCES os.tools(id, reach) ON DELETE RESTRICT
++ function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
++ function os.fn_fixed() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
++ function os.fn_keep() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
++ function os.fn_look(text) kind f owner os_owner language plpgsql returns text definer t volatility v strict f parallel u leakproof f cost 100 rows 0
++ function-arguments os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) type text, actor uuid, company uuid, client uuid, payload jsonb, alert boolean
++ function-arguments os.fn_look(text) topic text
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00001|
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00002|declare
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00003|  failed pg_catalog.text;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00004|  made   pg_catalog.int8;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00005|begin
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00006|  if type is null then
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00007|    raise exception 'os.fn_event: an event names its type' using errcode = 'invalid_parameter_value';
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00008|  end if;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00009|  if actor is null then
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00010|    raise exception 'os.fn_event: an event names who acted' using errcode = 'invalid_parameter_value';
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00011|  end if;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00012|  if payload is null then
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00013|    raise exception 'os.fn_event: the payload is an object, empty when there is nothing to say' using errcode = 'invalid_parameter_value';
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00014|  end if;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00015|  if alert is null then
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00016|    raise exception 'os.fn_event: whether an alert is raised is said, yes or no' using errcode = 'invalid_parameter_value';
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00017|  end if;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00018|  failed := os.fn_look(case when company is null then 'os:shared' else 'os:company:' || company::pg_catalog.text end);
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00019|  insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00020|  values (type, actor, company, client, payload, failed)
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00021|  returning id into made;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00022|  if alert then
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00023|    insert into os.alerts (id, event_id) values (pg_catalog.gen_random_uuid(), made);
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00024|  end if;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00025|  return made;
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00026|end
++ function-body os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) 00027|
++ function-body os.fn_fixed() 00001|
++ function-body os.fn_fixed() 00002|declare
++ function-body os.fn_fixed() 00003|  is_now pg_catalog.jsonb;
++ function-body os.fn_fixed() 00004|  was    pg_catalog.jsonb;
++ function-body os.fn_fixed() 00005|  named  pg_catalog.text;
++ function-body os.fn_fixed() 00006|  an_end pg_catalog.bool;
++ function-body os.fn_fixed() 00007|  col    pg_catalog.text;
++ function-body os.fn_fixed() 00008|begin
++ function-body os.fn_fixed() 00009|  if TG_WHEN <> 'AFTER' or TG_LEVEL <> 'ROW' or TG_OP not in ('INSERT', 'UPDATE') or TG_NARGS = 0 then
++ function-body os.fn_fixed() 00010|    raise exception 'os.fn_fixed: the trigger % on %.% is no AFTER trigger of each row on INSERT or UPDATE that names its columns',
++ function-body os.fn_fixed() 00011|      TG_NAME, TG_TABLE_SCHEMA, TG_TABLE_NAME using errcode = 'trigger_protocol_violated';
++ function-body os.fn_fixed() 00012|  end if;
++ function-body os.fn_fixed() 00013|  is_now := pg_catalog.to_jsonb(new);
++ function-body os.fn_fixed() 00014|  if TG_OP = 'UPDATE' then
++ function-body os.fn_fixed() 00015|    was := pg_catalog.to_jsonb(old);
++ function-body os.fn_fixed() 00016|  end if;
++ function-body os.fn_fixed() 00017|  for i in 0 .. TG_NARGS - 1 loop
++ function-body os.fn_fixed() 00018|    named := TG_ARGV[i];
++ function-body os.fn_fixed() 00019|    an_end := pg_catalog.left(named, 4) = 'end=';
++ function-body os.fn_fixed() 00020|    col := case when an_end then pg_catalog.substr(named, 5) else named end;
++ function-body os.fn_fixed() 00021|    if not (is_now ? col) then
++ function-body os.fn_fixed() 00022|      raise exception 'os.fn_fixed: %.% has no column % for the trigger % to hold',
++ function-body os.fn_fixed() 00023|        TG_TABLE_SCHEMA, TG_TABLE_NAME, pg_catalog.quote_ident(col), TG_NAME using errcode = 'undefined_column';
++ function-body os.fn_fixed() 00024|    end if;
++ function-body os.fn_fixed() 00025|    if not an_end then
++ function-body os.fn_fixed() 00026|      if TG_OP = 'UPDATE' and (was -> col) is distinct from (is_now -> col) then
++ function-body os.fn_fixed() 00027|        raise exception 'os.fn_fixed: % of %.% is fixed once written', pg_catalog.quote_ident(col), TG_TABLE_SCHEMA, TG_TABLE_NAME
++ function-body os.fn_fixed() 00028|          using errcode = 'restrict_violation';
++ function-body os.fn_fixed() 00029|      end if;
++ function-body os.fn_fixed() 00030|    else
++ function-body os.fn_fixed() 00031|      if TG_OP = 'UPDATE' and (was -> col) <> 'null'::pg_catalog.jsonb and (was -> col) is distinct from (is_now -> col) then
++ function-body os.fn_fixed() 00032|        raise exception 'os.fn_fixed: the end % of %.% is written once', pg_catalog.quote_ident(col), TG_TABLE_SCHEMA, TG_TABLE_NAME
++ function-body os.fn_fixed() 00033|          using errcode = 'restrict_violation';
++ function-body os.fn_fixed() 00034|      end if;
++ function-body os.fn_fixed() 00035|      if (is_now -> col) <> 'null'::pg_catalog.jsonb and (TG_OP = 'INSERT' or (was -> col) = 'null'::pg_catalog.jsonb)
++ function-body os.fn_fixed() 00036|         and (is_now ->> col)::pg_catalog.timestamptz > pg_catalog.clock_timestamp() then
++ function-body os.fn_fixed() 00037|        raise exception 'os.fn_fixed: the end % of %.% is written when it takes effect, never ahead', pg_catalog.quote_ident(col), TG_TABLE_SCHEMA, TG_TABLE_NAME
++ function-body os.fn_fixed() 00038|          using errcode = 'restrict_violation';
++ function-body os.fn_fixed() 00039|      end if;
++ function-body os.fn_fixed() 00040|    end if;
++ function-body os.fn_fixed() 00041|  end loop;
++ function-body os.fn_fixed() 00042|  return null;
++ function-body os.fn_fixed() 00043|end
++ function-body os.fn_fixed() 00044|
++ function-body os.fn_keep() 00001|
++ function-body os.fn_keep() 00002|begin
++ function-body os.fn_keep() 00003|  if TG_WHEN <> 'BEFORE' or TG_LEVEL <> 'STATEMENT' or TG_OP not in ('UPDATE', 'DELETE', 'TRUNCATE') then
++ function-body os.fn_keep() 00004|    raise exception 'os.fn_keep: the trigger % on %.% is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE',
++ function-body os.fn_keep() 00005|      TG_NAME, TG_TABLE_SCHEMA, TG_TABLE_NAME using errcode = 'trigger_protocol_violated';
++ function-body os.fn_keep() 00006|  end if;
++ function-body os.fn_keep() 00007|  raise exception 'os.fn_keep: %.% keeps what is written: % is refused', TG_TABLE_SCHEMA, TG_TABLE_NAME, TG_OP
++ function-body os.fn_keep() 00008|    using errcode = 'restrict_violation';
++ function-body os.fn_keep() 00009|end
++ function-body os.fn_keep() 00010|
++ function-body os.fn_look(text) 00001|
++ function-body os.fn_look(text) 00002|declare
++ function-body os.fn_look(text) 00003|  waits pg_catalog.text := pg_catalog.current_setting('lock_timeout');
++ function-body os.fn_look(text) 00004|begin
++ function-body os.fn_look(text) 00005|  if topic is null or topic not like 'os:_%' then
++ function-body os.fn_look(text) 00006|    raise exception 'os.fn_look: % is not a topic of os', pg_catalog.quote_nullable(topic) using errcode = 'invalid_parameter_value';
++ function-body os.fn_look(text) 00007|  end if;
++ function-body os.fn_look(text) 00008|  begin
++ function-body os.fn_look(text) 00009|    perform pg_catalog.set_config('lock_timeout', '250ms', true);
++ function-body os.fn_look(text) 00010|    perform os.broadcast(topic, 'look', '{}'::pg_catalog.jsonb);
++ function-body os.fn_look(text) 00011|    perform pg_catalog.set_config('lock_timeout', waits, true);
++ function-body os.fn_look(text) 00012|  exception when others then
++ function-body os.fn_look(text) 00013|    if pg_catalog.left(sqlstate, 2) = '40' then
++ function-body os.fn_look(text) 00014|      raise;
++ function-body os.fn_look(text) 00015|    end if;
++ function-body os.fn_look(text) 00016|    return sqlstate;
++ function-body os.fn_look(text) 00017|  end;
++ function-body os.fn_look(text) 00018|  return null;
++ function-body os.fn_look(text) 00019|end
++ function-body os.fn_look(text) 00020|
++ function-setting os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) search_path=pg_catalog, pg_temp
++ function-setting os.fn_fixed() search_path=pg_catalog, pg_temp
++ function-setting os.fn_keep() search_path=pg_catalog, pg_temp
++ function-setting os.fn_look(text) TimeZone=UTC
++ function-setting os.fn_look(text) row_security=on
++ function-setting os.fn_look(text) search_path=pg_catalog, pg_temp
++ grant function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) to os_owner EXECUTE option f by os_owner stored
++ grant function os.fn_fixed() to os_owner EXECUTE option f by os_owner stored
++ grant function os.fn_keep() to os_owner EXECUTE option f by os_owner stored
++ grant function os.fn_look(text) to os_owner EXECUTE option f by os_owner stored
++ grant relation os.alerts to os_owner DELETE option f by os_owner default
++ grant relation os.alerts to os_owner INSERT option f by os_owner default
++ grant relation os.alerts to os_owner MAINTAIN option f by os_owner default
++ grant relation os.alerts to os_owner REFERENCES option f by os_owner default
++ grant relation os.alerts to os_owner SELECT option f by os_owner default
++ grant relation os.alerts to os_owner TRIGGER option f by os_owner default
++ grant relation os.alerts to os_owner TRUNCATE option f by os_owner default
++ grant relation os.alerts to os_owner UPDATE option f by os_owner default
++ grant relation os.event_types to os_owner DELETE option f by os_owner default
++ grant relation os.event_types to os_owner INSERT option f by os_owner default
++ grant relation os.event_types to os_owner MAINTAIN option f by os_owner default
++ grant relation os.event_types to os_owner REFERENCES option f by os_owner default
++ grant relation os.event_types to os_owner SELECT option f by os_owner default
++ grant relation os.event_types to os_owner TRIGGER option f by os_owner default
++ grant relation os.event_types to os_owner TRUNCATE option f by os_owner default
++ grant relation os.event_types to os_owner UPDATE option f by os_owner default
++ grant relation os.events to os_owner DELETE option f by os_owner default
++ grant relation os.events to os_owner INSERT option f by os_owner default
++ grant relation os.events to os_owner MAINTAIN option f by os_owner default
++ grant relation os.events to os_owner REFERENCES option f by os_owner default
++ grant relation os.events to os_owner SELECT option f by os_owner default
++ grant relation os.events to os_owner TRIGGER option f by os_owner default
++ grant relation os.events to os_owner TRUNCATE option f by os_owner default
++ grant relation os.events to os_owner UPDATE option f by os_owner default
++ grant relation os.events_id_seq to os_owner SELECT option f by os_owner default
++ grant relation os.events_id_seq to os_owner UPDATE option f by os_owner default
++ grant relation os.events_id_seq to os_owner USAGE option f by os_owner default
++ index os.alerts valid t replident f clustered f def CREATE UNIQUE INDEX alerts_event_id_key ON os.alerts USING btree (event_id)
++ index os.alerts valid t replident f clustered f def CREATE UNIQUE INDEX alerts_pkey ON os.alerts USING btree (id)
++ index os.event_types valid t replident f clustered f def CREATE UNIQUE INDEX event_types_pkey ON os.event_types USING btree (slug)
++ index os.events valid t replident f clustered f def CREATE UNIQUE INDEX events_pkey ON os.events USING btree (id)
++ ledger 14 0014-what-stands-fixed.sql schema a0051a02507babbfe0fd79a40e4e7bbd0f753cad60cad25313672cac266ea6c5 runner 1
++ ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d14a53a8bdd1c80f93a2cee04d6f7467ad runner 1
++ relation os.alerts kind r owner os_owner persistence p rowsecurity f force f replident d options -
++ relation os.event_types kind r owner os_owner persistence p rowsecurity f force f replident d options -
++ relation os.events kind r owner os_owner persistence p rowsecurity f force f replident d options -
++ relation os.events_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
++ sequence os.events_id_seq type bigint start 1 increment 1 min 1 max 9223372036854775807 cache 1 cycle f owned-by os.events.id
++ trigger os.alerts alerts_fixed enabled A def CREATE TRIGGER alerts_fixed AFTER UPDATE ON os.alerts FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'event_id')
++ trigger os.alerts alerts_kept enabled A def CREATE TRIGGER alerts_kept BEFORE DELETE OR TRUNCATE ON os.alerts FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
++ trigger os.books books_fixed enabled A def CREATE TRIGGER books_fixed AFTER UPDATE ON os.books FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'job_type_id', 'version', 'path', 'hash')
++ trigger os.channel_uses channel_uses_fixed enabled A def CREATE TRIGGER channel_uses_fixed AFTER INSERT OR UPDATE ON os.channel_uses FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'channel_id', 'company_id', 'serves', 'client_id', 'role', 'starts_at', 'end=ends_at')
++ trigger os.contact_authorities contact_authorities_fixed enabled A def CREATE TRIGGER contact_authorities_fixed AFTER INSERT OR UPDATE ON os.contact_authorities FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'contact_id', 'relationship_id', 'party_id', 'starts_at', 'end=ends_at')
++ trigger os.events events_kept enabled A def CREATE TRIGGER events_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.events FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
++ trigger os.model_makers model_makers_fixed enabled A def CREATE TRIGGER model_makers_fixed AFTER UPDATE ON os.model_makers FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')
++ trigger os.models models_fixed enabled A def CREATE TRIGGER models_fixed AFTER UPDATE ON os.models FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'maker_id', 'maker_ref')
++ trigger os.principals principals_fixed enabled A def CREATE TRIGGER principals_fixed AFTER UPDATE ON os.principals FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'kind', 'login', 'agent_id')
++ trigger os.relationships relationships_fixed enabled A def CREATE TRIGGER relationships_fixed AFTER INSERT OR UPDATE ON os.relationships FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'party_id', 'kind', 'starts_at', 'end=ends_at')
++ trigger os.tools tools_fixed enabled A def CREATE TRIGGER tools_fixed AFTER UPDATE ON os.tools FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')
+SNAPSHOT_RED expected_only=8 database_only=209

@@ -1,0 +1,28 @@
+\echo '### M2h-1 the owner switches the guard of os.tools off, and commits'
+### M2h-1 the owner switches the guard of os.tools off, and commits
+begin;
+BEGIN
+set local role os_owner;
+SET
+alter table os.tools disable trigger tools_fixed;
+ALTER TABLE
+commit;
+COMMIT
+select tgname, tgenabled from pg_catalog.pg_trigger where tgrelid = 'os.tools'::regclass and not tgisinternal;
+   tgname    | tgenabled 
+-------------+-----------
+ tools_fixed | D
+(1 row)
+
+\echo '### M2h-2 with the trigger disabled: a tool written then its slug changed (rolled back)'
+### M2h-2 with the trigger disabled: a tool written then its slug changed (rolled back)
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-0000000000f1', 'trial_h', 'door');
+INSERT 0 1
+update os.tools set slug = 'trial_h_two' where id = 'b0000000-0000-4000-8000-0000000000f1';
+UPDATE 1
+rollback;
+ROLLBACK

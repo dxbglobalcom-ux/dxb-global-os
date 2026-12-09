@@ -349,6 +349,16 @@ work. *Tests first:* the owner's UPDATE, DELETE and TRUNCATE of a log; a send th
 the event names and characters the service treats specially, the topic's length, the row's day, the lock a sending
 door holds; a client's "ok" is no proof of delivery (§12's sender rows).
 
+*Contract 2026-12-09* (`piece-19/SPEC.md`; not built). Seven files tried twice on fresh instances, audited blind
+before any test (Fable 5.2 at high; Astra stopped at the GPT side's quota, which opens again 2026-12-10 09:00) —
+one blocking finding and twenty-seven smaller, taken before the second trial (SPEC §9). **Decided there, beyond
+this cut's sentences:** two guards — `os.fn_keep()` for a log, `os.fn_fixed()` for named columns and an end — hung
+by triggers that fire always; a key onto a guarded table is ON DELETE RESTRICT, for every later piece; the
+guarded "look" is a function of its own, `os.fn_look`, which a write that is no event calls too; an alert is a
+row that names its event; the catalogue starts empty; an event's job, part and run arrive with their tables.
+**One build**, with a hand-over allowed at its green verdict before the blind pass; the cut at `0014` | `0015` is
+the fallback (SPEC §2, decision 1). What it hands later pieces is SPEC §8, written into §11 at the build's close.
+
 **20 — jobs, parts and the law.** [F-h] `jobs`, `parts`, `part_dependencies`; `part_transition` and
 `job_transition` hold the allowed moves through the one writer; a status column refuses any other write. A job is
 not delivered or closed while a mandatory part is open or failed, or while it waits on a choice; a part whose

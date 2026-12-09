@@ -1,0 +1,18 @@
+\echo '### reading: the payload check expression on values, lax (as the draft) and strict'
+### reading: the payload check expression on values, lax (as the draft) and strict
+select p as payload,
+  jsonb_path_exists(p, '$.* ? (@.type() == "object" || @.type() == "array")') as lax_draft_finds_nested,
+  jsonb_path_exists(p, 'strict $.* ? (@.type() == "object" || @.type() == "array")') as strict_finds_nested
+from (values ('{"a": [1, 2]}'::jsonb), ('{"a": []}'), ('{"a": [{"b": 1}]}'), ('{"a": [[1]]}'), ('{"a": {"b": 1}}'), ('{"a": {}}'), ('{"a": 1, "b": "x"}'), ('{}')) v(p);
+      payload       | lax_draft_finds_nested | strict_finds_nested 
+--------------------+------------------------+---------------------
+ {"a": [1, 2]}      | f                      | t
+ {"a": []}          | f                      | t
+ {"a": [{"b": 1}]}  | t                      | t
+ {"a": [[1]]}       | t                      | t
+ {"a": {"b": 1}}    | t                      | t
+ {"a": {}}          | t                      | t
+ {"a": 1, "b": "x"} | f                      | f
+ {}                 | f                      | f
+(8 rows)
+

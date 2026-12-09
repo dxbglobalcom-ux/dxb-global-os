@@ -1,0 +1,166 @@
+### M3a update os.events
+   sql update os.events set look_failed = null;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: UPDATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a update os.events where false
+   sql update os.events set look_failed = null where false;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: UPDATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a delete from os.events
+   sql delete from os.events;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: DELETE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a delete from os.events where false
+   sql delete from os.events where false;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: DELETE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a truncate os.events
+   sql truncate os.events;
+   -> refused 0A000 cannot truncate a table referenced in a foreign key constraint | DETAIL=Table "alerts" references "events".
+### M3a truncate os.events cascade
+   sql truncate os.events cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a insert into os.events ... on conflict (id) do update (an id that stands)
+   sql insert into os.events (id, type, actor_id, payload) overriding system value values (1, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}') on conflict (id) do update set look_failed = 'XXXXX';
+   -> refused 23001 os.fn_keep: os.events keeps what is written: UPDATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a insert into os.events ... on conflict (id) do update (an id that does not stand)
+   sql insert into os.events (id, type, actor_id, payload) overriding system value values (999, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}') on conflict (id) do update set look_failed = 'XXXXX';
+   -> refused 23001 os.fn_keep: os.events keeps what is written: UPDATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a (reading) insert into os.events ... on conflict (id) do nothing (an id that stands)
+   sql insert into os.events (id, type, actor_id, payload) overriding system value values (1, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}') on conflict (id) do nothing;
+   -> accepted: INSERT 0 0
+### M3a (reading) a plain insert of an event row by the owner, not through the writer
+   sql insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+   -> accepted: INSERT 0 1
+### M3a (reading) merge into os.events when matched then update
+### M3a (reading) merge into os.events when matched then delete
+### M3a (reading) merge into os.events when not matched then insert only
+### M3a delete from os.alerts
+   sql delete from os.alerts;
+   -> refused 23001 os.fn_keep: os.alerts keeps what is written: DELETE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a delete from os.alerts where false
+   sql delete from os.alerts where false;
+   -> refused 23001 os.fn_keep: os.alerts keeps what is written: DELETE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a truncate os.alerts
+   sql truncate os.alerts;
+   -> refused 23001 os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a truncate os.alerts cascade
+   sql truncate os.alerts cascade;
+   -> refused 23001 os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a update an alert event_id (to the other event)
+   sql update os.alerts set event_id = 2 where event_id = 1;
+   -> refused 23001 os.fn_fixed: event_id of os.alerts is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M3a update an alert id
+   sql update os.alerts set id = pg_catalog.gen_random_uuid() where event_id = 1;
+   -> refused 23001 os.fn_fixed: id of os.alerts is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M3a (reading) update an alert, both columns to themselves
+   sql update os.alerts set id = id, event_id = event_id;
+   -> accepted: UPDATE 1
+### M3a (reading) the owner switches events_kept off in its transaction, then updates and deletes
+   sql alter table os.events disable trigger events_kept;
+   -> accepted: ALTER TABLE
+   sql update os.events set look_failed = 'XXXXX' where id = 2;
+   -> accepted: UPDATE 1
+   sql delete from os.events where id = 2;
+   -> accepted: DELETE 1
+### M3a (reading) the owner drops the trigger events_kept in its transaction, then deletes
+   sql drop trigger events_kept on os.events;
+   -> accepted: DROP TRIGGER
+   sql delete from os.events where id = 2;
+   -> accepted: DELETE 1
+### M3a (reading) an event removed through the key of an alert: delete the event that an alert names
+   sql delete from os.events where id = 1;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: DELETE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.agents cascade
+   sql truncate os.agents cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.book_tools cascade
+   sql truncate os.book_tools cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.books cascade
+   sql truncate os.books cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.channel_kinds cascade
+   sql truncate os.channel_kinds cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.channel_uses cascade
+   sql truncate os.channel_uses cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.channels cascade
+   sql truncate os.channels cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.clients cascade
+   sql truncate os.clients cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.companies cascade
+   sql truncate os.companies cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.company_legal_homes cascade
+   sql truncate os.company_legal_homes cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.contact_authorities cascade
+   sql truncate os.contact_authorities cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.contacts cascade
+   sql truncate os.contacts cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.departments cascade
+   sql truncate os.departments cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.event_types cascade
+   sql truncate os.event_types cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.job_types cascade
+   sql truncate os.job_types cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.liveness cascade
+   sql truncate os.liveness cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.model_makers cascade
+   sql truncate os.model_makers cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.models cascade
+   sql truncate os.models cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.parties cascade
+   sql truncate os.parties cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.platforms cascade
+   sql truncate os.platforms cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.principals cascade
+   sql truncate os.principals cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.relationship_kinds cascade
+   sql truncate os.relationship_kinds cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.relationships cascade
+   sql truncate os.relationships cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.seat_role_tools cascade
+   sql truncate os.seat_role_tools cascade;
+   -> accepted: TRUNCATE TABLE
+### M3b truncate os.seat_roles cascade
+   sql truncate os.seat_roles cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3b truncate os.tools cascade
+   sql truncate os.tools cascade;
+   -> accepted: TRUNCATE TABLE
+### M3c select os.fn_keep() as the owner
+   sql select os.fn_keep();
+   -> refused 0A000 trigger functions can only be called as triggers | CONTEXT=compilation of PL/pgSQL function "fn_keep" near line 1
+### M3c select os.fn_fixed() as the owner
+   sql select os.fn_fixed();
+   -> refused 0A000 trigger functions can only be called as triggers | CONTEXT=compilation of PL/pgSQL function "fn_fixed" near line 1
+### M3a under replica, set by the installer: the owner updates, deletes and truncates os.events
+   sql set local session_replication_role = replica;
+   -> accepted: SET
+   sql set local role os_owner;
+   -> accepted: SET
+   sql update os.events set look_failed = 'XXXXX';
+   -> refused 23001 os.fn_keep: os.events keeps what is written: UPDATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+   sql delete from os.events where false;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: DELETE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+   sql truncate os.events cascade;
+   -> refused 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE
+### M3a the installer itself (no role set) updates os.events
+   sql update os.events set look_failed = 'XXXXX';
+   -> refused 42501 permission denied for table events
+   sql select count(*) as events, (select count(*) from os.alerts) as alerts from os.events;
+   -> None

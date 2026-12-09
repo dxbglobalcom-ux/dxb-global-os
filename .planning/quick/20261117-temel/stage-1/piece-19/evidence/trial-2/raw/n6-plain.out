@@ -1,0 +1,40 @@
+\echo '######## n6 plain road, committed: a company and its client, alert true; then no company, alert false'
+######## n6 plain road, committed: a company and its client, alert true; then no company, alert false
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values ('b0000000-0000-4000-8000-0000000000f1','trial2-legal','Trial two legal','legal','EUR','DE');
+INSERT 0 1
+insert into os.parties (id, kind, name) values ('b0000000-0000-4000-8000-0000000000f2','organisation','Trial two party');
+INSERT 0 1
+insert into os.relationships (id, company_id, party_id, kind, client_id) values ('b0000000-0000-4000-8000-0000000000f3','b0000000-0000-4000-8000-0000000000f1','b0000000-0000-4000-8000-0000000000f2','client','b0000000-0000-4000-8000-0000000000f3');
+INSERT 0 1
+insert into os.clients (id, company_id, party_id) values ('b0000000-0000-4000-8000-0000000000f3','b0000000-0000-4000-8000-0000000000f1','b0000000-0000-4000-8000-0000000000f2');
+INSERT 0 1
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-0000000000f1', 'b0000000-0000-4000-8000-0000000000f3', '{"n": 1, "ok": true, "none": null, "step": "one"}'::jsonb, true) as made_company \gset
+select os.fn_event('trial.other_thing', '00000000-0000-4000-8000-000000000011', null, null, '{}'::jsonb, false) as made_shared \gset
+select * from os.events where id in (:made_company, :made_shared) order by id;
+ id |          happened_at          |       type        |               actor_id               |              company_id              |              client_id               |                      payload                      | look_failed 
+----+-------------------------------+-------------------+--------------------------------------+--------------------------------------+--------------------------------------+---------------------------------------------------+-------------
+ 20 | 2026-12-09 21:41:32.564902+00 | trial.happened    | 00000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-0000000000f1 | b0000000-0000-4000-8000-0000000000f3 | {"n": 1, "ok": true, "none": null, "step": "one"} | 
+ 21 | 2026-12-09 21:41:32.565716+00 | trial.other_thing | 00000000-0000-4000-8000-000000000011 |                                      |                                      | {}                                                | 
+(2 rows)
+
+select * from os.alerts where event_id in (:made_company, :made_shared);
+                  id                  | event_id 
+--------------------------------------+----------
+ 0cb7474a-2699-400f-a5c4-840585cee123 |       20
+(1 row)
+
+reset role;
+RESET
+select topic, event, payload, private, extension, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic in ('os:company:b0000000-0000-4000-8000-0000000000f1', 'os:shared') order by inserted_at desc limit 2;
+                      topic                      | event |                    payload                     | private | extension |          landed_in           |        inserted_at         
+-------------------------------------------------+-------+------------------------------------------------+---------+-----------+------------------------------+----------------------------
+ os:company:b0000000-0000-4000-8000-0000000000f1 | look  | {"id": "60a1a391-665d-469c-8028-4175e7007661"} | t       | broadcast | realtime.messages_2026_12_09 | 2026-12-09 21:41:32.561648
+ os:shared                                       | look  | {"id": "f2748cc9-2348-48e2-9ae0-6bfd12247dba"} | t       | broadcast | realtime.messages_2026_12_09 | 2026-12-09 21:41:32.561648
+(2 rows)
+
+commit;
+COMMIT

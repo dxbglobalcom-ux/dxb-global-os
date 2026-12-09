@@ -1,0 +1,52 @@
+select pg_sleep(1);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+\echo '### M4c reading: the writer runs while another session holds the actor principal row FOR UPDATE'
+### M4c reading: the writer runs while another session holds the actor principal row FOR UPDATE
+begin;
+BEGIN
+set local role os_owner;
+SET
+select clock_timestamp() as t0 \gset
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false) as made;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4c4-writer.sql:6: ERROR:  55P03: canceling statement due to lock timeout
+CONTEXT:  while locking tuple (0,1) in relation "principals"
+SQL statement "SELECT 1 FROM ONLY "os"."principals" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KEY SHARE OF x"
+SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+LOCATION:  ProcessInterrupts, postgres.c:3398
+select clock_timestamp() - :'t0'::timestamptz as waited;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4c4-writer.sql:7: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback;
+ROLLBACK
+select pg_sleep(3);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+\echo '### M4c reading: the writer runs while another session holds os.events in SHARE mode'
+### M4c reading: the writer runs while another session holds os.events in SHARE mode
+begin;
+BEGIN
+set local role os_owner;
+SET
+select clock_timestamp() as t0 \gset
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false) as made;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4c4-writer.sql:14: ERROR:  55P03: canceling statement due to lock timeout
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+LOCATION:  ProcessInterrupts, postgres.c:3398
+select clock_timestamp() - :'t0'::timestamptz as waited;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4c4-writer.sql:15: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback;
+ROLLBACK

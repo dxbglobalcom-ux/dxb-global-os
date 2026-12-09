@@ -1,0 +1,24 @@
+select count(*) as accounts from auth.users;
+ accounts 
+----------
+        1
+(1 row)
+
+select pg_catalog.jsonb_build_object('id','00000000-0000-4000-8000-000000000001','kind','human','login',null,'sign_in',(select u.id from auth.users u),'is_ceo',true,'agent_id',null)::text as kept \gset
+\echo ######## d6 put back after chain up (putThePrincipalBack; kept rebuilt from the one account, id withheld)
+######## d6 put back after chain up (putThePrincipalBack; kept rebuilt from the one account, id withheld)
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.principals select (pg_catalog.jsonb_populate_record(null::os.principals, :'kept'::pg_catalog.jsonb)).*
+       on conflict (id) do update set kind = excluded.kind, login = excluded.login, sign_in = excluded.sign_in, is_ceo = excluded.is_ceo, agent_id = excluded.agent_id;
+INSERT 0 1
+commit;
+COMMIT
+select count(*) as principals, count(*) filter (where is_ceo and sign_in is not null) as ceo_bound from os.principals;
+ principals | ceo_bound 
+------------+-----------
+          5 |         1
+(1 row)
+

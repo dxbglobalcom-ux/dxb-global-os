@@ -1,0 +1,48 @@
+######## as login os_engine
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f8');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:1: ERROR:  42501: permission denied for function fn_look
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:2: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as login os_executor
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f8');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:1: ERROR:  42501: permission denied for function fn_look
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:2: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as login os_intake
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f8');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:1: ERROR:  42501: permission denied for function fn_look
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:2: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as login os_reader
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f8');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:1: ERROR:  42501: permission denied for schema os
+LINE 1: select os.fn_look('os:company:b0000000-0000-4000-8000-000000...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:2: ERROR:  42501: permission denied for schema os
+LINE 1: select os.fn_event('trial.happened', '00000000-0000-4000-800...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as the installer, set role authenticated (a session in the platform role, not a token)
+set role authenticated
+SET
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f8');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:1: ERROR:  42501: permission denied for function fn_look
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:2: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as the installer itself
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f8');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:1: ERROR:  42501: permission denied for function fn_look
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5c.sql:2: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843

@@ -1,0 +1,20 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.event_types (slug) values ('trial.happened');
+INSERT 0 1
+commit;
+COMMIT
+begin;
+BEGIN
+set local role os_owner;
+SET
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false) as made;
+ made 
+------
+    1
+(1 row)
+
+commit;
+COMMIT

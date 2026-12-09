@@ -1,0 +1,149 @@
+\echo '### M4d the caller session has row_security = off: the writer'
+### M4d the caller session has row_security = off: the writer
+begin;
+BEGIN
+set local row_security = off;
+SET
+set local role os_owner;
+SET
+show row_security;
+ row_security 
+--------------
+ off
+(1 row)
+
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"d": "rls-off"}'::jsonb, false) as made \gset
+select id, look_failed from os.events where id = :made;
+ id | look_failed 
+----+-------------
+ 32 | 
+(1 row)
+
+show row_security;
+ row_security 
+--------------
+ off
+(1 row)
+
+reset role;
+RESET
+select topic, event, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+   topic    | event |          landed_in           |        inserted_at         
+------------+-------+------------------------------+----------------------------
+ os:holding | look  | realtime.messages_2026_12_09 | 2026-12-09 21:03:21.262916
+(1 row)
+
+set local role os_owner;
+SET
+\echo '### M4d control: row_security = off, os.broadcast called directly by the owner'
+### M4d control: row_security = off, os.broadcast called directly by the owner
+savepoint p;
+SAVEPOINT
+select os.broadcast('os:holding', 'look', '{}'::jsonb);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4d.sql:14: ERROR:  42501: query would be affected by row-level security policy for table "messages"
+CONTEXT:  SQL statement "insert into os.realtime_messages (id, payload, event, topic, private, extension)
+  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast')"
+PL/pgSQL function os.broadcast(text,text,jsonb) line 15 at SQL statement
+LOCATION:  check_enable_rls, rls.c:125
+rollback to savepoint p;
+ROLLBACK
+rollback;
+ROLLBACK
+\echo '### M4d my own door, made as the-door.ts makes one (definer, search_path fixed, no time zone fixed), in each transaction below; rolled back'
+### M4d my own door, made as the-door.ts makes one (definer, search_path fixed, no time zone fixed), in each transaction below; rolled back
+\echo '### M4d time zone Pacific/Kiritimati: the writer, then my door'
+### M4d time zone Pacific/Kiritimati: the writer, then my door
+begin;
+BEGIN
+set local timezone = 'Pacific/Kiritimati';
+SET
+select pg_catalog.now() as now_in_the_session, (pg_catalog.now() at time zone 'UTC') as utc;
+      now_in_the_session       |            utc             
+-------------------------------+----------------------------
+ 2026-12-10 11:03:21.266159+14 | 2026-12-09 21:03:21.266159
+(1 row)
+
+set local role os_owner;
+SET
+create function os.trial_send(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql security definer set search_path = pg_catalog, pg_temp as $door$ begin perform os.broadcast(topic, event, payload); end $door$;
+CREATE FUNCTION
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"tz": "kiritimati"}'::jsonb, false) as made \gset
+select id, happened_at, look_failed from os.events where id = :made;
+ id |          happened_at          | look_failed 
+----+-------------------------------+-------------
+ 33 | 2026-12-10 11:03:21.267023+14 | 
+(1 row)
+
+select os.trial_send('os:company:b0000000-0000-4000-8000-0000000000d0', 'look', '{}'::jsonb);
+ trial_send 
+------------
+ 
+(1 row)
+
+reset role;
+RESET
+select 'writer' as who, topic, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC')
+union all
+select 'my door', topic, tableoid::regclass, inserted_at from realtime.messages where topic = 'os:company:b0000000-0000-4000-8000-0000000000d0';
+   who   |                      topic                      |          landed_in           |        inserted_at         
+---------+-------------------------------------------------+------------------------------+----------------------------
+ writer  | os:holding                                      | realtime.messages_2026_12_09 | 2026-12-09 21:03:21.266159
+ my door | os:company:b0000000-0000-4000-8000-0000000000d0 | realtime.messages_2026_12_10 | 2026-12-10 11:03:21.266159
+(2 rows)
+
+rollback;
+ROLLBACK
+\echo '### M4d time zone Etc/GMT+12: the writer, then my door'
+### M4d time zone Etc/GMT+12: the writer, then my door
+begin;
+BEGIN
+set local timezone = 'Etc/GMT+12';
+SET
+select pg_catalog.now() as now_in_the_session, (pg_catalog.now() at time zone 'UTC') as utc;
+      now_in_the_session       |            utc             
+-------------------------------+----------------------------
+ 2026-12-09 09:03:21.267912-12 | 2026-12-09 21:03:21.267912
+(1 row)
+
+set local role os_owner;
+SET
+create function os.trial_send(topic pg_catalog.text, event pg_catalog.text, payload pg_catalog.jsonb) returns void language plpgsql security definer set search_path = pg_catalog, pg_temp as $door$ begin perform os.broadcast(topic, event, payload); end $door$;
+CREATE FUNCTION
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"tz": "gmt+12"}'::jsonb, false) as made \gset
+select id, happened_at, look_failed from os.events where id = :made;
+ id |          happened_at          | look_failed 
+----+-------------------------------+-------------
+ 34 | 2026-12-09 09:03:21.268449-12 | 
+(1 row)
+
+select os.trial_send('os:company:b0000000-0000-4000-8000-0000000000d0', 'look', '{}'::jsonb);
+ trial_send 
+------------
+ 
+(1 row)
+
+reset role;
+RESET
+select 'writer' as who, topic, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC')
+union all
+select 'my door', topic, tableoid::regclass, inserted_at from realtime.messages where topic = 'os:company:b0000000-0000-4000-8000-0000000000d0';
+   who   |                      topic                      |          landed_in           |        inserted_at         
+---------+-------------------------------------------------+------------------------------+----------------------------
+ writer  | os:holding                                      | realtime.messages_2026_12_09 | 2026-12-09 21:03:21.267912
+ my door | os:company:b0000000-0000-4000-8000-0000000000d0 | realtime.messages_2026_12_09 | 2026-12-09 09:03:21.267912
+(2 rows)
+
+rollback;
+ROLLBACK
+\echo '### M4d reading: a zone where the local day has no partition (Etc/GMT-14 is Kiritimati; try a day 3 ahead is not possible by zone) — partitions that stand'
+### M4d reading: a zone where the local day has no partition (Etc/GMT-14 is Kiritimati; try a day 3 ahead is not possible by zone) — partitions that stand
+select c.relname from pg_catalog.pg_inherits i join pg_catalog.pg_class c on c.oid = i.inhrelid where i.inhparent = 'realtime.messages'::regclass order by 1;
+       relname       
+---------------------
+ messages_2026_12_08
+ messages_2026_12_09
+ messages_2026_12_10
+ messages_2026_12_11
+ messages_2026_12_12
+(5 rows)
+

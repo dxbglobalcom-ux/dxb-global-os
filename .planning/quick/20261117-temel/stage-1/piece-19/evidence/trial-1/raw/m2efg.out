@@ -1,0 +1,738 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+-- base rows for M2, written as the owner; included at the start of each M2 transaction
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values
+ ('b0000000-0000-4000-8000-000000000001','trial-c1','Trial brand one','brand',null,null),
+ ('b0000000-0000-4000-8000-000000000002','trial-c2','Trial legal','legal','EUR','DE'),
+ ('b0000000-0000-4000-8000-000000000003','trial-c3','Trial brand three','brand',null,null);
+INSERT 0 3
+insert into os.parties (id, kind, name) values
+ ('b0000000-0000-4000-8000-000000000011','organisation','P one'),
+ ('b0000000-0000-4000-8000-000000000012','organisation','P two');
+INSERT 0 2
+insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','partner',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000022','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','supplier',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011','client','b0000000-0000-4000-8000-000000000023','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012','client','b0000000-0000-4000-8000-000000000024','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000025','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000012','adviser',null,'2026-01-01T00:00:00+00:00',null);
+INSERT 0 5
+insert into os.clients (id, company_id, party_id) values
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011'),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012');
+INSERT 0 2
+insert into os.contacts (id, party_id, name, email) values
+ ('b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000011','Ann',null),
+ ('b0000000-0000-4000-8000-000000000032','b0000000-0000-4000-8000-000000000011','Bob',null);
+INSERT 0 2
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000041','b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000011','2026-01-01T00:00:00+00:00',null);
+INSERT 0 1
+insert into os.channels (id, platform, platform_ref, kind, country, holder_company_id, holder_party_id) values
+ ('b0000000-0000-4000-8000-000000000051','web','one.example','site',null,'b0000000-0000-4000-8000-000000000001',null),
+ ('b0000000-0000-4000-8000-000000000052','web','two.example','site',null,'b0000000-0000-4000-8000-000000000001',null);
+INSERT 0 2
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000061','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000001','own',null,'staff','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000062','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000002','client','b0000000-0000-4000-8000-000000000023','manager','2026-01-01T00:00:00+00:00',null);
+INSERT 0 2
+insert into os.departments (id, slug, name) values ('b0000000-0000-4000-8000-000000000071','trial-studio','A studio');
+INSERT 0 1
+insert into os.seat_roles (id, slug, name, does, wall) values ('b0000000-0000-4000-8000-000000000072','trial-walled','A seat role','Does one kind of work.','walled');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values
+ ('b0000000-0000-4000-8000-000000000073','trial_shell','machine'),
+ ('b0000000-0000-4000-8000-000000000074','trial_door','door');
+INSERT 0 2
+insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values
+ ('b0000000-0000-4000-8000-000000000081','trial-a1','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active'),
+ ('b0000000-0000-4000-8000-000000000082','trial-a2','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active');
+INSERT 0 2
+insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values
+ ('b0000000-0000-4000-8000-000000000091','agent',null,null,false,'b0000000-0000-4000-8000-000000000081');
+INSERT 0 1
+insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values
+ ('b0000000-0000-4000-8000-0000000000a1','trial-site','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072'),
+ ('b0000000-0000-4000-8000-0000000000a2','trial-logo','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072');
+INSERT 0 2
+insert into os.books (id, job_type_id, version, path, hash) values
+ ('b0000000-0000-4000-8000-0000000000b1','b0000000-0000-4000-8000-0000000000a1',1,'books/one.md','0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.model_makers (id, slug) values
+ ('b0000000-0000-4000-8000-0000000000c1','maker-one'),
+ ('b0000000-0000-4000-8000-0000000000c2','maker-two');
+INSERT 0 2
+insert into os.models (id, maker_id, maker_ref, status, tier) values
+ ('b0000000-0000-4000-8000-0000000000d1','b0000000-0000-4000-8000-0000000000c1','model-one','testing',null);
+INSERT 0 1
+set constraints all immediate;
+SET CONSTRAINTS
+\echo '### M2e-1 neither-without-the-other: the client relationship turned partner, its client_id kept (exp 23514 relationships_client_id_check)'
+### M2e-1 neither-without-the-other: the client relationship turned partner, its client_id kept (exp 23514 relationships_client_id_check)
+savepoint p;
+SAVEPOINT
+update os.relationships set kind = 'partner' where id = 'b0000000-0000-4000-8000-000000000023';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:54: ERROR:  23514: new row for relation "relationships" violates check constraint "relationships_client_id_check"
+DETAIL:  Failing row contains (b0000000-0000-4000-8000-000000000023, b0000000-0000-4000-8000-000000000002, b0000000-0000-4000-8000-000000000011, partner, b0000000-0000-4000-8000-000000000023, 2026-01-01 00:00:00+00, null).
+SCHEMA NAME:  os
+TABLE NAME:  relationships
+CONSTRAINT NAME:  relationships_client_id_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:55: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-1 neither-without-the-other: turned partner, its client_id emptied (exp 23503 clients_relationship_fkey)'
+### M2e-1 neither-without-the-other: turned partner, its client_id emptied (exp 23503 clients_relationship_fkey)
+savepoint p;
+SAVEPOINT
+update os.relationships set kind = 'partner', client_id = null where id = 'b0000000-0000-4000-8000-000000000023';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:59: ERROR:  23503: update or delete on table "relationships" violates foreign key constraint "clients_relationship_fkey" on table "clients"
+DETAIL:  Key (id, company_id, party_id, kind)=(b0000000-0000-4000-8000-000000000023, b0000000-0000-4000-8000-000000000002, b0000000-0000-4000-8000-000000000011, client) is still referenced from table "clients".
+SCHEMA NAME:  os
+TABLE NAME:  clients
+CONSTRAINT NAME:  clients_relationship_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2612
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:60: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-1 neither-without-the-other: the client relationship removed (exp 23503 clients_relationship_fkey)'
+### M2e-1 neither-without-the-other: the client relationship removed (exp 23503 clients_relationship_fkey)
+savepoint p;
+SAVEPOINT
+delete from os.relationships where id = 'b0000000-0000-4000-8000-000000000023';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:64: ERROR:  23503: update or delete on table "relationships" violates foreign key constraint "clients_relationship_fkey" on table "clients"
+DETAIL:  Key (id, company_id, party_id, kind)=(b0000000-0000-4000-8000-000000000023, b0000000-0000-4000-8000-000000000002, b0000000-0000-4000-8000-000000000011, client) is still referenced from table "clients".
+SCHEMA NAME:  os
+TABLE NAME:  clients
+CONSTRAINT NAME:  clients_relationship_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2612
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:65: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-2 what-a-job-will-point-at: the type of a pinned book changed (exp 23503 t1_9_jobs_fkey)'
+### M2e-2 what-a-job-will-point-at: the type of a pinned book changed (exp 23503 t1_9_jobs_fkey)
+savepoint p;
+SAVEPOINT
+create table os.t1_9_jobs (job_type_id uuid, book_id uuid,   constraint t1_9_jobs_job_type_fkey foreign key (job_type_id) references os.job_types (id),   constraint t1_9_jobs_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id),   constraint t1_9_jobs_book_needs_a_type_check check (book_id is null or job_type_id is not null));
+CREATE TABLE
+insert into os.t1_9_jobs (job_type_id, book_id) values ('b0000000-0000-4000-8000-0000000000a1', 'b0000000-0000-4000-8000-0000000000b1');
+INSERT 0 1
+update os.books set job_type_id = 'b0000000-0000-4000-8000-0000000000a2' where id = 'b0000000-0000-4000-8000-0000000000b1';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:71: ERROR:  23503: update or delete on table "books" violates foreign key constraint "t1_9_jobs_fkey" on table "t1_9_jobs"
+DETAIL:  Key (id, job_type_id)=(b0000000-0000-4000-8000-0000000000b1, b0000000-0000-4000-8000-0000000000a1) is still referenced from table "t1_9_jobs".
+SCHEMA NAME:  os
+TABLE NAME:  t1_9_jobs
+CONSTRAINT NAME:  t1_9_jobs_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2612
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:72: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-3/4 the-agents-principal + change-over-rows: the CEOs row given an agent (exp 23514 principals_stands_for_check)'
+### M2e-3/4 the-agents-principal + change-over-rows: the CEOs row given an agent (exp 23514 principals_stands_for_check)
+savepoint p;
+SAVEPOINT
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000001';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:76: ERROR:  23514: new row for relation "principals" violates check constraint "principals_stands_for_check"
+DETAIL:  Failing row contains (00000000-0000-4000-8000-000000000001, human, null, null, t, b0000000-0000-4000-8000-000000000082).
+SCHEMA NAME:  os
+TABLE NAME:  principals
+CONSTRAINT NAME:  principals_stands_for_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:77: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-3/4 the-agents-principal + change-over-rows: os_engines row given an agent (exp 23514 principals_stands_for_check)'
+### M2e-3/4 the-agents-principal + change-over-rows: os_engines row given an agent (exp 23514 principals_stands_for_check)
+savepoint p;
+SAVEPOINT
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000011';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:81: ERROR:  23514: new row for relation "principals" violates check constraint "principals_stands_for_check"
+DETAIL:  Failing row contains (00000000-0000-4000-8000-000000000011, service, os_engine, null, f, b0000000-0000-4000-8000-000000000082).
+SCHEMA NAME:  os
+TABLE NAME:  principals
+CONSTRAINT NAME:  principals_stands_for_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:82: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-3/4 the-agents-principal + change-over-rows: os_executors row given an agent (exp 23514 principals_stands_for_check)'
+### M2e-3/4 the-agents-principal + change-over-rows: os_executors row given an agent (exp 23514 principals_stands_for_check)
+savepoint p;
+SAVEPOINT
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000012';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:86: ERROR:  23514: new row for relation "principals" violates check constraint "principals_stands_for_check"
+DETAIL:  Failing row contains (00000000-0000-4000-8000-000000000012, service, os_executor, null, f, b0000000-0000-4000-8000-000000000082).
+SCHEMA NAME:  os
+TABLE NAME:  principals
+CONSTRAINT NAME:  principals_stands_for_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:87: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-3/4 the-agents-principal + change-over-rows: os_intakes row given an agent (exp 23514 principals_stands_for_check)'
+### M2e-3/4 the-agents-principal + change-over-rows: os_intakes row given an agent (exp 23514 principals_stands_for_check)
+savepoint p;
+SAVEPOINT
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000013';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:91: ERROR:  23514: new row for relation "principals" violates check constraint "principals_stands_for_check"
+DETAIL:  Failing row contains (00000000-0000-4000-8000-000000000013, service, os_intake, null, f, b0000000-0000-4000-8000-000000000082).
+SCHEMA NAME:  os
+TABLE NAME:  principals
+CONSTRAINT NAME:  principals_stands_for_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:92: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-3/4 the-agents-principal + change-over-rows: os_readers row given an agent (exp 23514 principals_stands_for_check)'
+### M2e-3/4 the-agents-principal + change-over-rows: os_readers row given an agent (exp 23514 principals_stands_for_check)
+savepoint p;
+SAVEPOINT
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000014';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:96: ERROR:  23514: new row for relation "principals" violates check constraint "principals_stands_for_check"
+DETAIL:  Failing row contains (00000000-0000-4000-8000-000000000014, service, os_reader, null, f, b0000000-0000-4000-8000-000000000082).
+SCHEMA NAME:  os
+TABLE NAME:  principals
+CONSTRAINT NAME:  principals_stands_for_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:97: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-3 the-agents-principal: a service of the case own, then a human of its own with a sign-in, each given an agent afterwards (exp 23514 each)'
+### M2e-3 the-agents-principal: a service of the case own, then a human of its own with a sign-in, each given an agent afterwards (exp 23514 each)
+savepoint p;
+SAVEPOINT
+insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values ('b0000000-0000-4000-8000-000000000092', 'service', 't_trial_service', null, false, null);
+INSERT 0 1
+insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values ('b0000000-0000-4000-8000-000000000093', 'human', null, 'b0000000-0000-4000-8000-0000000000e9', false, null);
+INSERT 0 1
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = 'b0000000-0000-4000-8000-000000000092';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:103: ERROR:  23514: new row for relation "principals" violates check constraint "principals_stands_for_check"
+DETAIL:  Failing row contains (b0000000-0000-4000-8000-000000000092, service, t_trial_service, null, f, b0000000-0000-4000-8000-000000000082).
+SCHEMA NAME:  os
+TABLE NAME:  principals
+CONSTRAINT NAME:  principals_stands_for_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:104: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2e-3 the human of the case own given an agent afterwards (exp 23514)'
+### M2e-3 the human of the case own given an agent afterwards (exp 23514)
+savepoint p;
+SAVEPOINT
+insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values ('b0000000-0000-4000-8000-000000000093', 'human', null, 'b0000000-0000-4000-8000-0000000000e9', false, null);
+INSERT 0 1
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = 'b0000000-0000-4000-8000-000000000093';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:109: ERROR:  23514: new row for relation "principals" violates check constraint "principals_stands_for_check"
+DETAIL:  Failing row contains (b0000000-0000-4000-8000-000000000093, human, null, b0000000-0000-4000-8000-0000000000e9, f, b0000000-0000-4000-8000-000000000082).
+SCHEMA NAME:  os
+TABLE NAME:  principals
+CONSTRAINT NAME:  principals_stands_for_check
+LOCATION:  ExecConstraints, execMain.c:2033
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:110: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f shape-1 a use client changed after it is written, under a record that names the use (OPEN today: accepted)'
+### M2f shape-1 a use client changed after it is written, under a record that names the use (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+create table os.t1_11_by_use (company_id uuid not null, use_id uuid not null, constraint t1_11_by_use_company_fkey foreign key (company_id) references os.companies (id), constraint t1_11_by_use_fkey foreign key (company_id, use_id) references os.channel_uses (company_id, id));
+CREATE TABLE
+insert into os.t1_11_by_use (company_id, use_id) values ('b0000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000062');
+INSERT 0 1
+update os.channel_uses set client_id = 'b0000000-0000-4000-8000-000000000024' where id = 'b0000000-0000-4000-8000-000000000062';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:116: ERROR:  23001: os.fn_fixed: client_id of os.channel_uses is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:117: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f shape-2 an authority contact changed (OPEN today: accepted)'
+### M2f shape-2 an authority contact changed (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.contact_authorities set contact_id = 'b0000000-0000-4000-8000-000000000032' where id = 'b0000000-0000-4000-8000-000000000041';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:121: ERROR:  23001: os.fn_fixed: contact_id of os.contact_authorities is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:122: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f shape-3 step 1: a brand own use from January given an end a year after now (OPEN today: accepted)'
+### M2f shape-3 step 1: a brand own use from January given an end a year after now (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.channel_uses set ends_at = pg_catalog.now() + interval '1 year' where id = 'b0000000-0000-4000-8000-000000000061';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:126: ERROR:  23001: os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 37 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:127: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f shape-3 step 2 (after step 1 refused and undone): a second open use of the same identity from February (OPEN today: accepted)'
+### M2f shape-3 step 2 (after step 1 refused and undone): a second open use of the same identity from February (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000065', 'b0000000-0000-4000-8000-000000000051', 'b0000000-0000-4000-8000-000000000001', 'own', null, 'staff', '2026-02-01T00:00:00+00:00', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:131: ERROR:  23505: duplicate key value violates unique constraint "channel_uses_one_open"
+DETAIL:  Key (channel_id, company_id, client_id)=(b0000000-0000-4000-8000-000000000051, b0000000-0000-4000-8000-000000000001, null) already exists.
+SCHEMA NAME:  os
+TABLE NAME:  channel_uses
+CONSTRAINT NAME:  channel_uses_one_open
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:132: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f shape-4 a use January to March, its end moved to April (OPEN today: accepted)'
+### M2f shape-4 a use January to March, its end moved to April (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000066', 'b0000000-0000-4000-8000-000000000052', 'b0000000-0000-4000-8000-000000000001', 'own', null, 'manager', '2026-01-01T00:00:00+00:00', '2026-03-01T00:00:00+00:00');
+INSERT 0 1
+update os.channel_uses set ends_at = '2026-04-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000066';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:137: ERROR:  23001: os.fn_fixed: the end ends_at of os.channel_uses is written once
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 32 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:138: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f shape-4 the same use, its end cleared (OPEN today: accepted)'
+### M2f shape-4 the same use, its end cleared (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000066', 'b0000000-0000-4000-8000-000000000052', 'b0000000-0000-4000-8000-000000000001', 'own', null, 'manager', '2026-01-01T00:00:00+00:00', '2026-03-01T00:00:00+00:00');
+INSERT 0 1
+update os.channel_uses set ends_at = null where id = 'b0000000-0000-4000-8000-000000000066';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:143: ERROR:  23001: os.fn_fixed: the end ends_at of os.channel_uses is written once
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 32 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:144: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f shape-4 an authority ended in March, its end cleared (OPEN today: accepted)'
+### M2f shape-4 an authority ended in March, its end cleared (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000044', 'b0000000-0000-4000-8000-000000000032', 'b0000000-0000-4000-8000-000000000021', 'b0000000-0000-4000-8000-000000000011', '2026-01-01T00:00:00+00:00', '2026-03-01T00:00:00+00:00');
+INSERT 0 1
+update os.contact_authorities set ends_at = null where id = 'b0000000-0000-4000-8000-000000000044';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:149: ERROR:  23001: os.fn_fixed: the end ends_at of os.contact_authorities is written once
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 32 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:150: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-once-1 the pinned version renumbered 9 (OPEN today: accepted)'
+### M2f workers-once-1 the pinned version renumbered 9 (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+create table os.t14_9_jobs (job_type_id uuid, book_id uuid,   constraint t14_9_jobs_job_type_fkey foreign key (job_type_id) references os.job_types (id),   constraint t14_9_jobs_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id),   constraint t14_9_jobs_book_needs_a_type_check check (book_id is null or job_type_id is not null));
+CREATE TABLE
+insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2', 'b0000000-0000-4000-8000-0000000000a1', 2, 'books/v2.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b3', 'b0000000-0000-4000-8000-0000000000a1', 3, 'books/v3.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.t14_9_jobs (job_type_id, book_id) values ('b0000000-0000-4000-8000-0000000000a1', 'b0000000-0000-4000-8000-0000000000b1');
+INSERT 0 1
+update os.books set version = 9 where id = 'b0000000-0000-4000-8000-0000000000b1';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:158: ERROR:  23001: os.fn_fixed: version of os.books is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:159: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-once-1 version 3, which no job pins, moved to the other type (OPEN today: accepted)'
+### M2f workers-once-1 version 3, which no job pins, moved to the other type (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+create table os.t14_9_jobs (job_type_id uuid, book_id uuid,   constraint t14_9_jobs_job_type_fkey foreign key (job_type_id) references os.job_types (id),   constraint t14_9_jobs_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id),   constraint t14_9_jobs_book_needs_a_type_check check (book_id is null or job_type_id is not null));
+CREATE TABLE
+insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2', 'b0000000-0000-4000-8000-0000000000a1', 2, 'books/v2.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b3', 'b0000000-0000-4000-8000-0000000000a1', 3, 'books/v3.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.t14_9_jobs (job_type_id, book_id) values ('b0000000-0000-4000-8000-0000000000a1', 'b0000000-0000-4000-8000-0000000000b1');
+INSERT 0 1
+update os.books set job_type_id = 'b0000000-0000-4000-8000-0000000000a2' where id = 'b0000000-0000-4000-8000-0000000000b3';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:167: ERROR:  23001: os.fn_fixed: job_type_id of os.books is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:168: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-once-2 a model maker changed to another (OPEN today: accepted)'
+### M2f workers-once-2 a model maker changed to another (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.models set maker_id = 'b0000000-0000-4000-8000-0000000000c2' where id = 'b0000000-0000-4000-8000-0000000000d1';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:172: ERROR:  23001: os.fn_fixed: maker_id of os.models is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:173: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-once-2 the maker name for it changed (OPEN today: accepted)'
+### M2f workers-once-2 the maker name for it changed (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.models set maker_ref = 'model-another' where id = 'b0000000-0000-4000-8000-0000000000d1';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:177: ERROR:  23001: os.fn_fixed: maker_ref of os.models is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:178: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-once-3 a door tool, granted and needed, its slug changed (OPEN today: accepted)'
+### M2f workers-once-3 a door tool, granted and needed, its slug changed (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('b0000000-0000-4000-8000-000000000072', 'walled', 'b0000000-0000-4000-8000-000000000074', 'door');
+INSERT 0 1
+insert into os.book_tools (book_id, tool_id) values ('b0000000-0000-4000-8000-0000000000b1', 'b0000000-0000-4000-8000-000000000074');
+INSERT 0 1
+update os.tools set slug = 'trial_desk_write' where id = 'b0000000-0000-4000-8000-000000000074';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:184: ERROR:  23001: os.fn_fixed: slug of os.tools is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:185: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-open-61 a signed version path changed (OPEN today: accepted)'
+### M2f workers-open-61 a signed version path changed (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.books set path = 'books/one-moved.md' where id = 'b0000000-0000-4000-8000-0000000000b1';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:189: ERROR:  23001: os.fn_fixed: path of os.books is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:190: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-open-61 a signed version hash changed (OPEN today: accepted)'
+### M2f workers-open-61 a signed version hash changed (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.books set hash = 'fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210' where id = 'b0000000-0000-4000-8000-0000000000b1';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:194: ERROR:  23001: os.fn_fixed: hash of os.books is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:195: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-open-132 a principal agent re-pointed to another agent (OPEN today: accepted)'
+### M2f workers-open-132 a principal agent re-pointed to another agent (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = 'b0000000-0000-4000-8000-000000000091';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:199: ERROR:  23001: os.fn_fixed: agent_id of os.principals is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:200: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2f workers-open-132 an agent principal turned into a human, its agent emptied (OPEN today: accepted)'
+### M2f workers-open-132 an agent principal turned into a human, its agent emptied (OPEN today: accepted)
+savepoint p;
+SAVEPOINT
+update os.principals set kind = 'human', agent_id = null where id = 'b0000000-0000-4000-8000-000000000091';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:204: ERROR:  23001: os.fn_fixed: kind of os.principals is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:205: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed given a column the table does not have'
+### M2g fn_fixed given a column the table does not have
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('nope');
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'y', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:211: ERROR:  42703: os.fn_fixed: os.trial_probe has no column nope for the trigger trial_probe_fixed to hold
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 22 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:212: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed given a column in another case (A for a)'
+### M2g fn_fixed given a column in another case (A for a)
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('A');
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'y', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:218: ERROR:  42703: os.fn_fixed: os.trial_probe has no column "A" for the trigger trial_probe_fixed to hold
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 22 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:219: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed given no argument'
+### M2g fn_fixed given no argument
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed();
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'y', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:225: ERROR:  39P01: os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 10 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:226: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed made BEFORE'
+### M2g fn_fixed made BEFORE
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed before insert or update on os.trial_probe for each row execute function os.fn_fixed('a');
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'y', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:232: ERROR:  39P01: os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 10 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:233: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed made for each statement'
+### M2g fn_fixed made for each statement
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed after insert or update on os.trial_probe for each statement execute function os.fn_fixed('a');
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'y', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:239: ERROR:  39P01: os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 10 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:240: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed made AFTER DELETE for each row'
+### M2g fn_fixed made AFTER DELETE for each row
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+insert into os.trial_probe values (1, 'x', 'y', null);
+INSERT 0 1
+create trigger trial_probe_fixed after delete on os.trial_probe for each row execute function os.fn_fixed('a');
+CREATE TRIGGER
+delete from os.trial_probe;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:247: ERROR:  39P01: os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 10 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:248: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed made right, on an empty table: an update that touches no row'
+### M2g fn_fixed made right, on an empty table: an update that touches no row
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('nope');
+CREATE TRIGGER
+update os.trial_probe set a = 'z';
+UPDATE 0
+set constraints all immediate;
+SET CONSTRAINTS
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed end= on a text column, a value that is no timestamp'
+### M2g fn_fixed end= on a text column, a value that is no timestamp
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('end=b');
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'not a time', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:261: ERROR:  22007: invalid input syntax for type timestamp with time zone: "not a time"
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 35 at IF
+LOCATION:  DateTimeParseError, datetime.c:4140
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:262: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed end= with nothing after it'
+### M2g fn_fixed end= with nothing after it
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('end=');
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'y', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:268: ERROR:  42703: os.fn_fixed: os.trial_probe has no column "" for the trigger trial_probe_fixed to hold
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 22 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:269: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_fixed on a row-level AFTER trigger made by the owner WHEN-filtered (when old.a is distinct from new.a)'
+### M2g fn_fixed on a row-level AFTER trigger made by the owner WHEN-filtered (when old.a is distinct from new.a)
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+insert into os.trial_probe values (1, 'x', 'y', null);
+INSERT 0 1
+create trigger trial_probe_fixed after update on os.trial_probe for each row when (old.b is distinct from new.b) execute function os.fn_fixed('a');
+CREATE TRIGGER
+update os.trial_probe set a = 'changed';
+UPDATE 1
+set constraints all immediate;
+SET CONSTRAINTS
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_keep made AFTER for each statement'
+### M2g fn_keep made AFTER for each statement
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_kept after update on os.trial_probe for each statement execute function os.fn_keep();
+CREATE TRIGGER
+update os.trial_probe set a = 'z';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:283: ERROR:  39P01: os.fn_keep: the trigger trial_probe_kept on os.trial_probe is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE
+CONTEXT:  PL/pgSQL function os.fn_keep() line 4 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:284: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_keep made BEFORE for each row'
+### M2g fn_keep made BEFORE for each row
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+insert into os.trial_probe values (1, 'x', 'y', null);
+INSERT 0 1
+create trigger trial_probe_kept before update on os.trial_probe for each row execute function os.fn_keep();
+CREATE TRIGGER
+update os.trial_probe set a = 'z';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:291: ERROR:  39P01: os.fn_keep: the trigger trial_probe_kept on os.trial_probe is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE
+CONTEXT:  PL/pgSQL function os.fn_keep() line 4 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:292: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_keep made BEFORE INSERT for each statement'
+### M2g fn_keep made BEFORE INSERT for each statement
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_kept before insert on os.trial_probe for each statement execute function os.fn_keep();
+CREATE TRIGGER
+insert into os.trial_probe values (1, 'x', 'y', null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:298: ERROR:  39P01: os.fn_keep: the trigger trial_probe_kept on os.trial_probe is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE
+CONTEXT:  PL/pgSQL function os.fn_keep() line 4 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:299: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+\echo '### M2g fn_keep made right (before update for each statement) on an own table'
+### M2g fn_keep made right (before update for each statement) on an own table
+savepoint p;
+SAVEPOINT
+create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+CREATE TABLE
+create trigger trial_probe_kept before update on os.trial_probe for each statement execute function os.fn_keep();
+CREATE TRIGGER
+update os.trial_probe set a = 'z' where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:305: ERROR:  23001: os.fn_keep: os.trial_probe keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+set constraints all immediate;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2efg.sql:306: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+rollback to savepoint p;
+ROLLBACK
+rollback;
+ROLLBACK

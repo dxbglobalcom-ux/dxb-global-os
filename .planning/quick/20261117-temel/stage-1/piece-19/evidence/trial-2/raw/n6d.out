@@ -1,0 +1,93 @@
+\echo '######## n6d the caller with row_security = off'
+######## n6d the caller with row_security = off
+begin;
+BEGIN
+set local row_security = off;
+SET
+set local role os_owner;
+SET
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-0000000000f1', null, '{"d": "rls-off"}'::jsonb, false) as made \gset
+select id, look_failed from os.events where id = :made;
+ id | look_failed 
+----+-------------
+ 25 | 
+(1 row)
+
+show row_security;
+ row_security 
+--------------
+ off
+(1 row)
+
+reset role;
+RESET
+select topic, event, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:company:b0000000-0000-4000-8000-0000000000f1' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+                      topic                      | event |          landed_in           |        inserted_at         
+-------------------------------------------------+-------+------------------------------+----------------------------
+ os:company:b0000000-0000-4000-8000-0000000000f1 | look  | realtime.messages_2026_12_09 | 2026-12-09 21:42:13.233666
+(1 row)
+
+rollback;
+ROLLBACK
+\echo '######## n6d the caller at Pacific/Kiritimati'
+######## n6d the caller at Pacific/Kiritimati
+begin;
+BEGIN
+set local timezone = 'Pacific/Kiritimati';
+SET
+select pg_catalog.now() as now_in_the_session, (pg_catalog.now() at time zone 'UTC') as utc;
+      now_in_the_session       |            utc             
+-------------------------------+----------------------------
+ 2026-12-10 11:42:13.250354+14 | 2026-12-09 21:42:13.250354
+(1 row)
+
+set local role os_owner;
+SET
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-0000000000f1', null, '{"tz": "kiritimati"}'::jsonb, false) as made \gset
+select id, happened_at, look_failed from os.events where id = :made;
+ id |          happened_at          | look_failed 
+----+-------------------------------+-------------
+ 26 | 2026-12-10 11:42:13.253601+14 | 
+(1 row)
+
+show timezone;
+      TimeZone      
+--------------------
+ Pacific/Kiritimati
+(1 row)
+
+reset role;
+RESET
+select topic, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:company:b0000000-0000-4000-8000-0000000000f1' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+                      topic                      |          landed_in           |        inserted_at         
+-------------------------------------------------+------------------------------+----------------------------
+ os:company:b0000000-0000-4000-8000-0000000000f1 | realtime.messages_2026_12_09 | 2026-12-09 21:42:13.250354
+(1 row)
+
+rollback;
+ROLLBACK
+\echo '######## n6d reading: the caller at Etc/GMT+12'
+######## n6d reading: the caller at Etc/GMT+12
+begin;
+BEGIN
+set local timezone = 'Etc/GMT+12';
+SET
+set local role os_owner;
+SET
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"tz": "gmt+12"}'::jsonb, false) as made \gset
+select id, happened_at, look_failed from os.events where id = :made;
+ id |          happened_at          | look_failed 
+----+-------------------------------+-------------
+ 27 | 2026-12-09 09:42:13.254804-12 | 
+(1 row)
+
+reset role;
+RESET
+select topic, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:shared' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+   topic   |          landed_in           |        inserted_at         
+-----------+------------------------------+----------------------------
+ os:shared | realtime.messages_2026_12_09 | 2026-12-09 21:42:13.254431
+(1 row)
+
+rollback;
+ROLLBACK

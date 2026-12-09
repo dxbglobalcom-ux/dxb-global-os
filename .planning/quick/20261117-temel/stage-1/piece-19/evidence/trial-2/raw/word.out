@@ -1,0 +1,15 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.event_types (slug) values ('trial.happened'), ('trial.other_thing');
+INSERT 0 2
+commit;
+COMMIT
+select slug from os.event_types order by 1;
+       slug        
+-------------------
+ trial.happened
+ trial.other_thing
+(2 rows)
+

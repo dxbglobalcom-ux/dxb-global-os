@@ -1,0 +1,251 @@
+\echo ######## d1 auditor the-rows.ts: the plant (owner, one transaction, committed)
+######## d1 auditor the-rows.ts: the plant (owner, one transaction, committed)
+begin;
+BEGIN
+set local role os_owner;
+SET
+\i /tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/rows-AS_THE_OWNER.txt
+insert into os.liveness (id, kind) values ('aud_planted', 'lane');
+INSERT 0 1
+insert into os.principals (id, kind) values ('a0d0a0d0-0000-4000-8000-000000000001', 'human');
+INSERT 0 1
+insert into os_clock.queue (name, policy, retry_limit, retry_delay, retry_backoff, expire_seconds, retention_seconds, deletion_seconds, partition, table_name)
+     values ('aud_queue', 'standard', 2, 0, false, 900, 1209600, 604800, false, 'job_common');
+INSERT 0 1
+insert into os_clock.job (name, data) values ('aud_queue', '{}');
+INSERT 0 1
+insert into os_clock.job_dependency (child_name, child_id, parent_name, parent_id) values ('aud_queue', gen_random_uuid(), 'aud_queue', gen_random_uuid());
+INSERT 0 1
+insert into os_clock.bam (name, version, table_name, command) values ('aud_bam', 1, 'job_common', 'select 1');
+INSERT 0 1
+insert into os_clock.schedule (name, cron) values ('aud_queue', '0 0 * * *');
+INSERT 0 1
+insert into os_clock.subscription (event, name) values ('aud_event', 'aud_queue');
+INSERT 0 1
+insert into os_clock.version (version) values (999999);
+INSERT 0 1
+insert into os_clock.warning (type, message) values ('aud_warning', 'planted by the auditor''s test');
+INSERT 0 1
+create table os_clock.aud_queue_stats_planted partition of os_clock.queue_stats for values from ('2000-01-01') to ('2000-01-02');
+CREATE TABLE
+insert into os_clock.queue_stats (name, captured_on) values ('aud_queue', '2000-01-01 12:00:00+00');
+INSERT 0 1
+insert into os.companies (id, slug, name, kind) values ('a0d0a0d0-0000-4000-8000-000000000011', 'aud-planted', 'Aud planted', 'brand');
+INSERT 0 1
+insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('a0d0a0d0-0000-4000-8000-000000000011', 'brand', '2000-01-01', null);
+INSERT 0 1
+insert into os.parties (id, kind, name) values ('a0d0a0d0-0000-4000-8000-000000000012', 'organisation', 'Aud planted');
+INSERT 0 1
+insert into os.relationships (id, company_id, party_id, kind, client_id) values ('a0d0a0d0-0000-4000-8000-000000000013', 'a0d0a0d0-0000-4000-8000-000000000011', 'a0d0a0d0-0000-4000-8000-000000000012', 'client', 'a0d0a0d0-0000-4000-8000-000000000013');
+INSERT 0 1
+insert into os.clients (id, company_id, party_id) values ('a0d0a0d0-0000-4000-8000-000000000013', 'a0d0a0d0-0000-4000-8000-000000000011', 'a0d0a0d0-0000-4000-8000-000000000012');
+INSERT 0 1
+insert into os.contacts (id, party_id, name, email) values ('a0d0a0d0-0000-4000-8000-000000000014', 'a0d0a0d0-0000-4000-8000-000000000012', 'Aud planted', 'aud@planted.invalid');
+INSERT 0 1
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('a0d0a0d0-0000-4000-8000-000000000015', 'a0d0a0d0-0000-4000-8000-000000000014', 'a0d0a0d0-0000-4000-8000-000000000013', 'a0d0a0d0-0000-4000-8000-000000000012');
+INSERT 0 1
+insert into os.channels (id, platform, platform_ref, kind, holder_company_id) values ('a0d0a0d0-0000-4000-8000-000000000016', 'mail', 'aud@planted.invalid', 'mailbox', 'a0d0a0d0-0000-4000-8000-000000000011');
+INSERT 0 1
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role) values ('a0d0a0d0-0000-4000-8000-000000000017', 'a0d0a0d0-0000-4000-8000-000000000016', 'a0d0a0d0-0000-4000-8000-000000000011', 'client', 'a0d0a0d0-0000-4000-8000-000000000013', 'manager');
+INSERT 0 1
+insert into os.departments (id, slug, name) values ('a0d0a0d0-0000-4000-8000-000000000021', 'aud-planted', 'Aud planted');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values ('a0d0a0d0-0000-4000-8000-000000000022', 'aud_planted', 'door');
+INSERT 0 1
+insert into os.seat_roles (id, slug, name, does, wall) values ('a0d0a0d0-0000-4000-8000-000000000023', 'aud-planted', 'Aud planted', 'planted by the auditor''s test', 'walled');
+INSERT 0 1
+insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('a0d0a0d0-0000-4000-8000-000000000023', 'walled', 'a0d0a0d0-0000-4000-8000-000000000022', 'door');
+INSERT 0 1
+insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('a0d0a0d0-0000-4000-8000-000000000024', 'aud-planted', 'Aud planted', 'a0d0a0d0-0000-4000-8000-000000000023', 'a0d0a0d0-0000-4000-8000-000000000021', 'active');
+INSERT 0 1
+insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('a0d0a0d0-0000-4000-8000-000000000025', 'aud-planted', 'Aud planted', 'Aud planted', 'a0d0a0d0-0000-4000-8000-000000000023');
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('a0d0a0d0-0000-4000-8000-000000000026', 'a0d0a0d0-0000-4000-8000-000000000025', 1, 'aud/planted.md', repeat('a', 64));
+INSERT 0 1
+insert into os.book_tools (book_id, tool_id) values ('a0d0a0d0-0000-4000-8000-000000000026', 'a0d0a0d0-0000-4000-8000-000000000022');
+INSERT 0 1
+insert into os.model_makers (id, slug) values ('a0d0a0d0-0000-4000-8000-000000000027', 'aud-planted');
+INSERT 0 1
+insert into os.models (id, maker_id, maker_ref, status) values ('a0d0a0d0-0000-4000-8000-000000000028', 'a0d0a0d0-0000-4000-8000-000000000027', 'aud-planted', 'testing');
+INSERT 0 1
+commit;
+COMMIT
+\echo ######## d1 the plant (installer)
+######## d1 the plant (installer)
+begin;
+BEGIN
+\i /tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/rows-AS_THE_INSTALLER.txt
+insert into os_chain.ledger ("position", file, kind, hash, applied_at, applied_by, runner_version)
+     values (1000000, 'aud-planted.sql', 'schema', repeat('a', 64), now(), 'postgres', '1');
+INSERT 0 1
+commit;
+COMMIT
+\echo ######## d1 TAKEN_OUT_BY_THE_OWNER (owner, one transaction, committed)
+######## d1 TAKEN_OUT_BY_THE_OWNER (owner, one transaction, committed)
+begin;
+BEGIN
+set local role os_owner;
+SET
+\i /tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/rows-TAKEN_OUT_BY_THE_OWNER.txt
+delete from os_clock.job where name = 'aud_queue';
+DELETE 1
+delete from os_clock.job_dependency where child_name = 'aud_queue';
+DELETE 1
+delete from os_clock.schedule where name = 'aud_queue';
+DELETE 1
+delete from os_clock.subscription where name = 'aud_queue';
+DELETE 1
+delete from os_clock.queue where name = 'aud_queue';
+DELETE 1
+delete from os_clock.bam where name = 'aud_bam';
+DELETE 1
+delete from os_clock.version where version = 999999;
+DELETE 1
+delete from os_clock.warning where type = 'aud_warning';
+DELETE 1
+delete from os.liveness where id = 'aud_planted';
+DELETE 1
+delete from os.principals where id = 'a0d0a0d0-0000-4000-8000-000000000001';
+DELETE 1
+delete from os.channel_uses where id = 'a0d0a0d0-0000-4000-8000-000000000017';
+DELETE 1
+delete from os.channels where id = 'a0d0a0d0-0000-4000-8000-000000000016';
+DELETE 1
+delete from os.contact_authorities where id = 'a0d0a0d0-0000-4000-8000-000000000015';
+DELETE 1
+delete from os.contacts where id = 'a0d0a0d0-0000-4000-8000-000000000014';
+DELETE 1
+delete from os.clients where id = 'a0d0a0d0-0000-4000-8000-000000000013';
+DELETE 1
+delete from os.relationships where id = 'a0d0a0d0-0000-4000-8000-000000000013';
+DELETE 1
+delete from os.company_legal_homes where company_id = 'a0d0a0d0-0000-4000-8000-000000000011';
+DELETE 1
+delete from os.parties where id = 'a0d0a0d0-0000-4000-8000-000000000012';
+DELETE 1
+delete from os.companies where id = 'a0d0a0d0-0000-4000-8000-000000000011';
+DELETE 1
+delete from os.book_tools where book_id = 'a0d0a0d0-0000-4000-8000-000000000026' and tool_id = 'a0d0a0d0-0000-4000-8000-000000000022';
+DELETE 1
+delete from os.books where id = 'a0d0a0d0-0000-4000-8000-000000000026';
+DELETE 1
+delete from os.job_types where id = 'a0d0a0d0-0000-4000-8000-000000000025';
+DELETE 1
+delete from os.agents where id = 'a0d0a0d0-0000-4000-8000-000000000024';
+DELETE 1
+delete from os.seat_role_tools where seat_role_id = 'a0d0a0d0-0000-4000-8000-000000000023' and tool_id = 'a0d0a0d0-0000-4000-8000-000000000022';
+DELETE 1
+delete from os.seat_roles where id = 'a0d0a0d0-0000-4000-8000-000000000023';
+DELETE 1
+delete from os.tools where id = 'a0d0a0d0-0000-4000-8000-000000000022';
+DELETE 1
+delete from os.departments where id = 'a0d0a0d0-0000-4000-8000-000000000021';
+DELETE 1
+delete from os.models where id = 'a0d0a0d0-0000-4000-8000-000000000028';
+DELETE 1
+delete from os.model_makers where id = 'a0d0a0d0-0000-4000-8000-000000000027';
+DELETE 1
+drop table if exists os_clock.aud_queue_stats_planted;
+DROP TABLE
+commit;
+COMMIT
+\echo ######## d1 TAKEN_OUT_BY_THE_INSTALLER
+######## d1 TAKEN_OUT_BY_THE_INSTALLER
+begin;
+BEGIN
+\i /tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/rows-TAKEN_OUT_BY_THE_INSTALLER.txt
+delete from os_chain.ledger where file = 'aud-planted.sql';
+DELETE 1
+commit;
+COMMIT
+\echo ######## d2 the-shape.ts removalOf after theStore committed
+######## d2 the-shape.ts removalOf after theStore committed
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values ('c0000000-0000-4000-8000-000000000001','t2-brand','A brand','brand',null,null), ('c0000000-0000-4000-8000-000000000002','t2-legal','A legal','legal','EUR','DE');
+INSERT 0 2
+insert into os.parties (id, kind, name) values ('c0000000-0000-4000-8000-000000000003','organisation','A store');
+INSERT 0 1
+insert into os.relationships (id, company_id, party_id, kind, client_id) values ('c0000000-0000-4000-8000-000000000004','c0000000-0000-4000-8000-000000000001','c0000000-0000-4000-8000-000000000003','partner',null), ('c0000000-0000-4000-8000-000000000005','c0000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000003','client','c0000000-0000-4000-8000-000000000005');
+INSERT 0 2
+insert into os.clients (id, company_id, party_id) values ('c0000000-0000-4000-8000-000000000005','c0000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000003');
+INSERT 0 1
+commit;
+COMMIT
+begin;
+BEGIN
+set local role os_owner;
+SET
+delete from os.clients where id = any(array['c0000000-0000-4000-8000-000000000001','c0000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000003','c0000000-0000-4000-8000-000000000004','c0000000-0000-4000-8000-000000000005']::pg_catalog.uuid[]);
+DELETE 1
+delete from os.relationships where id = any(array['c0000000-0000-4000-8000-000000000001','c0000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000003','c0000000-0000-4000-8000-000000000004','c0000000-0000-4000-8000-000000000005']::pg_catalog.uuid[]);
+DELETE 2
+delete from os.parties where id = any(array['c0000000-0000-4000-8000-000000000001','c0000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000003','c0000000-0000-4000-8000-000000000004','c0000000-0000-4000-8000-000000000005']::pg_catalog.uuid[]);
+DELETE 1
+delete from os.companies where id = any(array['c0000000-0000-4000-8000-000000000001','c0000000-0000-4000-8000-000000000002','c0000000-0000-4000-8000-000000000003','c0000000-0000-4000-8000-000000000004','c0000000-0000-4000-8000-000000000005']::pg_catalog.uuid[]);
+DELETE 2
+commit;
+COMMIT
+\echo ######## d3 shape/cases/what-stays-open.ts T1.11 (~138-139), one transaction, rolled back
+######## d3 shape/cases/what-stays-open.ts T1.11 (~138-139), one transaction, rolled back
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values ('c0000000-0000-4000-8000-000000000011','t2-legal-11','A legal','legal','EUR','DE');
+INSERT 0 1
+insert into os.parties (id, kind, name) values ('c0000000-0000-4000-8000-000000000012','organisation','A store');
+INSERT 0 1
+insert into os.relationships (id, company_id, party_id, kind, client_id) values ('c0000000-0000-4000-8000-000000000013','c0000000-0000-4000-8000-000000000011','c0000000-0000-4000-8000-000000000012','client','c0000000-0000-4000-8000-000000000013');
+INSERT 0 1
+insert into os.clients (id, company_id, party_id) values ('c0000000-0000-4000-8000-000000000013','c0000000-0000-4000-8000-000000000011','c0000000-0000-4000-8000-000000000012');
+INSERT 0 1
+set constraints all immediate;
+SET CONSTRAINTS
+set constraints os.relationships_client_fkey deferred;
+SET CONSTRAINTS
+delete from os.clients where id = 'c0000000-0000-4000-8000-000000000013';
+DELETE 1
+delete from os.relationships where id = 'c0000000-0000-4000-8000-000000000013';
+DELETE 1
+insert into os.relationships (id, company_id, party_id, kind, client_id) values ('c0000000-0000-4000-8000-000000000014','c0000000-0000-4000-8000-000000000011','c0000000-0000-4000-8000-000000000012','client','c0000000-0000-4000-8000-000000000014');
+INSERT 0 1
+insert into os.clients (id, company_id, party_id) values ('c0000000-0000-4000-8000-000000000014','c0000000-0000-4000-8000-000000000011','c0000000-0000-4000-8000-000000000012');
+INSERT 0 1
+set constraints all immediate;
+SET CONSTRAINTS
+rollback;
+ROLLBACK
+\echo ######## d4 workers/cases/what-stays-open.ts T1.14 (~104), one transaction, rolled back
+######## d4 workers/cases/what-stays-open.ts T1.14 (~104), one transaction, rolled back
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.departments (id, slug, name) values ('c0000000-0000-4000-8000-000000000021','t2-studio','A studio');
+INSERT 0 1
+insert into os.seat_roles (id, slug, name, does, wall) values ('c0000000-0000-4000-8000-000000000022','t2-walled','A seat role','Does one kind of work.','walled');
+INSERT 0 1
+insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('c0000000-0000-4000-8000-000000000023','t2-site','A kind of job','Bir is turu','c0000000-0000-4000-8000-000000000022');
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('c0000000-0000-4000-8000-000000000024','c0000000-0000-4000-8000-000000000023',1,'offices/t2/books/site/v1.md',repeat('a',64));
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('c0000000-0000-4000-8000-000000000025','c0000000-0000-4000-8000-000000000023',2,'offices/t2/books/site/v2.md',repeat('b',64));
+INSERT 0 1
+insert into os.tools (id, slug, reach) values ('c0000000-0000-4000-8000-000000000026','t2_site_check','door');
+INSERT 0 1
+insert into os.book_tools (book_id, tool_id) values ('c0000000-0000-4000-8000-000000000024','c0000000-0000-4000-8000-000000000026');
+INSERT 0 1
+delete from os.books where id = 'c0000000-0000-4000-8000-000000000025';
+DELETE 1
+delete from os.books where id = 'c0000000-0000-4000-8000-000000000024';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d.sql:60: ERROR:  23503: update or delete on table "books" violates foreign key constraint "book_tools_book_id_fkey" on table "book_tools"
+DETAIL:  Key (id)=(c0000000-0000-4000-8000-000000000024) is still referenced from table "book_tools".
+SCHEMA NAME:  os
+TABLE NAME:  book_tools
+CONSTRAINT NAME:  book_tools_book_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2612
+rollback;
+ROLLBACK

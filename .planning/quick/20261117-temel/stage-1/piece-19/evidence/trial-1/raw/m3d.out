@@ -1,0 +1,168 @@
+######## as login os_engine
+select current_user, session_user;
+ current_user | session_user 
+--------------+--------------
+ os_engine    | os_engine
+(1 row)
+
+select * from os.events limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:2: ERROR:  42501: permission denied for table events
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:3: ERROR:  42501: permission denied for table events
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.alerts limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:4: ERROR:  42501: permission denied for table alerts
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.alerts (id, event_id) values (gen_random_uuid(), 2);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:5: ERROR:  42501: permission denied for table alerts
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.event_types limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:6: ERROR:  42501: permission denied for table event_types
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.event_types (slug) values ('trial.by_a_login');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:7: ERROR:  42501: permission denied for table event_types
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:8: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as login os_executor
+select current_user, session_user;
+ current_user | session_user 
+--------------+--------------
+ os_executor  | os_executor
+(1 row)
+
+select * from os.events limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:2: ERROR:  42501: permission denied for table events
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:3: ERROR:  42501: permission denied for table events
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.alerts limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:4: ERROR:  42501: permission denied for table alerts
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.alerts (id, event_id) values (gen_random_uuid(), 2);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:5: ERROR:  42501: permission denied for table alerts
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.event_types limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:6: ERROR:  42501: permission denied for table event_types
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.event_types (slug) values ('trial.by_a_login');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:7: ERROR:  42501: permission denied for table event_types
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:8: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as login os_intake
+select current_user, session_user;
+ current_user | session_user 
+--------------+--------------
+ os_intake    | os_intake
+(1 row)
+
+select * from os.events limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:2: ERROR:  42501: permission denied for table events
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:3: ERROR:  42501: permission denied for table events
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.alerts limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:4: ERROR:  42501: permission denied for table alerts
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.alerts (id, event_id) values (gen_random_uuid(), 2);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:5: ERROR:  42501: permission denied for table alerts
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.event_types limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:6: ERROR:  42501: permission denied for table event_types
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.event_types (slug) values ('trial.by_a_login');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:7: ERROR:  42501: permission denied for table event_types
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:8: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as login os_reader
+select current_user, session_user;
+ current_user | session_user 
+--------------+--------------
+ os_reader    | os_reader
+(1 row)
+
+select * from os.events limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:2: ERROR:  42501: permission denied for schema os
+LINE 1: select * from os.events limit 1;
+                      ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:3: ERROR:  42501: permission denied for schema os
+LINE 1: insert into os.events (type, actor_id, payload) values ('tri...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.alerts limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:4: ERROR:  42501: permission denied for schema os
+LINE 1: select * from os.alerts limit 1;
+                      ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.alerts (id, event_id) values (gen_random_uuid(), 2);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:5: ERROR:  42501: permission denied for schema os
+LINE 1: insert into os.alerts (id, event_id) values (gen_random_uuid...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.event_types limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:6: ERROR:  42501: permission denied for schema os
+LINE 1: select * from os.event_types limit 1;
+                      ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.event_types (slug) values ('trial.by_a_login');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:7: ERROR:  42501: permission denied for schema os
+LINE 1: insert into os.event_types (slug) values ('trial.by_a_login'...
+                    ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:8: ERROR:  42501: permission denied for schema os
+LINE 1: select os.fn_event('trial.happened', '00000000-0000-4000-800...
+               ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+######## as the installer, set role authenticated, with request.jwt.claims of the CEO's row-less sign-in (a session in the platform's role, not a token through the API)
+set role authenticated
+SET
+select set_config('request.jwt.claims', '{"role":"authenticated","sub":"b0000000-0000-4000-8000-0000000000e1"}', false)
+                              set_config                               
+-----------------------------------------------------------------------
+ {"role":"authenticated","sub":"b0000000-0000-4000-8000-0000000000e1"}
+(1 row)
+
+select current_user, session_user;
+ current_user  | session_user 
+---------------+--------------
+ authenticated | postgres
+(1 row)
+
+select * from os.events limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:2: ERROR:  42501: permission denied for table events
+HINT:  Grant the required privileges to the current role with: GRANT SELECT ON os.events TO authenticated;
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:3: ERROR:  42501: permission denied for table events
+HINT:  Grant the required privileges to the current role with: GRANT INSERT ON os.events TO authenticated;
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.alerts limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:4: ERROR:  42501: permission denied for table alerts
+HINT:  Grant the required privileges to the current role with: GRANT SELECT ON os.alerts TO authenticated;
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.alerts (id, event_id) values (gen_random_uuid(), 2);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:5: ERROR:  42501: permission denied for table alerts
+HINT:  Grant the required privileges to the current role with: GRANT INSERT ON os.alerts TO authenticated;
+LOCATION:  aclcheck_error, aclchk.c:2843
+select * from os.event_types limit 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:6: ERROR:  42501: permission denied for table event_types
+HINT:  Grant the required privileges to the current role with: GRANT SELECT ON os.event_types TO authenticated;
+LOCATION:  aclcheck_error, aclchk.c:2843
+insert into os.event_types (slug) values ('trial.by_a_login');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:7: ERROR:  42501: permission denied for table event_types
+HINT:  Grant the required privileges to the current role with: GRANT INSERT ON os.event_types TO authenticated;
+LOCATION:  aclcheck_error, aclchk.c:2843
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3d.sql:8: ERROR:  42501: permission denied for function fn_event
+LOCATION:  aclcheck_error, aclchk.c:2843

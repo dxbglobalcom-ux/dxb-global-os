@@ -1,0 +1,275 @@
+\echo ######## b5 books: the moved-aside form with the insert reading the CTE, so the update runs first
+######## b5 books: the moved-aside form with the insert reading the CTE, so the update runs first
+begin;
+BEGIN
+set local role os_owner;
+SET
+\i /tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/setup.sql
+-- base rows for M2, written as the owner; included at the start of each M2 transaction
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values
+ ('b0000000-0000-4000-8000-000000000001','trial-c1','Trial brand one','brand',null,null),
+ ('b0000000-0000-4000-8000-000000000002','trial-c2','Trial legal','legal','EUR','DE'),
+ ('b0000000-0000-4000-8000-000000000003','trial-c3','Trial brand three','brand',null,null);
+INSERT 0 3
+insert into os.parties (id, kind, name) values
+ ('b0000000-0000-4000-8000-000000000011','organisation','P one'),
+ ('b0000000-0000-4000-8000-000000000012','organisation','P two');
+INSERT 0 2
+insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','partner',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000022','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','supplier',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011','client','b0000000-0000-4000-8000-000000000023','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012','client','b0000000-0000-4000-8000-000000000024','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000025','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000012','adviser',null,'2026-01-01T00:00:00+00:00',null);
+INSERT 0 5
+insert into os.clients (id, company_id, party_id) values
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011'),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012');
+INSERT 0 2
+insert into os.contacts (id, party_id, name, email) values
+ ('b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000011','Ann',null),
+ ('b0000000-0000-4000-8000-000000000032','b0000000-0000-4000-8000-000000000011','Bob',null);
+INSERT 0 2
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000041','b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000011','2026-01-01T00:00:00+00:00',null);
+INSERT 0 1
+insert into os.channels (id, platform, platform_ref, kind, country, holder_company_id, holder_party_id) values
+ ('b0000000-0000-4000-8000-000000000051','web','one.example','site',null,'b0000000-0000-4000-8000-000000000001',null),
+ ('b0000000-0000-4000-8000-000000000052','web','two.example','site',null,'b0000000-0000-4000-8000-000000000001',null);
+INSERT 0 2
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000061','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000001','own',null,'staff','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000062','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000002','client','b0000000-0000-4000-8000-000000000023','manager','2026-01-01T00:00:00+00:00',null);
+INSERT 0 2
+insert into os.departments (id, slug, name) values ('b0000000-0000-4000-8000-000000000071','trial-studio','A studio');
+INSERT 0 1
+insert into os.seat_roles (id, slug, name, does, wall) values ('b0000000-0000-4000-8000-000000000072','trial-walled','A seat role','Does one kind of work.','walled');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values
+ ('b0000000-0000-4000-8000-000000000073','trial_shell','machine'),
+ ('b0000000-0000-4000-8000-000000000074','trial_door','door');
+INSERT 0 2
+insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values
+ ('b0000000-0000-4000-8000-000000000081','trial-a1','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active'),
+ ('b0000000-0000-4000-8000-000000000082','trial-a2','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active');
+INSERT 0 2
+insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values
+ ('b0000000-0000-4000-8000-000000000091','agent',null,null,false,'b0000000-0000-4000-8000-000000000081');
+INSERT 0 1
+insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values
+ ('b0000000-0000-4000-8000-0000000000a1','trial-site','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072'),
+ ('b0000000-0000-4000-8000-0000000000a2','trial-logo','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072');
+INSERT 0 2
+insert into os.books (id, job_type_id, version, path, hash) values
+ ('b0000000-0000-4000-8000-0000000000b1','b0000000-0000-4000-8000-0000000000a1',1,'books/one.md','0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.model_makers (id, slug) values
+ ('b0000000-0000-4000-8000-0000000000c1','maker-one'),
+ ('b0000000-0000-4000-8000-0000000000c2','maker-two');
+INSERT 0 2
+insert into os.models (id, maker_id, maker_ref, status, tier) values
+ ('b0000000-0000-4000-8000-0000000000d1','b0000000-0000-4000-8000-0000000000c1','model-one','testing',null);
+INSERT 0 1
+-- trial-2 additions: a grant and a need, a tool, a book, nothing names
+insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('b0000000-0000-4000-8000-000000000072','walled','b0000000-0000-4000-8000-000000000073','machine');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-000000000075','trial_free','door');
+INSERT 0 1
+insert into os.book_tools (book_id, tool_id) values ('b0000000-0000-4000-8000-0000000000b1','b0000000-0000-4000-8000-000000000074');
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2','b0000000-0000-4000-8000-0000000000a2',1,'books/two.md','1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.event_types (slug) values ('trial.happened');
+INSERT 0 1
+set constraints all immediate;
+SET CONSTRAINTS
+with u as (update os.books set id = 'b0000000-0000-4000-8000-0000000000b9' where id = 'b0000000-0000-4000-8000-0000000000b1' returning job_type_id) insert into os.books (id, job_type_id, version, path, hash) select 'b0000000-0000-4000-8000-0000000000b1', job_type_id, 3, 'books/other.md', repeat('f', 64) from u;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3b2.sql:5: ERROR:  23001: os.fn_fixed: id of os.books is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback;
+ROLLBACK
+\echo ######## b6 tools: the same form, the update first
+######## b6 tools: the same form, the update first
+begin;
+BEGIN
+set local role os_owner;
+SET
+\i /tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/setup.sql
+-- base rows for M2, written as the owner; included at the start of each M2 transaction
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values
+ ('b0000000-0000-4000-8000-000000000001','trial-c1','Trial brand one','brand',null,null),
+ ('b0000000-0000-4000-8000-000000000002','trial-c2','Trial legal','legal','EUR','DE'),
+ ('b0000000-0000-4000-8000-000000000003','trial-c3','Trial brand three','brand',null,null);
+INSERT 0 3
+insert into os.parties (id, kind, name) values
+ ('b0000000-0000-4000-8000-000000000011','organisation','P one'),
+ ('b0000000-0000-4000-8000-000000000012','organisation','P two');
+INSERT 0 2
+insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','partner',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000022','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','supplier',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011','client','b0000000-0000-4000-8000-000000000023','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012','client','b0000000-0000-4000-8000-000000000024','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000025','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000012','adviser',null,'2026-01-01T00:00:00+00:00',null);
+INSERT 0 5
+insert into os.clients (id, company_id, party_id) values
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011'),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012');
+INSERT 0 2
+insert into os.contacts (id, party_id, name, email) values
+ ('b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000011','Ann',null),
+ ('b0000000-0000-4000-8000-000000000032','b0000000-0000-4000-8000-000000000011','Bob',null);
+INSERT 0 2
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000041','b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000011','2026-01-01T00:00:00+00:00',null);
+INSERT 0 1
+insert into os.channels (id, platform, platform_ref, kind, country, holder_company_id, holder_party_id) values
+ ('b0000000-0000-4000-8000-000000000051','web','one.example','site',null,'b0000000-0000-4000-8000-000000000001',null),
+ ('b0000000-0000-4000-8000-000000000052','web','two.example','site',null,'b0000000-0000-4000-8000-000000000001',null);
+INSERT 0 2
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000061','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000001','own',null,'staff','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000062','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000002','client','b0000000-0000-4000-8000-000000000023','manager','2026-01-01T00:00:00+00:00',null);
+INSERT 0 2
+insert into os.departments (id, slug, name) values ('b0000000-0000-4000-8000-000000000071','trial-studio','A studio');
+INSERT 0 1
+insert into os.seat_roles (id, slug, name, does, wall) values ('b0000000-0000-4000-8000-000000000072','trial-walled','A seat role','Does one kind of work.','walled');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values
+ ('b0000000-0000-4000-8000-000000000073','trial_shell','machine'),
+ ('b0000000-0000-4000-8000-000000000074','trial_door','door');
+INSERT 0 2
+insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values
+ ('b0000000-0000-4000-8000-000000000081','trial-a1','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active'),
+ ('b0000000-0000-4000-8000-000000000082','trial-a2','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active');
+INSERT 0 2
+insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values
+ ('b0000000-0000-4000-8000-000000000091','agent',null,null,false,'b0000000-0000-4000-8000-000000000081');
+INSERT 0 1
+insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values
+ ('b0000000-0000-4000-8000-0000000000a1','trial-site','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072'),
+ ('b0000000-0000-4000-8000-0000000000a2','trial-logo','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072');
+INSERT 0 2
+insert into os.books (id, job_type_id, version, path, hash) values
+ ('b0000000-0000-4000-8000-0000000000b1','b0000000-0000-4000-8000-0000000000a1',1,'books/one.md','0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.model_makers (id, slug) values
+ ('b0000000-0000-4000-8000-0000000000c1','maker-one'),
+ ('b0000000-0000-4000-8000-0000000000c2','maker-two');
+INSERT 0 2
+insert into os.models (id, maker_id, maker_ref, status, tier) values
+ ('b0000000-0000-4000-8000-0000000000d1','b0000000-0000-4000-8000-0000000000c1','model-one','testing',null);
+INSERT 0 1
+-- trial-2 additions: a grant and a need, a tool, a book, nothing names
+insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('b0000000-0000-4000-8000-000000000072','walled','b0000000-0000-4000-8000-000000000073','machine');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-000000000075','trial_free','door');
+INSERT 0 1
+insert into os.book_tools (book_id, tool_id) values ('b0000000-0000-4000-8000-0000000000b1','b0000000-0000-4000-8000-000000000074');
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2','b0000000-0000-4000-8000-0000000000a2',1,'books/two.md','1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.event_types (slug) values ('trial.happened');
+INSERT 0 1
+set constraints all immediate;
+SET CONSTRAINTS
+with u as (update os.tools set id = 'b0000000-0000-4000-8000-000000000079' where id = 'b0000000-0000-4000-8000-000000000073' returning reach) insert into os.tools (id, slug, reach) select 'b0000000-0000-4000-8000-000000000073', 'another_slug', reach from u;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3b2.sql:11: ERROR:  23001: os.fn_fixed: id of os.tools is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback;
+ROLLBACK
+\echo ######## b7 books: the same form under session_replication_role replica as the installer (keys off), the update first
+######## b7 books: the same form under session_replication_role replica as the installer (keys off), the update first
+begin;
+BEGIN
+set local session_replication_role = replica;
+SET
+set local role os_owner;
+SET
+\i /tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/setup.sql
+-- base rows for M2, written as the owner; included at the start of each M2 transaction
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values
+ ('b0000000-0000-4000-8000-000000000001','trial-c1','Trial brand one','brand',null,null),
+ ('b0000000-0000-4000-8000-000000000002','trial-c2','Trial legal','legal','EUR','DE'),
+ ('b0000000-0000-4000-8000-000000000003','trial-c3','Trial brand three','brand',null,null);
+INSERT 0 3
+insert into os.parties (id, kind, name) values
+ ('b0000000-0000-4000-8000-000000000011','organisation','P one'),
+ ('b0000000-0000-4000-8000-000000000012','organisation','P two');
+INSERT 0 2
+insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','partner',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000022','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000011','supplier',null,'2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011','client','b0000000-0000-4000-8000-000000000023','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012','client','b0000000-0000-4000-8000-000000000024','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000025','b0000000-0000-4000-8000-000000000001','b0000000-0000-4000-8000-000000000012','adviser',null,'2026-01-01T00:00:00+00:00',null);
+INSERT 0 5
+insert into os.clients (id, company_id, party_id) values
+ ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011'),
+ ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000012');
+INSERT 0 2
+insert into os.contacts (id, party_id, name, email) values
+ ('b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000011','Ann',null),
+ ('b0000000-0000-4000-8000-000000000032','b0000000-0000-4000-8000-000000000011','Bob',null);
+INSERT 0 2
+insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000041','b0000000-0000-4000-8000-000000000031','b0000000-0000-4000-8000-000000000021','b0000000-0000-4000-8000-000000000011','2026-01-01T00:00:00+00:00',null);
+INSERT 0 1
+insert into os.channels (id, platform, platform_ref, kind, country, holder_company_id, holder_party_id) values
+ ('b0000000-0000-4000-8000-000000000051','web','one.example','site',null,'b0000000-0000-4000-8000-000000000001',null),
+ ('b0000000-0000-4000-8000-000000000052','web','two.example','site',null,'b0000000-0000-4000-8000-000000000001',null);
+INSERT 0 2
+insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values
+ ('b0000000-0000-4000-8000-000000000061','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000001','own',null,'staff','2026-01-01T00:00:00+00:00',null),
+ ('b0000000-0000-4000-8000-000000000062','b0000000-0000-4000-8000-000000000051','b0000000-0000-4000-8000-000000000002','client','b0000000-0000-4000-8000-000000000023','manager','2026-01-01T00:00:00+00:00',null);
+INSERT 0 2
+insert into os.departments (id, slug, name) values ('b0000000-0000-4000-8000-000000000071','trial-studio','A studio');
+INSERT 0 1
+insert into os.seat_roles (id, slug, name, does, wall) values ('b0000000-0000-4000-8000-000000000072','trial-walled','A seat role','Does one kind of work.','walled');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values
+ ('b0000000-0000-4000-8000-000000000073','trial_shell','machine'),
+ ('b0000000-0000-4000-8000-000000000074','trial_door','door');
+INSERT 0 2
+insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values
+ ('b0000000-0000-4000-8000-000000000081','trial-a1','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active'),
+ ('b0000000-0000-4000-8000-000000000082','trial-a2','An agent','b0000000-0000-4000-8000-000000000072','b0000000-0000-4000-8000-000000000071','active');
+INSERT 0 2
+insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values
+ ('b0000000-0000-4000-8000-000000000091','agent',null,null,false,'b0000000-0000-4000-8000-000000000081');
+INSERT 0 1
+insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values
+ ('b0000000-0000-4000-8000-0000000000a1','trial-site','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072'),
+ ('b0000000-0000-4000-8000-0000000000a2','trial-logo','A kind of job','Bir iş türü','b0000000-0000-4000-8000-000000000072');
+INSERT 0 2
+insert into os.books (id, job_type_id, version, path, hash) values
+ ('b0000000-0000-4000-8000-0000000000b1','b0000000-0000-4000-8000-0000000000a1',1,'books/one.md','0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.model_makers (id, slug) values
+ ('b0000000-0000-4000-8000-0000000000c1','maker-one'),
+ ('b0000000-0000-4000-8000-0000000000c2','maker-two');
+INSERT 0 2
+insert into os.models (id, maker_id, maker_ref, status, tier) values
+ ('b0000000-0000-4000-8000-0000000000d1','b0000000-0000-4000-8000-0000000000c1','model-one','testing',null);
+INSERT 0 1
+-- trial-2 additions: a grant and a need, a tool, a book, nothing names
+insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('b0000000-0000-4000-8000-000000000072','walled','b0000000-0000-4000-8000-000000000073','machine');
+INSERT 0 1
+insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-000000000075','trial_free','door');
+INSERT 0 1
+insert into os.book_tools (book_id, tool_id) values ('b0000000-0000-4000-8000-0000000000b1','b0000000-0000-4000-8000-000000000074');
+INSERT 0 1
+insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2','b0000000-0000-4000-8000-0000000000a2',1,'books/two.md','1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+INSERT 0 1
+insert into os.event_types (slug) values ('trial.happened');
+INSERT 0 1
+set constraints all immediate;
+SET CONSTRAINTS
+with u as (update os.books set id = 'b0000000-0000-4000-8000-0000000000b9' where id = 'b0000000-0000-4000-8000-0000000000b1' returning job_type_id) insert into os.books (id, job_type_id, version, path, hash) select 'b0000000-0000-4000-8000-0000000000b1', job_type_id, 3, 'books/other.md', repeat('f', 64) from u;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3b2.sql:18: ERROR:  23001: os.fn_fixed: id of os.books is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback;
+ROLLBACK

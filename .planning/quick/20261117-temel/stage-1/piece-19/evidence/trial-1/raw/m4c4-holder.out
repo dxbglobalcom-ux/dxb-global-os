@@ -1,0 +1,44 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+select 1 from os.principals where id = '00000000-0000-4000-8000-000000000001' for update;
+ ?column? 
+----------
+        1
+(1 row)
+
+select 'holder: CEO principal row locked FOR UPDATE at ' || clock_timestamp()::text;
+                                   ?column?                                   
+------------------------------------------------------------------------------
+ holder: CEO principal row locked FOR UPDATE at 2026-12-09 21:03:00.389921+00
+(1 row)
+
+select pg_sleep(3);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+commit;
+COMMIT
+begin;
+BEGIN
+set local role os_owner;
+SET
+lock table os.events in share mode;
+LOCK TABLE
+select 'holder: os.events locked SHARE at ' || clock_timestamp()::text;
+                            ?column?                             
+-----------------------------------------------------------------
+ holder: os.events locked SHARE at 2026-12-09 21:03:03.395894+00
+(1 row)
+
+select pg_sleep(3);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+commit;
+COMMIT

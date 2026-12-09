@@ -1,0 +1,52 @@
+select c.conname, c.conrelid::regclass as referencing, c.confrelid::regclass as referenced,
+  case c.confdeltype when 'a' then 'NO ACTION' when 'r' then 'RESTRICT' when 'c' then 'CASCADE' when 'n' then 'SET NULL' when 'd' then 'SET DEFAULT' end as on_delete,
+  case c.confupdtype when 'a' then 'NO ACTION' when 'r' then 'RESTRICT' when 'c' then 'CASCADE' when 'n' then 'SET NULL' when 'd' then 'SET DEFAULT' end as on_update
+from pg_constraint c
+where c.contype = 'f' and c.confrelid in ('os.relationships'::regclass,'os.contact_authorities'::regclass,'os.channel_uses'::regclass,'os.principals'::regclass,'os.tools'::regclass,'os.books'::regclass,'os.model_makers'::regclass,'os.models'::regclass)
+order by 3, 1;
+                conname                |      referencing       |    referenced    | on_delete | on_update 
+---------------------------------------+------------------------+------------------+-----------+-----------
+ events_actor_id_fkey                  | os.events              | os.principals    | RESTRICT  | NO ACTION
+ clients_relationship_fkey             | os.clients             | os.relationships | RESTRICT  | NO ACTION
+ contact_authorities_relationship_fkey | os.contact_authorities | os.relationships | RESTRICT  | NO ACTION
+ book_tools_tool_id_fkey               | os.book_tools          | os.tools         | RESTRICT  | NO ACTION
+ seat_role_tools_tool_fkey             | os.seat_role_tools     | os.tools         | RESTRICT  | NO ACTION
+ book_tools_book_id_fkey               | os.book_tools          | os.books         | RESTRICT  | NO ACTION
+ models_maker_id_fkey                  | os.models              | os.model_makers  | RESTRICT  | NO ACTION
+(7 rows)
+
+select c.conname, c.conrelid::regclass, c.confrelid::regclass, c.confdeltype from pg_constraint c where c.contype='f' and c.confdeltype <> 'a' order by 1;
+                conname                 |         conrelid          |     confrelid      | confdeltype 
+----------------------------------------+---------------------------+--------------------+-------------
+ book_tools_book_id_fkey                | os.book_tools             | os.books           | r
+ book_tools_tool_id_fkey                | os.book_tools             | os.tools           | r
+ clients_relationship_fkey              | os.clients                | os.relationships   | r
+ contact_authorities_relationship_fkey  | os.contact_authorities    | os.relationships   | r
+ dlq_fkey                               | os_clock.job_common       | os_clock.queue     | r
+ events_actor_id_fkey                   | os.events                 | os.principals      | r
+ extensions_tenant_external_id_fkey     | _realtime.extensions      | _realtime.tenants  | c
+ identities_user_id_fkey                | auth.identities           | auth.users         | c
+ mfa_amr_claims_session_id_fkey         | auth.mfa_amr_claims       | auth.sessions      | c
+ mfa_challenges_auth_factor_id_fkey     | auth.mfa_challenges       | auth.mfa_factors   | c
+ mfa_factors_user_id_fkey               | auth.mfa_factors          | auth.users         | c
+ models_maker_id_fkey                   | os.models                 | os.model_makers    | r
+ oauth_authorizations_client_id_fkey    | auth.oauth_authorizations | auth.oauth_clients | c
+ oauth_authorizations_user_id_fkey      | auth.oauth_authorizations | auth.users         | c
+ oauth_consents_client_id_fkey          | auth.oauth_consents       | auth.oauth_clients | c
+ oauth_consents_user_id_fkey            | auth.oauth_consents       | auth.users         | c
+ one_time_tokens_user_id_fkey           | auth.one_time_tokens      | auth.users         | c
+ q_fkey                                 | os_clock.job_common       | os_clock.queue     | r
+ refresh_tokens_session_id_fkey         | auth.refresh_tokens       | auth.sessions      | c
+ saml_providers_sso_provider_id_fkey    | auth.saml_providers       | auth.sso_providers | c
+ saml_relay_states_flow_state_id_fkey   | auth.saml_relay_states    | auth.flow_state    | c
+ saml_relay_states_sso_provider_id_fkey | auth.saml_relay_states    | auth.sso_providers | c
+ schedule_name_fkey                     | os_clock.schedule         | os_clock.queue     | c
+ seat_role_tools_tool_fkey              | os.seat_role_tools        | os.tools           | r
+ sessions_oauth_client_id_fkey          | auth.sessions             | auth.oauth_clients | c
+ sessions_user_id_fkey                  | auth.sessions             | auth.users         | c
+ sso_domains_sso_provider_id_fkey       | auth.sso_domains          | auth.sso_providers | c
+ subscription_name_fkey                 | os_clock.subscription     | os_clock.queue     | c
+ webauthn_challenges_user_id_fkey       | auth.webauthn_challenges  | auth.users         | c
+ webauthn_credentials_user_id_fkey      | auth.webauthn_credentials | auth.users         | c
+(30 rows)
+

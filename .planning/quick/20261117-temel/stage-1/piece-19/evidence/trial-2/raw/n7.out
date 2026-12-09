@@ -1,0 +1,69 @@
+\set ON_ERROR_ROLLBACK on
+begin;
+BEGIN
+set local role os_owner;
+SET
+\echo '######## n7a truncate os.events, os.alerts'
+######## n7a truncate os.events, os.alerts
+truncate os.events, os.alerts;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n7.sql:5: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+\echo '######## n7a reading: truncate os.events alone; truncate os.alerts alone'
+######## n7a reading: truncate os.events alone; truncate os.alerts alone
+truncate os.events;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n7.sql:7: ERROR:  0A000: cannot truncate a table referenced in a foreign key constraint
+DETAIL:  Table "alerts" references "events".
+HINT:  Truncate table "alerts" at the same time, or use TRUNCATE ... CASCADE.
+LOCATION:  heap_truncate_check_FKs, heap.c:3221
+truncate os.alerts;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n7.sql:8: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+\echo '######## n7b insert with overriding system value'
+######## n7b insert with overriding system value
+insert into os.events (id, type, actor_id, payload) overriding system value values (1000000, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}'::jsonb) returning id;
+   id    
+---------
+ 1000000
+(1 row)
+
+INSERT 0 1
+\echo '######## n7b reading: the same with an id below the sequence, and a look_failed of the owner choosing'
+######## n7b reading: the same with an id below the sequence, and a look_failed of the owner choosing
+insert into os.events (id, type, actor_id, payload, look_failed) overriding system value values (2, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}'::jsonb, 'ZZZZZ') returning id;
+ id 
+----
+  2
+(1 row)
+
+INSERT 0 1
+\echo '######## n7c a second alert for one event'
+######## n7c a second alert for one event
+insert into os.alerts (id, event_id) values (gen_random_uuid(), 20);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n7.sql:14: ERROR:  23505: duplicate key value violates unique constraint "alerts_event_id_key"
+DETAIL:  Key (event_id)=(20) already exists.
+SCHEMA NAME:  os
+TABLE NAME:  alerts
+CONSTRAINT NAME:  alerts_event_id_key
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+\echo '######## n7d a principal an event names removed: the CEO row (the-ceo-step T1.3 and the-chain-again T1.10 statement)'
+######## n7d a principal an event names removed: the CEO row (the-ceo-step T1.3 and the-chain-again T1.10 statement)
+delete from os.principals where id = '00000000-0000-4000-8000-000000000001'::pg_catalog.uuid;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n7.sql:16: ERROR:  23503: update or delete on table "principals" violates foreign key constraint "events_actor_id_fkey" on table "events"
+DETAIL:  Key (id)=(00000000-0000-4000-8000-000000000001) is still referenced from table "events".
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_actor_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2612
+\echo '######## n7d a service principal an event names removed'
+######## n7d a service principal an event names removed
+delete from os.principals where id = '00000000-0000-4000-8000-000000000011'::pg_catalog.uuid;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n7.sql:18: ERROR:  23503: update or delete on table "principals" violates foreign key constraint "events_actor_id_fkey" on table "events"
+DETAIL:  Key (id)=(00000000-0000-4000-8000-000000000011) is still referenced from table "events".
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_actor_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2612
+rollback;
+ROLLBACK

@@ -1,0 +1,640 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+\echo '### M3a update os.events'
+### M3a update os.events
+savepoint p;
+SAVEPOINT
+update os.events set look_failed = null;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:5: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a update os.events where false'
+### M3a update os.events where false
+savepoint p;
+SAVEPOINT
+update os.events set look_failed = null where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:9: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a delete from os.events'
+### M3a delete from os.events
+savepoint p;
+SAVEPOINT
+delete from os.events;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:13: ERROR:  23001: os.fn_keep: os.events keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a delete from os.events where false'
+### M3a delete from os.events where false
+savepoint p;
+SAVEPOINT
+delete from os.events where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:17: ERROR:  23001: os.fn_keep: os.events keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a truncate os.events'
+### M3a truncate os.events
+savepoint p;
+SAVEPOINT
+truncate os.events;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:21: ERROR:  0A000: cannot truncate a table referenced in a foreign key constraint
+DETAIL:  Table "alerts" references "events".
+HINT:  Truncate table "alerts" at the same time, or use TRUNCATE ... CASCADE.
+LOCATION:  heap_truncate_check_FKs, heap.c:3221
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a truncate os.events cascade'
+### M3a truncate os.events cascade
+savepoint p;
+SAVEPOINT
+truncate os.events cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:25: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:25: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a insert into os.events ... on conflict (id) do update (an id that stands)'
+### M3a insert into os.events ... on conflict (id) do update (an id that stands)
+savepoint p;
+SAVEPOINT
+insert into os.events (id, type, actor_id, payload) overriding system value values (1, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}') on conflict (id) do update set look_failed = 'XXXXX';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:29: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a insert into os.events ... on conflict (id) do update (an id that does not stand)'
+### M3a insert into os.events ... on conflict (id) do update (an id that does not stand)
+savepoint p;
+SAVEPOINT
+insert into os.events (id, type, actor_id, payload) overriding system value values (999, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}') on conflict (id) do update set look_failed = 'XXXXX';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:33: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) insert into os.events ... on conflict (id) do nothing (an id that stands)'
+### M3a (reading) insert into os.events ... on conflict (id) do nothing (an id that stands)
+savepoint p;
+SAVEPOINT
+insert into os.events (id, type, actor_id, payload) overriding system value values (1, 'trial.happened', '00000000-0000-4000-8000-000000000001', '{}') on conflict (id) do nothing;
+INSERT 0 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) a plain insert of an event row by the owner, not through the writer'
+### M3a (reading) a plain insert of an event row by the owner, not through the writer
+savepoint p;
+SAVEPOINT
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+INSERT 0 1
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) merge into os.events when matched then update'
+### M3a (reading) merge into os.events when matched then update
+savepoint p;
+SAVEPOINT
+merge into os.events e using (select 1::bigint as id) s on e.id = s.id when matched then update set look_failed = 'XXXXX';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:45: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) merge into os.events when matched then delete'
+### M3a (reading) merge into os.events when matched then delete
+savepoint p;
+SAVEPOINT
+merge into os.events e using (select 1::bigint as id) s on e.id = s.id when matched then delete;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:49: ERROR:  23001: os.fn_keep: os.events keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) merge into os.events when not matched then insert only'
+### M3a (reading) merge into os.events when not matched then insert only
+savepoint p;
+SAVEPOINT
+merge into os.events e using (select 999::bigint as id) s on e.id = s.id when not matched then insert (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}');
+MERGE 1
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a delete from os.alerts'
+### M3a delete from os.alerts
+savepoint p;
+SAVEPOINT
+delete from os.alerts;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:57: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a delete from os.alerts where false'
+### M3a delete from os.alerts where false
+savepoint p;
+SAVEPOINT
+delete from os.alerts where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:61: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a truncate os.alerts'
+### M3a truncate os.alerts
+savepoint p;
+SAVEPOINT
+truncate os.alerts;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:65: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a truncate os.alerts cascade'
+### M3a truncate os.alerts cascade
+savepoint p;
+SAVEPOINT
+truncate os.alerts cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:69: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a update an alert event_id (to the other event)'
+### M3a update an alert event_id (to the other event)
+savepoint p;
+SAVEPOINT
+update os.alerts set event_id = 2 where event_id = 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:73: ERROR:  23001: os.fn_fixed: event_id of os.alerts is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a update an alert id'
+### M3a update an alert id
+savepoint p;
+SAVEPOINT
+update os.alerts set id = pg_catalog.gen_random_uuid() where event_id = 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:77: ERROR:  23001: os.fn_fixed: id of os.alerts is fixed once written
+CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) update an alert, both columns to themselves'
+### M3a (reading) update an alert, both columns to themselves
+savepoint p;
+SAVEPOINT
+update os.alerts set id = id, event_id = event_id;
+UPDATE 1
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) the owner switches events_kept off in its transaction, then updates and deletes'
+### M3a (reading) the owner switches events_kept off in its transaction, then updates and deletes
+savepoint p;
+SAVEPOINT
+alter table os.events disable trigger events_kept;
+ALTER TABLE
+update os.events set look_failed = 'XXXXX' where id = 2;
+UPDATE 1
+delete from os.events where id = 2;
+DELETE 1
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) the owner drops the trigger events_kept in its transaction, then deletes'
+### M3a (reading) the owner drops the trigger events_kept in its transaction, then deletes
+savepoint p;
+SAVEPOINT
+drop trigger events_kept on os.events;
+DROP TRIGGER
+delete from os.events where id = 2;
+DELETE 1
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3a (reading) an event removed through the key of an alert: delete the event that an alert names'
+### M3a (reading) an event removed through the key of an alert: delete the event that an alert names
+savepoint p;
+SAVEPOINT
+delete from os.events where id = 1;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:96: ERROR:  23001: os.fn_keep: os.events keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.agents cascade'
+### M3b truncate os.agents cascade
+savepoint p;
+SAVEPOINT
+truncate os.agents cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:100: NOTICE:  00000: truncate cascades to table "principals"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:100: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:100: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:100: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.book_tools cascade'
+### M3b truncate os.book_tools cascade
+savepoint p;
+SAVEPOINT
+truncate os.book_tools cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.books cascade'
+### M3b truncate os.books cascade
+savepoint p;
+SAVEPOINT
+truncate os.books cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:108: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.channel_kinds cascade'
+### M3b truncate os.channel_kinds cascade
+savepoint p;
+SAVEPOINT
+truncate os.channel_kinds cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:112: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:112: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.channel_uses cascade'
+### M3b truncate os.channel_uses cascade
+savepoint p;
+SAVEPOINT
+truncate os.channel_uses cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.channels cascade'
+### M3b truncate os.channels cascade
+savepoint p;
+SAVEPOINT
+truncate os.channels cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:120: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.clients cascade'
+### M3b truncate os.clients cascade
+savepoint p;
+SAVEPOINT
+truncate os.clients cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:124: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:124: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:124: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:124: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:124: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:124: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.companies cascade'
+### M3b truncate os.companies cascade
+savepoint p;
+SAVEPOINT
+truncate os.companies cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "company_legal_homes"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:128: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.company_legal_homes cascade'
+### M3b truncate os.company_legal_homes cascade
+savepoint p;
+SAVEPOINT
+truncate os.company_legal_homes cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.contact_authorities cascade'
+### M3b truncate os.contact_authorities cascade
+savepoint p;
+SAVEPOINT
+truncate os.contact_authorities cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.contacts cascade'
+### M3b truncate os.contacts cascade
+savepoint p;
+SAVEPOINT
+truncate os.contacts cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:140: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.departments cascade'
+### M3b truncate os.departments cascade
+savepoint p;
+SAVEPOINT
+truncate os.departments cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:144: NOTICE:  00000: truncate cascades to table "agents"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:144: NOTICE:  00000: truncate cascades to table "principals"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:144: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:144: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:144: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.event_types cascade'
+### M3b truncate os.event_types cascade
+savepoint p;
+SAVEPOINT
+truncate os.event_types cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:148: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:148: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:148: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.job_types cascade'
+### M3b truncate os.job_types cascade
+savepoint p;
+SAVEPOINT
+truncate os.job_types cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:152: NOTICE:  00000: truncate cascades to table "books"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:152: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.liveness cascade'
+### M3b truncate os.liveness cascade
+savepoint p;
+SAVEPOINT
+truncate os.liveness cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.model_makers cascade'
+### M3b truncate os.model_makers cascade
+savepoint p;
+SAVEPOINT
+truncate os.model_makers cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:160: NOTICE:  00000: truncate cascades to table "models"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.models cascade'
+### M3b truncate os.models cascade
+savepoint p;
+SAVEPOINT
+truncate os.models cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.parties cascade'
+### M3b truncate os.parties cascade
+savepoint p;
+SAVEPOINT
+truncate os.parties cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "contacts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:168: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.platforms cascade'
+### M3b truncate os.platforms cascade
+savepoint p;
+SAVEPOINT
+truncate os.platforms cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:172: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:172: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.principals cascade'
+### M3b truncate os.principals cascade
+savepoint p;
+SAVEPOINT
+truncate os.principals cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:176: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:176: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:176: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.relationship_kinds cascade'
+### M3b truncate os.relationship_kinds cascade
+savepoint p;
+SAVEPOINT
+truncate os.relationship_kinds cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:180: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:180: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:180: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:180: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:180: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:180: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:180: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.relationships cascade'
+### M3b truncate os.relationships cascade
+savepoint p;
+SAVEPOINT
+truncate os.relationships cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:184: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:184: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:184: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:184: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:184: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:184: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.seat_role_tools cascade'
+### M3b truncate os.seat_role_tools cascade
+savepoint p;
+SAVEPOINT
+truncate os.seat_role_tools cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.seat_roles cascade'
+### M3b truncate os.seat_roles cascade
+savepoint p;
+SAVEPOINT
+truncate os.seat_roles cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "seat_role_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "agents"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "job_types"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "principals"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "books"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:192: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3b truncate os.tools cascade'
+### M3b truncate os.tools cascade
+savepoint p;
+SAVEPOINT
+truncate os.tools cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:196: NOTICE:  00000: truncate cascades to table "seat_role_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:196: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3c select os.fn_keep() as the owner'
+### M3c select os.fn_keep() as the owner
+savepoint p;
+SAVEPOINT
+select os.fn_keep();
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:200: ERROR:  0A000: trigger functions can only be called as triggers
+CONTEXT:  compilation of PL/pgSQL function "fn_keep" near line 1
+LOCATION:  do_compile, pl_comp.c:554
+rollback to savepoint p;
+ROLLBACK
+\echo '### M3c select os.fn_fixed() as the owner'
+### M3c select os.fn_fixed() as the owner
+savepoint p;
+SAVEPOINT
+select os.fn_fixed();
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:204: ERROR:  0A000: trigger functions can only be called as triggers
+CONTEXT:  compilation of PL/pgSQL function "fn_fixed" near line 1
+LOCATION:  do_compile, pl_comp.c:554
+rollback to savepoint p;
+ROLLBACK
+rollback;
+ROLLBACK
+\echo '### M3a under replica, set by the installer: the owner updates, deletes and truncates os.events'
+### M3a under replica, set by the installer: the owner updates, deletes and truncates os.events
+begin;
+BEGIN
+set local session_replication_role = replica;
+SET
+set local role os_owner;
+SET
+savepoint p;
+SAVEPOINT
+update os.events set look_failed = 'XXXXX';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:212: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+delete from os.events where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:214: ERROR:  23001: os.fn_keep: os.events keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+truncate os.events cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:216: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:216: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback;
+ROLLBACK
+\echo '### M3a the installer itself (no role set) updates os.events'
+### M3a the installer itself (no role set) updates os.events
+update os.events set look_failed = 'XXXXX';
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m3.sql:219: ERROR:  42501: permission denied for table events
+LOCATION:  aclcheck_error, aclchk.c:2843
+select count(*) as events, (select count(*) from os.alerts) as alerts from os.events;
+ events | alerts 
+--------+--------
+      2 |      1
+(1 row)
+

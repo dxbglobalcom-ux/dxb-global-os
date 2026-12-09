@@ -1,0 +1,424 @@
+### M2a relationships.company_id -> another company
+   sql update os.relationships set company_id = 'b0000000-0000-4000-8000-000000000003' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> refused 23001 os.fn_fixed: company_id of os.relationships is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a relationships.party_id -> another party
+   sql update os.relationships set party_id = 'b0000000-0000-4000-8000-000000000011' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> refused 23001 os.fn_fixed: party_id of os.relationships is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a relationships.kind -> another non-client kind
+   sql update os.relationships set kind = 'partner' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> refused 23001 os.fn_fixed: kind of os.relationships is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a relationships.starts_at -> another instant
+   sql update os.relationships set starts_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> refused 23001 os.fn_fixed: starts_at of os.relationships is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a contact_authorities.contact_id -> the partys otherpsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:73: error: unterminated quoted string
+   sql update os.contact_authorities set contact_id = 'b0000000-0000-4000-8000-000000000032' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> refused 23001 os.fn_fixed: contact_id of os.contact_authorities is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a contact_authorities.relationship_id -> the partys otherpsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:78: error: unterminated quoted string
+   sql update os.contact_authorities set relationship_id = 'b0000000-0000-4000-8000-000000000022' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> refused 23001 os.fn_fixed: relationship_id of os.contact_authorities is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a contact_authorities.party_id -> another party (no valid single change exists: the two composite keys hold it)
+   sql update os.contact_authorities set party_id = 'b0000000-0000-4000-8000-000000000012' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> refused 23503 insert or update on table "contact_authorities" violates foreign key constraint "contact_authorities_contact_fkey" | DETAIL=Key (contact_id, party_id)=(b0000000-0000-4000-8000-000000000031, b0000000-0000-4000-8000-000000000012) is not present in table "contacts". | CONSTRAINT NAME=contact_authorities_contact_fkey
+### M2a contact_authorities.starts_at -> another instant
+   sql update os.contact_authorities set starts_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> refused 23001 os.fn_fixed: starts_at of os.contact_authorities is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a channel_uses.channel_id -> another channel
+   sql update os.channel_uses set channel_id = 'b0000000-0000-4000-8000-000000000052' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23001 os.fn_fixed: channel_id of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a channel_uses.company_id -> another company (own use)
+   sql update os.channel_uses set company_id = 'b0000000-0000-4000-8000-000000000003' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23001 os.fn_fixed: company_id of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a channel_uses.serves own -> client (alone: no valid single change exists, the check holds it)
+   sql update os.channel_uses set serves = 'client' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23514 new row for relation "channel_uses" violates check constraint "channel_uses_client_check" | DETAIL=Failing row contains (b0000000-0000-4000-8000-000000000061, b0000000-0000-4000-8000-000000000051, b0000000-0000-4000-8000-000000000001, client, null, staff, 2026-01-01 00:00:00+00, null). | CONSTRAINT NAME=channel_uses_client_check
+### M2a channel_uses.serves client -> own (alone)
+   sql update os.channel_uses set serves = 'own' where id = 'b0000000-0000-4000-8000-000000000062';
+   -> refused 23514 new row for relation "channel_uses" violates check constraint "channel_uses_client_check" | DETAIL=Failing row contains (b0000000-0000-4000-8000-000000000062, b0000000-0000-4000-8000-000000000051, b0000000-0000-4000-8000-000000000002, own, b0000000-0000-4000-8000-000000000023, manager, 2026-01-01 00:00:00+00, null). | CONSTRAINT NAME=channel_uses_client_check
+### M2a channel_uses.serves own->client together with a client (the companys client: company C2 use needed) -- on U2 the reverse: client->own with clientpsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:113: error: unterminated quoted string
+   sql update os.channel_uses set serves = 'own', client_id = null where id = 'b0000000-0000-4000-8000-000000000062';
+   -> refused 23001 os.fn_fixed: serves of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a channel_uses.client_id -> the companys otherpsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:118: error: unterminated quoted string
+   sql update os.channel_uses set client_id = 'b0000000-0000-4000-8000-000000000024' where id = 'b0000000-0000-4000-8000-000000000062';
+   -> refused 23001 os.fn_fixed: client_id of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a channel_uses.role -> another role
+   sql update os.channel_uses set role = 'manager' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23001 os.fn_fixed: role of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a channel_uses.starts_at -> another instant
+   sql update os.channel_uses set starts_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23001 os.fn_fixed: starts_at of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a principals.kind agent -> human (alone: the check holds it)
+   sql update os.principals set kind = 'human' where id = 'b0000000-0000-4000-8000-000000000091';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (b0000000-0000-4000-8000-000000000091, human, null, null, f, b0000000-0000-4000-8000-000000000081). | CONSTRAINT NAME=principals_stands_for_check
+### M2a principals.kind agent -> human with its agent emptied (a valid row)
+   sql update os.principals set kind = 'human', agent_id = null where id = 'b0000000-0000-4000-8000-000000000091';
+   -> refused 23001 os.fn_fixed: kind of os.principals is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a principals.agent_id -> another agent
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = 'b0000000-0000-4000-8000-000000000091';
+   -> refused 23001 os.fn_fixed: agent_id of os.principals is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a tools.slug -> another slug
+   sql update os.tools set slug = 'trial_shell_two' where id = 'b0000000-0000-4000-8000-000000000073';
+   -> refused 23001 os.fn_fixed: slug of os.tools is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a books.job_type_id -> another job type
+   sql update os.books set job_type_id = 'b0000000-0000-4000-8000-0000000000a2' where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23001 os.fn_fixed: job_type_id of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a books.version -> another version
+   sql update os.books set version = 2 where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23001 os.fn_fixed: version of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a books.path -> another path
+   sql update os.books set path = 'books/two.md' where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23001 os.fn_fixed: path of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a books.hash -> another hash
+   sql update os.books set hash = 'fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210' where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23001 os.fn_fixed: hash of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a model_makers.slug -> another slug
+   sql update os.model_makers set slug = 'maker-three' where id = 'b0000000-0000-4000-8000-0000000000c1';
+   -> refused 23001 os.fn_fixed: slug of os.model_makers is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a models.maker_id -> another maker
+   sql update os.models set maker_id = 'b0000000-0000-4000-8000-0000000000c2' where id = 'b0000000-0000-4000-8000-0000000000d1';
+   -> refused 23001 os.fn_fixed: maker_id of os.models is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2a models.maker_ref -> another name
+   sql update os.models set maker_ref = 'model-two' where id = 'b0000000-0000-4000-8000-0000000000d1';
+   -> refused 23001 os.fn_fixed: maker_ref of os.models is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2b relationships: every fixed column set to its own value
+   sql update os.relationships set company_id = 'b0000000-0000-4000-8000-000000000001', party_id = 'b0000000-0000-4000-8000-000000000012', kind = 'adviser', starts_at = '2026-01-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b relationships: every fixed column set to itself (col = col)
+   sql update os.relationships set company_id = company_id, party_id = party_id, kind = kind, starts_at = starts_at, ends_at = ends_at where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b relationships.starts_at same instant written in another zonespsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:198: error: unterminated quoted string
+   sql update os.relationships set starts_at = '2026-01-01T03:00:00+03:00' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b contact_authorities: fixed columns set to themselves
+   sql update os.contact_authorities set contact_id = contact_id, relationship_id = relationship_id, party_id = party_id, starts_at = starts_at where id = 'b0000000-0000-4000-8000-000000000041';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b channel_uses: fixed columns set to themselves
+   sql update os.channel_uses set channel_id = channel_id, company_id = company_id, serves = serves, client_id = client_id, role = role, starts_at = starts_at where id in ('b0000000-0000-4000-8000-000000000061', 'b0000000-0000-4000-8000-000000000062');
+   -> accepted: UPDATE 2
+   sql UPDATE 2
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b principals: kind and agent_id set to themselves
+   sql update os.principals set kind = kind, agent_id = agent_id where id = 'b0000000-0000-4000-8000-000000000091';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b principals: every row of the table touched (update os.principals set kind = kind)
+   sql update os.principals set kind = kind;
+   -> accepted: UPDATE 6
+   sql UPDATE 6
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b tools.slug set to itself
+   sql update os.tools set slug = slug where id = 'b0000000-0000-4000-8000-000000000073';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b books: four fixed columns set to themselves
+   sql update os.books set job_type_id = job_type_id, version = version, path = path, hash = hash where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b model_makers.slug set to itself
+   sql update os.model_makers set slug = 'maker-one' where id = 'b0000000-0000-4000-8000-0000000000c1';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b models: fixed columns set to themselves
+   sql update os.models set maker_id = maker_id, maker_ref = maker_ref where id = 'b0000000-0000-4000-8000-0000000000d1';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a uses ends_at first written (in thepsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:243: error: unterminated quoted string
+   sql update os.channel_uses set ends_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a models status andpsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:248: error: unterminated quoted string
+   sql update os.models set status = 'active', tier = 10 where id = 'b0000000-0000-4000-8000-0000000000d1';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a toolspsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:255: error: unterminated quoted string
+   sql update os.tools set reach = 'door' where id = 'b0000000-0000-4000-8000-000000000073';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a principals sign_in (the CEOs row, empty -> a value)
+   sql update os.principals set sign_in = 'b0000000-0000-4000-8000-0000000000e1' where id = '00000000-0000-4000-8000-000000000001';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a principals is_ceo on a human (the CEOs row true -> false)
+   sql update os.principals set is_ceo = false where id = '00000000-0000-4000-8000-000000000001';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a relationships id (the key itself is not namedpsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:270: error: unterminated quoted string
+   sql update os.relationships set id = 'b0000000-0000-4000-8000-0000000000e2' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a books id (the keypsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:275: error: unterminated quoted string
+   sql update os.books set id = 'b0000000-0000-4000-8000-0000000000e3' where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a model makers id (the keypsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:280: error: unterminated quoted string
+   sql update os.model_makers set id = 'b0000000-0000-4000-8000-0000000000e4' where id = 'b0000000-0000-4000-8000-0000000000c2';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a tools id (the keypsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:285: error: unterminated quoted string
+   sql update os.tools set id = 'b0000000-0000-4000-8000-0000000000e5' where id = 'b0000000-0000-4000-8000-000000000074';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a principals id (the key itself, the agents principal)
+   sql update os.principals set id = 'b0000000-0000-4000-8000-0000000000e6' where id = 'b0000000-0000-4000-8000-000000000091';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2b another column: a principals login (a services)
+   sql update os.principals set login = 'os_engine_x' where id = '00000000-0000-4000-8000-000000000011';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c relationship end written as clock_timestamp()
+   sql update os.relationships set ends_at = pg_catalog.clock_timestamp() where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c relationship end written as now()
+   sql update os.relationships set ends_at = pg_catalog.now() where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c relationship end written a year ahead
+   sql update os.relationships set ends_at = pg_catalog.now() + interval '1 year' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.relationships is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2c relationship end written one second ahead of the clock
+   sql update os.relationships set ends_at = pg_catalog.clock_timestamp() + interval '1 second' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.relationships is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2c relationship end written (FEB), then changed (MAR)
+   sql update os.relationships set ends_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> refused 23001 os.fn_fixed: the end ends_at of os.relationships is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2c relationship end written (FEB), then written again to the same value
+   sql update os.relationships set ends_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c relationship end written (FEB), then cleared
+   sql update os.relationships set ends_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> refused 23001 os.fn_fixed: the end ends_at of os.relationships is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2c relationship INSERTED with an end in the past
+   sql insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000026', 'b0000000-0000-4000-8000-000000000003', 'b0000000-0000-4000-8000-000000000012', 'adviser', null, '2026-01-01T00:00:00+00:00', '2026-02-01T00:00:00+00:00');
+   -> accepted: INSERT 0 1
+   sql INSERT 0 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c relationship INSERTED with an end a year ahead
+   sql insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000027', 'b0000000-0000-4000-8000-000000000003', 'b0000000-0000-4000-8000-000000000012', 'adviser', null, '2026-01-01T00:00:00+00:00', pg_catalog.now() + interval '1 year');
+   -> refused 23001 os.fn_fixed: the end ends_at of os.relationships is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2c relationship INSERTED with starts_at left to its default now() and an end of now() (reading)
+   sql insert into os.relationships (id, company_id, party_id, kind, client_id, ends_at) values ('b0000000-0000-4000-8000-000000000028', 'b0000000-0000-4000-8000-000000000003', 'b0000000-0000-4000-8000-000000000012', 'adviser', null, pg_catalog.now());
+   -> refused 23514 new row for relation "relationships" violates check constraint "relationships_ends_check" | DETAIL=Failing row contains (b0000000-0000-4000-8000-000000000028, b0000000-0000-4000-8000-000000000003, b0000000-0000-4000-8000-000000000012, adviser, null, 2026-12-09 20:58:47.166842+00, 2026-12-09 20:58:47.166842+00). | CONSTRAINT NAME=relationships_ends_check
+### M2c authority end written as clock_timestamp()
+   sql update os.contact_authorities set ends_at = pg_catalog.clock_timestamp() where id = 'b0000000-0000-4000-8000-000000000041';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c authority end written as now()
+   sql update os.contact_authorities set ends_at = pg_catalog.now() where id = 'b0000000-0000-4000-8000-000000000041';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c authority end a year ahead
+   sql update os.contact_authorities set ends_at = pg_catalog.now() + interval '1 year' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2c authority end written then changed
+   sql update os.contact_authorities set ends_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> refused 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2c authority end written then cleared
+   sql update os.contact_authorities set ends_at = '2026-02-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> refused 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2c authority INSERTED with an end in the past
+   sql insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000042', 'b0000000-0000-4000-8000-000000000032', 'b0000000-0000-4000-8000-000000000022', 'b0000000-0000-4000-8000-000000000011', '2026-01-01T00:00:00+00:00', '2026-02-01T00:00:00+00:00');
+   -> accepted: INSERT 0 1
+   sql INSERT 0 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c authority INSERTED with an end a year ahead
+   sql insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000043', 'b0000000-0000-4000-8000-000000000032', 'b0000000-0000-4000-8000-000000000022', 'b0000000-0000-4000-8000-000000000011', '2026-01-01T00:00:00+00:00', pg_catalog.now() + interval '1 year');
+   -> refused 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2c use end written as clock_timestamp()
+   sql update os.channel_uses set ends_at = pg_catalog.clock_timestamp() where id = 'b0000000-0000-4000-8000-000000000061';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c use end written as now()
+   sql update os.channel_uses set ends_at = pg_catalog.now() where id = 'b0000000-0000-4000-8000-000000000061';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c use end a year ahead
+   sql update os.channel_uses set ends_at = pg_catalog.now() + interval '1 year' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2c use end written then changed
+   sql update os.channel_uses set ends_at = '2026-03-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> refused 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2c use end written then cleared
+   sql update os.channel_uses set ends_at = '2026-03-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> accepted: UPDATE 1
+   sql UPDATE 1
+   -> refused 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2c use INSERTED with an end in the past
+   sql insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000063', 'b0000000-0000-4000-8000-000000000052', 'b0000000-0000-4000-8000-000000000003', 'own', null, 'reader', '2026-01-01T00:00:00+00:00', '2026-02-01T00:00:00+00:00');
+   -> accepted: INSERT 0 1
+   sql INSERT 0 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2c use INSERTED with an end a year ahead
+   sql insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000064', 'b0000000-0000-4000-8000-000000000052', 'b0000000-0000-4000-8000-000000000003', 'own', null, 'reader', '2026-01-01T00:00:00+00:00', pg_catalog.now() + interval '1 year');
+   -> refused 23001 os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2c use: end and another fixed column in one statement (end first written + role changed)
+   sql update os.channel_uses set ends_at = '2026-02-01T00:00:00+00:00', role = 'owner' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23001 os.fn_fixed: role of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2d delete a relationship (R3, no dependents)
+   sql delete from os.relationships where id = 'b0000000-0000-4000-8000-000000000025';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2d delete an authority
+   sql delete from os.contact_authorities where id = 'b0000000-0000-4000-8000-000000000041';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2d delete a use
+   sql delete from os.channel_uses where id = 'b0000000-0000-4000-8000-000000000061';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2d delete an agentspsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m2.sql:447: error: unterminated quoted string
+   sql delete from os.principals where id = 'b0000000-0000-4000-8000-000000000091';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2d delete a tool (no grant, no need)
+   sql delete from os.tools where id = 'b0000000-0000-4000-8000-000000000074';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2d delete a book (no need)
+   sql delete from os.books where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2d delete a model maker (no model)
+   sql delete from os.model_makers where id = 'b0000000-0000-4000-8000-0000000000c2';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None
+### M2d delete a model
+   sql delete from os.models where id = 'b0000000-0000-4000-8000-0000000000d1';
+   -> accepted: DELETE 1
+   sql DELETE 1
+   -> accepted: SET CONSTRAINTS
+   sql SET CONSTRAINTS
+   -> None

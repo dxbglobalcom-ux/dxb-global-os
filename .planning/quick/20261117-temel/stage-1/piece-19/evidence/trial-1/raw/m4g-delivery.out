@@ -1,0 +1,21 @@
+Using workdir /home/dxb/DxB Global OS/foundation/bench
+Stopped services: [supabase_inbucket_DxB_Foundation supabase_storage_DxB_Foundation supabase_imgproxy_DxB_Foundation supabase_pg_meta_DxB_Foundation supabase_studio_DxB_Foundation supabase_edge_runtime_DxB_Foundation supabase_analytics_DxB_Foundation supabase_vector_DxB_Foundation supabase_pooler_DxB_Foundation]
+A new version of Supabase CLI is available: v3.5.0 (currently installed v2.109.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+statuses: SUBSCRIBED @20ms
+events committed (id, look sent):  | 
+received: [{"event":"look","payload":{"id":"a2e1a9bc-8ceb-4f27-a469-f15480f5c35a"},"at":325}]
+realtime.messages rows on the topic (payload id, event): 412da12e-ebd1-4980-91de-1f82a67efc4f look, a2e1a9bc-8ceb-4f27-a469-f15480f5c35a look
+received after a further 500 ms: [{"event":"look","payload":{"id":"a2e1a9bc-8ceb-4f27-a469-f15480f5c35a"},"at":325}]
+  id  |      type      |              company_id              |  payload   | look_failed |          happened_at          
+------+----------------+--------------------------------------+------------+-------------+-------------------------------
+ 4435 | trial.happened | b0000000-0000-4000-8000-0000000000de | {"try": 0} |             | 2026-12-09 21:04:43.326951+00
+ 4436 | trial.happened | b0000000-0000-4000-8000-0000000000de | {"try": 1} |             | 2026-12-09 21:04:43.602756+00
+(2 rows)
+
+                  id                  | event | private |           tableoid           |        inserted_at         
+--------------------------------------+-------+---------+------------------------------+----------------------------
+ 412da12e-ebd1-4980-91de-1f82a67efc4f | look  | t       | realtime.messages_2026_12_09 | 2026-12-09 21:04:43.325329
+ a2e1a9bc-8ceb-4f27-a469-f15480f5c35a | look  | t       | realtime.messages_2026_12_09 | 2026-12-09 21:04:43.600919
+(2 rows)
+

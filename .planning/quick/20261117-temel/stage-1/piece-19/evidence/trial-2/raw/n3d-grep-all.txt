@@ -1,0 +1,399 @@
+/home/dxb/DxB Global OS/foundation/tests/additions/fixtures/the-caller.ts:34:      if (value === undefined) delete process.env[name];
+/home/dxb/DxB Global OS/foundation/tests/additions/fixtures/the-caller.ts:76:  const index = createHash("sha256").update(readFileSync(join(gitDir, "index"))).digest("hex");
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-lists.ts:28: * UPDATE form names, and its owner.
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-outside.ts:26:  `grant select, insert, update, delete, truncate on ${FIXTURE_SCHEMA}.sep_rows, ${FIXTURE_SCHEMA}.sep_total to ${AUDITOR}`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-outside.ts:27:  `grant select, usage, update on sequence ${FIXTURE_SCHEMA}.sep_numbers, ${FIXTURE_SCHEMA}.sep_rows_id_seq to ${AUDITOR}`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-outside.ts:96:   and case when c.relkind = 'S' then pg_catalog.has_sequence_privilege(c.oid, 'USAGE, SELECT, UPDATE')
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-outside.ts:97:            else pg_catalog.has_table_privilege(c.oid, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN')
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-outside.ts:98:              or pg_catalog.has_any_column_privilege(c.oid, 'SELECT, INSERT, UPDATE, REFERENCES') end
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:98:  "delete from os_clock.job where name = 'aud_queue'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:99:  "delete from os_clock.job_dependency where child_name = 'aud_queue'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:100:  "delete from os_clock.schedule where name = 'aud_queue'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:101:  "delete from os_clock.subscription where name = 'aud_queue'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:102:  "delete from os_clock.queue where name = 'aud_queue'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:103:  "delete from os_clock.bam where name = 'aud_bam'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:104:  "delete from os_clock.version where version = 999999",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:105:  "delete from os_clock.warning where type = 'aud_warning'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:106:  "delete from os.liveness where id = 'aud_planted'",
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:107:  `delete from os.principals where id = '${PLANTED_PRINCIPAL}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:108:  `delete from os.channel_uses where id = '${PLANTED_USE}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:109:  `delete from os.channels where id = '${PLANTED_CHANNEL}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:110:  `delete from os.contact_authorities where id = '${PLANTED_AUTHORITY}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:111:  `delete from os.contacts where id = '${PLANTED_CONTACT}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:112:  `delete from os.clients where id = '${PLANTED_CLIENT}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:113:  `delete from os.relationships where id = '${PLANTED_CLIENT}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:114:  `delete from os.company_legal_homes where company_id = '${PLANTED_COMPANY}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:115:  `delete from os.parties where id = '${PLANTED_PARTY}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:116:  `delete from os.companies where id = '${PLANTED_COMPANY}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:117:  `delete from os.book_tools where book_id = '${PLANTED_BOOK}' and tool_id = '${PLANTED_TOOL}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:118:  `delete from os.books where id = '${PLANTED_BOOK}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:119:  `delete from os.job_types where id = '${PLANTED_JOB_TYPE}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:120:  `delete from os.agents where id = '${PLANTED_AGENT}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:121:  `delete from os.seat_role_tools where seat_role_id = '${PLANTED_SEAT_ROLE}' and tool_id = '${PLANTED_TOOL}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:122:  `delete from os.seat_roles where id = '${PLANTED_SEAT_ROLE}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:123:  `delete from os.tools where id = '${PLANTED_TOOL}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:124:  `delete from os.departments where id = '${PLANTED_DEPARTMENT}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:125:  `delete from os.models where id = '${PLANTED_MODEL}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:126:  `delete from os.model_makers where id = '${PLANTED_MAKER}'`,
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-rows.ts:130:const TAKEN_OUT_BY_THE_INSTALLER = ["delete from os_chain.ledger where file = 'aud-planted.sql'"];
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-writes.ts:11:// holds INSERT alone on the platform's realtime.messages, so an UPDATE, DELETE or row lock through it is refused to the
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-writes.ts:57:    write("DELETE", `delete from ${name} where false`, deniedHere, view ? THE_PLATFORMS_TABLE : ALLOWED),
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-writes.ts:58:    // No TRUNCATE of a view exists: refused alike to its owner, before any privilege is asked.
+/home/dxb/DxB Global OS/foundation/tests/auditor/fixtures/the-writes.ts:59:    write("TRUNCATE", `truncate ${name} cascade`, view ? `42809 "${bare}" is not a table` : deniedHere, view ? `42809 "${bare}" is not a table` : ALLOWED),
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:119:grant relation net._http_response to PUBLIC DELETE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:125:grant relation net._http_response to PUBLIC TRUNCATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:126:grant relation net._http_response to PUBLIC UPDATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:127:grant relation net.http_request_queue to PUBLIC DELETE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:133:grant relation net.http_request_queue to PUBLIC TRUNCATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:134:grant relation net.http_request_queue to PUBLIC UPDATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:136:grant relation net.http_request_queue_id_seq to PUBLIC UPDATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:141:grant relation os_chain.ledger to postgres DELETE option f by postgres stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:147:grant relation os_chain.ledger to postgres TRUNCATE option f by postgres stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.separation.txt:148:grant relation os_chain.ledger to postgres UPDATE option f by postgres stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:180:constraint os_clock.job_common dlq_fkey type f deferrable t deferred t validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(nam
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:183:constraint os_clock.job_common q_fkey type f deferrable t deferred t validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DEL
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:191:constraint os_clock.schedule schedule_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(na
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:193:constraint os_clock.subscription subscription_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:239:function-body os.liveness_beat() 00003|  update os.liveness
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:304:function-body os_clock.create_queue(text,jsonb) 00057|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT q_f
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:305:function-body os_clock.create_queue(text,jsonb) 00058|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT dlq
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:343:function-body os_clock.delete_queue(text) 00015|        EXECUTE format('DELETE FROM os_clock.%I WHERE name = %L', v_table, queue_name);
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:346:function-body os_clock.delete_queue(text) 00018|      DELETE FROM os_clock.queue WHERE name = queue_name;
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:420:grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:421:grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:444:grant relation os.liveness to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:450:grant relation os.liveness to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:451:grant relation os.liveness to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:453:grant relation os.realtime_messages to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:459:grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:460:grant relation os.realtime_messages to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:462:grant relation os_chain.ledger to postgres DELETE option f by postgres stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:468:grant relation os_chain.ledger to postgres TRUNCATE option f by postgres stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:469:grant relation os_chain.ledger to postgres UPDATE option f by postgres stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:471:grant relation os_clock.bam to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:477:grant relation os_clock.bam to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:478:grant relation os_clock.bam to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:482:grant relation os_clock.job to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:483:grant relation os_clock.job to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:489:grant relation os_clock.job to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:490:grant relation os_clock.job to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:492:grant relation os_clock.job_common to os_engine DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:495:grant relation os_clock.job_common to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:496:grant relation os_clock.job_common to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:502:grant relation os_clock.job_common to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:503:grant relation os_clock.job_common to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:505:grant relation os_clock.job_dependency to os_engine DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:507:grant relation os_clock.job_dependency to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:513:grant relation os_clock.job_dependency to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:514:grant relation os_clock.job_dependency to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:518:grant relation os_clock.queue to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:519:grant relation os_clock.queue to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:525:grant relation os_clock.queue to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:526:grant relation os_clock.queue to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:528:grant relation os_clock.queue_stats to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:534:grant relation os_clock.queue_stats to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:535:grant relation os_clock.queue_stats to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:538:grant relation os_clock.schedule to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:544:grant relation os_clock.schedule to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:545:grant relation os_clock.schedule to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:547:grant relation os_clock.subscription to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:553:grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:554:grant relation os_clock.subscription to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:557:grant relation os_clock.version to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:563:grant relation os_clock.version to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:564:grant relation os_clock.version to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:566:grant relation os_clock.warning to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:572:grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/audited.snapshot.txt:573:grant relation os_clock.warning to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:119:grant relation net._http_response to PUBLIC DELETE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:125:grant relation net._http_response to PUBLIC TRUNCATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:126:grant relation net._http_response to PUBLIC UPDATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:127:grant relation net.http_request_queue to PUBLIC DELETE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:133:grant relation net.http_request_queue to PUBLIC TRUNCATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:134:grant relation net.http_request_queue to PUBLIC UPDATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:136:grant relation net.http_request_queue_id_seq to PUBLIC UPDATE option f by supabase_admin stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:138:grant relation os_chain.ledger to postgres DELETE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:144:grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.separation.txt:145:grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:180:constraint os_clock.job_common dlq_fkey type f deferrable t deferred t validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(name)
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:183:constraint os_clock.job_common q_fkey type f deferrable t deferred t validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELET
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:191:constraint os_clock.schedule schedule_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:193:constraint os_clock.subscription subscription_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.qu
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:239:function-body os.liveness_beat() 00003|  update os.liveness
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:304:function-body os_clock.create_queue(text,jsonb) 00057|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT q_fke
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:305:function-body os_clock.create_queue(text,jsonb) 00058|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT dlq_f
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:343:function-body os_clock.delete_queue(text) 00015|        EXECUTE format('DELETE FROM os_clock.%I WHERE name = %L', v_table, queue_name);
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:346:function-body os_clock.delete_queue(text) 00018|      DELETE FROM os_clock.queue WHERE name = queue_name;
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:420:grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:421:grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:443:grant relation os.liveness to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:449:grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:450:grant relation os.liveness to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:451:grant relation os.realtime_messages to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:457:grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:458:grant relation os.realtime_messages to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:459:grant relation os_chain.ledger to postgres DELETE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:465:grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:466:grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:467:grant relation os_clock.bam to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:473:grant relation os_clock.bam to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:474:grant relation os_clock.bam to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:477:grant relation os_clock.job to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:478:grant relation os_clock.job to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:484:grant relation os_clock.job to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:485:grant relation os_clock.job to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:486:grant relation os_clock.job_common to os_engine DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:489:grant relation os_clock.job_common to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:490:grant relation os_clock.job_common to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:496:grant relation os_clock.job_common to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:497:grant relation os_clock.job_common to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:498:grant relation os_clock.job_dependency to os_engine DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:500:grant relation os_clock.job_dependency to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:506:grant relation os_clock.job_dependency to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:507:grant relation os_clock.job_dependency to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:510:grant relation os_clock.queue to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:511:grant relation os_clock.queue to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:517:grant relation os_clock.queue to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:518:grant relation os_clock.queue to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:519:grant relation os_clock.queue_stats to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:525:grant relation os_clock.queue_stats to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:526:grant relation os_clock.queue_stats to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:528:grant relation os_clock.schedule to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:534:grant relation os_clock.schedule to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:535:grant relation os_clock.schedule to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:536:grant relation os_clock.subscription to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:542:grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:543:grant relation os_clock.subscription to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:545:grant relation os_clock.version to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:551:grant relation os_clock.version to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:552:grant relation os_clock.version to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:553:grant relation os_clock.warning to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:559:grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/measured/clean.snapshot.txt:560:grant relation os_clock.warning to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-callers-variables.ts:17:      if (value === undefined) delete process.env[name];
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-docker.ts:154:  return said(quiet ? [] : ["UPDATE 1", "UPDATE 1"]);
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-plants.ts:187:const LIVENESS_DELETE = "grant relation os.liveness to os_owner DELETE option f by os_owner";
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-plants.ts:188:const LEDGER_DELETE = "grant relation os_chain.ledger to postgres DELETE option f by postgres";
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-plants.ts:196:    name: "a part flipped on one object: os.liveness's DELETE line left default while its other seven lines flipped to stored",
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-plants.ts:201:    name: "a part flipped on one object, in the separation's look: os_chain.ledger's DELETE line left default while its other seven lines flipped",
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-texts.ts:60:export const digestOf = (text: string | Buffer): string => createHash("sha256").update(text).digest("hex");
+/home/dxb/DxB Global OS/foundation/tests/bench-command/fixtures/the-throwaway.ts:33:export const ROWS_SQL = "update os.liveness set observed = 'answers' where id = 'engine';\nupdate os.liveness set observed = 'failed' where id = 'executor';
+/home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-server-that-stops.ts:48:const hmac = (key: Buffer, text: string): Buffer => createHmac("sha256", key).update(text).digest();
+/home/dxb/DxB Global OS/foundation/tests/bench/fixtures/a-server-that-stops.ts:120:    socket.on("close", () => sockets.delete(socket));
+/home/dxb/DxB Global OS/foundation/tests/bench/fixtures/the-callers-shell.ts:65:      if (value === undefined) delete process.env[name];
+/home/dxb/DxB Global OS/foundation/tests/bench/fixtures/the-ceo-step-proved.ts:76:// The installer holds TRIGGER on auth.sessions and UPDATE on auth.users (measured 2026-12-09). The function and the
+/home/dxb/DxB Global OS/foundation/tests/bench/fixtures/the-ceo-step-proved.ts:86:  `create trigger ${THE_MOVE} after delete on auth.sessions for each row execute function public.${THE_MOVE}()`,
+/home/dxb/DxB Global OS/foundation/tests/bench/fixtures/the-ceo-step.ts:48:const digestOf = (bytes: Buffer | string): string => createHash("sha256").update(bytes).digest("hex");
+/home/dxb/DxB Global OS/foundation/tests/bench/fixtures/the-ceo-step.ts:161:  onTheInstance((installer) => installer.query("delete from auth.users where id = $1::uuid and is_sso_user", [id]));
+/home/dxb/DxB Global OS/foundation/tests/broadcast/fixtures/delivery-watch.ts:28:          waits.delete(look);
+/home/dxb/DxB Global OS/foundation/tests/broadcast/fixtures/the-clients.ts:180:  open.delete(client);
+/home/dxb/DxB Global OS/foundation/tests/chain/fixtures/looking.ts:38: * written again — an update to the same values would show. It asks for no
+/home/dxb/DxB Global OS/foundation/tests/identity/fixtures/the-platform.ts:89:  method: "GET" | "POST" | "PUT" | "DELETE";
+/home/dxb/DxB Global OS/foundation/tests/identity/fixtures/the-platform.ts:193:export const hs256 = (signingInput: string, key: string | Buffer): string => createHmac("sha256", key).update(signingInput).digest("base64url");
+/home/dxb/DxB Global OS/foundation/tests/identity/fixtures/the-platform.ts:256:export const theAccountRemoved = (id: string): Promise<string> => say({ method: "DELETE", path: `/auth/v1/admin/users/${id}`, bearer: "the service key" });
+/home/dxb/DxB Global OS/foundation/tests/identity/fixtures/the-topic-clients.ts:61:  open.delete(client);
+/home/dxb/DxB Global OS/foundation/tests/liveness/fixtures/the-table.ts:10: * between them — an update to the same values would show. `observed_at` is said in UTC to the microsecond, at one
+/home/dxb/DxB Global OS/foundation/tests/lock/fixtures/anew.ts:59:  ["holding a delete — the control character after printable ASCII", "a \u007f delete"],
+/home/dxb/DxB Global OS/foundation/tests/passes/fixtures/looking-at-os.ts:32: * before and after means no row was added, removed or written again — an update to the same
+/home/dxb/DxB Global OS/foundation/tests/principals/fixtures/the-claims.ts:207:  await theOwnerSays("update os.principals set sign_in = $1::pg_catalog.uuid where id = $2::pg_catalog.uuid", [THE_MADE_UP_SIGN_IN, THE_CEOS]);
+/home/dxb/DxB Global OS/foundation/tests/principals/fixtures/the-claims.ts:213:    await theOwnerSays("update os.principals set sign_in = null where id = $1::pg_catalog.uuid", [THE_CEOS]);
+/home/dxb/DxB Global OS/foundation/tests/roles/fixtures/the-logins-file.ts:16:const digestOf = (bytes: Buffer | string): string => createHash("sha256").update(bytes).digest("hex");
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-catalogue.ts:34:type Relation = Held & { kind: string; column: string; fires: boolean; select: boolean; truncate: boolean } & Record<Write | `takes_${Write}`, boolean> &
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-catalogue.ts:36:type Sequence = Held & { select: boolean; advance: boolean; update: boolean };
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-catalogue.ts:58:       pg_catalog.has_table_privilege($1::name, c.oid, 'DELETE') as "delete",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-catalogue.ts:59:       pg_catalog.has_table_privilege($1::name, c.oid, 'TRUNCATE') as "truncate",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-catalogue.ts:137:    written("delete", FORMS.delete(object)),
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-catalogue.ts:138:    // TRUNCATE is no operation of a view.
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:18:  `grant select, insert, update, delete, truncate on sep_fx.sep_rows, sep_fx.sep_total to ${THE_LOGINS}`,
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:19:  `grant select, usage, update on sequence sep_fx.sep_numbers, sep_fx.sep_rows_id_seq to ${THE_LOGINS}`,
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:44:  "select sep_fx.sep_rows", "insert sep_fx.sep_rows", "update sep_fx.sep_rows", "delete sep_fx.sep_rows", "truncate sep_fx.sep_rows",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:45:  "select sep_fx.sep_total", "insert sep_fx.sep_total", "update sep_fx.sep_total", "delete sep_fx.sep_total",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:54:const NO_UPDATE = '55000 cannot update view "sep_total"';
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:55:const NO_DELETE = '55000 cannot delete from view "sep_total"';
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:112:  alone("delete", "sep_fx.sep_rows", "delete sep_fx.sep_rows"),
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:113:  alone("truncate", "sep_fx.sep_rows", "truncate sep_fx.sep_rows"),
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:115:  // USAGE advances a sequence and does not set it; UPDATE does both; neither reads it.
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:148:  "select os.sep_notes", "insert os.sep_notes", "update os.sep_notes", "delete os.sep_notes",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:149:  "select os.sep_rows", "insert os.sep_rows", "update os.sep_rows", "delete os.sep_rows", "truncate os.sep_rows",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:150:  "select os_chain.ledger", "insert os_chain.ledger", "update os_chain.ledger", "delete os_chain.ledger", "truncate os_chain.ledger",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-fixtures.ts:153:  "select os.realtime_messages", "insert os.realtime_messages", "update os.realtime_messages", "delete os.realtime_messages",
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:3:// UPDATE must name (and sets that one to DEFAULT, which an identity column takes: no 428C9 stands before the
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:9:export type Operation = "select" | Write | "truncate" | "read" | "nextval" | "setval" | "call";
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:18:  /** UPDATE on the one column named, and no SELECT: the condition reads no column. */
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:19:  update: (relation: string, column: string): string => `update ${relation} set ${column} = default where false`,
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:20:  delete: (relation: string): string => `delete from ${relation} where false`,
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:22:  truncate: (relation: string): string => `truncate ${relation}`,
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:53:  update: ["table", "view"],
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:54:  delete: ["table", "view"],
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-forms.ts:55:  truncate: ["table"],
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-other-databases.ts:45:   and case when c.relkind = 'S' then pg_catalog.has_sequence_privilege(c.oid, 'USAGE, SELECT, UPDATE')
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-other-databases.ts:46:            else pg_catalog.has_table_privilege(c.oid, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, MAINTAIN')
+/home/dxb/DxB Global OS/foundation/tests/separation/fixtures/attempts-other-databases.ts:47:              or pg_catalog.has_any_column_privilege(c.oid, 'SELECT, INSERT, UPDATE, REFERENCES') end
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-owners-acts.ts:9:// UPDATE or a DELETE must touch exactly one unless the act says how many — one that touched none proved nothing.
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-owners-acts.ts:27: * index>` — and, when it is taken, how many rows it must touch: for an UPDATE or a DELETE with no read-back, one
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-owners-acts.ts:40:/** The commands whose rows an act is held to when it says no count: an UPDATE or a DELETE touches one. */
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-owners-acts.ts:60: * statement that must touch a number of rows — `touches`, or one for an UPDATE or a DELETE with no read-back, as the
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-shape.ts:133:  ["removed by key: clients rows", ["delete from os.clients where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.clients],
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-shape.ts:134:  ["removed by key: relationships", ["delete from os.relationships where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.relationships],
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-shape.ts:135:  ["removed by key: parties", ["delete from os.parties where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.parties],
+/home/dxb/DxB Global OS/foundation/tests/shape/fixtures/the-shape.ts:136:  ["removed by key: companies", ["delete from os.companies where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.companies],
+/home/dxb/DxB Global OS/foundation/tests/snapshot/fixtures/chain/schema/9003-inside.sql:18:  kind text references os.kinds (name) on delete restrict
+/home/dxb/DxB Global OS/foundation/tests/snapshot/fixtures/chain/schema/9003-inside.sql:25:create trigger parts_touch before insert or update on os.parts for each row execute function os.parts_touch();
+/home/dxb/DxB Global OS/foundation/tests/snapshot/fixtures/chain/schema/9003-inside.sql:37:grant update (qty) on os.parts to os_intake;
+/home/dxb/DxB Global OS/foundation/tests/upgrade/cases/the-texts.ts:43:const sha256 = (bytes: Buffer): string => createHash("sha256").update(bytes).digest("hex");
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:419:constraint os.parts parts_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind) REFERENCES os.kinds(name) ON DELETE RESTRICT
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:470:constraint os_clock.job_common dlq_fkey type f deferrable t deferred t validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(name) ON DELETE RESTRICT
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:473:constraint os_clock.job_common q_fkey type f deferrable t deferred t validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE RESTRICT DEFERRAB
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:481:constraint os_clock.schedule schedule_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE CASCADE
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:483:constraint os_clock.subscription subscription_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:606:function-body os_clock.create_queue(text,jsonb) 00057|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT q_fkey FOREIGN KEY (name
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:607:function-body os_clock.create_queue(text,jsonb) 00058|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT dlq_fkey FOREIGN KEY (de
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:645:function-body os_clock.delete_queue(text) 00015|        EXECUTE format('DELETE FROM os_clock.%I WHERE name = %L', v_table, queue_name);
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:648:function-body os_clock.delete_queue(text) 00018|      DELETE FROM os_clock.queue WHERE name = queue_name;
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:724:grant column os.parts.qty to os_intake UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:725:grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:726:grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:753:grant relation os.agents to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:759:grant relation os.agents to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:760:grant relation os.agents to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:761:grant relation os.book_tools to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:767:grant relation os.book_tools to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:768:grant relation os.book_tools to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:769:grant relation os.books to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:775:grant relation os.books to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:776:grant relation os.books to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:777:grant relation os.channel_kinds to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:783:grant relation os.channel_kinds to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:784:grant relation os.channel_kinds to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:785:grant relation os.channel_uses to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:791:grant relation os.channel_uses to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:792:grant relation os.channel_uses to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:793:grant relation os.channels to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:799:grant relation os.channels to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:800:grant relation os.channels to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:801:grant relation os.clients to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:807:grant relation os.clients to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:808:grant relation os.clients to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:809:grant relation os.companies to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:815:grant relation os.companies to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:816:grant relation os.companies to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:817:grant relation os.company_legal_homes to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:823:grant relation os.company_legal_homes to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:824:grant relation os.company_legal_homes to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:825:grant relation os.contact_authorities to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:831:grant relation os.contact_authorities to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:832:grant relation os.contact_authorities to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:833:grant relation os.contacts to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:839:grant relation os.contacts to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:840:grant relation os.contacts to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:841:grant relation os.departments to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:847:grant relation os.departments to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:848:grant relation os.departments to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:849:grant relation os.job_types to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:855:grant relation os.job_types to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:856:grant relation os.job_types to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:857:grant relation os.kinds to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:863:grant relation os.kinds to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:864:grant relation os.kinds to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:865:grant relation os.liveness to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:871:grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:872:grant relation os.liveness to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:873:grant relation os.model_makers to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:879:grant relation os.model_makers to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:880:grant relation os.model_makers to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:881:grant relation os.models to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:887:grant relation os.models to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:888:grant relation os.models to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:889:grant relation os.notes to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:895:grant relation os.notes to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:896:grant relation os.notes to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:898:grant relation os.parties to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:904:grant relation os.parties to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:905:grant relation os.parties to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:907:grant relation os.parts to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:913:grant relation os.parts to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:914:grant relation os.parts to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:917:grant relation os.parts_id_seq to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:919:grant relation os.parts_view to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:925:grant relation os.parts_view to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:926:grant relation os.parts_view to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:927:grant relation os.platforms to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:933:grant relation os.platforms to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:934:grant relation os.platforms to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:935:grant relation os.principals to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:941:grant relation os.principals to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:942:grant relation os.principals to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:943:grant relation os.realtime_messages to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:949:grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:950:grant relation os.realtime_messages to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:951:grant relation os.relationship_kinds to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:957:grant relation os.relationship_kinds to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:958:grant relation os.relationship_kinds to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:959:grant relation os.relationships to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:965:grant relation os.relationships to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:966:grant relation os.relationships to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:967:grant relation os.seat_role_tools to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:973:grant relation os.seat_role_tools to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:974:grant relation os.seat_role_tools to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:975:grant relation os.seat_roles to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:981:grant relation os.seat_roles to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:982:grant relation os.seat_roles to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:985:grant relation os.ticket_seq to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:987:grant relation os.tools to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:993:grant relation os.tools to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:994:grant relation os.tools to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:995:grant relation os_chain.ledger to postgres DELETE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1001:grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1002:grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1003:grant relation os_clock.bam to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1009:grant relation os_clock.bam to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1010:grant relation os_clock.bam to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1013:grant relation os_clock.job to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1014:grant relation os_clock.job to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1020:grant relation os_clock.job to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1021:grant relation os_clock.job to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1022:grant relation os_clock.job_common to os_engine DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1025:grant relation os_clock.job_common to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1026:grant relation os_clock.job_common to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1032:grant relation os_clock.job_common to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1033:grant relation os_clock.job_common to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1034:grant relation os_clock.job_dependency to os_engine DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1036:grant relation os_clock.job_dependency to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1042:grant relation os_clock.job_dependency to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1043:grant relation os_clock.job_dependency to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1046:grant relation os_clock.queue to os_engine UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1047:grant relation os_clock.queue to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1053:grant relation os_clock.queue to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1054:grant relation os_clock.queue to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1055:grant relation os_clock.queue_stats to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1061:grant relation os_clock.queue_stats to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1062:grant relation os_clock.queue_stats to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1064:grant relation os_clock.schedule to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1070:grant relation os_clock.schedule to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1071:grant relation os_clock.schedule to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1072:grant relation os_clock.subscription to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1078:grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1079:grant relation os_clock.subscription to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1081:grant relation os_clock.version to os_owner DELETE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1087:grant relation os_clock.version to os_owner TRUNCATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1088:grant relation os_clock.version to os_owner UPDATE option f by os_owner stored
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1089:grant relation os_clock.warning to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1095:grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1096:grant relation os_clock.warning to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1099:grant relation snap_elsewhere.owned to os_owner DELETE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1105:grant relation snap_elsewhere.owned to os_owner TRUNCATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1106:grant relation snap_elsewhere.owned to os_owner UPDATE option f by os_owner default
+/home/dxb/DxB Global OS/foundation/tests/upgrade/expected/b.snapshot.txt:1336:trigger os.parts parts_touch enabled O def CREATE TRIGGER parts_touch BEFORE INSERT OR UPDATE ON os.parts FOR EACH ROW EXECUTE FUNCTION os.parts_touch()
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/a-repository-bent.ts:47:    git(repo, "update-ref", `refs/heads/${branch}`, commit);
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/a-repository-bent.ts:58:  git(repo, "update-index", "--add", "--cacheinfo", `160000,${made.middle},db/staged-link`);
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/a-repository.ts:124:  git(repo, "update-index", "--add", "--cacheinfo", `160000,${first},db/functions/sub`);
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/a-repository.ts:162:    } else state[path] = `file ${createHash("sha256").update(readFileSync(join(directory, path))).digest("hex")}`;
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/chain-b/schema/9005-grade-size-notes.sql:7:-- os.parts forces row security on its owner, whom no policy names: the update would see no row. Lifted for the
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/chain-b/schema/9005-grade-size-notes.sql:10:update os.parts set size = qty * 10;
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/rows.sql:7:update os.liveness set observed_at = '2026-11-28 09:00:00+00', observed = 'answers' where id = 'engine';
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/rows.sql:8:update os.liveness set observed_at = '2026-11-28 09:05:00+00', observed = 'failed', failure = 'the queue did not answer' where id = 'executor';
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/variants/9006-rows-decide.sql:6:update os.parts set grade = 4 where code = 'P-2';
+/home/dxb/DxB Global OS/foundation/tests/upgrade/fixtures/variants/9006-rows-decide.sql:7:delete from os.parts where code = 'P-3';
+/home/dxb/DxB Global OS/foundation/tests/upgrade/real/rows.sql:4:update os.liveness set observed_at = '2026-11-29 01:00:00+00', observed = 'answers' where id = 'engine';
+/home/dxb/DxB Global OS/foundation/tests/upgrade/real/rows.sql:5:update os.liveness set observed_at = '2026-11-29 01:05:00+00', observed = 'failed', failure = 'the socket closed' where id = 'executor';
+/home/dxb/DxB Global OS/foundation/tests/workers/fixtures/rows-a-case-commits.ts:78:        const done = await owner.query(`delete from ${table} where id = $1`, [id]);

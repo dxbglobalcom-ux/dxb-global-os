@@ -1,0 +1,305 @@
+== a1 tool a grant names (seat_role_tools_tool_fkey)
+    a1 tool a grant names (seat_role_tools_tool_fkey)
+== a1 tool a grant names (seat_role_tools_tool_fkey)
+    with gone as (delete from os.tools where id = 'b0000000-0000-4000-8000-000000000073' returning id, reach) insert into os.tools (id, slug, reach) select id, 'another_slug', reach from gone;
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:5: ERROR:  23503: update or delete on table "tools" violates foreign key constraint "seat_role_tools_tool_fkey" on table "seat_role_tools"
+    DETAIL:  Key (id, reach)=(b0000000-0000-4000-8000-000000000073, machine) is still referenced from table "seat_role_tools".
+    SCHEMA NAME:  os
+    TABLE NAME:  seat_role_tools
+    CONSTRAINT NAME:  seat_role_tools_tool_fkey
+    \echo 
+== a2 tool a book needs (book_tools_tool_id_fkey)
+    a2 tool a book needs (book_tools_tool_id_fkey)
+== a2 tool a book needs (book_tools_tool_id_fkey)
+    with gone as (delete from os.tools where id = 'b0000000-0000-4000-8000-000000000074' returning id, reach) insert into os.tools (id, slug, reach) select id, 'another_slug', reach from gone;
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:11: ERROR:  23503: update or delete on table "tools" violates foreign key constraint "book_tools_tool_id_fkey" on table "book_tools"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-000000000074) is still referenced from table "book_tools".
+    SCHEMA NAME:  os
+    TABLE NAME:  book_tools
+    CONSTRAINT NAME:  book_tools_tool_id_fkey
+    \echo 
+== a3 book with a need (book_tools_book_id_fkey)
+    a3 book with a need (book_tools_book_id_fkey)
+== a3 book with a need (book_tools_book_id_fkey)
+    with gone as (delete from os.books where id = 'b0000000-0000-4000-8000-0000000000b1' returning id, job_type_id, version) insert into os.books (id, job_type_id, version, path, hash) select id, job_type_id, version, 'books/other.md', repeat('f', 64) from gone;
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:17: ERROR:  23503: update or delete on table "books" violates foreign key constraint "book_tools_book_id_fkey" on table "book_tools"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-0000000000b1) is still referenced from table "book_tools".
+    SCHEMA NAME:  os
+    TABLE NAME:  book_tools
+    CONSTRAINT NAME:  book_tools_book_id_fkey
+    \echo 
+== a4 maker of a model (models_maker_id_fkey)
+    a4 maker of a model (models_maker_id_fkey)
+== a4 maker of a model (models_maker_id_fkey)
+    with gone as (delete from os.model_makers where id = 'b0000000-0000-4000-8000-0000000000c1' returning id) insert into os.model_makers (id, slug) select id, 'maker-other' from gone;
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:23: ERROR:  23503: update or delete on table "model_makers" violates foreign key constraint "models_maker_id_fkey" on table "models"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-0000000000c1) is still referenced from table "models".
+    SCHEMA NAME:  os
+    TABLE NAME:  models
+    CONSTRAINT NAME:  models_maker_id_fkey
+    \echo 
+== a5 relationship a client row names (clients_relationship_fkey)
+    a5 relationship a client row names (clients_relationship_fkey)
+== a5 relationship a client row names (clients_relationship_fkey)
+    with gone as (delete from os.relationships where id = 'b0000000-0000-4000-8000-000000000023' returning id, company_id, party_id, kind, client_id) insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at) select id, company_id, party_i
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:29: ERROR:  23503: update or delete on table "relationships" violates foreign key constraint "clients_relationship_fkey" on table "clients"
+    DETAIL:  Key (id, company_id, party_id, kind)=(b0000000-0000-4000-8000-000000000023, b0000000-0000-4000-8000-000000000002, b0000000-0000-4000-8000-000000000011, client) is still referenced from table 
+    SCHEMA NAME:  os
+    TABLE NAME:  clients
+    CONSTRAINT NAME:  clients_relationship_fkey
+    \echo 
+== a6 relationship an authority names (contact_authorities_relationship_fkey)
+    a6 relationship an authority names (contact_authorities_relationship_fkey)
+== a6 relationship an authority names (contact_authorities_relationship_fkey)
+    with gone as (delete from os.relationships where id = 'b0000000-0000-4000-8000-000000000021' returning id, company_id, party_id, kind, client_id) insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at) select id, company_id, party_i
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:35: ERROR:  23503: update or delete on table "relationships" violates foreign key constraint "contact_authorities_relationship_fkey" on table "contact_authorities"
+    DETAIL:  Key (id, party_id)=(b0000000-0000-4000-8000-000000000021, b0000000-0000-4000-8000-000000000011) is still referenced from table "contact_authorities".
+    SCHEMA NAME:  os
+    TABLE NAME:  contact_authorities
+    CONSTRAINT NAME:  contact_authorities_relationship_fkey
+    \echo 
+== a7 principal an event names (events_actor_id_fkey)
+    a7 principal an event names (events_actor_id_fkey)
+== a7 principal an event names (events_actor_id_fkey)
+    select os.fn_event('trial.happened', 'b0000000-0000-4000-8000-000000000091', null, null, '{}'::jsonb, false) as event;
+     event 
+    -------
+    (1 row)
+    with gone as (delete from os.principals where id = 'b0000000-0000-4000-8000-000000000091' returning id, kind, agent_id) insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) select id, kind, null, null, false, 'b0000000-0000-4000-8000-00000000
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:42: ERROR:  23503: update or delete on table "principals" violates foreign key constraint "events_actor_id_fkey" on table "events"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-000000000091) is still referenced from table "events".
+    SCHEMA NAME:  os
+    TABLE NAME:  events
+    CONSTRAINT NAME:  events_actor_id_fkey
+    \echo 
+== a7b the same, the principal written again with the same values
+    a7b the same, the principal written again with the same values
+== a7b the same, the principal written again with the same values
+    select os.fn_event('trial.happened', 'b0000000-0000-4000-8000-000000000091', null, null, '{}'::jsonb, false) as event;
+     event 
+    -------
+    (1 row)
+    with gone as (delete from os.principals where id = 'b0000000-0000-4000-8000-000000000091' returning id, kind, agent_id) insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) select id, kind, null, null, false, agent_id from gone;
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:49: ERROR:  23503: update or delete on table "principals" violates foreign key constraint "events_actor_id_fkey" on table "events"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-000000000091) is still referenced from table "events".
+    SCHEMA NAME:  os
+    TABLE NAME:  events
+    CONSTRAINT NAME:  events_actor_id_fkey
+    \echo 
+== b1 book a need names, key moved aside, version kept
+    b1 book a need names, key moved aside, version kept
+== b1 book a need names, key moved aside, version kept
+    with u as (update os.books set id = 'b0000000-0000-4000-8000-0000000000b9' where id = 'b0000000-0000-4000-8000-0000000000b1' returning 1) insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b1', 'b0000000-0000
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:55: ERROR:  23505: duplicate key value violates unique constraint "books_pkey"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-0000000000b1) already exists.
+    SCHEMA NAME:  os
+    TABLE NAME:  books
+    CONSTRAINT NAME:  books_pkey
+    \echo 
+== b2 book a need names, key moved aside, version 3
+    b2 book a need names, key moved aside, version 3
+== b2 book a need names, key moved aside, version 3
+    with u as (update os.books set id = 'b0000000-0000-4000-8000-0000000000b9' where id = 'b0000000-0000-4000-8000-0000000000b1' returning 1) insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b1', 'b0000000-0000
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:61: ERROR:  23505: duplicate key value violates unique constraint "books_pkey"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-0000000000b1) already exists.
+    SCHEMA NAME:  os
+    TABLE NAME:  books
+    CONSTRAINT NAME:  books_pkey
+    \echo 
+== b3 tool a grant names, key moved aside (reading)
+    b3 tool a grant names, key moved aside (reading)
+== b3 tool a grant names, key moved aside (reading)
+    with u as (update os.tools set id = 'b0000000-0000-4000-8000-000000000079' where id = 'b0000000-0000-4000-8000-000000000073' returning 1) insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-000000000073', 'another_slug', 'machine');
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:67: ERROR:  23505: duplicate key value violates unique constraint "tools_pkey"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-000000000073) already exists.
+    SCHEMA NAME:  os
+    TABLE NAME:  tools
+    CONSTRAINT NAME:  tools_pkey
+    \echo 
+== b4 relationship an authority names, key moved aside (reading)
+    b4 relationship an authority names, key moved aside (reading)
+== b4 relationship an authority names, key moved aside (reading)
+    with u as (update os.relationships set id = 'b0000000-0000-4000-8000-000000000029' where id = 'b0000000-0000-4000-8000-000000000021' returning 1) insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at) values ('b0000000-0000-4000-80
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:73: ERROR:  23505: duplicate key value violates unique constraint "relationships_pkey"
+    DETAIL:  Key (id)=(b0000000-0000-4000-8000-000000000021) already exists.
+    SCHEMA NAME:  os
+    TABLE NAME:  relationships
+    CONSTRAINT NAME:  relationships_pkey
+    \echo 
+== b-id relationships: set id alone on a row nothing names
+    b-id relationships: set id alone on a row nothing names
+== b-id relationships: set id alone on a row nothing names
+    update os.relationships set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-000000000022';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:79: ERROR:  23001: os.fn_fixed: id of os.relationships is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== b-id contact_authorities: set id alone on a row nothing names
+    b-id contact_authorities: set id alone on a row nothing names
+== b-id contact_authorities: set id alone on a row nothing names
+    update os.contact_authorities set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-000000000041';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:85: ERROR:  23001: os.fn_fixed: id of os.contact_authorities is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== b-id channel_uses: set id alone on a row nothing names
+    b-id channel_uses: set id alone on a row nothing names
+== b-id channel_uses: set id alone on a row nothing names
+    update os.channel_uses set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-000000000061';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:91: ERROR:  23001: os.fn_fixed: id of os.channel_uses is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== b-id principals: set id alone on a row nothing names
+    b-id principals: set id alone on a row nothing names
+== b-id principals: set id alone on a row nothing names
+    update os.principals set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-000000000091';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:97: ERROR:  23001: os.fn_fixed: id of os.principals is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== b-id tools: set id alone on a row nothing names
+    b-id tools: set id alone on a row nothing names
+== b-id tools: set id alone on a row nothing names
+    update os.tools set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-000000000075';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:103: ERROR:  23001: os.fn_fixed: id of os.tools is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== b-id books: set id alone on a row nothing names
+    b-id books: set id alone on a row nothing names
+== b-id books: set id alone on a row nothing names
+    update os.books set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-0000000000b2';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:109: ERROR:  23001: os.fn_fixed: id of os.books is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== b-id model_makers: set id alone on a row nothing names
+    b-id model_makers: set id alone on a row nothing names
+== b-id model_makers: set id alone on a row nothing names
+    update os.model_makers set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-0000000000c2';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:115: ERROR:  23001: os.fn_fixed: id of os.model_makers is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== b-id models: set id alone on a row nothing names
+    b-id models: set id alone on a row nothing names
+== b-id models: set id alone on a row nothing names
+    update os.models set id = 'b0000000-0000-4000-8000-0000000000ee' where id = 'b0000000-0000-4000-8000-0000000000d1';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:121: ERROR:  23001: os.fn_fixed: id of os.models is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== c relationships: delete, then insert again under the same id with other values
+    c relationships: delete, then insert again under the same id with other values
+== c relationships: delete, then insert again under the same id with other values
+    delete from os.relationships where id = 'b0000000-0000-4000-8000-000000000022';
+    DELETE 1
+    insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at) values ('b0000000-0000-4000-8000-000000000022', 'b0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000011', 'supplier', null, '2025-06-01T00:00:00+00:00');
+    INSERT 0 1
+    select * from os.relationships where id = 'b0000000-0000-4000-8000-000000000022';
+    --------------------------------------+--------------------------------------+--------------------------------------+----------+-----------+------------------------+---------
+     b0000000-0000-4000-8000-000000000022 | b0000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000011 | supplier |           | 2025-06-01 00:00:00+00 | 
+    (1 row)
+    \echo 
+== c contact_authorities: delete, then insert again under the same id with other values
+    c contact_authorities: delete, then insert again under the same id with other values
+== c contact_authorities: delete, then insert again under the same id with other values
+    delete from os.contact_authorities where id = 'b0000000-0000-4000-8000-000000000041';
+    DELETE 1
+    insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at) values ('b0000000-0000-4000-8000-000000000041', 'b0000000-0000-4000-8000-000000000032', 'b0000000-0000-4000-8000-000000000021', 'b0000000-0000-4000-8000-000000000011', '2
+    INSERT 0 1
+    select * from os.contact_authorities where id = 'b0000000-0000-4000-8000-000000000041';
+    --------------------------------------+--------------------------------------+--------------------------------------+--------------------------------------+------------------------+---------
+     b0000000-0000-4000-8000-000000000041 | b0000000-0000-4000-8000-000000000032 | b0000000-0000-4000-8000-000000000021 | b0000000-0000-4000-8000-000000000011 | 2025-06-01 00:00:00+00 | 
+    (1 row)
+    \echo 
+== c channel_uses: delete, then insert again under the same id with other values
+    c channel_uses: delete, then insert again under the same id with other values
+== c channel_uses: delete, then insert again under the same id with other values
+    delete from os.channel_uses where id = 'b0000000-0000-4000-8000-000000000061';
+    DELETE 1
+    insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at) values ('b0000000-0000-4000-8000-000000000061', 'b0000000-0000-4000-8000-000000000052', 'b0000000-0000-4000-8000-000000000001', 'own', null, 'staff', '2025-06-01T00:00
+    INSERT 0 1
+    select * from os.channel_uses where id = 'b0000000-0000-4000-8000-000000000061';
+    --------------------------------------+--------------------------------------+--------------------------------------+--------+-----------+-------+------------------------+---------
+     b0000000-0000-4000-8000-000000000061 | b0000000-0000-4000-8000-000000000052 | b0000000-0000-4000-8000-000000000001 | own    |           | staff | 2025-06-01 00:00:00+00 | 
+    (1 row)
+    \echo 
+== c principals: delete, then insert again under the same id with other values
+    c principals: delete, then insert again under the same id with other values
+== c principals: delete, then insert again under the same id with other values
+    delete from os.principals where id = 'b0000000-0000-4000-8000-000000000091';
+    DELETE 1
+    insert into os.principals (id, kind, agent_id) values ('b0000000-0000-4000-8000-000000000091', 'agent', 'b0000000-0000-4000-8000-000000000082');
+    INSERT 0 1
+    select * from os.principals where id = 'b0000000-0000-4000-8000-000000000091';
+    --------------------------------------+-------+-------+---------+--------+--------------------------------------
+     b0000000-0000-4000-8000-000000000091 | agent |       |         | f      | b0000000-0000-4000-8000-000000000082
+    (1 row)
+    \echo 
+== c tools: delete, then insert again under the same id with other values
+    c tools: delete, then insert again under the same id with other values
+== c tools: delete, then insert again under the same id with other values
+    delete from os.tools where id = 'b0000000-0000-4000-8000-000000000075';
+    DELETE 1
+    insert into os.tools (id, slug, reach) values ('b0000000-0000-4000-8000-000000000075', 'trial_other', 'machine');
+    INSERT 0 1
+    select * from os.tools where id = 'b0000000-0000-4000-8000-000000000075';
+    --------------------------------------+-------------+---------
+     b0000000-0000-4000-8000-000000000075 | trial_other | machine
+    (1 row)
+    \echo 
+== c books: delete, then insert again under the same id with other values
+    c books: delete, then insert again under the same id with other values
+== c books: delete, then insert again under the same id with other values
+    delete from os.books where id = 'b0000000-0000-4000-8000-0000000000b2';
+    DELETE 1
+    insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2', 'b0000000-0000-4000-8000-0000000000a2', 1, 'books/other.md', repeat('e', 64));
+    INSERT 0 1
+    select * from os.books where id = 'b0000000-0000-4000-8000-0000000000b2';
+    --------------------------------------+--------------------------------------+---------+----------------+------------------------------------------------------------------
+     b0000000-0000-4000-8000-0000000000b2 | b0000000-0000-4000-8000-0000000000a2 |       1 | books/other.md | eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    (1 row)
+    \echo 
+== c model_makers: delete, then insert again under the same id with other values
+    c model_makers: delete, then insert again under the same id with other values
+== c model_makers: delete, then insert again under the same id with other values
+    delete from os.model_makers where id = 'b0000000-0000-4000-8000-0000000000c2';
+    DELETE 1
+    insert into os.model_makers (id, slug) values ('b0000000-0000-4000-8000-0000000000c2', 'maker-three');
+    INSERT 0 1
+    select * from os.model_makers where id = 'b0000000-0000-4000-8000-0000000000c2';
+    --------------------------------------+-------------
+     b0000000-0000-4000-8000-0000000000c2 | maker-three
+    (1 row)
+    \echo 
+== c models: delete, then insert again under the same id with other values
+    c models: delete, then insert again under the same id with other values
+== c models: delete, then insert again under the same id with other values
+    delete from os.models where id = 'b0000000-0000-4000-8000-0000000000d1';
+    DELETE 1
+    insert into os.models (id, maker_id, maker_ref, status) values ('b0000000-0000-4000-8000-0000000000d1', 'b0000000-0000-4000-8000-0000000000c2', 'model-x', 'testing');
+    INSERT 0 1
+    select * from os.models where id = 'b0000000-0000-4000-8000-0000000000d1';
+    --------------------------------------+--------------------------------------+-----------+---------+------
+     b0000000-0000-4000-8000-0000000000d1 | b0000000-0000-4000-8000-0000000000c2 | model-x   | testing |     
+    (1 row)
+    \echo 
+== e1 login of a service principal changed
+    e1 login of a service principal changed
+== e1 login of a service principal changed
+    update os.principals set login = 'os_other' where login = 'os_engine';
+    psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:191: ERROR:  23001: os.fn_fixed: login of os.principals is fixed once written
+    CONTEXT:  PL/pgSQL function os.fn_fixed() line 27 at RAISE
+    \echo 
+== e2 the install step's binding (BIND of ceo.ts) with a sign-in of nobody
+    e2 the install step's binding (BIND of ceo.ts) with a sign-in of nobody
+== e2 the installpsql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3.sql:193: error: unterminated quoted string
+    update os.principals set sign_in = gen_random_uuid() where is_ceo and sign_in is null;
+    UPDATE 1
+    select kind, is_ceo, sign_in is not null as bound from os.principals where is_ceo;
+     kind  | is_ceo | bound 
+    -------+--------+-------
+     human | t      | t
+    (1 row)
+    \echo 
+== e3 the-claims.ts: sign_in set to a made-up id, then emptied
+    e3 the-claims.ts: sign_in set to a made-up id, then emptied
+== e3 the-claims.ts: sign_in set to a made-up id, then emptied
+    update os.principals set sign_in = '0a0a0a0a-0000-4000-8000-0000000000c3'::uuid where id = '00000000-0000-4000-8000-000000000001'::uuid;
+    UPDATE 1
+    update os.principals set sign_in = null where id = '00000000-0000-4000-8000-000000000001'::uuid;
+    UPDATE 1

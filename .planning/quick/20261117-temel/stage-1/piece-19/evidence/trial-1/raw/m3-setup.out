@@ -1,0 +1,43 @@
+\echo '### M3-setup: a word of my own committed into os.event_types on THIS instance (the reference file is [] — a later chain up would remove it)'
+### M3-setup: a word of my own committed into os.event_types on THIS instance (the reference file is [] — a later chain up would remove it)
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.event_types (slug) values ('trial.happened'), ('trial.other_thing');
+INSERT 0 2
+commit;
+COMMIT
+\echo '### M3-setup: two events committed through os.fn_event, the first with an alert'
+### M3-setup: two events committed through os.fn_event, the first with an alert
+begin;
+BEGIN
+set local role os_owner;
+SET
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"n": 1}'::jsonb, true) as made;
+ made 
+------
+    1
+(1 row)
+
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000011', null, null, '{"n": 2}'::jsonb, false) as made;
+ made 
+------
+    2
+(1 row)
+
+commit;
+COMMIT
+select * from os.events order by id;
+ id |          happened_at          |      type      |               actor_id               | company_id | client_id | payload  | look_failed 
+----+-------------------------------+----------------+--------------------------------------+------------+-----------+----------+-------------
+  1 | 2026-12-09 21:00:44.87047+00  | trial.happened | 00000000-0000-4000-8000-000000000001 |            |           | {"n": 1} | 
+  2 | 2026-12-09 21:00:44.871689+00 | trial.happened | 00000000-0000-4000-8000-000000000011 |            |           | {"n": 2} | 
+(2 rows)
+
+select * from os.alerts;
+                  id                  | event_id 
+--------------------------------------+----------
+ 487118ac-46ea-4161-94ed-9538e65e9fb5 |        1
+(1 row)
+

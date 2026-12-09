@@ -1,0 +1,30 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+select 1 from os.principals where id = '00000000-0000-4000-8000-000000000001' for update;
+ ?column? 
+----------
+        1
+(1 row)
+
+select 'holder: actor row locked FOR UPDATE at ' || clock_timestamp()::text;
+                               ?column?                               
+----------------------------------------------------------------------
+ holder: actor row locked FOR UPDATE at 2026-12-09 21:41:54.746636+00
+(1 row)
+
+select pg_sleep(1);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+select 'holder: releasing at ' || clock_timestamp()::text;
+                     ?column?                      
+---------------------------------------------------
+ holder: releasing at 2026-12-09 21:41:55.74806+00
+(1 row)
+
+commit;
+COMMIT

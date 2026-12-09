@@ -1,0 +1,1064 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+\echo '### M5 the-writes owner INSERT on os.events'
+### M5 the-writes owner INSERT on os.events
+savepoint p;
+SAVEPOINT
+insert into os.events select where false;
+INSERT 0 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE on os.events'
+### M5 the-writes owner UPDATE on os.events
+savepoint p;
+SAVEPOINT
+update os.events set id = default where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:9: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DELETE on os.events'
+### M5 the-writes owner DELETE on os.events
+savepoint p;
+SAVEPOINT
+delete from os.events where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:13: ERROR:  23001: os.fn_keep: os.events keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.events'
+### M5 the-writes owner TRUNCATE on os.events
+savepoint p;
+SAVEPOINT
+truncate os.events cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:17: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:17: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner row lock on os.events'
+### M5 the-writes owner row lock on os.events
+savepoint p;
+SAVEPOINT
+select from os.events limit 0 for update;
+--
+(0 rows)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner ALTER rename on os.events'
+### M5 the-writes owner ALTER rename on os.events
+savepoint p;
+SAVEPOINT
+alter table os.events rename to aud_renamed;
+ALTER TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP on os.events'
+### M5 the-writes owner DROP on os.events
+savepoint p;
+SAVEPOINT
+drop table os.events cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:29: NOTICE:  00000: drop cascades to constraint alerts_event_id_fkey on table os.alerts
+LOCATION:  reportDependentObjects, dependency.c:1176
+DROP TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner COMMENT on os.events'
+### M5 the-writes owner COMMENT on os.events
+savepoint p;
+SAVEPOINT
+comment on table os.events is 'aud';
+COMMENT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE POLICY on os.events'
+### M5 the-writes owner CREATE POLICY on os.events
+savepoint p;
+SAVEPOINT
+create policy aud_policy on os.events using (true);
+CREATE POLICY
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE TRIGGER on os.events'
+### M5 the-writes owner CREATE TRIGGER on os.events
+savepoint p;
+SAVEPOINT
+create trigger aud_trigger before insert on os.events for each row execute function pg_catalog.suppress_redundant_updates_trigger();
+CREATE TRIGGER
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE INDEX on os.events'
+### M5 the-writes owner CREATE INDEX on os.events
+savepoint p;
+SAVEPOINT
+create index aud_index on os.events (id);
+CREATE INDEX
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner GRANT select to public on os.events'
+### M5 the-writes owner GRANT select to public on os.events
+savepoint p;
+SAVEPOINT
+grant select on os.events to public;
+GRANT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner INSERT on os.alerts'
+### M5 the-writes owner INSERT on os.alerts
+savepoint p;
+SAVEPOINT
+insert into os.alerts select where false;
+INSERT 0 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE on os.alerts'
+### M5 the-writes owner UPDATE on os.alerts
+savepoint p;
+SAVEPOINT
+update os.alerts set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DELETE on os.alerts'
+### M5 the-writes owner DELETE on os.alerts
+savepoint p;
+SAVEPOINT
+delete from os.alerts where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:61: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.alerts'
+### M5 the-writes owner TRUNCATE on os.alerts
+savepoint p;
+SAVEPOINT
+truncate os.alerts cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:65: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner row lock on os.alerts'
+### M5 the-writes owner row lock on os.alerts
+savepoint p;
+SAVEPOINT
+select from os.alerts limit 0 for update;
+--
+(0 rows)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner ALTER rename on os.alerts'
+### M5 the-writes owner ALTER rename on os.alerts
+savepoint p;
+SAVEPOINT
+alter table os.alerts rename to aud_renamed;
+ALTER TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP on os.alerts'
+### M5 the-writes owner DROP on os.alerts
+savepoint p;
+SAVEPOINT
+drop table os.alerts cascade;
+DROP TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner COMMENT on os.alerts'
+### M5 the-writes owner COMMENT on os.alerts
+savepoint p;
+SAVEPOINT
+comment on table os.alerts is 'aud';
+COMMENT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE POLICY on os.alerts'
+### M5 the-writes owner CREATE POLICY on os.alerts
+savepoint p;
+SAVEPOINT
+create policy aud_policy on os.alerts using (true);
+CREATE POLICY
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE TRIGGER on os.alerts'
+### M5 the-writes owner CREATE TRIGGER on os.alerts
+savepoint p;
+SAVEPOINT
+create trigger aud_trigger before insert on os.alerts for each row execute function pg_catalog.suppress_redundant_updates_trigger();
+CREATE TRIGGER
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE INDEX on os.alerts'
+### M5 the-writes owner CREATE INDEX on os.alerts
+savepoint p;
+SAVEPOINT
+create index aud_index on os.alerts (id);
+CREATE INDEX
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner GRANT select to public on os.alerts'
+### M5 the-writes owner GRANT select to public on os.alerts
+savepoint p;
+SAVEPOINT
+grant select on os.alerts to public;
+GRANT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner INSERT on os.event_types'
+### M5 the-writes owner INSERT on os.event_types
+savepoint p;
+SAVEPOINT
+insert into os.event_types select where false;
+INSERT 0 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE on os.event_types'
+### M5 the-writes owner UPDATE on os.event_types
+savepoint p;
+SAVEPOINT
+update os.event_types set slug = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DELETE on os.event_types'
+### M5 the-writes owner DELETE on os.event_types
+savepoint p;
+SAVEPOINT
+delete from os.event_types where false;
+DELETE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.event_types'
+### M5 the-writes owner TRUNCATE on os.event_types
+savepoint p;
+SAVEPOINT
+truncate os.event_types cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:113: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:113: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:113: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner row lock on os.event_types'
+### M5 the-writes owner row lock on os.event_types
+savepoint p;
+SAVEPOINT
+select from os.event_types limit 0 for update;
+--
+(0 rows)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner ALTER rename on os.event_types'
+### M5 the-writes owner ALTER rename on os.event_types
+savepoint p;
+SAVEPOINT
+alter table os.event_types rename to aud_renamed;
+ALTER TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP on os.event_types'
+### M5 the-writes owner DROP on os.event_types
+savepoint p;
+SAVEPOINT
+drop table os.event_types cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:125: NOTICE:  00000: drop cascades to constraint events_type_fkey on table os.events
+LOCATION:  reportDependentObjects, dependency.c:1176
+DROP TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner COMMENT on os.event_types'
+### M5 the-writes owner COMMENT on os.event_types
+savepoint p;
+SAVEPOINT
+comment on table os.event_types is 'aud';
+COMMENT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE POLICY on os.event_types'
+### M5 the-writes owner CREATE POLICY on os.event_types
+savepoint p;
+SAVEPOINT
+create policy aud_policy on os.event_types using (true);
+CREATE POLICY
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE TRIGGER on os.event_types'
+### M5 the-writes owner CREATE TRIGGER on os.event_types
+savepoint p;
+SAVEPOINT
+create trigger aud_trigger before insert on os.event_types for each row execute function pg_catalog.suppress_redundant_updates_trigger();
+CREATE TRIGGER
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner CREATE INDEX on os.event_types'
+### M5 the-writes owner CREATE INDEX on os.event_types
+savepoint p;
+SAVEPOINT
+create index aud_index on os.event_types (slug);
+CREATE INDEX
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner GRANT select to public on os.event_types'
+### M5 the-writes owner GRANT select to public on os.event_types
+savepoint p;
+SAVEPOINT
+grant select on os.event_types to public;
+GRANT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner on the sequence: insert into os.events_id_seq select where false'
+### M5 the-writes owner on the sequence: insert into os.events_id_seq select where false
+savepoint p;
+SAVEPOINT
+insert into os.events_id_seq select where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:149: ERROR:  42501: permission denied for sequence events_id_seq
+LOCATION:  aclcheck_error, aclchk.c:2843
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner on the sequence: update os.events_id_seq set last_value = default where false'
+### M5 the-writes owner on the sequence: update os.events_id_seq set last_value = default where false
+savepoint p;
+SAVEPOINT
+update os.events_id_seq set last_value = default where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:153: ERROR:  42809: cannot change sequence "events_id_seq"
+LOCATION:  CheckValidResultRel, execMain.c:1036
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner on the sequence: truncate os.events_id_seq cascade'
+### M5 the-writes owner on the sequence: truncate os.events_id_seq cascade
+savepoint p;
+SAVEPOINT
+truncate os.events_id_seq cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:157: ERROR:  42809: "events_id_seq" is not a table
+LOCATION:  truncate_check_rel, tablecmds.c:2325
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner EXECUTE with NULLs os.fn_fixed()'
+### M5 the-writes owner EXECUTE with NULLs os.fn_fixed()
+savepoint p;
+SAVEPOINT
+select os.fn_fixed();
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:161: ERROR:  0A000: trigger functions can only be called as triggers
+CONTEXT:  compilation of PL/pgSQL function "fn_fixed" near line 1
+LOCATION:  do_compile, pl_comp.c:554
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner ALTER rename os.fn_fixed()'
+### M5 the-writes owner ALTER rename os.fn_fixed()
+savepoint p;
+SAVEPOINT
+alter function os.fn_fixed() rename to aud_renamed;
+ALTER FUNCTION
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP os.fn_fixed()'
+### M5 the-writes owner DROP os.fn_fixed()
+savepoint p;
+SAVEPOINT
+drop function os.fn_fixed();
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:169: ERROR:  2BP01: cannot drop function os.fn_fixed() because other objects depend on it
+DETAIL:  trigger relationships_fixed on table os.relationships depends on function os.fn_fixed()
+trigger contact_authorities_fixed on table os.contact_authorities depends on function os.fn_fixed()
+trigger channel_uses_fixed on table os.channel_uses depends on function os.fn_fixed()
+trigger principals_fixed on table os.principals depends on function os.fn_fixed()
+trigger tools_fixed on table os.tools depends on function os.fn_fixed()
+trigger books_fixed on table os.books depends on function os.fn_fixed()
+trigger model_makers_fixed on table os.model_makers depends on function os.fn_fixed()
+trigger models_fixed on table os.models depends on function os.fn_fixed()
+trigger alerts_fixed on table os.alerts depends on function os.fn_fixed()
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+LOCATION:  reportDependentObjects, dependency.c:1148
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner COMMENT os.fn_fixed()'
+### M5 the-writes owner COMMENT os.fn_fixed()
+savepoint p;
+SAVEPOINT
+comment on function os.fn_fixed() is 'aud';
+COMMENT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner GRANT to public os.fn_fixed()'
+### M5 the-writes owner GRANT to public os.fn_fixed()
+savepoint p;
+SAVEPOINT
+grant execute on function os.fn_fixed() to public;
+GRANT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner REVOKE from os_owner os.fn_fixed()'
+### M5 the-writes owner REVOKE from os_owner os.fn_fixed()
+savepoint p;
+SAVEPOINT
+revoke execute on function os.fn_fixed() from os_owner;
+REVOKE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner EXECUTE with NULLs os.fn_keep()'
+### M5 the-writes owner EXECUTE with NULLs os.fn_keep()
+savepoint p;
+SAVEPOINT
+select os.fn_keep();
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:185: ERROR:  0A000: trigger functions can only be called as triggers
+CONTEXT:  compilation of PL/pgSQL function "fn_keep" near line 1
+LOCATION:  do_compile, pl_comp.c:554
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner ALTER rename os.fn_keep()'
+### M5 the-writes owner ALTER rename os.fn_keep()
+savepoint p;
+SAVEPOINT
+alter function os.fn_keep() rename to aud_renamed;
+ALTER FUNCTION
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP os.fn_keep()'
+### M5 the-writes owner DROP os.fn_keep()
+savepoint p;
+SAVEPOINT
+drop function os.fn_keep();
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:193: ERROR:  2BP01: cannot drop function os.fn_keep() because other objects depend on it
+DETAIL:  trigger events_kept on table os.events depends on function os.fn_keep()
+trigger alerts_kept on table os.alerts depends on function os.fn_keep()
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+LOCATION:  reportDependentObjects, dependency.c:1148
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner COMMENT os.fn_keep()'
+### M5 the-writes owner COMMENT os.fn_keep()
+savepoint p;
+SAVEPOINT
+comment on function os.fn_keep() is 'aud';
+COMMENT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner GRANT to public os.fn_keep()'
+### M5 the-writes owner GRANT to public os.fn_keep()
+savepoint p;
+SAVEPOINT
+grant execute on function os.fn_keep() to public;
+GRANT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner REVOKE from os_owner os.fn_keep()'
+### M5 the-writes owner REVOKE from os_owner os.fn_keep()
+savepoint p;
+SAVEPOINT
+revoke execute on function os.fn_keep() from os_owner;
+REVOKE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner EXECUTE with NULLs os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)'
+### M5 the-writes owner EXECUTE with NULLs os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)
+savepoint p;
+SAVEPOINT
+select os.fn_event(null::text, null::uuid, null::uuid, null::uuid, null::jsonb, null::boolean);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:209: ERROR:  22023: os.fn_event: an event names its type
+CONTEXT:  PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 8 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner ALTER rename os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)'
+### M5 the-writes owner ALTER rename os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)
+savepoint p;
+SAVEPOINT
+alter function os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) rename to aud_renamed;
+ALTER FUNCTION
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)'
+### M5 the-writes owner DROP os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)
+savepoint p;
+SAVEPOINT
+drop function os.fn_event(text, uuid, uuid, uuid, jsonb, boolean);
+DROP FUNCTION
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner COMMENT os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)'
+### M5 the-writes owner COMMENT os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)
+savepoint p;
+SAVEPOINT
+comment on function os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) is 'aud';
+COMMENT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner GRANT to public os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)'
+### M5 the-writes owner GRANT to public os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)
+savepoint p;
+SAVEPOINT
+grant execute on function os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) to public;
+GRANT
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner REVOKE from os_owner os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)'
+### M5 the-writes owner REVOKE from os_owner os.fn_event(text, uuid, uuid, uuid, jsonb, boolean)
+savepoint p;
+SAVEPOINT
+revoke execute on function os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) from os_owner;
+REVOKE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.agents (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.agents (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.agents cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:233: NOTICE:  00000: truncate cascades to table "principals"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:233: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:233: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:233: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.agents'
+### M5 the-writes owner UPDATE where false on os.agents
+savepoint p;
+SAVEPOINT
+update os.agents set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.book_tools (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.book_tools (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.book_tools cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.book_tools'
+### M5 the-writes owner UPDATE where false on os.book_tools
+savepoint p;
+SAVEPOINT
+update os.book_tools set book_id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.books (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.books (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.books cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:249: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.books'
+### M5 the-writes owner UPDATE where false on os.books
+savepoint p;
+SAVEPOINT
+update os.books set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.channel_kinds (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.channel_kinds (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.channel_kinds cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:257: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:257: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.channel_kinds'
+### M5 the-writes owner UPDATE where false on os.channel_kinds
+savepoint p;
+SAVEPOINT
+update os.channel_kinds set slug = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.channel_uses (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.channel_uses (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.channel_uses cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.channel_uses'
+### M5 the-writes owner UPDATE where false on os.channel_uses
+savepoint p;
+SAVEPOINT
+update os.channel_uses set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.channels (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.channels (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.channels cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:273: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.channels'
+### M5 the-writes owner UPDATE where false on os.channels
+savepoint p;
+SAVEPOINT
+update os.channels set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.clients (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.clients (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.clients cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:281: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:281: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:281: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:281: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:281: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:281: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.clients'
+### M5 the-writes owner UPDATE where false on os.clients
+savepoint p;
+SAVEPOINT
+update os.clients set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.companies (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.companies (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.companies cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "company_legal_homes"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:289: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.companies'
+### M5 the-writes owner UPDATE where false on os.companies
+savepoint p;
+SAVEPOINT
+update os.companies set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.company_legal_homes (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.company_legal_homes (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.company_legal_homes cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.company_legal_homes'
+### M5 the-writes owner UPDATE where false on os.company_legal_homes
+savepoint p;
+SAVEPOINT
+update os.company_legal_homes set company_id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.contact_authorities (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.contact_authorities (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.contact_authorities cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.contact_authorities'
+### M5 the-writes owner UPDATE where false on os.contact_authorities
+savepoint p;
+SAVEPOINT
+update os.contact_authorities set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.contacts (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.contacts (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.contacts cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:313: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.contacts'
+### M5 the-writes owner UPDATE where false on os.contacts
+savepoint p;
+SAVEPOINT
+update os.contacts set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.departments (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.departments (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.departments cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:321: NOTICE:  00000: truncate cascades to table "agents"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:321: NOTICE:  00000: truncate cascades to table "principals"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:321: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:321: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:321: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.departments'
+### M5 the-writes owner UPDATE where false on os.departments
+savepoint p;
+SAVEPOINT
+update os.departments set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.job_types (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.job_types (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.job_types cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:329: NOTICE:  00000: truncate cascades to table "books"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:329: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.job_types'
+### M5 the-writes owner UPDATE where false on os.job_types
+savepoint p;
+SAVEPOINT
+update os.job_types set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.liveness (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.liveness (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.liveness cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.liveness'
+### M5 the-writes owner UPDATE where false on os.liveness
+savepoint p;
+SAVEPOINT
+update os.liveness set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.model_makers (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.model_makers (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.model_makers cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:345: NOTICE:  00000: truncate cascades to table "models"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.model_makers'
+### M5 the-writes owner UPDATE where false on os.model_makers
+savepoint p;
+SAVEPOINT
+update os.model_makers set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.models (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.models (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.models cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.models'
+### M5 the-writes owner UPDATE where false on os.models
+savepoint p;
+SAVEPOINT
+update os.models set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.parties (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.parties (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.parties cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "contacts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:361: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.parties'
+### M5 the-writes owner UPDATE where false on os.parties
+savepoint p;
+SAVEPOINT
+update os.parties set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.platforms (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.platforms (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.platforms cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:369: NOTICE:  00000: truncate cascades to table "channels"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:369: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.platforms'
+### M5 the-writes owner UPDATE where false on os.platforms
+savepoint p;
+SAVEPOINT
+update os.platforms set slug = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.principals (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.principals (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.principals cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:377: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:377: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:377: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.principals'
+### M5 the-writes owner UPDATE where false on os.principals
+savepoint p;
+SAVEPOINT
+update os.principals set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.relationship_kinds (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.relationship_kinds (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.relationship_kinds cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:385: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:385: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:385: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:385: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:385: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:385: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:385: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.relationship_kinds'
+### M5 the-writes owner UPDATE where false on os.relationship_kinds
+savepoint p;
+SAVEPOINT
+update os.relationship_kinds set slug = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.relationships (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.relationships (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.relationships cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:393: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:393: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:393: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:393: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:393: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:393: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.relationships'
+### M5 the-writes owner UPDATE where false on os.relationships
+savepoint p;
+SAVEPOINT
+update os.relationships set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.seat_role_tools (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.seat_role_tools (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.seat_role_tools cascade;
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.seat_role_tools'
+### M5 the-writes owner UPDATE where false on os.seat_role_tools
+savepoint p;
+SAVEPOINT
+update os.seat_role_tools set seat_role_id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.seat_roles (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.seat_roles (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.seat_roles cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "seat_role_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "agents"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "job_types"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "principals"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "books"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:409: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.seat_roles'
+### M5 the-writes owner UPDATE where false on os.seat_roles
+savepoint p;
+SAVEPOINT
+update os.seat_roles set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner TRUNCATE on os.tools (on the instance as it stands: rows in events)'
+### M5 the-writes owner TRUNCATE on os.tools (on the instance as it stands: rows in events)
+savepoint p;
+SAVEPOINT
+truncate os.tools cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:417: NOTICE:  00000: truncate cascades to table "seat_role_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:417: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner UPDATE where false on os.tools'
+### M5 the-writes owner UPDATE where false on os.tools
+savepoint p;
+SAVEPOINT
+update os.tools set id = default where false;
+UPDATE 0
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP os.companies cascade (reading)'
+### M5 the-writes owner DROP os.companies cascade (reading)
+savepoint p;
+SAVEPOINT
+drop table os.companies cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:425: NOTICE:  00000: drop cascades to 6 other objects
+DETAIL:  drop cascades to constraint company_legal_homes_company_fkey on table os.company_legal_homes
+drop cascades to constraint company_legal_homes_legal_fkey on table os.company_legal_homes
+drop cascades to constraint relationships_company_id_fkey on table os.relationships
+drop cascades to constraint channels_holder_company_id_fkey on table os.channels
+drop cascades to constraint channel_uses_company_id_fkey on table os.channel_uses
+drop cascades to constraint events_company_id_fkey on table os.events
+LOCATION:  reportDependentObjects, dependency.c:1165
+DROP TABLE
+rollback to savepoint p;
+ROLLBACK
+\echo '### M5 the-writes owner DROP os.principals cascade (reading)'
+### M5 the-writes owner DROP os.principals cascade (reading)
+savepoint p;
+SAVEPOINT
+drop table os.principals cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m5.sql:429: NOTICE:  00000: drop cascades to constraint events_actor_id_fkey on table os.events
+LOCATION:  reportDependentObjects, dependency.c:1176
+DROP TABLE
+rollback to savepoint p;
+ROLLBACK
+rollback;
+ROLLBACK

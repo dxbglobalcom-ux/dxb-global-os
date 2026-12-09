@@ -1,0 +1,35 @@
+begin;
+BEGIN
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind) values ('b0000000-0000-4000-8000-0000000000fc','trial2-before-the-call-c','Before the call','brand');
+INSERT 0 1
+set local statement_timeout = '100ms';
+SET
+select clock_timestamp() as t0 \gset
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-0000000000fc', null, '{}'::jsonb, false) as made;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n6c-caller.sql:6: ERROR:  57014: canceling statement due to statement timeout
+CONTEXT:  SQL statement "insert into os.realtime_messages (id, payload, event, topic, private, extension)
+  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast')"
+PL/pgSQL function os.broadcast(text,text,jsonb) line 15 at SQL statement
+SQL statement "SELECT os.broadcast(topic, 'look', '{}'::pg_catalog.jsonb)"
+PL/pgSQL function os.fn_look(text) line 10 at PERFORM
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 18 at assignment
+LOCATION:  ProcessInterrupts, postgres.c:3405
+select 'after the call: the transaction' as state;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n6c-caller.sql:7: ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block
+LOCATION:  exec_simple_query, postgres.c:1140
+commit;
+ROLLBACK
+select count(*) as before_the_call_rows_standing from os.companies where id = 'b0000000-0000-4000-8000-0000000000fc';
+ before_the_call_rows_standing 
+-------------------------------
+                             0
+(1 row)
+
+select count(*) as events_of_that_company from os.events where company_id = 'b0000000-0000-4000-8000-0000000000fc';
+ events_of_that_company 
+------------------------
+                      0
+(1 row)
+

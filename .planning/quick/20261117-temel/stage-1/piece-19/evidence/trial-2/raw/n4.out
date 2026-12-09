@@ -1,0 +1,262 @@
+\set ON_ERROR_ROLLBACK on
+begin;
+BEGIN
+set local role os_owner;
+SET
+\echo ######## n4 scalar number
+######## n4 scalar number
+select pg_catalog.octet_length(('5'::jsonb)::text) as bytes;
+ bytes 
+-------
+     1
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '5'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:6: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (3, 2026-12-09 21:40:54.936533+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, 5, null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 scalar string
+######## n4 scalar string
+select pg_catalog.octet_length(('"x"'::jsonb)::text) as bytes;
+ bytes 
+-------
+     3
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '"x"'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:9: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (4, 2026-12-09 21:40:54.937015+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, "x", null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 JSON null
+######## n4 JSON null
+select pg_catalog.octet_length(('null'::jsonb)::text) as bytes;
+ bytes 
+-------
+     4
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', 'null'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:12: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (5, 2026-12-09 21:40:54.937365+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, null, null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 array
+######## n4 array
+select pg_catalog.octet_length(('[1]'::jsonb)::text) as bytes;
+ bytes 
+-------
+     3
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '[1]'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:15: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (6, 2026-12-09 21:40:54.937714+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, [1], null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 array value
+######## n4 array value
+select pg_catalog.octet_length(('{"a":[1,2]}'::jsonb)::text) as bytes;
+ bytes 
+-------
+    13
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{"a":[1,2]}'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:18: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (7, 2026-12-09 21:40:54.938033+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": [1, 2]}, null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 empty array value
+######## n4 empty array value
+select pg_catalog.octet_length(('{"a":[]}'::jsonb)::text) as bytes;
+ bytes 
+-------
+     9
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{"a":[]}'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:21: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (8, 2026-12-09 21:40:54.938357+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": []}, null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 empty object value
+######## n4 empty object value
+select pg_catalog.octet_length(('{"a":{}}'::jsonb)::text) as bytes;
+ bytes 
+-------
+     9
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{"a":{}}'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:24: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (9, 2026-12-09 21:40:54.938673+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": {}}, null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 text of 64 characters
+######## n4 text of 64 characters
+select pg_catalog.octet_length((pg_catalog.jsonb_build_object('a', repeat('x', 64)))::text) as bytes;
+ bytes 
+-------
+    73
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', pg_catalog.jsonb_build_object('a', repeat('x', 64))) returning id;
+ id 
+----
+ 10
+(1 row)
+
+INSERT 0 1
+\echo ######## n4 text of 65 characters
+######## n4 text of 65 characters
+select pg_catalog.octet_length((pg_catalog.jsonb_build_object('a', repeat('x', 65)))::text) as bytes;
+ bytes 
+-------
+    74
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', pg_catalog.jsonb_build_object('a', repeat('x', 65))) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:30: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (11, 2026-12-09 21:40:54.939944+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..., null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 64 characters with a line break inside
+######## n4 64 characters with a line break inside
+select pg_catalog.octet_length((pg_catalog.jsonb_build_object('a', repeat('x', 31) || E'\n' || repeat('x', 32)))::text) as bytes;
+ bytes 
+-------
+    74
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', pg_catalog.jsonb_build_object('a', repeat('x', 31) || E'\n' || repeat('x', 32))) returning id;
+ id 
+----
+ 12
+(1 row)
+
+INSERT 0 1
+\echo ######## n4 65 characters with a line break inside
+######## n4 65 characters with a line break inside
+select pg_catalog.octet_length((pg_catalog.jsonb_build_object('a', repeat('x', 32) || E'\n' || repeat('x', 32)))::text) as bytes;
+ bytes 
+-------
+    75
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', pg_catalog.jsonb_build_object('a', repeat('x', 32) || E'\n' || repeat('x', 32))) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:36: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (13, 2026-12-09 21:40:54.940774+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxx..., null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 64 two-byte characters (reading)
+######## n4 64 two-byte characters (reading)
+select pg_catalog.octet_length((pg_catalog.jsonb_build_object('a', repeat('ğ', 64)))::text) as bytes;
+ bytes 
+-------
+   137
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', pg_catalog.jsonb_build_object('a', repeat('ğ', 64))) returning id;
+ id 
+----
+ 14
+(1 row)
+
+INSERT 0 1
+\echo ######## n4 65 two-byte characters (reading)
+######## n4 65 two-byte characters (reading)
+select pg_catalog.octet_length((pg_catalog.jsonb_build_object('a', repeat('ğ', 65)))::text) as bytes;
+ bytes 
+-------
+   139
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', pg_catalog.jsonb_build_object('a', repeat('ğ', 65))) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:42: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (15, 2026-12-09 21:40:54.941535+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": "ğğğğğğğğğğğğğğğğğğğğğğğğğğğğ..., null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 flat mix
+######## n4 flat mix
+select pg_catalog.octet_length(('{"a":1,"b":true,"c":null,"d":"x"}'::jsonb)::text) as bytes;
+ bytes 
+-------
+    40
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{"a":1,"b":true,"c":null,"d":"x"}'::jsonb) returning id;
+ id 
+----
+ 16
+(1 row)
+
+INSERT 0 1
+\echo ######## n4 1,024 bytes of many short values
+######## n4 1,024 bytes of many short values
+select pg_catalog.octet_length(('{"k000": 10, "k001": 1, "k002": 1, "k003": 1, "k004": 1, "k005": 1, "k006": 1, "k007": 1, "k008": 1, "k009": 1, "k010": 1, "k011": 1, "k012": 1, "k013": 1, "k014": 1, "k015": 1, "k016": 1, "k017": 1, "k018": 1, "k019": 1, "k020": 1, "k021": 1, "k022": 1, "k023": 1, "k024": 1, "k025": 1, "k026": 1, "k027": 1, "k028": 1, "k029": 1, "k030": 1, "k031": 1, "k032": 1, "k033": 1, "k034": 1, "k035": 1, "k036": 1, "k037": 1, "k038": 1, "k039": 1, "k040": 1, "k041": 1, "k042": 1, "k043": 1, "k044": 1, "k045": 1, "k046": 1, "k047": 1, "k048": 1, "k049": 1, "k050": 1, "k051": 1, "k052": 1, "k053": 1, "k054": 1, "k055": 1, "k056": 1, "k057": 1, "k058": 1, "k059": 1, "k060": 1, "k061": 1, "k062": 1, "k063": 1, "k064": 1, "k065": 1, "k066": 1, "k067": 1, "k068": 1, "k069": 1, "k070": 1, "k071": 1, "k072": 1, "k073": 1, "k074": 1, "k075": 1, "k076": 1, "k077": 1, "k078": 1, "k079": 1, "k080": 1, "k081": 1, "k082": 1, "k083": 1, "k084": 1, "k085": 1, "k086": 1, "k087": 1, "k088": 1, "k089": 1, "k090": 1, "k091": 1, "k092": 1}'::jsonb)::text) as bytes;
+ bytes 
+-------
+  1024
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{"k000": 10, "k001": 1, "k002": 1, "k003": 1, "k004": 1, "k005": 1, "k006": 1, "k007": 1, "k008": 1, "k009": 1, "k010": 1, "k011": 1, "k012": 1, "k013": 1, "k014": 1, "k015": 1, "k016": 1, "k017": 1, "k018": 1, "k019": 1, "k020": 1, "k021": 1, "k022": 1, "k023": 1, "k024": 1, "k025": 1, "k026": 1, "k027": 1, "k028": 1, "k029": 1, "k030": 1, "k031": 1, "k032": 1, "k033": 1, "k034": 1, "k035": 1, "k036": 1, "k037": 1, "k038": 1, "k039": 1, "k040": 1, "k041": 1, "k042": 1, "k043": 1, "k044": 1, "k045": 1, "k046": 1, "k047": 1, "k048": 1, "k049": 1, "k050": 1, "k051": 1, "k052": 1, "k053": 1, "k054": 1, "k055": 1, "k056": 1, "k057": 1, "k058": 1, "k059": 1, "k060": 1, "k061": 1, "k062": 1, "k063": 1, "k064": 1, "k065": 1, "k066": 1, "k067": 1, "k068": 1, "k069": 1, "k070": 1, "k071": 1, "k072": 1, "k073": 1, "k074": 1, "k075": 1, "k076": 1, "k077": 1, "k078": 1, "k079": 1, "k080": 1, "k081": 1, "k082": 1, "k083": 1, "k084": 1, "k085": 1, "k086": 1, "k087": 1, "k088": 1, "k089": 1, "k090": 1, "k091": 1, "k092": 1}'::jsonb) returning id;
+ id 
+----
+ 17
+(1 row)
+
+INSERT 0 1
+\echo ######## n4 1,025 bytes of many short values
+######## n4 1,025 bytes of many short values
+select pg_catalog.octet_length(('{"k000": 10, "k001": 10, "k002": 1, "k003": 1, "k004": 1, "k005": 1, "k006": 1, "k007": 1, "k008": 1, "k009": 1, "k010": 1, "k011": 1, "k012": 1, "k013": 1, "k014": 1, "k015": 1, "k016": 1, "k017": 1, "k018": 1, "k019": 1, "k020": 1, "k021": 1, "k022": 1, "k023": 1, "k024": 1, "k025": 1, "k026": 1, "k027": 1, "k028": 1, "k029": 1, "k030": 1, "k031": 1, "k032": 1, "k033": 1, "k034": 1, "k035": 1, "k036": 1, "k037": 1, "k038": 1, "k039": 1, "k040": 1, "k041": 1, "k042": 1, "k043": 1, "k044": 1, "k045": 1, "k046": 1, "k047": 1, "k048": 1, "k049": 1, "k050": 1, "k051": 1, "k052": 1, "k053": 1, "k054": 1, "k055": 1, "k056": 1, "k057": 1, "k058": 1, "k059": 1, "k060": 1, "k061": 1, "k062": 1, "k063": 1, "k064": 1, "k065": 1, "k066": 1, "k067": 1, "k068": 1, "k069": 1, "k070": 1, "k071": 1, "k072": 1, "k073": 1, "k074": 1, "k075": 1, "k076": 1, "k077": 1, "k078": 1, "k079": 1, "k080": 1, "k081": 1, "k082": 1, "k083": 1, "k084": 1, "k085": 1, "k086": 1, "k087": 1, "k088": 1, "k089": 1, "k090": 1, "k091": 1, "k092": 1}'::jsonb)::text) as bytes;
+ bytes 
+-------
+  1025
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{"k000": 10, "k001": 10, "k002": 1, "k003": 1, "k004": 1, "k005": 1, "k006": 1, "k007": 1, "k008": 1, "k009": 1, "k010": 1, "k011": 1, "k012": 1, "k013": 1, "k014": 1, "k015": 1, "k016": 1, "k017": 1, "k018": 1, "k019": 1, "k020": 1, "k021": 1, "k022": 1, "k023": 1, "k024": 1, "k025": 1, "k026": 1, "k027": 1, "k028": 1, "k029": 1, "k030": 1, "k031": 1, "k032": 1, "k033": 1, "k034": 1, "k035": 1, "k036": 1, "k037": 1, "k038": 1, "k039": 1, "k040": 1, "k041": 1, "k042": 1, "k043": 1, "k044": 1, "k045": 1, "k046": 1, "k047": 1, "k048": 1, "k049": 1, "k050": 1, "k051": 1, "k052": 1, "k053": 1, "k054": 1, "k055": 1, "k056": 1, "k057": 1, "k058": 1, "k059": 1, "k060": 1, "k061": 1, "k062": 1, "k063": 1, "k064": 1, "k065": 1, "k066": 1, "k067": 1, "k068": 1, "k069": 1, "k070": 1, "k071": 1, "k072": 1, "k073": 1, "k074": 1, "k075": 1, "k076": 1, "k077": 1, "k078": 1, "k079": 1, "k080": 1, "k081": 1, "k082": 1, "k083": 1, "k084": 1, "k085": 1, "k086": 1, "k087": 1, "k088": 1, "k089": 1, "k090": 1, "k091": 1, "k092": 1}'::jsonb) returning id;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n4.sql:51: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (18, 2026-12-09 21:40:54.942817+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"k000": 10, "k001": 10, "k002": 1, "k003": 1, "k004": 1, "k005"..., null).
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+\echo ######## n4 empty object (reading)
+######## n4 empty object (reading)
+select pg_catalog.octet_length(('{}'::jsonb)::text) as bytes;
+ bytes 
+-------
+     2
+(1 row)
+
+insert into os.events (type, actor_id, payload) values ('trial.happened', '00000000-0000-4000-8000-000000000001', '{}'::jsonb) returning id;
+ id 
+----
+ 19
+(1 row)
+
+INSERT 0 1
+rollback;
+ROLLBACK

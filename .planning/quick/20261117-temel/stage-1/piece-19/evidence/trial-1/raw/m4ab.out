@@ -1,0 +1,483 @@
+\echo '### M4 setup (in the transaction): a brand C1, a legal company C2 with its client, another legal company C3 with its client'
+### M4 setup (in the transaction): a brand C1, a legal company C2 with its client, another legal company C3 with its client
+begin;
+BEGIN
+show timezone;
+ TimeZone 
+----------
+ UTC
+(1 row)
+
+set local role os_owner;
+SET
+insert into os.companies (id, slug, name, kind, currency, jurisdiction) values ('b0000000-0000-4000-8000-000000000001','trial-c1','Trial brand one','brand',null,null), ('b0000000-0000-4000-8000-000000000002','trial-c2','Trial legal','legal','EUR','DE'), ('b0000000-0000-4000-8000-000000000003','trial-c3','Trial legal three','legal','EUR','FR');
+INSERT 0 3
+insert into os.parties (id, kind, name) values ('b0000000-0000-4000-8000-000000000011','organisation','P one');
+INSERT 0 1
+insert into os.relationships (id, company_id, party_id, kind, client_id, starts_at) values ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011','client','b0000000-0000-4000-8000-000000000023','2026-01-01T00:00:00+00:00'), ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000003','b0000000-0000-4000-8000-000000000011','client','b0000000-0000-4000-8000-000000000024','2026-01-01T00:00:00+00:00');
+INSERT 0 2
+insert into os.clients (id, company_id, party_id) values ('b0000000-0000-4000-8000-000000000023','b0000000-0000-4000-8000-000000000002','b0000000-0000-4000-8000-000000000011'), ('b0000000-0000-4000-8000-000000000024','b0000000-0000-4000-8000-000000000003','b0000000-0000-4000-8000-000000000011');
+INSERT 0 2
+set constraints all immediate;
+SET CONSTRAINTS
+\echo '### M4a the plain road: an event for a company (C2, its client), alert := true'
+### M4a the plain road: an event for a company (C2, its client), alert := true
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000023', '{"step": "one", "n": 1, "ok": true, "none": null}'::jsonb, true) as made \gset
+select :made as returned_number;
+ returned_number 
+-----------------
+               5
+(1 row)
+
+select * from os.events where id = :made;
+ id |          happened_at          |      type      |               actor_id               |              company_id              |              client_id               |                      payload                      | look_failed 
+----+-------------------------------+----------------+--------------------------------------+--------------------------------------+--------------------------------------+---------------------------------------------------+-------------
+  5 | 2026-12-09 21:02:14.360382+00 | trial.happened | 00000000-0000-4000-8000-000000000001 | b0000000-0000-4000-8000-000000000002 | b0000000-0000-4000-8000-000000000023 | {"n": 1, "ok": true, "none": null, "step": "one"} | 
+(1 row)
+
+select * from os.alerts where event_id = :made;
+                  id                  | event_id 
+--------------------------------------+----------
+ 7ae2679c-68ca-451d-90eb-8dfc5914ee6b |        5
+(1 row)
+
+reset role;
+RESET
+select current_user;
+ current_user 
+--------------
+ postgres
+(1 row)
+
+select topic, event, payload, private, extension, tableoid::regclass as landed_in, inserted_at, binary_payload is null as no_binary from realtime.messages where topic = 'os:company:' || 'b0000000-0000-4000-8000-000000000002';
+                      topic                      | event |                    payload                     | private | extension |          landed_in           |        inserted_at         | no_binary 
+-------------------------------------------------+-------+------------------------------------------------+---------+-----------+------------------------------+----------------------------+-----------
+ os:company:b0000000-0000-4000-8000-000000000002 | look  | {"id": "ff285aa1-8e1e-4a0c-8b7a-ef6351868d71"} | t       | broadcast | realtime.messages_2026_12_09 | 2026-12-09 21:02:14.356913 | t
+(1 row)
+
+set local role os_owner;
+SET
+\echo '### M4a the plain road with no company: alert := false'
+### M4a the plain road with no company: alert := false
+select os.fn_event('trial.other_thing', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false) as made2 \gset
+select :made2 as returned_number;
+ returned_number 
+-----------------
+               6
+(1 row)
+
+select * from os.events where id = :made2;
+ id |          happened_at          |       type        |               actor_id               | company_id | client_id | payload | look_failed 
+----+-------------------------------+-------------------+--------------------------------------+------------+-----------+---------+-------------
+  6 | 2026-12-09 21:02:14.362151+00 | trial.other_thing | 00000000-0000-4000-8000-000000000001 |            |           | {}      | 
+(1 row)
+
+select count(*) as alerts_for_it from os.alerts where event_id = :made2;
+ alerts_for_it 
+---------------
+             0
+(1 row)
+
+reset role;
+RESET
+select topic, event, payload, private, extension, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+   topic    | event |                    payload                     | private | extension |          landed_in           |        inserted_at         
+------------+-------+------------------------------------------------+---------+-----------+------------------------------+----------------------------
+ os:holding | look  | {"id": "8349076b-cc8d-43db-a33e-bbe6bdd1c08d"} | t       | broadcast | realtime.messages_2026_12_09 | 2026-12-09 21:02:14.356913
+(1 row)
+
+set local role os_owner;
+SET
+\echo '### M4b a type that is no word of the catalogue'
+### M4b a type that is no word of the catalogue
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.never_said', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:29: ERROR:  23503: insert or update on table "events" violates foreign key constraint "events_type_fkey"
+DETAIL:  Key (type)=(trial.never_said) is not present in table "event_types".
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_type_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2599
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a type that breaks the slug check and is no word'
+### M4b a type that breaks the slug check and is no word
+savepoint p;
+SAVEPOINT
+select os.fn_event('Not A Word', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:33: ERROR:  23503: insert or update on table "events" violates foreign key constraint "events_type_fkey"
+DETAIL:  Key (type)=(Not A Word) is not present in table "event_types".
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_type_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2599
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b an actor that is no principal'
+### M4b an actor that is no principal
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', 'b0000000-0000-4000-8000-0000000000ee', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:37: ERROR:  23503: insert or update on table "events" violates foreign key constraint "events_actor_id_fkey"
+DETAIL:  Key (actor_id)=(b0000000-0000-4000-8000-0000000000ee) is not present in table "principals".
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_actor_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2599
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a client without a company'
+### M4b a client without a company
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, 'b0000000-0000-4000-8000-000000000023', '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:41: ERROR:  23514: new row for relation "events" violates check constraint "events_client_check"
+DETAIL:  Failing row contains (10, 2026-12-09 21:02:14.363989+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, b0000000-0000-4000-8000-000000000023, {}, null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_client_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a client of another company (C3 named with C2s client)'
+### M4b a client of another company (C3 named with C2s client)
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000003', 'b0000000-0000-4000-8000-000000000023', '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:45: ERROR:  23503: insert or update on table "events" violates foreign key constraint "events_client_fkey"
+DETAIL:  Key (company_id, client_id)=(b0000000-0000-4000-8000-000000000003, b0000000-0000-4000-8000-000000000023) is not present in table "clients".
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_client_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2599
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b (reading) a company no row holds'
+### M4b (reading) a company no row holds
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000099', null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:49: ERROR:  23503: insert or update on table "events" violates foreign key constraint "events_company_id_fkey"
+DETAIL:  Key (company_id)=(b0000000-0000-4000-8000-000000000099) is not present in table "companies".
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_company_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2599
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a payload with a nested object'
+### M4b a payload with a nested object
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"a": {"b": 1}}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:53: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (13, 2026-12-09 21:02:14.364859+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": {"b": 1}}, null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a payload with an array value'
+### M4b a payload with an array value
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"a": [1, 2]}'::jsonb, false);
+ fn_event 
+----------
+       14
+(1 row)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b (reading) a payload with an empty array value'
+### M4b (reading) a payload with an empty array value
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"a": []}'::jsonb, false);
+ fn_event 
+----------
+       15
+(1 row)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a payload of 1,025 bytes as text'
+### M4b a payload of 1,025 bytes as text
+savepoint p;
+SAVEPOINT
+select octet_length(('{"a": "' || repeat('x', 1016) || '"}')::jsonb::text) as bytes;
+ bytes 
+-------
+  1025
+(1 row)
+
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, ('{"a": "' || repeat('x', 1016) || '"}')::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:66: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (16, 2026-12-09 21:02:14.365684+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..., null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b (reading) a payload of exactly 1,024 bytes as text'
+### M4b (reading) a payload of exactly 1,024 bytes as text
+savepoint p;
+SAVEPOINT
+select octet_length(('{"a": "' || repeat('x', 1015) || '"}')::jsonb::text) as bytes;
+ bytes 
+-------
+  1024
+(1 row)
+
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, ('{"a": "' || repeat('x', 1015) || '"}')::jsonb, false);
+ fn_event 
+----------
+       17
+(1 row)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b (reading) a payload of 1,024 bytes made of 2-byte letters (512 x ğ in a 9-byte frame: 1,033 bytes)'
+### M4b (reading) a payload of 1,024 bytes made of 2-byte letters (512 x ğ in a 9-byte frame: 1,033 bytes)
+savepoint p;
+SAVEPOINT
+select octet_length(('{"a": "' || repeat('ğ', 512) || '"}')::jsonb::text) as bytes;
+ bytes 
+-------
+  1033
+(1 row)
+
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, ('{"a": "' || repeat('ğ', 512) || '"}')::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:76: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (18, 2026-12-09 21:02:14.366273+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, {"a": "ğğğğğğğğğğğğğğğğğğğğğğğğğğğğ..., null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a payload that is a JSON array'
+### M4b a payload that is a JSON array
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '[1, 2]'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:80: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (19, 2026-12-09 21:02:14.366506+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, [1, 2], null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a payload that is a JSON scalar (a number)'
+### M4b a payload that is a JSON scalar (a number)
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '7'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:84: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (20, 2026-12-09 21:02:14.366723+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, 7, null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b a payload that is a JSON scalar (a string)'
+### M4b a payload that is a JSON scalar (a string)
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '"look"'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:88: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (21, 2026-12-09 21:02:14.366951+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, "look", null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b (reading) a payload that is JSON null (the jsonb value null, not SQL NULL)'
+### M4b (reading) a payload that is JSON null (the jsonb value null, not SQL NULL)
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, 'null'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:92: ERROR:  23514: new row for relation "events" violates check constraint "events_payload_check"
+DETAIL:  Failing row contains (22, 2026-12-09 21:02:14.367169+00, trial.happened, 00000000-0000-4000-8000-000000000001, null, null, null, null).
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_payload_check
+LOCATION:  ExecConstraints, execMain.c:2033
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b NULL type'
+### M4b NULL type
+savepoint p;
+SAVEPOINT
+select os.fn_event(null, '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:96: ERROR:  22023: os.fn_event: an event names its type
+CONTEXT:  PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 8 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b NULL actor'
+### M4b NULL actor
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', null, null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:100: ERROR:  22023: os.fn_event: an event names who acted
+CONTEXT:  PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 11 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b NULL company (no client)'
+### M4b NULL company (no client)
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+ fn_event 
+----------
+       23
+(1 row)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b NULL client (with a company)'
+### M4b NULL client (with a company)
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000002', null, '{}'::jsonb, false);
+ fn_event 
+----------
+       24
+(1 row)
+
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b NULL payload'
+### M4b NULL payload
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, null, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:112: ERROR:  22023: os.fn_event: the payload is an object, empty when there is nothing to say
+CONTEXT:  PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 14 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b NULL alert'
+### M4b NULL alert
+savepoint p;
+SAVEPOINT
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:116: ERROR:  22023: os.fn_event: whether an alert is raised is said, yes or no
+CONTEXT:  PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 17 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4b (reading) an empty-string type'
+### M4b (reading) an empty-string type
+savepoint p;
+SAVEPOINT
+select os.fn_event('', '00000000-0000-4000-8000-000000000001', null, null, '{}'::jsonb, false);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-1/sql/m4ab.sql:120: ERROR:  23503: insert or update on table "events" violates foreign key constraint "events_type_fkey"
+DETAIL:  Key (type)=() is not present in table "event_types".
+CONTEXT:  SQL statement "insert into os.events (type, actor_id, company_id, client_id, payload, look_failed)
+  values (type, actor, company, client, payload, failed)
+  returning id"
+PL/pgSQL function os.fn_event(text,uuid,uuid,uuid,jsonb,boolean) line 27 at SQL statement
+SCHEMA NAME:  os
+TABLE NAME:  events
+CONSTRAINT NAME:  events_type_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2599
+rollback to savepoint p;
+ROLLBACK
+\echo '### M4f the plain road in a transaction of isolation level serializable'
+### M4f the plain road in a transaction of isolation level serializable
+rollback;
+ROLLBACK
+begin isolation level serializable;
+BEGIN
+show transaction_isolation;
+ transaction_isolation 
+-----------------------
+ serializable
+(1 row)
+
+set local role os_owner;
+SET
+select os.fn_event('trial.happened', '00000000-0000-4000-8000-000000000001', null, null, '{"iso": "serializable"}'::jsonb, true) as made3 \gset
+select * from os.events where id = :made3;
+ id |          happened_at          |      type      |               actor_id               | company_id | client_id |         payload         | look_failed 
+----+-------------------------------+----------------+--------------------------------------+------------+-----------+-------------------------+-------------
+ 26 | 2026-12-09 21:02:14.369016+00 | trial.happened | 00000000-0000-4000-8000-000000000001 |            |           | {"iso": "serializable"} | 
+(1 row)
+
+select count(*) as its_alert from os.alerts where event_id = :made3;
+ its_alert 
+-----------
+         1
+(1 row)
+
+reset role;
+RESET
+select topic, event, payload, private, extension, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic = 'os:holding' and inserted_at = (pg_catalog.now() at time zone 'UTC');
+   topic    | event |                    payload                     | private | extension |          landed_in           |        inserted_at         
+------------+-------+------------------------------------------------+---------+-----------+------------------------------+----------------------------
+ os:holding | look  | {"id": "cc2e164b-b219-4da3-84a9-74f174628c0e"} | t       | broadcast | realtime.messages_2026_12_09 | 2026-12-09 21:02:14.368771
+(1 row)
+
+rollback;
+ROLLBACK

@@ -1,0 +1,2 @@
+FAILED reference/event_types.json update or delete on table "event_types" violates foreign key constraint "events_type_fkey" on table "events"
+CHAIN_RED reference-failed applied=0

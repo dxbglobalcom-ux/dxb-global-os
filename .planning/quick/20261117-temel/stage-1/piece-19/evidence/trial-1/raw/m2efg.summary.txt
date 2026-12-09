@@ -1,0 +1,225 @@
+### M2e-1 neither-without-the-other: the client relationship turned partner, its client_id kept (exp 23514 relationships_client_id_check)
+   sql update os.relationships set kind = 'partner' where id = 'b0000000-0000-4000-8000-000000000023';
+   -> refused 23514 new row for relation "relationships" violates check constraint "relationships_client_id_check" | DETAIL=Failing row contains (b0000000-0000-4000-8000-000000000023, b0000000-0000-4000-8000-000000000002, b0000000-0000-4000-8000-000000000011, partner, b0000000-0000-4000-8000-000000000023, 2026-01-01 00:00:00+00, null). | CONSTRAINT NAME=relationships_client_id_check
+### M2e-1 neither-without-the-other: turned partner, its client_id emptied (exp 23503 clients_relationship_fkey)
+   sql update os.relationships set kind = 'partner', client_id = null where id = 'b0000000-0000-4000-8000-000000000023';
+   -> refused 23503 update or delete on table "relationships" violates foreign key constraint "clients_relationship_fkey" on table "clients" | DETAIL=Key (id, company_id, party_id, kind)=(b0000000-0000-4000-8000-000000000023, b0000000-0000-4000-8000-000000000002, b0000000-0000-4000-8000-000000000011, client) is still referenced from table "clients". | CONSTRAINT NAME=clients_relationship_fkey
+### M2e-1 neither-without-the-other: the client relationship removed (exp 23503 clients_relationship_fkey)
+   sql delete from os.relationships where id = 'b0000000-0000-4000-8000-000000000023';
+   -> refused 23503 update or delete on table "relationships" violates foreign key constraint "clients_relationship_fkey" on table "clients" | DETAIL=Key (id, company_id, party_id, kind)=(b0000000-0000-4000-8000-000000000023, b0000000-0000-4000-8000-000000000002, b0000000-0000-4000-8000-000000000011, client) is still referenced from table "clients". | CONSTRAINT NAME=clients_relationship_fkey
+### M2e-2 what-a-job-will-point-at: the type of a pinned book changed (exp 23503 t1_9_jobs_fkey)
+   sql create table os.t1_9_jobs (job_type_id uuid, book_id uuid,   constraint t1_9_jobs_job_type_fkey foreign key (job_type_id) references os.job_types (id),   constraint t1_9_jobs_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id),   constraint t1_9_jobs_book_needs_a_type_check check (book_id is null or job_type_id is not null));
+   -> accepted: CREATE TABLE
+   sql insert into os.t1_9_jobs (job_type_id, book_id) values ('b0000000-0000-4000-8000-0000000000a1', 'b0000000-0000-4000-8000-0000000000b1');
+   -> accepted: INSERT 0 1
+   sql update os.books set job_type_id = 'b0000000-0000-4000-8000-0000000000a2' where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23503 update or delete on table "books" violates foreign key constraint "t1_9_jobs_fkey" on table "t1_9_jobs" | DETAIL=Key (id, job_type_id)=(b0000000-0000-4000-8000-0000000000b1, b0000000-0000-4000-8000-0000000000a1) is still referenced from table "t1_9_jobs". | CONSTRAINT NAME=t1_9_jobs_fkey
+### M2e-3/4 the-agents-principal + change-over-rows: the CEOs row given an agent (exp 23514 principals_stands_for_check)
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000001';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (00000000-0000-4000-8000-000000000001, human, null, null, t, b0000000-0000-4000-8000-000000000082). | CONSTRAINT NAME=principals_stands_for_check
+### M2e-3/4 the-agents-principal + change-over-rows: os_engines row given an agent (exp 23514 principals_stands_for_check)
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000011';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (00000000-0000-4000-8000-000000000011, service, os_engine, null, f, b0000000-0000-4000-8000-000000000082). | CONSTRAINT NAME=principals_stands_for_check
+### M2e-3/4 the-agents-principal + change-over-rows: os_executors row given an agent (exp 23514 principals_stands_for_check)
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000012';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (00000000-0000-4000-8000-000000000012, service, os_executor, null, f, b0000000-0000-4000-8000-000000000082). | CONSTRAINT NAME=principals_stands_for_check
+### M2e-3/4 the-agents-principal + change-over-rows: os_intakes row given an agent (exp 23514 principals_stands_for_check)
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000013';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (00000000-0000-4000-8000-000000000013, service, os_intake, null, f, b0000000-0000-4000-8000-000000000082). | CONSTRAINT NAME=principals_stands_for_check
+### M2e-3/4 the-agents-principal + change-over-rows: os_readers row given an agent (exp 23514 principals_stands_for_check)
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = '00000000-0000-4000-8000-000000000014';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (00000000-0000-4000-8000-000000000014, service, os_reader, null, f, b0000000-0000-4000-8000-000000000082). | CONSTRAINT NAME=principals_stands_for_check
+### M2e-3 the-agents-principal: a service of the case own, then a human of its own with a sign-in, each given an agent afterwards (exp 23514 each)
+   sql insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values ('b0000000-0000-4000-8000-000000000092', 'service', 't_trial_service', null, false, null);
+   -> accepted: INSERT 0 1
+   sql insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values ('b0000000-0000-4000-8000-000000000093', 'human', null, 'b0000000-0000-4000-8000-0000000000e9', false, null);
+   -> accepted: INSERT 0 1
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = 'b0000000-0000-4000-8000-000000000092';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (b0000000-0000-4000-8000-000000000092, service, t_trial_service, null, f, b0000000-0000-4000-8000-000000000082). | CONSTRAINT NAME=principals_stands_for_check
+### M2e-3 the human of the case own given an agent afterwards (exp 23514)
+   sql insert into os.principals (id, kind, login, sign_in, is_ceo, agent_id) values ('b0000000-0000-4000-8000-000000000093', 'human', null, 'b0000000-0000-4000-8000-0000000000e9', false, null);
+   -> accepted: INSERT 0 1
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = 'b0000000-0000-4000-8000-000000000093';
+   -> refused 23514 new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL=Failing row contains (b0000000-0000-4000-8000-000000000093, human, null, b0000000-0000-4000-8000-0000000000e9, f, b0000000-0000-4000-8000-000000000082). | CONSTRAINT NAME=principals_stands_for_check
+### M2f shape-1 a use client changed after it is written, under a record that names the use (OPEN today: accepted)
+   sql create table os.t1_11_by_use (company_id uuid not null, use_id uuid not null, constraint t1_11_by_use_company_fkey foreign key (company_id) references os.companies (id), constraint t1_11_by_use_fkey foreign key (company_id, use_id) references os.channel_uses (company_id, id));
+   -> accepted: CREATE TABLE
+   sql insert into os.t1_11_by_use (company_id, use_id) values ('b0000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000062');
+   -> accepted: INSERT 0 1
+   sql update os.channel_uses set client_id = 'b0000000-0000-4000-8000-000000000024' where id = 'b0000000-0000-4000-8000-000000000062';
+   -> refused 23001 os.fn_fixed: client_id of os.channel_uses is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f shape-2 an authority contact changed (OPEN today: accepted)
+   sql update os.contact_authorities set contact_id = 'b0000000-0000-4000-8000-000000000032' where id = 'b0000000-0000-4000-8000-000000000041';
+   -> refused 23001 os.fn_fixed: contact_id of os.contact_authorities is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f shape-3 step 1: a brand own use from January given an end a year after now (OPEN today: accepted)
+   sql update os.channel_uses set ends_at = pg_catalog.now() + interval '1 year' where id = 'b0000000-0000-4000-8000-000000000061';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead | CONTEXT=PL/pgSQL function os.fn_fixed() line 37 at RAISE
+### M2f shape-3 step 2 (after step 1 refused and undone): a second open use of the same identity from February (OPEN today: accepted)
+   sql insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000065', 'b0000000-0000-4000-8000-000000000051', 'b0000000-0000-4000-8000-000000000001', 'own', null, 'staff', '2026-02-01T00:00:00+00:00', null);
+   -> refused 23505 duplicate key value violates unique constraint "channel_uses_one_open" | DETAIL=Key (channel_id, company_id, client_id)=(b0000000-0000-4000-8000-000000000051, b0000000-0000-4000-8000-000000000001, null) already exists. | CONSTRAINT NAME=channel_uses_one_open
+### M2f shape-4 a use January to March, its end moved to April (OPEN today: accepted)
+   sql insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000066', 'b0000000-0000-4000-8000-000000000052', 'b0000000-0000-4000-8000-000000000001', 'own', null, 'manager', '2026-01-01T00:00:00+00:00', '2026-03-01T00:00:00+00:00');
+   -> accepted: INSERT 0 1
+   sql update os.channel_uses set ends_at = '2026-04-01T00:00:00+00:00' where id = 'b0000000-0000-4000-8000-000000000066';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2f shape-4 the same use, its end cleared (OPEN today: accepted)
+   sql insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000066', 'b0000000-0000-4000-8000-000000000052', 'b0000000-0000-4000-8000-000000000001', 'own', null, 'manager', '2026-01-01T00:00:00+00:00', '2026-03-01T00:00:00+00:00');
+   -> accepted: INSERT 0 1
+   sql update os.channel_uses set ends_at = null where id = 'b0000000-0000-4000-8000-000000000066';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2f shape-4 an authority ended in March, its end cleared (OPEN today: accepted)
+   sql insert into os.contact_authorities (id, contact_id, relationship_id, party_id, starts_at, ends_at) values ('b0000000-0000-4000-8000-000000000044', 'b0000000-0000-4000-8000-000000000032', 'b0000000-0000-4000-8000-000000000021', 'b0000000-0000-4000-8000-000000000011', '2026-01-01T00:00:00+00:00', '2026-03-01T00:00:00+00:00');
+   -> accepted: INSERT 0 1
+   sql update os.contact_authorities set ends_at = null where id = 'b0000000-0000-4000-8000-000000000044';
+   -> refused 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written once | CONTEXT=PL/pgSQL function os.fn_fixed() line 32 at RAISE
+### M2f workers-once-1 the pinned version renumbered 9 (OPEN today: accepted)
+   sql create table os.t14_9_jobs (job_type_id uuid, book_id uuid,   constraint t14_9_jobs_job_type_fkey foreign key (job_type_id) references os.job_types (id),   constraint t14_9_jobs_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id),   constraint t14_9_jobs_book_needs_a_type_check check (book_id is null or job_type_id is not null));
+   -> accepted: CREATE TABLE
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2', 'b0000000-0000-4000-8000-0000000000a1', 2, 'books/v2.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+   -> accepted: INSERT 0 1
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b3', 'b0000000-0000-4000-8000-0000000000a1', 3, 'books/v3.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+   -> accepted: INSERT 0 1
+   sql insert into os.t14_9_jobs (job_type_id, book_id) values ('b0000000-0000-4000-8000-0000000000a1', 'b0000000-0000-4000-8000-0000000000b1');
+   -> accepted: INSERT 0 1
+   sql update os.books set version = 9 where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23001 os.fn_fixed: version of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-once-1 version 3, which no job pins, moved to the other type (OPEN today: accepted)
+   sql create table os.t14_9_jobs (job_type_id uuid, book_id uuid,   constraint t14_9_jobs_job_type_fkey foreign key (job_type_id) references os.job_types (id),   constraint t14_9_jobs_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id),   constraint t14_9_jobs_book_needs_a_type_check check (book_id is null or job_type_id is not null));
+   -> accepted: CREATE TABLE
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b2', 'b0000000-0000-4000-8000-0000000000a1', 2, 'books/v2.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+   -> accepted: INSERT 0 1
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('b0000000-0000-4000-8000-0000000000b3', 'b0000000-0000-4000-8000-0000000000a1', 3, 'books/v3.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef');
+   -> accepted: INSERT 0 1
+   sql insert into os.t14_9_jobs (job_type_id, book_id) values ('b0000000-0000-4000-8000-0000000000a1', 'b0000000-0000-4000-8000-0000000000b1');
+   -> accepted: INSERT 0 1
+   sql update os.books set job_type_id = 'b0000000-0000-4000-8000-0000000000a2' where id = 'b0000000-0000-4000-8000-0000000000b3';
+   -> refused 23001 os.fn_fixed: job_type_id of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-once-2 a model maker changed to another (OPEN today: accepted)
+   sql update os.models set maker_id = 'b0000000-0000-4000-8000-0000000000c2' where id = 'b0000000-0000-4000-8000-0000000000d1';
+   -> refused 23001 os.fn_fixed: maker_id of os.models is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-once-2 the maker name for it changed (OPEN today: accepted)
+   sql update os.models set maker_ref = 'model-another' where id = 'b0000000-0000-4000-8000-0000000000d1';
+   -> refused 23001 os.fn_fixed: maker_ref of os.models is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-once-3 a door tool, granted and needed, its slug changed (OPEN today: accepted)
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('b0000000-0000-4000-8000-000000000072', 'walled', 'b0000000-0000-4000-8000-000000000074', 'door');
+   -> accepted: INSERT 0 1
+   sql insert into os.book_tools (book_id, tool_id) values ('b0000000-0000-4000-8000-0000000000b1', 'b0000000-0000-4000-8000-000000000074');
+   -> accepted: INSERT 0 1
+   sql update os.tools set slug = 'trial_desk_write' where id = 'b0000000-0000-4000-8000-000000000074';
+   -> refused 23001 os.fn_fixed: slug of os.tools is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-open-61 a signed version path changed (OPEN today: accepted)
+   sql update os.books set path = 'books/one-moved.md' where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23001 os.fn_fixed: path of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-open-61 a signed version hash changed (OPEN today: accepted)
+   sql update os.books set hash = 'fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210' where id = 'b0000000-0000-4000-8000-0000000000b1';
+   -> refused 23001 os.fn_fixed: hash of os.books is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-open-132 a principal agent re-pointed to another agent (OPEN today: accepted)
+   sql update os.principals set agent_id = 'b0000000-0000-4000-8000-000000000082' where id = 'b0000000-0000-4000-8000-000000000091';
+   -> refused 23001 os.fn_fixed: agent_id of os.principals is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2f workers-open-132 an agent principal turned into a human, its agent emptied (OPEN today: accepted)
+   sql update os.principals set kind = 'human', agent_id = null where id = 'b0000000-0000-4000-8000-000000000091';
+   -> refused 23001 os.fn_fixed: kind of os.principals is fixed once written | CONTEXT=PL/pgSQL function os.fn_fixed() line 27 at RAISE
+### M2g fn_fixed given a column the table does not have
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('nope');
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> refused 42703 os.fn_fixed: os.trial_probe has no column nope for the trigger trial_probe_fixed to hold | CONTEXT=PL/pgSQL function os.fn_fixed() line 22 at RAISE
+### M2g fn_fixed given a column in another case (A for a)
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('A');
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> refused 42703 os.fn_fixed: os.trial_probe has no column "A" for the trigger trial_probe_fixed to hold | CONTEXT=PL/pgSQL function os.fn_fixed() line 22 at RAISE
+### M2g fn_fixed given no argument
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed();
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> refused 39P01 os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns | CONTEXT=PL/pgSQL function os.fn_fixed() line 10 at RAISE
+### M2g fn_fixed made BEFORE
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed before insert or update on os.trial_probe for each row execute function os.fn_fixed('a');
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> refused 39P01 os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns | CONTEXT=PL/pgSQL function os.fn_fixed() line 10 at RAISE
+### M2g fn_fixed made for each statement
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed after insert or update on os.trial_probe for each statement execute function os.fn_fixed('a');
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> refused 39P01 os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns | CONTEXT=PL/pgSQL function os.fn_fixed() line 10 at RAISE
+### M2g fn_fixed made AFTER DELETE for each row
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> accepted: INSERT 0 1
+   sql create trigger trial_probe_fixed after delete on os.trial_probe for each row execute function os.fn_fixed('a');
+   -> accepted: CREATE TRIGGER
+   sql delete from os.trial_probe;
+   -> refused 39P01 os.fn_fixed: the trigger trial_probe_fixed on os.trial_probe is no AFTER trigger of each row on INSERT or UPDATE that names its columns | CONTEXT=PL/pgSQL function os.fn_fixed() line 10 at RAISE
+### M2g fn_fixed made right, on an empty table: an update that touches no row
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('nope');
+   -> accepted: CREATE TRIGGER
+   sql update os.trial_probe set a = 'z';
+   -> accepted: UPDATE 0
+### M2g fn_fixed end= on a text column, a value that is no timestamp
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('end=b');
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'not a time', null);
+   -> refused 22007 invalid input syntax for type timestamp with time zone: "not a time" | CONTEXT=PL/pgSQL function os.fn_fixed() line 35 at IF
+### M2g fn_fixed end= with nothing after it
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_fixed after insert or update on os.trial_probe for each row execute function os.fn_fixed('end=');
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> refused 42703 os.fn_fixed: os.trial_probe has no column "" for the trigger trial_probe_fixed to hold | CONTEXT=PL/pgSQL function os.fn_fixed() line 22 at RAISE
+### M2g fn_fixed on a row-level AFTER trigger made by the owner WHEN-filtered (when old.a is distinct from new.a)
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> accepted: INSERT 0 1
+   sql create trigger trial_probe_fixed after update on os.trial_probe for each row when (old.b is distinct from new.b) execute function os.fn_fixed('a');
+   -> accepted: CREATE TRIGGER
+   sql update os.trial_probe set a = 'changed';
+   -> accepted: UPDATE 1
+### M2g fn_keep made AFTER for each statement
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_kept after update on os.trial_probe for each statement execute function os.fn_keep();
+   -> accepted: CREATE TRIGGER
+   sql update os.trial_probe set a = 'z';
+   -> refused 39P01 os.fn_keep: the trigger trial_probe_kept on os.trial_probe is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE | CONTEXT=PL/pgSQL function os.fn_keep() line 4 at RAISE
+### M2g fn_keep made BEFORE for each row
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> accepted: INSERT 0 1
+   sql create trigger trial_probe_kept before update on os.trial_probe for each row execute function os.fn_keep();
+   -> accepted: CREATE TRIGGER
+   sql update os.trial_probe set a = 'z';
+   -> refused 39P01 os.fn_keep: the trigger trial_probe_kept on os.trial_probe is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE | CONTEXT=PL/pgSQL function os.fn_keep() line 4 at RAISE
+### M2g fn_keep made BEFORE INSERT for each statement
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_kept before insert on os.trial_probe for each statement execute function os.fn_keep();
+   -> accepted: CREATE TRIGGER
+   sql insert into os.trial_probe values (1, 'x', 'y', null);
+   -> refused 39P01 os.fn_keep: the trigger trial_probe_kept on os.trial_probe is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE | CONTEXT=PL/pgSQL function os.fn_keep() line 4 at RAISE
+### M2g fn_keep made right (before update for each statement) on an own table
+   sql create table os.trial_probe (id int primary key, a text, b text, ends_at timestamptz);
+   -> accepted: CREATE TABLE
+   sql create trigger trial_probe_kept before update on os.trial_probe for each statement execute function os.fn_keep();
+   -> accepted: CREATE TRIGGER
+   sql update os.trial_probe set a = 'z' where false;
+   -> refused 23001 os.fn_keep: os.trial_probe keeps what is written: UPDATE is refused | CONTEXT=PL/pgSQL function os.fn_keep() line 7 at RAISE

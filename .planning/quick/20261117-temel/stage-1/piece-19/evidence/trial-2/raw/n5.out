@@ -1,0 +1,90 @@
+\set ON_ERROR_ROLLBACK on
+\echo '######## n5a the owner: os.fn_look on a company topic'
+######## n5a the owner: os.fn_look on a company topic
+begin;
+BEGIN
+set local role os_owner;
+SET
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f5') is null as answered_null, os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f6') as answer;
+ answered_null | answer 
+---------------+--------
+ t             | 
+(1 row)
+
+reset role;
+RESET
+select topic, event, payload, private, extension, tableoid::regclass as landed_in, inserted_at from realtime.messages where topic like 'os:company:b0000000-0000-4000-8000-0000000000f_' order by topic;
+                      topic                      | event |                    payload                     | private | extension |          landed_in           |        inserted_at         
+-------------------------------------------------+-------+------------------------------------------------+---------+-----------+------------------------------+----------------------------
+ os:company:b0000000-0000-4000-8000-0000000000f5 | look  | {"id": "b7435437-e1b5-463f-a486-78403e801ccc"} | t       | broadcast | realtime.messages_2026_12_09 | 2026-12-09 21:41:08.474192
+ os:company:b0000000-0000-4000-8000-0000000000f6 | look  | {"id": "878a3f60-ca64-4afc-9b0d-94d101939f8a"} | t       | broadcast | realtime.messages_2026_12_09 | 2026-12-09 21:41:08.474192
+(2 rows)
+
+set local role os_owner;
+SET
+\echo '######## n5b the refused topics'
+######## n5b the refused topics
+select os.fn_look(null);
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5.sql:10: ERROR:  22023: os.fn_look: NULL is not a topic of os
+CONTEXT:  PL/pgSQL function os.fn_look(text) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+select os.fn_look('x');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5.sql:11: ERROR:  22023: os.fn_look: 'x' is not a topic of os
+CONTEXT:  PL/pgSQL function os.fn_look(text) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+select os.fn_look('os:');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5.sql:12: ERROR:  22023: os.fn_look: 'os:' is not a topic of os
+CONTEXT:  PL/pgSQL function os.fn_look(text) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+\echo '######## n5b readings: other shapes of topic'
+######## n5b readings: other shapes of topic
+select os.fn_look('os:x') as answer_os_x;
+ answer_os_x 
+-------------
+ 
+(1 row)
+
+select os.fn_look('OS:company:x');
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n5.sql:15: ERROR:  22023: os.fn_look: 'OS:company:x' is not a topic of os
+CONTEXT:  PL/pgSQL function os.fn_look(text) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+select os.fn_look('os:' || E'\n') as answer_os_newline;
+ answer_os_newline 
+-------------------
+ 
+(1 row)
+
+rollback;
+ROLLBACK
+\echo '######## n5d the two INSERT policies dropped by the installer, rolled back'
+######## n5d the two INSERT policies dropped by the installer, rolled back
+begin;
+BEGIN
+drop policy os_broadcast_send on realtime.messages;
+DROP POLICY
+drop policy os_broadcast_send_only on realtime.messages;
+DROP POLICY
+set local role os_owner;
+SET
+select os.fn_look('os:company:b0000000-0000-4000-8000-0000000000f7') as answer;
+ answer 
+--------
+ 42501
+(1 row)
+
+select 'the transaction goes on' as after;
+          after          
+-------------------------
+ the transaction goes on
+(1 row)
+
+reset role;
+RESET
+select count(*) as rows_on_its_topic from realtime.messages where topic = 'os:company:b0000000-0000-4000-8000-0000000000f7';
+ rows_on_its_topic 
+-------------------
+                 0
+(1 row)
+
+rollback;
+ROLLBACK

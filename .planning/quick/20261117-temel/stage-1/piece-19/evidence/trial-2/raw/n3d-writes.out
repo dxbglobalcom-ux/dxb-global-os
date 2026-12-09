@@ -1,0 +1,147 @@
+\set ON_ERROR_ROLLBACK on
+begin;
+BEGIN
+set local role os_owner;
+SET
+update os.relationships set id = default where false;
+UPDATE 0
+delete from os.relationships where false;
+DELETE 0
+truncate os.relationships cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:6: NOTICE:  00000: truncate cascades to table "clients"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:6: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:6: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:6: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:6: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:6: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+update os.contact_authorities set id = default where false;
+UPDATE 0
+delete from os.contact_authorities where false;
+DELETE 0
+truncate os.contact_authorities cascade;
+TRUNCATE TABLE
+update os.channel_uses set id = default where false;
+UPDATE 0
+delete from os.channel_uses where false;
+DELETE 0
+truncate os.channel_uses cascade;
+TRUNCATE TABLE
+update os.principals set id = default where false;
+UPDATE 0
+delete from os.principals where false;
+DELETE 0
+truncate os.principals cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:15: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:15: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:15: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+update os.tools set id = default where false;
+UPDATE 0
+delete from os.tools where false;
+DELETE 0
+truncate os.tools cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:18: NOTICE:  00000: truncate cascades to table "seat_role_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:18: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+update os.books set id = default where false;
+UPDATE 0
+delete from os.books where false;
+DELETE 0
+truncate os.books cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:21: NOTICE:  00000: truncate cascades to table "book_tools"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+update os.model_makers set id = default where false;
+UPDATE 0
+delete from os.model_makers where false;
+DELETE 0
+truncate os.model_makers cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:24: NOTICE:  00000: truncate cascades to table "models"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+TRUNCATE TABLE
+update os.models set id = default where false;
+UPDATE 0
+delete from os.models where false;
+DELETE 0
+truncate os.models cascade;
+TRUNCATE TABLE
+update os.events set id = default where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:28: ERROR:  23001: os.fn_keep: os.events keeps what is written: UPDATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+delete from os.events where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:29: ERROR:  23001: os.fn_keep: os.events keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+truncate os.events cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:30: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:30: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+update os.alerts set id = default where false;
+UPDATE 0
+delete from os.alerts where false;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:32: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: DELETE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+truncate os.alerts cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:33: ERROR:  23001: os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+update os.clients set id = default where false;
+UPDATE 0
+delete from os.clients where false;
+DELETE 0
+truncate os.clients cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:36: NOTICE:  00000: truncate cascades to table "relationships"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:36: NOTICE:  00000: truncate cascades to table "channel_uses"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:36: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:36: NOTICE:  00000: truncate cascades to table "contact_authorities"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:36: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:36: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+update os.book_tools set book_id = default where false;
+UPDATE 0
+delete from os.book_tools where false;
+DELETE 0
+truncate os.book_tools cascade;
+TRUNCATE TABLE
+update os.seat_role_tools set tool_id = default where false;
+UPDATE 0
+delete from os.seat_role_tools where false;
+DELETE 0
+truncate os.seat_role_tools cascade;
+TRUNCATE TABLE
+update os.event_types set slug = default where false;
+UPDATE 0
+delete from os.event_types where false;
+DELETE 0
+truncate os.event_types cascade;
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:45: NOTICE:  00000: truncate cascades to table "events"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:45: NOTICE:  00000: truncate cascades to table "alerts"
+LOCATION:  ExecuteTruncateGuts, tablecmds.c:1958
+psql:/tmp/claude-1000/s/449786028199/scratchpad/trial-2/sql/n3d-writes.sql:45: ERROR:  23001: os.fn_keep: os.events keeps what is written: TRUNCATE is refused
+CONTEXT:  PL/pgSQL function os.fn_keep() line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3911
+rollback;
+ROLLBACK
