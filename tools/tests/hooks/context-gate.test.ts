@@ -142,7 +142,7 @@ const redLine = (pct: number) =>
 
 /** the line said once from 50 %, word for word */
 const finishLine = (pct: number) =>
-  `🔴 CONTEXT ${pct}% — past 50 %: finish the piece in hand well and hand over at this clean break (dxb-team3 §7). `
+  `🔴 CONTEXT ${pct}% — past 50 %: start no new phase and hand over at the next of the piece's three clean breaks (dxb-team3 §7). `
   + "The clean break and the quality decide, not the number; you judge it. Said once.";
 
 /** takes the session's lock as a prompt of it still deciding would, and holds it until the returned function is

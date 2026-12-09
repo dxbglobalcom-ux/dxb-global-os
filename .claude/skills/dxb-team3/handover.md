@@ -1,6 +1,6 @@
 # The handover — the note's form and the steps that open the successor
 
-Read at the clean break (`dxb-team3` §7), not before. The text below stood in the door until 2026-12-09 and is unchanged.
+Read at the clean break (`dxb-team3` §7), not before. The text below stood in the door until 2026-12-09, word for word.
 
 - **The handover** is done by the engineer, never the CEO
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->. A note in the scratchpad, in the author's

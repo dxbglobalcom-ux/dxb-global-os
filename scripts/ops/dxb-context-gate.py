@@ -17,7 +17,7 @@ the work, so the hook now informs and nothing more:
   * UserPromptSubmit: the prompt on which the used context is first seen at or
     above RED_LINE_PCT carries the handover line into the session's context --
     the number and what a clean break is; the one on which it is first seen at or
-    above FINISH_LINE_PCT carries the line that says to finish the piece in hand
+    above FINISH_LINE_PCT carries the line that says to start no new phase
     and hand over. Each is said once per climb: a session first seen past
     FINISH_LINE_PCT gets that line only, and a threshold the used context has
     fallen back below -- after /compact or an automatic compaction -- is
@@ -83,7 +83,7 @@ import traceback
 # Change them here; nothing else holds them.
 # Used context, in percent, at which the handover line is said, once:
 RED_LINE_PCT = 45
-# Used context, in percent, at which the session is told, once, to finish the piece in hand and hand over:
+# Used context, in percent, at which the session is told, once, to start no new phase and hand over at the next clean break:
 FINISH_LINE_PCT = 50
 
 # The session ids dxb-statusline.js writes a record for (its /^[0-9a-f-]{8,}$/i); no other id is read.
@@ -112,8 +112,8 @@ def red_line(used_pct):
 
 def finish_line(used_pct):
     return (
-        f"🔴 CONTEXT {used_pct}% — past {FINISH_LINE_PCT} %: finish the piece in hand well and hand over at this "
-        "clean break (dxb-team3 §7). The clean break and the quality decide, not the number; you judge it. "
+        f"🔴 CONTEXT {used_pct}% — past {FINISH_LINE_PCT} %: start no new phase and hand over at the next of the "
+        "piece's three clean breaks (dxb-team3 §7). The clean break and the quality decide, not the number; you judge it. "
         "Said once.")
 
 

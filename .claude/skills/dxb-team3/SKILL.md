@@ -116,11 +116,11 @@ The session sets its own level by the course of the talk and the work; he does n
   managing — the lead opens a hand, writes a brief or verifies a piece that came back
   <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->, the holding's build included; weighty code (Code, below).
 - `xhigh` — only for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
-  architecture of a truly complex, important job, or the weighing of who does what — said to him in one line with its
-  reason. Thinking is paid like writing: nothing is written at `xhigh`, and a turn that only manages, reads or
+  architecture of a truly complex, important job — said to him in one line with its reason. Thinking is paid like
+  writing: the session and every Fable 5.2 writer write nothing at `xhigh`, and a turn that only manages, reads or
   verifies does not open it.
-- `max` — not used by the session <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; it stands only for the Opus 5.5 that
-  plans when Fable's quota runs short (§1).
+- `max` — not used by the session <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; only an Opus 5.5 hand runs at it
+  (§1, Code).
 
 His word on the level overrides: "bunu high'da düşün" is done.
 
@@ -168,8 +168,8 @@ it is the orchestrator, and it chooses what it does itself and what it hands ove
 and whether the piece can be done without knowing the whole <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->.
 **It reads the report, not the source** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: reading at
 the source, gathering, trials and test runs are its hands' — a `gatherer` gathers, extracts and lists; a `helper`
-reads at the source, researches and measures — and a reading hand's report says apart what it read whole and what
-it only searched, so that nothing is skipped unseen. The lead itself reads the rulebook it writes by, his words,
+reads at the source, researches and measures — and the lead's brief has a reading hand say apart what it read whole
+and what it only searched, so that nothing is skipped unseen. The lead itself reads the rulebook it writes by, his words,
 and what it must judge itself — a piece's diff, the sentence a decision rests on; of the tests it looks at the
 suite's verdict (§5). It verifies what comes back, and brings him proposals of its own.
 
@@ -218,8 +218,8 @@ four, not the default.
   `references/engineering-craft/codebase-design.md` and, before hand-over, checks only its own lines once
   against its 12 smells: fixed there, or named with a reason. No extra agent, no extra round; the lead
   never sends work back on a smell <!-- CEO-OK: ye18-pocock-skills-trimmed-for-both-2026-10-19 -->.
-- The lead verifies each piece before it is committed — it reads the diff and the hand's test output, and tries
-  itself only the spot its judgement rests on — and commits only what it verified. Nobody else commits.
+- The lead verifies each piece before it is committed — it reads the diff and the hand's report of its tests — and
+  commits only what it verified. Nobody else commits.
 - A piece that fails goes one step up: an Opus writer's to Opus 5.5 at `max` or to Fable 5.2 at `medium`, then
   to Fable 5.2 at `high` — the lead, its fork or a `helper-writer`. The lead opens each writer at the level its
   piece wants; no Fable 5.2 writer runs at `xhigh` or `max` <!-- CEO-OK: who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08 -->.
@@ -229,10 +229,10 @@ four, not the default.
 Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. The auditor audits every job <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->; an important job or plan gets one Fable pass beside it, at the same time <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->; a change to the records
 alone (STATE, the board) is checked by the rulers on commit instead.
 
-- **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the lead says
-  at a piece's contract which it is. **Heavy** — it carries money, records or security: both auditors, and the
-  suite at that piece. **Any other piece** — the auditor alone; its own tests and the typecheck at the piece, and
-  the suite once, at the end of its group of such pieces.
+- **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
+  into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
+  records or security: both auditors, with the suite run at that piece before them. **Any other piece** — the
+  auditor alone, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
 - **Launch:** `scripts/governance/refuter.sh [--effort medium|high|xhigh] [--model astra] "<brief>"` — the effort is the lead's
   choice per audit: `high` by default; `xhigh` usually for money, a database, security, approval, governance or the
   agents; `medium` for a text-only change. On an important job, Fable at the same moment: `scripts/governance/fable-audit.sh <job> <brief-file>
@@ -255,7 +255,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   There is no second audit round <!-- CEO-OK: sol-single-pass-fixes-by-helper-2026-10-03 -->. A ruler the
   audit shows wrong is corrected by the builder in its own `records(ruler): …` commit, never inside the
   build commit it measures <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->.
-- **Dispute:** the lead runs the evidence the auditor gave — it fails → real, fixed; it holds → the finding drops
+- **Dispute:** a hand runs the evidence the auditor gave — it fails → real, fixed; it holds → the finding drops
   and the report says why. A question no test can settle is the lead's, with its reason in the report.
 - **The auditor unavailable** (quota, error, timeout): the same brief runs again on the other GPT-6.2 model, and the
   report names it. Both unavailable: on an ordinary job the
@@ -317,8 +317,8 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 - **The 4-minute rules** (held by `~/.claude/hooks/dxb-cost-gate.py`): a command over 4 minutes is the
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
-  its contract audited and committed · built, the suite green · the audit's findings fixed and the records written
-  (a job with no contract has the last two). From 45 % of its context a session hands over at the first of them —
+  its contract audited and committed · built, the suite green (a piece that is not heavy: its own tests and the
+  typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two). From 45 % of its context a session hands over at the first of them —
   the tree committed, nothing running, the report sent — and never between two: a half-finished phase handed over
   is the worst source of defects. The handover is for a sound head — a full context thinks worse — and it never
   shortens the job, drops a part of it or ends it early <!-- CEO-OK: handover-is-for-long-jobs-2026-11-10 -->. The
@@ -334,26 +334,24 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   them. Its first reply tells him, in five lines at most, what it inherits and where it sees weakness; then it
   carries on. A note's "next" is the predecessor's reading, not an order.
 - **The handover** is done by the engineer, never the CEO
-  <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->, at the break: the note's form and the steps that open
-  the successor are in `handover.md` beside this door — read it then. **He is away at the handover** → the note's
-  first lines tell the successor to open `dxb-warm-wait`, and once it is seen alive with its own clock armed, the
-  session that handed over closes its own away mode (`dxb-warm-wait`, step 4)
-  <!-- CEO-OK: away-closed-by-the-session-that-handed-over-2026-11-23 -->.
+  <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->, at the break: the note's form, the steps that open the
+  successor and what is done when he is away are in `handover.md` beside this door — read it then.
 
 ## 8. The prompts for Fable 5.2 — the video's, in Anthropic's own wording
 
 The system works by the four prompts of the video he sent on 2026-11-10
 <!-- CEO-OK: video-prompts-in-the-door-2026-11-10 -->, each word for word from Anthropic's guide for this model.
-The first two stand whole in the Fable writing seats' own files (`~/.claude/agents/helper-writer.md`, `builder.md`),
-so a brief does not repeat them; the lead and its fork work by all four.
+The first two stand whole in the Fable writing seat's own file (`~/.claude/agents/helper-writer.md`), so a brief
+does not repeat them; the lead and its fork work by all four.
 
 1. **Prove it.**
 
    > Before you say it's done, run the tests and show me the output. If something is missing or broken,
    > tell me instead of working around it.
 
-2. **Finish the whole task** — the full wording is the seat file's. Work he asked for is not left owed; an ordinary
-   obstacle is diagnosed and worked through; a deliberate blocker is left alone and said plainly.
+2. **Finish the whole task** — the full wording is the seat file's. Work he asked for is not left owed, and no offer
+   to wait stands in its place; an ordinary obstacle is diagnosed and worked through; a deliberate blocker is left
+   alone and said plainly; a risky or destructive action still waits for its confirmation.
 
 3. **Whose code it is** — for the lead and its fork; the lead reads the diff, not the summary.
 
