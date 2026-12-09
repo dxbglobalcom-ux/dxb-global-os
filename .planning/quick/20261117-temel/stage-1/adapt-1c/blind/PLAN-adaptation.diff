@@ -1,0 +1,425 @@
+--- /tmp/claude-1000/s/183783280181/scratchpad/PLAN.before.md	2026-12-09 05:49:25.720394425 +0100
++++ .planning/quick/20261117-temel/PLAN.md	2026-12-09 05:53:16.197726505 +0100
+@@ -10,6 +10,9 @@
+ **[lead, 2026-12-07]** is this rewrite's own addition, listed for his yes in §10. A sentence marked **[1b]** entered
+ with the adaptation of 2026-12-08, written before stage 1 was cut: his rulings of 2026-12-07 evening and night, and
+ what the board's rows ask since the scan of 2026-11-22 (`stage-1/rescan/WEIGHED.md`; listed in §10, landed in §13).
++A sentence marked **[1c]** entered with the adaptation of 2026-12-09, written before stage 1's shape was built, on
++his order of that night that the board's earning work must fit the foundation: every earning method of the board
++and of the revenue list was read at its source against this plan (`stage-1/adapt-1c/`; listed in §10, landed in §13).
+ 
+ ## 0. What this is, in one paragraph
+ 
+@@ -115,9 +118,9 @@
+ 
+ `companies` (the holding as root; beneath it each unit that has its own clients, channels and money — a legal
+ company or a brand, flagged which; currency, jurisdiction), `clients` (a company's) with their `contacts` (a
+-client's people, and which of them may speak for it — N.5), `channels` (a company's shop front or account on a
++party's people — a client's first — and which of them may speak for it — N.5), `channels` (a company's shop front or account on a
+ platform — its own site, a marketplace, TikTok, Instagram, a mailbox; each row says its platform, the country it is
+-opened and run in, whose account it is and who pays — N.6), `projects` (a company's; they gather jobs and lines
++opened and run in, whose account it is and who pays — N.6; made exact below **[1c]**), `projects` (a company's; they gather jobs and lines
+ under a budget and an objective), the deal's chain (N.10), then the shared org: `departments` (a cupboard of skills, checklists, examples
+ and lessons — no head on a job's path), `agents`, the library, tools, settings. The shared org is the holding's and its slugs are unique in the holding; what a company owns —
+ clients, channels, projects — is unique inside that company. A job's client must belong to the job's company, and every row hanging from a job carries the same
+@@ -125,6 +128,46 @@
+ department and an additional assignment in another department are two facts with different meaning and both stay, with
+ start and the decision they came from.
+ 
++**Everyone a company deals with by name is a party, and an account says whose it is [1c].** The earning rows need
++more outsiders than clients, and more accounts than the company's own (`stage-1/adapt-1c/WEIGHED.md`).
++- `parties`: one row per outside person or organisation per company — a client, a partner store, a supplier, a
++  platform or provider that pays or is paid, a programme, a creator, an expert, an adviser, the person or firm in
++  whose name an account is opened. What a party is to the company is a dated fact on that one row, never a second
++  row: the store that also orders a site is one party. `clients` stays the table the boundary hangs on (§2 C): it
++  is the party's client relationship, with its state — prospect, active, former. A prospect is an earlier state of
++  the client record (the web office's own sentence, `.planning/board-rows/B84.md:157-158`), so nothing is copied at
++  the signing, and what was spent and learned while winning a client already lies on its row. `contacts` are a
++  party's people.
++- **Not a party: an audience in number** — a shop's buyers, a list's subscribers, a hosted product's users, a
++  client's own customers, callers, applicants. They are personal data in the office's own records (M, item 4),
++  inside the company's boundary and, for a client's customers, that client's; erasable by §2 A's tombstone. One of
++  them who becomes a named relationship is promoted to a party by a door and keeps its source key. The line between
++  the two is the work: whoever has work made for them — a job — is a client; whoever buys what was made once for
++  many is a customer on an order or a subscription.
++- A **channel** is any account or front on a platform through which the company sells, publishes, is reached,
++  spends, measures or is paid: its own site or domain, a marketplace store, a social account, a mailbox, a
++  messaging or tracking number, an advertising account, a payment account, a search or analytics property, a
++  calendar. Its row says its kind, its platform, the country it is opened and run in, **its holder** — the company
++  itself, or a party: the client whose account the company runs, the partner or the person in whose name it is
++  opened —, **what the company is on it** (owner, manager or staff seat, reader), **who pays the platform's bill**,
++  and **where its money lands first** — with the company, or with the holder, who then owes it (§2 J). A reader's
++  source row (N.5) and the account an outward act names point at a channel; no credential is in the row.
++- A **brand names the legal company that stands behind it** — the one that contracts, invoices and is paid — as a
++  column, never read off the tree: the seat of the company that publishes decides a royalty's withholding, and a
++  platform pays only the account's legal owner.
++- With the money records (stage 3), two more rows of the shape. **The catalogue** (`offerings`): what a company
++  sells, one row each — a package, a one-time service, a plan, a digital product, a title, goods, the rent of a
++  site, a service priced by use — with the office it belongs to and its price terms (§2 J). His price policy is
++  rows on it — the list price, the floor, what a seat may discount alone — so "an offer inside the price policy"
++  (§2 H) is checked by code; every price change is a new row, from which a campaign's rules are computed (no item
++  reduced twice in thirty days; the lowest price of the last thirty days). An office's own records extend a
++  catalogue row — stock, files, editions, listings — and never repeat it. **The rights a party gave** (`rights`): a
++  licence with or without a commercial right, a consent (a voice, a face, a recorded real use, a contact's consent,
++  the contract clause that lets a lesson be kept), a written authority to open and run an account in the party's
++  name, an access as manager — each with its scope, its evidence document, its dates and its withdrawal. An act
++  that rests on one names it; a delivery or a publication whose material has no right in force is stopped by a
++  check the job's class fixes (§4, rule 3), never by a model's impression.
++
+ **His examples, walked through the rows.** The clothing company is a company; each place it sells is one of its
+ channels; watching and running a channel is a line with a standing owner, whose runs are jobs; a sale books revenue
+ on the company, the channel's account and the order. The phone-accessory brand is a company row flagged as a brand,
+@@ -133,6 +176,14 @@
+ sells — the holding itself today, a company of its own the day he founds one, by one row. A mail to the holding is
+ an inbound message on a mailbox channel, sorted by Reception to the account's owner, to sales or to Hamza; the job
+ opens at the signed deal. The client site with three designs is one job with four artifact versions (D).
++**[1c]** An agency client's Instagram and its advertising account are channels of the selling company whose holder
++is that client; the client pays the platform, so that spend is no expense of the holding (N.6). A lead site is a
++channel the company holds, its tracking number another; the tenant is a client whose rent is a commitment naming
++the site, and when the tenant changes the site's history stays on the channel. A book is a catalogue row; its
++sales arrive as the marketplace's statement on the publishing account, less the withholding its legal company's
++seat brings (§2 J). A partner's store account that sells Outlet Euro's goods is a channel held by that partner:
++the platform pays the partner, and what the partner owes is a receivable until it is settled. A film the studio
++makes for Outlet Euro's own product is Outlet Euro's job with no client, naming the catalogue row it serves.
+ 
+ Per-company row policies for a second human are not built now — there is one human; the columns that make them
+ possible are there. What is built now is the boundary a seat meets (C).
+@@ -173,6 +224,12 @@
+ - `jobs`: company, client, job type (the menu, with "unclear"), the door it came through, the giver, the owner, the
+   value tier, its priority, the pattern and book versions it started on (fixed for its life), due date, status
+   (`received → routed → working ⇄ waiting → delivered → closed`, or `cancelled`, `failed`) and what it waits on.
++  **[1c]** A job's client is optional — a line's run on the company's own channel, a film for the company's own
++  product, has none — and is a prospect only where his rule on work before a deal allows it; the rule ships closed
++  (the web office holds client-finding at "not now", its decision 9). A job that is a line's run names that line
++  by a key that carries the company, so it cannot hang on another company's line, and it takes the line's client;
++  with the catalogue (stage 3) a job names the row it makes or serves — the package a deal's line sold, a title's
++  production, the product a film is for.
+ - **One birth door for every producer** — Hamza, Reception, the clock and a line, the revenue engine: `job_open`
+   takes the source's own key, so the same mail or the same discovery never opens two jobs, and the job, its brief and
+   its first parts are born together or not at all. **[0b · B64]** `job_open` runs the halal screen on the brief
+@@ -202,6 +259,11 @@
+ - `lines`: the line card — recurring work with its standing owner, schedule or event, budget, target and autonomy
+   step; every change a new version, audited, undoable; its owner may change its definition inside the limits he
+   drew. A line's run is a job. One engine runs jobs, patterns and lines; there is no second runner.
++  **[1c]** A line carries its company and, where there is one, the client it serves, the channel it runs and the
++  catalogue row it sells: a client's monthly package, a store account's selling, a title's weekly radar and a
++  company's Friday offer are each a line. A line has a state — proposed, trial, running, stopped: the revenue
++  cycle and an owner propose, and only his word opens one (the core, §2). The earning methods that wait for his
++  look are proposed lines; there is no second register of opportunities.
+ - **The law.** `part_transition` and `job_transition` hold the allowed moves; a status column refuses any other
+   write. A job cannot be delivered or closed while a mandatory part or check is open or failed, or while it waits on a
+   choice. A part whose dependency failed is blocked with an event — it does not wait for ever, and a removed
+@@ -342,6 +404,28 @@
+   limit, the halal screen — the refusal names its rule; his "go on", after the one warning, is a row that names the
+   rule, the one subject and the warning he was given, done once, the rule unchanged. For money, a contract or
+   identity it is given on his card.
++- **The standing rule — one mechanism, named once [1c].** The board's rows ask in six places for the same thing:
++  an act that stops at him, done many times under one yes of his. It is one kind of row in the rule table, written
++  only by his decision door — on his card where it concerns money. It names the class of act it covers; its scope
++  (the company; the line or job type; the channel; the client or party); its bounds — per act, per period, and a
++  ceiling the database reserves against, as the card's is (N.6); the condition that must hold in the records
++  before the act runs; and its expiry or review date. An act under it is still a request with its own record and
++  its hash, classified *notify*: he is told, and he sees the running total against the ceiling. Outside any bound
++  the act is gated as before. One word of his withdraws the rule, and what was already executed stands. A standing
++  rule never covers what the locked rules hold — an identity step, a contract outside the standard one, his
++  Islamic boundaries. **None ships in force:** the gate stands as the core has it until he gives a rule. What was
++  written in several places and is this one thing: a service's paid generation after a run of cards (N.6,
++  decision 9); the lift of the delivery gate for a job type (N.9); an outreach campaign approved once — niche,
++  city, template, daily cap (the web office's decision 9). And what the rows ask that had no home: the Trade
++  Office's refund of a payment that was received for that order, and its payment to a partner store of the agreed
++  price of a sale already collected — its own paper proposes exactly these two as rules for his one approval
++  (`.planning/quick/20261130-outlet-euro/KAGIT-TR.md:194-195`); a prepaid balance that a scheduled check draws on,
++  under a cap; an advertisement's launch on an account whose bill the client pays, inside the budget that client
++  signed — gated today with no exception (`.planning/board-rows/B28.md:71`, `:140`), and it stays so until he
++  rules; a customer-desk path that sends alone. **The client's own standing word** stands beside his and never in
++  its place: where a client must approve — a post, a path that answers the client's customers — an authorised
++  contact's approval of that version (N.5), or that contact's standing instruction for a named kind, recorded on
++  a verified channel and withdrawable.
+ - **The halal screen — the mechanism** **[lead, 2026-12-07]**; the boundaries are his alone (wishes §12, the core
+   §2) and this design neither widens nor narrows them. His rulings are rows that only his door writes; each says
+   what it covers, in his words, and its scope; the first set is written from wishes §12 and shown to him, as the
+@@ -422,6 +506,38 @@
+ - **A sale of goods is several facts, kept apart** (for B88): the sale, a refund, the goods' cost owed to the
+   partner, the platform's fee, and the platform's later payout that settles many sales at once. One sale books one
+   revenue; a payout settles sales and books none; net profit takes the cost and the fee off.
++- **[1c] Who paid and who was paid.** A revenue row names, beside its client where there is one, the party that
++  paid when it is not a client — a platform, a programme, a partner that collected in its own name — and the
++  catalogue row that was sold. An expense row names its payee party. So what the holding earns from and owes to
++  each partner, platform and supplier is read, not reconstructed.
++- **[1c] Income that arrives as a statement** — a royalty, a share of advertising, an affiliate commission, a
++  marketplace's report: revenue is booked from the provider's statement line, keyed by the provider's account, the
++  period and the item, so a replay books nothing and a corrected statement arrives as a reverse entry and a new
++  line. It carries gross, the provider's withholding as a tax line with its country, and net. A statement with no
++  item detail books on its channel and line alone.
++- **[1c] Settlement is one record for every way money finally reaches the bank:** a provider's payout, or a
++  payment from a party that collected in its own name. It settles many revenue rows less fees and books no
++  revenue. What is booked and not yet settled is a receivable per provider account or party; what the company owes
++  a partner for sales already collected is the mirror, derived from the sales and the agreed cost. Each stays in
++  its own currency.
++- **[1c] Price terms.** A deal's line, a commitment and a catalogue row price one of four ways: a fixed sum; a
++  fixed sum per period; a rate on a counted quantity (per appointment, per call, per ticket, per film, per hour);
++  a share of a measured base (of advertising spend, of a sale, of a purchase) — each with an optional floor, cap
++  and included allowance (revision rounds, slots). The quantity or the base is read from records the contract
++  names — measurement rows (N.5), an office's counted events — and the invoice line names the rows it counted. A
++  guarantee written into a contract is a measured term the same way. Monthly recurring revenue stays the sum of
++  the fixed commitments; a variable one stands beside it as its last period's actual, marked as such.
++- **[1c] Attribution is a record, not a money movement.** Beside a revenue row, a deal or a new client: what it
++  came from — a channel, a post or a film by the office's own key, a campaign, an offer's code — which may belong
++  to another company of the holding, with its basis (a tracked link, a code, a click, the client's word). Reports
++  credit by it. Between two companies of the holding no money moves by it; a charge from one to the other is two
++  rows, on his decision (B05). What winning a client cost is the expenses and attempts carried by its row while
++  it was a prospect.
++- **[1c] Every "ledger per thing" is a reading** — per title, per site, per line, per client, per offer: revenue
++  and expense rows by catalogue row, channel, line, client and attribution. None is a table of its own. The list
++  price of the tokens a subscription seat burned is such a reading too — tokens by a recorded price list, used to
++  price an offer (`.planning/board-rows/B83.md:138`) — and is never booked as spend (the bullet on realised spend
++  above stands).
+ 
+ ### K. The tests and the bench
+ 
+@@ -537,6 +653,28 @@
+ frozen kind by kind: for the offices that sell work after the joint proof of B43 and B84, as the order has it; for
+ the trade kind after the Trade Office has joined.
+ 
++**A third kind, and a seventh addition [1c].** Many of the board's earning methods are neither. The holding's
++**own products** are made once and sold many times: a digital product, a book and its editions, a plan that buys
++each issue of a report or a signal, a hosted tool, later goods of its own brand. On this foundation: the product
++is a catalogue row (§2 B) that the office's records extend; it is sold on channels — the company's own store, or a
++marketplace's listing; a sale arrives as an order on the company's own store or as a line of the marketplace's
++statement (§2 J); the buyer is a customer in the office's records, and a subscription is a commitment keyed by the
++provider's own subscription. **His release is given once, on the product's version** (§2 D, N.9) — the delivery of
++that released version to each buyer is not a new delivery to a client and does not come to him again; a new
++version does. A membership that buys work made for one member is not this kind: the member is a client, the work
++a job, and N.9 holds until his standing rule lifts it for that job type (§2 H). The Trade Office's goods held by
++partners are the kind above with two facts more — the partner's stock and the partner's cost; goods the holding
++owns itself make the company the stock's holder. The contract is frozen for this kind after its first office —
++the book line or the digital store, whichever joins first — has joined.
++The seventh thing an office may add is **its outside front**: a surface people outside the holding use — a
++client's panel or project room, a members' area, a hosted product, a shop, a free tool on a site. It is never a
++sign-in to this instance (§2 A: one human signs in). It runs apart, with its own users in its own store; it shows
++only what an outward act published to it — a released version, a report — and what its users do reaches the
++foundation through the intake as authenticated inbound records bound to their client or customer (N.5). The
++foundation promises those two doors and nothing else; a front is designed with the first office that needs one,
++and that design returns here as a named change. People of his own who would act on an account come with the
++entrance's design (B32), unchanged.
++
+ ### N. What the foundation also carries, after the rival synthesis (B22) <!-- CEO-OK: b85-amendment-three-decisions-his-yes-2026-11-22 -->
+ 
+ The design was read against `.planning/research/rival-intel/00-SYNTHESIS.md` and amended; two blind audits and the
+@@ -602,7 +740,10 @@
+ supervisor; each reader runs as its own child process with one credential and a login that can call one
+ door: `inbound_receive`, the revenue door, or `measurement_record` — a measurement names its source account, what
+ is measured, the period it covers and the reader that brought it; a later reading of the same period is a new row
+-that supersedes, never an edit; its readers are the lines and B32.
++that supersedes, never an edit; its readers are the lines and B32. **[1c]** It also names **the subject it is
++about** — a post, a creative, a campaign, a listing, a title, a site, a number — by the source's own key, which the
++office's records resolve: the weekly winner among films, a listing's rank, the calls on a tracking number and a
++provider balance with its expiry are decided on rows of their own, not on an account's total.
+ 
+ - **The door binds the reader to its source.** Which reader reads which mailbox or account, for which company, is the
+   foundation's row; the door refuses a record for any other source or company. A role is made by the chain, so a
+@@ -662,7 +803,8 @@
+ **Advertising spend** follows B28: every launch, every raise and every move of a budget passes the gate. Pausing or
+ lowering spend is not gated — it stops money and never starts it — and he is told (§10 decision 10). A channel row says whose
+ account it is and who pays (§2 B gains the two facts): a bill the client pays is not the holding's expense, and an
+-amount to be reimbursed is recorded as that.
++amount to be reimbursed is recorded as that. **[1c]** What would let a launch run without his click on an account
++whose bill the client pays is a standing rule of his (§2 H); none is in force.
+ 
+ #### N.7 A company's objective (§2 J; answers F7)
+ 
+@@ -686,7 +828,9 @@
+ it for that job type (B15 carries the lift). Passing the checks, his choice among versions, and his release are
+ three records, and a signed deal supplies none of them. On visual work the client's approval of the built sample is
+ recorded on that version and the parts that depend on it wait for it. The account owner stays the client's one voice
+-(wishes §8).
++(wishes §8). **[1c]** The lift is a standing rule (§2 H). A product made once for many is released once, on its
++version (§2 M); a recurring delivery to one client — a weekly report, a scheduled post — is a delivery each time
++and passes this door until he lifts it for that job type, the client's own approval or standing word beside it.
+ 
+ #### N.10 From the order to the money — the chain's links (§2 B, §2 J; found by the audit)
+ 
+@@ -697,7 +841,8 @@
+ the receipt**, a receipt settling one instalment once (a 4,000 job paid in two parts is two receipts on two
+ instalments). A client's later message is matched by client and thread to the open job's desk. The tables are drawn
+ new: stage 1 carries a deal as one thin row, and the whole chain arrives with the money records (stage 3). The goods
+-chain — listing, order, payment, return — is the Trade Office's own (M).
++chain — listing, order, payment, return — is the Trade Office's own (M). **[1c]** A deal's lines name catalogue
++rows with their price terms (§2 B, §2 J); a deal signed with a prospect makes that client active.
+ 
+ #### N.11 "The important part by the strongest model, the light part by the lighter one" — no new rule (§2 G)
+ 
+@@ -977,33 +1122,33 @@
+ | # | Part | Where it is drawn | Thin at | Full at | Writer | Carries |
+ |---|---|---|---|---|---|---|
+ | 1 | The chain and its discipline; the bench, the lock, the proofs | §2 A, §2 K | stands (stage 0) | grows with every part | F-h | B68 |
+-| 2 | The holding's shape — companies, clients and contacts, channels, projects, departments, agents, library keys | §2 B | stage 1 | stage 2 | F-h | B67 |
++| 2 | The holding's shape — companies, clients and contacts, channels, projects, departments, agents, library keys; **[1c]** parties, the client's states, a channel's holder, a brand's legal company | §2 B | stage 1 | stage 2 | F-h | B67 |
+ | 3 | Identity and authority — principals, service logins, authority at every door, append-only for everyone, sign-up closed | §2 A, §2 C | stage 1 | stage 2 | F-x | B73 |
+ | 4 | The work model — jobs, parts, artifacts, the desk, runs; one birth door; the law; his verdict | §2 D | stage 1 | stage 2 | F-h | C60 |
+ | 5 | The claim and the ownership protocol; the attempt cap | §2 F | stage 1 | stage 2 | F-h | B75 (cap) |
+ | 6 | Events, and "look" for a surface | §2 E, N.2 | stage 1 | stage 2 | M | — |
+ | 7 | The engine and the seat runner — wake, capacity, crashes, the watcher, his stop | §2 F, §3 | stage 1 | stage 2 | F-h | B70, B75 |
+-| 8 | Patterns and lines, run by the one engine; due times | §2 D, N.4 | one due time at stage 1 | stage 2 | F-h | — |
++| 8 | Patterns and lines, run by the one engine; due times; **[1c]** a line's client, channel, offer and state | §2 D, N.4 | one due time at stage 1 | stage 2 | F-h | — |
+ | 9 | The model door — run before call, attempts, the register, the router, the backup pair, the proxy | §2 G, N.11 | stage 1 (a subscription seat) | stage 2 | F-h | B65, B66, B71, B08's register |
+-| 10 | The outward path — requests, the classifier, the decision door and the card's acts, the outbox, the executor, his release, expiry | §2 H, N.8, N.9 | stage 1 (a test handler) | stage 2 | F-x | — |
++| 10 | The outward path — requests, the classifier, the decision door and the card's acts, the outbox, the executor, his release, expiry; **[1c]** the standing rule | §2 H, N.8, N.9 | stage 1 (a test handler) | stage 2 | F-x | — |
+ | 11 | Paid generation and the job's card | N.6 | — | stage 2, proven with B43 | F-x | — |
+ | 12 | The tool door and the tool register | §2 C | its trial at stage 0 (piece 12); stage 1 | stage 3 | F-h for identity, M for the rest | C31 |
+ | 13 | The runner's gates — the quality gate, the halal screen | §2 H | stage 1 | stage 3 | F-h | B70 |
+ | 14 | The assembler, the standing text, context measurement, the handover | §2 I, §3 | stage 1 | stage 3 | F-h | — |
+ | 15 | Memory's door; until B87 brings the stores, one plain store of accepted entries behind it | §2 I | stage 1 | stage 3 | F-h | — |
+-| 16 | Money records — the attempt's cost row and the expense row first; then revenue, commitments, budgets, objectives, the deal's chain | §2 J, N.7, N.10 | a deal as one row at stage 1; cost and expense rows at stage 2, with the card | stage 3 | F-x | — |
++| 16 | Money records — the attempt's cost row and the expense row first; then revenue, commitments, budgets, objectives, the deal's chain; **[1c]** the catalogue and his price policy, price terms, payer and payee, statement income, settlement, attribution | §2 B, §2 J, N.7, N.10 | a deal as one row at stage 1; cost and expense rows at stage 2, with the card | stage 3 | F-x | — |
+ | 17 | Settings, his policy doors, change sets | §2 A, §2 O | — | stage 2 | M | — |
+ | 18 | The records he reads — the audit of his changes, decisions, alerts, tool outcomes | §2 E, §2 O | stage 1 (events) | stage 2 | M | B75 |
+ | 19 | Liveness — the table and the beat stand; the probe, the reader and its states | N.1 | stage 1 | stage 2 | M | — |
+-| 20 | The intake; the measurement record | N.5 | stage 1 (one real reader) | stage 2 | F-h | — |
++| 20 | The intake; the measurement record, **[1c]** with its subject | N.5 | stage 1 (one real reader) | stage 2 | F-h | — |
+ | 21 | Conversations, Hamza's turns as runs, `surface_show` | N.3 | stage 1 (one conversation, his turn, the answering run) | stage 3 | F-h | B65 |
+ | 22 | The clock — it stands; periods and catch-up | §2 F | stands (stage 0) | stage 2 | o | B76 (catch-up) |
+ | 23 | Process isolation — a child's allow-list; the seat's sandbox | §2 C | stage 1 | stage 2 | F-h | — |
+-| 24 | The report of additions; the joining contract | §2 M | stage 0 (piece 11) | frozen kind by kind | M | — |
++| 24 | The report of additions; the joining contract; **[1c]** its third kind and the outside front | §2 M | stage 0 (piece 11) | frozen kind by kind | M | — |
+ | 25 | The read contracts of his screens | §2 O | with each screen | with each screen | M, after the lead's map | — |
+ | 26 | The contracts' living texts | §2 L | with each part | with each part | the lead | B74 |
+ | 28 | Alerts and the path that reaches him — an alert is a row; it reaches his screen and his phone; and a watch outside the database tells him when the database or the engine itself is dead | §2 E, §2 O | stage 1 | stage 2 | M | B75 |
+-| 29 | The library — books, skills and examples as rows with version and hash (their content is B64's and B41's) | §2 M, §2 O | stage 1 (the one book of the stage's job type) | stage 3 | M | — |
++| 29 | The library — books, skills and examples as rows with version and hash (their content is B64's and B41's); **[1c]** the rights a party gave | §2 B, §2 M, §2 O | stage 1 (the one book of the stage's job type) | stage 3 | M | — |
+ | 30 | The artifact store — files under their hash, outside every seat's sandbox; the runner moves a part's output in at the part's end; inside the backup | §2 D | stage 1 | stage 2 | F-h | — |
+ | 27 | The first install and the key turn — the production install entry, his first sign-in, installed closed, restore and reconciliation | §6, stage 5 | his sign-in step from stage 1, on the bench | stage 5 | F-x | — |
+ | — | The dashboard | not judged here | B32, B81 | | | |
+@@ -1070,7 +1215,11 @@
+   it: a job whose book names a tool its seat lacks is born, waits and says what is missing; a part's result carries
+   its check's own record; a slice cut from the inputs its part's spec names; a work part handed to a separate hand
+   refused without its caller's reason; the brief of his one-line order with its assumptions, as a trial; the client's card
+-  reaches the master with its short front. The stage's own cut is `stage-1/BUILD.md`.
++  reaches the master with its short front. **[1c]** The shape is built in the form §2 B now has — parties, the
++  client as a party's relationship with its state, a channel with its kind, its holder, the company's role on it,
++  who pays and where its money lands, a brand's legal company — each thin, and tried with it: a client that is
++  another company's party refused; a channel held by a client; a channel held by a party that is no client; a
++  job without a client. The stage's own cut is `stage-1/BUILD.md`.
+ - **Stage 2 — each part to its full contract:** rules and locked rules, the three carriers, relay and override, his
+   release at the outward door, the approval card's acts; the executor's retry and park; the proxy, the register,
+   the router and attempts; capacity per lane; stop, cancel and his stop; patterns, value tiers and checks as parts;
+@@ -1078,12 +1227,19 @@
+   reserve, the lost-reply reservation and expiry's two races; the "look"
+   notifications with the last write in a window; settings, his policy doors and change sets; the records he reads;
+   the read contracts of the screens that stand. **Before this stage's contracts are signed, the Trade Office's plan
+-  (B88) is read against §2 M,** and what it needs stands in this plan as a named change.
++  (B88) is read against §2 M,** and what it needs stands in this plan as a named change. **[1c]** With the rules:
++  the standing rule — its bounds reserved in the database, its condition read from the records, its withdrawal —
++  tried on a test class with none in force for any real one; the client's standing word. With the lines: a line's
++  state, its client, channel and the job's key to its line. With the shape's full contract: a party's
++  relationships and their doors, the promotion of an audience row to a party, the client's states and the rule on
++  work before a deal, shipped closed.
+ - **Stage 3 — the seams:** the tool door's full set and the tool register, the runner's gates in full, the assembler
+   with book and desk read, context measurement and handover with §3's measurement, memory's door to its full
+   contract, conversations and Hamza's turns as runs, `surface_show` (a stale turn, another client's object, a
+   preview that tries to navigate), the rest of the money records — revenue, commitments, budgets, objectives and the
+-  deal's chain.
++  deal's chain. **[1c]** With them: the catalogue and his price policy as its rows, the price terms, the payer and
++  the payee, statement income with its withholding, settlement and what is owed either way, attribution, the
++  measurement's subject, and — with the library — the rights a party gave. Tried on the cases §13 names for each.
+ - **Stage 4 — what joins.** Nothing is ported; there is nothing to port. Each of these is new work of its own row on
+   the doors that stand, and this stage is where the foundation's side of each is proven: the voice line (B12 —
+   spoken and typed words on one path: voice turns in the one conversation store, runs through the model door, the
+@@ -1324,8 +1480,31 @@
+ - r. **The lead's own, for his yes:** the four sentences of the holding in every seat's standing text, shown to
+   him with that text (§2 I); the brief's list of assumptions as a trial of stage 1 (§4); the guest of the entrance
+   named and left to his decision with the entrance (§2 A); where each later need of the rows lands (§13) — a
+-  sorting that designs nothing. Where a prospect, a subscriber and a buyer's data live is not decided here: it is
+-  an open question of §13, and a solution that widens who counts as a client or what is made before a deal is his.
++  sorting that designs nothing. Where a prospect, a subscriber and a buyer's data live was left open here; it is
++  decided by **[1c]** (item s; §2 B). Whether work is made before a deal stays his.
++
++**The adaptation of 2026-12-09 — written before stage 1's shape was built.** His order of that night
++<!-- CEO-OK: earning-work-fits-the-foundation-lead-decides-scope-at-xhigh-2026-12-09 -->: the board's earning rows
++and revenue projects must fit the foundation, so that what is built on it sits at once; where the reading finds
++something that changes the scope or the architecture, the lead thinks it through at xhigh, decides and writes it
++into the plan — it is not brought to him as a question; and no revenue method is held up over whether it is
++ethical, which is his to decide. Five reading hands read the revenue list and the rows B83, B84, B88, B28, B43,
++B05, B04, B17 and B89 whole (`stage-1/adapt-1c/readers/`); what each need became is `stage-1/adapt-1c/WEIGHED.md`.
++Its sentences are marked **[1c]**:
++
++- s. **What [1c] decides, as the lead's, under that order:** parties, with the client as a party's relationship
++  and a prospect as its first state; a channel's kind, holder, role, payer and where its money lands; a brand's
++  legal company (§2 B). The job's optional client, its key to its line and to the catalogue; a line's client,
++  channel, offer and state (§2 D). The catalogue with his price policy as rows, and the rights a party gave
++  (§2 B; stage 3). The standing rule as one mechanism, none in force (§2 H). The payer and the payee, statement
++  income, settlement, price terms, attribution, ledgers as readings (§2 J). The third kind of what joins and the
++  outside front (§2 M). A measurement's subject (N.5). §13's table of every earning method. Gone with it (LAW A):
++  §10 r's and §13's sentence that where a prospect lives is undecided — a prospect is a client's first state; an
++  audience in number lives in its office's records.
++- t. **What [1c] does not touch:** the approval gate — money out, a contract, an identity step and his Islamic
++  boundaries stop at him exactly as before, and every standing rule is his to give; one human signs in; whether
++  work is made for a prospect before a deal stays his rule, shipped closed; no table of an office is designed
++  here; the order of the board's rows.
+ 
+ Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
+ 
+@@ -1376,6 +1555,7 @@
+ | 14 | the chain is never run behind a transaction pooler (its session lock means nothing there); a TLS target is verified explicitly, the caller's environment no say; the company's stack never carries the bench's project id on one daemon | stage 5 | each on the twin |
+ | 5, 6b, 6c, 7, 7b, 9, 9b, 10 | the points of the company's platform no row above names, each read at its source in `stage-0/piece-14/OPEN-CONDITIONS.md`: a login's own persistent setting; the anchor never moved once a database that is not disposable holds the chain; a role named `os_…` that stood before the chain; the texts' reading under a role that may not read every table; where the passwords of the three platform roles that read everything live; the selection run before the chain's first file; what the installer holds on `os` before a file runs; what a policy's names resolve to and who passes row security without a policy; the rows proof with the engine stopped | stage 5 (§6) | each on the twin, then on the instance |
+ | 14; 13 | the bench's own named limits, none a later stage's: the stop cases and the lock runner do not contain their process trees on a path that is already red; a make that loses the host lock in its middle also answers `LOCK_REFUSED`, and an `up` killed as it is refused dies without its line — what it made stands and the next run refuses `instance-stands`; a cluster made after 2038-01-19 has a signed identifier and the rows' guard fails closed; the lockfile's optional peers (`jiti`, `jsdom`, `lightningcss`) are pruned at the next lockfile change; and the limits each piece named with its reason (`OPEN-CONDITIONS.md`, the rows marked limit) | whoever next changes that part of the bench | read there before the change |
++| 16 | what his sign-in left open: the platform's own credentials are the wall of his identity; the broadcast service's login on the company; his way back into a lost sign-in; a token's life and a session's end; the read rule of the broadcast's table **[1c]** | stage 5 (§6); the read rule at piece 35's contract | each as `foundation/contracts/the-chain.md` §9 has it — on the twin, then on the instance; the rule's cases before the screen's subscription rests on it |
+ 
+ 
+ ## 13. What the board's rows ask since the scan, and where each lands [1b]
+@@ -1400,5 +1580,54 @@
+ | B64 | the seat's life (HR): a seat role created whole or not at all with its policies; the status moves, a suspended seat's open parts returning to the queue; an autonomy step on a seat; an owner and a deputy per critical capability | the lead's design, not audited | stage 2, the lifecycle door (§2 O, area 4); its daily lines at stage 4. Stage 1 already holds what a first job needs: an active seat, its narrow grant, the company-and-client boundary |
+ | B72 | a restore clears the image's default privileges on `public`; the vault's root key travels with the backup once the vault is used | measured; open | stage 5 (§6), beside the points of §12 |
+ | B32 | the guest of the entrance; his own staff later | his note | the entrance's design, drawn last (§2 A) |
+-| B84, B83, B28, B88 | people and businesses who are neither a client nor a buyer — a prospect approached or given a sample, a list's subscribers, opt-ins | inputs; client-finding is held "not now"; B88 leaves prospects' data to its legal study | an open question for the shape's full contract (stage 2): where they live, what may be kept of them, and whether work is made before a deal. A solution that widens who counts as a client, or opens work before a deal, goes to him. Stage 1 bakes in no rule that a client has a deal |
++| B84, B83, B28, B88 | people and businesses who are neither a client nor a buyer — a prospect approached or given a sample, a list's subscribers, opt-ins | inputs; client-finding is held "not now"; B88 leaves prospects' data to its legal study | **[1c]** decided in §2 B: a prospect is the client's first state; a list's subscribers and opt-ins are an audience in the office's records, promoted to a party when the relationship is named. What may be kept of them per country is the legal study's (B88's leg). Whether work is made before a deal stays his rule, shipped closed (§2 D). Stage 1 bakes in no rule that a client has a deal |
+ | B28, B84, B43, B30 | of the rows above, what stage 1 already binds | — | two boundaries proven at stage 1 and not waiting for those rows: no model is called outside the model door, and no credential that can write is given to a reader |
++
++### Every earning method, and its home [1c]
++
++His order of 2026-12-09: the earning work fits the foundation. Each method of `.planning/research/REVENUE-OPPORTUNITIES.md`
++(REV, by its line) and each earning leg of the rows, set on the foundation's own rows. "Arrives" is where the
++foundation's side is built; the method itself is its row's work at its rank and opens for sale on his word. A method
++is judged here only for what it needs of the data and the doors — whether it is taken is his.
++
++| Method | On this foundation | Arrives |
++|---|---|---|
++| Supplier and price watch, tender watch, the second brain and its upkeep, the optimisation retainer (REV:12, 66, 60, 36) | a client; a line per client; a commitment; what the line measures as measurement rows with their subject; a paid data call gated singly (N.6) | lines stage 2; commitments stage 3 |
++| The content and advertisement factory; the studio agency's monthly packages (REV:18, 226; B28; B43) | a client; a line per client with its allowance (films a week, revision rounds) as a price term; channels held by the client; each post the client's approval and his release until he lifts it; a film's lineage and its numbers by subject; the faces, voices and stock it uses as rights | B28's and B43's ranks, on stage 2 and 3 |
++| Advertising management (B28; REV:216) | the client's advertising account as a channel the client holds and pays; a share-of-spend price term read from measurement rows; every launch, raise and move gated — the standing rule is his to give; a guarantee as a measured term | B28's rank |
++| A research report sold; the trend signal by subscription; the market page (REV:24, 30; B83) | an own product: a catalogue row, released once per issue; subscribers an audience; a subscription a commitment keyed by the provider | the third kind's first office |
++| Installs and set-ups for a client — the dashboard, the voice assistant, cost control, the audit trail, the digital staff, secret hygiene, the knowledge base from video, the catalogue automation, the client's own chat (REV:42–104, 271, 303) | a client, a deal, a job; upkeep as a line with a commitment; the client's store or keys as a channel the client holds, behind the executor; the self-serve tier as an own product with an outside front | stage 2 to 4, each at its row's rank |
++| The customer desk paid by result; policy-bound support (REV:48, 240; B83) | a client; the client's own number, inbox, calendar and payment link as channels it holds; the client's customers an audience inside that client's boundary; a fee per appointment or per ticket as a price term counted from the desk's own rows; a path sends alone only under his standing rule and the client's standing word, and a promise of money never; the client's panel an outside front | the desk's rank (stages 2 to 4) |
++| The membership with a monthly job (REV:255) | the member is a client — a prospect until the plan is paid; a commitment; the monthly job a line's run; delivered without him only on his lift for that job type | the same |
++| Lead sites for rent (REV:133; B83) | the site and its tracking number are channels the company holds; the tenant a client; the rent a commitment naming the site, with a per-call or a share term where the contract has one; calls as measurement rows by number; the callers an audience; the site's earnings read by channel across tenants; its sale one revenue row on it | B84's and B83's ranks |
++| Niche directories (REV:146) | an own channel; featured listings as catalogue rows sold to clients; advertising and affiliate income by statement; the data by subscription as an own product; the listed businesses an audience, a prospect when approached | the same |
++| The digital-product store and the book line (REV:163, 177; B83) | own products: brand, series, title and edition as catalogue rows the office extends; a listing per marketplace in the office's records; sales as orders on the own store and as statement lines with withholding by the publishing legal company's seat; the ledger per title a reading; how each page was made in the office's records; small advertisements as expense rows on the title | the third kind's first office; statements at stage 3 |
++| The holding's own channels (REV:182; B83, B43) | a channel per platform and language with its line; films measured by subject; the advertising share by statement; a sponsor is a client with a deal; an affiliate programme is a party whose commissions arrive by statement, each product his approval once; what a film sold for another office is an attribution | B83's rank; statements and attribution at stage 3 |
++| The web office (REV:202; B84) | stage 1's own story; packages as catalogue rows; monthly packages as lines per client; the client's search property and business profile as channels the client holds, the office their manager by a right; repairs at a fixed price; client-finding under his one approval per campaign — a standing rule — held "not now"; the client's project room an outside front | B84's rank |
++| Dubbing and localisation; a client's cloned voice (REV:262) | a client job; the voice's consent as a right with its scope and withdrawal, checked before delivery | B43's and B12's ranks; rights at stage 3 |
++| The Trade Office (REV:305; B88) | goods held by partners; accounts by brand, country and platform as channels — the company's own or held by a partner or a named person, with the written authority as a right; a sale's facts kept apart (§2 J); what a partner collected as a receivable until settled; the refund and the partner's payment under standing rules he gives or withholds; an expected-returns provision per sale; a listing's daily rank by subject; the legal company that sells named on the brand | the Trade Office's own plan, read before stage 2's contracts — unchanged |
++| Good Friday (REV:312) | a weekly line per company; an offer is a dated price row on the catalogue, so the thirty-day rules are computed; a sale's attribution to the offer; early access for an audience | with the catalogue, stage 3 |
++| The later list (REV:290–303) | goods of the holding's own brand — the company holds the stock; a consignment — goods held for a party who is paid its share; a finder's fee, a share of a purchase, an operated monthly result — price terms; a hosted tool, an application, the open-core compiler, the job board — own products with an outside front; the expert desk — experts as parties who are paid, applicants an audience with a consent, an hourly term | each on his word, at its time |
++| The university product (B04) | an own product with an outside front and learners as its audience | on his order only |
++| The device farm (B89) | nothing reserved, as before; an account it posts from is a channel, the company's own or a client's | after his talk |
++| The standing report of revenue structures (B17) | proposed lines and the readings of §2 J | stage 4, the revenue cycle |
++| Collection, books and tax (B05) | a brand's legal company; the payer and the payee; statements with withholding; settlement; invoices from deal lines and their price terms | stage 3, part 16 |
++
++**What [1c] found and leaves named, each at its owner:**
++- The rows cite a revenue-engine specification and tables — a revenue and a cost ledger, a monetisation table, a
++  voice-identity table, the studio's own job tables — that do not exist; the money records are §2 J's and nothing is
++  built under those names. The rows keep their wording until their ranks.
++- The Trade Office's own list of what it needs of the foundation, asked of that office's session on 2026-12-07, is
++  not written (`.planning/quick/20261130-outlet-euro/`); this table does not replace it, and §6's condition before
++  stage 2 stands.
++- Not said in any row: which legal company sells Outlet Euro and owns its payout account; who buys a client's
++  domain and hosting and bills them on — on this foundation an expense with its payee and a deal line that bills
++  it on. Both are the offices' to say at their ranks.
++- Inside the rows, not resolved here: the studio's "no plans or credits are sold" beside the white-label studio
++  where clients buy credits (B43); "no place asks for a tax number" beside the marketplace route that asks for one
++  (B88); whether one presenter may serve two competing clients, and whose consent a generated cast voice needs (B43).
++- A boxed product's own store (the search tool, the mailer, the analytics box, the project room) stays its craft
++  data (§2 M); a figure he sees from it enters as a measurement row, and a record the foundation needs of it is
++  pointed at by the box's own key.
++- Capacity an office names — title slots per account and week, card-hours per client, accounts per device — is that
++  office's line setting, inside stage 2's capacity per lane.

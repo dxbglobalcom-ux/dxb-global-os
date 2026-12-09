@@ -95,8 +95,8 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
 4. **The job type is a one-page site for a small business** (`reorder/ORDER.md`: "the thin site job"). Its office
    folder is `offices/web-studio/`. It is B85's trial and never the web office's measure; its menu row is the
    trial's and is renamed or removed before B84 joins.
-5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a registered client, on that
-   company's channel, that matches exactly one open signed deal without a job opens the deal's job; a second mail
+5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a client, on a channel whose use
+   serves that company (PLAN.md **[1c]**, §2 B), that matches exactly one open signed deal without a job opens the deal's job; a second mail
    on that deal goes to the open job's desk; anything unclear opens nothing and waits as an inbound message.
 6. **The one real reader reads a real mailbox protocol from a mail server the bench starts, on the loopback, with
    no credential of the holding's.** It proves the reader's isolation (decision 8). It does not prove a provider's
@@ -240,6 +240,24 @@ fixes changed code. The bench is one: hands that need it run one after another, 
 currency, jurisdiction), `clients`, `contacts` (who may speak for a client), `channels` (platform, country, whose
 account, who pays). No constraint says a client has a deal. *Tests first:* a client unique inside its company; two
 example companies with two clients each, made by the test for itself.
+*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 B; after the blind pass by three, `adapt-1c/`) — the identities every
+later key hangs on, each thin:* `parties` are the holding's — one row per outsider, with a stable identity that a
+name alone never decides; a company's **relationships** with a party as dated rows; `clients` is the client
+relationship — one per company and party, the company in its key, every client column pointing at it; its state
+is read from deals and commitments and is no column here; `contacts` are a party's people, authorised per
+relationship. A `channel` is one real account in the holding — its platform and the platform's own stable name
+for it, its kind, its country, its holder (a company of the holding, or a party); a **channel's use** is the
+dated row that says which company uses it, for which client or for the company's own work, and as what. A brand's
+home legal company is a dated, optional fact that points at a legal company only. **Not here:** who pays an
+account's bill, who collects and for whom, the seller of record (stage 3, beside the use); the relationships'
+doors and every change door (stage 2); the catalogue and the rights (stage 3). *Tests first, beside the above:*
+one store that is a partner of one company and a client of another is one party; two unrelated people of the same
+name are two; a second client relationship for one company and party refused; a job-side key that pairs a client
+with another company refused by the database; two accounts on one platform are two channels and the same account
+entered twice is refused; one payment account used by two brands is one channel with two uses; a use for a client
+of another company refused; a brand pointing at a brand refused, a brand with no legal company accepted; a
+contact authorised for a store's relationship is not thereby authorised for that party's deal. The SPEC decides
+whether this is one chain file or two (who is dealt with; the accounts) under one test commit.
 
 **18 — the shape: who works.** [F-h] `departments`, `agents` (home department, status), seat roles (what a role
 does, its tools, its wall's profile as M2 showed a profile can be), the tool rows a role is given, the job-type
@@ -263,6 +281,11 @@ reason and the inputs its spec names, and is refused without the reason; a part 
 the screening, a second plan and its judge — carries the rule that made it instead. `wake_at`, `not_after` as
 columns. *Tests first:* a job's client of another company refused by the database; each forbidden move; the direct
 write; the missing reason; a class-fixed part without one, accepted.
+*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 C, §2 D):* a job without a client is accepted and its scope is the
+company's own — an absent client matches no client. The job's key to its line arrives with `lines` (stage 2) and
+its key to the catalogue with stage 3, each an added, empty-able column over rows that stand; no key built here
+changes for them. *Tests first, beside the above:* the job with no client; a part of it that names a client's
+row as its input, refused.
 
 **21 — runs, attempts and the claim.** [F-h] `runs`, `run_attempts` (model — a register row — outcome, tokens, cost:
 NULL when unknown, never zero), `tool_calls`. The first claim is atomic; every claim makes a new attempt; renewing
@@ -281,12 +304,18 @@ inputs its spec names where the caller's authority reaches them, inside a budget
 the budget would be passed; one entry opened at a time by id, counted. *Tests first:* a desk grown very large, a
 slice under its budget that still carries a decision made at the start; a named input of another client's, left
 out; a seat asking for another client's desk; a write from a stale attempt.
+*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 C). Tests first, beside the above:* a seat on a job with no client
+asking for a client's desk, refused; a seat on a client's job asking for the desk of the company's own job,
+refused without a grant.
 
 **23 — memory's door and the plain store.** [F-h] One write door and one read door; one store of accepted entries,
 each with its company, client, kind and source job, found by exact key. A proposal by the job's master; acceptance
 on the bench by his principal — never by the proposer. A secret is refused; his personal requests have no kind to
 enter under. *Tests first:* a seat asking for another client's memory; a lesson of one client offered for another's
 card; an entry accepted by its proposer; a recall across companies.
+*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 C):* an entry's client may be absent — the company's own — and is then
+found only by a job with no client or by grant. *Tests first, beside the above:* a job with no client recalling a
+client's entry, refused; a client's job recalling the company's own, refused without a grant.
 
 **24 — the birth door.** [F-h; the deal's row F-x] `job_open` takes the source's own key; the job, its brief and
 its first parts are born together or not at all. The brief as the desk's first entry — the giver's words verbatim,
@@ -297,6 +326,15 @@ names **is born and waits** on the named need with an alert; the check runs agai
 stage 1 only tools can be checked — connections, skills and data have no rows yet). *Tests first:* the same key
 twice; a birth that fails half-way leaves nothing, the inbound record and its key kept; a second job for the same
 client starting with what the first one learned; a deal of another client; the missing tool.
+*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 D):* `job_open` decides on the commission, not on a state. A job for
+a client is born only on that client's signed deal — at stage 1 the reception rule's one matching deal; the rule
+on work before a deal is stage 2's and the door is closed until then. A job with no client is born only through
+an inside door (at stage 1 his order through the master's tool) and reads no client's card. The reception rule
+of §3, choice 5 reads: a mail from an authorised contact of a client, on a channel whose use serves that
+company. *Tests first, beside the above:* an active client's request with no new signed deal, refused
+and kept as an inbound message; a client whose first deal is signed — born, with no state to set; a replay of
+that birth is the same job; an outsider's mail that asks for a job with no client, refused; the job with no
+client born from his order, with no card on its desk.
 
 **25 — the halal screen, thin.** [F-h] His rulings as rows only his door writes (test rows until his look at E1);
 the code step as one function with two call sites — the birth door, and the outward door by the content's hash —
@@ -328,6 +366,9 @@ its chain file, its liveness row, the separation line, the bench's logins step, 
 named in the SPEC), the source token bound to its company and channel, `inbound_messages`, `inbound_receive` —
 refused for any other source or company; the source's own key makes a replay the same record. *Tests first:* the
 same mail twice; a reader filing for another source; two clients in one company; an unverified sender.
+*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 B, N.5):* the source token is bound to a channel's use — its company
+and, where the account serves one, its client. *Tests first, beside the above:* a record of a mailbox that
+serves one client never reaches the other client's desk.
 
 **29 — what comes in: his turns.** [F-h] `conversations` and `turns` — the speaker's principal, the text, where he
 stood as the surface reported it, the run that answered, where the answer pointed; the door his turn enters by,

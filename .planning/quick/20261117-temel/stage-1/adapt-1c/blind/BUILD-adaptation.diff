@@ -1,0 +1,41 @@
+--- /tmp/claude-1000/s/183783280181/scratchpad/BUILD.before.md	2026-12-09 05:49:25.720959449 +0100
++++ .planning/quick/20261117-temel/stage-1/BUILD.md	2026-12-09 05:52:02.753516389 +0100
+@@ -240,6 +240,17 @@
+ currency, jurisdiction), `clients`, `contacts` (who may speak for a client), `channels` (platform, country, whose
+ account, who pays). No constraint says a client has a deal. *Tests first:* a client unique inside its company; two
+ example companies with two clients each, made by the test for itself.
++*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 B) — the shape the earning rows need, each thin:* `companies` also names,
++for a brand, the legal company behind it; `parties` (a company's named outsiders; what each is to the company as
++dated facts on the one row); `clients` is a party's client relationship with its state (prospect, active, former)
++and stays the table every client column points at; `contacts` are a party's people; a `channel` says its kind, its
++platform and country, its holder (the company, or a party), what the company is on it, who pays its bill and
++where its money lands first. No door changes a state here (stage 2). The catalogue and the rights are stage 3's
++and get no table. *Tests first, beside the above:* a party unique inside its company; a client whose party belongs
++to another company refused by the database; a second client relationship for one party refused; a channel held by
++a client and one held by a party that is no client, each made and read back; a holder of another company refused;
++a brand without its legal company refused, a legal company naming one refused. The SPEC decides whether this is
++one chain file or two (who is served; the accounts) under one test commit.
+ 
+ **18 — the shape: who works.** [F-h] `departments`, `agents` (home department, status), seat roles (what a role
+ does, its tools, its wall's profile as M2 showed a profile can be), the tool rows a role is given, the job-type
+@@ -263,6 +274,11 @@
+ the screening, a second plan and its judge — carries the rule that made it instead. `wake_at`, `not_after` as
+ columns. *Tests first:* a job's client of another company refused by the database; each forbidden move; the direct
+ write; the missing reason; a class-fixed part without one, accepted.
++*Adapted 2026-12-09 (PLAN.md **[1c]**, §2 D):* a job without a client is accepted — the company's own work. The
++job's key to its line arrives with `lines` (stage 2) and its key to the catalogue with stage 3 — as nullable
++columns over rows that stand; nothing of them is built here. That a job is not born for a client still in the
++prospect state is the birth door's refusal (piece 24): his rule on work before a deal ships closed, and its row
++arrives with stage 2's rules. *Tests first, beside the above:* the job with no client.
+ 
+ **21 — runs, attempts and the claim.** [F-h] `runs`, `run_attempts` (model — a register row — outcome, tokens, cost:
+ NULL when unknown, never zero), `tool_calls`. The first claim is atomic; every claim makes a new attempt; renewing
+@@ -297,6 +313,8 @@
+ stage 1 only tools can be checked — connections, skills and data have no rows yet). *Tests first:* the same key
+ twice; a birth that fails half-way leaves nothing, the inbound record and its key kept; a second job for the same
+ client starting with what the first one learned; a deal of another client; the missing tool.
++*Adapted 2026-12-09 (PLAN.md **[1c]**):* `job_open` refuses a job for a client still in the prospect state — the
++rule on work before a deal ships closed — and accepts one with no client. *Tests first, beside the above:* both.
+ 
+ **25 — the halal screen, thin.** [F-h] His rulings as rows only his door writes (test rows until his look at E1);
+ the code step as one function with two call sites — the birth door, and the outward door by the content's hash —
