@@ -124,3 +124,53 @@ Four numbers, per door: what a conversation costs · conversations that become a
 - **A place in the holding for them:** one screen where the connected platforms are seen at a click — each door's card of §2 with its state: connected or not, its rung, what waits there. An input for the screens' design, not drawn.
 - **The marketing library gets a day of careful work of its own** — B41's leg of 2026-12-09.
 
+## 12. The engine — the hub, the filter, the application, the library, thought through at `xhigh` on his word
+
+His words of §11 ask for four things to be clever: the place where the platforms are connected, the filter, the application itself, and the marketing library. This is the lead's design of them. None of it is built; none of it is accepted by him.
+
+### 12.1 What is being maximised
+
+Jobs won, for what is truly scarce: **his minutes, the standing of each account, and credits** — in that order. Production is not scarce. Every choice below follows from this.
+
+### 12.2 The hub — one door shape, many platforms
+
+- **Every platform is the same five verbs:** *hear* (how new work reaches us) · *read* (the post and what the platform says of the client) · *prepare* (the application in that platform's form and limits) · *send* · *follow* (answers, contract, money).
+- **Each verb has one of four modes, taken from that platform's own terms and written on its card:** done by the worker · done by the worker after his confirmation · his hand · not possible. Adding a platform is writing one card and, where one exists, joining its official connection — no new system.
+- **The mailbox is the universal ear.** Nearly every platform, with or without an interface for software, sends its sellers a message when a matching job is posted or a client writes. One mailbox of the holding receives all of them and turns each into the same record. Twenty platforms are twenty subscriptions, not twenty robots — and no account is put at risk by a scraper. Where an official connection exists (Upwork's, Freelancer.com's) it is used beside the mailbox for reading and preparing.
+- **One record for every chance,** whatever door it came through: who the client is, what is asked, the money, the platform's signs about the client, how old the post is, how many have applied. The filter and the application work on this record and never on a platform's page.
+- **The screen he asked for is this hub seen:** one card per platform — connected or not, its rung, today's count (heard · passed the filter · applied · answered · won), money held for us, what waits for his hand. The numbers move as the work happens.
+
+### 12.3 The filter — gates, then a worth
+
+- **Gates first — a chance that fails one is never applied to:** the holding's boundary (the helal screen, first of all) · the client's payment not verified · the client asks for work without AI, or the post demands the platform's recorded interview and he does not take it · signs of a trick (contact outside, a fee asked) · **no showpiece of that kind in our window** · the sum below the floor of that kind of work · the post already crowded or old beyond that platform's measure.
+- **Then a worth, not a taste:** the chance of an answer × the chance of the job × what the client is worth (the first job and what such a client buys again) − what applying costs (credits, his seconds, the touch). The first numbers are the creator's four filters and the vendor's counts; from the first week they are replaced by our own, because every application's fate — seen, answered, won, the sum, bought again — is written back to its record.
+- **Everything that passes is applied to** (his word): the threshold says what passes; nobody picks three of a hundred.
+- **What the filter turns away is knowledge too.** Counted by reason each week it says what the market asks for that we cannot yet show ("forty launch-film posts passed every gate but the showpiece") — and that tells the studios which showpiece to make next. The window is filled by demand, not by guess.
+- A platform's posts are read for our own decision to apply and kept as our own record of it; they are not gathered into a store of the platform's content (Upwork's terms close that, §4.1 and §9).
+
+### 12.4 The application — composed for one client, checked before it leaves
+
+1. **The reading:** the post and the client's own site — what they sell, to whom, the moment that sells it, their own words for their trouble, what drives the date.
+2. **The angle, chosen from the library for this client:** the hurried one is given proof of speed; the careful one a small first stage and a guarantee; the one who seeks quality the craft and the showpiece; the one who counts money a fixed price said plainly.
+3. **The letter:** the first two lines about their product's moment, in their own words · their thirty seconds mapped · the nearest showpiece with the touch · the terms · one question that is easy to answer.
+4. **Three checks, as rules, before it reaches him:** *could this letter be sent to any other post?* — if yes it is written again · every claim in it is true and in the proof store · nothing the platform forbids before a contract (a contact, a link to a form). Then the humanizer.
+5. **When a kind of job has been won several times the same way, that way becomes its standing recipe** — by the road the board already has for every book (a trial case, the master's signature), not by copying the last letter.
+
+### 12.5 Time
+
+A post is worth most in its first half hour, and a client's answer in its first minutes. The worker has the letter ready within minutes of hearing; what goes out by his hand waits for his waking hours. So the lanes are first chosen where clients post during his day (Europe and the Gulf in his morning, America's east in his afternoon), a reply to a client rings on his phone with the answer already written, and the night belongs to the open seat of §5 if he takes it.
+
+### 12.6 The marketing library — arranged by the decision, not by the book
+
+- **Six shelves, each a question the master has at that moment:** who is this client and what does he really want · what do I offer and at what price · how do I open · how do I prove · how do I answer what he answers (the doubt, the price, the silence) · how do I keep him and grow with him.
+- **On each shelf one short card in front** — when which principle applies, two or three worked examples (ours as soon as we have them), and the line the holding does not cross — **and the depth behind it by address:** the great teachers' own methods (offers and guarantees, influence, the stages of a buyer's awareness, the classic advertising men's rules for a headline and a claim, bargaining, positioning, the story form), opened only when the card is not enough. The same form as the client's card he approved: a short front, the rest behind.
+- **Every entry says where it was proven** — by our own count, by its teacher's numbers, or by a master's word only — and is ranked so. Where two teachers disagree the card says which holds when.
+- **Whatever crosses the holding's boundary is replaced by its clean form on the way in** (a false "last place", an invented figure, a bought review), as was done for the one expert already studied.
+- **Small by rule:** a card that outgrows its page is cut; the library is never read whole.
+- **It learns from the line:** which card stood behind the letters that won is counted from the records of §12.3, and once a week exactly one thing is changed.
+- **The day of work he ordered, in five steps:** what is held is sorted by the six questions and the doubles joined (the 66 book skills, the 53 marketing skills, the advertising skills, the 78 specified ones, the hook library of B28) · the gaps against the great teachers are named and filled from their sources read whole · the six cards are written · **a blind trial: ten real posts answered with the library and without it, read blind** — the library stays only if it wins · his eye.
+
+### 12.7 What it costs him, said once
+
+With his hand on the sending, a prepared application is two touches — it opens at the post with the text ready. A hundred a day is about half an hour of his day; the list reaches him sorted by worth, so the best go first if he stops early. Credits are bought inside a monthly sum he approves once.
+
