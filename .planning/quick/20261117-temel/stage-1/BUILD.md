@@ -95,8 +95,8 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
 4. **The job type is a one-page site for a small business** (`reorder/ORDER.md`: "the thin site job"). Its office
    folder is `offices/web-studio/`. It is B85's trial and never the web office's measure; its menu row is the
    trial's and is renamed or removed before B84 joins.
-5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a client, on a channel whose use
-   serves that company (PLAN.md **[1c]**, §2 B), that matches exactly one open signed deal without a job opens the deal's job; a second mail
+5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a client, on a channel that
+   company uses (PLAN.md **[1c]**, §2 B; the use's column `serves` says client or own, a different word), that matches exactly one open signed deal without a job opens the deal's job; a second mail
    on that deal goes to the open job's desk; anything unclear opens nothing and waits as an inbound message.
 6. **The one real reader reads a real mailbox protocol from a mail server the bench starts, on the loopback, with
    no credential of the holding's.** It proves the reader's isolation (decision 8). It does not prove a provider's
@@ -259,6 +259,31 @@ of another company refused; a brand pointing at a brand refused, a brand with no
 contact authorised for a store's relationship is not thereby authorised for that party's deal. The SPEC decides
 whether this is one chain file or two (who is dealt with; the accounts) under one test commit.
 
+*Built 2026-12-09, its blind pass over the commits still owed* (`piece-17/SPEC.md`, with §9 what the contract's
+blind pass found and §10 what the build corrected; the contract `62fc7489`, tests `b75b855e`, files `51966c90`).
+Twelve tables stand in `os` — nine of the shape and the real chain's first three vocabularies — in two chain files,
+with one seeded row, the holding's; no door, no grant. **Built differently from this cut's sentences above, each
+by decision (SPEC §2):** the holding's own row is a third kind and carries no legal fact, since no record names
+one; no tree of companies; a client's relationship and its row of `clients` stand only together, under a deferred
+key; a channel's use and a contact's authority each carry a second key, with the company and with the
+relationship; no "who pays", no label, no phone; a party's identifiers wait for the door that opens a party. PLAN.md
+carries these as **[1d]**. **The order was changed once, said:** the contract and the two files were audited blind
+*before* any test was written — Fable 5.2 at high; Astra beside it stopped in its first minutes when the GPT side's
+quota ended — because a key corrected after the tests moves every hand-written text twice. That pass found one
+missing key (a use gave later tables no key with the company in it) and ten smaller things, all taken before the
+second trial. The build's own pass, by Sol and Astra over the commits, is owed and is the next thing done. The
+lead's verdict: the locks red at the tests' commit with the five files absent (`piece-17` 55 offences, `piece-15`
+11, `piece-7` 51, `piece-6` 128), `BENCH_PROOF_GREEN` on the tree with the files, the typecheck, `LOCKS_GREEN
+pieces=15` at `51966c90`, `foundation:test` 3,338 of 3,338 in 121 files. `tools:test` 965 of 967: the records
+ruler named B85's row behind an earlier commit — corrected with this note — and one pixel case of the motion
+studio's film test (`motion-graphics-film.host.test.ts`, 3 where it allows 2), older than this work and not
+touched. **What the piece cost so far:** one lead session from 19 % to 52 % of its context, four and a half
+hours on the clock, the week's quota from 68 % to 72 %. Hands: one reading hand (Opus at high, 387k tokens), one
+gatherer, two trials on the bench (Opus at high, 159k and 169k), two test hands (Opus at max, 530k and 508k — an
+hour each); the lead wrote the two chain files. The chain's change moved 41 locked files under eight locks; every
+hand-written text equalled the catalogue at its first check. The whole checks: locks 39 minutes, the battery 39,
+`tools:test` 8.
+
 **18 — the shape: who works.** [F-h] `departments`, `agents` (home department, status), seat roles (what a role
 does, its tools, its wall's profile as M2 showed a profile can be), the tool rows a role is given, the job-type
 menu with its owning seat role — an office's job types under one owning master, tried with two types — the
@@ -330,8 +355,8 @@ client starting with what the first one learned; a deal of another client; the m
 a client is born only on that client's signed deal — at stage 1 the reception rule's one matching deal; the rule
 on work before a deal is stage 2's and the door is closed until then. A job with no client is born only through
 an inside door (at stage 1 his order through the master's tool) and reads no client's card. The reception rule
-of §3, choice 5 reads: a mail from an authorised contact of a client, on a channel whose use serves that
-company. *Tests first, beside the above:* an active client's request with no new signed deal, refused
+of §3, choice 5 reads: a mail from an authorised contact of a client, on a channel that company
+uses. *Tests first, beside the above:* an active client's request with no new signed deal, refused
 and kept as an inbound message; a client whose first deal is signed — born, with no state to set; a replay of
 that birth is the same job; an outsider's mail that asks for a job with no client, refused; the job with no
 client born from his order, with no card on its desk.
@@ -598,6 +623,11 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | AS B4, B8 | the story red when a real reader or executor is down; the mail arriving untouched, the stop until his choice, choice and release apart — counted | 43 |
 | AS B6 | the executor's and the intake's start after the database and their restart, as cases; the unknown window as a case | 33, 41, 42 |
 | AS B10 | the one check tool is the site's real browser check | 30, 40 |
+| piece 17, §3 | the fixture chains own `os.parts` (and `kinds`, `notes`, `parts_view`, `ticket_seq`, `mood`, `next_ticket`, `parts_touch`): the fixture's table is renamed first, in the tests' commit | 20 |
+| piece 17, §7 | the rule of the `external` principal (`0008`: refused "until the file that brings those tables rewrites the rule") — rewritten where a contact first acts; needs only `contacts (id)` | 24 or 26 |
+| piece 17, decision 12 | a source row, an inbound message and a measurement name the use and their company under `channel_uses (company_id, id)`; a door given only a channel with more than one use in force decides nothing | 28 |
+| piece 17, decision 9 | the client's approval names its authority and the client under `contact_authorities (id, relationship_id)` | 26 |
+| piece 17, §9 (C) | a composite key under MATCH SIMPLE does not itself hold "an absent client matches nothing" for rows hanging from a job | 20 |
 | AS B16 | no sub-agent can be opened in a seat, as a case; the generated types at their first consumer | 32 or 39; 18 or 33 |
 | AS B17 | the API billing of a sold access service | PLAN.md §13, at its next change |
 | AS B18 | a door refusing an agent that is not active | 21 or 39 |

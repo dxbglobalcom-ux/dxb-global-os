@@ -1,0 +1,1128 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 537ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/foundation/tests
+
+ ❯ snapshot/without-the-bench.test.ts (46 tests | 4 failed) 2801ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > equal texts: nothing on either side 1ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > one changed line: the old line on the expected side, the new on the actual side 0ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > a line twice against once: the one it holds more of, once — and the other way round 0ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > each list is sorted by UTF-8 bytes, whatever order the lines came in — U+FF01 before U+1F600, which UTF-16 order puts after it 0ms
+   ✓ A.1 differenceOf — lines as multisets, each list sorted by bytes > a final newline missing is not equal: the difference is not empty, on either side 0ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no instance stands while these cases run 0ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a file that is absent → SNAPSHOT_REFUSED no-expected, exit 2 91ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a directory → SNAPSHOT_REFUSED no-expected, exit 2 88ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a file that cannot be read → SNAPSHOT_REFUSED no-expected, exit 2 90ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > the absent file is still absent after the refusal: the command never writes an expected text 90ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no bytes at all → SNAPSHOT_REFUSED expected-malformed, exit 2 90ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a first line that is not snapshot-format 1 → SNAPSHOT_REFUSED expected-malformed, exit 2 89ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a first line missing → SNAPSHOT_REFUSED expected-malformed, exit 2 93ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a line out of order → SNAPSHOT_REFUSED expected-malformed, exit 2 93ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a carriage return → SNAPSHOT_REFUSED expected-malformed, exit 2 97ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > a carriage return inside a line → SNAPSHOT_REFUSED expected-malformed, exit 2 88ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no final newline → SNAPSHOT_REFUSED expected-malformed, exit 2 94ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > an empty line → SNAPSHOT_REFUSED expected-malformed, exit 2 89ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > an empty last line → SNAPSHOT_REFUSED expected-malformed, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot extra → its own usage line, exit 2 89ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --check → its own usage line, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --check a b → its own usage line, exit 2 86ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --check a --check b → its own usage line, exit 2 88ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --root a → its own usage line, exit 2 90ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshot --fix → its own usage line, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > no word, neither up nor snapshot → piece 3's usage line unchanged, exit 2 87ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > down, neither up nor snapshot → piece 3's usage line unchanged, exit 2 90ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > snapshots, neither up nor snapshot → piece 3's usage line unchanged, exit 2 88ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > Snapshot, neither up nor snapshot → piece 3's usage line unchanged, exit 2 91ms
+   ✓ A.2 the command refuses before any connection, and answers its usage lines > check, neither up nor snapshot → piece 3's usage line unchanged, exit 2 91ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > no instance stands while these cases run 0ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a byte-order mark before the first line → SNAPSHOT_REFUSED expected-malformed, exit 2 87ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a byte that is never UTF-8 (0xff) → SNAPSHOT_REFUSED expected-malformed, exit 2 92ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a continuation byte with nothing before it (0x80) → SNAPSHOT_REFUSED expected-malformed, exit 2 87ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a character cut short (0xe2 0x82, then a newline) → SNAPSHOT_REFUSED expected-malformed, exit 2 91ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > an overlong spelling of '/' (0xc0 0xaf) → SNAPSHOT_REFUSED expected-malformed, exit 2 87ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > a line held twice, side by side, is no malformation: answered as the file holding it once is, by the refused connection, never expected-malformed 183ms
+   ✓ SPEC §11.1 rows 7 and 9 without the bench: a byte-order mark and bytes that are not UTF-8 are malformations, a line held twice is not; a carriage return does not split a line > differenceOf splits at \n and nothing else: a text holding \r\n keeps the carriage return on its line 0ms
+   ✓ A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name > the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form 1ms
+   ✓ A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name > outside-rowsecurity's shape takes a relation whose quoted name holds a space, and still refuses a line that is not of the shape 0ms
+   ✓ A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name > expected/real.snapshot.txt: the first line, sorted by bytes, no \r, no empty line, no double space outside a last field, a final newline, every line of §4.3's kinds and shapes 3ms
+   ✓ A.3 both expected texts obey SPEC §4.2 and hold no line of a kind §4.3 does not name > expected/fixture.snapshot.txt: the first line, sorted by bytes, no \r, no empty line, no double space outside a last field, a final newline, every line of §4.3's kinds and shapes 2ms
+   × A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 and ledger 11 stand before ledger 2 5ms
+     → expected [ '0001-roles.sql', …(8) ] to deeply equal [ '0001-roles.sql', …(10) ]
+   × A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the vocabulary files of db/reference, by name — the ones the fixture chain carries (piece 17) 1ms
+     → expected [] to deeply equal [ 'channel_kinds.json', …(2) ]
+   × A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > fixture: the real eleven, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 13 stand before ledger 2 2ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+   × A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > the fixture chain, assembled, reads with no offence: its schema files, its function files — its own three and the real chain's two it carries since piece 16 (fixtures/the-chains.ts) — and its reference files — its own and the real chain's three it carries since piece 17 0ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ upgrade/upgraded.test.ts (13 tests | 12 failed) 34915ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  33210ms
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte 3ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 read twice by the library, and once through a connection whose own settings are hostile: the same bytes 1ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read 1ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.9 (§10.1 row 10) rows --kept, its raw stdout byte for byte, final newline and all: ROWS_KEPT against C.6's text; ROWS_RED against b.rows.txt — C.5's difference 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after 1ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+ ✓ upgrade/chain-at-bent.test.ts (18 tests) 343ms
+ ✓ upgrade/chain-at.test.ts (24 tests) 243ms
+ ❯ snapshot/a-file-left-out.test.ts (6 tests | 5 failed) 34641ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  32712ms
+   × piece 6a — a file left out, on a second fresh instance, in order > C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines 3ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+   × piece 6a — a file left out, on a second fresh instance, in order > C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body 0ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+   × piece 6a — a file left out, on a second fresh instance, in order > C.3 the fixture's own reference file left out: the pass answers reference=3 — the real chain's three vocabularies it carries, already equal — and writes nothing; the rows C.1 wrote into the fixture's table stand, so the check reads them, equal 0ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+   × piece 6a — a file left out, on a second fresh instance, in order > C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road 0ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+   × piece 6a — a file left out, on a second fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+ ❯ upgrade/clean.test.ts (5 tests | 4 failed) 34310ms
+   ✓ piece 6b — B on a fresh instance: clean > fresh makes an instance: INSTANCE_UP, listed  32606ms
+   × piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL 3ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+   × piece 6b — B on a fresh instance: clean > rows holds the holding's row of os.companies, the three rows of os.liveness, none observed, the seeded row, no row of os.parts, the five rows of os.principals and the clock's version row: the text written here, printed by the command and answered by the library 1ms
+     → not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6b — B on a fresh instance: clean > C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before 0ms
+     → not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6b — B on a fresh instance: clean > down → INSTANCE_DOWN 0ms
+     → not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ❯ snapshot/on-a-fresh-instance.test.ts (68 tests | 67 failed) 34007ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  31793ms
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL 297ms
+     → CHAIN_GREEN applied=9 standing=9 functions=4 reference=0
+[chain] disk: 9 files
+[chain] ledger: none stands
+[chain] pending: 9 files
+[chain] ledger: made
+[chain] 0001-roles.sql …
+[chain] 0001-roles.sql — 0.0 s
+[chain] 0002-os.sql …
+[chain] 0002-os.sql — 0.0 s
+[chain] 0003-definer-functions-closed.sql …
+[chain] 0003-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] 0006-clock.sql …
+[chain] 0006-clock.sql — 0.0 s
+[chain] 0007-clock-engine.sql …
+[chain] 0007-clock-engine.sql — 0.0 s
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=9 standing=9 func…' to be 'CHAIN_GREEN applied=11 standing=11 fu…' // Object.is equality
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read twice by the library, and once by the command's stdout: the same bytes, the committed text's 1ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read through a connection whose own settings are hostile (search_path holding os, DateStyle, IntervalStyle, TimeZone, bytea_output, quote_all_identifiers, extra_float_digits=0): the same bytes 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read only: through a session that cannot write (default_transaction_read_only=on) the same bytes, and nothing that stands moved 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, fn_actor.sql; put back: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors the fixture chain holds no file of — the broadcast's and the beat's — dropped by the owner (the other two, os.fn_actor() and os.fn_is_ceo(), are the fixture chain's own files too since piece 16); the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.7 nothing stands unseen: every relation, live column, routine, type, constraint, trigger, policy and index the test reads in the covered schemas is named by a line 1ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in 1ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3) 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a door's own search path names it: the two doors of the real chain the fixture chain carries since piece 16 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 9 the reader's own statements, recorded in process: the guard's, then start transaction … read only, the ten set local before any read, nothing that writes, locks or sets a role, the rollback last 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal 1ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ❯ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests | 2 failed) 35412ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  32425ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; the shapes planted — a quoted schema, a definer procedure with a quoted name, a quoted INOUT and a VARIADIC argument, a procedure with an OUT argument alone, one name with an open form whose argument is a type of the test's own and a form restricted to authenticated, an open function that carries another role's grant option, a quoted role, an open invoker function, an open definer function in os_chain and one in a schema os_owner owns — each read as written down by hand; a new session of the installer searches a schema of the test's own alone, where the type's name leads to a decoy 213ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — C1's still open; dropped and seen gone, the file's text is not refused  439ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused  349ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 a function and a procedure of one name, as the audit named them — f(integer) and a procedure f(integer, OUT integer) — cannot stand together: the server refuses the second, function "one_name" already exists with same argument types; nothing of the try is left 33ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 a function and a procedure of one name that do stand, both open — f(integer, integer) and a procedure f(integer, OUT integer): planted beside C1's shapes and left standing for the chain's third file; each read as written down by hand, the procedure by its input argument alone; no other routine moved, the ledger at the first two files 44ms
+   × piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the four doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid 255ms
+     → CHAIN_GREEN applied=7 standing=9 functions=4 reference=0
+[chain] disk: 9 files
+[chain] ledger: 2 files
+[chain] pending: 7 files
+[chain] 0003-definer-functions-closed.sql …
+[chain] 0003-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] 0006-clock.sql …
+[chain] 0006-clock.sql — 0.0 s
+[chain] 0007-clock-engine.sql …
+[chain] 0007-clock-engine.sql — 0.0 s
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=7 standing=9 func…' to be 'CHAIN_GREEN applied=9 standing=11 fun…' // Object.is equality
+   × piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "C1 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the four doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid" failed before it
+ ❯ outside/on-a-fresh-instance.test.ts (28 tests | 21 failed) 39509ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  32042ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1 an inventory obeys its form; its read and left-out lines name every relation of kind r in pg_catalog; five read lines are the test's own counts; nothing is in before the chain; read twice, and by the library, the same bytes — kept aside  3021ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1b (piece 7b) the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; outside --before <fresh> prints the first line alone; no routine's ACL outside the new side moved  1318ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1d (piece 7b) before the third file a routine the installer makes is born open: the installer holds no default privilege of its own on routines; a definer function it makes outside the new side — in public, and in a schema of its own — stores no ACL and takes its owner's default, PUBLIC's EXECUTE among it; rolled back 15ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1e (piece 7b) before the third file PUBLIC may execute no SECURITY DEFINER routine outside the new side; the reading bites: one planted open, rolled back, is named alone 55ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1c (piece 7b §5 T1.8) the wrong role fails and changes nothing: an open definer function planted by the installer, then the third file's text as os_owner, in one transaction rolled back → refused, naming that function and no other; outside still the first line alone, no routine's ACL moved  1132ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1f (piece 7b §5 T1.8) the wrong role fails where nothing is open: the third file's text as os_owner, nothing planted, in one transaction rolled back → refused by the server, 42501, at its default-privilege statement; neither os_owner's nor the installer's database-wide default privileges on routines differ from just before, by pg_default_acl read on the same session 10ms
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in 251ms
+     → CHAIN_GREEN applied=7 standing=9 functions=4 reference=0
+[chain] disk: 9 files
+[chain] ledger: 2 files
+[chain] pending: 7 files
+[chain] 0003-definer-functions-closed.sql …
+[chain] 0003-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] 0006-clock.sql …
+[chain] 0006-clock.sql — 0.0 s
+[chain] 0007-clock-engine.sql …
+[chain] 0007-clock-engine.sql — 0.0 s
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=7 standing=9 func…' to be 'CHAIN_GREEN applied=9 standing=11 fun…' // Object.is equality
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2b (piece 7b §5 T1.5) every line B.2 accepts from the third file, by a query of the test's own: the installer's default privileges on routines, in every schema of the database, give EXECUTE to the installer alone — no grant option, granted by itself, no item of PUBLIC; no routine's ACL outside the new side differs from the fresh instance's 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2e (piece 7b) after the chain a routine the installer makes is born closed: the same two definer functions — in public, and in a schema of its own — store an ACL of the installer's one item, no item of PUBLIC; rolled back 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2f (piece 7b) after the chain PUBLIC may execute no SECURITY DEFINER routine outside the new side; the reading bites: one planted open, rolled back, is named alone 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the three policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast, and since the ninth file (piece 16) only where os.fn_is_ceo() says the reader is the CEO; os_broadcast_send lets os_owner insert a private os: broadcast, and os_broadcast_send_only, restrictive, lets it insert nothing else, each its one predicate, a send policy's also asking an event named, a payload that is an object and its id the row's — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table, and since the ninth file on os.fn_is_ceo(); each send policy on the columns event, extension, id, payload, private and topic and the table, and on no function of pg_catalog; and the owner of os's one item on the table, INSERT by its owner supabase_realtime_admin, not to be handed on, and none on a column: of the table's privileges it may INSERT and nothing else 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.2i (piece 16) every line B.2 accepts from the ninth file, by a query of the test's own: the read policy on realtime.messages rests on os.fn_is_ceo() and on realtime.topic(), each a normal dependency — the door os_owner's, a definer, answering a boolean, callable by authenticated and its owner; authenticator's own settings for every database are the platform's three and pgrst.db_schemas=os — the one schema the data API serves; authenticated's are its statement timeout of 8s alone, as the platform had it — no line 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.3 the real chain's two doors the fixture chain holds no file of dropped by the owner (os.fn_actor() and os.fn_is_ceo() are the fixture chain's own files too since piece 16); chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+   × piece 6c — what a build changes outside os, on a fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+ ❯ upgrade/without-the-bench.test.ts (102 tests | 2 failed) 5490ms
+   ✓ A.1 keptOf — rows > equal texts: nothing lost, nothing back, the counts of before 1ms
+   ✓ A.1 keptOf — rows > the first line alone against the first line alone: zero rows, zero sequences 0ms
+   ✓ A.1 keptOf — rows > a column added costs nothing: every key of before is held, with its value 0ms
+   ✓ A.1 keptOf — rows > a row added, and a table added, cost nothing 0ms
+   ✓ A.1 keptOf — rows > a value changed: one `-` for the row before, one `+` for what it became; the rows that answered are not named 0ms
+   ✓ A.1 keptOf — rows > a value inside a nested JSON value that gained a key is a changed value: only a row's own keys may be added 0ms
+   ✓ A.1 keptOf — rows > a row deleted: its `-` alone — every row left in its table answered for one 0ms
+   ✓ A.1 keptOf — rows > a table gone — or emptied, or renamed — loses every row of it; the rows of another table are not named 0ms
+   ✓ A.1 keptOf — rows > a column gone loses every row of its table, each beside the row of after that answered for none 0ms
+   ✓ A.1 keptOf — rows > a column retyped — its value's JSON changed — loses the rows whose value changed 0ms
+   ✓ A.1 keptOf — rows > rows are a multiset: two equal rows against one lose one; two against two lose none 0ms
+   ✓ A.1 keptOf — rows > one row of after answers for one row of before at most: two rows of before that it would each match lose one 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a number's text changed with its value unchanged — 12.5000 to 12.5, 1.0 to 1, 1e-7 to 0.0000001 — loses the row, `-` and `+` printed 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > two rows that differ only in a digit a double cannot hold, unchanged while a column is added: both kept 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > after holds the …0001 row twice and no …0002: one row lost — a value rounded through a double would have kept it 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a row's keys are a set: the same keys in another order are kept, with a key added too 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a string holding \", \\ and \n escapes and an é is equal to itself 0ms
+   ✓ A.1 keptOf — equal is printed the same (the lead's reading of §5) > a string that differs only inside an escape — \n becomes \t — loses its row 0ms
+   ✓ A.1 keptOf — sequences > further on is kept: ascending higher, descending lower, and `called` from f to t at the same value 0ms
+   ✓ A.1 keptOf — sequences > behind, ascending: its line of before and its line of after 0ms
+   ✓ A.1 keptOf — sequences > behind, descending: a higher last_value 0ms
+   ✓ A.1 keptOf — sequences > `called` gone back from t to f at the same value; sorted by the line after its sign, so the `+` comes first 0ms
+   ✓ A.1 keptOf — sequences > a sequence gone: its line of before alone 0ms
+   ✓ A.1 keptOf — the lists' order and the counts > lost across tables and back apart, each sorted by the line after its sign — `x": 0` before `x": 2`, `os.p 6` before `os.p 7` before `os.q`; the rows of a table that lost none are not named; the counts are the lines of before 0ms
+   ✓ A.1 keptOf — the lists' order and the counts > sorted by UTF-8 bytes, not by UTF-16 code units: U+FF01 before U+1F600 0ms
+   ✓ A.2 rows --kept refuses before any connection > no instance stands while these cases run 0ms
+   ✓ A.2 rows --kept refuses before any connection > a file that is absent → ROWS_REFUSED no-before, exit 2 88ms
+   ✓ A.2 rows --kept refuses before any connection > a directory → ROWS_REFUSED no-before, exit 2 88ms
+   ✓ A.2 rows --kept refuses before any connection > a file that cannot be read → ROWS_REFUSED no-before, exit 2 91ms
+   ✓ A.2 rows --kept refuses before any connection > the absent file is still absent after the refusal: the command never writes a file 87ms
+   ✓ A.2 rows --kept refuses before any connection > no bytes at all → ROWS_REFUSED before-malformed, exit 2 88ms
+   ✓ A.2 rows --kept refuses before any connection > a first line that is not rows-format 1 → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > a snapshot's text, not a rows' text → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ A.2 rows --kept refuses before any connection > a first line missing → ROWS_REFUSED before-malformed, exit 2 88ms
+   ✓ A.2 rows --kept refuses before any connection > a line out of order → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ A.2 rows --kept refuses before any connection > out of order by UTF-8 bytes, though in order by UTF-16 code units → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > a carriage return ending each line → ROWS_REFUSED before-malformed, exit 2 90ms
+   ✓ A.2 rows --kept refuses before any connection > a carriage return inside a line → ROWS_REFUSED before-malformed, exit 2 88ms
+   ✓ A.2 rows --kept refuses before any connection > no final newline → ROWS_REFUSED before-malformed, exit 2 90ms
+   ✓ A.2 rows --kept refuses before any connection > an empty line → ROWS_REFUSED before-malformed, exit 2 92ms
+   ✓ A.2 rows --kept refuses before any connection > an empty last line → ROWS_REFUSED before-malformed, exit 2 94ms
+   ✓ A.2 rows --kept refuses before any connection > a byte-order mark before the first line → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ A.2 rows --kept refuses before any connection > a byte that is never UTF-8 (0xff) → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > a continuation byte with nothing before it (0x80) → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > a character cut short (0xe2 0x82) → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ A.2 rows --kept refuses before any connection > an overlong spelling of '/' (0xc0 0xaf) → ROWS_REFUSED before-malformed, exit 2 90ms
+   ✓ A.2 rows --kept refuses before any connection > a row held twice, side by side, is no malformation: answered as the file holding it once is, by the refused connection 183ms
+   ✓ A.2 rows --kept refuses before any connection > the first line alone is a rows' text (a database with no covered schema): no refusal, the refused connection 91ms
+   ✓ A.2 the usage lines > rows extra → its own usage line, exit 2 91ms
+   ✓ A.2 the usage lines > rows --kept → its own usage line, exit 2 88ms
+   ✓ A.2 the usage lines > rows --kept a b → its own usage line, exit 2 90ms
+   ✓ A.2 the usage lines > rows --kept a --kept b → its own usage line, exit 2 87ms
+   ✓ A.2 the usage lines > rows --check a → its own usage line, exit 2 90ms
+   ✓ A.2 the usage lines > rows --root a → its own usage line, exit 2 88ms
+   ✓ A.2 the usage lines > rows --kept --kept → its own usage line, exit 2 89ms
+   ✓ A.2 the usage lines > snapshot extra → snapshot's usage line, unchanged, exit 2 90ms
+   ✓ A.2 the usage lines > snapshot --kept a → snapshot's usage line, unchanged, exit 2 94ms
+   ✓ A.2 the usage lines > no word, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 89ms
+   ✓ A.2 the usage lines > row, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 89ms
+   ✓ A.2 the usage lines > Rows, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 86ms
+   ✓ A.2 the usage lines > kept, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 88ms
+   ✓ A.2 the usage lines > --kept a, none of up, snapshot or rows → piece 3's usage line unchanged, exit 2 86ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > the judge is seen to work first: it finds each offence planted in a text that is otherwise in the form 1ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > expected/a.rows.txt: the first line, sorted by bytes, no \r, no empty line, a final newline, only row and sequence-position lines of their shapes 0ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > expected/b.rows.txt: the first line, sorted by bytes, no \r, no empty line, a final newline, only row and sequence-position lines of their shapes 0ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > a.rows.txt holds the holding's row of os.companies the real chain seeds (piece 17), the three rows of os.liveness, the five rows given, the five rows of os.principals the real chain seeds, the clock's version row and the two sequences; b.rows.txt the same one, three, five, five and one, the seeded row and the same two 0ms
+   ✓ A.3 the rows' texts obey SPEC §4's form and hold only its two kinds of line > an upgrade keeps what was observed: b.rows.txt holds a.rows.txt's three rows of os.liveness, byte for byte — the engine's answering, the executor's failed with its text, the intake's never observed 0ms
+   ✓ A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > the first line, sorted by bytes, no \r, no empty line, no double space outside a last field, a final newline, every line of 6a §4.3's kinds and shapes 3ms
+   ✓ A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > against 6a's committed fixture text: out the lines A's next_ticket, count_parts body and two vocabulary rows made; in the lines B's files make 1ms
+   × A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > its ledger carries each schema file's SHA-256, as the runner writes it: the real eleven, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 to ledger 14 stand before ledger 2 3ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+   × A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > B's root and C's, assembled, read with no offence: fourteen and fifteen schema files, A's five function files — its own three and the real chain's two it carries since piece 16 — with B's two, B's reference file beside the real chain's three A carries since piece 17 1ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+   ✓ A.3 real/from.txt (SPEC §7) > is forty lower-case hex digits and one newline 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > ascending to descending, last_value and called the same — 110 called t both — the audit's case: back holds the - line of before and the + line of after 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > descending to ascending, last_value and called the same: back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > ascending to descending with a last_value further on by the old direction (110 to 120): still back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > descending to ascending with a last_value further on by the old direction (-10 to -20): still back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > called gone from f to t with the direction changed — further on by every other measure: still back 0ms
+   ✓ §10.1 row 1 — a sequence whose direction changed is back (SOL A2) > the direction the same, further on: kept — the rule bites only on a turn 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > two rows that differ only in a nested object's key order: lost, `-` and `+` printed 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > two rows that differ only in white space inside a nested object: lost 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > two rows that differ only in white space inside a nested array: lost 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > "é" against "\u00e9" under a row's own key: lost — another text 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > "é" against "\u00e9" inside a nested value: lost 0ms
+   ✓ §10.1 row 6 — under a row's own key a value is compared as its text stands (SOL B3) > the same nested text, the row's own keys in another order and one added: kept — a row's own keys are still a set 0ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table in before and none in after: lost holds 150,000 lines, the first and the last as written; under ten seconds  304ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table, all kept; under ten seconds  490ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > no instance stands while these cases run 0ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value with leading zeros: 000110 → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value of minus zero: -0 → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value of minus zero with leading zeros: -0010 → ROWS_REFUSED before-malformed, exit 2 90ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted name part holds a tab → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted table part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted schema part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted name part holds a $ → ROWS_REFUSED before-malformed, exit 2 91ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a row whose unquoted name part begins with a digit → ROWS_REFUSED before-malformed, exit 2 89ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a sequence whose unquoted name part holds an upper-case letter → ROWS_REFUSED before-malformed, exit 2 92ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding a tab → no refusal of the file: the refused connection 91ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding upper-case letters → no refusal of the file: the refused connection 90ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding a $ → no refusal of the file: the refused connection 93ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a quoted name part holding a space and a doubled quote → no refusal of the file: the refused connection 93ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > an unquoted name with an underscore and digits: _a1.b_2 → no refusal of the file: the refused connection 91ms
+   ✓ §10.1 row 6 — rows --kept refuses a spelling the server never prints > a last_value of 0, and a negative one → no refusal of the file: the refused connection 92ms
+ ❯ outside/without-the-bench.test.ts (146 tests | 1 failed) 6205ms
+   ✓ A outsideOf(before, after), on inventories written by hand > the hand's own texts are seen to be in the form first: every inventory and every outside text written here 3ms
+   ✓ A outsideOf(before, after), on inventories written by hand > two equal inventories → the first line alone 1ms
+   ✓ A outsideOf(before, after), on inventories written by hand > two inventories that read one catalogue of no row → the first line alone 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a row whose key stands only after → added row 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a row whose key stands only before → removed row 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a row whose key stands in both with another digest → changed row 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a key that holds two equal rows, after once → changed row 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a key that holds two equal rows, after twice → nothing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a key that holds two rows, one of them changed → one changed row 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a key that holds one row before and two after → one changed row, whatever the number of rows 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > held: a table's rows changed, a sequence gone, a sequence new 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > held: the word is part of the key — rows and position of one name are two keys 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an owner changed → its old line removed and its new one added 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > owner lines are a multiset of whole lines: twice before, once after → removed once 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a privilege added to an item that stood → its old item removed, its new one added 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an item for PUBLIC added → added acl, its grantee empty as the server prints it 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > acl lines are a multiset of whole lines: once before, twice after → added once 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > in lines are never read: every kind of in line changed, added and removed → the first line alone 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a thing out, then in → removed 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a thing in, then out → added 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an owner line out, then in → removed; an acl line in, then out → added 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a key whose out rows are the same and an in row is new beside them → nothing: each text is read by its own marks 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > read and left-out lines are not compared: other catalogues, another count (of in rows) 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > one of each, the lines sorted by their bytes 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > sorted by UTF-8 bytes, not by UTF-16 code units 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > pure: the same two texts give the same text, and neither is changed 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > the judge is seen to work: each malformed text below is one the form refuses 1ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: no bytes at all 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a snapshot's first line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: an outside text, not an inventory 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a first line missing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a line out of order 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: out of order by UTF-8 bytes, though in order by UTF-16 code units 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a carriage return ending each line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: no final newline 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: an empty line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: an empty last line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a line of no kind §4.2 names 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a row line marked neither in nor out 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: the auditor's: read pg_class 1 and no row line of pg_class 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a read line that counts one row too many 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a read line that counts one row too few 1ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a read line that counts the out rows alone, beside an in row 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: cut short at a line's end: the last catalogue's row gone, its read line standing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: a catalogue's rows with no read line, another's read line beside them 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: no read line at all, a row line standing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: no read line at all, an owner, an acl and a held line standing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > a before that is not an inventory's spelling throws: the first line alone: no read line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: no bytes at all 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a snapshot's first line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: an outside text, not an inventory 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a first line missing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a line out of order 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: out of order by UTF-8 bytes, though in order by UTF-16 code units 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a carriage return ending each line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: no final newline 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: an empty line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: an empty last line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a line of no kind §4.2 names 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a row line marked neither in nor out 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: the auditor's: read pg_class 1 and no row line of pg_class 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a read line that counts one row too many 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a read line that counts one row too few 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a read line that counts the out rows alone, beside an in row 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: cut short at a line's end: the last catalogue's row gone, its read line standing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: a catalogue's rows with no read line, another's read line beside them 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: no read line at all, a row line standing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: no read line at all, an owner, an acl and a held line standing 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > an after that is not an inventory's spelling throws: the first line alone: no read line 0ms
+   ✓ A outsideOf(before, after), on inventories written by hand > the auditor's own pair: read pg_class 1 with no row line of pg_class, against read pg_class 0 — thrown either way 0ms
+   ✓ A outside refuses before any connection > no instance stands while these cases run 0ms
+   ✓ A outside refuses before any connection > a before that is a file that is absent → OUTSIDE_REFUSED no-before, exit 2 89ms
+   ✓ A outside refuses before any connection > a before that is a directory → OUTSIDE_REFUSED no-before, exit 2 89ms
+   ✓ A outside refuses before any connection > a before that is a file that cannot be read → OUTSIDE_REFUSED no-before, exit 2 93ms
+   ✓ A outside refuses before any connection > a before with no bytes at all → OUTSIDE_REFUSED before-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > a before with a first line that is not inventory-format 1 → OUTSIDE_REFUSED before-malformed, exit 2 91ms
+   ✓ A outside refuses before any connection > a before with an outside text, not an inventory → OUTSIDE_REFUSED before-malformed, exit 2 91ms
+   ✓ A outside refuses before any connection > a before with a snapshot's text, not an inventory → OUTSIDE_REFUSED before-malformed, exit 2 92ms
+   ✓ A outside refuses before any connection > a before with a first line missing → OUTSIDE_REFUSED before-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > a before with a line out of order → OUTSIDE_REFUSED before-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > a before with out of order by UTF-8 bytes, though in order by UTF-16 code units → OUTSIDE_REFUSED before-malformed, exit 2 87ms
+   ✓ A outside refuses before any connection > a before with a carriage return ending each line → OUTSIDE_REFUSED before-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > a before with no final newline → OUTSIDE_REFUSED before-malformed, exit 2 90ms
+   ✓ A outside refuses before any connection > a before with an empty line → OUTSIDE_REFUSED before-malformed, exit 2 87ms
+   ✓ A outside refuses before any connection > a before with an empty last line → OUTSIDE_REFUSED before-malformed, exit 2 92ms
+   ✓ A outside refuses before any connection > a before with a byte-order mark before the first line → OUTSIDE_REFUSED before-malformed, exit 2 93ms
+   ✓ A outside refuses before any connection > a before with a byte that is never UTF-8 (0xff) → OUTSIDE_REFUSED before-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > a before with the auditor's: read pg_class 1 and no row line of pg_class → OUTSIDE_REFUSED before-malformed, exit 2 90ms
+   ✓ A outside refuses before any connection > a before with a read line that counts one row too many → OUTSIDE_REFUSED before-malformed, exit 2 90ms
+   ✓ A outside refuses before any connection > a before with a read line that counts one row too few → OUTSIDE_REFUSED before-malformed, exit 2 94ms
+   ✓ A outside refuses before any connection > a before with a read line that counts the out rows alone, beside an in row → OUTSIDE_REFUSED before-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > a before with cut short at a line's end: the last catalogue's row gone, its read line standing → OUTSIDE_REFUSED before-malformed, exit 2 87ms
+   ✓ A outside refuses before any connection > a before with a catalogue's rows with no read line, another's read line beside them → OUTSIDE_REFUSED before-malformed, exit 2 91ms
+   ✓ A outside refuses before any connection > a before with no read line at all, a row line standing → OUTSIDE_REFUSED before-malformed, exit 2 87ms
+   ✓ A outside refuses before any connection > a before with no read line at all, an owner, an acl and a held line standing → OUTSIDE_REFUSED before-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > a before with the first line alone: no read line → OUTSIDE_REFUSED before-malformed, exit 2 91ms
+   ✓ A outside refuses before any connection > an expected text that is absent, beside a good before → OUTSIDE_REFUSED no-expected, exit 2 91ms
+   ✓ A outside refuses before any connection > an expected text that is a directory, beside a good before → OUTSIDE_REFUSED no-expected, exit 2 89ms
+   ✓ A outside refuses before any connection > an expected text with no bytes at all, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 90ms
+   ✓ A outside refuses before any connection > an expected text with an inventory, not an outside text, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > an expected text with a first line that is not outside-format 1, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 92ms
+   ✓ A outside refuses before any connection > an expected text with a line out of order, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 89ms
+   ✓ A outside refuses before any connection > an expected text with a carriage return ending each line, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 88ms
+   ✓ A outside refuses before any connection > an expected text with no final newline, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 92ms
+   ✓ A outside refuses before any connection > an expected text with an empty line, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 91ms
+   ✓ A outside refuses before any connection > an expected text with a byte-order mark before the first line, beside a good before → OUTSIDE_REFUSED expected-malformed, exit 2 90ms
+   ✓ A outside refuses before any connection > the before is judged first: both absent → no-before; a malformed before beside an absent expected text → before-malformed 178ms
+   ✓ A outside refuses before any connection > the files are not written: an absent before and an absent expected text are still absent after the refusals 176ms
+   ✓ A outside refuses before any connection > a good before, alone and with each committed expected text: no refusal of the files — the refused connection 276ms
+   ✓ A outside refuses before any connection > one catalogue read and no row is an inventory: no refusal, the refused connection 93ms
+   ✓ A outside refuses before any connection > inventory with no instance standing: no text at all on stdout — a text is whole or there is none — and the refused connection 92ms
+   ✓ A the usage lines > inventory extra → its own usage line, exit 2 89ms
+   ✓ A the usage lines > inventory --before a → its own usage line, exit 2 88ms
+   ✓ A the usage lines > inventory --check a → its own usage line, exit 2 88ms
+   ✓ A the usage lines > outside → its own usage line, exit 2 88ms
+   ✓ A the usage lines > outside --before → its own usage line, exit 2 89ms
+   ✓ A the usage lines > outside --check a → its own usage line, exit 2 90ms
+   ✓ A the usage lines > outside --check a --before b (the options out of order) → its own usage line, exit 2 90ms
+   ✓ A the usage lines > outside --before a --before b → its own usage line, exit 2 90ms
+   ✓ A the usage lines > outside --before a --check → its own usage line, exit 2 88ms
+   ✓ A the usage lines > outside --before a --check b --check c → its own usage line, exit 2 88ms
+   ✓ A the usage lines > outside --before a extra → its own usage line, exit 2 89ms
+   ✓ A the usage lines > outside --before a --check b extra → its own usage line, exit 2 88ms
+   ✓ A the usage lines > outside --before --check a → its own usage line, exit 2 92ms
+   ✓ A the usage lines > outside --kept a → its own usage line, exit 2 90ms
+   ✓ A the usage lines > outside extra → its own usage line, exit 2 88ms
+   ✓ A the usage lines > snapshot's and rows' usage lines are unchanged  351ms
+   ✓ A the usage lines > Inventory, none of the command's calls → piece 3's usage line unchanged, exit 2 87ms
+   ✓ A the usage lines > inventories, none of the command's calls → piece 3's usage line unchanged, exit 2 88ms
+   ✓ A the usage lines > Outside, none of the command's calls → piece 3's usage line unchanged, exit 2 90ms
+   ✓ A the usage lines > outsides, none of the command's calls → piece 3's usage line unchanged, exit 2 90ms
+   ✓ A the usage lines > --before a, none of the command's calls → piece 3's usage line unchanged, exit 2 88ms
+   ✓ A the usage lines > --check a, none of the command's calls → piece 3's usage line unchanged, exit 2 91ms
+   ✓ A the three expected texts obey the outside text's form > the judges are seen to work first: each finds the offence planted in a text that is otherwise in the form 1ms
+   ✓ A the three expected texts obey the outside text's form > expected/real.outside.txt is the real chain's third file, its fifth and its ninth, and no other line: the installer's default privileges on routines, database-wide — its row and its one item, EXECUTE for itself — 2; the fifth file's three policies on realtime.messages, the seventeen rows they depend by and os_owner's INSERT on the table — 21; the ninth file's row of pg_depend of the read policy on os.fn_is_ceo() and authenticator's settings changed — 2 0ms
+   ✓ A the three expected texts obey the outside text's form > expected/real.outside.txt: the first line, sorted by bytes, no \r, no empty line, a final newline, only §4.3's lines of their shapes, no digest, a key once 0ms
+   ✓ A the three expected texts obey the outside text's form > expected/fixture.outside.txt: the first line, sorted by bytes, no \r, no empty line, a final newline, only §4.3's lines of their shapes, no digest, a key once 0ms
+   ✓ A the three expected texts obey the outside text's form > expected/further.outside.txt: the first line, sorted by bytes, no \r, no empty line, a final newline, only §4.3's lines of their shapes, no digest, a key once 0ms
+   ✓ A the three expected texts obey the outside text's form > the judge of what a line is for is seen to work 0ms
+   ✓ A the three expected texts obey the outside text's form > expected/real.outside.txt holds no line for anything inside os or os_chain, or of a chain role 0ms
+   ✓ A the three expected texts obey the outside text's form > expected/fixture.outside.txt holds no line for anything inside os or os_chain, or of a chain role 0ms
+   ✓ A the three expected texts obey the outside text's form > expected/further.outside.txt holds no line for anything inside os or os_chain, or of a chain role 0ms
+   ✓ A the three expected texts obey the outside text's form > fixture.outside.txt is real.outside.txt and more: every line of the real chain's text stands in it — the fixture chain is the real chain, then its own files 0ms
+   ✓ A the three expected texts obey the outside text's form > further.outside.txt is fixture.outside.txt and more: every line of the fixture's text stands in it — 9006 changes nothing 9004 made so that a line of it changes 0ms
+   ✓ A the three expected texts obey the outside text's form > the judge of two readings of the routines' ACLs is seen to work: a stored ACL for a default one of the same items, an item more, a routine in one reading alone — each named, sorted by bytes; equal readings, none 0ms
+   × A the three expected texts obey the outside text's form > the further root, assembled, reads with no offence: revision B's fourteen schema files, then 9006 3ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 118 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in
+AssertionError: CHAIN_GREEN applied=7 standing=9 functions=4 reference=0
+[chain] disk: 9 files
+[chain] ledger: 2 files
+[chain] pending: 7 files
+[chain] 0003-definer-functions-closed.sql …
+[chain] 0003-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] 0006-clock.sql …
+[chain] 0006-clock.sql — 0.0 s
+[chain] 0007-clock-engine.sql …
+[chain] 0007-clock-engine.sql — 0.0 s
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=7 standing=9 func…' to be 'CHAIN_GREEN applied=9 standing=11 fun…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m9[27m standing=[7m11[27m functions=4 reference=[7m3[27m"[39m
+Received: [31m"CHAIN_GREEN applied=[7m7[27m standing=[7m9[27m functions=4 reference=[7m0[27m"[39m
+
+ ❯ expectChainSaid snapshot/fixtures/changes.ts:81:87
+     79| /** The answer of a chain run that is green: `CHAIN_GREEN …` exactly, …
+     80| export function expectChainSaid(said: { code: number; lines: string[];…
+     81|   expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.s…
+       |                                                                                       ^
+     82|   expect(said.code).toBe(code);
+     83| }
+ ❯ outside/cases/the-build.ts:111:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/118]⎯
+
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2b (piece 7b §5 T1.5) every line B.2 accepts from the third file, by a query of the test's own: the installer's default privileges on routines, in every schema of the database, give EXECUTE to the installer alone — no grant option, granted by itself, no item of PUBLIC; no routine's ACL outside the new side differs from the fresh instance's
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2e (piece 7b) after the chain a routine the installer makes is born closed: the same two definer functions — in public, and in a schema of its own — store an ACL of the installer's one item, no item of PUBLIC; rolled back
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2f (piece 7b) after the chain PUBLIC may execute no SECURITY DEFINER routine outside the new side; the reading bites: one planted open, rolled back, is named alone
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2d (piece 9) every line B.2 accepts from the fifth file, by a query of the test's own: the three policies on realtime.messages — os_broadcast_read lets authenticated select an os: broadcast, and since the ninth file (piece 16) only where os.fn_is_ceo() says the reader is the CEO; os_broadcast_send lets os_owner insert a private os: broadcast, and os_broadcast_send_only, restrictive, lets it insert nothing else, each its one predicate, a send policy's also asking an event named, a payload that is an object and its id the row's — and each row of pg_depend each stands on: the read policy on realtime.topic(), the column extension and the table, and since the ninth file on os.fn_is_ceo(); each send policy on the columns event, extension, id, payload, private and topic and the table, and on no function of pg_catalog; and the owner of os's one item on the table, INSERT by its owner supabase_realtime_admin, not to be handed on, and none on a column: of the table's privileges it may INSERT and nothing else
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2i (piece 16) every line B.2 accepts from the ninth file, by a query of the test's own: the read policy on realtime.messages rests on os.fn_is_ceo() and on realtime.topic(), each a normal dependency — the door os_owner's, a definer, answering a boolean, callable by authenticated and its owner; authenticator's own settings for every database are the platform's three and pgrst.db_schemas=os — the one schema the data API serves; authenticated's are its statement timeout of 8s alone, as the platform had it — no line
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.3 the real chain's two doors the fixture chain holds no file of dropped by the owner (os.fn_actor() and os.fn_is_ceo() are the fixture chain's own files too since piece 16); chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal
+ FAIL  outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/118]⎯
+
+ FAIL  outside/the-third-file-on-a-fresh-instance.test.ts > piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the four doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid
+AssertionError: CHAIN_GREEN applied=7 standing=9 functions=4 reference=0
+[chain] disk: 9 files
+[chain] ledger: 2 files
+[chain] pending: 7 files
+[chain] 0003-definer-functions-closed.sql …
+[chain] 0003-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] 0006-clock.sql …
+[chain] 0006-clock.sql — 0.0 s
+[chain] 0007-clock-engine.sql …
+[chain] 0007-clock-engine.sql — 0.0 s
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=7 standing=9 func…' to be 'CHAIN_GREEN applied=9 standing=11 fun…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m9[27m standing=[7m11[27m functions=4 reference=[7m3[27m"[39m
+Received: [31m"CHAIN_GREEN applied=[7m7[27m standing=[7m9[27m functions=4 reference=[7m0[27m"[39m
+
+ ❯ expectChainSaid snapshot/fixtures/changes.ts:81:87
+     79| /** The answer of a chain run that is green: `CHAIN_GREEN …` exactly, …
+     80| export function expectChainSaid(said: { code: number; lines: string[];…
+     81|   expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.s…
+       |                                                                                       ^
+     82|   expect(said.code).toBe(code);
+     83| }
+ ❯ outside/cases/the-third-file-on-shapes.ts:146:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/118]⎯
+
+ FAIL  outside/the-third-file-on-a-fresh-instance.test.ts > piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "C1 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the four doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/118]⎯
+
+ FAIL  outside/without-the-bench.test.ts > A the three expected texts obey the outside text's form > the further root, assembled, reads with no offence: revision B's fourteen schema files, then 9006
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ snapshot/fixtures/the-chains.ts:139:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:139:52
+ ❯ rootB upgrade/fixtures/the-roots.ts:54:16
+ ❯ rootFurther outside/fixtures/the-outside.ts:36:16
+ ❯ outside/cases/the-texts.ts:123:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/118]⎯
+
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ snapshot/fixtures/the-chains.ts:139:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:139:52
+ ❯ rootB upgrade/fixtures/the-roots.ts:54:16
+ ❯ upgrade/clean.test.ts:57:57
+ ❯ bench/fixtures/ordered-steps.ts:16:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/118]⎯
+
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > rows holds the holding's row of os.companies, the three rows of os.liveness, none observed, the seeded row, no row of os.parts, the five rows of os.principals and the clock's version row: the text written here, printed by the command and answered by the library
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > down → INSTANCE_DOWN
+Error: not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/118]⎯
+
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ snapshot/fixtures/the-chains.ts:139:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:139:52
+ ❯ rootA upgrade/fixtures/the-roots.ts:50:36
+ ❯ upgrade/upgraded.test.ts:87:57
+ ❯ bench/fixtures/ordered-steps.ts:16:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/118]⎯
+
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 read twice by the library, and once through a connection whose own settings are hostile: the same bytes
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.9 (§10.1 row 10) rows --kept, its raw stdout byte for byte, final newline and all: ROWS_KEPT against C.6's text; ROWS_RED against b.rows.txt — C.5's difference
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/118]⎯
+
+ FAIL  upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > its ledger carries each schema file's SHA-256, as the runner writes it: the real eleven, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 to ledger 14 stand before ledger 2
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ upgrade/cases/the-texts.ts:97:125
+ ❯ upgrade/cases/the-texts.ts:97:65
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/118]⎯
+
+ FAIL  upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > B's root and C's, assembled, read with no offence: fourteen and fifteen schema files, A's five function files — its own three and the real chain's two it carries since piece 16 — with B's two, B's reference file beside the real chain's three A carries since piece 17
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ snapshot/fixtures/the-chains.ts:139:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:139:52
+ ❯ rootB upgrade/fixtures/the-roots.ts:54:16
+ ❯ upgrade/cases/the-texts.ts:103:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/118]⎯
+
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ snapshot/fixtures/the-chains.ts:139:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:139:52
+ ❯ snapshot/a-file-left-out.test.ts:47:18
+ ❯ bench/fixtures/ordered-steps.ts:16:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/118]⎯
+
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.3 the fixture's own reference file left out: the pass answers reference=3 — the real chain's three vocabularies it carries, already equal — and writes nothing; the rows C.1 wrote into the fixture's table stand, so the check reads them, equal
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/118]⎯
+
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL
+AssertionError: CHAIN_GREEN applied=9 standing=9 functions=4 reference=0
+[chain] disk: 9 files
+[chain] ledger: none stands
+[chain] pending: 9 files
+[chain] ledger: made
+[chain] 0001-roles.sql …
+[chain] 0001-roles.sql — 0.0 s
+[chain] 0002-os.sql …
+[chain] 0002-os.sql — 0.0 s
+[chain] 0003-definer-functions-closed.sql …
+[chain] 0003-definer-functions-closed.sql — 0.0 s
+[chain] 0004-liveness.sql …
+[chain] 0004-liveness.sql — 0.0 s
+[chain] 0005-broadcast.sql …
+[chain] 0005-broadcast.sql — 0.0 s
+[chain] 0006-clock.sql …
+[chain] 0006-clock.sql — 0.0 s
+[chain] 0007-clock-engine.sql …
+[chain] 0007-clock-engine.sql — 0.0 s
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 0 files
+: expected 'CHAIN_GREEN applied=9 standing=9 func…' to be 'CHAIN_GREEN applied=11 standing=11 fu…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m11[27m standing=[7m11[27m functions=4 reference=[7m3[27m"[39m
+Received: [31m"CHAIN_GREEN applied=[7m9[27m standing=[7m9[27m functions=4 reference=[7m0[27m"[39m
+
+ ❯ expectChainSaid snapshot/fixtures/changes.ts:81:87
+     79| /** The answer of a chain run that is green: `CHAIN_GREEN …` exactly, …
+     80| export function expectChainSaid(said: { code: number; lines: string[];…
+     81|   expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.s…
+       |                                                                                       ^
+     82|   expect(said.code).toBe(code);
+     83| }
+ ❯ snapshot/cases/clean.ts:73:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/118]⎯
+
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read twice by the library, and once by the command's stdout: the same bytes, the committed text's
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read through a connection whose own settings are hostile (search_path holding os, DateStyle, IntervalStyle, TimeZone, bytea_output, quote_all_identifiers, extra_float_digits=0): the same bytes
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read only: through a session that cannot write (default_transaction_read_only=on) the same bytes, and nothing that stands moved
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, fn_actor.sql; put back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors the fixture chain holds no file of — the broadcast's and the beat's — dropped by the owner (the other two, os.fn_actor() and os.fn_is_ceo(), are the fixture chain's own files too since piece 16); the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.7 nothing stands unseen: every relation, live column, routine, type, constraint, trigger, policy and index the test reads in the covered schemas is named by a line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a door's own search path names it: the two doors of the real chain the fixture chain carries since piece 16
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 9 the reader's own statements, recorded in process: the guard's, then start transaction … read only, the ten set local before any read, nothing that writes, locks or sets a role, the rollback last
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN
+Error: not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/118]⎯
+
+ FAIL  snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 and ledger 11 stand before ledger 2
+AssertionError: expected [ '0001-roles.sql', …(8) ] to deeply equal [ '0001-roles.sql', …(10) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -6,8 +6,6 @@[39m
+[2m    "0005-broadcast.sql",[22m
+[2m    "0006-clock.sql",[22m
+[2m    "0007-clock-engine.sql",[22m
+[2m    "0008-principals.sql",[22m
+[2m    "0009-his-sign-in.sql",[22m
+[32m-   "0010-who-is-dealt-with.sql",[39m
+[32m-   "0011-accounts.sql",[39m
+[2m  ][22m
+
+ ❯ snapshot/without-the-bench.test.ts:239:19
+    237|   it("real: the files of db/schema, by position — in the text's order …
+    238|     const names = readChain(REAL_ROOT).files.map((file) => file.name);
+    239|     expect(names).toEqual([...REAL_SCHEMA_FILES]);
+       |                   ^
+    240|     expect(ledgerLines(EXPECTED_REAL)).toEqual(sortedByBytes(expectedL…
+    241|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/118]⎯
+
+ FAIL  snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the vocabulary files of db/reference, by name — the ones the fixture chain carries (piece 17)
+AssertionError: expected [] to deeply equal [ 'channel_kinds.json', …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "channel_kinds.json",[39m
+[32m-   "platforms.json",[39m
+[32m-   "relationship_kinds.json",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ snapshot/without-the-bench.test.ts:246:56
+    244|     const passes = readPasses(REAL_ROOT);
+    245|     expect(passes.offences).toEqual([]);
+    246|     expect(passes.reference?.map((file) => file.name)).toEqual([...REA…
+       |                                                        ^
+    247|   });
+    248| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/118]⎯
+
+ FAIL  snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > fixture: the real eleven, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 13 stand before ledger 2
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ snapshot/without-the-bench.test.ts:235:71
+ ❯ expectedLedger snapshot/without-the-bench.test.ts:235:11
+ ❯ snapshot/without-the-bench.test.ts:250:65
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/118]⎯
+
+ FAIL  snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > the fixture chain, assembled, reads with no offence: its schema files, its function files — its own three and the real chain's two it carries since piece 16 (fixtures/the-chains.ts) — and its reference files — its own and the real chain's three it carries since piece 17
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-qVF09j/candidate/db/schema/0010-who-is-dealt-with.sql'
+ ❯ bytesOf snapshot/fixtures/the-chains.ts:105:43
+    103| export const LEFT_OUT_REFERENCE = "kinds.json";
+    104| 
+    105| const bytesOf = (path: string): Buffer => readFileSync(path);
+       |                                           ^
+    106| 
+    107| /** What a schema file of the fixture chain holds: the real chain's fr…
+ ❯ schemaFileOfTheFixture snapshot/fixtures/the-chains.ts:110:10
+ ❯ snapshot/fixtures/the-chains.ts:139:73
+ ❯ fixtureRoot snapshot/fixtures/the-chains.ts:139:52
+ ❯ snapshot/without-the-bench.test.ts:254:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/118]⎯
+
+
+ Test Files  9 failed | 2 passed (11)
+      Tests  118 failed | 346 passed (464)
+   Start at  09:19:15
+   Duration  229.95s (transform 339ms, setup 0ms, collect 912ms, tests 227.88s, environment 1ms, prepare 335ms)
+

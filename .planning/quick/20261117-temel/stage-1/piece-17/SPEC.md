@@ -388,3 +388,30 @@ the plan names `clients`, and what is a client's alone gets its columns there). 
 (corrected with this piece's records, §8); a composite key under MATCH SIMPLE cannot itself hold "an absent client
 matches nothing" for rows hanging from a job — piece 20's contract; clients of the holding stay the holding's when
 he founds a studio company (`adapt-1c/WEIGHED.md`, F-C1).
+
+## 10. Corrected during the build (2026-12-09, the lead)
+
+From the two test hands' reports (`evidence/T1-report.md`, `evidence/T2-report.md`); the cases are written to the
+catalogue, and these sentences of the contract are read with them:
+
+- §5 T1.9, "refused at the table": `os_reader` holds no USAGE on `os` and is refused at the schema; the three other
+  logins at the table — `42501` for all four, the form the principals' and the liveness' cases already use. The case
+  finds the new tables without naming one: the runner writes a schema file's ledger row and runs its text in one
+  transaction, so a table's catalogue row carries that transaction's id — every ordinary table of `os` written at
+  or after the first file numbered after `0009`.
+- §5 T1.4, "the `clients` row of a standing relationship cannot be removed": the removal itself is taken — the key
+  is deferred — and refused when the constraints are asked or at commit; a client relationship turned into another
+  kind is refused by `relationships_client_id_check` while its `client_id` stands and by
+  `clients_relationship_fkey` once it is emptied. The cases hold both.
+- §5 T1.2: a legal company that a home names, turned `brand`, is refused by `company_legal_homes_legal_fkey`
+  (measured by the test hand; the second trial had no row for it).
+- §5 T1.5: an ordinary table of `os` inside a rolled-back transaction (§3).
+- §5 T2: the real ledger's case in `snapshot/without-the-bench.test.ts` compared the text's ledger lines by
+  position; from the tenth file `ledger 10` sorts before `ledger 2`, and the case now compares in the text's own
+  order of bytes — still every line, exactly. `principals/cases/the-rows-after-a-clean-build.ts` moved with the
+  seeded row though the worklist did not name it; `the-comparison-goes-red.ts`, read whole, does not move. Three
+  hand-listed roots keep an empty `reference/` on purpose — the principals' anchor, the bench's first eight, the
+  identity's first nine: each is "the chain as it stood at file N", before any vocabulary.
+- The hand-written real snapshot equalled the catalogue at its first check (`SNAPSHOT_EQUAL lines=1018`): no line
+  was taken from the database. 121 test files, 3,338 cases, each run alone with the files present, green.
+- Not made a case: that a no-break space and a capital outside A to Z pass (§7) — said, not held.

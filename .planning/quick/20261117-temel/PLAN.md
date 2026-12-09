@@ -13,6 +13,9 @@ what the board's rows ask since the scan of 2026-11-22 (`stage-1/rescan/WEIGHED.
 A sentence marked **[1c]** entered with the adaptation of 2026-12-09, written before stage 1's shape was built, on
 his order of that night that the board's earning work must fit the foundation: every earning method of the board
 and of the revenue list was read at its source against this plan (`stage-1/adapt-1c/`; listed in §10, landed in §13).
+A sentence marked **[1d]** entered with the contract of stage 1's piece 17 on 2026-12-09, under the same order: what
+the writing of the shape's first tables decided that this plan had left open (`stage-1/piece-17/SPEC.md`; listed in
+§10, item u).
 
 ## 0. What this is, in one paragraph
 
@@ -123,10 +126,20 @@ platform — its own site, a marketplace, TikTok, Instagram, a mailbox; each row
 opened and run in, whose account it is and who pays — N.6; made exact below **[1c]**), `projects` (a company's; they gather jobs and lines
 under a budget and an objective), the deal's chain (N.10), then the shared org: `departments` (a cupboard of skills, checklists, examples
 and lessons — no head on a job's path), `agents`, the library, tools, settings. The shared org is the holding's and its slugs are unique in the holding; what a company owns —
-clients, channels, projects — is unique inside that company. A job's client must belong to the job's company, and every row hanging from a job carries the same
+clients, projects — is unique inside that company; a channel is one row in the holding, whoever uses it (below). A job's client must belong to the job's company, and every row hanging from a job carries the same
 company — by composite keys, so the database refuses a mismatch. One truth each for a tool (one row that pins and library entries point at) and an agent's status. An agent's home
 department and an additional assignment in another department are two facts with different meaning and both stay, with
 start and the decision they came from.
+
+**[1d]** The holding's own row is a third kind beside the legal company and the brand — `holding`, one row — and
+no legal fact is written for it: no record names the holding's legal person, its country or the currency it
+reports in. Its legal person, the day he names one, is a legal company's row that the holding's own dated home
+points at, exactly as a brand's does; until then a sale by "the holding itself" can name no seller (asked of him
+with stage 3). No tree is kept: a unit carries no parent, since who sells for whom is never read off one, and a
+grouping of units arrives as a column when a screen or a total needs it. A client's relationship and its row of
+`clients` stand only together, under one key; a channel's use and a contact's authority each carry a second key
+— with the company, with the relationship — so that what later hangs on them is refused a mismatch by the
+database (`stage-1/piece-17/SPEC.md` §2).
 
 **Everyone the holding deals with by name is a party, and an account is one row whoever uses it [1c].** The earning
 rows need more outsiders than clients, and more accounts than a company's own (`stage-1/adapt-1c/WEIGHED.md`).
@@ -1614,6 +1627,13 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   No table of an office is designed here. The order of the board's rows. §12's new row is no decision of [1c]:
   it carries over what piece 16 left open, as that piece's Done note asked.
 
+- u. **What [1d] decides** (the contract of stage 1's piece 17, 2026-12-09; the lead's, under the same order;
+  audited blind before its tests — `stage-1/piece-17/SPEC.md` §9): the kind `holding` for the holding's own row,
+  with no legal fact invented for it; no tree of companies; the keys of §2 B's **[1d]** sentence. Gone with it
+  (LAW A): the sentence that counted channels among what is unique inside one company — a channel is one row in
+  the holding since **[1c]**. **His, with stage 3 and not before:** which legal company contracts and is paid
+  for what the holding sells itself.
+
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
 ## 11. Not in this job
@@ -1664,6 +1684,7 @@ company database still stood is read as a duty of the company's first install.
 | 5, 6b, 6c, 7, 7b, 9, 9b, 10 | the points of the company's platform no row above names, each read at its source in `stage-0/piece-14/OPEN-CONDITIONS.md`: a login's own persistent setting; the anchor never moved once a database that is not disposable holds the chain; a role named `os_…` that stood before the chain; the texts' reading under a role that may not read every table; where the passwords of the three platform roles that read everything live; the selection run before the chain's first file; what the installer holds on `os` before a file runs; what a policy's names resolve to and who passes row security without a policy; the rows proof with the engine stopped | stage 5 (§6) | each on the twin, then on the instance |
 | 14; 13 | the bench's own named limits, none a later stage's: the stop cases and the lock runner do not contain their process trees on a path that is already red; a make that loses the host lock in its middle also answers `LOCK_REFUSED`, and an `up` killed as it is refused dies without its line — what it made stands and the next run refuses `instance-stands`; a cluster made after 2038-01-19 has a signed identifier and the rows' guard fails closed; the lockfile's optional peers (`jiti`, `jsdom`, `lightningcss`) are pruned at the next lockfile change; and the limits each piece named with its reason (`OPEN-CONDITIONS.md`, the rows marked limit) | whoever next changes that part of the bench | read there before the change |
 | 16 | what his sign-in left open: the platform's own credentials are the wall of his identity; the broadcast service's login on the company; his way back into a lost sign-in; a token's life and a session's end; the read rule of the broadcast's table **[1c]** | stage 5 (§6); the read rule at piece 35's contract | each as `foundation/contracts/the-chain.md` §9 has it — on the twin, then on the instance; the rule's cases before the screen's subscription rests on it |
+| 17 | what the shape's first tables leave open **[1d]**: two closed intervals of one identity that overlap, and an end written ahead of its time; what proves two parties are one outsider (an identifier row, with the door that opens a party); the kind of a company no home names; what an erasure writes over an account's own name; the rule of the `external` principal; the holding's legal company | stage 2 — the doors that open, end and change these rows; the first piece where a contact acts (24 or 26); stage 3 for the seller | each as `stage-1/piece-17/SPEC.md` §7 has it; the first and the third held today as cases named OPEN |
 
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]

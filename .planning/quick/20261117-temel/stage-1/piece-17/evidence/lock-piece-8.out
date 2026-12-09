@@ -1,0 +1,39 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 541ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-UsdX4s/candidate/foundation/tests
+
+ ↓ liveness/on-a-fresh-instance.test.ts (32 tests | 32 skipped)
+
+ Test Files  1 skipped (1)
+      Tests  32 skipped (32)
+   Start at  09:14:00
+   Duration  288ms (transform 131ms, setup 0ms, collect 179ms, tests 0ms, environment 0ms, prepare 31ms)
+
+CASE added foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > the real chain is eleven schema files, four function files and three vocabularies: the set-up's chain up said CHAIN_GREEN applied=11 standing=11 functions=4 reference=3 (count 1)
+CASE added foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row) → ROWS_KEPT rows=10 sequences=0 (count 1)
+CASE added foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone (count 1)
+CASE added foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=11 functions=4 reference=3 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again (count 1)
+CASE removed foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the three of os.liveness, the five of os.principals and the clock's version row) → ROWS_KEPT rows=9 sequences=0 (count 1)
+CASE removed foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > the real chain is nine schema files and four function files: the set-up's chain up said CHAIN_GREEN applied=9 standing=9 functions=4 reference=0 (count 1)
+CASE removed foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=9 functions=4 reference=0 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again (count 1)
+CASE removed foundation/tests/liveness/on-a-fresh-instance.test.ts > piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone (count 1)
+PROTECTED changed foundation/tests/liveness/cases/the-chain-again.ts
+PROTECTED changed foundation/tests/liveness/on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/snapshot/expected/fixture.snapshot.txt
+PROTECTED changed foundation/tests/snapshot/expected/real.snapshot.txt
+PROTECTED changed foundation/tests/snapshot/fixtures/the-chains.ts
+PROTECTED changed foundation/tests/upgrade/fixtures/the-roots.ts
+LOCK_WRITTEN piece=piece-8 cases=32 protected=92

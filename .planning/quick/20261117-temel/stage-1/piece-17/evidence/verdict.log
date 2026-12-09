@@ -1,0 +1,28 @@
+09:13:34 tests staged exit=0
+09:13:40 lock piece-1 exit=0 LOCK_WRITTEN piece=piece-1 cases=316 protected=89
+09:13:43 lock piece-2 exit=0 LOCK_WRITTEN piece=piece-2 cases=300 protected=45
+09:13:46 lock piece-3 exit=0 LOCK_WRITTEN piece=piece-3 cases=138 protected=61
+09:13:49 lock piece-4 exit=0 LOCK_WRITTEN piece=piece-4 cases=251 protected=81
+09:13:51 lock piece-5 exit=0 LOCK_WRITTEN piece=piece-5 cases=55 protected=74
+09:13:55 lock piece-6 exit=0 LOCK_WRITTEN piece=piece-6 cases=464 protected=131
+09:13:58 lock piece-7 exit=0 LOCK_WRITTEN piece=piece-7 cases=179 protected=118
+09:14:01 lock piece-8 exit=0 LOCK_WRITTEN piece=piece-8 cases=32 protected=92
+09:14:03 lock piece-9 exit=0 LOCK_WRITTEN piece=piece-9 cases=78 protected=105
+09:14:06 lock piece-10 exit=0 LOCK_WRITTEN piece=piece-10 cases=32 protected=82
+09:14:09 lock piece-11 exit=0 LOCK_WRITTEN piece=piece-11 cases=242 protected=43
+09:14:16 lock piece-13 exit=0 LOCK_WRITTEN piece=piece-13 cases=1096 protected=156
+09:14:18 lock piece-15 exit=0 LOCK_WRITTEN piece=piece-15 cases=29 protected=104
+09:14:21 lock piece-16 exit=0 LOCK_WRITTEN piece=piece-16 cases=67 protected=103
+09:14:23 lock piece-17 exit=0 LOCK_WRITTEN piece=piece-17 cases=59 protected=98
+09:14:25 tests' commit exit=0 b75b855e test(temel stage 1, piece 17): the shape's cases, and what th
+09:16:10 red check piece-17 at b75b855e exit=1 LOCK_RED piece=piece-17 lock=b75b855e8f7656fa6f778e409fd549aeabcbd91d candidate=56eb480ed8
+09:17:23 red check piece-15 at b75b855e exit=1 LOCK_RED piece=piece-15 lock=b75b855e8f7656fa6f778e409fd549aeabcbd91d candidate=56eb480ed8
+09:19:14 red check piece-7 at b75b855e exit=1 LOCK_RED piece=piece-7 lock=b75b855e8f7656fa6f778e409fd549aeabcbd91d candidate=56eb480ed86
+09:23:06 red check piece-6 at b75b855e exit=1 LOCK_RED piece=piece-6 lock=b75b855e8f7656fa6f778e409fd549aeabcbd91d candidate=56eb480ed86
+09:24:24 proof exit=0 BENCH_PROOF_GREEN rev=b75b855e8f7656fa6f778e409fd549aeabcbd91d tree=differs steps=24 seconds=79
+09:24:26 code's commit exit=0 51966c90 feat(temel stage 1, piece 17): the shape — who the holding is
+09:24:29 typecheck exit=0
+10:03:51 verify --all exit=0 LOCKS_GREEN pieces=15
+10:42:38 battery exit=0       Tests  3338 passed (3338)
+10:50:21 tools:test exit=1       Tests  2 failed | 965 passed (967)
+10:50:21 END

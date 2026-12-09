@@ -1,0 +1,46 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 537ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-yZhkKP/candidate/foundation/tests
+
+ ↓ principals/upgraded.test.ts (5 tests | 5 skipped)
+ ↓ principals/on-a-fresh-instance.test.ts (24 tests | 24 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  29 skipped (29)
+   Start at  09:14:17
+   Duration  432ms (transform 146ms, setup 0ms, collect 230ms, tests 0ms, environment 0ms, prepare 59ms)
+
+CASE added foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > the real chain is eleven schema files, four function files and three vocabularies (piece 17's tenth and eleventh and their vocabularies beside piece 16's ninth and its door, and piece 15's): the set-up's chain up said CHAIN_GREEN applied=11 standing=11 functions=4 reference=3 (count 1)
+CASE added foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — the holding's row of os.companies (piece 17), three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1 (count 1)
+CASE added foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=0 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row) (count 1)
+CASE added foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again (count 1)
+CASE added foundation/tests/principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=4 standing=11 functions=4 reference=3; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies and the five rows of os.principals — and before holds no line that after lacks (count 1)
+CASE removed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=9 sequences=0 (three rows of os.liveness, five of os.principals, the clock's version row) (count 1)
+CASE removed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again (count 1)
+CASE removed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1 (count 1)
+CASE removed foundation/tests/principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > the real chain is nine schema files and four function files (piece 16's ninth and its door beside piece 15's): the set-up's chain up said CHAIN_GREEN applied=9 standing=9 functions=4 reference=0 (count 1)
+CASE removed foundation/tests/principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=2 standing=9 functions=4 reference=0; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks (count 1)
+PROTECTED changed foundation/tests/principals/cases/the-chain-again.ts
+PROTECTED changed foundation/tests/principals/cases/the-rows-after-a-clean-build.ts
+PROTECTED changed foundation/tests/principals/expected/real.clean.rows.txt
+PROTECTED changed foundation/tests/principals/expected/real.upgrade.difference.txt
+PROTECTED changed foundation/tests/principals/expected/real.upgraded.rows.txt
+PROTECTED changed foundation/tests/principals/fixtures/the-runs.ts
+PROTECTED changed foundation/tests/principals/on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/principals/upgraded.test.ts
+PROTECTED changed foundation/tests/snapshot/fixtures/the-chains.ts
+PROTECTED changed foundation/tests/upgrade/fixtures/the-roots.ts
+LOCK_WRITTEN piece=piece-15 cases=29 protected=104

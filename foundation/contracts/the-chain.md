@@ -1,7 +1,7 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-the commits of stage 1's piece 16 (2026-12-09): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals, and `0009`, his sign-in. Where this text and the locked
+the commits of stage 1's piece 17 (2026-12-09): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies. Where this text and the locked
 tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
@@ -167,8 +167,11 @@ refuses a table that is no ordinary table of `os`, is not marked, or has a refer
 adds the rows that are not there, changes those that read differently (as text, byte by byte), removes those
 whose key the file does not hold (`[]` empties the table) and proves the table equal to its file before it
 commits. Columns the file does not name are the table's own. *His policy:* seeded once by a schema file; it has
-no file here, and the pass touches no table that has none. `db/reference/` holds only a `.gitkeep` today, on
-purpose: no vocabulary exists yet. `os.liveness` is not one — the snapshot prints a vocabulary's rows whole, and
+no file here, and the pass touches no table that has none. `db/reference/` holds three vocabularies since piece
+17 — `relationship_kinds`, `platforms`, `channel_kinds` — beside its `.gitkeep`, which stays. A vocabulary is empty
+while schema files run — the pass comes after them — so **no schema file seeds a row that names a vocabulary's
+row**. A row the schema itself names (`client`; `mail` and `web`, in a check) is not the file's to drop: taken out
+while no row uses it, it leaves silently, and a locked case holds it present. `os.liveness` is not one — the snapshot prints a vocabulary's rows whole, and
 that table changes with every beat. The `.gitkeep` files keep `db/functions/` and `db/reference/` standing: a
 pass whose directory is gone does not run and checks nothing.
 
@@ -296,7 +299,7 @@ says a secret is never written), the extensions with their versions and schemas,
 3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
    `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
    texts are equal and the rows are kept. The anchor holds seven schema files; the delivery applies the files after
-   them — today `0008`, which seeds five rows, and `0009` (`applied=2`). That the rows after it are *exactly* the expected ones — none
+   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, and `0011` (`applied=4`). That the rows after it are *exactly* the expected ones — none
    missing, none extra, no earlier value changed — is judged by locked cases against hand-written texts
    (`foundation/tests/principals/`, lock `piece-15`), not by this proof, which holds that earlier rows are kept. The proof's parts, and its ways to
    go red, are locked on two revisions of a fixture chain.
@@ -309,8 +312,15 @@ says a secret is never written), the extensions with their versions and schemas,
 1. Write the file first: the expected snapshot's ledger line carries its SHA-256. Keep it out of the tree while
    the tests are seen red.
 2. Write by hand what moves. Always: `real.snapshot.txt`; `fixture.snapshot.txt` and
-   `upgrade/expected/b.snapshot.txt` (the fixture chains open with the real schema files); `REAL_SCHEMA_FILES`;
-   every `applied=`, `standing=` and `functions=` a case spells. With a relation, a function or a type: the
+   `upgrade/expected/b.snapshot.txt` (the fixture chains open with the real schema files — and, since piece 17,
+   carry the real reference files beside their own, read from `db/reference` as the schema files are:
+   `REAL_REFERENCE_FILES`; without them a fixture chain built from nothing would leave the real vocabularies empty
+   where one built on the real chain finds them full, and one text could not equal both. Its cost: every real
+   vocabulary row is a line of three hand-written texts); `REAL_SCHEMA_FILES`;
+   every `applied=`, `standing=`, `functions=` and `reference=` a case spells. The hand-listed roots that stand
+   for "the chain as it stood at file N" — the principals' anchor, the bench's first eight, the identity's first
+   nine — keep an empty `reference/`. The fixture chains own names in `os` a real file must not take: `kinds`,
+   `parts`, `parts_view`, `notes`, `ticket_seq`, the type `mood`, `next_ticket`, `parts_touch`. With a relation, a function or a type: the
    auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`); with rows, the rows' texts of
    `upgrade/expected/`. **Every later schema file also moves the real chain's own rows proof** in
    `foundation/tests/principals/` (lock `piece-15`, made again): the count its upgrade case spells
