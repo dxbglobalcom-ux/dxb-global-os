@@ -19,6 +19,12 @@ export type RunOptions = {
    * the command stops when it is told. A removal is neither: it is never cut short.
    */
   stoppedWithTheCommand?: boolean;
+  /**
+   * What the child reads on its standard input, handed over whole and then closed: for what may never be an argument,
+   * which every process of the machine can read — an address and a password (piece 16). Without it the child's input
+   * is closed.
+   */
+  input?: string;
 };
 
 type StopSignal = "SIGINT" | "SIGTERM";
@@ -70,7 +76,13 @@ export function run(file: string, args: readonly string[], options: RunOptions):
   return new Promise((resolve, reject) => {
     if (stoppedWithTheCommand) assertNotToldToStop();
     const lockSlot = lockDescriptor === undefined ? [] : [lockDescriptor];
-    const child = spawn(file, [...args], { cwd: repositoryRoot, env, detached: true, stdio: ["ignore", "pipe", "pipe", ...lockSlot] });
+    const input = options.input;
+    const child = spawn(file, [...args], { cwd: repositoryRoot, env, detached: true, stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe", ...lockSlot] });
+    if (input !== undefined) {
+      // A child that ends before it read its input closes the pipe: how the child ended is the answer, not that write.
+      child.stdin?.on("error", () => undefined);
+      child.stdin?.end(input);
+    }
 
     let whyStopped: string | undefined;
     const stop = (why: string): void => {

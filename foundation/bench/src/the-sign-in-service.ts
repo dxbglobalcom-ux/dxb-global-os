@@ -1,180 +1,113 @@
-// The platform's sign-in service as the bench reaches it (piece 16's SPEC §4): over the bench's own API, on the loopback
-// address, with the two keys the platform's tool says the stack holds — the public key, which every page holds, and the
-// admin key, which makes and removes accounts. No file of the bench's holds either (MEASURED §B): both are read from the
-// tool's status when the step runs and kept in this process's memory only. The caller's environment steers no request:
-// each goes out through an agent of its own, never the process's global one, which NODE_USE_ENV_PROXY hands to whatever
-// proxy the caller names (measured 2026-12-08, Node 22.23.3: `fetch` and the global agent went to a planted proxy, an
-// agent of the request's own did not). A refusal names a request by its method and path, and says a status and the
-// service's error code at most — never a header, a body, a key, a token or a password. The answers relied on were
-// measured on the bench's gotrue v2.192.0 the same day.
-import { Agent, request } from "node:http";
-import { join } from "node:path";
-import { BENCH, benchDirectory } from "./bench.ts";
+// The platform's sign-in service and its data API's door as the install step reaches them (piece 16's SPEC §4). Every
+// exchange with them carries a credential over HTTP — the stack's two keys, his password, a session's token — and is
+// made by `the-sign-in-exchange.ts`, a program of its own that this module runs through `run()`: PATH and HOME are its
+// whole environment and none of this process's flags are its, so no variable of the caller's shell steers or shows
+// what it sends (that file says what was measured). This process never holds a key or a token: it hands the child one
+// ask on its standard input — an address and a password at most, never in an argument — and reads one line back: a
+// boolean, an id, or a refusal in words that hold a request's method and path, a status and a known code at most.
+// What the child printed besides is never passed on, also when it failed. A child that makes or removes an account
+// holds the host lock's open file, as a child that makes the stack does: killed, this process leaves the lock with it.
+import { fileURLToPath } from "node:url";
+import { theHostLockDescriptor } from "./lock.ts";
+import type { HostLock } from "./lock.ts";
 import { run } from "./run.ts";
 import { isAnAccountsId } from "./the-ceos-file.ts";
 
-/** The service, or the platform's tool, did not answer as it must: the message says how, and holds nothing secret. */
+/** The service, the door or the platform's tool did not answer as it must: the message says how, and holds nothing secret. */
 export class TheServiceRefused extends Error {
   name = "TheServiceRefused";
 }
 
-/** The stack's two keys, held in memory only. */
-export type TheSignInService = { readonly publicKey: string; readonly adminKey: string };
+/** An address and its password: what a password sign-in is asked with. */
+export type Credentials = { readonly email: string; readonly password: string };
 
-/** The platform's tool is the package's own dependency, as the make runs it; it is not on PATH. */
-const SUPABASE = join(benchDirectory, "node_modules/.bin/supabase");
-/** The tool reads Docker and answers; not timed here — the bound is the tests' own room for a busy machine. */
-const STATUS_MS = 30_000;
-/** One request to the loopback API; not timed — the bound is room for a busy machine. */
-const ASK_MS = 10_000;
-/** The most of an answer that is read: the service's answers here are under a few kilobytes. */
-const MOST_READ = 1024 * 1024;
-const THE_API = `http://${BENCH.bind}:${BENCH.apiPort}`;
+/** The program of the exchanges, beside this file. */
+const THE_EXCHANGE = fileURLToPath(new URL("./the-sign-in-exchange.ts", import.meta.url));
+/** Room for the child's own bounds — the tool's status 30 s, each request 10 s, the door's wait 30 s — on a busy machine. */
+const EXCHANGE_MS = 120_000;
+/** A refusal's words as the child may say them: one line of visible text. */
+const WORDS = /^[\x20-\x7e]{1,400}$/;
+
+type Ask =
+  | { ask: "settings" }
+  | { ask: "make"; email: string; password: string }
+  | { ask: "remove"; id: string }
+  | { ask: "signs-in"; email: string; password: string; id: string; door: boolean };
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** A key or a token as a header carries it: visible ASCII and nothing else. */
-const isAKey = (value: unknown): value is string => typeof value === "string" && /^[\x21-\x7e]+$/.test(value);
-
-/** The text as a JSON object — or nothing when it is none. */
-function asAnObject(text: string): Record<string, unknown> | undefined {
+/** The last line the child printed, as a JSON object — or nothing when it is none. */
+function theLineOf(printed: string): Record<string, unknown> | undefined {
   try {
-    const parsed: unknown = JSON.parse(text);
-    return isObject(parsed) ? parsed : undefined;
+    const said: unknown = JSON.parse(printed.trim().split("\n").at(-1) ?? "");
+    return isObject(said) ? said : undefined;
   } catch {
     return undefined;
   }
 }
 
 /**
- * The stack's two keys, from the platform's tool — `supabase status` of the bench's directory, run as the bench runs
- * every program: an argument array, PATH and HOME and nothing else of the caller's. Its answer must name the bench's own
- * API address. What it printed is never passed on, also when it fails: it holds the keys and the signing secret, and
- * everything but the two keys is dropped here.
+ * One ask of the child — under the held host lock, handed to it, when `lock` is given — and what it answered. Its
+ * refusal is thrown as TheServiceRefused in its own words; a child that did not end well, or answered no line of its
+ * form, is a refusal said without anything it printed.
  */
-export async function theSignInService(): Promise<TheSignInService> {
+async function exchange(asked: Ask, lock?: HostLock): Promise<Record<string, unknown>> {
+  const holding = lock === undefined ? {} : { holdingTheLock: theHostLockDescriptor(lock) };
   let printed: string;
   try {
-    printed = await run(SUPABASE, ["status", "--workdir", benchDirectory, "-o", "json"], { timeoutMs: STATUS_MS });
+    printed = await run(process.execPath, [THE_EXCHANGE], { timeoutMs: EXCHANGE_MS, input: JSON.stringify(asked), ...holding });
   } catch {
-    throw new TheServiceRefused("the platform's tool did not say the stack's status");
+    throw new TheServiceRefused(`the sign-in exchange (${asked.ask}) did not end well`);
   }
-  const said = asAnObject(printed);
-  if (said === undefined) throw new TheServiceRefused("the platform's tool said a status that is no JSON object");
-  if (said.API_URL !== THE_API) throw new TheServiceRefused(`the stack's status names an API address that is not the bench's ${THE_API}`);
-  const { ANON_KEY: publicKey, SERVICE_ROLE_KEY: adminKey } = said;
-  if (!isAKey(publicKey) || !isAKey(adminKey)) throw new TheServiceRefused("the stack's status names no public key or no admin key");
-  return { publicKey, adminKey };
-}
-
-/** Whose word a request carries: the public key alone, as a page does; the admin key; or a session's token beside the public key. */
-type Whose = "public" | "admin" | { session: string };
-
-function headersOf(service: TheSignInService, whose: Whose): Record<string, string> {
-  if (whose === "admin") return { apikey: service.adminKey, authorization: `Bearer ${service.adminKey}` };
-  if (whose === "public") return { apikey: service.publicKey };
-  return { apikey: service.publicKey, authorization: `Bearer ${whose.session}` };
-}
-
-/** What a request was answered: its status and text, and the request in words — its method and path. */
-type Answered = { status: number; text: string; asked: string };
-
-/**
- * One request to the bench's API, on the loopback address, through an agent of its own, bounded in time and in what it
- * reads. No answer in time, a connection that failed, an answer cut short or too long: TheServiceRefused.
- */
-function ask(service: TheSignInService, method: "GET" | "POST" | "DELETE", path: string, whose: Whose, body?: unknown): Promise<Answered> {
-  const asked = `${method} ${path}`;
-  const sent = body === undefined ? undefined : JSON.stringify(body);
-  const length = sent === undefined ? {} : { "content-type": "application/json", "content-length": String(Buffer.byteLength(sent)) };
-  const agent = new Agent();
-  const answered = new Promise<Answered>((resolve, reject) => {
-    const refused = (how: string): void => reject(new TheServiceRefused(`${asked} ${how}`));
-    try {
-      const outgoing = request(
-        { host: BENCH.bind, port: BENCH.apiPort, method, path, agent, headers: { ...headersOf(service, whose), ...length }, signal: AbortSignal.timeout(ASK_MS) },
-        (answer) => {
-          let text = "";
-          answer.setEncoding("utf8");
-          answer.on("data", (chunk: string) => {
-            text += chunk;
-            if (text.length <= MOST_READ) return;
-            refused(`was answered more than ${MOST_READ} characters`);
-            answer.destroy();
-          });
-          answer.on("error", () => undefined);
-          answer.on("close", () => (answer.complete ? resolve({ status: answer.statusCode ?? 0, text, asked }) : refused("was answered in part")));
-        },
-      );
-      outgoing.on("error", () => refused(`was given no answer within ${ASK_MS} ms, or its connection failed`));
-      outgoing.end(sent);
-    } catch {
-      refused("could not be sent");
-    }
-  });
-  return answered.finally(() => agent.destroy());
-}
-
-/** The service's own error code of an answer — the `error_code` of its JSON — when it is one word of that kind. */
-function errorCodeOf(answered: Answered): string | undefined {
-  const code = asAnObject(answered.text)?.error_code;
-  return typeof code === "string" && /^[a-z0-9_]{1,64}$/.test(code) ? code : undefined;
-}
-
-/** The answer came with `status` — or TheServiceRefused, with the status it came with and the service's error code. */
-function assertAnswered(answered: Answered, status: number): void {
-  if (answered.status === status) return;
-  const code = errorCodeOf(answered);
-  throw new TheServiceRefused(`${answered.asked} was answered HTTP ${answered.status}${code === undefined ? "" : ` ${code}`}, not ${status}`);
-}
-
-/** The answer's JSON object, when it came with `status` and is one. */
-function objectOf(answered: Answered, status: number): Record<string, unknown> {
-  assertAnswered(answered, status);
-  const object = asAnObject(answered.text);
-  if (object === undefined) throw new TheServiceRefused(`${answered.asked} was answered HTTP ${status} with no JSON object`);
-  return object;
+  const said = theLineOf(printed);
+  if (isObject(said?.answered)) return said.answered;
+  if (typeof said?.refused === "string" && WORDS.test(said.refused)) throw new TheServiceRefused(said.refused);
+  throw new TheServiceRefused(`the sign-in exchange (${asked.ask}) answered no line of its form`);
 }
 
 /** Whether the service's own settings say sign-up is disabled: `GET /auth/v1/settings` → `disable_signup` (MEASURED §A). */
-export async function signUpIsDisabled(service: TheSignInService): Promise<boolean> {
-  const settings = objectOf(await ask(service, "GET", "/auth/v1/settings", "public"), 200);
-  if (typeof settings.disable_signup !== "boolean") throw new TheServiceRefused("GET /auth/v1/settings said no disable_signup");
-  return settings.disable_signup;
+export async function signUpIsDisabled(): Promise<boolean> {
+  const { disable_signup: disabled } = await exchange({ ask: "settings" });
+  if (typeof disabled !== "boolean") throw new TheServiceRefused("GET /auth/v1/settings said no disable_signup");
+  return disabled;
 }
 
 /**
- * One account made with the admin key — the address, the password, the address confirmed at once — and its id. The
- * service must answer the account asked for: an id, the same address, a time it was confirmed.
+ * One account made with the admin key — the address, the password, the address confirmed at once — and its id, under
+ * the held host lock. The service must answer the account asked for: an id, the same address, a time it was confirmed.
  */
-export async function makeAnAccount(service: TheSignInService, email: string, password: string): Promise<string> {
-  const made = objectOf(await ask(service, "POST", "/auth/v1/admin/users", "admin", { email, password, email_confirm: true }), 200);
-  if (!isAnAccountsId(made.id) || made.email !== email || typeof made.email_confirmed_at !== "string") {
-    throw new TheServiceRefused("POST /auth/v1/admin/users answered an account that is not the one asked for");
-  }
-  return made.id;
+export async function makeAnAccount(lock: HostLock, email: string, password: string): Promise<string> {
+  const { id } = await exchange({ ask: "make", email, password }, lock);
+  if (!isAnAccountsId(id)) throw new TheServiceRefused("POST /auth/v1/admin/users answered an account that is not the one asked for");
+  return id;
 }
 
-/** The account of `id` removed with the admin key. */
-export async function removeAnAccount(service: TheSignInService, id: string): Promise<void> {
+/** The account of `id` removed with the admin key, under the held host lock. */
+export async function removeAnAccount(lock: HostLock, id: string): Promise<void> {
   if (!isAnAccountsId(id)) throw new TheServiceRefused("an account is removed by an account's id, and this is none");
-  assertAnswered(await ask(service, "DELETE", `/auth/v1/admin/users/${id}`, "admin"), 200);
+  await exchange({ ask: "remove", id }, lock);
 }
-
-/** An address and its password: what a password sign-in is asked with. */
-export type Credentials = { readonly email: string; readonly password: string };
 
 /**
  * Whether the credentials sign in as he signs in — the password grant, with the public key: true when they do, as the
  * account of `id`; false when the service answers them invalid. The session it gave is signed out at once (scope
- * local), so that a proof leaves no session and no refresh token behind; its token is held for that one request.
+ * local), so that a proof leaves no session and no refresh token behind.
  */
-export async function signsIn(service: TheSignInService, { email, password }: Credentials, id: string): Promise<boolean> {
-  const answered = await ask(service, "POST", "/auth/v1/token?grant_type=password", "public", { email, password });
-  if (answered.status === 400 && errorCodeOf(answered) === "invalid_credentials") return false;
-  const { access_token: session, user } = objectOf(answered, 200);
-  if (!isAKey(session)) throw new TheServiceRefused(`${answered.asked} answered a session with no access token`);
-  assertAnswered(await ask(service, "POST", "/auth/v1/logout?scope=local", { session }), 204);
-  if (!isObject(user) || user.id !== id) throw new TheServiceRefused(`${answered.asked} signed in an account that is not the one asked for`);
-  return true;
+export async function signsIn({ email, password }: Credentials, id: string): Promise<boolean> {
+  const { signsIn: they } = await exchange({ ask: "signs-in", email, password, id, door: false });
+  if (typeof they !== "boolean") throw new TheServiceRefused("the sign-in exchange said no answer of a sign-in");
+  return they;
+}
+
+/**
+ * The way, end to end (the third auditor's item 7): the credentials sign in as the account of `id`, and the door
+ * `os.fn_is_ceo()` answers that fresh session over the bench's data API — waited for, at most 30 s, while the API says
+ * it does not serve the door yet. `does-not-sign-in` when the service answers the credentials invalid; else the
+ * door's true or false. Signed out at once, whatever came of it.
+ */
+export async function whatTheDoorAnswersHim({ email, password }: Credentials, id: string): Promise<"does-not-sign-in" | boolean> {
+  const { signsIn: they, door } = await exchange({ ask: "signs-in", email, password, id, door: true });
+  if (they === false) return "does-not-sign-in";
+  if (they !== true || typeof door !== "boolean") throw new TheServiceRefused("the sign-in exchange said no answer of the door");
+  return door;
 }

@@ -24,9 +24,16 @@ enabled = true
 port = 54521
 # Schemas to expose in your API. Tables, views and stored procedures in this schema will get API
 # endpoints. `public` and `graphql_public` schemas are included by default.
-schemas = ["public", "graphql_public"]
+# The bench's (piece 16): the chain's ninth file gives the API its one schema, `os`, as a setting of the API's login;
+# this list is what is served before the chain has run and whenever that setting is lost. `graphql_public` alone serves
+# the platform's placeholder (`rpc/graphql`: "pg_graphql extension is not enabled") and nothing else; `public` is
+# refused, 406 PGRST106. An empty list serves the API's own default, `public`. `os` cannot stand here: it does not exist
+# when the stack starts (all measured 2026-12-09).
+schemas = ["graphql_public"]
 # Extra schemas to add to the search_path of every request.
-extra_search_path = ["public", "extensions"]
+# Not `public` (piece 16): nothing of it reaches the API by a request's search path either — the path pg_graphql, once
+# installed, reads to choose what it serves. The doors of `os` set their own search_path.
+extra_search_path = ["extensions"]
 # The maximum number of rows returns from a view, table, or stored procedure. Limits payload size
 # for accidental or malicious requests.
 max_rows = 1000
@@ -176,10 +183,10 @@ site_url = "http://127.0.0.1:3000"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
 additional_redirect_urls = ["https://127.0.0.1:3000"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
-# CEO amendment 2026-07-10 (local dev only): max out so the CEO rarely sees the
-# login screen; refresh-token rotation keeps the session alive past this too.
-# VPS/prod GoTrue env is configured separately and keeps its own expiry.
-jwt_expiry = 604800
+# The platform's ordinary hour (piece 16): no door looks at the session behind a token, so a token of his is believed
+# until it expires; no case of the bench keeps a token beyond its case. The platform writes it into the database's
+# defaults too, as `app.settings.jwt_exp`.
+jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to auth.external_url.
 # jwt_issuer = ""
 # Path to JWT signing key. DO NOT commit your signing keys file to git.
@@ -223,7 +230,9 @@ token_refresh = 150
 # Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
 sign_in_sign_ups = 30
 # Number of OTP / Magic link verifications that can be made in a 5 minute interval per IP address.
-token_verifications = 30
+# The lowest (piece 16) — and not applied on the bench: the sign-in service limits by address only when a header names
+# it, and the tool sets none (measured 2026-12-09: 1,024 verifications answered in 1.05 s).
+token_verifications = 1
 # Number of Web3 logins that can be made in a 5 minute interval per IP address.
 web3 = 30
 
@@ -242,13 +251,29 @@ double_confirm_changes = true
 # If enabled, users need to confirm their email address before signing in.
 enable_confirmations = false
 # If enabled, users will need to reauthenticate or have logged in recently to change their password.
-secure_password_change = false
+# On (piece 16): a session older than a day changes no password without a code by mail, and no mail leaves (below). A
+# fresh session still may (measured 2026-12-09).
+secure_password_change = true
 # Controls the minimum amount of time that must pass before sending another signup confirmation or password reset email.
-max_frequency = "1s"
+# A day (piece 16): were the hook below ever lost, one code an account a day (measured: a second is answered 429).
+max_frequency = "24h"
 # Number of characters used in the email OTP.
-otp_length = 6
+# The most the service gives (piece 16): 10 digits.
+otp_length = 10
 # Number of seconds before the email OTP expires (defaults to 1 hour).
-otp_expiry = 3600
+# The least (piece 16): one second (measured: refused 2.2 s after it was made, taken at once).
+otp_expiry = 1
+
+# No mail leaves the bench, and no code is kept behind one (piece 16). His password needs the e-mail provider on
+# (`[auth.email] enable_signup`), and with it the one-time code, the magic link and recovery of an existing address:
+# each kept a 6-digit code that any client, with no key at all, could guess at /auth/v1/verify for a session of his
+# (measured 2026-12-09). The hook is a function of PostgreSQL's own that cannot take what the service sends it —
+# jsonb_array_length raises on anything but an array — so every mail fails inside the service's own transaction and
+# nothing is kept: /otp, /magiclink, /recover, /reauthenticate and the admin's invite are answered 500 "Error running
+# hook URI" (measured). The admin API's link sends no mail and still makes a code: the admin key's road.
+[auth.hook.send_email]
+enabled = true
+uri = "pg-functions://postgres/pg_catalog/jsonb_array_length"
 
 # Use a production-ready SMTP server
 # [auth.email.smtp]
