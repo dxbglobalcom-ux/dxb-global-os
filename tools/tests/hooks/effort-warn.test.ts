@@ -186,7 +186,7 @@ describe("each of his messages tells the lead the session's level and where it g
       const dir = box();
       record(dir, SID, level, 2);
       const text = context(hook(dir, prompt(SID, transcript(dir, []))));
-      expect(text, level).toContain(`\`${skillCall("xhigh")}\` -- opened first, before you think about the substance.`);
+      expect(text, level).toContain(`\`${skillCall("xhigh")}\` -- opened first, before you think about the substance; nothing is written at xhigh.`);
     }
   });
   it("names where the level goes: a very simple thing at low, normal talk and work at medium, a truly complex job at xhigh, everything else at high, never max", () => {
@@ -196,8 +196,10 @@ describe("each of his messages tells the lead the session's level and where it g
     expect(text).toContain(`A very simple thing -- a one-line answer, a simple record, very simple code -- may run at low: \`${skillCall("low")}\`.`);
     expect(text).toContain("Normal talk and normal work -- a question, an exchange of ideas, a fact, a reading, ordinary code -- run at "
       + `medium: \`${skillCall("medium")}\`.`);
-    expect(text).toContain(`A truly complex, important job's plan or work runs at xhigh: \`${skillCall("xhigh")}\` -- opened first, `
-      + "before you think about the substance.");
+    // xhigh is for a design decision only, and nothing is written there (the CEO, 2026-12-09: thinking is paid like writing)
+    expect(text).toContain("A design decision of a truly complex, important job -- its plan, design or architecture -- is thought "
+      + `through at xhigh: \`${skillCall("xhigh")}\` -- opened first, before you think about the substance; nothing is written at xhigh.`);
+    expect(text).not.toContain("plan or work runs at xhigh");
     // an evaluation that carries weight is part of planning and design (his word, 2026-11-16), and managing a
     // dxb-team3 job is named with its door (the CEO, 2026-11-11): neither is read as plain talk
     // code names the door's own exception (dxb-team3 section 2: short narrow glue), so the two texts do not disagree

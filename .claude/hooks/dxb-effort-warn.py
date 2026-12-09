@@ -6,7 +6,7 @@ itself, as the talk moves between a question and a plan. His order of 2026-11-17
 medium -- its saved default -- and talk and work follow one scale: a very simple thing, very simple code
 included, may run at low; normal talk and normal work run at medium; a plan, a design, an architecture, an
 evaluation that carries weight, an important decision, "how do we do this" and "what do you recommend", heavy
-code and managing run at high; a truly complex, important job at xhigh; max is not used. A session standing
+code and managing run at high; a truly complex, important job's design decision at xhigh; max is not used. A session standing
 below high is told on every message to lift itself first for what is named at high, and one at low to lift
 itself to medium for normal talk and work (a turn that missed the lift ran at medium: the measurement of
 2026-11-11, below). Before that, from
@@ -129,8 +129,9 @@ def sync(level):
         "A very simple thing -- a one-line answer, a simple record, very simple code -- may run at low: "
         "`Skill(\"dxb-effort-low\")`. Normal talk and normal work -- a question, an exchange of ideas, a fact, a "
         "reading, ordinary code -- run at medium: "
-        "`Skill(\"dxb-effort-medium\")`. A truly complex, important job's plan or work runs at xhigh: "
-        "`Skill(\"dxb-effort-xhigh\")` -- opened first, before you think about the substance. Everything else -- a "
+        "`Skill(\"dxb-effort-medium\")`. A design decision of a truly complex, important job -- its plan, design or "
+        "architecture -- is thought through at xhigh: `Skill(\"dxb-effort-xhigh\")` -- opened first, before you think "
+        "about the substance; nothing is written at xhigh. Everything else -- a "
         "plan, a design, an architecture, an evaluation that carries weight, an important decision, a question of how "
         "something is done or what you recommend, code that touches money, the approval gate, security or permissions, "
         "deletes or moves data, runs in parallel or changes many places, managing a dxb-team3 job -- is high. max is "
