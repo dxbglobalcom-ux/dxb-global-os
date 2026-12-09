@@ -1,0 +1,11 @@
+[
+  { "slug": "account-holder" },
+  { "slug": "adviser" },
+  { "slug": "client" },
+  { "slug": "creator" },
+  { "slug": "expert" },
+  { "slug": "partner" },
+  { "slug": "programme" },
+  { "slug": "provider" },
+  { "slug": "supplier" }
+]
