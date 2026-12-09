@@ -31,7 +31,7 @@ One master runs the line for an office (his ruling of 2026-12-07: one master per
 
 ## 3. The line, the same behind every door
 
-1. **Found and chosen.** A list from open data (the direct door) or the posts a platform offers us (a platform door); kept only where it passes the makers' own filter — the four questions of §12.3, the same on every door.
+1. **Found and chosen.** A list from open data (the direct door) or the posts a platform offers us (a platform door); kept by the filter of §12.3 — strict where an application is paid for, reasonable where it is free.
 2. **The first word carries finished work.** The showpiece of that trade and kind — the holding's own, as good as the studio can make it — and one small touch from the client's own world: its name and logo on the closing frame, or three to five seconds of its own product. The first line of the letter is about the client's product, never about us; the rest is short. The showpieces are built so that the touch is a change of a few values, not a new film (to be tried when the first showpiece is made; not measured by us yet).
 3. **The answer and the price.** A fixed package and its price, said before any work; for larger work the first stage is a small paid one (the storyboard and the look), so the client risks little and the film is not made on a guess.
 4. **The work, and the client never left without word:** the ideas to pick from · the first cut · delivery — and never two working days of silence.
@@ -118,7 +118,7 @@ Four numbers, per door: what a conversation costs · conversations that become a
 ## 11. His words of about 17:45 the same day <!-- CEO-OK: sales-line-every-filtered-job-platforms-worldwide-marketing-library-a-day-2026-12-09 -->
 
 - **Winning clients is vital.** A finished system without clients is zero; the aim is that the holding takes as much work as it can.
-- **Every post that passes the filter is applied to — and none that fails it.** Not three of a hundred out of thrift, and not a hundred sprayed: the filter decides, never the worker's convenience. Each application is fitted to its category and its job and written with the humanizer. What proves itself becomes a standing workflow. (What bounds the number on a platform is the platform's own: its credits, its limits on outbound messages, and — under his decision of §5 — his hand on the sending; the ready applications therefore reach him as one list to send.)
+- **The strict filter is for the platforms that charge for each application; on the others everything is applied to** (his words, read wrongly at first by both leads and set right on his correction the same evening: "Zaten şu $1,5 falan filan işi… Onda kesinlikle öyle 100 tane varsa hepsine at falan, öyle bir şey yok. O filtreden geçecek. Diğerlerine de hepsine yapılabiliyorsa humanizer… kullanarak çok güzel bir şekilde başvurular yapılır"; and: "başvuru başına para alanlar hariç… Başvuru başına para almayanlardan da makul bir süzgeç uygularız. Makul. … yoksa elimizden müşteri kaçar. … Belki o adam oraya yeni kaydoldu, yeni iş koyuyor"). Never three of a hundred out of laziness. Each application is fitted to its category and its job and written with the humanizer, and they go out spaced, as a person would send them ("zart diye bot olduğumuz anlaşılmasın. Düzgün bir şekilde, aralıklı bir şekilde"). What proves itself becomes a standing workflow. (What bounds the number on a platform is the platform's own: its credits, its limits on outbound messages, and — under his decision of §5 — his hand on the sending; the ready applications therefore reach him as one list to send.)
 - **The creator's tactics and the filter are kept; a better tactic replaces his where one exists.**
 - **As many platforms as possible, from the whole world;** each one's entry condition is completed as it comes. A second research, of the regional and local-language platforms and of the places where work is taken without commission, was opened the same hour: `PLATFORMS-WORLD.md` beside this file when it returns.
 - **A place in the holding for them:** one screen where the connected platforms are seen at a click — each door's card of §2 with its state: connected or not, its rung, what waits there. An input for the screens' design, not drawn.
@@ -133,8 +133,8 @@ Status: a design, read at the sources (both transcripts whole, both readers' not
 **Three sentences that hold the whole engine:**
 
 1. **The filter and the letter are the makers' own**, as they give them; what is ours stands beside them and says why.
-2. **The sieve stays strict and the net is made wide.** His two orders — nobody sprays a hundred, nobody lazily takes three — are both kept this way: the number of jobs grows by more kinds of work, more platforms and more of the day covered, never by letting a post through that fails the filter.
-3. **Each of the maker's filters answers a question, and the question travels to every door.** The numbers are Upwork's; the four questions are asked on every platform with that platform's own signs. That is how twenty platforms are one system.
+2. **How strict the filter is follows what an application costs there** (his rule, 2026-12-09 evening). The maker's four strict filters exist because every application on his platform is paid for: they stand in full wherever an application costs money. Where applying is free, only a reasonable filter is used and everything else is applied to — a buyer who registered yesterday and posts his first job is not turned away.
+3. **The maker's way of applying is used everywhere** — the first line, their own work shown to them, nothing to pay before they approve, the easy question — and the applications go out spaced, as a person sends them, never in a burst.
 
 ### 12.1 The platform door — Sanji Nai-Chien's tactics, as he says them (video 2; seconds from `transcript2.txt`, screens from `notes/2.md`)
 
@@ -193,9 +193,17 @@ Status: a design, read at the sources (both transcripts whole, both readers' not
 
 ### 12.3 The filter — theirs
 
-**A post is applied to when it passes all four; a post that fails one is not applied to.** Everything that passes is applied to — the same day, each with its own letter (his word: not three of a hundred, not a hundred sprayed).
+**Three kinds of platform, by what an application costs** (his rule):
 
-| The question behind the filter | On Upwork — Nai-Chien's own measure (T7) | On the direct door — Claude's advice in video 1 (D2, D3) | On any other platform |
+- **Each application is paid for** (Upwork's credits; a pay-per-lead place): the maker's four filters in full, with his numbers. A post is applied to when it passes all four and not when it fails one; everything that passes is applied to.
+- **Applying is free:** a reasonable filter only — the holding's boundary (O1), work we can really deliver (O2), a real job and not a trick, and not a post that refuses AI (O3). **Everything else is applied to.** The buyer's history, the post's age and the size of the pile turn nobody away there; they only set the order — the maker's order: the freshest first, then the smallest pile, then money on the line.
+- **Free but counted** (a platform that gives so many applications a month): every one of them is used, in the same order. (Ours: what is scarce there is the count, and the maker's signs say where a scarce application is best spent.)
+
+**Spaced, as a person sends them** (his word): never a burst, and inside each platform's own limits, which stand on its card.
+
+The table below is the strict filter of the first kind, and on the direct door the advice of video 1:
+
+| The question behind the filter | On Upwork — Nai-Chien's own measure (T7) | On the direct door — Claude's advice in video 1 (D2, D3) | On any other platform that charges per application |
 |---|---|---|---|
 | **Is this buyer real, and does he really buy?** | verified · $10,000 or more spent · hires on more than half of his posts | active: recent reviews, recent posts, still operating | that platform's own signs of the same thing, written on its card |
 | **Is he at the door now?** | posted less than thirty minutes ago | independent, owner-run: "can say yes on the spot" | the post's age as that platform shows it |
@@ -214,7 +222,7 @@ Status: a design, read at the sources (both transcripts whole, both readers' not
 - **O4 — A post that replaces the letter with the platform's recorded interview is his, or is passed.** (The platform's rule.)
 - **O5 — The maker's numbers stand until our own count says a better one, and then he is told.** Two facts make this necessary and not a taste: the real search shown in the maker's video contains no post that passes his own numbers (`notes/2.md`), and his result is not proven. From the first week every application's fate is written to its record — seen, answered, won, the sum, bought again — and a number is moved only on that evidence. (His word: a better tactic may replace the maker's.)
 - **O6 — What the filter turns away is counted by its reason.** It says what each rule costs and what the market asks that we cannot yet show ("forty posts passed everything and were stale by the time they could be sent"; "thirty asked for a kind of film we have no finished example of").
-- **O7 — The four questions are carried to every platform** (the table's last column) — the makers speak of one platform each.
+- **O7 — On another platform that charges per application the same four questions are asked with that platform's own signs** (the table's last column) — the maker speaks of one platform.
 
 **Removed from the first §12's filter, and why:** the gate "the sum below the floor of that kind of work" — it throws away exactly the posts T9 says to catch; the gate "no showpiece of that kind in our window" — T13's whole point is that the client's own preview stands in for a portfolio we do not have; the "worth" sum — a number of ours in the place of the maker's filter.
 
