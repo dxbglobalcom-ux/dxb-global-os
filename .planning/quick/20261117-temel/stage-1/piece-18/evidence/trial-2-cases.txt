@@ -1,0 +1,938 @@
+# piece 18 second trial — 216 cases; server 17.6; session_user postgres; notices 0
+# each case: begin; set local role os_owner; savepoint c; each step under a savepoint; set constraints all immediate when every step was accepted; rollback
+D1 [MATCH] a department · immediate: accepted
+D2 [MATCH] same slug twice
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000002', 'web-studio', 'Other')
+   exp refused 23505 departments_slug_key | got refused 23505 departments_slug_key — duplicate key value violates unique constraint "departments_slug_key" | DETAIL Key (slug)=(web-studio) already exists.
+D3a [MATCH] slug "Web"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'Web', 'Web Studio')
+   exp refused 23514 departments_slug_check | got refused 23514 departments_slug_check — new row for relation "departments" violates check constraint "departments_slug_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, Web, Web Studio).
+D3b [MATCH] slug "web_studio"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web_studio', 'Web Studio')
+   exp refused 23514 departments_slug_check | got refused 23514 departments_slug_check — new row for relation "departments" violates check constraint "departments_slug_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, web_studio, Web Studio).
+D3c [MATCH] slug "-web"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', '-web', 'Web Studio')
+   exp refused 23514 departments_slug_check | got refused 23514 departments_slug_check — new row for relation "departments" violates check constraint "departments_slug_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, -web, Web Studio).
+D3d [MATCH] slug "web-"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-', 'Web Studio')
+   exp refused 23514 departments_slug_check | got refused 23514 departments_slug_check — new row for relation "departments" violates check constraint "departments_slug_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, web-, Web Studio).
+D3e [MATCH] slug "web--studio"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web--studio', 'Web Studio')
+   exp refused 23514 departments_slug_check | got refused 23514 departments_slug_check — new row for relation "departments" violates check constraint "departments_slug_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, web--studio, Web Studio).
+D3f [MATCH] slug ""
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', '', 'Web Studio')
+   exp refused 23514 departments_slug_check | got refused 23514 departments_slug_check — new row for relation "departments" violates check constraint "departments_slug_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, , Web Studio).
+D3g [MATCH] slug "a" · immediate: accepted
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'a', 'Web Studio')
+   exp accepted | got accepted (rows 1)
+D3h [MATCH] slug "web-studio-2" · immediate: accepted
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-studio-2', 'Web Studio')
+   exp accepted | got accepted (rows 1)
+D4a [MATCH] name ""
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-studio', '')
+   exp refused 23514 departments_name_check | got refused 23514 departments_name_check — new row for relation "departments" violates check constraint "departments_name_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, web-studio, ).
+D4b [MATCH] name " Web"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-studio', ' Web')
+   exp refused 23514 departments_name_check | got refused 23514 departments_name_check — new row for relation "departments" violates check constraint "departments_name_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, web-studio,  Web).
+D4c [MATCH] name "Web\t"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-studio', E'Web\t')
+   exp refused 23514 departments_name_check | got refused 23514 departments_name_check — new row for relation "departments" violates check constraint "departments_name_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, web-studio, Web	).
+D4d [MATCH] name "Web\n"
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-studio', E'Web\n')
+   exp refused 23514 departments_name_check | got refused 23514 departments_name_check — new row for relation "departments" violates check constraint "departments_name_check" | DETAIL Failing row contains (10000000-0000-4000-8000-000000000001, web-studio, Web
+).
+D4e [MATCH] name "Web Studio Two" (space inside) · immediate: accepted
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-studio', 'Web Studio Two')
+   exp accepted | got accepted (rows 1)
+D5 [MATCH] two departments, one name · immediate: accepted
+   sql insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000002', 'web-studio-b', 'Web Studio')
+   exp accepted | got accepted (rows 1)
+T1 [MATCH] desk_read reach door; shell reach machine · immediate: accepted
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'desk_read', 'door')
+   exp accepted | got accepted (rows 1)
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000001', 'shell', 'machine')
+   exp accepted | got accepted (rows 1)
+T2a [MATCH] slug "desk-read"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'desk-read', 'door')
+   exp refused 23514 tools_slug_check | got refused 23514 tools_slug_check — new row for relation "tools" violates check constraint "tools_slug_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, desk-read, door).
+T2b [MATCH] slug "Desk_read"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'Desk_read', 'door')
+   exp refused 23514 tools_slug_check | got refused 23514 tools_slug_check — new row for relation "tools" violates check constraint "tools_slug_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, Desk_read, door).
+T2c [MATCH] slug "_desk"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', '_desk', 'door')
+   exp refused 23514 tools_slug_check | got refused 23514 tools_slug_check — new row for relation "tools" violates check constraint "tools_slug_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, _desk, door).
+T2d [MATCH] slug "desk_"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'desk_', 'door')
+   exp refused 23514 tools_slug_check | got refused 23514 tools_slug_check — new row for relation "tools" violates check constraint "tools_slug_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, desk_, door).
+T2e [MATCH] slug "desk__read"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'desk__read', 'door')
+   exp refused 23514 tools_slug_check | got refused 23514 tools_slug_check — new row for relation "tools" violates check constraint "tools_slug_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, desk__read, door).
+T2f [MATCH] slug "9lives"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', '9lives', 'door')
+   exp refused 23514 tools_slug_check | got refused 23514 tools_slug_check — new row for relation "tools" violates check constraint "tools_slug_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, 9lives, door).
+T2g [MATCH] slug ""
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', '', 'door')
+   exp refused 23514 tools_slug_check | got refused 23514 tools_slug_check — new row for relation "tools" violates check constraint "tools_slug_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, , door).
+T2h [MATCH] slug "a" · immediate: accepted
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'a', 'door')
+   exp accepted | got accepted (rows 1)
+T2i [MATCH] slug "desk_read_2" · immediate: accepted
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'desk_read_2', 'door')
+   exp accepted | got accepted (rows 1)
+T2j [MATCH] slug "read2" · immediate: accepted
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'read2', 'door')
+   exp accepted | got accepted (rows 1)
+T3 [MATCH] slug twice
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000003', 'shell', 'door')
+   exp refused 23505 tools_slug_key | got refused 23505 tools_slug_key — duplicate key value violates unique constraint "tools_slug_key" | DETAIL Key (slug)=(shell) already exists.
+T4 [MATCH] reach null
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'x', null)
+   exp refused 23502 | got refused 23502 - column=reach — null value in column "reach" of relation "tools" violates not-null constraint | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, x, null).
+T5a [MATCH] reach "Door"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'x', 'Door')
+   exp refused 23514 tools_reach_check | got refused 23514 tools_reach_check — new row for relation "tools" violates check constraint "tools_reach_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, x, Door).
+T5b [MATCH] reach "file"
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'x', 'file')
+   exp refused 23514 tools_reach_check | got refused 23514 tools_reach_check — new row for relation "tools" violates check constraint "tools_reach_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, x, file).
+T5c [MATCH] reach ""
+   sql insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000002', 'x', '')
+   exp refused 23514 tools_reach_check | got refused 23514 tools_reach_check — new row for relation "tools" violates check constraint "tools_reach_check" | DETAIL Failing row contains (20000000-0000-4000-8000-000000000002, x, ).
+R1 [MATCH] walled role with a two-line does; an unwalled role · immediate: accepted
+R2a [MATCH] wall no-shell
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', 'Builds.', 'no-shell')
+   exp refused 23514 seat_roles_wall_check | got refused 23514 seat_roles_wall_check — new row for relation "seat_roles" violates check constraint "seat_roles_wall_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web Master, Builds., no-shell).
+R2b [MATCH] wall none
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', 'Builds.', 'none')
+   exp refused 23514 seat_roles_wall_check | got refused 23514 seat_roles_wall_check — new row for relation "seat_roles" violates check constraint "seat_roles_wall_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web Master, Builds., none).
+R2c [MATCH] wall Walled
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', 'Builds.', 'Walled')
+   exp refused 23514 seat_roles_wall_check | got refused 23514 seat_roles_wall_check — new row for relation "seat_roles" violates check constraint "seat_roles_wall_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web Master, Builds., Walled).
+R2d [MATCH] wall null
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', 'Builds.', null)
+   exp refused 23502 | got refused 23502 - column=wall — null value in column "wall" of relation "seat_roles" violates not-null constraint | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web Master, Builds., null).
+R3a [MATCH] does empty
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', '', 'walled')
+   exp refused 23514 seat_roles_does_check | got refused 23514 seat_roles_does_check — new row for relation "seat_roles" violates check constraint "seat_roles_does_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web Master, , walled).
+R3b [MATCH] does leading newline
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', E'\nBuilds.', 'walled')
+   exp refused 23514 seat_roles_does_check | got refused 23514 seat_roles_does_check — new row for relation "seat_roles" violates check constraint "seat_roles_does_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web Master, 
+Builds., walled).
+R3c [MATCH] does trailing space
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', 'Builds. ', 'walled')
+   exp refused 23514 seat_roles_does_check | got refused 23514 seat_roles_does_check — new row for relation "seat_roles" violates check constraint "seat_roles_does_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web Master, Builds. , walled).
+R4 [MATCH] slug twice
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000003', 'web-master', 'Other', 'Other.', 'walled')
+   exp refused 23505 | got refused 23505 seat_roles_slug_key — duplicate key value violates unique constraint "seat_roles_slug_key" | DETAIL Key (slug)=(web-master) already exists.
+R5a [MATCH] slug "Web"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'Web', 'Web Master', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_slug_check | got refused 23514 seat_roles_slug_check — new row for relation "seat_roles" violates check constraint "seat_roles_slug_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, Web, Web Master, Builds., walled).
+R5b [MATCH] slug "web_master"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web_master', 'Web Master', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_slug_check | got refused 23514 seat_roles_slug_check — new row for relation "seat_roles" violates check constraint "seat_roles_slug_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web_master, Web Master, Builds., walled).
+R5c [MATCH] slug "-web"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', '-web', 'Web Master', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_slug_check | got refused 23514 seat_roles_slug_check — new row for relation "seat_roles" violates check constraint "seat_roles_slug_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, -web, Web Master, Builds., walled).
+R5d [MATCH] slug "web-"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-', 'Web Master', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_slug_check | got refused 23514 seat_roles_slug_check — new row for relation "seat_roles" violates check constraint "seat_roles_slug_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-, Web Master, Builds., walled).
+R5e [MATCH] slug "web--master"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web--master', 'Web Master', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_slug_check | got refused 23514 seat_roles_slug_check — new row for relation "seat_roles" violates check constraint "seat_roles_slug_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web--master, Web Master, Builds., walled).
+R5f [MATCH] slug ""
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', '', 'Web Master', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_slug_check | got refused 23514 seat_roles_slug_check — new row for relation "seat_roles" violates check constraint "seat_roles_slug_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, , Web Master, Builds., walled).
+R6a [MATCH] name ""
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', '', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_name_check | got refused 23514 seat_roles_name_check — new row for relation "seat_roles" violates check constraint "seat_roles_name_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, , Builds., walled).
+R6b [MATCH] name " Web"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', ' Web', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_name_check | got refused 23514 seat_roles_name_check — new row for relation "seat_roles" violates check constraint "seat_roles_name_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master,  Web, Builds., walled).
+R6c [MATCH] name "Web\t"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', E'Web\t', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_name_check | got refused 23514 seat_roles_name_check — new row for relation "seat_roles" violates check constraint "seat_roles_name_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web	, Builds., walled).
+R6d [MATCH] name "Web\n"
+   sql insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', E'Web\n', 'Builds.', 'walled')
+   exp refused 23514 seat_roles_name_check | got refused 23514 seat_roles_name_check — new row for relation "seat_roles" violates check constraint "seat_roles_name_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, web-master, Web
+, Builds., walled).
+G1 [MATCH] walled role + machine tool (walled,machine) · immediate: accepted
+G2 [MATCH] walled role + door tool (walled,door) · immediate: accepted
+G3 [MATCH] unwalled role + door tool (unwalled,door) · immediate: accepted
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000002', 'unwalled', '20000000-0000-4000-8000-000000000002', 'door')
+   exp accepted | got accepted (rows 1)
+G4 [MATCH] unwalled + machine tool truthfully (unwalled,machine)
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000002', 'unwalled', '20000000-0000-4000-8000-000000000001', 'machine')
+   exp refused 23514 seat_role_tools_wall_check | got refused 23514 seat_role_tools_wall_check — new row for relation "seat_role_tools" violates check constraint "seat_role_tools_wall_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000002, unwalled, 20000000-0000-4000-8000-000000000001, machine).
+G5 [MATCH] unwalled + machine tool, tool's reach lied (unwalled,door)
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000002', 'unwalled', '20000000-0000-4000-8000-000000000001', 'door')
+   exp refused 23503 seat_role_tools_tool_fkey | got refused 23503 seat_role_tools_tool_fkey — insert or update on table "seat_role_tools" violates foreign key constraint "seat_role_tools_tool_fkey" | DETAIL Key (tool_id, tool_reach)=(20000000-0000-4000-8000-000000000001, door) is not present in table "tools".
+G6 [MATCH] unwalled + machine tool, role's wall lied (walled,machine)
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000002', 'walled', '20000000-0000-4000-8000-000000000001', 'machine')
+   exp refused 23503 seat_role_tools_seat_role_fkey | got refused 23503 seat_role_tools_seat_role_fkey — insert or update on table "seat_role_tools" violates foreign key constraint "seat_role_tools_seat_role_fkey" | DETAIL Key (seat_role_id, seat_role_wall)=(30000000-0000-4000-8000-000000000002, walled) is not present in table "seat_roles".
+G7 [MATCH] same grant twice
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000001', 'walled', '20000000-0000-4000-8000-000000000001', 'machine')
+   exp refused 23505 seat_role_tools_pkey | got refused 23505 seat_role_tools_pkey — duplicate key value violates unique constraint "seat_role_tools_pkey" | DETAIL Key (seat_role_id, tool_id)=(30000000-0000-4000-8000-000000000001, 20000000-0000-4000-8000-000000000001) already exists.
+G8a [MATCH] G1 standing; role turned unwalled
+   sql update os.seat_roles set wall = 'unwalled' where id = '30000000-0000-4000-8000-000000000001'
+   exp refused 23503 seat_role_tools_seat_role_fkey | got refused 23503 seat_role_tools_seat_role_fkey — update or delete on table "seat_roles" violates foreign key constraint "seat_role_tools_seat_role_fkey" on table "seat_role_tools" | DETAIL Key (id, wall)=(30000000-0000-4000-8000-000000000001, walled) is still referenced from table "seat_role_tools".
+G8b [MATCH] G1 standing; tool turned reach door
+   sql update os.tools set reach = 'door' where id = '20000000-0000-4000-8000-000000000001'
+   exp refused 23503 seat_role_tools_tool_fkey | got refused 23503 seat_role_tools_tool_fkey — update or delete on table "tools" violates foreign key constraint "seat_role_tools_tool_fkey" on table "seat_role_tools" | DETAIL Key (id, reach)=(20000000-0000-4000-8000-000000000001, machine) is still referenced from table "seat_role_tools".
+G9 [MATCH] only G2 standing; role turned unwalled
+   sql update os.seat_roles set wall = 'unwalled' where id = '30000000-0000-4000-8000-000000000001'
+   exp refused 23503 seat_role_tools_seat_role_fkey | got refused 23503 seat_role_tools_seat_role_fkey — update or delete on table "seat_roles" violates foreign key constraint "seat_role_tools_seat_role_fkey" on table "seat_role_tools" | DETAIL Key (id, wall)=(30000000-0000-4000-8000-000000000001, walled) is still referenced from table "seat_role_tools".
+G9x [MATCH] only G2 standing; door tool turned reach machine
+   sql update os.tools set reach = 'machine' where id = '20000000-0000-4000-8000-000000000002'
+   exp refused 23503 seat_role_tools_tool_fkey | got refused 23503 seat_role_tools_tool_fkey — update or delete on table "tools" violates foreign key constraint "seat_role_tools_tool_fkey" on table "seat_role_tools" | DETAIL Key (id, reach)=(20000000-0000-4000-8000-000000000002, door) is still referenced from table "seat_role_tools".
+G9y [MATCH] role with NO grant turned unwalled · immediate: accepted
+   sql update os.seat_roles set wall = 'unwalled' where id = '30000000-0000-4000-8000-000000000001'
+   exp accepted | got accepted (rows 1)
+G10a [MATCH] delete a granted tool
+   sql delete from os.tools where id = '20000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 seat_role_tools_tool_fkey — update or delete on table "tools" violates foreign key constraint "seat_role_tools_tool_fkey" on table "seat_role_tools" | DETAIL Key (id, reach)=(20000000-0000-4000-8000-000000000001, machine) is still referenced from table "seat_role_tools".
+G10b [MATCH] delete a role that has a grant
+   sql delete from os.seat_roles where id = '30000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 seat_role_tools_seat_role_fkey — update or delete on table "seat_roles" violates foreign key constraint "seat_role_tools_seat_role_fkey" on table "seat_role_tools" | DETAIL Key (id, wall)=(30000000-0000-4000-8000-000000000001, walled) is still referenced from table "seat_role_tools".
+G11a [MATCH] grant naming no role
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000009', 'walled', '20000000-0000-4000-8000-000000000001', 'machine')
+   exp refused 23503 seat_role_tools_seat_role_fkey | got refused 23503 seat_role_tools_seat_role_fkey — insert or update on table "seat_role_tools" violates foreign key constraint "seat_role_tools_seat_role_fkey" | DETAIL Key (seat_role_id, seat_role_wall)=(30000000-0000-4000-8000-000000000009, walled) is not present in table "seat_roles".
+G11b [MATCH] grant naming no tool
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000001', 'walled', '20000000-0000-4000-8000-000000000009', 'machine')
+   exp refused 23503 seat_role_tools_tool_fkey | got refused 23503 seat_role_tools_tool_fkey — insert or update on table "seat_role_tools" violates foreign key constraint "seat_role_tools_tool_fkey" | DETAIL Key (tool_id, tool_reach)=(20000000-0000-4000-8000-000000000009, machine) is not present in table "tools".
+G12a [MATCH] seat_role_id null
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values (null, 'walled', '20000000-0000-4000-8000-000000000001', 'machine')
+   exp refused 23502 | got refused 23502 - column=seat_role_id — null value in column "seat_role_id" of relation "seat_role_tools" violates not-null constraint | DETAIL Failing row contains (null, walled, 20000000-0000-4000-8000-000000000001, machine).
+G12b [MATCH] seat_role_wall null
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000001', null, '20000000-0000-4000-8000-000000000001', 'machine')
+   exp refused 23502 | got refused 23502 - column=seat_role_wall — null value in column "seat_role_wall" of relation "seat_role_tools" violates not-null constraint | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, null, 20000000-0000-4000-8000-000000000001, machine).
+G12c [MATCH] tool_id null
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000001', 'walled', null, 'machine')
+   exp refused 23502 | got refused 23502 - column=tool_id — null value in column "tool_id" of relation "seat_role_tools" violates not-null constraint | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, walled, null, machine).
+G12d [MATCH] tool_reach null
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000001', 'walled', '20000000-0000-4000-8000-000000000001', null)
+   exp refused 23502 | got refused 23502 - column=tool_reach — null value in column "tool_reach" of relation "seat_role_tools" violates not-null constraint | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, walled, 20000000-0000-4000-8000-000000000001, null).
+G13 [MATCH] walled role granted the machine tool; ONE statement moves the tool to door and the grant's tool_reach to door · immediate: accepted
+   sql with t as (update os.tools set reach = 'door' where id = '20000000-0000-4000-8000-000000000001' returning id) update os.seat_role_tools g set tool_reach = 'door' from t where g.tool_id = t.id
+   exp accepted | got accepted (rows 1)
+   sql select seat_role_id, seat_role_wall, tool_id, tool_reach from os.seat_role_tools order by 1, 3
+   exp record | got accepted (rows 1) [{"seat_role_id":"30000000-0000-4000-8000-000000000001","seat_role_wall":"walled","tool_id":"20000000-0000-4000-8000-000000000001","tool_reach":"door"}]
+   sql select id, slug, reach from os.tools order by slug
+   exp record | got accepted (rows 2) [{"id":"20000000-0000-4000-8000-000000000002","slug":"desk_read","reach":"door"},{"id":"20000000-0000-4000-8000-000000000001","slug":"shell","reach":"door"}]
+G14 [MATCH] walled role granted only a door tool; ONE statement turns the role unwalled and the grant's seat_role_wall unwalled · immediate: accepted
+   sql with r as (update os.seat_roles set wall = 'unwalled' where id = '30000000-0000-4000-8000-000000000001' returning id) update os.seat_role_tools g set seat_role_wall = 'unwalled' from r where g.seat_role_id = r.id
+   exp accepted | got accepted (rows 1)
+   sql select seat_role_id, seat_role_wall, tool_id, tool_reach from os.seat_role_tools order by 1, 3
+   exp record | got accepted (rows 1) [{"seat_role_id":"30000000-0000-4000-8000-000000000001","seat_role_wall":"unwalled","tool_id":"20000000-0000-4000-8000-000000000002","tool_reach":"door"}]
+   sql select id, slug, wall from os.seat_roles order by slug
+   exp record | got accepted (rows 2) [{"id":"30000000-0000-4000-8000-000000000001","slug":"web-master","wall":"unwalled"},{"id":"30000000-0000-4000-8000-000000000002","slug":"writer","wall":"unwalled"}]
+G15 [MATCH] G14's statement where the role is granted the machine tool
+   sql with r as (update os.seat_roles set wall = 'unwalled' where id = '30000000-0000-4000-8000-000000000001' returning id) update os.seat_role_tools g set seat_role_wall = 'unwalled' from r where g.seat_role_id = r.id
+   exp refused 23514 seat_role_tools_wall_check | got refused 23514 seat_role_tools_wall_check — new row for relation "seat_role_tools" violates check constraint "seat_role_tools_wall_check" | DETAIL Failing row contains (30000000-0000-4000-8000-000000000001, unwalled, 20000000-0000-4000-8000-000000000001, machine).
+G16 [MATCH] after G13's statement (shell now door): grant it to the unwalled role (unwalled,door) · immediate: accepted
+   sql with t as (update os.tools set reach = 'door' where id = '20000000-0000-4000-8000-000000000001' returning id) update os.seat_role_tools g set tool_reach = 'door' from t where g.tool_id = t.id
+   exp accepted | got accepted (rows 1)
+   sql insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000002', 'unwalled', '20000000-0000-4000-8000-000000000001', 'door')
+   exp accepted | got accepted (rows 1)
+G17 [MATCH] an ungranted machine tool turned door alone · immediate: accepted
+   sql update os.tools set reach = 'door' where id = '20000000-0000-4000-8000-000000000001'
+   exp accepted | got accepted (rows 1)
+A1 [MATCH] active, suspended, archived · immediate: accepted
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000002', 'a-two', 'Two', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'suspended')
+   exp accepted | got accepted (rows 1)
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000003', 'a-three', 'Three', '30000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000001', 'archived')
+   exp accepted | got accepted (rows 1)
+A2a [MATCH] status Active
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'Active')
+   exp refused 23514 agents_status_check | got refused 23514 agents_status_check — new row for relation "agents" violates check constraint "agents_status_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, Active).
+A2b [MATCH] status retired
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'retired')
+   exp refused 23514 agents_status_check | got refused 23514 agents_status_check — new row for relation "agents" violates check constraint "agents_status_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, retired).
+A2c [MATCH] status null
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', null)
+   exp refused 23502 | got refused 23502 - column=status — null value in column "status" of relation "agents" violates not-null constraint | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, null).
+A3a [MATCH] role null
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'One', null, '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23502 | got refused 23502 - column=seat_role_id — null value in column "seat_role_id" of relation "agents" violates not-null constraint | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, One, null, 10000000-0000-4000-8000-000000000001, active).
+A3b [MATCH] department null
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'One', '30000000-0000-4000-8000-000000000001', null, 'active')
+   exp refused 23502 | got refused 23502 - column=home_department_id — null value in column "home_department_id" of relation "agents" violates not-null constraint | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, One, 30000000-0000-4000-8000-000000000001, null, active).
+A3c [MATCH] unknown role
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'One', '30000000-0000-4000-8000-000000000009', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23503 | got refused 23503 agents_seat_role_id_fkey — insert or update on table "agents" violates foreign key constraint "agents_seat_role_id_fkey" | DETAIL Key (seat_role_id)=(30000000-0000-4000-8000-000000000009) is not present in table "seat_roles".
+A3d [MATCH] unknown department
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000009', 'active')
+   exp refused 23503 | got refused 23503 agents_home_department_id_fkey — insert or update on table "agents" violates foreign key constraint "agents_home_department_id_fkey" | DETAIL Key (home_department_id)=(10000000-0000-4000-8000-000000000009) is not present in table "departments".
+A4a [MATCH] slug twice
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000002', 'web-master-1', 'Other', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23505 agents_slug_key | got refused 23505 agents_slug_key — duplicate key value violates unique constraint "agents_slug_key" | DETAIL Key (slug)=(web-master-1) already exists.
+A4b [MATCH] two agents: one name, one role, one department · immediate: accepted
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000002', 'web-master-2', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp accepted | got accepted (rows 1)
+A5 [MATCH] probe os.probe_parts (agent_id, seat_role_id) -> agents (id, seat_role_id)
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000002', 'web-master-2', 'Two', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp accepted | got accepted (rows 1)
+   sql create table os.probe_parts (seat_role_id uuid not null, agent_id uuid, foreign key (agent_id, seat_role_id) references os.agents (id, seat_role_id))
+   exp accepted | got accepted (rows null)
+   sql insert into os.probe_parts (seat_role_id, agent_id) values ('30000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001')
+   exp accepted | got accepted (rows 1)
+   sql insert into os.probe_parts (seat_role_id, agent_id) values ('30000000-0000-4000-8000-000000000002', '40000000-0000-4000-8000-000000000001')
+   exp refused 23503 | got refused 23503 probe_parts_agent_id_seat_role_id_fkey — insert or update on table "probe_parts" violates foreign key constraint "probe_parts_agent_id_seat_role_id_fkey" | DETAIL Key (agent_id, seat_role_id)=(40000000-0000-4000-8000-000000000001, 30000000-0000-4000-8000-000000000002) is not present in table "agents".
+   sql insert into os.probe_parts (seat_role_id, agent_id) values ('30000000-0000-4000-8000-000000000002', null)
+   exp accepted | got accepted (rows 1)
+   sql update os.agents set seat_role_id = '30000000-0000-4000-8000-000000000002' where id = '40000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 probe_parts_agent_id_seat_role_id_fkey — update or delete on table "agents" violates foreign key constraint "probe_parts_agent_id_seat_role_id_fkey" on table "probe_parts" | DETAIL Key (id, seat_role_id)=(40000000-0000-4000-8000-000000000001, 30000000-0000-4000-8000-000000000001) is still referenced from table "probe_parts".
+   sql update os.agents set seat_role_id = '30000000-0000-4000-8000-000000000002' where id = '40000000-0000-4000-8000-000000000002'
+   exp accepted | got accepted (rows 1)
+A5z [RECORD] after A5's rollback · immediate: accepted
+   sql select pg_catalog.to_regclass('os.probe_parts') as probe_parts
+   exp record | got accepted (rows 1) [{"probe_parts":null}]
+A6a [MATCH] agent slug "Web"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'Web', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_slug_check | got refused 23514 agents_slug_check — new row for relation "agents" violates check constraint "agents_slug_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, Web, Web Master One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A6b [MATCH] agent slug "web_master"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web_master', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_slug_check | got refused 23514 agents_slug_check — new row for relation "agents" violates check constraint "agents_slug_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web_master, Web Master One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A6c [MATCH] agent slug "-web"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', '-web', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_slug_check | got refused 23514 agents_slug_check — new row for relation "agents" violates check constraint "agents_slug_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, -web, Web Master One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A6d [MATCH] agent slug "web-"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_slug_check | got refused 23514 agents_slug_check — new row for relation "agents" violates check constraint "agents_slug_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-, Web Master One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A6e [MATCH] agent slug "web--master"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web--master', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_slug_check | got refused 23514 agents_slug_check — new row for relation "agents" violates check constraint "agents_slug_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web--master, Web Master One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A6f [MATCH] agent slug ""
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', '', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_slug_check | got refused 23514 agents_slug_check — new row for relation "agents" violates check constraint "agents_slug_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, , Web Master One, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A7a [MATCH] agent name ""
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', '', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_name_check | got refused 23514 agents_name_check — new row for relation "agents" violates check constraint "agents_name_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, , 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A7b [MATCH] agent name " Web"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', ' Web', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_name_check | got refused 23514 agents_name_check — new row for relation "agents" violates check constraint "agents_name_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1,  Web, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A7c [MATCH] agent name "Web\t"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', E'Web\t', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_name_check | got refused 23514 agents_name_check — new row for relation "agents" violates check constraint "agents_name_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, Web	, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+A7d [MATCH] agent name "Web\n"
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', E'Web\n', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp refused 23514 agents_name_check | got refused 23514 agents_name_check — new row for relation "agents" violates check constraint "agents_name_check" | DETAIL Failing row contains (40000000-0000-4000-8000-000000000001, web-master-1, Web
+, 30000000-0000-4000-8000-000000000001, 10000000-0000-4000-8000-000000000001, active).
+P0 [RECORD] the rows standing (CEO's sign_in as <bound>) · immediate: accepted
+   sql select id, kind, login, case when is_ceo and sign_in is not null then '<bound>' else sign_in::text end as sign_in, is_ceo, agent_id from os.principals order by id
+   exp record | got accepted (rows 6) [{"id":"00000000-0000-4000-8000-000000000001","kind":"human","login":null,"sign_in":"<bound>","is_ceo":true,"agent_id":null},{"id":"00000000-0000-4000-8000-000000000011","kind":"service","login":"os_engine","sign_in":null,"is_ceo":false,"agent_id":null},{"id":"00000000-0000-4000-8000-000000000012","kind":"service","login":"os_executor","sign_in":null,"is_ceo":false,"agent_id":null},{"id":"00000000-0000-4000-8000-000000000013","kind":"service","login":"os_intake","sign_in":null,"is_ceo":false,"agent_id":null},{"id":"00000000-0000-4000-8000-000000000014","kind":"service","login":"os_reader","sign_in":null,"is_ceo":false,"agent_id":null},{"id":"5a000000-0000-4000-8000-000000000001","kind":"human","login":null,"sign_in":"5b000000-0000-4000-8000-000000000001","is_ceo":false,"agent_id":null}]
+P1 [MATCH] agent principal · immediate: accepted
+P2a [MATCH] agent, no agent_id
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'agent', null, null, null, false)
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, agent, null, null, f, null).
+P2b [MATCH] agent with a login
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'agent', 'x_login', null, '40000000-0000-4000-8000-000000000001', false)
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, agent, x_login, null, f, 40000000-0000-4000-8000-000000000001).
+P2c [MATCH] agent with a sign_in
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'agent', null, 'aaaaaaaa-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000001', false)
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, agent, null, aaaaaaaa-0000-4000-8000-000000000001, f, 40000000-0000-4000-8000-000000000001).
+P3 [MATCH] agent naming no agent
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'agent', null, null, '40000000-0000-4000-8000-000000000009', false)
+   exp refused 23503 principals_agent_id_fkey | got refused 23503 principals_agent_id_fkey — insert or update on table "principals" violates foreign key constraint "principals_agent_id_fkey" | DETAIL Key (agent_id)=(40000000-0000-4000-8000-000000000009) is not present in table "agents".
+P4 [MATCH] second principal for one agent
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000002', 'agent', null, null, '40000000-0000-4000-8000-000000000001', false)
+   exp refused 23505 principals_agent_id_key | got refused 23505 principals_agent_id_key — duplicate key value violates unique constraint "principals_agent_id_key" | DETAIL Key (agent_id)=(40000000-0000-4000-8000-000000000001) already exists.
+P5a [MATCH] service with agent_id
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'service', 'svc_x', null, '40000000-0000-4000-8000-000000000001', false)
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, service, svc_x, null, f, 40000000-0000-4000-8000-000000000001).
+P5b [MATCH] human with agent_id
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'human', null, null, '40000000-0000-4000-8000-000000000001', false)
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, human, null, null, f, 40000000-0000-4000-8000-000000000001).
+P6a [MATCH] external with nothing
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'external', null, null, null, false)
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, external, null, null, f, null).
+P6b [MATCH] external with agent_id
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'external', null, null, '40000000-0000-4000-8000-000000000001', false)
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, external, null, null, f, 40000000-0000-4000-8000-000000000001).
+P7a [MATCH] CEO's row given agent_id
+   sql update os.principals set agent_id = '40000000-0000-4000-8000-000000000001' where id = '00000000-0000-4000-8000-000000000001'
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (00000000-0000-4000-8000-000000000001, human, null, 108e0e58-60ed-49b1-8577-516bb6eaef37, t, 40000000-0000-4000-8000-000000000001).
+P7b [MATCH] os_engine's row given agent_id
+   sql update os.principals set agent_id = '40000000-0000-4000-8000-000000000001' where id = '00000000-0000-4000-8000-000000000011'
+   exp refused 23514 principals_stands_for_check | got refused 23514 principals_stands_for_check — new row for relation "principals" violates check constraint "principals_stands_for_check" | DETAIL Failing row contains (00000000-0000-4000-8000-000000000011, service, os_engine, null, f, 40000000-0000-4000-8000-000000000001).
+P8 [MATCH] delete an agent a principal stands for
+   sql delete from os.agents where id = '40000000-0000-4000-8000-000000000001'
+   exp refused 23503 principals_agent_id_fkey | got refused 23503 principals_agent_id_fkey — update or delete on table "agents" violates foreign key constraint "principals_agent_id_fkey" on table "principals" | DETAIL Key (id)=(40000000-0000-4000-8000-000000000001) is still referenced from table "principals".
+P9 [MATCH] is_ceo on an agent's principal
+   sql insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'agent', null, null, '40000000-0000-4000-8000-000000000001', true)
+   exp refused 23514 principals_ceo_check | got refused 23514 principals_ceo_check — new row for relation "principals" violates check constraint "principals_ceo_check" | DETAIL Failing row contains (50000000-0000-4000-8000-000000000001, agent, null, null, t, 40000000-0000-4000-8000-000000000001).
+P11 [MATCH] an agent's principal turned human with agent_id null (known limit) · immediate: accepted
+   sql update os.principals set kind = 'human', agent_id = null where id = '50000000-0000-4000-8000-000000000001'
+   exp accepted | got accepted (rows 1)
+   sql select id, kind, login, sign_in, agent_id from os.principals where id = '50000000-0000-4000-8000-000000000001'
+   exp record | got accepted (rows 1) [{"id":"50000000-0000-4000-8000-000000000001","kind":"human","login":null,"sign_in":null,"agent_id":null}]
+P12 [MATCH] an agent's principal moved to another agent (known limit) · immediate: accepted
+   sql insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000002', 'web-master-2', 'Two', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+   exp accepted | got accepted (rows 1)
+   sql update os.principals set agent_id = '40000000-0000-4000-8000-000000000002' where id = '50000000-0000-4000-8000-000000000001'
+   exp accepted | got accepted (rows 1)
+   sql select id, kind, agent_id from os.principals where id = '50000000-0000-4000-8000-000000000001'
+   exp record | got accepted (rows 1) [{"id":"50000000-0000-4000-8000-000000000001","kind":"agent","agent_id":"40000000-0000-4000-8000-000000000002"}]
+J1 [MATCH] a type · immediate: accepted
+J2 [MATCH] a second type, same owner · immediate: accepted
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000002', 'landing-page', 'Landing page', 'Açılış sayfası', '30000000-0000-4000-8000-000000000001')
+   exp accepted | got accepted (rows 1)
+J3a [MATCH] owner null
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', 'Tek sayfalık site', null)
+   exp refused 23502 | got refused 23502 - column=owner_seat_role_id — null value in column "owner_seat_role_id" of relation "job_types" violates not-null constraint | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, One-page site, Tek sayfalık site, null).
+J3b [MATCH] unknown owner
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000009')
+   exp refused 23503 | got refused 23503 job_types_owner_seat_role_id_fkey — insert or update on table "job_types" violates foreign key constraint "job_types_owner_seat_role_id_fkey" | DETAIL Key (owner_seat_role_id)=(30000000-0000-4000-8000-000000000009) is not present in table "seat_roles".
+J4a [MATCH] slug twice
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000002', 'one-page-site', 'Other', 'Diğer', '30000000-0000-4000-8000-000000000001')
+   exp refused 23505 | got refused 23505 job_types_slug_key — duplicate key value violates unique constraint "job_types_slug_key" | DETAIL Key (slug)=(one-page-site) already exists.
+J4b [MATCH] slug "Web"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'Web', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_slug_check | got refused 23514 job_types_slug_check — new row for relation "job_types" violates check constraint "job_types_slug_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, Web, One-page site, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J4c [MATCH] slug "web_studio"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'web_studio', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_slug_check | got refused 23514 job_types_slug_check — new row for relation "job_types" violates check constraint "job_types_slug_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, web_studio, One-page site, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J4d [MATCH] slug "-web"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', '-web', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_slug_check | got refused 23514 job_types_slug_check — new row for relation "job_types" violates check constraint "job_types_slug_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, -web, One-page site, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J4e [MATCH] slug "web-"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'web-', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_slug_check | got refused 23514 job_types_slug_check — new row for relation "job_types" violates check constraint "job_types_slug_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, web-, One-page site, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J4f [MATCH] slug "web--studio"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'web--studio', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_slug_check | got refused 23514 job_types_slug_check — new row for relation "job_types" violates check constraint "job_types_slug_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, web--studio, One-page site, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J4g [MATCH] slug ""
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', '', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_slug_check | got refused 23514 job_types_slug_check — new row for relation "job_types" violates check constraint "job_types_slug_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, , One-page site, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J4h [MATCH] slug "a" · immediate: accepted
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'a', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp accepted | got accepted (rows 1)
+J4i [MATCH] slug "web-studio-2" · immediate: accepted
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'web-studio-2', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp accepted | got accepted (rows 1)
+J5ena [MATCH] name_en ""
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', '', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_en_check | got refused 23514 job_types_name_en_check — new row for relation "job_types" violates check constraint "job_types_name_en_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, , Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J5tra [MATCH] name_tr ""
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', '', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_tr_check | got refused 23514 job_types_name_tr_check — new row for relation "job_types" violates check constraint "job_types_name_tr_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, One-page site, , 30000000-0000-4000-8000-000000000001).
+J5enb [MATCH] name_en " Site"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', ' Site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_en_check | got refused 23514 job_types_name_en_check — new row for relation "job_types" violates check constraint "job_types_name_en_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site,  Site, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J5trb [MATCH] name_tr " Site"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', ' Site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_tr_check | got refused 23514 job_types_name_tr_check — new row for relation "job_types" violates check constraint "job_types_name_tr_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, One-page site,  Site, 30000000-0000-4000-8000-000000000001).
+J5enc [MATCH] name_en "Site "
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'Site ', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_en_check | got refused 23514 job_types_name_en_check — new row for relation "job_types" violates check constraint "job_types_name_en_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, Site , Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J5trc [MATCH] name_tr "Site "
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', 'Site ', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_tr_check | got refused 23514 job_types_name_tr_check — new row for relation "job_types" violates check constraint "job_types_name_tr_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, One-page site, Site , 30000000-0000-4000-8000-000000000001).
+J5end [MATCH] name_en "Site\n"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', E'Site\n', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_en_check | got refused 23514 job_types_name_en_check — new row for relation "job_types" violates check constraint "job_types_name_en_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, Site
+, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J5trd [MATCH] name_tr "Site\n"
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', E'Site\n', '30000000-0000-4000-8000-000000000001')
+   exp refused 23514 job_types_name_tr_check | got refused 23514 job_types_name_tr_check — new row for relation "job_types" violates check constraint "job_types_name_tr_check" | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, One-page site, Site
+, 30000000-0000-4000-8000-000000000001).
+J5en-null [MATCH] name_en null
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', null, 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+   exp refused 23502 | got refused 23502 - column=name_en — null value in column "name_en" of relation "job_types" violates not-null constraint | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, null, Tek sayfalık site, 30000000-0000-4000-8000-000000000001).
+J5tr-null [MATCH] name_tr null
+   sql insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', null, '30000000-0000-4000-8000-000000000001')
+   exp refused 23502 | got refused 23502 - column=name_tr — null value in column "name_tr" of relation "job_types" violates not-null constraint | DETAIL Failing row contains (60000000-0000-4000-8000-000000000001, one-page-site, One-page site, null, 30000000-0000-4000-8000-000000000001).
+J6 [MATCH] delete a role that owns a type
+   sql delete from os.seat_roles where id = '30000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 job_types_owner_seat_role_id_fkey — update or delete on table "seat_roles" violates foreign key constraint "job_types_owner_seat_role_id_fkey" on table "job_types" | DETAIL Key (id)=(30000000-0000-4000-8000-000000000001) is still referenced from table "job_types".
+B1 [MATCH] v1 and v2 of one type · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000002', '60000000-0000-4000-8000-000000000001', 2, 'offices/web-studio/books/one-page-site/v2.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B2a [MATCH] v1 twice for one type
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000002', '60000000-0000-4000-8000-000000000001', 1, 'x.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23505 books_job_type_version_key | got refused 23505 books_job_type_version_key — duplicate key value violates unique constraint "books_job_type_version_key" | DETAIL Key (job_type_id, version)=(60000000-0000-4000-8000-000000000001, 1) already exists.
+B2b [MATCH] v1 for another type · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000002', '60000000-0000-4000-8000-000000000002', 1, 'x.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B3a [MATCH] version 0
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 0, 'x.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_version_check | got refused 23514 books_version_check — new row for relation "books" violates check constraint "books_version_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 0, x.md, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B3b [MATCH] version -1
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', -1, 'x.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_version_check | got refused 23514 books_version_check — new row for relation "books" violates check constraint "books_version_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, -1, x.md, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B3c [MATCH] version null
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', null, 'x.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23502 | got refused 23502 - column=version — null value in column "version" of relation "books" violates not-null constraint | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, null, x.md, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B4a [MATCH] hash 63 hex
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'x.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde')
+   exp refused 23514 books_hash_check | got refused 23514 books_hash_check — new row for relation "books" violates check constraint "books_hash_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, x.md, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde).
+B4b [MATCH] hash 65 hex
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'x.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0')
+   exp refused 23514 books_hash_check | got refused 23514 books_hash_check — new row for relation "books" violates check constraint "books_hash_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, x.md, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef...).
+B4c [MATCH] hash uppercase hex
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'x.md', '0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF')
+   exp refused 23514 books_hash_check | got refused 23514 books_hash_check — new row for relation "books" violates check constraint "books_hash_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, x.md, 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF).
+B4d [MATCH] hash 64 hex + newline
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'x.md', E'0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n')
+   exp refused 23514 books_hash_check | got refused 23514 books_hash_check — new row for relation "books" violates check constraint "books_hash_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, x.md, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef...).
+B4e [MATCH] hash null
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'x.md', null)
+   exp refused 23502 | got refused 23502 - column=hash — null value in column "hash" of relation "books" violates not-null constraint | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, x.md, null).
+B5-bad01 [MATCH] path "/abs/path" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, '/abs/path', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, /abs/path, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad02 [MATCH] path "a b.md" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a b.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a b.md, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad03 [MATCH] path "../x" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, '../x', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, ../x, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad04 [MATCH] path "a/../b" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/../b', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a/../b, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad05 [MATCH] path "a/./b" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/./b', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a/./b, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad06 [MATCH] path "./a" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, './a', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, ./a, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad07 [MATCH] path "a/.." refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/..', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a/.., 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad08 [MATCH] path ".." refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, '..', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, .., 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad09 [MATCH] path "." refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, '.', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, ., 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad10 [MATCH] path "a/." refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/.', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a/., 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad11 [MATCH] path "" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, '', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, , 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad12 [MATCH] path "a/b.md\n" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, E'a/b.md\n', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a/b.md
+, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad13 [MATCH] path "a/" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a/, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad14 [MATCH] path "a//b" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a//b', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a//b, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-bad15 [MATCH] path "a/b/" refused
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/b/', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23514 books_path_check | got refused 23514 books_path_check — new row for relation "books" violates check constraint "books_path_check" | DETAIL Failing row contains (70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001, 1, a/b/, 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef).
+B5-good1 [MATCH] path "a" accepted · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B5-good2 [MATCH] path "a/b.md" accepted · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/b.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B5-good3 [MATCH] path "a/..b/c" accepted · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/..b/c', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B5-good4 [MATCH] path "a/b../c" accepted · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/b../c', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B5-good5 [MATCH] path "a/.hidden" accepted · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'a/.hidden', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B5-good6 [MATCH] path ".hidden" accepted · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, '.hidden', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B5-good7 [MATCH] path "a\\b" accepted · immediate: accepted
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, E'a\\b', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+B6 [MATCH] probe os.probe_jobs (book_id, job_type_id) -> books (id, job_type_id)
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000002', '60000000-0000-4000-8000-000000000002', 2, 'logo/v2.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp accepted | got accepted (rows 1)
+   sql create table os.probe_jobs (job_type_id uuid not null, book_id uuid, foreign key (book_id, job_type_id) references os.books (id, job_type_id), foreign key (job_type_id) references os.job_types (id))
+   exp accepted | got accepted (rows null)
+   sql insert into os.probe_jobs (job_type_id, book_id) values ('60000000-0000-4000-8000-000000000001', '70000000-0000-4000-8000-000000000001')
+   exp accepted | got accepted (rows 1)
+   sql insert into os.probe_jobs (job_type_id, book_id) values ('60000000-0000-4000-8000-000000000001', '70000000-0000-4000-8000-000000000002')
+   exp refused 23503 | got refused 23503 probe_jobs_book_id_job_type_id_fkey — insert or update on table "probe_jobs" violates foreign key constraint "probe_jobs_book_id_job_type_id_fkey" | DETAIL Key (book_id, job_type_id)=(70000000-0000-4000-8000-000000000002, 60000000-0000-4000-8000-000000000001) is not present in table "books".
+   sql insert into os.probe_jobs (job_type_id, book_id) values ('60000000-0000-4000-8000-000000000001', null)
+   exp accepted | got accepted (rows 1)
+   sql update os.books set job_type_id = '60000000-0000-4000-8000-000000000002' where id = '70000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 probe_jobs_book_id_job_type_id_fkey — update or delete on table "books" violates foreign key constraint "probe_jobs_book_id_job_type_id_fkey" on table "probe_jobs" | DETAIL Key (id, job_type_id)=(70000000-0000-4000-8000-000000000001, 60000000-0000-4000-8000-000000000001) is still referenced from table "probe_jobs".
+B6z [RECORD] after B6's rollback · immediate: accepted
+   sql select pg_catalog.to_regclass('os.probe_jobs') as probe_jobs
+   exp record | got accepted (rows 1) [{"probe_jobs":null}]
+B7 [MATCH] delete a job type that has a book
+   sql delete from os.job_types where id = '60000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 books_job_type_id_fkey — update or delete on table "job_types" violates foreign key constraint "books_job_type_id_fkey" on table "books" | DETAIL Key (id)=(60000000-0000-4000-8000-000000000001) is still referenced from table "books".
+B8a [MATCH] same path twice under one job type (v1, v2)
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000002', '60000000-0000-4000-8000-000000000001', 2, 'offices/web-studio/books/one-page-site/v1.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23505 books_path_key | got refused 23505 books_path_key — duplicate key value violates unique constraint "books_path_key" | DETAIL Key (path)=(offices/web-studio/books/one-page-site/v1.md) already exists.
+B8b [MATCH] same path twice under two job types
+   sql insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000002', '60000000-0000-4000-8000-000000000002', 1, 'offices/web-studio/books/one-page-site/v1.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+   exp refused 23505 books_path_key | got refused 23505 books_path_key — duplicate key value violates unique constraint "books_path_key" | DETAIL Key (path)=(offices/web-studio/books/one-page-site/v1.md) already exists.
+N1a [MATCH] a book names a tool · immediate: accepted
+N1b [MATCH] twice
+   sql insert into os.book_tools (book_id, tool_id) values ('70000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000001')
+   exp refused 23505 book_tools_pkey | got refused 23505 book_tools_pkey — duplicate key value violates unique constraint "book_tools_pkey" | DETAIL Key (book_id, tool_id)=(70000000-0000-4000-8000-000000000001, 20000000-0000-4000-8000-000000000001) already exists.
+N1c [MATCH] unknown book
+   sql insert into os.book_tools (book_id, tool_id) values ('70000000-0000-4000-8000-000000000009', '20000000-0000-4000-8000-000000000001')
+   exp refused 23503 | got refused 23503 book_tools_book_id_fkey — insert or update on table "book_tools" violates foreign key constraint "book_tools_book_id_fkey" | DETAIL Key (book_id)=(70000000-0000-4000-8000-000000000009) is not present in table "books".
+N1d [MATCH] unknown tool
+   sql insert into os.book_tools (book_id, tool_id) values ('70000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000009')
+   exp refused 23503 | got refused 23503 book_tools_tool_id_fkey — insert or update on table "book_tools" violates foreign key constraint "book_tools_tool_id_fkey" | DETAIL Key (tool_id)=(20000000-0000-4000-8000-000000000009) is not present in table "tools".
+N1e [MATCH] delete a tool a book names
+   sql delete from os.tools where id = '20000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 book_tools_tool_id_fkey — update or delete on table "tools" violates foreign key constraint "book_tools_tool_id_fkey" on table "book_tools" | DETAIL Key (id)=(20000000-0000-4000-8000-000000000001) is still referenced from table "book_tools".
+M1a [MATCH] a maker · immediate: accepted
+M1b [MATCH] maker slug twice
+   sql insert into os.model_makers (id, slug) values ('80000000-0000-4000-8000-000000000002', 'anthropic')
+   exp refused 23505 | got refused 23505 model_makers_slug_key — duplicate key value violates unique constraint "model_makers_slug_key" | DETAIL Key (slug)=(anthropic) already exists.
+M1c [MATCH] maker slug "Anthropic"
+   sql insert into os.model_makers (id, slug) values ('80000000-0000-4000-8000-000000000001', 'Anthropic')
+   exp refused 23514 model_makers_slug_check | got refused 23514 model_makers_slug_check — new row for relation "model_makers" violates check constraint "model_makers_slug_check" | DETAIL Failing row contains (80000000-0000-4000-8000-000000000001, Anthropic).
+M1d [MATCH] maker slug "open_ai"
+   sql insert into os.model_makers (id, slug) values ('80000000-0000-4000-8000-000000000001', 'open_ai')
+   exp refused 23514 model_makers_slug_check | got refused 23514 model_makers_slug_check — new row for relation "model_makers" violates check constraint "model_makers_slug_check" | DETAIL Failing row contains (80000000-0000-4000-8000-000000000001, open_ai).
+M2a [MATCH] claude-fable-5-2 testing, NO tier · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'claude-fable-5-2', 'testing', null)
+   exp accepted | got accepted (rows 1)
+M2a2 [MATCH] claude-fable-5-2 testing, tier 30 · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'claude-fable-5-2', 'testing', 30)
+   exp accepted | got accepted (rows 1)
+M2b [MATCH] maker_ref gpt-6.2 · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'gpt-6.2', 'testing', 3)
+   exp accepted | got accepted (rows 1)
+M2c [MATCH] maker_ref GPT-6 · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'GPT-6', 'testing', 3)
+   exp accepted | got accepted (rows 1)
+M2d [MATCH] maker_ref a/b:c · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'a/b:c', 'testing', 3)
+   exp accepted | got accepted (rows 1)
+M3a [MATCH] maker_ref twice under one maker
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'claude-fable-5-2', 'testing', 3)
+   exp accepted | got accepted (rows 1)
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000002', '80000000-0000-4000-8000-000000000001', 'claude-fable-5-2', 'active', 2)
+   exp refused 23505 models_maker_ref_key | got refused 23505 models_maker_ref_key — duplicate key value violates unique constraint "models_maker_ref_key" | DETAIL Key (maker_id, maker_ref)=(80000000-0000-4000-8000-000000000001, claude-fable-5-2) already exists.
+M3b [MATCH] same maker_ref under another maker · immediate: accepted
+   sql insert into os.model_makers (id, slug) values ('80000000-0000-4000-8000-000000000002', 'openai')
+   exp accepted | got accepted (rows 1)
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'claude-fable-5-2', 'testing', 3)
+   exp accepted | got accepted (rows 1)
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000002', '80000000-0000-4000-8000-000000000002', 'claude-fable-5-2', 'testing', 3)
+   exp accepted | got accepted (rows 1)
+M4a [MATCH] maker_ref ""
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', '', 'testing', 3)
+   exp refused 23514 models_ref_check | got refused 23514 models_ref_check — new row for relation "models" violates check constraint "models_ref_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, , testing, 3).
+M4b [MATCH] maker_ref "a b"
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'a b', 'testing', 3)
+   exp refused 23514 models_ref_check | got refused 23514 models_ref_check — new row for relation "models" violates check constraint "models_ref_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, a b, testing, 3).
+M4c [MATCH] maker_ref "a\tb"
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', E'a\tb', 'testing', 3)
+   exp refused 23514 models_ref_check | got refused 23514 models_ref_check — new row for relation "models" violates check constraint "models_ref_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, a	b, testing, 3).
+M4d [MATCH] maker_ref "gpt-6\n"
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', E'gpt-6\n', 'testing', 3)
+   exp refused 23514 models_ref_check | got refused 23514 models_ref_check — new row for relation "models" violates check constraint "models_ref_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, gpt-6
+, testing, 3).
+M4e [MATCH] maker_ref null
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', null, 'testing', 3)
+   exp refused 23502 | got refused 23502 - column=maker_ref — null value in column "maker_ref" of relation "models" violates not-null constraint | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, null, testing, 3).
+M5a [MATCH] status testing, no tier · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', null)
+   exp accepted | got accepted (rows 1)
+M5b [MATCH] status banned, no tier · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'banned', null)
+   exp accepted | got accepted (rows 1)
+M5c [MATCH] status retired, no tier · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'retired', null)
+   exp accepted | got accepted (rows 1)
+M5d [MATCH] status active, no tier
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'active', null)
+   exp refused 23514 models_active_check | got refused 23514 models_active_check — new row for relation "models" violates check constraint "models_active_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, active, null).
+M5e [MATCH] status active, tier 10 · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'active', 10)
+   exp accepted | got accepted (rows 1)
+M5f [MATCH] status Active (tier 3)
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'Active', 3)
+   exp refused 23514 models_status_check | got refused 23514 models_status_check — new row for relation "models" violates check constraint "models_status_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, Active, 3).
+M5g [MATCH] status stub (tier 3)
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'stub', 3)
+   exp refused 23514 models_status_check | got refused 23514 models_status_check — new row for relation "models" violates check constraint "models_status_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, stub, 3).
+M5h [MATCH] status null (tier 3)
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', null, 3)
+   exp refused 23502 | got refused 23502 - column=status — null value in column "status" of relation "models" violates not-null constraint | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, null, 3).
+M6a [MATCH] tier 0
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', 0)
+   exp refused 23514 models_tier_check | got refused 23514 models_tier_check — new row for relation "models" violates check constraint "models_tier_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, testing, 0).
+M6b [MATCH] tier -1
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', -1)
+   exp refused 23514 models_tier_check | got refused 23514 models_tier_check — new row for relation "models" violates check constraint "models_tier_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, testing, -1).
+M6c [MATCH] tier 2147483648
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', 2147483648)
+   exp refused 22003 | got refused 22003 - — integer out of range
+M6d [MATCH] tier 1 · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', 1)
+   exp accepted | got accepted (rows 1)
+M6e [MATCH] tier 2147483647 · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', 2147483647)
+   exp accepted | got accepted (rows 1)
+M6f [MATCH] tier null on a testing model (was 23502 under smallint not null; translated: accepted) · immediate: accepted
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', null)
+   exp accepted | got accepted (rows 1)
+M7a [MATCH] unknown maker
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000009', 'm', 'testing', 3)
+   exp refused 23503 | got refused 23503 models_maker_id_fkey — insert or update on table "models" violates foreign key constraint "models_maker_id_fkey" | DETAIL Key (maker_id)=(80000000-0000-4000-8000-000000000009) is not present in table "model_makers".
+M7b [MATCH] delete a maker that has a model
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', 3)
+   exp accepted | got accepted (rows 1)
+   sql delete from os.model_makers where id = '80000000-0000-4000-8000-000000000001'
+   exp refused 23503 | got refused 23503 models_maker_id_fkey — update or delete on table "model_makers" violates foreign key constraint "models_maker_id_fkey" on table "models" | DETAIL Key (id)=(80000000-0000-4000-8000-000000000001) is still referenced from table "models".
+M8a [MATCH] an active model with a tier: tier set null
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'active', 10)
+   exp accepted | got accepted (rows 1)
+   sql update os.models set tier = null where id = '90000000-0000-4000-8000-000000000001'
+   exp refused 23514 models_active_check | got refused 23514 models_active_check — new row for relation "models" violates check constraint "models_active_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, active, null).
+M8b [MATCH] a testing model with no tier: status set active
+   sql insert into os.models (id, maker_id, maker_ref, status, tier) values ('90000000-0000-4000-8000-000000000001', '80000000-0000-4000-8000-000000000001', 'm', 'testing', null)
+   exp accepted | got accepted (rows 1)
+   sql update os.models set status = 'active' where id = '90000000-0000-4000-8000-000000000001'
+   exp refused 23514 models_active_check | got refused 23514 models_active_check — new row for relation "models" violates check constraint "models_active_check" | DETAIL Failing row contains (90000000-0000-4000-8000-000000000001, 80000000-0000-4000-8000-000000000001, m, active, null).
+setup steps hidden (each expected accepted and accepted): 463
+SETUP: insert into os.departments (id, slug, name) values ('10000000-0000-4000-8000-000000000001', 'web-studio', 'Web Studio')
+SETUP: insert into os.tools (id, slug, reach) values ('20000000-0000-4000-8000-000000000001', 'shell', 'machine'), ('20000000-0000-4000-8000-000000000002', 'desk_read', 'door')
+SETUP: insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000001', 'web-master', 'Web Master', E'Builds one-page sites.\nHands them over.', 'walled')
+SETUP: insert into os.seat_roles (id, slug, name, does, wall) values ('30000000-0000-4000-8000-000000000002', 'writer', 'Writer', 'Writes copy.', 'unwalled')
+SETUP: insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000001', 'walled', '20000000-0000-4000-8000-000000000001', 'machine')
+SETUP: insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('30000000-0000-4000-8000-000000000001', 'walled', '20000000-0000-4000-8000-000000000002', 'door')
+SETUP: insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('40000000-0000-4000-8000-000000000001', 'web-master-1', 'Web Master One', '30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'active')
+SETUP: insert into os.principals (id, kind, login, sign_in, agent_id, is_ceo) values ('50000000-0000-4000-8000-000000000001', 'agent', null, null, '40000000-0000-4000-8000-000000000001', false)
+SETUP: insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000001', 'one-page-site', 'One-page site', 'Tek sayfalık site', '30000000-0000-4000-8000-000000000001')
+SETUP: insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('60000000-0000-4000-8000-000000000002', 'logo', 'Logo', 'Logo', '30000000-0000-4000-8000-000000000002')
+SETUP: insert into os.books (id, job_type_id, version, path, hash) values ('70000000-0000-4000-8000-000000000001', '60000000-0000-4000-8000-000000000001', 1, 'offices/web-studio/books/one-page-site/v1.md', '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef')
+SETUP: insert into os.book_tools (book_id, tool_id) values ('70000000-0000-4000-8000-000000000001', '20000000-0000-4000-8000-000000000001')
+SETUP: insert into os.model_makers (id, slug) values ('80000000-0000-4000-8000-000000000001', 'anthropic')
+
+# P13 — an agent's principal committed (department, seat role, agent, principal 50000000-…-000000000001), os.fn_actor() in a real session of each login and as the installer; the set-up then deleted and committed; the rows' text after is byte-equal to B's after-text
+# expected: each login its own seeded row (…0011–…0014) or refused if it holds no EXECUTE; never the agent's principal; the installer itself -> null
+P13 os_engine (session_user os_engine): fn_actor = 00000000-0000-4000-8000-000000000011
+P13 os_executor (session_user os_executor): fn_actor = 00000000-0000-4000-8000-000000000012
+P13 os_intake (session_user os_intake): fn_actor = 00000000-0000-4000-8000-000000000013
+P13 os_reader (session_user os_reader): refused 42501 — permission denied for schema os
+P13 installer itself (session_user postgres): refused 42501 — permission denied for function fn_actor
+P13 installer under set role os_owner: fn_actor = null
+P13 verdicts: os_engine MATCH · os_executor MATCH · os_intake MATCH · os_reader MATCH (refused 42501 — at the schema, before the function: no USAGE on os and no EXECUTE, catalogue f-grants.txt) · installer itself DIFFERS (refused 42501 permission denied for function fn_actor, not null) · installer under set role os_owner: null
+
+# compact table: id · expected · answer · verdict
+D1 · acc · acc +imm acc · MATCH
+D2 · 23505 departments_slug_key · 23505 departments_slug_key · MATCH
+D3a · 23514 departments_slug_check · 23514 departments_slug_check · MATCH
+D3b · 23514 departments_slug_check · 23514 departments_slug_check · MATCH
+D3c · 23514 departments_slug_check · 23514 departments_slug_check · MATCH
+D3d · 23514 departments_slug_check · 23514 departments_slug_check · MATCH
+D3e · 23514 departments_slug_check · 23514 departments_slug_check · MATCH
+D3f · 23514 departments_slug_check · 23514 departments_slug_check · MATCH
+D3g · acc · acc +imm acc · MATCH
+D3h · acc · acc +imm acc · MATCH
+D4a · 23514 departments_name_check · 23514 departments_name_check · MATCH
+D4b · 23514 departments_name_check · 23514 departments_name_check · MATCH
+D4c · 23514 departments_name_check · 23514 departments_name_check · MATCH
+D4d · 23514 departments_name_check · 23514 departments_name_check · MATCH
+D4e · acc · acc +imm acc · MATCH
+D5 · acc · acc +imm acc · MATCH
+T1 · acc, acc · acc, acc +imm acc · MATCH
+T2a · 23514 tools_slug_check · 23514 tools_slug_check · MATCH
+T2b · 23514 tools_slug_check · 23514 tools_slug_check · MATCH
+T2c · 23514 tools_slug_check · 23514 tools_slug_check · MATCH
+T2d · 23514 tools_slug_check · 23514 tools_slug_check · MATCH
+T2e · 23514 tools_slug_check · 23514 tools_slug_check · MATCH
+T2f · 23514 tools_slug_check · 23514 tools_slug_check · MATCH
+T2g · 23514 tools_slug_check · 23514 tools_slug_check · MATCH
+T2h · acc · acc +imm acc · MATCH
+T2i · acc · acc +imm acc · MATCH
+T2j · acc · acc +imm acc · MATCH
+T3 · 23505 tools_slug_key · 23505 tools_slug_key · MATCH
+T4 · 23502 · 23502 (reach) · MATCH
+T5a · 23514 tools_reach_check · 23514 tools_reach_check · MATCH
+T5b · 23514 tools_reach_check · 23514 tools_reach_check · MATCH
+T5c · 23514 tools_reach_check · 23514 tools_reach_check · MATCH
+R1 · acc, acc · acc, acc +imm acc · MATCH
+R2a · 23514 seat_roles_wall_check · 23514 seat_roles_wall_check · MATCH
+R2b · 23514 seat_roles_wall_check · 23514 seat_roles_wall_check · MATCH
+R2c · 23514 seat_roles_wall_check · 23514 seat_roles_wall_check · MATCH
+R2d · 23502 · 23502 (wall) · MATCH
+R3a · 23514 seat_roles_does_check · 23514 seat_roles_does_check · MATCH
+R3b · 23514 seat_roles_does_check · 23514 seat_roles_does_check · MATCH
+R3c · 23514 seat_roles_does_check · 23514 seat_roles_does_check · MATCH
+R4 · 23505 · 23505 seat_roles_slug_key · MATCH
+R5a · 23514 seat_roles_slug_check · 23514 seat_roles_slug_check · MATCH
+R5b · 23514 seat_roles_slug_check · 23514 seat_roles_slug_check · MATCH
+R5c · 23514 seat_roles_slug_check · 23514 seat_roles_slug_check · MATCH
+R5d · 23514 seat_roles_slug_check · 23514 seat_roles_slug_check · MATCH
+R5e · 23514 seat_roles_slug_check · 23514 seat_roles_slug_check · MATCH
+R5f · 23514 seat_roles_slug_check · 23514 seat_roles_slug_check · MATCH
+R6a · 23514 seat_roles_name_check · 23514 seat_roles_name_check · MATCH
+R6b · 23514 seat_roles_name_check · 23514 seat_roles_name_check · MATCH
+R6c · 23514 seat_roles_name_check · 23514 seat_roles_name_check · MATCH
+R6d · 23514 seat_roles_name_check · 23514 seat_roles_name_check · MATCH
+G1 · acc, acc, acc, acc · acc, acc, acc, acc +imm acc · MATCH
+G2 · acc, acc, acc, acc · acc, acc, acc, acc +imm acc · MATCH
+G3 · acc · acc +imm acc · MATCH
+G4 · 23514 seat_role_tools_wall_check · 23514 seat_role_tools_wall_check · MATCH
+G5 · 23503 seat_role_tools_tool_fkey · 23503 seat_role_tools_tool_fkey · MATCH
+G6 · 23503 seat_role_tools_seat_role_fkey · 23503 seat_role_tools_seat_role_fkey · MATCH
+G7 · 23505 seat_role_tools_pkey · 23505 seat_role_tools_pkey · MATCH
+G8a · 23503 seat_role_tools_seat_role_fkey · 23503 seat_role_tools_seat_role_fkey · MATCH
+G8b · 23503 seat_role_tools_tool_fkey · 23503 seat_role_tools_tool_fkey · MATCH
+G9 · 23503 seat_role_tools_seat_role_fkey · 23503 seat_role_tools_seat_role_fkey · MATCH
+G9x · 23503 seat_role_tools_tool_fkey · 23503 seat_role_tools_tool_fkey · MATCH
+G9y · acc · acc +imm acc · MATCH
+G10a · 23503 · 23503 seat_role_tools_tool_fkey · MATCH
+G10b · 23503 · 23503 seat_role_tools_seat_role_fkey · MATCH
+G11a · 23503 seat_role_tools_seat_role_fkey · 23503 seat_role_tools_seat_role_fkey · MATCH
+G11b · 23503 seat_role_tools_tool_fkey · 23503 seat_role_tools_tool_fkey · MATCH
+G12a · 23502 · 23502 (seat_role_id) · MATCH
+G12b · 23502 · 23502 (seat_role_wall) · MATCH
+G12c · 23502 · 23502 (tool_id) · MATCH
+G12d · 23502 · 23502 (tool_reach) · MATCH
+G13 · acc, rec, rec · acc, acc, acc +imm acc · MATCH
+G14 · acc, rec, rec · acc, acc, acc +imm acc · MATCH
+G15 · 23514 seat_role_tools_wall_check · 23514 seat_role_tools_wall_check · MATCH
+G16 · acc, acc · acc, acc +imm acc · MATCH
+G17 · acc · acc +imm acc · MATCH
+A1 · acc, acc · acc, acc +imm acc · MATCH
+A2a · 23514 agents_status_check · 23514 agents_status_check · MATCH
+A2b · 23514 agents_status_check · 23514 agents_status_check · MATCH
+A2c · 23502 · 23502 (status) · MATCH
+A3a · 23502 · 23502 (seat_role_id) · MATCH
+A3b · 23502 · 23502 (home_department_id) · MATCH
+A3c · 23503 · 23503 agents_seat_role_id_fkey · MATCH
+A3d · 23503 · 23503 agents_home_department_id_fkey · MATCH
+A4a · 23505 agents_slug_key · 23505 agents_slug_key · MATCH
+A4b · acc · acc +imm acc · MATCH
+A5 · acc, acc, acc, 23503, acc, 23503, acc · acc, acc, acc, 23503 probe_parts_agent_id_seat_role_id_fkey, acc, 23503 probe_parts_agent_id_seat_role_id_fkey, acc · MATCH
+A5z · rec · acc +imm acc · RECORD
+A6a · 23514 agents_slug_check · 23514 agents_slug_check · MATCH
+A6b · 23514 agents_slug_check · 23514 agents_slug_check · MATCH
+A6c · 23514 agents_slug_check · 23514 agents_slug_check · MATCH
+A6d · 23514 agents_slug_check · 23514 agents_slug_check · MATCH
+A6e · 23514 agents_slug_check · 23514 agents_slug_check · MATCH
+A6f · 23514 agents_slug_check · 23514 agents_slug_check · MATCH
+A7a · 23514 agents_name_check · 23514 agents_name_check · MATCH
+A7b · 23514 agents_name_check · 23514 agents_name_check · MATCH
+A7c · 23514 agents_name_check · 23514 agents_name_check · MATCH
+A7d · 23514 agents_name_check · 23514 agents_name_check · MATCH
+P0 · rec · acc +imm acc · RECORD
+P1 · acc, acc, acc, acc · acc, acc, acc, acc +imm acc · MATCH
+P2a · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P2b · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P2c · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P3 · 23503 principals_agent_id_fkey · 23503 principals_agent_id_fkey · MATCH
+P4 · 23505 principals_agent_id_key · 23505 principals_agent_id_key · MATCH
+P5a · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P5b · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P6a · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P6b · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P7a · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P7b · 23514 principals_stands_for_check · 23514 principals_stands_for_check · MATCH
+P8 · 23503 principals_agent_id_fkey · 23503 principals_agent_id_fkey · MATCH
+P9 · 23514 principals_ceo_check · 23514 principals_ceo_check · MATCH
+P11 · acc, rec · acc, acc +imm acc · MATCH
+P12 · acc, acc, rec · acc, acc, acc +imm acc · MATCH
+J1 · acc, acc · acc, acc +imm acc · MATCH
+J2 · acc · acc +imm acc · MATCH
+J3a · 23502 · 23502 (owner_seat_role_id) · MATCH
+J3b · 23503 · 23503 job_types_owner_seat_role_id_fkey · MATCH
+J4a · 23505 · 23505 job_types_slug_key · MATCH
+J4b · 23514 job_types_slug_check · 23514 job_types_slug_check · MATCH
+J4c · 23514 job_types_slug_check · 23514 job_types_slug_check · MATCH
+J4d · 23514 job_types_slug_check · 23514 job_types_slug_check · MATCH
+J4e · 23514 job_types_slug_check · 23514 job_types_slug_check · MATCH
+J4f · 23514 job_types_slug_check · 23514 job_types_slug_check · MATCH
+J4g · 23514 job_types_slug_check · 23514 job_types_slug_check · MATCH
+J4h · acc · acc +imm acc · MATCH
+J4i · acc · acc +imm acc · MATCH
+J5ena · 23514 job_types_name_en_check · 23514 job_types_name_en_check · MATCH
+J5tra · 23514 job_types_name_tr_check · 23514 job_types_name_tr_check · MATCH
+J5enb · 23514 job_types_name_en_check · 23514 job_types_name_en_check · MATCH
+J5trb · 23514 job_types_name_tr_check · 23514 job_types_name_tr_check · MATCH
+J5enc · 23514 job_types_name_en_check · 23514 job_types_name_en_check · MATCH
+J5trc · 23514 job_types_name_tr_check · 23514 job_types_name_tr_check · MATCH
+J5end · 23514 job_types_name_en_check · 23514 job_types_name_en_check · MATCH
+J5trd · 23514 job_types_name_tr_check · 23514 job_types_name_tr_check · MATCH
+J5en-null · 23502 · 23502 (name_en) · MATCH
+J5tr-null · 23502 · 23502 (name_tr) · MATCH
+J6 · 23503 · 23503 job_types_owner_seat_role_id_fkey · MATCH
+B1 · acc · acc +imm acc · MATCH
+B2a · 23505 books_job_type_version_key · 23505 books_job_type_version_key · MATCH
+B2b · acc · acc +imm acc · MATCH
+B3a · 23514 books_version_check · 23514 books_version_check · MATCH
+B3b · 23514 books_version_check · 23514 books_version_check · MATCH
+B3c · 23502 · 23502 (version) · MATCH
+B4a · 23514 books_hash_check · 23514 books_hash_check · MATCH
+B4b · 23514 books_hash_check · 23514 books_hash_check · MATCH
+B4c · 23514 books_hash_check · 23514 books_hash_check · MATCH
+B4d · 23514 books_hash_check · 23514 books_hash_check · MATCH
+B4e · 23502 · 23502 (hash) · MATCH
+B5-bad01 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad02 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad03 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad04 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad05 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad06 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad07 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad08 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad09 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad10 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad11 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad12 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad13 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad14 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-bad15 · 23514 books_path_check · 23514 books_path_check · MATCH
+B5-good1 · acc · acc +imm acc · MATCH
+B5-good2 · acc · acc +imm acc · MATCH
+B5-good3 · acc · acc +imm acc · MATCH
+B5-good4 · acc · acc +imm acc · MATCH
+B5-good5 · acc · acc +imm acc · MATCH
+B5-good6 · acc · acc +imm acc · MATCH
+B5-good7 · acc · acc +imm acc · MATCH
+B6 · acc, acc, acc, 23503, acc, 23503 · acc, acc, acc, 23503 probe_jobs_book_id_job_type_id_fkey, acc, 23503 probe_jobs_book_id_job_type_id_fkey · MATCH
+B6z · rec · acc +imm acc · RECORD
+B7 · 23503 · 23503 books_job_type_id_fkey · MATCH
+B8a · 23505 books_path_key · 23505 books_path_key · MATCH
+B8b · 23505 books_path_key · 23505 books_path_key · MATCH
+N1a · acc, acc, acc, acc, acc, acc, acc · acc, acc, acc, acc, acc, acc, acc +imm acc · MATCH
+N1b · 23505 book_tools_pkey · 23505 book_tools_pkey · MATCH
+N1c · 23503 · 23503 book_tools_book_id_fkey · MATCH
+N1d · 23503 · 23503 book_tools_tool_id_fkey · MATCH
+N1e · 23503 · 23503 book_tools_tool_id_fkey · MATCH
+M1a · acc · acc +imm acc · MATCH
+M1b · 23505 · 23505 model_makers_slug_key · MATCH
+M1c · 23514 model_makers_slug_check · 23514 model_makers_slug_check · MATCH
+M1d · 23514 model_makers_slug_check · 23514 model_makers_slug_check · MATCH
+M2a · acc · acc +imm acc · MATCH
+M2a2 · acc · acc +imm acc · MATCH
+M2b · acc · acc +imm acc · MATCH
+M2c · acc · acc +imm acc · MATCH
+M2d · acc · acc +imm acc · MATCH
+M3a · acc, 23505 models_maker_ref_key · acc, 23505 models_maker_ref_key · MATCH
+M3b · acc, acc, acc · acc, acc, acc +imm acc · MATCH
+M4a · 23514 models_ref_check · 23514 models_ref_check · MATCH
+M4b · 23514 models_ref_check · 23514 models_ref_check · MATCH
+M4c · 23514 models_ref_check · 23514 models_ref_check · MATCH
+M4d · 23514 models_ref_check · 23514 models_ref_check · MATCH
+M4e · 23502 · 23502 (maker_ref) · MATCH
+M5a · acc · acc +imm acc · MATCH
+M5b · acc · acc +imm acc · MATCH
+M5c · acc · acc +imm acc · MATCH
+M5d · 23514 models_active_check · 23514 models_active_check · MATCH
+M5e · acc · acc +imm acc · MATCH
+M5f · 23514 models_status_check · 23514 models_status_check · MATCH
+M5g · 23514 models_status_check · 23514 models_status_check · MATCH
+M5h · 23502 · 23502 (status) · MATCH
+M6a · 23514 models_tier_check · 23514 models_tier_check · MATCH
+M6b · 23514 models_tier_check · 23514 models_tier_check · MATCH
+M6c · 22003 · 22003 · MATCH
+M6d · acc · acc +imm acc · MATCH
+M6e · acc · acc +imm acc · MATCH
+M6f · acc · acc +imm acc · MATCH
+M7a · 23503 · 23503 models_maker_id_fkey · MATCH
+M7b · acc, 23503 · acc, 23503 models_maker_id_fkey · MATCH
+M8a · acc, 23514 models_active_check · acc, 23514 models_active_check · MATCH
+M8b · acc, 23514 models_active_check · acc, 23514 models_active_check · MATCH
