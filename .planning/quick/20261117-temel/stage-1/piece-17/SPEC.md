@@ -167,7 +167,8 @@ they stand (`evidence/TRIAL-2.md`, with every statement and the server's own ans
 - A kind taken out of a vocabulary's file leaves the table at the next run — `client` too, after which no client
   relationship can be written; one that a row still names fails the reference pass whole (`CHAIN_RED
   reference-failed applied=0`) and the table keeps its rows.
-- The bench's database folds case by `en_US.UTF-8`; no check of these files asks the locale.
+- The bench's database is `en_US.UTF-8`. The rule of capitals asks no locale (`[A-Z]`); the class of white space
+  does — what it holds beyond the ASCII ones follows the instance (§7), and was not measured.
 
 **The reading of the forms the committed texts have no line for yet** (`the-chain.md` §8 item 3), as the catalogue
 printed them — the expected texts are still written by hand from the two files, and settled at the catalogue:
@@ -334,8 +335,21 @@ the files present and reports each with its counts (`the-chain.md` §8 item 4).
   with several sites is one channel.
 - A platform's stable name is the writer's to choose rightly per platform; the file holds only the two it knows,
   and does not hold a mailbox's address to the form of an address.
-- White space is the server's class of it and capitals are A to Z: a no-break space and a capital outside A to Z
-  pass, and the host of a site is written in its ASCII form by whoever writes it.
+- White space is the server's class of it and capitals are A to Z: a capital outside A to Z passes (a case holds
+  `ä`), whether a no-break space passes follows the instance's locale and is UNVERIFIED, and the host of a site is
+  written in its ASCII form, without a closing dot, by whoever writes it — the first account writer brings each
+  platform's own canonical form, and until then `example.org` and `example.org.` are two rows.
+- **What the database still takes after a row is written** (§11): a use's client, channel or role and an
+  authority's contact changed; an end written ahead, changed or cleared; a closed row beside an open one of the
+  same identity. Held as cases named OPEN; closed by piece 19's mechanism (named columns fixed, an end set once)
+  before pieces 26 and 28 store a use's or an authority's key, and by stage 2's ending door for overlaps.
+- "One row" of kind `holding` is one *at a time*: the seeded row can be removed or turned and another made, and a
+  client's pair with nothing hanging on it can be removed and made again under a new key — the company door's and
+  the client door's to refuse (stage 2); held as cases named OPEN.
+- A channel's country may be absent, and absent means not said — unknown or not applicable; a door that needs it
+  refuses without it. `companies.currency` and `jurisdiction`, `channels.country` and a use's `role` have no
+  reader in stage 1: they are here because PLAN.md §2 B names each of them on these rows, and because the rule
+  that a legal company has both must hold from the first legal row.
 - **The `external` principal** (`db/schema/0008-principals.sql`: such a row is refused "until the file that brings
   those tables rewrites the rule"): this file brings `contacts` and rewrites nothing, because nobody outside acts
   through a door yet. The piece that first lets a contact be a job's giver or an approver — 24 or 26 — rewrites
@@ -415,3 +429,62 @@ catalogue, and these sentences of the contract are read with them:
 - The hand-written real snapshot equalled the catalogue at its first check (`SNAPSHOT_EQUAL lines=1018`): no line
   was taken from the database. 121 test files, 3,338 cases, each run alone with the files present, green.
 - Not made a case: that a no-break space and a capital outside A to Z pass (§7) — said, not held.
+
+## 11. The build's blind pass, and what was taken (2026-12-09)
+
+One blind pass over `b75b855e` and `51966c90` by GPT-6.2 Sol and GPT-6.2 Astra, each at xhigh, from one brief
+(`blind/BUILD-AUDIT-BRIEF.txt`), with the contract's own audit, the contract's §9 and the build cut's note closed
+to them (`SOL.md`, `ASTRA.md`; set side by side, finding by finding with each citation opened,
+`AUDITS-SIDE-BY-SIDE.md`: 35 findings, 21 of them both auditors'). Both: the tables build the plan's shape, no key
+of the twelve has to change for anything the plan promises, the pair of a client holds across a commit, the texts
+follow from the files, the tests stand before the files and the locks were red for the right reason. Neither would
+close the piece as it stood. **No schema file changed for this pass**; what was taken is in the tests and the words.
+
+- **Both, A — a use's identity and an authority's signer can be changed after they are written** (#1), and **an end
+  can be written ahead, changed or cleared, and a closed row can stand beside an open one** (#4; Sol A, Astra B).
+  The contract said "never changed" and "an end is set once" as rules with no keeper. *Decided:* the keeper is the
+  database, through the one mechanism piece 19 builds for "enforced for everyone, the owner included" — named
+  columns fixed and an end set once on `channel_uses`, `contact_authorities` and `relationships` — before pieces 26
+  and 28 store a use's or an authority's key; overlaps and backdating are stage 2's ending door's. Until then each
+  is held as a case named OPEN (T1.11), so that the piece that closes one turns its case. Not built here: a trigger
+  is a function of `os`, and a fifth function moves every count and text this piece just moved — two pieces before
+  its own mechanism arrives.
+- **Both — the probes of T1.5 proved less than they said** (#3 Sol A, #7): an empty client with a company that does
+  not exist was taken, because the two-column key is skipped; the authority's probe had no key onto `clients`. The
+  probes are rewritten whole — they are what pieces 20, 26 and 28 will copy — with each missing key and its case.
+- **Both — the verdict was not green and its script did not stop** (#2, #6, #34): `tools:test` 965 of 967. The
+  records ruler's failure was B85's row behind an earlier commit, corrected at `aa02cbc8`; the other is one pixel
+  case of the motion studio's film test, older than this piece and not its files' (C, both). The second verdict's
+  script stops on a red step and its outputs are with the piece (`evidence/verdict-2.log`).
+- **Sol, A — two sentences of the cut gave two rules for a mail on a shared mailbox** (#5): choice 5 now says the
+  use, and that more than one use in force decides nothing unless the mail's own thread or deal does.
+- **The tests' own** (#8, #16 to #27, #29): two companies with two clients each; T1.9 holding the twelve exactly
+  and comparing effective access with the separation text's own inventory; an accepted change that touched no
+  row; the pass's failure as atomic, with a change that would have succeeded staged before it; restores inside
+  `finally`; a missing parent, a missing value and a doubled key for each table; the removal of one half of a
+  client's pair at a real commit; the auditor's planted rows planted inside their `try`.
+- **Words** (#9 to #15, #28, #30 to #33): §7's new limits; §3's sentence on the locale; the country's absence;
+  the columns no stage-1 piece reads and why they stand; PLAN.md's two summary sentences brought to `[1d]`; the
+  chain's sentence on a vocabulary during an upgrade; the `external` principal's rule given to piece 26 with its
+  upgrade proof; piece 26's four conditions together. What the evidence shows and what it does not: the second
+  trial held no commit — the commit is the locked case's; the six constraint trials turned one case each and the
+  seventh, an added column, ten; that the real snapshot was written by hand before it was checked is the test
+  hand's report and cannot be shown again.
+
+Where the two disagreed, and what the lead took: the auditor's planted rows (Sol: planted before the `try`; Astra:
+stands) — Sol's, read at the line; the `external` principal (Sol: bind it; Astra: an existing hand-over) — bound to
+piece 26; an account's canonical form (Sol refuted, Astra stands with a correction) — a limit, named. Not taken: a
+third key on a use with its channel (Sol's remark) — a record stores the use's key and reads the rest through it,
+and piece 19's mechanism keeps what it reads fixed.
+
+**What the third test hand's round showed** (`evidence/T3-report.md`; cases 59 → 79 in the four files of
+`foundation/tests/shape`): with the helper made to count the rows an accepted change touches, two earlier cases
+were seen to remove nothing where they said they removed — both cleanups, both corrected to say what stood;
+T1.9's reading is now by the table's own dependency row on its schema, which a grant or an added column leaves as
+it was, and holds the twelve exactly; whoever can log in and reads the twelve is exactly whom the committed
+separation text names as reading everything, the superusers and the owner; a client's pair with its `clients` row
+deleted is refused at a real commit, and a new pair for the same company and party in that transaction is refused
+by `relationships_one_open`. Seen red on copies of the chain root: the use's and the authority's probes without
+their keys, and a grant planted in the copy's file (three cases). For later builders: `set constraints all
+immediate` holds for the rest of its transaction — a case that writes another pair after it sets
+`os.relationships_client_fkey` deferred again.

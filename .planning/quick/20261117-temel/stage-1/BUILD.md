@@ -95,8 +95,9 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
 4. **The job type is a one-page site for a small business** (`reorder/ORDER.md`: "the thin site job"). Its office
    folder is `offices/web-studio/`. It is B85's trial and never the web office's measure; its menu row is the
    trial's and is renamed or removed before B84 joins.
-5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a client, on a channel that
-   company uses (PLAN.md **[1c]**, §2 B; the use's column `serves` says client or own, a different word), that matches exactly one open signed deal without a job opens the deal's job; a second mail
+5. **Stage 1's reception is a rule in code.** A mail from an authorised contact of a client, through a use of
+   the channel that is that company's and in force at the mail's instant (PLAN.md **[1c]**, §2 B) — where more than
+   one such use is in force, the use decides nothing and only the mail's own thread or deal may —, that matches exactly one open signed deal without a job opens the deal's job; a second mail
    on that deal goes to the open job's desk; anything unclear opens nothing and waits as an inbound message.
 6. **The one real reader reads a real mailbox protocol from a mail server the bench starts, on the loopback, with
    no credential of the holding's.** It proves the reader's isolation (decision 8). It does not prove a provider's
@@ -259,8 +260,8 @@ of another company refused; a brand pointing at a brand refused, a brand with no
 contact authorised for a store's relationship is not thereby authorised for that party's deal. The SPEC decides
 whether this is one chain file or two (who is dealt with; the accounts) under one test commit.
 
-*Built 2026-12-09, its blind pass over the commits still owed* (`piece-17/SPEC.md`, with §9 what the contract's
-blind pass found and §10 what the build corrected; the contract `62fc7489`, tests `b75b855e`, files `51966c90`).
+*Done 2026-12-09* (`piece-17/SPEC.md`, with §9 what the contract's blind pass found, §10 what the build corrected
+and §11 what the build's blind pass found; the contract `62fc7489`, tests `b75b855e` and `3e33f679`, files `51966c90`).
 Twelve tables stand in `os` — nine of the shape and the real chain's first three vocabularies — in two chain files,
 with one seeded row, the holding's; no door, no grant. **Built differently from this cut's sentences above, each
 by decision (SPEC §2):** the holding's own row is a third kind and carries no legal fact, since no record names
@@ -271,18 +272,29 @@ carries these as **[1d]**. **The order was changed once, said:** the contract an
 *before* any test was written — Fable 5.2 at high; Astra beside it stopped in its first minutes when the GPT side's
 quota ended — because a key corrected after the tests moves every hand-written text twice. That pass found one
 missing key (a use gave later tables no key with the company in it) and ten smaller things, all taken before the
-second trial. The build's own pass, by Sol and Astra over the commits, is owed and is the next thing done. The
-lead's verdict: the locks red at the tests' commit with the five files absent (`piece-17` 55 offences, `piece-15`
+second trial. **The build's own pass, by Sol and Astra over the commits** (SPEC §11; 35 findings set side by
+side, 21 of them both auditors'): no key of the twelve tables has to change and no schema file changed for it.
+Both found that a use's identity, an authority's signer and a written end can still be changed after the fact —
+given to piece 19's one mechanism, before pieces 26 and 28 rest on them, and held until then as cases named OPEN
+— and that three probes and the catalogue reading proved less than they said: rewritten, with a case for every
+constraint that had none (79 cases where there were 59). The lead's verdict: the locks red at the tests' commit with the five files absent (`piece-17` 55 offences, `piece-15`
 11, `piece-7` 51, `piece-6` 128), `BENCH_PROOF_GREEN` on the tree with the files, the typecheck, `LOCKS_GREEN
-pieces=15` at `51966c90`, `foundation:test` 3,338 of 3,338 in 121 files. `tools:test` 965 of 967: the records
-ruler named B85's row behind an earlier commit — corrected with this note — and one pixel case of the motion
-studio's film test (`motion-graphics-film.host.test.ts`, 3 where it allows 2), older than this work and not
-touched. **What the piece cost so far:** one lead session from 19 % to 52 % of its context, four and a half
-hours on the clock, the week's quota from 68 % to 72 %. Hands: one reading hand (Opus at high, 387k tokens), one
-gatherer, two trials on the bench (Opus at high, 159k and 169k), two test hands (Opus at max, 530k and 508k — an
-hour each); the lead wrote the two chain files. The chain's change moved 41 locked files under eight locks; every
-hand-written text equalled the catalogue at its first check. The whole checks: locks 39 minutes, the battery 39,
-`tools:test` 8.
+pieces=15` at `51966c90`, `foundation:test` 3,338 of 3,338 in 121 files; and after the build's pass, at
+`3e33f679`, `LOCKS_GREEN pieces=15`, the typecheck and `foundation:test` 3,358 of 3,358. `tools:test` 966 of 967
+there: the one red is a pixel case of the motion studio's film test (`motion-graphics-film.host.test.ts`, 3 where
+it allows 2 — B43's, older than this work, none of its files touched; said to him as found). The first verdict's
+second red, the records ruler naming B85's row behind an earlier commit, was corrected at `aa02cbc8`. **A slip of
+the lead's, said:** the chain's contract text rode in the second tests' commit and every lock answered
+`lock-commit-impure` in seven seconds; the commit, local and the tip, was made again without it (`3e33f679`).
+**What the piece cost:** one lead session from 19 % to 60 % of its context, seven and a half hours on the
+clock, the week's quota from 68 % to 73 %. Hands: one reading hand (Opus at high, 387k tokens), one
+gatherer, two trials on the bench (Opus at high, 159k and 169k), three test hands (Opus at max, 530k, 508k and
+474k — an hour each, the third forty minutes), one hand to set the two audits side by side (Opus at high, 201k);
+the lead wrote the two chain files. Auditors: Fable 5.2 at high on the contract; Sol and Astra at xhigh on the
+commits (217k, 223k). The chain's change moved 41 locked files under eight locks; every
+hand-written text equalled the catalogue at its first check. The whole checks, twice: locks 39 minutes, the
+battery 39, `tools:test` 8. **For the next chain piece:** the contract's blind pass before the tests paid for
+itself — the build's pass then changed no schema file and no hand-written text.
 
 **18 — the shape: who works.** [F-h] `departments`, `agents` (home department, status), seat roles (what a role
 does, its tools, its wall's profile as M2 showed a profile can be), the tool rows a role is given, the job-type
@@ -624,7 +636,9 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | AS B6 | the executor's and the intake's start after the database and their restart, as cases; the unknown window as a case | 33, 41, 42 |
 | AS B10 | the one check tool is the site's real browser check | 30, 40 |
 | piece 17, §3 | the fixture chains own `os.parts` (and `kinds`, `notes`, `parts_view`, `ticket_seq`, `mood`, `next_ticket`, `parts_touch`): the fixture's table is renamed first, in the tests' commit | 20 |
-| piece 17, §7 | the rule of the `external` principal (`0008`: refused "until the file that brings those tables rewrites the rule") — rewritten where a contact first acts; needs only `contacts (id)` | 24 or 26 |
+| piece 17, §7, §11 | the rule of the `external` principal (`0008`: refused "until the file that brings those tables rewrites the rule") — rewritten where an outsider's act is first recorded, the client's approval; it changes a table that holds rows, so it carries the chain's first populated-table proof (AS A2 above); needs only `contacts (id)` | 26 |
+| piece 17, §11 | beside append-only, the one mechanism holds named columns fixed and an end set once — `channel_uses` (channel, company, `serves`, client, role, start), `contact_authorities` (contact, relationship, party, start), `relationships` (company, party, kind, start) — and each case of `foundation/tests/shape` named OPEN for it is turned | 19 |
+| piece 17, §11 | the client's approval holds its four conditions together — an authorised contact in force at that instant, a verified channel's use, that deal, that artifact version — each with a case that goes red alone | 26 |
 | piece 17, decision 12 | a source row, an inbound message and a measurement name the use and their company under `channel_uses (company_id, id)`; a door given only a channel with more than one use in force decides nothing | 28 |
 | piece 17, decision 9 | the client's approval names its authority and the client under `contact_authorities (id, relationship_id)` | 26 |
 | piece 17, §9 (C) | a composite key under MATCH SIMPLE does not itself hold "an absent client matches nothing" for rows hanging from a job | 20 |

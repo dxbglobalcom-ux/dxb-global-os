@@ -168,9 +168,9 @@ adds the rows that are not there, changes those that read differently (as text, 
 whose key the file does not hold (`[]` empties the table) and proves the table equal to its file before it
 commits. Columns the file does not name are the table's own. *His policy:* seeded once by a schema file; it has
 no file here, and the pass touches no table that has none. `db/reference/` holds three vocabularies since piece
-17 — `relationship_kinds`, `platforms`, `channel_kinds` — beside its `.gitkeep`, which stays. A vocabulary is empty
-while schema files run — the pass comes after them — so **no schema file seeds a row that names a vocabulary's
-row**. A row the schema itself names (`client`; `mail` and `web`, in a check) is not the file's to drop: taken out
+17 — `relationship_kinds`, `platforms`, `channel_kinds` — beside its `.gitkeep`, which stays. On a clean build a
+vocabulary is empty while schema files run — the pass comes after them; on an upgrade it holds what an earlier
+run gave — so **no schema file relies on a row the reference pass gives, and none seeds a row that names one**. A row the schema itself names (`client`; `mail` and `web`, in a check) is not the file's to drop: taken out
 while no row uses it, it leaves silently, and a locked case holds it present. `os.liveness` is not one — the snapshot prints a vocabulary's rows whole, and
 that table changes with every beat. The `.gitkeep` files keep `db/functions/` and `db/reference/` standing: a
 pass whose directory is gone does not run and checks nothing.

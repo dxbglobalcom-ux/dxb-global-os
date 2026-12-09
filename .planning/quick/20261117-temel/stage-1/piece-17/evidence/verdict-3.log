@@ -1,0 +1,5 @@
+12:03:51 at 3e33f679
+12:43:24 verify --all exit=0 LOCKS_GREEN pieces=15
+13:22:12 battery exit=0       Tests  3358 passed (3358)
+13:29:54 tools:test exit=1       Tests  1 failed | 966 passed (967)
+13:29:54 STOP: tools:test —  FAIL  tools/tests/studio/motion-graphics-film.host.test.ts > B43 dxb-motion-graphics — page/lib/motion-blur.js on the canvas HyperFrames' o;
