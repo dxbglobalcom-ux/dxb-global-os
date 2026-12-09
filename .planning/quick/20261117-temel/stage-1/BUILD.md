@@ -302,6 +302,45 @@ menu with its owning seat role — an office's job types under one owning master
 library's rows (a book: path, version, hash, what it needs), the model register's rows (status, tier floor).
 The code's types generated from the schema, with their owner named. *Left to:* every change door (stage 2).
 
+*Done 2026-12-09* (`piece-18/SPEC.md`, with §9 what the contract's blind pass found, §10 what the build corrected
+and §11 what the build's blind pass found; the contract `8563261e`, tests `28b72b62` and `df3d4ac8`, files
+`e65b385b`). Ten tables stand in `os` in two chain files — departments, tools, seat roles, the tools a seat role
+is given, agents; job types, books, a book's needs, model makers, models — with no seeded row, no vocabulary, no
+door and no grant; and `os.principals` carries the agent a principal of kind `agent` stands for, its rule
+rewritten: **the chain's first change to a table that holds rows**, carried over the chain as it stood at file 11
+with its rows and judged by two red twins (`foundation/tests/workers`, lock `piece-18`). **Built differently from
+this cut's sentences above, each by decision (SPEC §2):** an agent is one worker in one seat and a promotion is a
+new row; the wall is one of two words and a tool says its reach, the database holding only what the rows declare;
+"unclear" is no row of the menu; a book is a job type's signed versions; "tier floor" is the model's tier, empty
+until measured; the code's types are not generated here — their owner is `foundation/chain`, their piece 33.
+PLAN.md carries these as **[1e]**. **The order was piece 17's:** the contract and the two files audited blind
+before any test (Fable 5.2 at high; Astra stopped again when the GPT side's quota ended) — one blocking finding
+and fifteen smaller, all taken before the second trial. **The build's own pass, by Sol and Astra over the
+commits** (SPEC §11; six blocking findings between them, thirty others, set side by side): no schema file and no
+key changed. What they showed can still be changed after it is written — a book's row, a model's maker and name,
+a tool's slug — is given to piece 19's one mechanism with a principal's kind and agent; whose seat a book's need
+is, and the keeper of a signed version's needs, to piece 24 before a row is seeded; each held until then as a
+case named OPEN; the job's probe, the sweep over every login and nine other things of the tests were rewritten
+(114 cases where there were 106). The lead's verdict: the locks red at the tests' commit with the two files
+absent (`piece-18` 93 offences, `piece-15` 23, `piece-6` 127), `BENCH_PROOF_GREEN` on the tree with the files,
+the typecheck, `LOCKS_GREEN pieces=16` and `foundation:test` 3,594 of 3,594 in 130 files at `e65b385b`;
+`tools:test` 965 of 967 there — two cases of the opening's ruler, red on a cut of STATE that another job's
+commits had moved during the run, none of this piece's files; and after the build's pass, at the one revision
+`df3d4ac8`, the typecheck, `LOCKS_GREEN pieces=16`, `foundation:test` 3,602 of 3,602 and `tools:test` 967 of 967
+(STATE's sentence given its boundary; the motion studio's film test passed in both runs). **What the piece
+cost:** two lead sessions — the contract's from 28 % to 46 % of its context, the build's from 10 % to 49 % — nine
+hours on the clock, the week's quota from 73 % to 84 %. Hands: two reading hands (Opus at high, 208k and 187k
+tokens), two trials on the bench (Opus at high, 189k and 170k), four test hands (Opus at max, 567k, 547k, 436k
+and 467k — forty minutes, seventy-five, thirty and forty-five), one hand to set the two audits side by side (Opus
+at high, 204k); the lead wrote the two chain files. Auditors: Fable 5.2 at high on the contract; Sol and Astra at
+xhigh on the commits (247k, 228k, eleven minutes). The chain's change moved 47 locked files under nine locks;
+every hand-written text equalled the catalogue at its first check. The whole checks, twice: locks 43 minutes,
+the battery 43, `tools:test` 9. **For the next chain piece:** the second verdict judged a revision named in the
+script, since another session's commits move HEAD under a run; a records commit of another job can turn the
+tools' battery red through STATE's opening text — run its two hook cases before the verdict; and what a table's
+later readers will name is asked "can it still be changed after it is written" in the contract, column by column
+— both passes of this piece found it there.
+
 **19 — events, alerts, and the one writer.** [F-h] `events` with its closed catalogue as a vocabulary; `alerts`;
 append-only enforced for everyone, the owner and TRUNCATE included, as one mechanism every later log reuses. One
 internal writer that every door calls: it writes the event of a state change in the door's transaction and says

@@ -424,6 +424,15 @@ the company's instance.
 - Two locales are two columns: a third locale is a schema file.
 - A name is not unique anywhere here — two departments, two agents, two job types of one name stand; the slug is
   the handle.
+- A slug is unique within its table: a department and a seat role may carry the same slug, and the plan's "unique
+  in the holding" is read so, kind by kind.
+- Nothing refuses a row of the menu whose slug is `unclear`: that "unclear" is no row of the menu is the reading
+  this contract registers and the menu's door keeps.
+- "Nobody but the owner" is held over every role that can log in and every privilege the server counts as
+  effective, by membership with INHERIT too. A role that may *become* the owner without inheriting from it — the
+  installer, by `set role` — is not seen by that sweep: who may become whom is a line of the separation text, under
+  its own lock. No power line of that text names MAINTAIN through `pg_maintain`; no login is a member today, and
+  one that became a member turns the sweep red.
 - The `external` principal stays refused (piece 26). **Named for the cut, older than this piece:** a job born of
   a client's mail has a contact as its giver, so piece 24 meets the `external` principal two pieces before BUILD
   §11 gives its rule to piece 26 — the lead settles it at piece 24's contract.
@@ -602,3 +611,18 @@ Where the two disagreed, and what the lead took: whose seat a need is (Astra A, 
 timing: before any row; the verdict's red (Astra A, Sol C) — not this piece's files, and not closed until a green
 run on a named revision; the path's dots (Sol: matches the contract; Astra: §7 says more) — both right, §7
 corrected. Not taken: nothing was refused.
+
+**What the fourth test hand's round showed** (`evidence/T4-report.md`; cases 106 → 114 in the nine files of
+`foundation/tests/workers`, several rewritten whole): the renumbered version is then the type's highest — the one
+in force — with its pin still standing, and an unpinned version can be moved to another job type; a job's probe
+needs two tables to show the hazard and the check, since a table that holds the hazard's row cannot be given the
+check; a part's seat role is never empty, so the part's probe has no such hazard; the separation text names who
+reads and who writes everything by one rule, so the sweep over every login holds the writers exactly — 630 lines
+may be held, by the owner, one superuser and three readers — and a login given membership in the owner is seen
+(870); each of the six refusals over the rows that stood now reads "accepted" under a `0012` that keeps `0008`'s
+rule, none at the agent's unique key; a pinned byte of the file-11 root changed is red by the file's name; the
+failing twin's statement said again by the owner is refused `23514` at the rule; his bound sign-in, searched by
+its digest in the output of three expectations failed on purpose, is in none. Wider than the finding, taken: a
+savepoint beside a `do` block in the case that holds the files make no subtransaction; the road's own mask.
+Left as it is, named: `shape/fixtures/the-owners-acts.ts`'s `committed()` still commits whatever acts were taken
+for any other caller (lock `piece-17`; the workers' case no longer uses it so).

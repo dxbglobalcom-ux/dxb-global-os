@@ -1,0 +1,25 @@
+19:46:52 tests staged exit=0
+19:46:58 lock piece-1 exit=0 LOCK_WRITTEN piece=piece-1 cases=316 protected=89
+19:47:02 lock piece-2 exit=0 LOCK_WRITTEN piece=piece-2 cases=300 protected=45
+19:47:05 lock piece-3 exit=0 LOCK_WRITTEN piece=piece-3 cases=138 protected=61
+19:47:08 lock piece-4 exit=0 LOCK_WRITTEN piece=piece-4 cases=251 protected=81
+19:47:10 lock piece-5 exit=0 LOCK_WRITTEN piece=piece-5 cases=55 protected=74
+19:47:15 lock piece-6 exit=0 LOCK_WRITTEN piece=piece-6 cases=464 protected=131
+19:47:18 lock piece-7 exit=0 LOCK_WRITTEN piece=piece-7 cases=179 protected=118
+19:47:20 lock piece-8 exit=0 LOCK_WRITTEN piece=piece-8 cases=32 protected=92
+19:47:22 lock piece-9 exit=0 LOCK_WRITTEN piece=piece-9 cases=78 protected=105
+19:47:25 lock piece-10 exit=0 LOCK_WRITTEN piece=piece-10 cases=32 protected=82
+19:47:29 lock piece-11 exit=0 LOCK_WRITTEN piece=piece-11 cases=242 protected=43
+19:47:35 lock piece-13 exit=0 LOCK_WRITTEN piece=piece-13 cases=1226 protected=156
+19:47:37 lock piece-15 exit=0 LOCK_WRITTEN piece=piece-15 cases=29 protected=104
+19:47:40 lock piece-16 exit=0 LOCK_WRITTEN piece=piece-16 cases=67 protected=103
+19:47:43 lock piece-17 exit=0 LOCK_WRITTEN piece=piece-17 cases=79 protected=104
+19:47:46 lock piece-18 exit=0 LOCK_WRITTEN piece=piece-18 cases=114 protected=130
+19:47:48 tests' commit exit=0 df3d4ac8 test(temel stage 1, piece 18): the build's blind pass as case
+19:47:48 the revision judged: df3d4ac89b41826d24dc69d71ddc3669b6164127
+19:47:51 typecheck exit=0
+20:32:16 verify --all --rev df3d4ac89b41826d24dc69d71ddc3669b6164127 exit=0 LOCKS_GREEN pieces=16
+21:15:57 battery exit=0       Tests  3602 passed (3602)
+21:15:57 HEAD at tools:test: df3d4ac89b41826d24dc69d71ddc3669b6164127
+21:24:24 tools:test exit=0       Tests  967 passed (967)
+21:24:24 END

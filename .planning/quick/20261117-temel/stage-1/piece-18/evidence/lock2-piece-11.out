@@ -1,0 +1,41 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 562ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-NyNF7t/candidate/foundation/tests
+
+ ↓ additions/git-failures.test.ts (13 tests | 13 skipped)
+ ↓ additions/index-not-read.test.ts (12 tests | 12 skipped)
+ ↓ additions/report-kinds-and-places.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-range.test.ts (17 tests | 17 skipped)
+ ↓ additions/command-reads-only-commits.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-text.test.ts (6 tests | 6 skipped)
+ ↓ additions/place-of-a-path.test.ts (74 tests | 74 skipped)
+ ↓ additions/command-order-and-no-git.test.ts (11 tests | 11 skipped)
+ ↓ additions/command-exits.test.ts (18 tests | 18 skipped)
+ ↓ additions/caller-environment.test.ts (17 tests | 17 skipped)
+ ↓ additions/commit-graph-not-obeyed.test.ts (3 tests | 3 skipped)
+ ↓ additions/history-not-whole.test.ts (7 tests | 7 skipped)
+ ↓ additions/report-octopus-and-gitlink.test.ts (2 tests | 2 skipped)
+ ↓ additions/the-throwaway-repository.test.ts (4 tests | 4 skipped)
+ ↓ additions/office-words.test.ts (37 tests | 37 skipped)
+ ↓ additions/reader-gone.test.ts (3 tests | 3 skipped)
+ ↓ additions/negated-side.test.ts (4 tests | 4 skipped)
+
+ Test Files  17 skipped (17)
+      Tests  242 skipped (242)
+   Start at  19:47:26
+   Duration  1.90s (transform 90ms, setup 0ms, collect 222ms, tests 0ms, environment 2ms, prepare 529ms)
+
+LOCK_WRITTEN piece=piece-11 cases=242 protected=43

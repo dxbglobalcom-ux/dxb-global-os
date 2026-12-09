@@ -1,0 +1,35 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 560ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-fKR0DI/candidate/foundation/tests
+
+ ↓ snapshot/without-the-bench.test.ts (46 tests | 46 skipped)
+ ↓ upgrade/upgraded.test.ts (13 tests | 13 skipped)
+ ↓ upgrade/chain-at-bent.test.ts (18 tests | 18 skipped)
+ ↓ upgrade/chain-at.test.ts (24 tests | 24 skipped)
+ ↓ snapshot/a-file-left-out.test.ts (6 tests | 6 skipped)
+ ↓ upgrade/clean.test.ts (5 tests | 5 skipped)
+ ↓ snapshot/on-a-fresh-instance.test.ts (68 tests | 68 skipped)
+ ↓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests | 8 skipped)
+ ↓ outside/on-a-fresh-instance.test.ts (28 tests | 28 skipped)
+ ↓ upgrade/without-the-bench.test.ts (102 tests | 102 skipped)
+ ↓ outside/without-the-bench.test.ts (146 tests | 146 skipped)
+
+ Test Files  11 skipped (11)
+      Tests  464 skipped (464)
+   Start at  19:47:12
+   Duration  2.41s (transform 393ms, setup 0ms, collect 1.15s, tests 0ms, environment 1ms, prepare 410ms)
+
+LOCK_WRITTEN piece=piece-6 cases=464 protected=131
