@@ -1,0 +1,4146 @@
+{
+ "session": {
+  "u": "postgres",
+  "v": "17.6"
+ },
+ "results": [
+  {
+   "id": "C1",
+   "expect": [
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "select id, slug, name, kind, parent_id, currency, jurisdiction from os.companies order by id",
+     "ok": true,
+     "rowCount": 1,
+     "rows": [
+      {
+       "id": "00000000-0000-4000-8000-000000000101",
+       "slug": "dxb-global",
+       "name": "DxB Global",
+       "kind": "holding",
+       "parent_id": null,
+       "currency": null,
+       "jurisdiction": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "expect": [
+    [
+     "refuse",
+     "23505",
+     "companies_one_root"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', null, 'second-root', 'Second', 'holding', null, null)",
+     "ok": false,
+     "code": "23505",
+     "constraint": "companies_one_root",
+     "message": "duplicate key value violates unique constraint \"companies_one_root\"",
+     "detail": "Key (kind)=(holding) already exists."
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "expect": [
+    [
+     "refuse",
+     null,
+     "companies_root_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'child-holding', 'Child', 'holding', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_root_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_root_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, child-holding, Child, holding, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "expect": [
+    [
+     "refuse",
+     null,
+     "companies_root_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', null, 'loose-brand', 'Loose', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_root_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_root_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, null, loose-brand, Loose, brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "expect": [
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'plain-brand', 'Brand plain-brand', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "C6a no currency",
+   "expect": [
+    [
+     "refuse",
+     null,
+     "companies_legal_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-no-cur', 'L', 'legal', null, 'DE')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_legal_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_legal_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, l-no-cur, L, legal, null, DE)."
+    }
+   ]
+  },
+  {
+   "id": "C6b no jurisdiction",
+   "expect": [
+    [
+     "refuse",
+     null,
+     "companies_legal_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-no-jur', 'L', 'legal', 'EUR', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_legal_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_legal_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, l-no-jur, L, legal, EUR, null)."
+    }
+   ]
+  },
+  {
+   "id": "C7a EUR DE",
+   "expect": [
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-eur-de', 'Legal l-eur-de', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "C7b AE-DU",
+   "expect": [
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-ae-du', 'Legal l-ae-du', 'legal', 'AED', 'AE-DU')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "C7c cur eur",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_currency_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-c1', 'Legal l-c1', 'legal', 'eur', 'DE')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_currency_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_currency_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, l-c1, Legal l-c1, legal, eur, DE)."
+    }
+   ]
+  },
+  {
+   "id": "C7d cur EURO",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_currency_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-c2', 'Legal l-c2', 'legal', 'EURO', 'DE')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_currency_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_currency_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, l-c2, Legal l-c2, legal, EURO, DE)."
+    }
+   ]
+  },
+  {
+   "id": "C7e jur de",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_jurisdiction_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-j1', 'Legal l-j1', 'legal', 'EUR', 'de')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_jurisdiction_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_jurisdiction_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, l-j1, Legal l-j1, legal, EUR, de)."
+    }
+   ]
+  },
+  {
+   "id": "C7f jur DEU",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_jurisdiction_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'l-j2', 'Legal l-j2', 'legal', 'EUR', 'DEU')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_jurisdiction_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_jurisdiction_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, l-j2, Legal l-j2, legal, EUR, DEU)."
+    }
+   ]
+  },
+  {
+   "id": "C8 own parent",
+   "expect": [
+    [
+     "refuse",
+     null,
+     null
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '11111111-0000-4000-8000-000000000011', 'self-parent', 'Self', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_parent_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_parent_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 11111111-0000-4000-8000-000000000011, self-parent, Self, brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C9a one slug twice",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "companies_slug_key"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'same-slug', 'Brand same-slug', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000012', '00000000-0000-4000-8000-000000000101', 'same-slug', 'Brand same-slug', 'brand', null, null)",
+     "ok": false,
+     "code": "23505",
+     "constraint": "companies_slug_key",
+     "message": "duplicate key value violates unique constraint \"companies_slug_key\"",
+     "detail": "Key (slug)=(same-slug) already exists."
+    }
+   ]
+  },
+  {
+   "id": "C9b slug 'Outlet Euro'",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_slug_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'Outlet Euro', 'Brand Outlet Euro', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_slug_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_slug_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, Outlet Euro, Brand Outlet Euro, brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C9c slug 'outlet--euro'",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_slug_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'outlet--euro', 'Brand outlet--euro', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_slug_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_slug_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, outlet--euro, Brand outlet--euro, brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C9d slug '-x'",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_slug_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', '-x', 'Brand -x', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_slug_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_slug_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, -x, Brand -x, brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C9e slug ''",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_slug_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', '', 'Empty Slug', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_slug_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_slug_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, , Empty Slug, brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C9f name ''",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_name_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'n1', '', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_name_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_name_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, n1, , brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C9g name ' x'",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_name_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'n2', ' x', 'brand', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_name_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_name_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, n2,  x, brand, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "companies_kind_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000011', '00000000-0000-4000-8000-000000000101', 'dept', 'Dept', 'department', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_kind_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_kind_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000011, 00000000-0000-4000-8000-000000000101, dept, Dept, department, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "H1",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', '11111111-0000-4000-8000-000000000004')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "company_legal_homes_legal_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', '11111111-0000-4000-8000-000000000003')",
+     "ok": false,
+     "code": "23503",
+     "constraint": "company_legal_homes_legal_fkey",
+     "message": "insert or update on table \"company_legal_homes\" violates foreign key constraint \"company_legal_homes_legal_fkey\"",
+     "detail": "Key (legal_company_id, legal_kind)=(11111111-0000-4000-8000-000000000003, legal) is not present in table \"companies\"."
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "company_legal_homes_legal_kind_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id, legal_kind) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', '11111111-0000-4000-8000-000000000003', 'brand')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "company_legal_homes_legal_kind_check",
+     "message": "new row for relation \"company_legal_homes\" violates check constraint \"company_legal_homes_legal_kind_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000002, brand, 2026-01-01, 11111111-0000-4000-8000-000000000003, brand)."
+    }
+   ]
+  },
+  {
+   "id": "H4a (L,'legal')",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "company_legal_homes_company_kind_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000004', 'legal', '2026-01-01', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "company_legal_homes_company_kind_check",
+     "message": "new row for relation \"company_legal_homes\" violates check constraint \"company_legal_homes_company_kind_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000004, legal, 2026-01-01, null, legal)."
+    }
+   ]
+  },
+  {
+   "id": "H4b (L,'brand')",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "company_legal_homes_company_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000004', 'brand', '2026-01-01', null)",
+     "ok": false,
+     "code": "23503",
+     "constraint": "company_legal_homes_company_fkey",
+     "message": "insert or update on table \"company_legal_homes\" violates foreign key constraint \"company_legal_homes_company_fkey\"",
+     "detail": "Key (company_id, company_kind)=(11111111-0000-4000-8000-000000000004, brand) is not present in table \"companies\"."
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "company_legal_homes_pkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', '11111111-0000-4000-8000-000000000004')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', '11111111-0000-4000-8000-000000000004')",
+     "ok": false,
+     "code": "23505",
+     "constraint": "company_legal_homes_pkey",
+     "message": "duplicate key value violates unique constraint \"company_legal_homes_pkey\"",
+     "detail": "Key (company_id, starts_on)=(11111111-0000-4000-8000-000000000002, 2026-01-01) already exists."
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('00000000-0000-4000-8000-000000000101', 'holding', '2026-01-01', '11111111-0000-4000-8000-000000000004')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "H8a as written (B has no currency)",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "company_legal_homes_company_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand brand-b', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', '11111111-0000-4000-8000-000000000004')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "update os.companies set kind = 'legal' where id = '11111111-0000-4000-8000-000000000002'",
+     "ok": false,
+     "code": "23514",
+     "constraint": "companies_legal_check",
+     "message": "new row for relation \"companies\" violates check constraint \"companies_legal_check\"",
+     "detail": "Failing row contains (11111111-0000-4000-8000-000000000002, 00000000-0000-4000-8000-000000000101, brand-b, Brand brand-b, legal, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "H8b B carries EUR/DE so only the key can refuse",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "company_legal_homes_company_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000101', 'brand-b', 'Brand B', 'brand', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000101', 'legal-l', 'Legal legal-l', 'legal', 'EUR', 'DE')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('11111111-0000-4000-8000-000000000002', 'brand', '2026-01-01', '11111111-0000-4000-8000-000000000004')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "update os.companies set kind = 'legal' where id = '11111111-0000-4000-8000-000000000002'",
+     "ok": false,
+     "code": "23503",
+     "constraint": "company_legal_homes_company_fkey",
+     "message": "update or delete on table \"companies\" violates foreign key constraint \"company_legal_homes_company_fkey\" on table \"company_legal_homes\"",
+     "detail": "Key (id, kind)=(11111111-0000-4000-8000-000000000002, brand) is still referenced from table \"company_legal_homes\"."
+    }
+   ]
+  },
+  {
+   "id": "P0 vocabulary",
+   "expect": [
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "select slug from os.relationship_kinds order by 1",
+     "ok": true,
+     "rowCount": 9,
+     "rows": [
+      {
+       "slug": "account-holder"
+      },
+      {
+       "slug": "adviser"
+      },
+      {
+       "slug": "client"
+      },
+      {
+       "slug": "creator"
+      },
+      {
+       "slug": "expert"
+      },
+      {
+       "slug": "partner"
+      },
+      {
+       "slug": "programme"
+      },
+      {
+       "slug": "provider"
+      },
+      {
+       "slug": "supplier"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "expect": [
+    "ok",
+    "ok",
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000011', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000012', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "select count(*)::int as n from os.parties where name = 'Ali Veli'",
+     "ok": true,
+     "rowCount": 1,
+     "rows": [
+      {
+       "n": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P2a name null, erased null",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "parties_erased_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000011', 'person', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "parties_erased_check",
+     "message": "new row for relation \"parties\" violates check constraint \"parties_erased_check\"",
+     "detail": "Failing row contains (22222222-0000-4000-8000-000000000011, person, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "P2b name set, erased set",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "parties_erased_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000011', 'person', 'Ali', '2026-12-09 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "parties_erased_check",
+     "message": "new row for relation \"parties\" violates check constraint \"parties_erased_check\"",
+     "detail": "Failing row contains (22222222-0000-4000-8000-000000000011, person, Ali, 2026-12-09 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "P2c name null, erased set",
+   "expect": [
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000011', 'person', null, '2026-12-09 10:00:00+00')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "expect": [
+    [
+     "refuse",
+     "23514",
+     "parties_kind_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000011', 'company', 'Ali Veli', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "parties_kind_check",
+     "message": "new row for relation \"parties\" violates check constraint \"parties_kind_check\"",
+     "detail": "Failing row contains (22222222-0000-4000-8000-000000000011, company, Ali Veli, null)."
+    }
+   ]
+  },
+  {
+   "id": "R1",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "ok",
+    "ok",
+    "ok",
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "select count(*)::int as n from os.parties where id = '22222222-0000-4000-8000-000000000001'",
+     "ok": true,
+     "rowCount": 1,
+     "rows": [
+      {
+       "n": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "relationships_one_open"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": false,
+     "code": "23505",
+     "constraint": "relationships_one_open",
+     "message": "duplicate key value violates unique constraint \"relationships_one_open\"",
+     "detail": "Key (company_id, party_id, kind)=(11111111-0000-4000-8000-000000000003, 22222222-0000-4000-8000-000000000001, client) already exists."
+    }
+   ]
+  },
+  {
+   "id": "R3a",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "relationships_one_open"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": false,
+     "code": "23505",
+     "constraint": "relationships_one_open",
+     "message": "duplicate key value violates unique constraint \"relationships_one_open\"",
+     "detail": "Key (company_id, party_id, kind)=(11111111-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, partner) already exists."
+    }
+   ]
+  },
+  {
+   "id": "R3b",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "update os.relationships set ends_at = starts_at + interval '1 day' where id = '33333333-0000-4000-8000-000000000001'",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "R4a insert",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "relationships_client_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, starts_at, ends_at) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', '2026-12-09 10:00:00+00', '2026-12-10 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "relationships_client_check",
+     "message": "new row for relation \"relationships\" violates check constraint \"relationships_client_check\"",
+     "detail": "Failing row contains (33333333-0000-4000-8000-000000000009, 11111111-0000-4000-8000-000000000003, 22222222-0000-4000-8000-000000000001, client, 2026-12-09 10:00:00+00, 2026-12-10 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "R4b update",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "relationships_client_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "update os.relationships set ends_at = starts_at + interval '1 day' where id = '33333333-0000-4000-8000-000000000002'",
+     "ok": false,
+     "code": "23514",
+     "constraint": "relationships_client_check",
+     "message": "new row for relation \"relationships\" violates check constraint \"relationships_client_check\"",
+     "detail": "Failing row contains (33333333-0000-4000-8000-000000000002, 11111111-0000-4000-8000-000000000003, 22222222-0000-4000-8000-000000000001, client, 2026-12-09 05:32:41.987481+00, 2026-12-10 05:32:41.987481+00)."
+    }
+   ]
+  },
+  {
+   "id": "R5a ends = starts",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "relationships_ends_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, starts_at, ends_at) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', '2026-12-09 10:00:00+00', '2026-12-09 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "relationships_ends_check",
+     "message": "new row for relation \"relationships\" violates check constraint \"relationships_ends_check\"",
+     "detail": "Failing row contains (33333333-0000-4000-8000-000000000009, 11111111-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, partner, 2026-12-09 10:00:00+00, 2026-12-09 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "R5b ends before",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "relationships_ends_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, starts_at, ends_at) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', '2026-12-09 10:00:00+00', '2026-12-08 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "relationships_ends_check",
+     "message": "new row for relation \"relationships\" violates check constraint \"relationships_ends_check\"",
+     "detail": "Failing row contains (33333333-0000-4000-8000-000000000009, 11111111-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, partner, 2026-12-09 10:00:00+00, 2026-12-08 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "R6",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "relationships_kind_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'friend', null)",
+     "ok": false,
+     "code": "23503",
+     "constraint": "relationships_kind_fkey",
+     "message": "insert or update on table \"relationships\" violates foreign key constraint \"relationships_kind_fkey\"",
+     "detail": "Key (kind)=(friend) is not present in table \"relationship_kinds\"."
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "clients_relationship_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000009', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": false,
+     "code": "23503",
+     "constraint": "clients_relationship_fkey",
+     "message": "insert or update on table \"clients\" violates foreign key constraint \"clients_relationship_fkey\"",
+     "detail": "Key (id, company_id, party_id, kind)=(33333333-0000-4000-8000-000000000009, 11111111-0000-4000-8000-000000000003, 22222222-0000-4000-8000-000000000001, client) is not present in table \"relationships\"."
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "clients_relationship_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": false,
+     "code": "23503",
+     "constraint": "clients_relationship_fkey",
+     "message": "insert or update on table \"clients\" violates foreign key constraint \"clients_relationship_fkey\"",
+     "detail": "Key (id, company_id, party_id, kind)=(33333333-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, client) is not present in table \"relationships\"."
+    }
+   ]
+  },
+  {
+   "id": "K3a other company",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "clients_relationship_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": false,
+     "code": "23503",
+     "constraint": "clients_relationship_fkey",
+     "message": "insert or update on table \"clients\" violates foreign key constraint \"clients_relationship_fkey\"",
+     "detail": "Key (id, company_id, party_id, kind)=(33333333-0000-4000-8000-000000000002, 11111111-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, client) is not present in table \"relationships\"."
+    }
+   ]
+  },
+  {
+   "id": "K3b other party",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "clients_relationship_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000002')",
+     "ok": false,
+     "code": "23503",
+     "constraint": "clients_relationship_fkey",
+     "message": "insert or update on table \"clients\" violates foreign key constraint \"clients_relationship_fkey\"",
+     "detail": "Key (id, company_id, party_id, kind)=(33333333-0000-4000-8000-000000000002, 11111111-0000-4000-8000-000000000003, 22222222-0000-4000-8000-000000000002, client) is not present in table \"relationships\"."
+    }
+   ]
+  },
+  {
+   "id": "K4",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "clients_kind_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id, kind) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "clients_kind_check",
+     "message": "new row for relation \"clients\" violates check constraint \"clients_kind_check\"",
+     "detail": "Failing row contains (33333333-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, partner)."
+    }
+   ]
+  },
+  {
+   "id": "K5",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "clients_pkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": false,
+     "code": "23505",
+     "constraint": "clients_pkey",
+     "message": "duplicate key value violates unique constraint \"clients_pkey\"",
+     "detail": "Key (id)=(33333333-0000-4000-8000-000000000002) already exists."
+    }
+   ]
+  },
+  {
+   "id": "K6a delete",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "clients_relationship_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "delete from os.relationships where id = '33333333-0000-4000-8000-000000000002'",
+     "ok": false,
+     "code": "23503",
+     "constraint": "clients_relationship_fkey",
+     "message": "update or delete on table \"relationships\" violates foreign key constraint \"clients_relationship_fkey\" on table \"clients\"",
+     "detail": "Key (id, company_id, party_id, kind)=(33333333-0000-4000-8000-000000000002, 11111111-0000-4000-8000-000000000003, 22222222-0000-4000-8000-000000000001, client) is still referenced from table \"clients\"."
+    }
+   ]
+  },
+  {
+   "id": "K6b retype",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "clients_relationship_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "update os.relationships set kind = 'partner' where id = '33333333-0000-4000-8000-000000000002'",
+     "ok": false,
+     "code": "23503",
+     "constraint": "clients_relationship_fkey",
+     "message": "update or delete on table \"relationships\" violates foreign key constraint \"clients_relationship_fkey\" on table \"clients\"",
+     "detail": "Key (id, company_id, party_id, kind)=(33333333-0000-4000-8000-000000000002, 11111111-0000-4000-8000-000000000003, 22222222-0000-4000-8000-000000000001, client) is still referenced from table \"clients\"."
+    }
+   ]
+  },
+  {
+   "id": "T1a 'Ali@Example.com'",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_email_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', 'Ali@Example.com', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_email_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_email_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, Ali, Ali@Example.com, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "T1b 'ali@example.com'",
+   "expect": [
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', 'ali@example.com', null, null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "T1c 'ali example.com'",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_email_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', 'ali example.com', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_email_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_email_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, Ali, ali example.com, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "T1d 'a@b@c'",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_email_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', 'a@b@c', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_email_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_email_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, Ali, a@b@c, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "T1e '+491701234567'",
+   "expect": [
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, '+491701234567', null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "T1f '00491701234567'",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_phone_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, '00491701234567', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_phone_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_phone_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, Ali, null, 00491701234567, null)."
+    }
+   ]
+  },
+  {
+   "id": "T1g '+0491'",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_phone_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, '+0491', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_phone_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_phone_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, Ali, null, +0491, null)."
+    }
+   ]
+  },
+  {
+   "id": "T1h '+49 170 123'",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_phone_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, '+49 170 123', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_phone_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_phone_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, Ali, null, +49 170 123, null)."
+    }
+   ]
+  },
+  {
+   "id": "T2a erased null, name null",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_erased_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', null, null, null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_erased_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_erased_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, null, null, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "T2b erased set, name set",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_erased_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, null, '2026-12-09 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_erased_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_erased_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, Ali, null, null, 2026-12-09 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "T2c erased set, email set",
+   "expect": [
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "contacts_erased_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', null, 'ali@example.com', null, '2026-12-09 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "contacts_erased_check",
+     "message": "new row for relation \"contacts\" violates check constraint \"contacts_erased_check\"",
+     "detail": "Failing row contains (44444444-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, null, ali@example.com, null, 2026-12-09 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "T2d erased set, all null",
+   "expect": [
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', null, null, null, '2026-12-09 10:00:00+00')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "expect": [
+    "setup",
+    "setup",
+    "ok",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', 'same@example.com', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000002', '22222222-0000-4000-8000-000000000002', 'Veli', 'same@example.com', null, null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000002', '22222222-0000-4000-8000-000000000002', 'Veli', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000001', '44444444-0000-4000-8000-000000000001', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "A2a party_id = S",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "contact_authorities_contact_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000002', '22222222-0000-4000-8000-000000000002', 'Veli', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000001', '44444444-0000-4000-8000-000000000002', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": false,
+     "code": "23503",
+     "constraint": "contact_authorities_contact_fkey",
+     "message": "insert or update on table \"contact_authorities\" violates foreign key constraint \"contact_authorities_contact_fkey\"",
+     "detail": "Key (contact_id, party_id)=(44444444-0000-4000-8000-000000000002, 22222222-0000-4000-8000-000000000001) is not present in table \"contacts\"."
+    }
+   ]
+  },
+  {
+   "id": "A2b party_id = contact's own",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "contact_authorities_relationship_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000002', '22222222-0000-4000-8000-000000000002', 'Veli', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000001', '44444444-0000-4000-8000-000000000002', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000002')",
+     "ok": false,
+     "code": "23503",
+     "constraint": "contact_authorities_relationship_fkey",
+     "message": "insert or update on table \"contact_authorities\" violates foreign key constraint \"contact_authorities_relationship_fkey\"",
+     "detail": "Key (relationship_id, party_id)=(33333333-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000002) is not present in table \"relationships\"."
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000002', '22222222-0000-4000-8000-000000000002', 'Veli', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000001', '44444444-0000-4000-8000-000000000001', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "select count(*)::int as n from os.contact_authorities where contact_id = '44444444-0000-4000-8000-000000000001' and relationship_id = '33333333-0000-4000-8000-000000000002'",
+     "ok": true,
+     "rowCount": 1,
+     "rows": [
+      {
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A4a",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "contact_authorities_one_open"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000002', '22222222-0000-4000-8000-000000000002', 'Veli', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000001', '44444444-0000-4000-8000-000000000001', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000002', '44444444-0000-4000-8000-000000000001', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": false,
+     "code": "23505",
+     "constraint": "contact_authorities_one_open",
+     "message": "duplicate key value violates unique constraint \"contact_authorities_one_open\"",
+     "detail": "Key (contact_id, relationship_id)=(44444444-0000-4000-8000-000000000001, 33333333-0000-4000-8000-000000000001) already exists."
+    }
+   ]
+  },
+  {
+   "id": "A4b",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'Ali', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contacts (id, party_id, name, email, phone, erased_at) values ('44444444-0000-4000-8000-000000000002', '22222222-0000-4000-8000-000000000002', 'Veli', null, null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000001', '44444444-0000-4000-8000-000000000001', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "update os.contact_authorities set ends_at = starts_at + interval '1 day' where id = '55555555-0000-4000-8000-000000000001'",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('55555555-0000-4000-8000-000000000002', '44444444-0000-4000-8000-000000000001', '33333333-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "N0 vocabularies",
+   "expect": [
+    "look",
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "select slug from os.platforms order by 1",
+     "ok": true,
+     "rowCount": 2,
+     "rows": [
+      {
+       "slug": "mail"
+      },
+      {
+       "slug": "web"
+      }
+     ]
+    },
+    {
+     "sql": "select slug from os.channel_kinds order by 1",
+     "ok": true,
+     "rowCount": 10,
+     "rows": [
+      {
+       "slug": "advertising"
+      },
+      {
+       "slug": "analytics"
+      },
+      {
+       "slug": "calendar"
+      },
+      {
+       "slug": "mailbox"
+      },
+      {
+       "slug": "number"
+      },
+      {
+       "slug": "payment"
+      },
+      {
+       "slug": "publishing"
+      },
+      {
+       "slug": "site"
+      },
+      {
+       "slug": "social"
+      },
+      {
+       "slug": "store"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "N1a",
+   "expect": [
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', 'info@example.com', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "N1b",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "channels_account_key"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', 'info@example.com', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000002', 'mail', 'info@example.com', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": false,
+     "code": "23505",
+     "constraint": "channels_account_key",
+     "message": "duplicate key value violates unique constraint \"channels_account_key\"",
+     "detail": "Key (platform, platform_ref)=(mail, info@example.com) already exists."
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', 'info@example.com', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000002', 'mail', 'sales@example.com', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "N3a 'Info@Example.com'",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channels_ref_case_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', 'Info@Example.com', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channels_ref_case_check",
+     "message": "new row for relation \"channels\" violates check constraint \"channels_ref_case_check\"",
+     "detail": "Failing row contains (66666666-0000-4000-8000-000000000001, mail, Info@Example.com, mailbox, null, 11111111-0000-4000-8000-000000000001, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "N3b ''",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channels_ref_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', '', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channels_ref_check",
+     "message": "new row for relation \"channels\" violates check constraint \"channels_ref_check\"",
+     "detail": "Failing row contains (66666666-0000-4000-8000-000000000001, mail, , mailbox, null, 11111111-0000-4000-8000-000000000001, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "N3c ' x'",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channels_ref_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', ' x', 'mailbox', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channels_ref_check",
+     "message": "new row for relation \"channels\" violates check constraint \"channels_ref_check\"",
+     "detail": "Failing row contains (66666666-0000-4000-8000-000000000001, mail,  x, mailbox, null, 11111111-0000-4000-8000-000000000001, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "N4a no holder",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channels_holder_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', 'info@example.com', 'mailbox', null, null, null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channels_holder_check",
+     "message": "new row for relation \"channels\" violates check constraint \"channels_holder_check\"",
+     "detail": "Failing row contains (66666666-0000-4000-8000-000000000001, mail, info@example.com, mailbox, null, null, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "N4b both holders",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channels_holder_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', 'info@example.com', 'mailbox', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channels_holder_check",
+     "message": "new row for relation \"channels\" violates check constraint \"channels_holder_check\"",
+     "detail": "Failing row contains (66666666-0000-4000-8000-000000000001, mail, info@example.com, mailbox, null, 11111111-0000-4000-8000-000000000001, 22222222-0000-4000-8000-000000000001, null)."
+    }
+   ]
+  },
+  {
+   "id": "N5",
+   "expect": [
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'mail', 'info@example.com', 'mailbox', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "N6a platform 'instagram'",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "channels_platform_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'instagram', 'dxb', 'social', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": false,
+     "code": "23503",
+     "constraint": "channels_platform_fkey",
+     "message": "insert or update on table \"channels\" violates foreign key constraint \"channels_platform_fkey\"",
+     "detail": "Key (platform)=(instagram) is not present in table \"platforms\"."
+    }
+   ]
+  },
+  {
+   "id": "N6b kind 'shop'",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "channels_kind_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'shop.example.com', 'shop', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": false,
+     "code": "23503",
+     "constraint": "channels_kind_fkey",
+     "message": "insert or update on table \"channels\" violates foreign key constraint \"channels_kind_fkey\"",
+     "detail": "Key (kind)=(shop) is not present in table \"channel_kinds\"."
+    }
+   ]
+  },
+  {
+   "id": "N7a 'de'",
+   "expect": [
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channels_country_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'example.de', 'site', '11111111-0000-4000-8000-000000000001', null, 'de')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channels_country_check",
+     "message": "new row for relation \"channels\" violates check constraint \"channels_country_check\"",
+     "detail": "Failing row contains (66666666-0000-4000-8000-000000000001, web, example.de, site, de, 11111111-0000-4000-8000-000000000001, null, null)."
+    }
+   ]
+  },
+  {
+   "id": "N7b 'DE'",
+   "expect": [
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'example.de', 'site', '11111111-0000-4000-8000-000000000001', null, 'DE')",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "N7c null",
+   "expect": [
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'example.de', 'site', '11111111-0000-4000-8000-000000000001', null, null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "U1",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "ok",
+    "ok",
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000002', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'own', null, 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "select (select count(*)::int from os.channels) as channels, (select count(*)::int from os.channel_uses) as uses",
+     "ok": true,
+     "rowCount": 1,
+     "rows": [
+      {
+       "channels": 1,
+       "uses": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "U2",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23503",
+     "channel_uses_client_fkey"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'client', '33333333-0000-4000-8000-000000000002', 'manager', null)",
+     "ok": false,
+     "code": "23503",
+     "constraint": "channel_uses_client_fkey",
+     "message": "insert or update on table \"channel_uses\" violates foreign key constraint \"channel_uses_client_fkey\"",
+     "detail": "Key (company_id, client_id)=(11111111-0000-4000-8000-000000000001, 33333333-0000-4000-8000-000000000002) is not present in table \"clients\"."
+    }
+   ]
+  },
+  {
+   "id": "U3a client, null",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channel_uses_client_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'client', null, 'manager', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channel_uses_client_check",
+     "message": "new row for relation \"channel_uses\" violates check constraint \"channel_uses_client_check\"",
+     "detail": "Failing row contains (77777777-0000-4000-8000-000000000001, 66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000003, client, null, manager, 2026-12-09 05:32:42.023278+00, null)."
+    }
+   ]
+  },
+  {
+   "id": "U3b own, client_id",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channel_uses_client_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'own', '33333333-0000-4000-8000-000000000002', 'manager', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channel_uses_client_check",
+     "message": "new row for relation \"channel_uses\" violates check constraint \"channel_uses_client_check\"",
+     "detail": "Failing row contains (77777777-0000-4000-8000-000000000001, 66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000003, own, 33333333-0000-4000-8000-000000000002, manager, 2026-12-09 05:32:42.024359+00, null)."
+    }
+   ]
+  },
+  {
+   "id": "U4a role 'admin'",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channel_uses_role_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'admin', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channel_uses_role_check",
+     "message": "new row for relation \"channel_uses\" violates check constraint \"channel_uses_role_check\"",
+     "detail": "Failing row contains (77777777-0000-4000-8000-000000000001, 66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000001, own, null, admin, 2026-12-09 05:32:42.025429+00, null)."
+    }
+   ]
+  },
+  {
+   "id": "U4b serves 'partner'",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channel_uses_serves_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'partner', null, 'manager', null)",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channel_uses_serves_check",
+     "message": "new row for relation \"channel_uses\" violates check constraint \"channel_uses_serves_check\"",
+     "detail": "Failing row contains (77777777-0000-4000-8000-000000000001, 66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000001, partner, null, manager, 2026-12-09 05:32:42.026488+00, null)."
+    }
+   ]
+  },
+  {
+   "id": "U5a",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "channel_uses_one_open"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000002', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'manager', null)",
+     "ok": false,
+     "code": "23505",
+     "constraint": "channel_uses_one_open",
+     "message": "duplicate key value violates unique constraint \"channel_uses_one_open\"",
+     "detail": "Key (channel_id, company_id, client_id)=(66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000001, null) already exists."
+    }
+   ]
+  },
+  {
+   "id": "U5b",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "update os.channel_uses set ends_at = starts_at + interval '1 day' where id = '77777777-0000-4000-8000-000000000001'",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000002', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "U6a",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "ok",
+    "ok"
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000003', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000003', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000002', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000004', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000003', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000003', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000002')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000004', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000003')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'client', '33333333-0000-4000-8000-000000000003', 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000002', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'client', '33333333-0000-4000-8000-000000000004', 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    }
+   ]
+  },
+  {
+   "id": "U6b",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23505",
+     "channel_uses_one_open"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000002', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000003', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000003', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000002', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000004', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000003', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000003', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000002')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000004', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000003')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'client', '33333333-0000-4000-8000-000000000003', 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000002', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'client', '33333333-0000-4000-8000-000000000004', 'manager', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, ends_at) values ('77777777-0000-4000-8000-000000000003', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000003', 'client', '33333333-0000-4000-8000-000000000003', 'manager', null)",
+     "ok": false,
+     "code": "23505",
+     "constraint": "channel_uses_one_open",
+     "message": "duplicate key value violates unique constraint \"channel_uses_one_open\"",
+     "detail": "Key (channel_id, company_id, client_id)=(66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000003, 33333333-0000-4000-8000-000000000003) already exists."
+    }
+   ]
+  },
+  {
+   "id": "U7a ends = starts",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channel_uses_ends_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'manager', '2026-12-09 10:00:00+00', '2026-12-09 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channel_uses_ends_check",
+     "message": "new row for relation \"channel_uses\" violates check constraint \"channel_uses_ends_check\"",
+     "detail": "Failing row contains (77777777-0000-4000-8000-000000000001, 66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000001, own, null, manager, 2026-12-09 10:00:00+00, 2026-12-09 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "U7b ends before",
+   "expect": [
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    "setup",
+    [
+     "refuse",
+     "23514",
+     "channel_uses_ends_check"
+    ]
+   ],
+   "steps": [
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000101', 'brand-a', 'Brand brand-a', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.companies (id, parent_id, slug, name, kind, currency, jurisdiction) values ('11111111-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000101', 'brand-b2', 'Brand brand-b2', 'brand', null, null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.parties (id, kind, name, erased_at) values ('22222222-0000-4000-8000-000000000001', 'person', 'Ali Veli', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', '22222222-0000-4000-8000-000000000001', 'partner', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.relationships (id, company_id, party_id, kind, ends_at) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001', 'client', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.clients (id, company_id, party_id) values ('33333333-0000-4000-8000-000000000002', '11111111-0000-4000-8000-000000000003', '22222222-0000-4000-8000-000000000001')",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channels (id, platform, platform_ref, kind, holder_company_id, holder_party_id, country) values ('66666666-0000-4000-8000-000000000001', 'web', 'pay.example.com', 'payment', null, '22222222-0000-4000-8000-000000000001', null)",
+     "ok": true,
+     "rowCount": 1
+    },
+    {
+     "sql": "insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role, starts_at, ends_at) values ('77777777-0000-4000-8000-000000000001', '66666666-0000-4000-8000-000000000001', '11111111-0000-4000-8000-000000000001', 'own', null, 'manager', '2026-12-09 10:00:00+00', '2026-12-08 10:00:00+00')",
+     "ok": false,
+     "code": "23514",
+     "constraint": "channel_uses_ends_check",
+     "message": "new row for relation \"channel_uses\" violates check constraint \"channel_uses_ends_check\"",
+     "detail": "Failing row contains (77777777-0000-4000-8000-000000000001, 66666666-0000-4000-8000-000000000001, 11111111-0000-4000-8000-000000000001, own, null, manager, 2026-12-09 10:00:00+00, 2026-12-08 10:00:00+00)."
+    }
+   ]
+  },
+  {
+   "id": "G1 table ACL",
+   "expect": [
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "select c.relname, string_agg(distinct coalesce(r.rolname, 'PUBLIC'), ' ' order by coalesce(r.rolname, 'PUBLIC')) as holders, count(*)::int as items\n  from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace\n  left join lateral pg_catalog.aclexplode(c.relacl) a on true left join pg_catalog.pg_roles r on r.oid = a.grantee\n  where n.nspname = 'os' and c.relname in ('companies', 'company_legal_homes', 'parties', 'relationship_kinds', 'relationships', 'clients', 'contacts', 'contact_authorities', 'platforms', 'channel_kinds', 'channels', 'channel_uses') group by c.relname order by c.relname",
+     "ok": true,
+     "rowCount": 12,
+     "rows": [
+      {
+       "relname": "channel_kinds",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "channel_uses",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "channels",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "clients",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "companies",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "company_legal_homes",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "contact_authorities",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "contacts",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "parties",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "platforms",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "relationship_kinds",
+       "holders": "PUBLIC",
+       "items": 1
+      },
+      {
+       "relname": "relationships",
+       "holders": "PUBLIC",
+       "items": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G1 role_table_grants",
+   "expect": [
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "select table_name, string_agg(distinct grantee, ' ') as grantees from information_schema.role_table_grants\n  where table_schema = 'os' and table_name in ('companies', 'company_legal_homes', 'parties', 'relationship_kinds', 'relationships', 'clients', 'contacts', 'contact_authorities', 'platforms', 'channel_kinds', 'channels', 'channel_uses') group by table_name order by table_name",
+     "ok": true,
+     "rowCount": 12,
+     "rows": [
+      {
+       "table_name": "channel_kinds",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "channel_uses",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "channels",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "clients",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "companies",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "company_legal_homes",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "contact_authorities",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "contacts",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "parties",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "platforms",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "relationship_kinds",
+       "grantees": "os_owner"
+      },
+      {
+       "table_name": "relationships",
+       "grantees": "os_owner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G1 column ACLs",
+   "expect": [
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "select count(*)::int as columns_with_acl from pg_catalog.pg_attribute a join pg_catalog.pg_class c on c.oid = a.attrelid\n  join pg_catalog.pg_namespace n on n.oid = c.relnamespace where n.nspname = 'os' and c.relname in ('companies', 'company_legal_homes', 'parties', 'relationship_kinds', 'relationships', 'clients', 'contacts', 'contact_authorities', 'platforms', 'channel_kinds', 'channels', 'channel_uses') and a.attacl is not null",
+     "ok": true,
+     "rowCount": 1,
+     "rows": [
+      {
+       "columns_with_acl": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G2 has_table_privilege",
+   "expect": [
+    "look"
+   ],
+   "steps": [
+    {
+     "sql": "select r.role, count(*) filter (where pg_catalog.has_table_privilege(r.role, 'os.' || t.name, 'select'))::int as select_true,\n  count(*) filter (where pg_catalog.has_table_privilege(r.role, 'os.' || t.name, 'select,insert,update,delete,truncate,references,trigger,maintain'))::int as any_true,\n  count(*) filter (where pg_catalog.has_any_column_privilege(r.role, 'os.' || t.name, 'select,insert,update,references'))::int as any_column_true,\n  count(*)::int as tables\n  from unnest(array['os_engine', 'os_executor', 'os_intake', 'os_reader', 'authenticated', 'anon', 'service_role', 'authenticator']) as r(role) cross join unnest(array['companies', 'company_legal_homes', 'parties', 'relationship_kinds', 'relationships', 'clients', 'contacts', 'contact_authorities', 'platforms', 'channel_kinds', 'channels', 'channel_uses']) as t(name) group by r.role order by r.role",
+     "ok": true,
+     "rowCount": 8,
+     "rows": [
+      {
+       "role": "anon",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      },
+      {
+       "role": "authenticated",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      },
+      {
+       "role": "authenticator",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      },
+      {
+       "role": "os_engine",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      },
+      {
+       "role": "os_executor",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      },
+      {
+       "role": "os_intake",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      },
+      {
+       "role": "os_reader",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      },
+      {
+       "role": "service_role",
+       "select_true": 0,
+       "any_true": 0,
+       "any_column_true": 0,
+       "tables": 12
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
