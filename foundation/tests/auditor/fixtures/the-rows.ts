@@ -3,6 +3,14 @@
 // of every relation, as a session reads it. A count of 0 equal to 0 proves nothing: after the plant every table holds
 // a row. os_clock.queue_stats takes none as the chain leaves it — a partitioned table with no partition — so the case
 // gives it one of its own for the length of the reading (a partition of a day in 2000), and drops it with its row.
+// The holding's shape (piece 17): a row in each of its nine tables that is no vocabulary, each passing its checks and
+// keys, written in the order the keys ask — a brand of the module's own, its legal home naming none, a party, the
+// brand's client relationship with it and its os.clients row under the same key (the relationship's deferred key onto
+// os.clients is asked at commit: both in the one transaction), a contact, its authority in that relationship, a
+// mailbox the brand holds and the brand's use of it for that client. The three vocabularies hold the rows of their
+// files and take no plant. Taken out in the keys' reverse order, in one transaction: os.clients before its
+// relationship — the relationship's key onto it is deferred, the other way round is not — and the seeded holding's
+// row of os.companies is never touched.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
@@ -14,6 +22,16 @@ export const QUEUE_STATS_PARTITION = "os_clock.aud_queue_stats_planted";
 
 /** The key of the principal the case plants: a human with no sign-in, not the CEO — a row os.principals takes as it stands. */
 const PLANTED_PRINCIPAL = "a0d0a0d0-0000-4000-8000-000000000001";
+
+/** The keys of the rows the case plants in the holding's shape (piece 17), each the module's own. */
+const PLANTED_COMPANY = "a0d0a0d0-0000-4000-8000-000000000011";
+const PLANTED_PARTY = "a0d0a0d0-0000-4000-8000-000000000012";
+/** The client relationship's key, which its os.clients row and its own client_id carry too. */
+const PLANTED_CLIENT = "a0d0a0d0-0000-4000-8000-000000000013";
+const PLANTED_CONTACT = "a0d0a0d0-0000-4000-8000-000000000014";
+const PLANTED_AUTHORITY = "a0d0a0d0-0000-4000-8000-000000000015";
+const PLANTED_CHANNEL = "a0d0a0d0-0000-4000-8000-000000000016";
+const PLANTED_USE = "a0d0a0d0-0000-4000-8000-000000000017";
 
 /** What the owner of os plants, in one transaction: a row in each of its tables, the clock's held together by one queue. */
 const AS_THE_OWNER = [
@@ -31,6 +49,15 @@ const AS_THE_OWNER = [
   "insert into os_clock.warning (type, message) values ('aud_warning', 'planted by the auditor''s test')",
   `create table ${QUEUE_STATS_PARTITION} partition of os_clock.queue_stats for values from ('2000-01-01') to ('2000-01-02')`,
   "insert into os_clock.queue_stats (name, captured_on) values ('aud_queue', '2000-01-01 12:00:00+00')",
+  `insert into os.companies (id, slug, name, kind) values ('${PLANTED_COMPANY}', 'aud-planted', 'Aud planted', 'brand')`,
+  `insert into os.company_legal_homes (company_id, company_kind, starts_on, legal_company_id) values ('${PLANTED_COMPANY}', 'brand', '2000-01-01', null)`,
+  `insert into os.parties (id, kind, name) values ('${PLANTED_PARTY}', 'organisation', 'Aud planted')`,
+  `insert into os.relationships (id, company_id, party_id, kind, client_id) values ('${PLANTED_CLIENT}', '${PLANTED_COMPANY}', '${PLANTED_PARTY}', 'client', '${PLANTED_CLIENT}')`,
+  `insert into os.clients (id, company_id, party_id) values ('${PLANTED_CLIENT}', '${PLANTED_COMPANY}', '${PLANTED_PARTY}')`,
+  `insert into os.contacts (id, party_id, name, email) values ('${PLANTED_CONTACT}', '${PLANTED_PARTY}', 'Aud planted', 'aud@planted.invalid')`,
+  `insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('${PLANTED_AUTHORITY}', '${PLANTED_CONTACT}', '${PLANTED_CLIENT}', '${PLANTED_PARTY}')`,
+  `insert into os.channels (id, platform, platform_ref, kind, holder_company_id) values ('${PLANTED_CHANNEL}', 'mail', 'aud@planted.invalid', 'mailbox', '${PLANTED_COMPANY}')`,
+  `insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role) values ('${PLANTED_USE}', '${PLANTED_CHANNEL}', '${PLANTED_COMPANY}', 'client', '${PLANTED_CLIENT}', 'manager')`,
 ];
 
 const AS_THE_INSTALLER = [
@@ -49,6 +76,15 @@ const TAKEN_OUT_BY_THE_OWNER = [
   "delete from os_clock.warning where type = 'aud_warning'",
   "delete from os.liveness where id = 'aud_planted'",
   `delete from os.principals where id = '${PLANTED_PRINCIPAL}'`,
+  `delete from os.channel_uses where id = '${PLANTED_USE}'`,
+  `delete from os.channels where id = '${PLANTED_CHANNEL}'`,
+  `delete from os.contact_authorities where id = '${PLANTED_AUTHORITY}'`,
+  `delete from os.contacts where id = '${PLANTED_CONTACT}'`,
+  `delete from os.clients where id = '${PLANTED_CLIENT}'`,
+  `delete from os.relationships where id = '${PLANTED_CLIENT}'`,
+  `delete from os.company_legal_homes where company_id = '${PLANTED_COMPANY}'`,
+  `delete from os.parties where id = '${PLANTED_PARTY}'`,
+  `delete from os.companies where id = '${PLANTED_COMPANY}'`,
   `drop table if exists ${QUEUE_STATS_PARTITION}`,
 ];
 
@@ -99,6 +135,11 @@ export const plantedStillStanding = (): Promise<unknown> =>
              + (select count(*) from os_clock.job where name = 'aud_queue') + (select count(*) from os_clock.job_dependency where child_name = 'aud_queue')
              + (select count(*) from os_clock.bam where name = 'aud_bam') + (select count(*) from os_clock.version where version = 999999)
              + (select count(*) from os_clock.warning where type = 'aud_warning') + (select count(*) from os_chain.ledger where file = 'aud-planted.sql')
+             + (select count(*) from os.companies where id = '${PLANTED_COMPANY}') + (select count(*) from os.company_legal_homes where company_id = '${PLANTED_COMPANY}')
+             + (select count(*) from os.parties where id = '${PLANTED_PARTY}') + (select count(*) from os.relationships where id = '${PLANTED_CLIENT}')
+             + (select count(*) from os.clients where id = '${PLANTED_CLIENT}') + (select count(*) from os.contacts where id = '${PLANTED_CONTACT}')
+             + (select count(*) from os.contact_authorities where id = '${PLANTED_AUTHORITY}') + (select count(*) from os.channels where id = '${PLANTED_CHANNEL}')
+             + (select count(*) from os.channel_uses where id = '${PLANTED_USE}')
              + (select count(*) from pg_catalog.pg_class where oid = pg_catalog.to_regclass($1)))::int as n`,
       [QUEUE_STATS_PARTITION],
     );

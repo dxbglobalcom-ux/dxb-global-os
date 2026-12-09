@@ -1,4 +1,5 @@
 rows-format 1
+row os.companies {"id": "00000000-0000-4000-8000-000000000101", "kind": "holding", "name": "DxB Global", "slug": "dxb-global", "currency": null, "jurisdiction": null}
 row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": "answers", "readiness": null, "observed_at": "2026-11-29T01:00:00+00:00"}
 row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": "the socket closed", "observed": "failed", "readiness": null, "observed_at": "2026-11-29T01:05:00+00:00"}
 row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}

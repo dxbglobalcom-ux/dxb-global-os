@@ -1,0 +1,593 @@
+{
+  "format": 1,
+  "piece": "piece-17",
+  "dirs": [
+    "foundation/tests/shape"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/principals/fixtures/the-claims.ts": "3bcd602a8c9ccacc4ce87a7a2e800ab8c48f2a61",
+    "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
+    "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
+    "foundation/tests/principals/fixtures/the-runs.ts": "aa1fd49de877e338d9a2946dacdf2845633152be",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/shape/cases/neither-without-the-other.ts": "b0b2a74377af2cd8fe248c4752d391efea7ca8b2",
+    "foundation/tests/shape/cases/nobody-but-the-owner.ts": "579ed9f572489ebc7f83c0dacf2ebf99ce2546f0",
+    "foundation/tests/shape/cases/the-channels.ts": "d531fe4eacec0a70389aa28b0c8e3a9f6bbc7a12",
+    "foundation/tests/shape/cases/the-companies.ts": "38d623c9b07fe84d265047a2281985b608389b79",
+    "foundation/tests/shape/cases/the-contacts-and-who-may-speak.ts": "71a0dcee30a637f4501d760da8a081461557e4a3",
+    "foundation/tests/shape/cases/the-legal-home.ts": "5c31d6eb82a12cdbb59f6b3b06413f59c9db93d1",
+    "foundation/tests/shape/cases/the-parties.ts": "abfa9fc5870c4ee912f1c8c34b3ef63dbadc4467",
+    "foundation/tests/shape/cases/the-relationships.ts": "5920b5ca197265988a2c488289245a795c4b30c5",
+    "foundation/tests/shape/cases/the-uses.ts": "d7be15af78e8e692f3c23d695c864292b1cf493c",
+    "foundation/tests/shape/cases/the-vocabularies.ts": "776208c4795fd755f4c000d6240acbf0c377f8ab",
+    "foundation/tests/shape/cases/what-later-tables-will-point-at.ts": "23002b3da8efb7b87d0995fddc190ee43085cd27",
+    "foundation/tests/shape/cases/what-stays-open.ts": "8e2db7bcae6c61fec6a99181eb775c42effeb004",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "53a8119936cf5b666b899461fbdcbe661b7eaf5d",
+    "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
+    "foundation/tests/shape/fixtures/the-shape.ts": "335834e7d89e16c5bfb7b6f2842b2beb61c23637",
+    "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts": "8ae0129e08d0d9c35a205515d5c5927eb75cd37e",
+    "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts": "7ccde11a845e56960f802ca21dd113095efb3adb",
+    "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts": "11023f8ae85bb75276f18415435e932de713f677",
+    "foundation/tests/shape/without-the-bench.test.ts": "1c253abd45396fd41d95e7d058dd7b6c03920daf",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "b0c73fadfe3e491d5c9d7b6bc1f9c11dce535d2d",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
+    "foundation/tests/upgrade/real/from.txt": "8e960a8ff70d8ee9a4fab41095a40016e9093acf",
+    "foundation/tests/upgrade/real/rows.sql": "1e0979381060632597e10526f66f5f58f08a27c9",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
+    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.11 OPEN until stage 2's company door (§2 decision 4): a company no home names is turned from brand to legal — a brand carrying a currency and a jurisdiction, no home naming it, read back legal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.11 OPEN until stage 2's company door, on his word (§2 decision 2, §7): the holding's row takes a currency, and a jurisdiction — read back so; rolled back, so the seeded row stays as it was seeded",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.11 OPEN until stage 2's ending door (§2 decision 8): two closed uses of one identity that overlap are accepted — the brand's own use of its site from January to March and again from February to April both stand, read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.11 OPEN until stage 2's ending door (§7): an authority stands open after its relationship has ended — a partner relationship ended in March, the authority its contact holds for it still open, read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.5 a company and a client under one key onto os.clients (company_id, id), on a table of the case's own: it takes a client of that company and an empty client — the company's own — and refuses the client paired with another company, and a partner relationship's key as a client (23503 t1_5_by_client_fkey); the table does not stand after",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.5 a company and a use under one key onto os.channel_uses (company_id, id), on a table of the case's own: it takes the use with its own company and refuses the use paired with another company (23503 t1_5_by_use_fkey); the table does not stand after",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.5 an authority and a client under one key onto os.contact_authorities (id, relationship_id), on a table of the case's own: it refuses the authority the store's contact holds for its partner relationship with the brand when paired with the store's client relationship with the legal company (23503 t1_5_by_authority_fkey), and takes the authority held for that client relationship itself; the table does not stand after",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.6 a contact's name and the erased shapes: a name with an address, a name with none, and an erasure with neither, accepted and read back; no erasure and no name — with or without an address — and an erasure that keeps the name or the address refused (23514 contacts_erased_check); a name empty, opening with a space or ending with a line end refused (23514 contacts_name_check)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.6 one e-mail under two parties accepted, and twice under one refused (23505 contacts_party_email_key); two contacts of one party with no e-mail accepted — each read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.6 the e-mail's forms: a capital of A to Z in its name or in its domain, no @, a second @, nothing before or after the @, a space, a tab, a line end at its end, or none at all — each refused (23514 contacts_email_check); an address in small letters, and one with a letter outside A to Z kept as written, accepted and read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.6 who may speak: an authority for a relationship of the contact's own party accepted; a contact of another party refused whichever party the row claims (23503 contact_authorities_contact_fkey, 23503 contact_authorities_relationship_fkey); a second open authority refused (23505 contact_authorities_one_open) and accepted once the first has ended; an end at its start or before it (23514 contact_authorities_ends_check); an end of infinity or a start of -infinity (23514 contact_authorities_finite_check) — each accepted row read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.7 one account is one row: one account twice refused — under another key, and held by a party (23505 channels_account_key); a second account on the same platform accepted; an account held by a party accepted; no holder and two holders refused (23514 channels_holder_check) — each accepted row read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.7 the account's own name: a mailbox's address and a site's host with a capital refused (23514 channels_ref_case_check); a name that is empty, or holds a space at its start, inside or at its end, a tab, or a line end at either end, refused (23514 channels_ref_check); an address and a host in small letters accepted and read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.7 the vocabularies and the country: a platform outside its vocabulary, instagram, refused (23503 channels_platform_fkey) and a kind outside its, shop (23503 channels_kind_fkey); a country de or DEU refused (23514 channels_country_check); a country DE and no country accepted and read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.8 an end and a start: an end after its start accepted and read back; an end at its start or before it refused (23514 channel_uses_ends_check)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.8 an infinite instant refused (23514 channel_uses_finite_check), and no spelling of it — infinity, +infinity, INFINITY, ' infinity ', a start of -infinity or of infinity — turns uses of one identity into uses in force for ever: none of them stands; beside one open use, one more ending at infinity is refused, and the open one alone stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.8 one payment account held by a party and used by two brands is one row of channels and two of channel_uses; a use for a client of another company refused (23503 channel_uses_client_fkey); serving a client and naming none, and the company's own naming one, refused (23514 channel_uses_client_check); a role outside the four, admin (23514 channel_uses_role_check), and a serves outside the two, partner (23514 channel_uses_serves_check), refused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.8 several uses of one account in force at once: two clients of one company, each with a use of the same site, and the company's own beside them, accepted; a second open use for one of the clients refused (23505 channel_uses_one_open); every constraint asked and accepted — the three read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "T1.8 the company's own is one use at a time — the case that holds nulls not distinct: a second open use of the company's own refused, whatever its role (23505 channel_uses_one_open), and accepted once the first has ended — both read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.1 the code forms: currency EUR with jurisdiction DE, and AED with AE-DU, accepted and read back; a currency eur, EURO or EU refused (23514 companies_currency_check); a jurisdiction de, DEU, AE-du or AE-DUBA refused (23514 companies_jurisdiction_check)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.1 the kinds: a second holding refused, with or without a currency (23505 companies_one_root); a legal company without a currency, without a jurisdiction, or without either refused (23514 companies_legal_check); a brand without them and a legal company with both accepted, read back; a kind of no unit — department, Brand — refused (23514 companies_kind_check)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.1 the seeded row, exactly: key 00000000-0000-4000-8000-000000000101, slug dxb-global, name DxB Global, kind holding, no currency, no jurisdiction — every column read; and it is the only row of kind holding",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.1 the slug and the name: one slug twice, and the holding's slug again, refused (23505 companies_slug_key); a slug with a capital, a space, an underscore, two hyphens in a row, a hyphen at either end, a letter outside a to z, or none at all refused (23514 companies_slug_check); a name that is empty, or opens or ends with a space, a tab or a line end, refused (23514 companies_name_check); a name with a space inside accepted and read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.2 a brand that a home names cannot be turned legal: carrying a currency and a jurisdiction, so that only the home's key can refuse it (23503 company_legal_homes_company_fkey); carrying neither, refused first by the legal company's own rule (23514 companies_legal_check) — both read back brands, as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.2 a home names a legal company and nothing else, by the database: a brand's home at a brand, or at the holding, refused (23503 company_legal_homes_legal_fkey), and at a brand with its legal_kind written brand by hand (23514 company_legal_homes_legal_kind_check); the legal company a home names cannot be turned brand (23503 company_legal_homes_legal_fkey) — the home and the legal company read back as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.2 homes that stand: a brand's home at a legal company accepted; a second row of it on the same day refused (23505 company_legal_homes_pkey); from a later day a row that names none, and from a later day still a home at another legal company, accepted; the holding's own home accepted; an infinite day and a day before every day refused (23514 company_legal_homes_starts_check); a brand with no row at all stands once every constraint is asked — each row read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.2 the subject of a home is a brand or the holding: a legal company as the subject refused both ways — said legal (23514 company_legal_homes_company_kind_check) and said brand (23503 company_legal_homes_company_fkey); a brand said holding, the holding said brand, and a key no company holds refused (23503 company_legal_homes_company_fkey) — none of them stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.3 a padded or empty name refused — empty, opening with a space or a tab, ending with a space or a line end (23514 parties_name_check); a kind outside the two — company, Person — refused (23514 parties_kind_check); an organisation of a name with spaces inside accepted and read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.3 erased and not, the shapes: a name and no erasure, and an erasure with no name, accepted and read back; no name and no erasure, and a name kept beside an erasure, refused (23514 parties_erased_check)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.3 two people of one name are two rows — a guard against a later unique on the name: two persons named Ayşe Yılmaz under two keys, both accepted and read back, each by its key",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.4 a client relationship never ends: one given an end at its making refused, and the standing one given an end afterwards — a date, or its start and a day — refused (23514 relationships_client_check); it reads back open",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.4 an end and a start: an end after its start accepted and read back; an end at its start or before it refused (23514 relationships_ends_check); an end of infinity, a start of -infinity or of infinity refused (23514 relationships_finite_check); a kind the vocabulary does not hold — friend, Partner — refused (23503 relationships_kind_fkey)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.4 neither without the other — the client relationship needs its clients row (23503 relationships_client_fkey, deferred): written alone it is taken at the statement and refused when the constraints are asked; its clients row written in the same transaction, the pair is accepted; the clients row of a standing client relationship removed is refused when the constraints are asked; at a real commit the relationship alone is refused and nothing of that transaction stands, while the pair is taken, stands, and is removed by key",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.4 neither without the other — the clients row needs its client relationship: a client relationship with no client_id or another's key in it, and a partner relationship carrying its own, refused (23514 relationships_client_id_check); a clients row with no relationship, under a partner relationship's key, or with another company or another party than its relationship's, refused (23503 clients_relationship_fkey), with another kind written by hand (23514 clients_kind_check), and twice (23505 clients_pkey); with its row the client relationship can be neither removed (23503 clients_relationship_fkey) nor turned partner — its client_id kept (23514 relationships_client_id_check) or emptied (23503 clients_relationship_fkey); the pair reads back as written",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.4 one open at a time: a second open client relationship of one company and party refused, and a second open partner relationship refused (23505 relationships_one_open); the first partner relationship ended, the second is accepted; a client relationship of the same store with another company is no second — accepted with its clients row; every constraint asked and accepted; each read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "T1.4 one store that is a partner of one company and a client of another is one party with two relationships and one clients row: the brand, the legal company, the store, its partner relationship with the brand, its client relationship with the legal company and that relationship's clients row accepted, every constraint asked and accepted — read back by the store's key: one party, two relationships, one clients row of kind client",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.10 a kind a row still names fails the pass, and the table keeps its rows: a relationship of kind supplier committed under keys of its own; a copy of the root whose relationship_kinds.json lacks supplier — chain up --root <copy> → FAILED reference/relationship_kinds.json update or delete on table \"relationship_kinds\" violates foreign key constraint \"relationships_kind_fkey\" on table \"relationships\", then CHAIN_RED reference-failed applied=0, exit 1; os.relationship_kinds is still db/reference's file and the relationship stands; then its rows are removed by key, and the root's own run is green",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.10 a kind taken out of a copy of its file leaves at the next run: a copy of the root whose channel_kinds.json lacks calendar — chain up --root <copy> → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3, and os.channel_kinds is the copy's file, calendar gone; the root's own run → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3, and the table is db/reference's file again, calendar back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.10 each slug's form: a slug of small letters, digits and single hyphens accepted in each vocabulary and read back; a capital, a space, an underscore, two hyphens in a row, a hyphen at either end, or no slug at all refused (23514 <vocabulary>_slug_check); a slug its table holds, written again, refused (23505 <vocabulary>_pkey) — the owner's acts, rolled back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.10 each vocabulary holds exactly the rows of its file, read from db/reference — os.relationship_kinds, os.platforms, os.channel_kinds, each row whole; and client, mail and web are there by name: the three rows the schema itself names",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.10 why client is held: with client taken out of a copy of relationship_kinds.json — chain up --root <copy> → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3, client gone — a client relationship can no longer be written (23503 relationships_kind_fkey); the root's own run puts client back, and the same client relationship, with its clients row, is accepted and read back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.9 from the catalogue, naming no table: every ordinary table of os that a schema file numbered after 0009 made — read by the transaction its catalogue row was written in against the ledger's, the count said in the message — is owned by os_owner and held by os_owner alone, no grant to anyone else on it or on a column; none of the four logins, PUBLIC, anon, authenticated, service_role or authenticator holds a privilege on it or on a column of it; and the reading tells them apart: the tables made before stand outside it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.9 in a real session of each of the four logins, a read of each of the twelve tables is refused, 42501: at the table for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on os and is refused before a table is asked — and the twelve are each among the tables the catalogue reading finds",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "T1.9 red, apart: the owner grants SELECT on the first table of the reading to os_engine — the reading names exactly that grant (os.<table> os_engine holds select), what the logins hold is exactly os_engine's SELECT on that table and its columns, and os_engine's own session reads it; the owner takes it back — the reading is as before, nothing held, and os_engine is refused at the table again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files"
+      ],
+      "name": "the real chain is eleven schema files, four function files and three vocabularies' files (piece 17's 0010 and 0011 and its three vocabularies after piece 16's ninth): the set-up's chain up said CHAIN_GREEN applied=11 standing=11 functions=4 reference=3",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/without-the-bench.test.ts",
+      "suite": [
+        "piece 17 — the shape's five files, without the bench"
+      ],
+      "name": "T1.10 each vocabulary's file is a JSON array of objects whose one key is slug, each slug a text of the slug form, sorted by code unit and none twice",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/without-the-bench.test.ts",
+      "suite": [
+        "piece 17 — the shape's five files, without the bench"
+      ],
+      "name": "T1.10 the three rows the schema itself names are in their files: client in relationship_kinds.json, mail and web in platforms.json (SPEC §2 decision 13) — and the schema files name them: client as the subtype's constant, mail and web in the rule of capitals",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/without-the-bench.test.ts",
+      "suite": [
+        "piece 17 — the shape's five files, without the bench"
+      ],
+      "name": "each schema file, after its comments, opens with `set local role os_owner;`, and names no grant and no revoke outside its comments: no role is granted anything on these tables (SPEC §2 decision 14)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/without-the-bench.test.ts",
+      "suite": [
+        "piece 17 — the shape's five files, without the bench"
+      ],
+      "name": "each vocabulary's file names a table one of the two schema files makes and marks a vocabulary — a comment that begins with the word vocabulary; and no reference of the two files says on delete or on update: every one is NO ACTION (the-chain.md §3)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/shape/without-the-bench.test.ts",
+      "suite": [
+        "piece 17 — the shape's five files, without the bench"
+      ],
+      "name": "the two schema files are named by the chain's rule and numbered 0010 and 0011 — in schema/, the two that follow 0009-his-sign-in.sql",
+      "count": 1
+    }
+  ]
+}

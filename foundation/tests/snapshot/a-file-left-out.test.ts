@@ -45,14 +45,14 @@ describe("piece 6a — a file left out, on a second fresh instance, in order", (
 
   step("C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines", 3 * COMMAND_MS, async () => {
     const root = fixtureRoot({ schema: [LAST_SCHEMA_FILE] });
-    expectChainSaid(await chainCommand(["up", "--root", root], COMMAND_MS), "CHAIN_GREEN applied=10 standing=10 functions=5 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", root], COMMAND_MS), "CHAIN_GREEN applied=12 standing=12 functions=5 reference=4", 0);
     await expectRedBy(EXPECTED_FIXTURE, {
       expectedOnly: [
         "grant relation public.snap_probe to os_reader SELECT option f by postgres stored",
         ...OWNED_GRANTS,
         "grant schema snap_elsewhere to os_owner CREATE option f by postgres stored",
         "grant schema snap_elsewhere to os_owner USAGE option f by postgres stored",
-        "ledger 11 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1",
+        "ledger 13 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1",
         "outside granted os_owner schema snap_elsewhere",
         "outside granted os_reader table public.snap_probe",
         "outside in-policy os_reader policy snap_probe_reader on public.snap_probe",
@@ -76,17 +76,17 @@ describe("piece 6a — a file left out, on a second fresh instance, in order", (
     });
   });
 
-  step("C.3 one reference file left out: the pass answers reference=0 and writes nothing — the rows C.1 wrote stand, so the check reads them, equal", 3 * COMMAND_MS, async () => {
+  step("C.3 the fixture's own reference file left out: the pass answers reference=3 — the real chain's three vocabularies it carries, already equal — and writes nothing; the rows C.1 wrote into the fixture's table stand, so the check reads them, equal", 3 * COMMAND_MS, async () => {
     expectChainSaid(
       await chainCommand(["up", "--root", fixtureRoot({ reference: [LEFT_OUT_REFERENCE] })], COMMAND_MS),
-      "CHAIN_GREEN applied=0 standing=11 functions=5 reference=0",
+      "CHAIN_GREEN applied=0 standing=13 functions=5 reference=3",
       0,
     );
     await fixtureEqual();
   });
 
   step("C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=0 standing=11 functions=5 reference=1", 0);
+    expectChainSaid(await chainCommand(["up", "--root", fixtureRoot()], COMMAND_MS), "CHAIN_GREEN applied=0 standing=13 functions=5 reference=4", 0);
     await fixtureEqual();
     expect(await snapshotOf({ connectionString: connectionString() })).toBe(readFileSync(EXPECTED_FIXTURE, "utf8"));
   });

@@ -1,3 +1,4 @@
+row os.companies {"id": "00000000-0000-4000-8000-000000000101", "kind": "holding", "name": "DxB Global", "slug": "dxb-global", "currency": null, "jurisdiction": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null}

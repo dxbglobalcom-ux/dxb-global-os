@@ -32,11 +32,27 @@ export type Relation = { name: string; schema: string; bare: string; word: "tabl
 const ofOs = (bare: string, kind: "r" | "p" | "v", column: string): Relation => ({ name: `os.${bare}`, schema: "os", bare, word: kind === "v" ? "view" : "table", kind, column, owner: "os_owner" });
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
-/** The fourteen relations (real.snapshot.txt, `relation` lines): os — 2 tables, 1 view; os_chain — the ledger; os_clock — 8 tables and 2 partitioned. */
+/**
+ * The twenty-six relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 14 tables (piece 17
+ * brought twelve: nine of the holding's shape and three vocabularies), 1 view; os_chain — the ledger; os_clock — 8 tables
+ * and 2 partitioned.
+ */
 export const RELATIONS: readonly Relation[] = [
+  ofOs("channel_kinds", "r", "slug"),
+  ofOs("channel_uses", "r", "id"),
+  ofOs("channels", "r", "id"),
+  ofOs("clients", "r", "id"),
+  ofOs("companies", "r", "id"),
+  ofOs("company_legal_homes", "r", "company_id"),
+  ofOs("contact_authorities", "r", "id"),
+  ofOs("contacts", "r", "id"),
   ofOs("liveness", "r", "id"),
+  ofOs("parties", "r", "id"),
+  ofOs("platforms", "r", "slug"),
   ofOs("principals", "r", "id"),
   ofOs("realtime_messages", "v", "id"),
+  ofOs("relationship_kinds", "r", "slug"),
+  ofOs("relationships", "r", "id"),
   { name: "os_chain.ledger", schema: "os_chain", bare: "ledger", word: "table", kind: "r", column: '"position"', owner: "postgres" },
   ofTheClock("bam", "r", "id"),
   ofTheClock("job", "p", "id"),
@@ -112,7 +128,7 @@ export const ITEMS_IN_THE_THREE: readonly string[] = [
   ...RELATIONS.map((relation) => `table ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
 ].sort();
 
-/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these seventeen, in this database, and nothing else — no owner's, no policy's, no other database's. */
+/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these twenty-nine, in this database, and nothing else — no owner's, no policy's, no other database's. */
 export const ITS_SHARED_DEPENDENCIES: readonly string[] = [
   ...SCHEMAS.map((schema) => `a schema ${schema.name}`),
   ...RELATIONS.map((relation) => `a ${relation.word} ${relation.name}`),

@@ -104,7 +104,7 @@
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
     "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b74f3fcead634b82a69926eb284d1c7fe339c404",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "b0c73fadfe3e491d5c9d7b6bc1f9c11dce535d2d",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",

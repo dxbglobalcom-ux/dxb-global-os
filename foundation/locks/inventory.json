@@ -15,6 +15,7 @@
     { "piece": "piece-13", "lock": true },
     { "piece": "piece-14", "lock": false, "why": "the stage's verdict is an evidence set, not code" },
     { "piece": "piece-15", "lock": true },
-    { "piece": "piece-16", "lock": true }
+    { "piece": "piece-16", "lock": true },
+    { "piece": "piece-17", "lock": true }
   ]
 }

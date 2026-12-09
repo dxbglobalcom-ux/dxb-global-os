@@ -11,12 +11,12 @@ import { EXPECTED_CLEAN, linesIn } from "../fixtures/the-comparison.ts";
 const rowsOfTheTable = (text: string, table: string): number => linesIn(text).filter((line) => line.startsWith(`row ${table} {`)).length;
 
 export function theRowsAfterACleanBuild(aCase: Step): void {
-  aCase("T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1", COMMAND_MS, async () => {
+  aCase("T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — the holding's row of os.companies (piece 17), three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1", COMMAND_MS, async () => {
     const committed = textOf(EXPECTED_CLEAN);
     // The committed text is what SPEC §5 says it holds, in the rows' form.
     expect(rowsOffencesOf(committed)).toEqual([]);
-    expect([rowsOfTheTable(committed, "os.liveness"), rowsOfTheTable(committed, "os.principals"), rowsOfTheTable(committed, "os_clock.version")]).toEqual([3, 5, 1]);
-    expect(linesIn(committed)).toHaveLength(10);
+    expect([rowsOfTheTable(committed, "os.companies"), rowsOfTheTable(committed, "os.liveness"), rowsOfTheTable(committed, "os.principals"), rowsOfTheTable(committed, "os_clock.version")]).toEqual([1, 3, 5, 1]);
+    expect(linesIn(committed)).toHaveLength(11);
     await expectRowsPrinted(committed);
   });
 }

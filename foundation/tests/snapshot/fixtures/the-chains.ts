@@ -1,10 +1,16 @@
 // Where the snapshot's tests find what they judge with, and the fixture chain as a run is given it (SPEC §6).
 //
-// The fixture chain is the real chain's nine schema files byte for byte, then the fixture's own. The nine are READ
-// FROM db/schema AT RUN TIME, not copied here: one copy of them stands in the repository, and an edit to any
+// The fixture chain is the real chain's eleven schema files byte for byte, then the fixture's own. The eleven are
+// READ FROM db/schema AT RUN TIME, not copied here: one copy of them stands in the repository, and an edit to any
 // reaches the fixture's run as it reaches the real one — its expected text carries their ledger hashes, so both
 // texts go red together. Every root a run is given is assembled in a temporary directory outside the repository
 // (chain/fixtures/chain-on-disk.ts), so no test writes under foundation/tests.
+//
+// Its reference/ is the fixture's own file and, since piece 17, the real chain's three vocabularies, read from
+// db/reference at run time the same way (REAL_REFERENCE_FILES; piece 17's SPEC §3): the real schema files make their
+// tables, and a fixture chain built from nothing would leave them empty where one built on top of the real chain finds
+// them full — one committed fixture text could not equal both. Every real vocabulary row is therefore a line of the
+// fixture texts too.
 //
 // Its functions/ is the fixture's own files and, since piece 16, two of the real chain's, read from db/functions at
 // run time the same way (REAL_FUNCTION_FILES). The real chain's ninth file makes os.fn_is_ceo() in its first form and
@@ -14,7 +20,8 @@
 // owner's `drop function os.fn_is_ceo()` → 2BP01, the policy os_broadcast_read depends on it — so it can neither be
 // left without its file nor dropped first as the other doors are; and fn_is_ceo.sql cannot be made where os.fn_actor()
 // does not stand (42883 function os.fn_actor() does not exist) — so the door its body asks is carried with it. With
-// both → CHAIN_GREEN applied=0 standing=11 functions=5 reference=1.
+// both → CHAIN_GREEN applied=0 standing=11 functions=5 reference=1 (the real chain's nine schema files then; since
+// piece 17, eleven, and the real vocabularies beside the fixture's: standing=13 reference=4).
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,8 +35,26 @@ export const EXPECTED_FIXTURE = fileURLToPath(new URL("../expected/fixture.snaps
 /** The fixture's own files: schema/9003…, schema/9004…, functions/, reference/. */
 export const FIXTURE_FILES = fileURLToPath(new URL("./chain/", import.meta.url));
 
-/** The real chain's nine schema files that open the fixture chain, by name. */
-export const REAL_SCHEMA_FILES = ["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "0008-principals.sql", "0009-his-sign-in.sql"] as const;
+/** The real chain's eleven schema files that open the fixture chain, by name. */
+export const REAL_SCHEMA_FILES = [
+  "0001-roles.sql",
+  "0002-os.sql",
+  "0003-definer-functions-closed.sql",
+  "0004-liveness.sql",
+  "0005-broadcast.sql",
+  "0006-clock.sql",
+  "0007-clock-engine.sql",
+  "0008-principals.sql",
+  "0009-his-sign-in.sql",
+  "0010-who-is-dealt-with.sql",
+  "0011-accounts.sql",
+] as const;
+
+/**
+ * The real chain's three vocabulary files the fixture chain carries beside its own, by name, as db/reference holds
+ * them (the header above): the tables 0010 and 0011 make are filled from them on every road the fixture chain runs.
+ */
+export const REAL_REFERENCE_FILES = ["channel_kinds.json", "platforms.json", "relationship_kinds.json"] as const;
 
 /**
  * The real chain's two function files the fixture chain carries beside its own, by name (the header above): the door
@@ -89,25 +114,34 @@ export function schemaFileOfTheFixture(name: string): Buffer {
 const placeOfAFunctionFile = (name: string): string =>
   (REAL_FUNCTION_FILES as readonly string[]).includes(name) ? join(REAL_ROOT, "functions", name) : join(FIXTURE_FILES, "functions", name);
 
+/** Where a reference file of the fixture chain stands: the real chain's three in db/reference, the fixture's own here. */
+const placeOfAReferenceFile = (name: string): string =>
+  (REAL_REFERENCE_FILES as readonly string[]).includes(name) ? join(REAL_ROOT, "reference", name) : join(FIXTURE_FILES, "reference", name);
+
 /** The text of one of the fixture chain's function files — what a case runs again to put a function back. */
 export const functionFileOfTheFixture = (name: string): string => readFileSync(placeOfAFunctionFile(name), "utf8");
 
 export type LeftOut = { schema?: readonly string[]; functions?: readonly string[]; reference?: readonly string[] };
 
+/** The files of a pass a fixture root holds, before `leftOut`: the fixture's own and the real chain's it carries. */
+const filesOfThePass = (pass: "functions" | "reference"): string[] => [
+  ...readdirSync(join(FIXTURE_FILES, pass)),
+  ...(pass === "functions" ? REAL_FUNCTION_FILES : REAL_REFERENCE_FILES),
+];
+
 /**
- * A root holding the fixture chain, but what `leftOut` names: schema/ with the real nine files and the fixture's,
+ * A root holding the fixture chain, but what `leftOut` names: schema/ with the real eleven files and the fixture's,
  * functions/ with the fixture's files and the real chain's two (REAL_FUNCTION_FILES), reference/ with the fixture's
- * files. A directory whose every file is left out still stands, empty.
+ * file and the real chain's three (REAL_REFERENCE_FILES). A directory whose every file is left out still stands, empty.
  */
 export function fixtureRoot(leftOut: LeftOut = {}): string {
   const schema = [...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES].filter((name) => !leftOut.schema?.includes(name));
   const root = chainRoot(Object.fromEntries(schema.map((name) => [name, schemaFileOfTheFixture(name)])));
   for (const pass of ["functions", "reference"] as const) {
     mkdirSync(join(root, pass));
-    const names = [...readdirSync(join(FIXTURE_FILES, pass)), ...(pass === "functions" ? REAL_FUNCTION_FILES : [])];
-    for (const name of names) {
+    for (const name of filesOfThePass(pass)) {
       if (leftOut[pass]?.includes(name)) continue;
-      writeFileSync(join(root, pass, name), bytesOf(pass === "functions" ? placeOfAFunctionFile(name) : join(FIXTURE_FILES, pass, name)));
+      writeFileSync(join(root, pass, name), bytesOf(pass === "functions" ? placeOfAFunctionFile(name) : placeOfAReferenceFile(name)));
     }
   }
   return root;

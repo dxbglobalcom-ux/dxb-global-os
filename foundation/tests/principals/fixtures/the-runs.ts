@@ -37,7 +37,8 @@ export const REAL_ROWS_SQL = fileURLToPath(new URL("../../upgrade/real/rows.sql"
 
 /**
  * A root of its own (chain/fixtures/chain-on-disk.ts): schema/ with the anchor's seven, functions/ with the two that are
- * not this piece's, and reference/ standing empty, as db/reference/ holds no vocabulary — so the run says `reference=0`.
+ * not this piece's, and reference/ standing empty, as the anchor's db/reference/ held no vocabulary — the first came
+ * with piece 17, after it — so the run says `reference=0`.
  */
 export function theAnchorsRoot(): string {
   const root = chainRoot(Object.fromEntries(THE_ANCHORS_SCHEMA_FILES.map((name) => [name, readFileSync(join(REAL_ROOT, "schema", name))])));

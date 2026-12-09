@@ -35,7 +35,7 @@ as $door$
 $door$;
 `;
 
-/** A root of its own: the real chain's nine schema files and its four function files, fn_is_ceo.sql's text the one above; reference/ empty. */
+/** A root of its own: the real chain's first nine schema files — the chain as its ninth file left it, before any vocabulary (piece 17 brought the first) — and its four function files, fn_is_ceo.sql's text the one above; reference/ empty. */
 function theRealChainWithItsDoorRefused(): string {
   const schema = ["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "0008-principals.sql", "0009-his-sign-in.sql"];
   const root = chainRoot(Object.fromEntries(schema.map((name) => [name, readFileSync(join(REAL_ROOT, "schema", name))])));
@@ -104,7 +104,7 @@ describe("piece 16's audit — around the chain's ninth file on a fresh instance
     expect(await authenticatedsSettings()).toEqual(["statement_timeout=3s"]);
   });
 
-  step('chain up --root <the real chain, its fn_is_ceo.sql made to fail> → FAILED functions/fn_is_ceo.sql relation "os.no_such_relation" does not exist, then CHAIN_RED functions-failed applied=9, exit 1: the nine schema files applied, the functions pass rolled back whole', COMMAND_MS, async () => {
+  step('chain up --root <the first nine schema files of the real chain, its fn_is_ceo.sql made to fail> → FAILED functions/fn_is_ceo.sql relation "os.no_such_relation" does not exist, then CHAIN_RED functions-failed applied=9, exit 1: the nine schema files applied, the functions pass rolled back whole', COMMAND_MS, async () => {
     const chain = await chainCommand(["up", "--root", theRealChainWithItsDoorRefused()], COMMAND_MS);
     expect(chain.lines, chain.stderr.slice(-1_500)).toEqual(['FAILED functions/fn_is_ceo.sql relation "os.no_such_relation" does not exist', "CHAIN_RED functions-failed applied=9"]);
     expect(chain.code).toBe(1);
@@ -118,9 +118,9 @@ describe("piece 16's audit — around the chain's ninth file on a fresh instance
     });
   });
 
-  step("chain up (the real chain) → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
+  step("chain up (the real chain) → CHAIN_GREEN applied=2 standing=11 functions=4 reference=3 — its tenth and eleventh files and its vocabularies beside the nine: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
     const chain = await chainCommand(["up"], COMMAND_MS);
-    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=9 functions=4 reference=0");
+    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=2 standing=11 functions=4 reference=3");
   });
 
   aCase("the later good run opens the way: the CEO's door has its file's body and os.fn_actor() stands; the same claims on the API's login switched to authenticated are answered true while they stand, false once a transaction that said them is rolled back", LOOK_MS, async () => {

@@ -39,14 +39,16 @@ const MADE_BY_THE_SUPERUSER = [
  * The rows' text after them, written by hand from SPEC §4: the partitions' rows under the partitions' names and none
  * under the parent's; the parent's own row and the child's each under its own table; two equal `{}` lines; the quoted
  * table as `regclass` spells it, its key `a"b` escaped by JSON and its backslash doubled by the text. Beside them, what
- * C.5 left: the three rows of os.liveness as they were given (piece 8), B's seeded row, os.parts without P-3 and with
- * P-2's grade 4, the five rows of os.principals the real chain's 0008 seeds (piece 15), the clock's version row (piece
- * 10), os.ticket_seq at its start. jsonb orders a row's keys shorter first.
+ * C.5 left: the holding's row of os.companies the real chain's 0010 seeds (piece 17), the three rows of os.liveness as
+ * they were given (piece 8), B's seeded row, os.parts without P-3 and with P-2's grade 4, the five rows of os.principals
+ * the real chain's 0008 seeds (piece 15), the clock's version row (piece 10), os.ticket_seq at its start. jsonb orders
+ * a row's keys shorter first.
  */
 const C6_TEXT = [
   "rows-format 1",
   String.raw`row os."Odd Table" {"a\\"b": "q", "Odd Column": 1}`,
   'row os.base {"id": 1}',
+  'row os.companies {"id": "00000000-0000-4000-8000-000000000101", "kind": "holding", "name": "DxB Global", "slug": "dxb-global", "currency": null, "jurisdiction": null}',
   'row os.derived {"id": 2, "extra": "child"}',
   'row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": "answers", "readiness": null, "observed_at": "2026-11-28T09:00:00+00:00"}',
   'row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": "the queue did not answer", "observed": "failed", "readiness": null, "observed_at": "2026-11-28T09:05:00+00:00"}',
@@ -122,7 +124,7 @@ export function afterC5(step: Step, cLostAndBack: readonly string[]): void {
     const before = join(aTemporaryDirectory("dxb-foundation-upgrade-c6-"), "c6.rows.txt");
     writeFileSync(before, C6_TEXT);
     const kept = await rowsPrinted(["--kept", before]);
-    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=22 sequences=2\n");
+    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=23 sequences=2\n");
     expect(kept.code).toBe(0);
     const red = await rowsPrinted(["--kept", EXPECTED_B_ROWS]);
     expect(red.stdout, red.stderr.slice(-1_500)).toBe(`${cLostAndBack.join("\n")}\n`);

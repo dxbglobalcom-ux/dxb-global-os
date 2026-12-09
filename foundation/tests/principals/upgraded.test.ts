@@ -17,8 +17,8 @@ import { expectTheChainSaid, giveTheRealRows, theAnchorsRoot } from "./fixtures/
 // as the anchor holds it — its seven schema files and the two function files that are not this piece's — then the
 // logins, then foundation/tests/upgrade/real/rows.sql given as the bench gives it, then the rows taken (before); then
 // the repository's db/ delivers the piece. The rows after it are the committed text, and what the upgrade added is
-// exactly the committed difference — the five rows the eighth file seeds; the ninth (piece 16) seeds none — while
-// nothing it found is gone. The
+// exactly the committed difference — the five rows the eighth file seeds and the holding's row the tenth seeds (piece
+// 17); the ninth (piece 16) and the eleventh seed none — while nothing it found is gone. The
 // comparison is the test's own (fixtures/the-comparison.ts); it rests on no record the bench command keeps.
 
 const step = orderedSteps();
@@ -28,8 +28,8 @@ let before = "";
 let beforeFile = "";
 let directory: string | undefined;
 
-/** What the upgrade's run must say: the two schema files after the anchor's seven applied — the eighth and the ninth — the nine standing, the four function files run. */
-const THE_UPGRADE = "CHAIN_GREEN applied=2 standing=9 functions=4 reference=0";
+/** What the upgrade's run must say: the four schema files after the anchor's seven applied — the eighth to the eleventh — the eleven standing, the four function files run, the three vocabularies filled. */
+const THE_UPGRADE = "CHAIN_GREEN applied=4 standing=11 functions=4 reference=3";
 
 describe("piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order", () => {
   afterAll(async () => {
@@ -66,7 +66,7 @@ describe("piece 15 — the real upgrade, exact: built as the anchor holds the ch
     writeFileSync(beforeFile, before);
   });
 
-  step(`T1.8 the upgrade: chain up of the repository's db → ${THE_UPGRADE}; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the five rows of os.principals — and before holds no line that after lacks`, 4 * COMMAND_MS, async () => {
+  step(`T1.8 the upgrade: chain up of the repository's db → ${THE_UPGRADE}; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies and the five rows of os.principals — and before holds no line that after lacks`, 4 * COMMAND_MS, async () => {
     expectTheChainSaid(await chainCommand(["up"], COMMAND_MS), THE_UPGRADE);
     await expectKept(beforeFile, 4, 0);
     const after = await rowsPrinted();
@@ -76,8 +76,9 @@ describe("piece 15 — the real upgrade, exact: built as the anchor holds the ch
     const upgrade = compared(before, after.stdout);
     expect(upgrade.onlyInTheDatabase).toEqual(linesIn(textOf(EXPECTED_DIFFERENCE)));
     expect(upgrade.onlyExpected).toEqual([]);
-    // The committed difference is what SPEC §5 says it is: five rows of os.principals, and nothing else.
-    expect(linesIn(textOf(EXPECTED_DIFFERENCE)).map((line) => line.slice(0, line.indexOf(" {")))).toEqual(Array.from({ length: 5 }, () => "row os.principals"));
+    // The committed difference is what the contracts say it is: the holding's one row of os.companies (piece 17's SPEC
+    // §1) and the five rows of os.principals (SPEC §5), and nothing else.
+    expect(linesIn(textOf(EXPECTED_DIFFERENCE)).map((line) => line.slice(0, line.indexOf(" {")))).toEqual(["row os.companies", ...Array.from({ length: 5 }, () => "row os.principals")]);
   });
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
