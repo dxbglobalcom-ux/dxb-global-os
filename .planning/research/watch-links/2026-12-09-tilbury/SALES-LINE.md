@@ -1,6 +1,6 @@
 # The holding's sales line — one line, every door, proof that accumulates
 
-The standing design from his two revenue videos of 2026-12-09 and his words of that day. It replaces the design parts first written in `DESIGN.md` and `DESIGN-PLATFORMS.md` (which now hold only what each video shows, the platforms' rules and the creator's tactics). Thought through by the lead at `xhigh` on his word ("bunu x hayda veya hayda düşün").
+The standing design from his two revenue videos of 2026-12-09 and his words of that day. It replaces the design parts first written in `DESIGN.md` and `DESIGN-PLATFORMS.md` (which now hold only what each video shows, the platforms' rules and the creator's tactics). Thought through by the lead at `xhigh` on his word ("bunu x hayda veya hayda düşün"). §12, the engine, was rewritten whole the same evening by the succeeding lead on his order — the makers' tactics in full as they give them, the holding's additions beside them; its first version, rejected by him at its filter, is deleted.
 
 His words it rests on: the ledger's entry `sales-line-his-words-on-the-two-revenue-videos-2026-12-09` <!-- CEO-OK: sales-line-his-words-on-the-two-revenue-videos-2026-12-09 --> and, from the conversation of 2026-12-09: no machine per method — one practical system; the system is to be clever, not passing; simple, because every added part is a place for a fault; the sample is the holding's own showpiece with a small touch for the client; several trades side by side; no two-version test; every platform that gives work; the holding presents itself first; the master is free in the library.
 
@@ -31,11 +31,11 @@ One master runs the line for an office (his ruling of 2026-12-07: one master per
 
 ## 3. The line, the same behind every door
 
-1. **Found and chosen.** A list from open data (the direct door) or the posts a platform offers us (a platform door); kept only where money and need show together. The creator's four filters are the platform door's version of this (`DESIGN-PLATFORMS.md` §4).
+1. **Found and chosen.** A list from open data (the direct door) or the posts a platform offers us (a platform door); kept only where it passes the makers' own filter — the four questions of §12.3, the same on every door.
 2. **The first word carries finished work.** The showpiece of that trade and kind — the holding's own, as good as the studio can make it — and one small touch from the client's own world: its name and logo on the closing frame, or three to five seconds of its own product. The first line of the letter is about the client's product, never about us; the rest is short. The showpieces are built so that the touch is a change of a few values, not a new film (to be tried when the first showpiece is made; not measured by us yet).
 3. **The answer and the price.** A fixed package and its price, said before any work; for larger work the first stage is a small paid one (the storyboard and the look), so the client risks little and the film is not made on a guess.
 4. **The work, and the client never left without word:** the ideas to pick from · the first cut · delivery — and never two working days of silence.
-5. **The money** by the door's own way: a payment link on the direct door, the platform's escrow on a platform, each stage paid in before its work.
+5. **The money** by the door's own way: a payment link on the direct door, the platform's escrow on a platform. A first film is seen before it is paid for, as both makers do it — the marked cut first, the clean files on payment (§12.4); larger work is paid by stage, each stage before its work.
 6. **The five things left behind** (§1.3), asked for on delivery day — the review asked, never bought.
 7. **Again.** The monthly package; the client's next launch, next season, next campaign. This is where the line earns: the first job is the price of the client.
 
@@ -124,53 +124,154 @@ Four numbers, per door: what a conversation costs · conversations that become a
 - **A place in the holding for them:** one screen where the connected platforms are seen at a click — each door's card of §2 with its state: connected or not, its rung, what waits there. An input for the screens' design, not drawn.
 - **The marketing library gets a day of careful work of its own** — B41's leg of 2026-12-09.
 
-## 12. The engine — the hub, the filter, the application, the library, thought through at `xhigh` on his word
+## 12. The engine — the two makers' tactics as they give them, and what the holding adds beside them
 
-His words of §11 ask for four things to be clever: the place where the platforms are connected, the filter, the application itself, and the marketing library. This is the lead's design of them. None of it is built; none of it is accepted by him.
+Rewritten whole on 2026-12-09 evening by the succeeding lead, at `xhigh`, on his order of that hour: the makers' tactics written out in full as they give them; beside them, marked as ours, what is added to make the system perfect, each with its reason. **The first §12 is deleted** (LAW A): he read its filter and rejected it — it put a gate list and a "worth" sum of the lead's own in the makers' place. From that first version the hub (12.6) and the library's shape (12.8) are carried over, weighed again; he has not read either.
 
-### 12.1 What is being maximised
+Status: a design, read at the sources (both transcripts whole, both readers' notes whole, the platform research's evidence sections). Not accepted by him. No blind audit ran on it. Nothing is opened, sent, installed or spent.
 
-Jobs won, for what is truly scarce: **his minutes, the standing of each account, and credits** — in that order. Production is not scarce. Every choice below follows from this.
+**Three sentences that hold the whole engine:**
 
-### 12.2 The hub — one door shape, many platforms
+1. **The filter and the letter are the makers' own**, as they give them; what is ours stands beside them and says why.
+2. **The sieve stays strict and the net is made wide.** His two orders — nobody sprays a hundred, nobody lazily takes three — are both kept this way: the number of jobs grows by more kinds of work, more platforms and more of the day covered, never by letting a post through that fails the filter.
+3. **Each of the maker's filters answers a question, and the question travels to every door.** The numbers are Upwork's; the four questions are asked on every platform with that platform's own signs. That is how twenty platforms are one system.
 
-- **Every platform is the same five verbs:** *hear* (how new work reaches us) · *read* (the post and what the platform says of the client) · *prepare* (the application in that platform's form and limits) · *send* · *follow* (answers, contract, money).
-- **Each verb has one of four modes, taken from that platform's own terms and written on its card:** done by the worker · done by the worker after his confirmation · his hand · not possible. Adding a platform is writing one card and, where one exists, joining its official connection — no new system.
-- **The mailbox is the universal ear.** Nearly every platform, with or without an interface for software, sends its sellers a message when a matching job is posted or a client writes. One mailbox of the holding receives all of them and turns each into the same record. Twenty platforms are twenty subscriptions, not twenty robots — and no account is put at risk by a scraper. Where an official connection exists (Upwork's, Freelancer.com's) it is used beside the mailbox for reading and preparing.
-- **One record for every chance,** whatever door it came through: who the client is, what is asked, the money, the platform's signs about the client, how old the post is, how many have applied. The filter and the application work on this record and never on a platform's page.
-- **The screen he asked for is this hub seen:** one card per platform — connected or not, its rung, today's count (heard · passed the filter · applied · answered · won), money held for us, what waits for his hand. The numbers move as the work happens.
+### 12.1 The platform door — Sanji Nai-Chien's tactics, as he says them (video 2; seconds from `transcript2.txt`, screens from `notes/2.md`)
 
-### 12.3 The filter — gates, then a worth
+**Before any application**
 
-- **Gates first — a chance that fails one is never applied to:** the holding's boundary (the helal screen, first of all) · the client's payment not verified · the client asks for work without AI, or the post demands the platform's recorded interview and he does not take it · signs of a trick (contact outside, a fee asked) · **no showpiece of that kind in our window** · the sum below the floor of that kind of work · the post already crowded or old beyond that platform's measure.
-- **Then a worth, not a taste:** the chance of an answer × the chance of the job × what the client is worth (the first job and what such a client buys again) − what applying costs (credits, his seconds, the touch). The first numbers are the creator's four filters and the vendor's counts; from the first week they are replaced by our own, because every application's fate — seen, answered, won, the sum, bought again — is written back to its record.
-- **Everything that passes is applied to** (his word): the threshold says what passes; nobody picks three of a hundred.
-- **What the filter turns away is knowledge too.** Counted by reason each week it says what the market asks for that we cannot yet show ("forty launch-film posts passed every gate but the showpiece") — and that tells the studios which showpiece to make next. The window is filled by demand, not by guess.
-- A platform's posts are read for our own decision to apply and kept as our own record of it; they are not gathered into a store of the platform's content (Upwork's terms close that, §4.1 and §9).
+- **T1 — The trade is chosen by who buys again.** "While basic video editors and copywriters fight over $20 scraps, motion projects routinely start at four figures." Within it one kind only: "SaaS and tech launch videos… unlike a local bakery, a tech company doesn't just buy one video and then disappear. They need a teaser for product hunt, a launch video for their homepage, short motion clips for their feature updates, and fresh video ads for paid traffic every single month… They actually have venture funding to spend." [1:13–2:31]
+- **T2 — The profile says one offer, with a day.** Title "Motion Designer | Launch Videos"; the whole overview: "30-second launch videos for SaaS products, delivered in 24 hours. Product Hunt teasers, homepage launch videos, feature update clips and video ads for paid traffic." [screen 2:51]
+- **T3 — No money out before the client's money is in.** "Do not pay for anything yet. I have no client… I'm not going to spend a single dollar until somebody pays me." [4:46–4:58] and "I didn't pay… a single dollar until… the client's money was already sitting in escrow." [18:48–18:59]
+- **T4 — The hour.** "It's just past 8am in California, which means that startup founders and marketing leads are grabbing a coffee and checking their dashboard." [6:23–6:34] — the search is run in the clients' own morning.
 
-### 12.4 The application — composed for one client, checked before it leaves
+**The search and the filter**
 
-1. **The reading:** the post and the client's own site — what they sell, to whom, the moment that sells it, their own words for their trouble, what drives the date.
-2. **The angle, chosen from the library for this client:** the hurried one is given proof of speed; the careful one a small first stage and a guarantee; the one who seeks quality the craft and the showpiece; the one who counts money a fixed price said plainly.
-3. **The letter:** the first two lines about their product's moment, in their own words · their thirty seconds mapped · the nearest showpiece with the touch · the terms · one question that is easy to answer.
-4. **Three checks, as rules, before it reaches him:** *could this letter be sent to any other post?* — if yes it is written again · every claim in it is true and in the proof store · nothing the platform forbids before a contract (a contact, a link to a form). Then the humanizer.
-5. **When a kind of job has been won several times the same way, that way becomes its standing recipe** — by the road the board already has for every book (a trial case, the master's signature), not by copying the last letter.
+- **T5 — Four targeted searches:** "product launch video, UI animation, app promo video, and SaaS explainer." [6:34–6:46]
+- **T6 — What everyone does, and why it fails.** "Most beginners… make the classic mistake. They'll spray their proposals at every single job they see, and then sit there and just pray that somebody hires them. That's how you burn 50 connects in an hour, hear crickets, and convince yourself that freelance platforms just don't work for you. So don't apply to a job unless it passes four super strict filters." [6:46–7:15]
+- **T7 — The four filters** [7:15–8:08; the card on screen at 8:56]:
+  1. **The client.** "The client needs to be verified, have at least $10,000 in platform spend, and hold a [hire] rate above 50% because you don't want to waste your time on ghost clients who just post jobs to browse portfolios."
+  2. **Freshness.** "Sort by newest and target posts that went live less than 30 minutes ago. If you apply in that first half hour window, the client is usually still sitting on the job page watching those proposals roll in."
+  3. **Competition.** "Less than 15 proposals submitted, zero interviews active. You want your proposals sitting at the very top of a small pile, not buried under page three."
+  4. **Money on the line.** "Do a quick search on their company name. Did they just close a seed round? Are they launching on product hunt next week? A startup with an impending launch date doesn't negotiate over a few hundred dollars. They simply want the problem solved yesterday."
+- **T8 — The urgency words.** "One specific keyword filter, urgency. You want words like ASAP, urgent or tight deadline. Those are the kind of clients who are ready to make decisions in a matter of minutes." [8:08–8:25]
+- **T9 — The budget that is not a budget.** "If you see a post with a placeholder budget of 10 or $5 an hour, then check their company website before you skip it. Half of the time, it's a legitimate founder who just doesn't know what number to type into the field. So apply with your real price, and you're often going to find that you're the only serious person who ever reached out." [8:25–8:46]
+- **T10 — What it gave, as he tells it:** ninety minutes of search, twelve posts "that check every single box", $15 of application credits. [8:46–8:57]
 
-### 12.5 Time
+**The application**
 
-A post is worth most in its first half hour, and a client's answer in its first minutes. The worker has the letter ready within minutes of hearing; what goes out by his hand waits for his waking hours. So the lanes are first chosen where clients post during his day (Europe and the Gulf in his morning, America's east in his afternoon), a reply to a client rings on his phone with the answer already written, and the night belongs to the open seat of §5 if he takes it.
+- **T11 — Only the first two lines are seen.** "When a client looks at proposals… they'll typically only see the first two lines of text before deciding whether to open it… Almost every single freelancer starts with something like, Hi, my name is, I have this many years of experience in After Effects, and here is my Behance link… You just blend in with the rest of the pile." [9:10–9:36]
+- **T12 — The letter in four blocks** [9:36–10:34]:
+  1. "Line one is going to be exclusively about the product. Hey, I just checked out your product. The way your AI search instantly scans through messy documentation is the exact moment that we'll sell this software in a launch video."
+  2. "I'll map out their 30 second timeline right in front of them. 0 to 5 seconds, the pain point in one punchy kinetic headline, 5 to 20 seconds, the UI in action… dynamic camera sweeps over their actual dashboard with no fluff… 20 to 30 seconds, the payoff, their branding, and a clean call to action."
+  3. "Then comes the hook that eliminates all friction. I can turn around the complete video in 24 hours, and you don't have to pay a single dollar until you review and approve the final result."
+  4. "I'll close with a simple, logistical question. Is your interface ready in Figma, or should we pull directly from live screenshots?"
+  - In the letter as sent, the second block is written in the client's own things (their orb, their three agents, their counter, their colours), and Claude adds: their page says "Launching in 3 days", so the turnaround is "your strongest card" — "ready before your Product Hunt launch". [screen 10:22]
+- **T13 — The sample that makes an empty portfolio irrelevant.** "Before you hit send, ask Claude. Look at this company's website and generate two clean visual style frames showing what their launch video could look like… attach those custom images to the proposal… Everybody else out there sent a link to random projects that they did for other people. You sent them a preview of their own product before they even replied." [10:34–11:12]
 
-### 12.6 The marketing library — arranged by the decision, not by the book
+**After the answer**
 
-- **Six shelves, each a question the master has at that moment:** who is this client and what does he really want · what do I offer and at what price · how do I open · how do I prove · how do I answer what he answers (the doubt, the price, the silence) · how do I keep him and grow with him.
-- **On each shelf one short card in front** — when which principle applies, two or three worked examples (ours as soon as we have them), and the line the holding does not cross — **and the depth behind it by address:** the great teachers' own methods (offers and guarantees, influence, the stages of a buyer's awareness, the classic advertising men's rules for a headline and a claim, bargaining, positioning, the story form), opened only when the card is not enough. The same form as the client's card he approved: a short front, the rest behind.
-- **Every entry says where it was proven** — by our own count, by its teacher's numbers, or by a master's word only — and is ranked so. Where two teachers disagree the card says which holds when.
-- **Whatever crosses the holding's boundary is replaced by its clean form on the way in** (a false "last place", an invented figure, a bought review), as was done for the one expert already studied.
-- **Small by rule:** a card that outgrows its page is cut; the library is never read whole.
-- **It learns from the line:** which card stood behind the letters that won is counted from the records of §12.3, and once a week exactly one thing is changed.
-- **The day of work he ordered, in five steps:** what is held is sorted by the six questions and the doubles joined (the 66 book skills, the 53 marketing skills, the advertising skills, the 78 specified ones, the hook library of B28) · the gaps against the great teachers are named and filled from their sources read whole · the six cards are written · **a blind trial: ten real posts answered with the library and without it, read blind** — the library stays only if it wins · his eye.
+- **T14 — The talk is short and about their work, the price is one sentence with its day.** He answers within minutes with a question on pacing ("quick cuts on the UI, one feature every 4 to 5 seconds?"), then: "My quote is $1,000 for a 30-second launch video, delivered within 24 hours." [screen 11:50–12:18]
+- **T15 — The platform's share is carried by the client.** "Tell the client upfront… when a client like this is under a tight deadline and sees somebody who can solve their problem immediately, they're almost always going to cover the fee." [18:59–19:14] (The video says "fees included", his own written kit says "platform fees excluded" — the kit's wording is the one that does what he describes.)
+- **T16 — The making.** "Rule number one… Without a storyboard, the output is pure garbage." In order: the client's brief → the approved storyboard → their colours and fonts → their screens taken as vector drawings, "never PNGs or screenshots", so a zoom stays sharp → the backgrounds → built scene by scene. Each fault of the first cut has "a very specific cause and literally a one sentence fix"; then an hour of polish. His skill file keeps every number, text and colour in one settings file "so client revisions are one-line changes". [12:53–16:30]
+- **T17 — The change in two minutes.** The client: "didn't expect this back so fast… can we change the task counter from 200 to 999?" — one sentence, two minutes, the new cut sent. [16:43–17:17]
+- **T18 — What is really sold.** "Clients aren't paying for keyframes or lines of code. They're paying for the certainty of having a launch ready video before their public release." [20:00–20:08]
+- **T19 — The next job.** "A traditional agency quotes two weeks, charges three grand and asks for endless meetings… You just showed up with a custom visual concept before you're even hired, delivered a polished cut the very next day and fixed the revision in two minutes. Who do you think that they're going to call when they ship their next product feature in three weeks? That's how one quick thousand dollar project turns into a consistent three to $5,000 monthly retainer." [19:14–19:45]
+- His own skill file carries a more careful offer than the video's: the first paid stage covers only the storyboard and the frames, two rounds of changes, delivery in three shapes (wide, tall, square).
 
-### 12.7 What it costs him, said once
+### 12.2 The direct door — the advice Claude gives Mark Tilbury, as it stands on the screen (video 1; `notes/1.md`)
 
-With his hand on the sending, a prepared application is two touches — it opens at the post with the text ready. A hundred a day is by the lead's estimate, not a measurement, about half an hour of his day; the list reaches him sorted by worth, so the best go first if he stops early. Credits are bought inside a monthly sum he approves once.
+- **D1 — Nine trades, each with its reason** [3:29]: food and hospitality ("people buy with their eyes") · fitness ("the atmosphere of the place is the product") · events · automotive · property ("high-value sales") · beauty ("visual results are the whole pitch") · travel and leisure · home services · retail.
+- **D2 — What to look for:** "a great product or service, with photos and videos that don't do it justice." "Go independent, not big brands. A national chain has a marketing team and won't open your email. A small business owner will, and they can say yes on the spot." "Don't skip businesses with basic websites or quiet social pages. That's often a sign the product is good but nobody's showing it off properly — which is exactly the gap you're filling."
+- **D3 — How they are found** [3:43]: Google and Google Maps; Instagram and Facebook; "make sure they're active. Look for recent reviews, social media posts or signs they're still operating"; their contact. "My biggest tip: Look for businesses where you can immediately imagine something impressive you could create for them. Those are your best opportunities."
+- **D4 — The sample is made from the business's own product:** "true to their real cookies and branding", "with their own product photos as references" [7:12–7:18].
+- **D5 — The six rules of the first letter** [9:49]: "Keep it personal, not salesy. 1. Lead with the work. Attach your AI image and tell them it's theirs to keep, completely free. No strings attached. 2. Make it personal. Mention something specific about their business. Avoid generic messages. 3. Match their tone. Professional for a luxury hotel, playful for a cookie shop. 4. Keep it short. Three or four lines is plenty. Get straight to the point. 5. Stand out. Give them a reason to remember your message rather than delete it. 6. Offer to create a full promotional video and let them see the results before paying a penny. If they love it, they can pay whatever they think it's worth. The goal: Make it as easy as possible for businesses to say yes. Let your work do the selling."
+- **D6 — The subject line is a hook of its own:** "Here, I made this for you…", "A slightly crazy idea for your models", "Omg how good do these look!".
+- **D7 — For the film:** five ideas built on what was found about the business → the client's or the maker's pick → a shot-by-shot script → the cast → the cut → pushed once more ("it's not cinematic enough yet, it feels flat").
+- **D8 — What the answers showed** [13:35]: 49 written to, 15 answered, 4 yes; the yeses came from food, fitness, property and retail; the three refusals shown: "we already have a marketing agency", "remove our contact details", "we don't want your AI slop". Unasked, one client ordered again and one sent a friend.
+- The maker's own doubt, said in the video: he would have asked for the money up front [9:58–10:15].
 
+### 12.3 The filter — theirs
+
+**A post is applied to when it passes all four; a post that fails one is not applied to.** Everything that passes is applied to — the same day, each with its own letter (his word: not three of a hundred, not a hundred sprayed).
+
+| The question behind the filter | On Upwork — Nai-Chien's own measure (T7) | On the direct door — Claude's advice in video 1 (D2, D3) | On any other platform |
+|---|---|---|---|
+| **Is this buyer real, and does he really buy?** | verified · $10,000 or more spent · hires on more than half of his posts | active: recent reviews, recent posts, still operating | that platform's own signs of the same thing, written on its card |
+| **Is he at the door now?** | posted less than thirty minutes ago | independent, owner-run: "can say yes on the spot" | the post's age as that platform shows it |
+| **Will we be seen?** | fewer than fifteen applications · no interview begun | a basic site, quiet pages: "nobody's showing it off" | the number of bids or offers as that platform shows it |
+| **Is there a need that will not wait?** | money on the line: a funding round, a launch date · the urgency words (T8) | "a great product… with photos and videos that don't do it justice" | the same search of the buyer's name and the same words |
+
+- **T9 is part of the filter:** a budget of $5–10 never fails a post by itself; the company's site is looked at, and where a real company stands behind it the real price is bid.
+- **Where his hand cannot send them all at once, the order is the maker's own:** the freshest first, then the smallest pile.
+- A platform that does not show one of the signs has that question answered from what it does show, and its card says so.
+
+**Ours, beside it — each named, each with its reason:**
+
+- **O1 — The holding's boundary comes before the filter.** A post whose work or client is outside the helal boundary is never read further. (The constitution.)
+- **O2 — Work our offices can really deliver, and only that.** (The principle: we do not promise what we cannot do.)
+- **O3 — A post that says "no AI" is passed.** (Video 1's own answer — "we don't want your AI slop" — shows what it costs to write to such a buyer; on a platform it would also burn credits.)
+- **O4 — A post that replaces the letter with the platform's recorded interview is his, or is passed.** (The platform's rule.)
+- **O5 — The maker's numbers stand until our own count says a better one, and then he is told.** Two facts make this necessary and not a taste: the real search shown in the maker's video contains no post that passes his own numbers (`notes/2.md`), and his result is not proven. From the first week every application's fate is written to its record — seen, answered, won, the sum, bought again — and a number is moved only on that evidence. (His word: a better tactic may replace the maker's.)
+- **O6 — What the filter turns away is counted by its reason.** It says what each rule costs and what the market asks that we cannot yet show ("forty posts passed everything and were stale by the time they could be sent"; "thirty asked for a kind of film we have no finished example of").
+- **O7 — The four questions are carried to every platform** (the table's last column) — the makers speak of one platform each.
+
+**Removed from the first §12's filter, and why:** the gate "the sum below the floor of that kind of work" — it throws away exactly the posts T9 says to catch; the gate "no showpiece of that kind in our window" — T13's whole point is that the client's own preview stands in for a portfolio we do not have; the "worth" sum — a number of ours in the place of the maker's filter.
+
+### 12.4 The application — theirs
+
+**The letter is T11–T13 on a platform and D5–D6 on the direct door.** Same skeleton behind both: *the first line is about their product, never about us · their own work shown to them before they answer · nothing to pay before they have seen and approved · one small thing that is easy to answer.*
+
+**One row per kind of work** — his word: each application fitted "to its category and its job". A kind of work the holding sells is one row; the first two rows are the makers' own:
+
+| Kind of work | Where it is looked for | First line | Their work, mapped | Their own preview | The closing question |
+|---|---|---|---|---|---|
+| A software product's launch film (video 2) | T5's four searches | the one moment of their product that sells it (T12.1) | their thirty seconds, in their own screens and words (T12.2) | two frames of their own product (T13) | "Is your interface ready in Figma, or from live screenshots?" |
+| A local business's advertisement (video 1) | D1's trades, found as D3 says | something specific about their business, in their tone (D5.2–3) | the idea for their film in a line | images made from their own product photos (D4), theirs to keep | shall we make the film? |
+| *(the next kind — a site, a shop, a monthly package)* | *written when that office's turn comes* | | | | |
+
+**When a row has won several times the same way it becomes that kind's standing workflow** (his word), by the road the board already has for every book — a trial case and the master's signature.
+
+**Ours, beside it:**
+
+- **A1 — Behind the client's own preview stands our finished film of that kind.** (His decision of 2026-12-09: the holding's showpiece, and a small touch for the client. The touch *is* the maker's T13 — two frames, or three to five seconds — and it goes first, because T13 says what everyone else sends is "a link to random projects they did for other people". The showpiece then answers the one doubt the preview leaves: can they finish. A data vendor counts 11.3 % of applications with a film in them answered against 6.0 % without — `PLATFORMS.md` §3.) No film is made for an applicant.
+- **A2 — One test before it leaves: could this first line be sent to any other post?** If it could, it is written again. (T11's own reason — "you blend in with the rest of the pile" — and a hirer's account that the platform's own shortlisting keeps only "a fact, a number, something specific about their business", `PLATFORMS.md` §3.)
+- **A3 — Every claim in it is true and can be shown; nothing the platform forbids before a contract is in it.** (The principle; and video 1's letter claims a visit to the café.) Then the humanizer.
+- **A4 — On the direct door the price is said before the work.** The makers' stronger half is kept — the client sees the film before he pays, the marked cut first and the clean files on payment — and "pay whatever you think it's worth" is replaced. (Left to choose, the three clients offered £130–250, where finished launch films are listed at $600–1,500 on the screen of video 2; and the maker himself says he would not have done it that way.)
+- **A5 — On the direct door, two more letters to one who has not answered, each carrying something new, and none after "do not write again".** (34 of the 49 never answered the single letter; neither maker writes a second time. A practitioner's rule, not measured by us.)
+- **A6 — The letter goes out under the holding's office's own name.** (He: the holding presents itself first.)
+- **A7 — The makers' frame is the starting recipe and not a cage.** The master writes freely from the library; where it leaves the frame, the record says how, so that what wins can be counted. (He: the master is free; a better tactic is allowed.)
+
+### 12.5 After the answer — theirs, and ours beside it
+
+- **Theirs:** the answer within minutes and about their work (T14) · the price in one sentence with its day (T14) · the platform's share on top (T15) · no cost before the money is in (T3) · the storyboard before anything moves (T16) · every number, word and colour in one settings file, so a change is one sentence and two minutes (T16, T17) · what is sold is certainty before their date (T18) · the next launch is the monthly work (T19).
+- **Ours:** his hand writes to the client (his decision): when a client answers, his phone rings with the reply already laid ready in the makers' manner — a question about their work, then the price and the day · the storyboard is shown to the client before the film is made (the video says "approved" and shows no approval; under "nothing to pay before you approve" a wrong film is our loss) · the film is delivered with sound and in three shapes (his was silent and wide only; a reader of his own page asks about the sound) · on delivery day the next job is offered with a price (the maker only speaks of it), and the five things of §1.3 are asked for.
+
+### 12.6 The hub — every platform one card (carried from the first version, weighed again)
+
+- **One card per platform, one page:** how new work is heard there · who sends (the worker, the worker after his confirmation, his hand — by that platform's own terms) · what it costs · what closes the account · its ladder of standing · **the four questions' signs on that platform** · **the clients' morning there** (T4) · how quickly it tells us of a new post. Adding a platform is writing one card and, where one exists, joining its official connection.
+- **How work is heard:** the platform's own notice to its sellers, all into one mailbox of the holding; beside it the official connection where one exists (Upwork's, which reads matches and prepares the application and sends "after confirmation"; Freelancer.com's, which allows bidding — `PLATFORMS.md` §5). No robot on a platform's pages: that is what closes accounts.
+- **One record for every chance,** whatever door it came through: the buyer, what is asked, the signs for the four questions, the post's age and pile, what was sent, what became of it.
+- **The screen he asked for is this hub seen:** one card per platform — connected or not, its rung, today's count (heard · passed · applied · answered · won), money held for us, what waits for his hand. The numbers move as the work happens.
+- **Not known, and decisive for filter 2:** how many minutes pass between a post and the platform's notice of it. It is measured on each platform when its account exists, and written on its card.
+
+### 12.7 The clock
+
+- **The maker searches in the clients' morning (T4).** In his own day there are three such mornings — Europe's at about nine, America's east coast at about two in the afternoon, its west coast at about five (by his clock of 2026-12-09) — and the Gulf's before he wakes.
+- **The machine prepares at every hour:** a post that passes is a ready application within minutes of being heard.
+- **The sending is his tap** (his decision and, on Upwork, the platform's own rule). A post that has gone stale before it could be sent fails filter 2 and is not sent — and is counted (O6), so that what his sleeping hours cost is a number and not a guess.
+
+### 12.8 The marketing library — its own day (B41's leg of 2026-12-09)
+
+Not designed further today; he gave it a day of its own. What stands for that day:
+
+- **The two makers' tactics of 12.1 and 12.2 enter whole as its first entries,** with their seconds (he: the man's advice matters too, at the moment of writing).
+- **The shape proposed by the first version, kept for that day's weighing:** arranged by the question the master has at that moment (who is this buyer · what do I offer and at what price · how do I open · how do I prove · how do I answer his doubt, his price, his silence · how do I keep him), a short card in front and the great teachers' own methods behind it, every entry saying where it was proven, whatever crosses the holding's boundary replaced by its clean form on the way in, small by rule — and a blind trial before it is believed: real posts answered with the library and without it, read blind.
+
+### 12.9 What is not measured (said plainly, once)
+
+- The makers' own results — neither is proven by a payment on the screen; the tactics are taken for their reasons, and our count replaces their numbers.
+- How many posts a day pass the four filters, on any platform.
+- How quickly each platform tells us of a new post.
+- Which signs each platform other than Upwork shows about its buyers — read when its card is written; the world research was still running when this was written.
+- That a hundred ready applications cost him about half an hour — the first lead's estimate.

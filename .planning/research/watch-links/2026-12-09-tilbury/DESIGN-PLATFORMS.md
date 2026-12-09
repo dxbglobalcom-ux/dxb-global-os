@@ -38,14 +38,6 @@ Status: a reading and a research. The design they led to is `SALES-LINE.md` besi
 - **On some jobs the letter is replaced by a recorded interview** with the platform's AI, in English, in one take: those jobs are the account's person's or are passed.
 - **Fiverr:** the seller keeps 80 %, money is free 14 days after completion; AI is allowed only as a support of the seller's own skill, and hiding it can end the account. **Contra:** no commission. **Clutch and the like:** no commission and no bidding — buyers choose from ranked agencies with verified client reviews.
 
-## 4. The creator's tactics, kept as he says them (`notes/2.md` holds them verbatim with their seconds)
+## 4. The creator's tactics
 
-- **Where everyone goes wrong, in his words:** they spray applications ("that's how you burn 50 connects in an hour"), and every letter opens with "Hi, my name is, I have this many years of experience, here is my portfolio link" — while the client sees only the first two lines.
-- **The four filters:** a client who is verified, has spent $10,000 or more and hires on more than half of his posts (against clients who post only to look) · a post less than thirty minutes old, because the client is still on the page · fewer than fifteen applications and no interview begun · money on the line — a funding round or a launch date found by a search of the company's name.
-- **Two more:** the words "ASAP", "urgent", "tight deadline" in the post; and a post with a $5–10 budget is checked on the company's own site before it is passed — often a real founder who did not know what number to type; the real price is bid.
-- **The letter in four blocks:** line one only about their product's key moment · their thirty seconds mapped scene by scene · the turnaround and "you pay nothing until you approve" · one practical closing question (is the interface ready in the design tool, or from live screens) — a question that is easy to answer starts the talk.
-- **The sample replaces the portfolio** — theirs, not ours.
-- **The price is quoted with the platform's share on top**, so the client carries it.
-- **In the making:** a storyboard before anything moves; the client's screens taken as vector files so a zoom stays sharp; every number, text and colour in one settings file, so a client's change is one line and two minutes; a checklist before the render (canvas locked, fonts loaded before the first frame, counters eased, cards staggered, the camera eased).
-- **After:** the next launch of the same client is the monthly work.
-- What the master adds from the marketing library at the moment of writing — the offer, the risk taken off the buyer, the answer to an objection — is his own judgement; nothing here is a script.
+Written out in full, as he says them and with their seconds, in `SALES-LINE.md` §12.1 (this video) and §12.2 (the first video) — once, there, where the filter and the application are built from them.
