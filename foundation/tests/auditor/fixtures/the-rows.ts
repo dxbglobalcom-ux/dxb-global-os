@@ -10,7 +10,10 @@
 // mailbox the brand holds and the brand's use of it for that client. The three vocabularies hold the rows of their
 // files and take no plant. Taken out in the keys' reverse order, in one transaction: os.clients before its
 // relationship — the relationship's key onto it is deferred, the other way round is not — and the seeded holding's
-// row of os.companies is never touched.
+// row of os.companies is never touched. Every take-out is by key, so it takes what stands of a plant that was only
+// partly made — the owner's transaction without the installer's, or nothing — and the installer's half runs whatever
+// the owner's did. The installer's own count of the planted rows counts each thing planted once: as many as the plant
+// has statements, each of which plants one row or one table.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
@@ -90,14 +93,22 @@ const TAKEN_OUT_BY_THE_OWNER = [
 
 const TAKEN_OUT_BY_THE_INSTALLER = ["delete from os_chain.ledger where file = 'aud-planted.sql'"];
 
+/** How many things the plant makes — each of its statements one row or one table: what `plantedStillStanding` counts once it is made. */
+export const PLANTED = AS_THE_OWNER.length + AS_THE_INSTALLER.length;
+
+/** The plant: the owner's transaction, then the installer's. A case calls it inside the `try` whose `finally` takes the rows out. */
 export const plantARowInEveryTable = async (): Promise<void> => {
   await asTheOwner(...AS_THE_OWNER);
   await asTheInstaller(...AS_THE_INSTALLER);
 };
 
+/** The take-out, by key: the owner's transaction, then — whatever the owner's did — the installer's. Takes what stands of a plant made whole, in part or not at all. */
 export const takeThePlantedRowsOut = async (): Promise<void> => {
-  await asTheOwner(...TAKEN_OUT_BY_THE_OWNER);
-  await asTheInstaller(...TAKEN_OUT_BY_THE_INSTALLER);
+  try {
+    await asTheOwner(...TAKEN_OUT_BY_THE_OWNER);
+  } finally {
+    await asTheInstaller(...TAKEN_OUT_BY_THE_INSTALLER);
+  }
 };
 
 /** How many rows of `relation` the session reads, in a savepoint of the caller's transaction — `refused <SQLSTATE> <message>` when it is refused. */
@@ -126,15 +137,22 @@ export async function countsOn(client: Client): Promise<string[]> {
   }
 }
 
-/** The installer's own count of the planted rows, by the marks the plant gave them — what the take-out is seen to have emptied. */
+/**
+ * The installer's own count of the planted rows, by the marks the plant gave them — each thing the plant makes counted
+ * once, the partition of os_clock.queue_stats and its row among them: PLANTED once the plant is made, 0 once the
+ * take-out has emptied it.
+ */
 export const plantedStillStanding = (): Promise<unknown> =>
   onTheInstance(async (installer) => {
     const { rows } = await installer.query<{ n: number }>(
       `select ((select count(*) from os.liveness where id = 'aud_planted') + (select count(*) from os.principals where id = '${PLANTED_PRINCIPAL}')
              + (select count(*) from os_clock.queue where name = 'aud_queue')
              + (select count(*) from os_clock.job where name = 'aud_queue') + (select count(*) from os_clock.job_dependency where child_name = 'aud_queue')
-             + (select count(*) from os_clock.bam where name = 'aud_bam') + (select count(*) from os_clock.version where version = 999999)
+             + (select count(*) from os_clock.bam where name = 'aud_bam')
+             + (select count(*) from os_clock.schedule where name = 'aud_queue') + (select count(*) from os_clock.subscription where event = 'aud_event' and name = 'aud_queue')
+             + (select count(*) from os_clock.version where version = 999999)
              + (select count(*) from os_clock.warning where type = 'aud_warning') + (select count(*) from os_chain.ledger where file = 'aud-planted.sql')
+             + (select count(*) from os_clock.queue_stats where name = 'aud_queue')
              + (select count(*) from os.companies where id = '${PLANTED_COMPANY}') + (select count(*) from os.company_legal_homes where company_id = '${PLANTED_COMPANY}')
              + (select count(*) from os.parties where id = '${PLANTED_PARTY}') + (select count(*) from os.relationships where id = '${PLANTED_CLIENT}')
              + (select count(*) from os.clients where id = '${PLANTED_CLIENT}') + (select count(*) from os.contacts where id = '${PLANTED_CONTACT}')

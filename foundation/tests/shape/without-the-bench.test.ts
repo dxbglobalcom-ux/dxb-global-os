@@ -51,9 +51,12 @@ describe("piece 17 — the shape's five files, without the bench", () => {
     expect(codeOf("0011-accounts.sql")).toContain("platform not in ('mail', 'web')");
   });
 
-  it("the two schema files are named by the chain's rule and numbered 0010 and 0011 — in schema/, the two that follow 0009-his-sign-in.sql", () => {
-    for (const name of SCHEMA_FILES) expect(A_SCHEMA_FILES_NAME.test(name), name).toBe(true);
+  it("the schema files on the disk numbered after 0009 — every entry of schema/ whose name opens with a number above 9 — are each named by the chain's rule, and 0010-who-is-dealt-with.sql and 0011-accounts.sql are among them: the two that follow 0009-his-sign-in.sql", () => {
     const listed = readdirSync(join(THE_ROOT, "schema")).sort();
+    const afterTheNinth = listed.filter((name) => Number(/^[0-9]+/.exec(name)?.[0] ?? "0") > 9);
+    expect(afterTheNinth.length, listed.join(" ")).toBeGreaterThanOrEqual(SCHEMA_FILES.length);
+    for (const name of afterTheNinth) expect(A_SCHEMA_FILES_NAME.test(name), name).toBe(true);
+    expect(afterTheNinth, listed.join(" ")).toEqual(expect.arrayContaining([...SCHEMA_FILES]));
     const ninth = listed.indexOf("0009-his-sign-in.sql");
     expect(ninth, listed.join(" ")).toBeGreaterThanOrEqual(0);
     expect(listed.slice(ninth + 1, ninth + 3)).toEqual([...SCHEMA_FILES]);

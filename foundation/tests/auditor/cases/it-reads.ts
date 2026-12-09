@@ -7,7 +7,7 @@ import { asTheAuditor } from "../fixtures/the-auditor.ts";
 import { definitionsOn, grantsOn, labelsOn, policiesOn, viewDefinitionOn } from "../fixtures/the-catalogue.ts";
 import { FUNCTIONS, RELATIONS, SCHEMAS, THE_CHAINS_POLICIES, THE_ENUM, THE_PARTITION, THE_VIEW, THE_VIEWS_DEFINITION, signatureOf } from "../fixtures/the-lists.ts";
 import { LOOK_MS, type Step } from "../fixtures/the-module.ts";
-import { QUEUE_STATS_PARTITION, countOn, countsOn, plantARowInEveryTable, plantedStillStanding, takeThePlantedRowsOut } from "../fixtures/the-rows.ts";
+import { PLANTED, QUEUE_STATS_PARTITION, countOn, countsOn, plantARowInEveryTable, plantedStillStanding, takeThePlantedRowsOut } from "../fixtures/the-rows.ts";
 import { countAsTheSuperuser } from "../fixtures/the-superuser.ts";
 
 // SPEC §7.4 item 3: it reads everything — every relation of the list, counted against a superuser session after a
@@ -26,9 +26,10 @@ async function countsAsTheSuperuser(): Promise<string[]> {
 const AT_THE_OWNERS_HALF = "refused 42501 permission denied for table messages";
 
 export function itReads(aCase: Step): void {
-  aCase("§7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again", 3 * LOOK_MS, async () => {
-    await plantARowInEveryTable();
+  aCase("§7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again in the finally of the try that plants them — the installer's own count of them, each thing planted once, all of them standing once planted and none after", 3 * LOOK_MS, async () => {
     try {
+      await plantARowInEveryTable();
+      expect(await plantedStillStanding()).toBe(PLANTED);
       const bySuperuser = await countsAsTheSuperuser();
       const byTheAuditor = await asTheAuditor(countsOn);
       expect(byTheAuditor).toEqual(bySuperuser);
@@ -45,9 +46,10 @@ export function itReads(aCase: Step): void {
     expect(await plantedStillStanding()).toBe(0);
   });
 
-  aCase(`§7.4 item 3 the partition: a row planted through ${THE_PARTITION.of} is read by the auditor in its partition ${THE_PARTITION.name} and through its table alike`, 2 * LOOK_MS, async () => {
-    await plantARowInEveryTable();
+  aCase(`§7.4 item 3 the partition: a row planted through ${THE_PARTITION.of} is read by the auditor in its partition ${THE_PARTITION.name} and through its table alike; the planted rows taken out in the finally of the try that plants them, none standing after`, 2 * LOOK_MS, async () => {
     try {
+      await plantARowInEveryTable();
+      expect(await plantedStillStanding()).toBe(PLANTED);
       const read = await asTheAuditor((client) => rolledBack(client, async () => [await countOn(client, THE_PARTITION.of), await countOn(client, THE_PARTITION.name)]));
       expect(read).toEqual([await countAsTheSuperuser(THE_PARTITION.of), await countAsTheSuperuser(THE_PARTITION.name)]);
       expect(read.map(Number).every((count) => count >= 1)).toBe(true);

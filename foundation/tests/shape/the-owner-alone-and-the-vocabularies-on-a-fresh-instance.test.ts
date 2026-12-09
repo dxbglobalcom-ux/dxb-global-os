@@ -7,7 +7,7 @@ import { chainCommand } from "../chain/fixtures/command.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { nobodyButTheOwner } from "./cases/nobody-but-the-owner.ts";
-import { theVocabularies } from "./cases/the-vocabularies.ts";
+import { aVocabularyNotPutBack, theVocabularies } from "./cases/the-vocabularies.ts";
 import { CHAIN_UP } from "./fixtures/the-root.ts";
 
 // Piece 17's SPEC §5 T1.9 and T1.10 — nobody but the owner, and the first vocabularies of the real chain. One module
@@ -15,17 +15,21 @@ import { CHAIN_UP } from "./fixtures/the-root.ts";
 // the logins — is ordered steps: once one has failed, the later ones fail at once and do nothing. The cases are in
 // order but are not steps of one another: each runs once the set-up stood, and puts back what it changed — a grant it
 // planted, a vocabulary a copy's run changed, a row it committed. So a case that fails stops no other, and without the
-// piece's files each case is red by itself and says why.
+// piece's files each case is red by itself and says why — with one exception, held as the set-up's steps hold theirs:
+// once a run of the root has not put the vocabularies back, every later case fails at once and does nothing, for it
+// would run on vocabularies that are not db/reference's.
 
 const step = orderedSteps();
 let theSetUpStood = false;
 /** The verdict of the set-up's chain run, kept for the case that counts the chain's files. */
 let theChainSaidAtFirst = "";
 
-/** A case of the lock: it runs once the set-up stood, whatever the cases before it did. */
+/** A case of the lock: it runs once the set-up stood, whatever the cases before it did — unless the vocabularies were not put back. */
 const aCase: Step = (name, timeoutMs, body) => {
   it(name, { timeout: timeoutMs }, async () => {
     if (!theSetUpStood) throw new Error("not run: the set-up did not stand");
+    const notPutBack = aVocabularyNotPutBack();
+    if (notPutBack !== undefined) throw new Error(`not run: ${notPutBack}`);
     await body();
   });
 };

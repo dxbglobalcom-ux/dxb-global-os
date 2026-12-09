@@ -1,6 +1,6 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { ACCEPTED, actedOut, byKeys, type Act } from "../fixtures/the-owners-acts.ts";
+import { ACCEPTED, actedOut, byKeys, rowsOf, type Act } from "../fixtures/the-owners-acts.ts";
 import { channel, company, inserted, keysOf, party } from "../fixtures/the-shape.ts";
 
 // Piece 17's SPEC §5 T1.7: the channels — one real account on a platform, one row in the holding, known by its
@@ -27,6 +27,20 @@ export function theChannels(aCase: Step): void {
     ];
     await actedOut(acts, async (owner) => {
       expect(await byKeys(owner, "os.channels", [10, 11, 12, 13, 14, 15, 16].map(K))).toEqual([mailbox, second, aPartys]);
+    });
+  });
+
+  aCase("T1.7 an account's name is one within its platform, not across platforms: shape-t1-7.example on mail and on web, held by one brand — two accounts, both accepted and read back, the one key being the platform and the name together", LOOK_MS, async () => {
+    const K = keysOf(7, 4);
+    const onMail = channel(K(10), "mail", "shape-t1-7.example", "mailbox", { company: K(1) });
+    const onWeb = channel(K(11), "web", "shape-t1-7.example", "site", { company: K(1) });
+    const acts: Act[] = [
+      ["set-up: a brand", inserted("companies", company(K(1), "brand")), ACCEPTED],
+      ["shape-t1-7.example on mail", inserted("channels", onMail), ACCEPTED],
+      ["shape-t1-7.example on web", inserted("channels", onWeb), ACCEPTED],
+    ];
+    await actedOut(acts, async (owner) => {
+      expect(await rowsOf(owner, "os.channels", "t.platform_ref = $1 order by t.platform", ["shape-t1-7.example"])).toEqual([onMail, onWeb]);
     });
   });
 

@@ -120,16 +120,20 @@ export const use = (id: string, channel_id: string, company_id: string, serves: 
 /** A legal home, its legal_kind left to the table, which reads it back `legal`. */
 export const home = (company_id: string, company_kind: string, starts_on: string, legal_company_id: string | null): Row => ({ company_id, company_kind, starts_on, legal_company_id });
 
+/** How many rows of each table a removal by key must take: what the case's commit left standing, as it says it. */
+export type Standing = { clients: number; relationships: number; parties: number; companies: number };
+
 /**
  * The acts that remove, by key, what a case that commits wrote: a clients row before its relationship, a relationship
- * before its party and its company — in one transaction, so that a client pair leaves together. A key that holds
- * nothing removes nothing; no row is looked for but by these keys.
+ * before its party and its company — in one transaction, so that a client pair leaves together. Each act must take
+ * exactly the rows the case says stand under these keys — none where a refused commit left nothing — so a removal is
+ * also a reading of what stood. No row is looked for but by these keys.
  */
-export const removalOf = (keys: readonly string[]): Act[] => [
-  ["removed by key: clients rows", ["delete from os.clients where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED],
-  ["removed by key: relationships", ["delete from os.relationships where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED],
-  ["removed by key: parties", ["delete from os.parties where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED],
-  ["removed by key: companies", ["delete from os.companies where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED],
+export const removalOf = (keys: readonly string[], standing: Standing): Act[] => [
+  ["removed by key: clients rows", ["delete from os.clients where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.clients],
+  ["removed by key: relationships", ["delete from os.relationships where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.relationships],
+  ["removed by key: parties", ["delete from os.parties where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.parties],
+  ["removed by key: companies", ["delete from os.companies where id = any($1::pg_catalog.uuid[])", [keys]], ACCEPTED, standing.companies],
 ];
 
 /**

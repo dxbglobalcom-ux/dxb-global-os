@@ -5,7 +5,9 @@
 // after it; a refused one is undone and said by its SQLSTATE and the constraint or index the server named — the two a
 // case is judged on, so a refusal at another constraint fails the case as an acceptance does. An accepted row is read
 // back whole by its key, every column as to_jsonb spells it, in UTC: a column the contract does not name would show.
-import { DatabaseError, type Client } from "pg";
+// An accepted act that writes no row to read back is held to the rows it touched, as the server counts them: an
+// UPDATE or a DELETE must touch exactly one unless the act says how many — one that touched none proved nothing.
+import { DatabaseError, type Client, type QueryResult } from "pg";
 import { expect } from "vitest";
 import { LOGIN as INSTALLER, onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { asTheOwnerRolledBack } from "../../roles/fixtures/catalogue.ts";
@@ -20,11 +22,23 @@ export type ReadBack = { relation: string; key: Readonly<Record<string, unknown>
 /** A statement with the values of its parameters — and, for an insert, the row it must leave — or a statement that has none. */
 export type Statement = string | readonly [sql: string, values: readonly unknown[], readBack?: ReadBack];
 
-/** One act of a case: what it is, its statement, and the answer expected of it — ACCEPTED, or `<SQLSTATE> <constraint or index>`. */
-export type Act = readonly [what: string, statement: Statement, answer: string];
+/**
+ * One act of a case: what it is, its statement, the answer expected of it — ACCEPTED, or `<SQLSTATE> <constraint or
+ * index>` — and, when it is taken, how many rows it must touch: for an UPDATE or a DELETE with no read-back, one
+ * unless said here; for any other statement, only what is said here.
+ */
+export type Act = readonly [what: string, statement: Statement, answer: string, touches?: number];
 
-/** A refusal as a case expects it: its SQLSTATE and the constraint or index the server named, `-` where it named none. */
-const refusalOf = (refusal: DatabaseError): string => `${refusal.code ?? "no SQLSTATE"} ${refusal.constraint ?? "-"}`;
+/**
+ * A refusal as a case expects it: its SQLSTATE and the constraint or index the server named. A NOT NULL refusal names
+ * none on PostgreSQL 17 (measured 2026-12-09: 23502 with the column alone), so it is said by its column, `column
+ * <table>.<column>`; `-` where the server named neither.
+ */
+const refusalOf = (refusal: DatabaseError): string =>
+  `${refusal.code ?? "no SQLSTATE"} ${refusal.constraint ?? (refusal.column === undefined ? "-" : `column ${refusal.table ?? "?"}.${refusal.column}`)}`;
+
+/** The commands whose rows an act is held to when it says no count: an UPDATE or a DELETE touches one. */
+const ONE_ROW_UNLESS_SAID = new Set(["UPDATE", "DELETE"]);
 
 const sqlOf = (statement: Statement): string => (typeof statement === "string" ? statement : statement[0]);
 const valuesOf = (statement: Statement): unknown[] => (typeof statement === "string" ? [] : [...statement[1]]);
@@ -42,14 +56,18 @@ const theSameRow = (read: Readonly<Record<string, unknown>>, row: Readonly<Recor
   Object.keys(read).length === Object.keys(row).length && Object.entries(row).every(([column, value]) => column in read && read[column] === value);
 
 /**
- * One statement in a savepoint of its own: ACCEPTED, and what it did stays; or the server's refusal, undone. An insert
- * the server took is read back by its key at once, whole: ACCEPTED only when exactly its row stands as it must read, and
- * otherwise `accepted, but read back <the rows>`. Any failure but the server's refusal is thrown.
+ * One statement in a savepoint of its own: ACCEPTED, and what it did stays; or the server's refusal, undone. A taken
+ * statement that must touch a number of rows — `touches`, or one for an UPDATE or a DELETE with no read-back, as the
+ * server names its command — answers `accepted, but touched <n> rows` when it touched another number: what it did
+ * stays, and the case is red. An insert the server took is read back by its key at once, whole: ACCEPTED only when
+ * exactly its row stands as it must read, and otherwise `accepted, but read back <the rows>`. Any failure but the
+ * server's refusal is thrown.
  */
-export async function tried(client: Client, statement: Statement): Promise<string> {
+export async function tried(client: Client, statement: Statement, touches?: number): Promise<string> {
   await client.query("savepoint an_act");
+  let done: QueryResult;
   try {
-    await client.query(sqlOf(statement), valuesOf(statement));
+    done = await client.query(sqlOf(statement), valuesOf(statement));
   } catch (refusal) {
     await client.query("rollback to savepoint an_act");
     await client.query("release savepoint an_act");
@@ -58,6 +76,8 @@ export async function tried(client: Client, statement: Statement): Promise<strin
   }
   await client.query("release savepoint an_act");
   const readBack = readBackOf(statement);
+  const mustTouch = touches ?? (readBack === undefined && ONE_ROW_UNLESS_SAID.has(done.command) ? 1 : undefined);
+  if (mustTouch !== undefined && done.rowCount !== mustTouch) return `${ACCEPTED}, but touched ${String(done.rowCount)} rows`;
   if (readBack === undefined) return ACCEPTED;
   const read = await underTheKey(client, readBack);
   const [only] = read;
@@ -67,7 +87,7 @@ export async function tried(client: Client, statement: Statement): Promise<strin
 /** Each act in order, said `<what>: <answer>`. */
 export async function answered(client: Client, acts: readonly Act[]): Promise<string[]> {
   const said: string[] = [];
-  for (const [what, statement] of acts) said.push(`${what}: ${await tried(client, statement)}`);
+  for (const [what, statement, , touches] of acts) said.push(`${what}: ${await tried(client, statement, touches)}`);
   return said;
 }
 
@@ -93,9 +113,9 @@ export async function actedOut(acts: readonly Act[], readBack: (owner: Client) =
 }
 
 /**
- * The acts in a transaction of the owner's that the case commits itself: each answer, then `commit: <answer>` — said as
- * an act's is. A commit the server refuses takes the whole transaction with it; one it takes leaves the rows standing,
- * and the case removes them by key.
+ * The acts in a transaction of the owner's that the case commits itself, in UTC as `asTheOwner`'s are: each answer,
+ * then `commit: <answer>` — said as an act's is. A commit the server refuses takes the whole transaction with it; one
+ * it takes leaves the rows standing, and the case removes them by key.
  */
 export function committed(acts: readonly Act[]): Promise<string[]> {
   return onTheInstance(async (client) => {
@@ -104,6 +124,7 @@ export function committed(acts: readonly Act[]): Promise<string[]> {
     try {
       await client.query("set local role os_owner");
       expect(await whoIs(client)).toBe(`os_owner ${INSTALLER}`);
+      await client.query("set local timezone = 'UTC'");
       const said = await answered(client, acts);
       open = false;
       let atCommit = ACCEPTED;

@@ -1,37 +1,49 @@
+import type { Client } from "pg";
 import { expect } from "vitest";
-import { columnOf } from "../../chain/fixtures/looking.ts";
+import { columnOf, valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { theOwnerSays } from "../../principals/fixtures/the-principals.ts";
 import { THE_FOUR } from "../../roles/fixtures/catalogue.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { ALLOWED, answersTo, refusedAtTheSchema } from "../../separation/fixtures/attempts-forms.ts";
+import { ALLOWED, answersTo, refusedAtTheSchema, rolledBack } from "../../separation/fixtures/attempts-forms.ts";
+import { realText } from "../../separation/fixtures/text-check.ts";
 
-// Piece 17's SPEC §5 T1.9 (§2 decision 14): no login is granted a table — nobody but the owner.
+// Piece 17's SPEC §5 T1.9 (§2 decision 14): no login is granted a table — nobody but the owner. Held as three things:
+// no DIRECT privilege on the twelve tables for anyone but os_owner; nothing effective on them for the four chain
+// logins, PUBLIC and the platform's four roles; and, of every role that can log in, the roles that may SELECT them are
+// exactly the roles the committed separation text says read everything, the superusers, and the owner.
 //
-// How the tables a schema file after 0009 made are told apart, from the catalogue and the ledger and with no list of
-// names: the runner writes a schema file's ledger row first and runs the file's text after it, in one transaction
-// (foundation/chain/src/run.ts, `apply`; the text runs inside one plpgsql block with no exception clause, so no
-// subtransaction) — so a table a file made carries, as the xmin of its row in pg_class, the transaction that wrote that
-// file's ledger row (measured 2026-12-09: 0010's eight tables and ledger row at one transaction, 0011's four at the
-// next). The reading takes every ordinary table of os whose pg_class row was written at or after the transaction of the
-// first ledger row of a schema file numbered after 0009 — compared as numbers, which a fresh instance never wraps. At
-// or after, not equal to: a grant rewrites the table's pg_class row in a later transaction, and an equality would lose
-// the very table a planted grant must show; a later file that alters an older table brings it into the reading, which
-// holds it to the same rule — as every table of os is held.
+// How the tables a schema file after 0009 made are found, from the catalogue and the ledger and with no list of names:
+// the runner writes a schema file's ledger row first and runs the file's text after it, in one transaction
+// (foundation/chain/src/run.ts, `apply`) — so a table was made by the transaction of its file's ledger row. That
+// transaction is read off the table's pg_depend row on its schema, written with the table: a grant on the table or a
+// column added to it leaves that row as it was, where each rewrites the table's own pg_class row (the first case
+// shows both; a SET SCHEMA would rewrite the pg_depend row too, and no file of the chain moves a table). Measured
+// 2026-12-09 on a fresh instance: the pg_depend row of each of the twelve carries the xmin of its file's ledger row,
+// 0010's eight one transaction, 0011's four the next. The two transaction ids are compared with xid's own equality —
+// no order is read, so no wraparound is met. A table is made after 0009 when its transaction wrote the ledger row of
+// a schema file numbered after 0009; on a fresh instance the reading finds the twelve exactly, and an older table
+// given a grant and a column later stays older (the first case).
 
-/** The tables of os whose catalogue row is no older than the first schema file numbered after 0009: `made` is 1 for those. */
+/** Every ordinary table of os; `made` is true for the tables whose making transaction wrote a ledger row of a schema file numbered after 0009. */
 const THE_TABLES = `
 select c.oid, n.nspname, c.relname, c.relowner, c.relacl,
-       (c.xmin::pg_catalog.text::pg_catalog.int8 >= (
-          select pg_catalog.min(l.xmin::pg_catalog.text::pg_catalog.int8) from os_chain.ledger l
-           where l.kind = 'schema' and pg_catalog.substr(l.file, 1, 4)::pg_catalog.int4 > 9)) is true as made
+       exists (select 1 from pg_catalog.pg_depend d join os_chain.ledger l on l.xmin = d.xmin
+                where d.classid = 'pg_catalog.pg_class'::pg_catalog.regclass and d.objid = c.oid and d.objsubid = 0
+                  and d.refclassid = 'pg_catalog.pg_namespace'::pg_catalog.regclass and d.refobjid = c.relnamespace and d.deptype = 'n'
+                  and l.kind = 'schema' and pg_catalog.substr(l.file, 1, 4) collate "C" > '0009') as made
   from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace
  where n.nspname = 'os' and c.relkind in ('r', 'p')`;
 
 const NAMES = (made: boolean) => `select t.relname::pg_catalog.text from (${THE_TABLES}) t where t.made = ${made} order by t.relname::pg_catalog.text collate "C"`;
 
-/** Whatever anyone but os_owner holds on one of the tables made after 0009 — its owner, a grant on it, a grant on a column of it. */
+/** Every ordinary table of os by name, read apart from the reading: what its two halves must make up. */
+const EVERY_TABLE_OF_OS = `
+select c.relname::pg_catalog.text from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid = c.relnamespace
+ where n.nspname = 'os' and c.relkind in ('r', 'p') order by c.relname::pg_catalog.text collate "C"`;
+
+/** Whatever anyone but os_owner holds DIRECTLY on one of the tables made after 0009 — its owner, a grant on it, a grant on a column of it. */
 const HELD_BUT_BY_THE_OWNER = `
 with made as (select * from (${THE_TABLES}) t where t.made)
 select held.line from (
@@ -44,7 +56,7 @@ select held.line from (
   select 'os.' || m.relname || ' column ' || a.attname || ' holds a grant' from made m join pg_catalog.pg_attribute a on a.attrelid = m.oid where a.attacl is not null
 ) held order by held.line collate "C"`;
 
-/** Each privilege one of these roles holds on one of those tables, or on a column of one — by membership too. */
+/** Each privilege one of these roles holds on one of those tables, or on a column of one — by membership too: what is effective. */
 const WHAT_THEY_HOLD = `
 with made as (select * from (${THE_TABLES}) t where t.made)
 select held.line from (
@@ -57,7 +69,19 @@ select held.line from (
    where pg_catalog.has_any_column_privilege(r.role, m.oid, p.privilege)
 ) held order by held.line collate "C"`;
 
-/** The four logins, PUBLIC, and the roles of the platform's API (piece 16). */
+/** Every role of the cluster that can log in, and os_owner, which cannot: the roles whose SELECT on the twelve is read. */
+const LOGINS_AND_THE_OWNER = "select r.rolname::pg_catalog.text from pg_catalog.pg_roles r where r.rolcanlogin or r.rolname = 'os_owner'";
+
+/** Each of those roles that may SELECT one of the twelve, as the server counts it — membership, pg_read_all_data and superuser included: `<role> <table>`. */
+const WHO_MAY_SELECT = `
+select r.rolname::pg_catalog.text || ' ' || t.name as line
+  from pg_catalog.pg_roles r cross join unnest($1::pg_catalog.text[]) t(name)
+ where (r.rolcanlogin or r.rolname = 'os_owner') and pg_catalog.has_table_privilege(r.oid, pg_catalog.to_regclass('os.' || t.name), 'select')`;
+
+/** The superusers, as the catalogue marks them. */
+const SUPERUSERS = "select r.rolname::pg_catalog.text from pg_catalog.pg_roles r where r.rolsuper";
+
+/** The four logins, PUBLIC, and the platform's four roles of its API (piece 16). */
 const ASKED = [...THE_FOUR, "public", "anon", "authenticated", "service_role", "authenticator"];
 const ON_THE_TABLE = ["select", "insert", "update", "delete", "truncate", "references", "trigger", "maintain"];
 const ON_A_COLUMN = ["select", "insert", "update", "references"];
@@ -65,16 +89,33 @@ const ON_A_COLUMN = ["select", "insert", "update", "references"];
 /** The twelve tables of SPEC §1, by name. */
 const THE_TWELVE = ["companies", "company_legal_homes", "parties", "relationship_kinds", "relationships", "clients", "contacts", "contact_authorities", "platforms", "channel_kinds", "channels", "channel_uses"];
 
-type Reading = { made: string[]; before: string[]; held: string[]; holding: string[] };
+const byCodeUnit = (lines: readonly string[]): string[] => [...lines].sort((one, other) => (one < other ? -1 : one > other ? 1 : 0));
 
-/** The reading, in one session of the installer's: the tables made after 0009, those made before, and what anyone but the owner holds on the first. */
-const theReading = (): Promise<Reading> =>
-  onTheInstance(async (installer) => ({
-    made: await columnOf(installer, NAMES(true)),
-    before: await columnOf(installer, NAMES(false)),
-    held: await columnOf(installer, HELD_BUT_BY_THE_OWNER),
-    holding: await columnOf(installer, WHAT_THEY_HOLD, [ASKED, ON_THE_TABLE, ON_A_COLUMN]),
-  }));
+/** The twelve in the reading's order: by name, by code unit. */
+const TWELVE_BY_NAME = byCodeUnit(THE_TWELVE);
+
+/** The roles the committed separation text says read everything — each `power <role> reads-all by <how>` line, the name unquoted as quote_ident spells it — read when the case runs. */
+function readersOfEverything(): string[] {
+  const named = realText()
+    .split("\n")
+    .map((line) => /^power ("(?:[^"]|"")*"|[^\s"]+) reads-all by \S+$/.exec(line)?.[1])
+    .filter((name): name is string => name !== undefined);
+  return named.map((name) => (name.startsWith('"') ? name.slice(1, -1).replaceAll('""', '"') : name));
+}
+
+type Reading = { made: string[]; before: string[]; held: string[]; holding: string[]; mayRead: string[] };
+
+/** The reading on this session: the tables made after 0009, those made before, what anyone but the owner holds on the first, what the nine hold, and who of the logins and the owner may SELECT the twelve. */
+const readingOn = async (installer: Client): Promise<Reading> => ({
+  made: await columnOf(installer, NAMES(true)),
+  before: await columnOf(installer, NAMES(false)),
+  held: await columnOf(installer, HELD_BUT_BY_THE_OWNER),
+  holding: await columnOf(installer, WHAT_THEY_HOLD, [ASKED, ON_THE_TABLE, ON_A_COLUMN]),
+  mayRead: byCodeUnit(await columnOf(installer, WHO_MAY_SELECT, [THE_TWELVE])),
+});
+
+/** The reading, in one session of the installer's. */
+const theReading = (): Promise<Reading> => onTheInstance(readingOn);
 
 const saidOf = (read: Reading): string => `the ${read.made.length} tables made after 0009: ${read.made.join(" ")} · the ${read.before.length} made before: ${read.before.join(" ")}`;
 
@@ -82,18 +123,53 @@ const saidOf = (read: Reading): string => `the ${read.made.length} tables made a
 const READS = THE_TWELVE.map((table) => `select * from os.${table}`);
 
 export function nobodyButTheOwner(aCase: Step): void {
-  aCase("T1.9 from the catalogue, naming no table: every ordinary table of os that a schema file numbered after 0009 made — read by the transaction its catalogue row was written in against the ledger's, the count said in the message — is owned by os_owner and held by os_owner alone, no grant to anyone else on it or on a column; none of the four logins, PUBLIC, anon, authenticated, service_role or authenticator holds a privilege on it or on a column of it; and the reading tells them apart: the tables made before stand outside it", LOOK_MS, async () => {
+  aCase("T1.9 the reading, from the catalogue and the ledger with no table named — a table's pg_depend row on its schema, written in the transaction that made it and left as it was by a grant or a column added, against the transactions of the ledger rows of the schema files numbered after 0009, by xid's own equality: on this fresh instance it finds exactly the twelve tables of SPEC §1, and the tables it reads as older are exactly the other ordinary tables of os; an older table given a column and a grant in a transaction rolled back — its pg_class row rewritten by that transaction — is still read older, and the twelve still made", LOOK_MS, async () => {
     const read = await theReading();
-    expect(read.made.length, saidOf(read)).toBeGreaterThan(0);
-    expect(read.before.length, saidOf(read)).toBeGreaterThan(0);
-    expect(read.made.filter((name) => read.before.includes(name)), saidOf(read)).toEqual([]);
-    expect(read.held, saidOf(read)).toEqual([]);
-    expect(read.holding, saidOf(read)).toEqual([]);
+    const everyTable = await onTheInstance((installer) => columnOf(installer, EVERY_TABLE_OF_OS));
+    expect(read.made, saidOf(read)).toEqual(TWELVE_BY_NAME);
+    expect(read.before, saidOf(read)).toEqual(everyTable.filter((name) => !THE_TWELVE.includes(name)));
+    const [older] = read.before;
+    expect(older, saidOf(read)).toEqual(expect.any(String));
+    if (older === undefined) return;
+    const altered = await onTheInstance((installer) =>
+      rolledBack(installer, async () => {
+        await installer.query("set local role os_owner");
+        await installer.query(`alter table os.${older} add column t1_9_probe pg_catalog.int4`);
+        await installer.query(`grant select on table os.${older} to os_engine`);
+        await installer.query("reset role");
+        const rewritten = await valueOf(installer, "select c.xmin = pg_catalog.xid(pg_catalog.pg_current_xact_id()) from pg_catalog.pg_class c where c.oid = pg_catalog.to_regclass($1)", [`os.${older}`]);
+        return { rewritten, reading: await readingOn(installer) };
+      }),
+    );
+    expect(altered.rewritten, `os.${older}'s pg_class row rewritten by the transaction that altered it`).toBe(true);
+    expect(altered.reading.made, saidOf(altered.reading)).toEqual(TWELVE_BY_NAME);
+    expect(altered.reading.before, saidOf(altered.reading)).toEqual(read.before);
   });
 
-  aCase("T1.9 in a real session of each of the four logins, a read of each of the twelve tables is refused, 42501: at the table for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on os and is refused before a table is asked — and the twelve are each among the tables the catalogue reading finds", LOOK_MS, async () => {
+  aCase("T1.9 no DIRECT privilege on the twelve for anyone but os_owner: each is owned by os_owner, and no ACL entry on it or on a column of it names another role or PUBLIC; and nothing effective, by membership included, for the four chain logins, PUBLIC and the platform's four roles (anon, authenticated, service_role, authenticator): no privilege on a table, none on a column", LOOK_MS, async () => {
     const read = await theReading();
-    expect(read.made, saidOf(read)).toEqual(expect.arrayContaining(THE_TWELVE));
+    expect(read.made, saidOf(read)).toEqual(TWELVE_BY_NAME);
+    // Each half judged by itself: a red names what is held directly and what is effective alike.
+    expect.soft(read.held, `held directly · ${saidOf(read)}`).toEqual([]);
+    expect.soft(read.holding, `effective for the nine · ${saidOf(read)}`).toEqual([]);
+  });
+
+  aCase("T1.9 of every role of the cluster that can log in, and os_owner, asked has_table_privilege(role, table, 'select') of each of the twelve — membership, pg_read_all_data and superuser counted as the server counts them: the roles that answer yes are exactly the roles the committed separation text says read everything (each `power <role> reads-all by …` line of foundation/tests/separation/expected/real.separation.txt, read when the case runs), the superusers the catalogue marks, and os_owner — each of them of all twelve, and no other role of any: a new reader of everything is red here", LOOK_MS, async () => {
+    const readers = readersOfEverything();
+    expect(readers.length, "the separation text's reads-all lines").toBeGreaterThan(0);
+    const { asked, superusers, mayRead } = await onTheInstance(async (installer) => ({
+      asked: byCodeUnit(await columnOf(installer, LOGINS_AND_THE_OWNER)),
+      superusers: await columnOf(installer, SUPERUSERS),
+      mayRead: byCodeUnit(await columnOf(installer, WHO_MAY_SELECT, [THE_TWELVE])),
+    }));
+    const theReaders = new Set([...readers, ...superusers, "os_owner"]);
+    const expected = asked.filter((role) => theReaders.has(role)).flatMap((role) => THE_TWELVE.map((table) => `${role} ${table}`));
+    expect(mayRead, `asked: ${asked.join(" ")} · the text's readers: ${readers.join(" ")} · superusers: ${superusers.join(" ")}`).toEqual(byCodeUnit(expected));
+  });
+
+  aCase("T1.9 in a real session of each of the four logins, a read of each of the twelve tables is refused, 42501: at the table for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on os and is refused before a table is asked — the twelve being exactly the tables the catalogue reading finds", LOOK_MS, async () => {
+    const read = await theReading();
+    expect(read.made, saidOf(read)).toEqual(TWELVE_BY_NAME);
     for (const login of THE_FOUR) {
       const answers = await asItself(login, (client) => answersTo(client, READS));
       const refused = (table: string): string => (login === "os_reader" ? refusedAtTheSchema("os") : `42501 permission denied for table ${table}`);
@@ -101,7 +177,7 @@ export function nobodyButTheOwner(aCase: Step): void {
     }
   });
 
-  aCase("T1.9 red, apart: the owner grants SELECT on the first table of the reading to os_engine — the reading names exactly that grant (os.<table> os_engine holds select), what the logins hold is exactly os_engine's SELECT on that table and its columns, and os_engine's own session reads it; the owner takes it back — the reading is as before, nothing held, and os_engine is refused at the table again", LOOK_MS, async () => {
+  aCase("T1.9 red, apart: the owner grants SELECT on the first table of the reading to os_engine — the reading still finds the twelve; the direct reading names exactly that grant (os.<table> os_engine holds select); what the nine hold is exactly os_engine's SELECT on that table and its columns; the logins that may SELECT gain exactly os_engine on that table; and os_engine's own session reads it. The owner takes it back — the reading is as before, and os_engine is refused at the table again", LOOK_MS, async () => {
     const before = await theReading();
     const [first] = before.made;
     expect(first, saidOf(before)).toEqual(expect.any(String));
@@ -115,6 +191,7 @@ export function nobodyButTheOwner(aCase: Step): void {
       expect(withTheGrant.made).toEqual(before.made);
       expect(withTheGrant.held).toEqual([`os.${first} os_engine holds select`]);
       expect(withTheGrant.holding).toEqual([`os.${first} os_engine select on a column`, `os.${first} os_engine select on the table`]);
+      expect(withTheGrant.mayRead).toEqual(byCodeUnit([...before.mayRead, `os_engine ${first}`]));
       expect(await asItself("os_engine", (client) => answersTo(client, reading))).toEqual([ALLOWED]);
     } finally {
       if (planted) await theOwnerSays(`revoke select on table os.${first} from os_engine`);

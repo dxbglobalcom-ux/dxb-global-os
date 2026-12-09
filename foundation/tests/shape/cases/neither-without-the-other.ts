@@ -21,7 +21,7 @@ const theirsStanding = (keys: readonly string[]) =>
 const NOTHING = { companies: [], parties: [], relationships: [], clients: [] };
 
 export function neitherWithoutTheOther(aCase: Step): void {
-  aCase("T1.4 neither without the other — the client relationship needs its clients row (23503 relationships_client_fkey, deferred): written alone it is taken at the statement and refused when the constraints are asked; its clients row written in the same transaction, the pair is accepted; the clients row of a standing client relationship removed is refused when the constraints are asked; at a real commit the relationship alone is refused and nothing of that transaction stands, while the pair is taken, stands, and is removed by key", 4 * LOOK_MS, async () => {
+  aCase("T1.4 neither without the other — the client relationship needs its clients row (23503 relationships_client_fkey, deferred): written alone it is taken at the statement and refused when the constraints are asked; its clients row written in the same transaction, the pair is accepted; the clients row of a standing client relationship removed is refused when the constraints are asked; at a real commit the relationship alone is refused and nothing of that transaction stands — the removal by its keys takes no row — while the pair is taken, stands, and is removed by key, exactly its four rows", 4 * LOOK_MS, async () => {
     // Each of its four halves is judged by itself (expect.soft): a key gone is seen red at the constraints asked and at
     // a real commit alike, and what a commit left is removed whatever the halves before it said.
     const K = keysOf(4, 5);
@@ -53,14 +53,16 @@ export function neitherWithoutTheOther(aCase: Step): void {
       ["a store", inserted("parties", party(K(12), "organisation", "A store")), ACCEPTED],
       ["the store, a client of the legal company, its clients row not written", inserted("relationships", relationship(K(13), K(11), K(12), "client", K(13))), ACCEPTED],
     ];
+    // The refused commit left nothing: the removal by its keys must take no row of any table.
+    const removingAlone = removalOf(alone, { clients: 0, relationships: 0, parties: 0, companies: 0 });
     let removedAlone: string[] = [];
     try {
       expect.soft(await committed(writtenAlone), "at a real commit: the relationship alone").toEqual([...asExpected(writtenAlone), "commit: 23503 relationships_client_fkey"]);
       expect.soft(await theirsStanding(alone), "after that commit, nothing of it stands").toEqual(NOTHING);
     } finally {
-      removedAlone = await committed(removalOf(alone));
+      removedAlone = await committed(removingAlone);
     }
-    expect(removedAlone).toEqual([...asExpected(removalOf(alone)), `commit: ${ACCEPTED}`]);
+    expect.soft(removedAlone, "the removal by key took no row: nothing of the refused commit stood").toEqual([...asExpected(removingAlone), `commit: ${ACCEPTED}`]);
 
     // At a real commit: the pair, then removed by key.
     const pair = [K(21), K(22), K(23)];
@@ -74,14 +76,15 @@ export function neitherWithoutTheOther(aCase: Step): void {
       ["the store, a client of the legal company", inserted("relationships", theClient), ACCEPTED],
       ["its clients row, in the same transaction", inserted("clients", itsRow), ACCEPTED],
     ];
+    const removingThePair = removalOf(pair, { clients: 1, relationships: 1, parties: 1, companies: 1 });
     let removedThePair: string[] = [];
     try {
       expect.soft(await committed(writtenAsAPair), "at a real commit: the pair").toEqual([...asExpected(writtenAsAPair), `commit: ${ACCEPTED}`]);
       expect.soft(await theirsStanding(pair), "the pair stands, read back").toEqual({ companies: [theLegal], parties: [aStore], relationships: [theClient], clients: [{ ...itsRow, kind: "client" }] });
     } finally {
-      removedThePair = await committed(removalOf(pair));
+      removedThePair = await committed(removingThePair);
     }
-    expect(removedThePair).toEqual([...asExpected(removalOf(pair)), `commit: ${ACCEPTED}`]);
+    expect.soft(removedThePair, "the removal by key took the pair's four rows").toEqual([...asExpected(removingThePair), `commit: ${ACCEPTED}`]);
     expect(await theirsStanding([...alone, ...pair])).toEqual(NOTHING);
   });
 
