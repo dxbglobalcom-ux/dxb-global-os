@@ -196,7 +196,7 @@ Status: a design, read at the sources (both transcripts whole, both readers' not
 **Three kinds of platform, by what an application costs** (his rule):
 
 - **Each application is paid for** (Upwork's credits; a pay-per-lead place): the maker's four filters in full, with his numbers. A post is applied to when it passes all four and not when it fails one; everything that passes is applied to.
-- **Applying is free:** a reasonable filter only — the holding's boundary (O1), work we can really deliver (O2), a real job and not a trick, and not a post that refuses AI (O3). **Everything else is applied to.** The buyer's history, the post's age and the size of the pile turn nobody away there; they only set the order — the maker's order: the freshest first, then the smallest pile, then money on the line.
+- **Applying is free: every post is applied to.** No filter of the worker's own stands in the way (his order, 2026-12-09 evening: the worker does not judge what is helal — that judgement is his alone; it does not judge whether the work can be done — the holding is a technology consultancy and does it; it does not judge who is a fraud — a model would see fraud in honest people; and a post that says "no AI" is applied to as well — the work is done under his control). The buyer's history, the post's age and the size of the pile turn nobody away; they only set the order — the maker's order: the freshest first, then the smallest pile, then money on the line. What guards the holding against a bad buyer is the maker's own T3: no work and no cost before the client's money is in the platform's keeping.
 - **Free but counted** (a platform that gives so many applications a month): every one of them is used, in the same order. (Ours: what is scarce there is the count, and the maker's signs say where a scarce application is best spent.)
 
 **Spaced, as a person sends them** (his word): never a burst, and inside each platform's own limits, which stand on its card.
@@ -216,9 +216,7 @@ The table below is the strict filter of the first kind, and on the direct door t
 
 **Ours, beside it — each named, each with its reason:**
 
-- **O1 — The holding's boundary comes before the filter.** A post whose work or client is outside the helal boundary is never read further. (The constitution.)
-- **O2 — Work our offices can really deliver, and only that.** (The principle: we do not promise what we cannot do.)
-- **O3 — A post that says "no AI" is passed.** (Video 1's own answer — "we don't want your AI slop" — shows what it costs to write to such a buyer; on a platform it would also burn credits.)
+- *(O1–O3 of the first writing — the helal boundary as a gate of the worker's, "work we can deliver", "a post that says no AI is passed" — are removed on his order of 2026-12-09 evening; the worker judges none of the three.)*
 - **O4 — A post that replaces the letter with the platform's recorded interview is his, or is passed.** (The platform's rule.)
 - **O5 — The maker's numbers stand until our own count says a better one, and then he is told.** Two facts make this necessary and not a taste: the real search shown in the maker's video contains no post that passes his own numbers (`notes/2.md`), and his result is not proven. From the first week every application's fate is written to its record — seen, answered, won, the sum, bought again — and a number is moved only on that evidence. (His word: a better tactic may replace the maker's.)
 - **O6 — What the filter turns away is counted by its reason.** It says what each rule costs and what the market asks that we cannot yet show ("forty posts passed everything and were stale by the time they could be sent"; "thirty asked for a kind of film we have no finished example of").
