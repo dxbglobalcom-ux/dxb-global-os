@@ -59,7 +59,7 @@
     "foundation/tests/clock/fixtures/the-catalogue.ts": "1fabd723fdedd808a04cdeb8dfc812af79ca0eb9",
     "foundation/tests/clock/fixtures/the-clocks.ts": "5589def659a82dd3cf15cb3b4d1c86ec1930ac90",
     "foundation/tests/clock/on-a-fresh-instance.test.ts": "4b45e37b574c63911a9b445d2d1b8e861bed6cd9",
-    "foundation/tests/clock/on-a-platform-closed-to-public.test.ts": "3dc53da60767c13293e6ede9c938a367c4029aae",
+    "foundation/tests/clock/on-a-platform-closed-to-public.test.ts": "0db0b9188cd205945ecb16e8e57a96a3dfe9f53f",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -81,7 +81,7 @@
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
     "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b0c73fadfe3e491d5c9d7b6bc1f9c11dce535d2d",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "91e55e28c2e455956f540d9249ea11ca5adea387",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
@@ -322,7 +322,7 @@
       "suite": [
         "piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants"
       ],
-      "name": "T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=6 standing=11 functions=4 reference=3",
+      "name": "T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=8 standing=13 functions=4 reference=3",
       "count": 1
     },
     {

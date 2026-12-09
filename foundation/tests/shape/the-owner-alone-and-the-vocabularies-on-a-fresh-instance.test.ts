@@ -59,9 +59,10 @@ describe("piece 17 — the owner alone and the vocabularies, on a fresh instance
     theSetUpStood = true;
   });
 
-  // Not one of §5's eleven: SPEC §3's count of the real chain after the piece, said by the run that applied it.
-  aCase("the real chain is eleven schema files, four function files and three vocabularies' files (piece 17's 0010 and 0011 and its three vocabularies after piece 16's ninth): the set-up's chain up said CHAIN_GREEN applied=11 standing=11 functions=4 reference=3", LOOK_MS, async () => {
-    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=11 standing=11 functions=4 reference=3");
+  // Not one of §5's eleven: the real chain's count as it stands — SPEC §3's after this piece, moved by each later piece's
+  // files — said by the run that applied it.
+  aCase("the real chain is thirteen schema files, four function files and three vocabularies' files (piece 18's 0012 and 0013 after piece 17's 0010 and 0011 and its three vocabularies, after piece 16's ninth): the set-up's chain up said CHAIN_GREEN applied=13 standing=13 functions=4 reference=3", LOOK_MS, async () => {
+    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=13 standing=13 functions=4 reference=3");
   });
 
   nobodyButTheOwner(aCase);

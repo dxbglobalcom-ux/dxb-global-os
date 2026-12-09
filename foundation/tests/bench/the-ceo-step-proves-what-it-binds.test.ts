@@ -93,13 +93,13 @@ describe("piece 16's audit — the install step `ceo` proves what it binds: no-c
     expect(theFileNow()).toEqual(file);
   });
 
-  step(`chain up (the real chain) → CHAIN_GREEN applied=3 standing=11 functions=4 reference=3: the ninth file and the CEO's door, and the tenth, the eleventh and their vocabularies beside them; the data API serves os — waited for, ${SERVED_WITHIN_MS} ms at most`, COMMAND_MS + SERVED_WITHIN_MS, async () => {
+  step(`chain up (the real chain) → CHAIN_GREEN applied=5 standing=13 functions=4 reference=3: the ninth file and the CEO's door, and the tenth to the thirteenth and the vocabularies beside them; the data API serves os — waited for, ${SERVED_WITHIN_MS} ms at most`, COMMAND_MS + SERVED_WITHIN_MS, async () => {
     const chain = await chainCommand(["up"], COMMAND_MS);
-    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=3 standing=11 functions=4 reference=3");
+    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=5 standing=13 functions=4 reference=3");
     expect((await untilTheApiServesOs(SERVED_WITHIN_MS)).said, `the data API, waited for at most ${SERVED_WITHIN_MS} ms, serves os`).toBe(OS_SERVED);
   });
 
-  aCase(`the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr "${THE_DOOR_SAID_FALSE}"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=11 functions=4 reference=3) → CEO_BOUND with that same sign-in. After every call no session of his stands`, 5 * COMMAND_MS, async () => {
+  aCase(`the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr "${THE_DOOR_SAID_FALSE}"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=13 functions=4 reference=3) → CEO_BOUND with that same sign-in. After every call no session of his stands`, 5 * COMMAND_MS, async () => {
     let account = "";
     let putBack = false;
     await theDoorClosedByTheOwner();
@@ -117,7 +117,7 @@ describe("piece 16's audit — the install step `ceo` proves what it binds: no-c
       expect(await asItStands(account, true)).toEqual(before);
       expect(await sessionsOf(account), "his sessions after the second call").toBe(0);
       const chain = await chainCommand(["up"], COMMAND_MS);
-      expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=11 functions=4 reference=3");
+      expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=13 functions=4 reference=3");
       putBack = true;
     } finally {
       // Whatever happened above, the door's file is given back by the chain before the next case.

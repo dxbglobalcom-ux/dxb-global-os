@@ -24,7 +24,7 @@ const A_PLANTED_SERVICES_KEY = "0a0a0a0a-0000-4000-8000-0000000000c5";
 async function withAServiceRowNaming(login: string, work: () => Promise<void>): Promise<void> {
   await theOwnerSays("insert into os.principals (id, kind, login, sign_in, is_ceo) values ($1::pg_catalog.uuid, 'service', $2, null, false)", [A_PLANTED_SERVICES_KEY, login]);
   try {
-    expect(rowsAlone(await thePrincipals()).find((row) => row.id === A_PLANTED_SERVICES_KEY)).toEqual({ id: A_PLANTED_SERVICES_KEY, kind: "service", login, sign_in: null, is_ceo: false });
+    expect(rowsAlone(await thePrincipals()).find((row) => row.id === A_PLANTED_SERVICES_KEY)).toEqual({ id: A_PLANTED_SERVICES_KEY, kind: "service", login, sign_in: null, is_ceo: false, agent_id: null });
     await work();
   } finally {
     await theOwnerSays("delete from os.principals where id = $1::pg_catalog.uuid", [A_PLANTED_SERVICES_KEY]);

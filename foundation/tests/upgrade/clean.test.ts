@@ -29,11 +29,11 @@ const CLEAN_B_ROWS = [
   'row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": null, "observed": null, "readiness": null, "observed_at": null}',
   'row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}',
   'row os.notes {"note": "seeded by B"}',
-  'row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null}',
-  'row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null}',
-  'row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null}',
-  'row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null}',
-  'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null, "agent_id": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null, "agent_id": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null, "agent_id": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null, "agent_id": null}',
+  'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null}',
   'row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}',
   "sequence-position os.parts_id_seq 10 called f ascending t",
   "sequence-position os.ticket_seq 100 called f ascending t",
@@ -53,8 +53,8 @@ describe("piece 6b — B on a fresh instance: clean", () => {
     expect(readInstances()).toHaveLength(1);
   });
 
-  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=14 standing=14 functions=5 reference=4", 0);
+  step("B from nothing: chain up --root <B> → CHAIN_GREEN applied=16 standing=16 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL", 3 * COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up", "--root", rootB()], COMMAND_MS), "CHAIN_GREEN applied=16 standing=16 functions=5 reference=4", 0);
     await expectEqual(EXPECTED_B, linesOf(EXPECTED_B));
   });
 
@@ -67,7 +67,7 @@ describe("piece 6b — B on a fresh instance: clean", () => {
   // build. Run here on the clean B, whose os.parts holds no row: 9006 is green, writes its ledger row, and makes
   // nothing else the snapshot or the rows read.
   step("C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before", 3 * COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=15 functions=5 reference=4", 0);
+    expectChainSaid(await chainCommand(["up", "--root", rootC()], COMMAND_MS), "CHAIN_GREEN applied=1 standing=17 functions=5 reference=4", 0);
     await expectRedBy(EXPECTED_B, { actualOnly: [C_LEDGER_LINE] });
     await expectRowsPrinted(CLEAN_B_ROWS);
   });

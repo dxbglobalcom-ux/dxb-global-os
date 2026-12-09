@@ -200,16 +200,17 @@ export async function eachOnASessionOfItsOwn(open: Opener, ways: readonly Way[],
 /**
  * `work` with the made-up sign-in bound to the CEO's row by the owner, so that a door which believed a claim would
  * have someone to answer — the binding seen first; the owner takes it off again whatever happened, and the five rows
- * stand as SPEC §4 says.
+ * stand as SPEC §4 says: `theFive` as the chain that stands holds them — the real chain's, unless a case runs on a root
+ * of the chain as it stood before 0012 and says so (THE_FIVE_BEFORE_0012).
  */
-export async function withTheMadeUpSignInBound(work: () => Promise<void>): Promise<void> {
+export async function withTheMadeUpSignInBound(work: () => Promise<void>, theFive: readonly object[] = THE_FIVE): Promise<void> {
   await theOwnerSays("update os.principals set sign_in = $1::pg_catalog.uuid where id = $2::pg_catalog.uuid", [THE_MADE_UP_SIGN_IN, THE_CEOS]);
   try {
     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id === THE_CEOS);
-    expect(ceo).toEqual({ id: THE_CEOS, kind: "human", login: null, sign_in: THE_MADE_UP_SIGN_IN, is_ceo: true });
+    expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unknown }).id === THE_CEOS), sign_in: THE_MADE_UP_SIGN_IN });
     await work();
   } finally {
     await theOwnerSays("update os.principals set sign_in = null where id = $1::pg_catalog.uuid", [THE_CEOS]);
   }
-  expect(rowsAlone(await thePrincipals())).toEqual(THE_FIVE);
+  expect(rowsAlone(await thePrincipals())).toEqual(theFive);
 }

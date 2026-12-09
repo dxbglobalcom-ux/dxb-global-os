@@ -1,0 +1,1018 @@
+snapshot-format 1
+column os.channel_kinds 1 slug type text not-null t identity - generated - collation - default -
+column os.channel_uses 1 id type uuid not-null t identity - generated - collation - default -
+column os.channel_uses 2 channel_id type uuid not-null t identity - generated - collation - default -
+column os.channel_uses 3 company_id type uuid not-null t identity - generated - collation - default -
+column os.channel_uses 4 serves type text not-null t identity - generated - collation - default -
+column os.channel_uses 5 client_id type uuid not-null f identity - generated - collation - default -
+column os.channel_uses 6 role type text not-null t identity - generated - collation - default -
+column os.channel_uses 7 starts_at type timestamp with time zone not-null t identity - generated - collation - default now()
+column os.channel_uses 8 ends_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.channels 1 id type uuid not-null t identity - generated - collation - default -
+column os.channels 2 platform type text not-null t identity - generated - collation - default -
+column os.channels 3 platform_ref type text not-null t identity - generated - collation - default -
+column os.channels 4 kind type text not-null t identity - generated - collation - default -
+column os.channels 5 country type text not-null f identity - generated - collation - default -
+column os.channels 6 holder_company_id type uuid not-null f identity - generated - collation - default -
+column os.channels 7 holder_party_id type uuid not-null f identity - generated - collation - default -
+column os.clients 1 id type uuid not-null t identity - generated - collation - default -
+column os.clients 2 company_id type uuid not-null t identity - generated - collation - default -
+column os.clients 3 party_id type uuid not-null t identity - generated - collation - default -
+column os.clients 4 kind type text not-null t identity - generated - collation - default 'client'::text
+column os.companies 1 id type uuid not-null t identity - generated - collation - default -
+column os.companies 2 slug type text not-null t identity - generated - collation - default -
+column os.companies 3 name type text not-null t identity - generated - collation - default -
+column os.companies 4 kind type text not-null t identity - generated - collation - default -
+column os.companies 5 currency type text not-null f identity - generated - collation - default -
+column os.companies 6 jurisdiction type text not-null f identity - generated - collation - default -
+column os.company_legal_homes 1 company_id type uuid not-null t identity - generated - collation - default -
+column os.company_legal_homes 2 company_kind type text not-null t identity - generated - collation - default -
+column os.company_legal_homes 3 starts_on type date not-null t identity - generated - collation - default -
+column os.company_legal_homes 4 legal_company_id type uuid not-null f identity - generated - collation - default -
+column os.company_legal_homes 5 legal_kind type text not-null t identity - generated - collation - default 'legal'::text
+column os.contact_authorities 1 id type uuid not-null t identity - generated - collation - default -
+column os.contact_authorities 2 contact_id type uuid not-null t identity - generated - collation - default -
+column os.contact_authorities 3 relationship_id type uuid not-null t identity - generated - collation - default -
+column os.contact_authorities 4 party_id type uuid not-null t identity - generated - collation - default -
+column os.contact_authorities 5 starts_at type timestamp with time zone not-null t identity - generated - collation - default now()
+column os.contact_authorities 6 ends_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.contacts 1 id type uuid not-null t identity - generated - collation - default -
+column os.contacts 2 party_id type uuid not-null t identity - generated - collation - default -
+column os.contacts 3 name type text not-null f identity - generated - collation - default -
+column os.contacts 4 email type text not-null f identity - generated - collation - default -
+column os.contacts 5 erased_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.liveness 1 id type text not-null t identity - generated - collation - default -
+column os.liveness 2 kind type text not-null t identity - generated - collation - default -
+column os.liveness 3 login type text not-null f identity - generated - collation - default -
+column os.liveness 4 observed_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.liveness 5 observed type text not-null f identity - generated - collation - default -
+column os.liveness 6 failure type text not-null f identity - generated - collation - default -
+column os.liveness 7 readiness type text not-null f identity - generated - collation - default -
+column os.parties 1 id type uuid not-null t identity - generated - collation - default -
+column os.parties 2 kind type text not-null t identity - generated - collation - default -
+column os.parties 3 name type text not-null f identity - generated - collation - default -
+column os.parties 4 erased_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.platforms 1 slug type text not-null t identity - generated - collation - default -
+column os.principals 1 id type uuid not-null t identity - generated - collation - default -
+column os.principals 2 kind type text not-null t identity - generated - collation - default -
+column os.principals 3 login type text not-null f identity - generated - collation - default -
+column os.principals 4 sign_in type uuid not-null f identity - generated - collation - default -
+column os.principals 5 is_ceo type boolean not-null t identity - generated - collation - default false
+column os.realtime_messages 1 id type uuid not-null f identity - generated - collation - default -
+column os.realtime_messages 2 payload type jsonb not-null f identity - generated - collation - default -
+column os.realtime_messages 3 event type text not-null f identity - generated - collation - default -
+column os.realtime_messages 4 topic type text not-null f identity - generated - collation - default -
+column os.realtime_messages 5 private type boolean not-null f identity - generated - collation - default -
+column os.realtime_messages 6 extension type text not-null f identity - generated - collation - default -
+column os.relationship_kinds 1 slug type text not-null t identity - generated - collation - default -
+column os.relationships 1 id type uuid not-null t identity - generated - collation - default -
+column os.relationships 2 company_id type uuid not-null t identity - generated - collation - default -
+column os.relationships 3 party_id type uuid not-null t identity - generated - collation - default -
+column os.relationships 4 kind type text not-null t identity - generated - collation - default -
+column os.relationships 5 client_id type uuid not-null f identity - generated - collation - default -
+column os.relationships 6 starts_at type timestamp with time zone not-null t identity - generated - collation - default now()
+column os.relationships 7 ends_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os_chain.ledger 1 "position" type integer not-null t identity - generated - collation - default -
+column os_chain.ledger 2 file type text not-null t identity - generated - collation - default -
+column os_chain.ledger 3 kind type text not-null t identity - generated - collation - default -
+column os_chain.ledger 4 hash type text not-null t identity - generated - collation - default -
+column os_chain.ledger 5 applied_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os_chain.ledger 6 applied_by type text not-null t identity - generated - collation - default -
+column os_chain.ledger 7 runner_version type text not-null t identity - generated - collation - default -
+column os_clock.bam 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.bam 10 started_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.bam 11 completed_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.bam 2 name type text not-null t identity - generated - collation - default -
+column os_clock.bam 3 version type integer not-null t identity - generated - collation - default -
+column os_clock.bam 4 status type text not-null t identity - generated - collation - default 'pending'::text
+column os_clock.bam 5 queue type text not-null f identity - generated - collation - default -
+column os_clock.bam 6 table_name type text not-null t identity - generated - collation - default -
+column os_clock.bam 7 command type text not-null t identity - generated - collation - default -
+column os_clock.bam 8 error type text not-null f identity - generated - collation - default -
+column os_clock.bam 9 created_on type timestamp with time zone not-null t identity - generated - collation - default clock_timestamp()
+column os_clock.job 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.job 10 retry_delay_max type integer not-null f identity - generated - collation - default -
+column os_clock.job 11 expire_seconds type integer not-null t identity - generated - collation - default 900
+column os_clock.job 12 deletion_seconds type integer not-null t identity - generated - collation - default 604800
+column os_clock.job 13 singleton_key type text not-null f identity - generated - collation - default -
+column os_clock.job 14 singleton_on type timestamp without time zone not-null f identity - generated - collation - default -
+column os_clock.job 15 group_id type text not-null f identity - generated - collation - default -
+column os_clock.job 16 group_tier type text not-null f identity - generated - collation - default -
+column os_clock.job 17 start_after type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job 18 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job 19 started_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 2 name type text not-null t identity - generated - collation - default -
+column os_clock.job 20 completed_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 21 keep_until type timestamp with time zone not-null t identity - generated - collation - default (now() + '336:00:00'::interval)
+column os_clock.job 22 output type jsonb not-null f identity - generated - collation - default -
+column os_clock.job 23 dead_letter type text not-null f identity - generated - collation - default -
+column os_clock.job 24 policy type text not-null f identity - generated - collation - default -
+column os_clock.job 25 heartbeat_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 26 heartbeat_seconds type integer not-null f identity - generated - collation - default -
+column os_clock.job 27 blocked type boolean not-null t identity - generated - collation - default false
+column os_clock.job 28 blocking type boolean not-null t identity - generated - collation - default false
+column os_clock.job 29 pending_dependencies type integer not-null t identity - generated - collation - default 0
+column os_clock.job 3 priority type integer not-null t identity - generated - collation - default 0
+column os_clock.job 30 source_name type text not-null f identity - generated - collation - default -
+column os_clock.job 31 source_id type uuid not-null f identity - generated - collation - default -
+column os_clock.job 32 source_created_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job 33 source_retry_count type integer not-null f identity - generated - collation - default -
+column os_clock.job 4 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.job 5 state type os_clock.job_state not-null t identity - generated - collation - default 'created'::os_clock.job_state
+column os_clock.job 6 retry_limit type integer not-null t identity - generated - collation - default 2
+column os_clock.job 7 retry_count type integer not-null t identity - generated - collation - default 0
+column os_clock.job 8 retry_delay type integer not-null t identity - generated - collation - default 0
+column os_clock.job 9 retry_backoff type boolean not-null t identity - generated - collation - default false
+column os_clock.job_common 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.job_common 10 retry_delay_max type integer not-null f identity - generated - collation - default -
+column os_clock.job_common 11 expire_seconds type integer not-null t identity - generated - collation - default 900
+column os_clock.job_common 12 deletion_seconds type integer not-null t identity - generated - collation - default 604800
+column os_clock.job_common 13 singleton_key type text not-null f identity - generated - collation - default -
+column os_clock.job_common 14 singleton_on type timestamp without time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 15 group_id type text not-null f identity - generated - collation - default -
+column os_clock.job_common 16 group_tier type text not-null f identity - generated - collation - default -
+column os_clock.job_common 17 start_after type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job_common 18 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.job_common 19 started_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 2 name type text not-null t identity - generated - collation - default -
+column os_clock.job_common 20 completed_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 21 keep_until type timestamp with time zone not-null t identity - generated - collation - default (now() + '336:00:00'::interval)
+column os_clock.job_common 22 output type jsonb not-null f identity - generated - collation - default -
+column os_clock.job_common 23 dead_letter type text not-null f identity - generated - collation - default -
+column os_clock.job_common 24 policy type text not-null f identity - generated - collation - default -
+column os_clock.job_common 25 heartbeat_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 26 heartbeat_seconds type integer not-null f identity - generated - collation - default -
+column os_clock.job_common 27 blocked type boolean not-null t identity - generated - collation - default false
+column os_clock.job_common 28 blocking type boolean not-null t identity - generated - collation - default false
+column os_clock.job_common 29 pending_dependencies type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 3 priority type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 30 source_name type text not-null f identity - generated - collation - default -
+column os_clock.job_common 31 source_id type uuid not-null f identity - generated - collation - default -
+column os_clock.job_common 32 source_created_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.job_common 33 source_retry_count type integer not-null f identity - generated - collation - default -
+column os_clock.job_common 4 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.job_common 5 state type os_clock.job_state not-null t identity - generated - collation - default 'created'::os_clock.job_state
+column os_clock.job_common 6 retry_limit type integer not-null t identity - generated - collation - default 2
+column os_clock.job_common 7 retry_count type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 8 retry_delay type integer not-null t identity - generated - collation - default 0
+column os_clock.job_common 9 retry_backoff type boolean not-null t identity - generated - collation - default false
+column os_clock.job_dependency 1 child_name type text not-null t identity - generated - collation - default -
+column os_clock.job_dependency 2 child_id type uuid not-null t identity - generated - collation - default -
+column os_clock.job_dependency 3 parent_name type text not-null t identity - generated - collation - default -
+column os_clock.job_dependency 4 parent_id type uuid not-null t identity - generated - collation - default -
+column os_clock.queue 1 name type text not-null t identity - generated - collation - default -
+column os_clock.queue 10 dead_letter type text not-null f identity - generated - collation - default -
+column os_clock.queue 11 partition type boolean not-null t identity - generated - collation - default -
+column os_clock.queue 12 table_name type text not-null t identity - generated - collation - default -
+column os_clock.queue 13 deferred_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 14 queued_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 15 ready_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 16 warning_queued type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 17 active_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 18 failed_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 19 total_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue 2 policy type text not-null t identity - generated - collation - default -
+column os_clock.queue 20 ready_history type integer[] not-null t identity - generated - collation - default '{}'::integer[]
+column os_clock.queue 21 heartbeat_seconds type integer not-null f identity - generated - collation - default -
+column os_clock.queue 22 notify type boolean not-null t identity - generated - collation - default false
+column os_clock.queue 23 singletons_active type text[] not-null f identity - generated - collation - default -
+column os_clock.queue 24 monitor_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.queue 25 maintain_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.queue 26 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.queue 27 updated_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.queue 3 retry_limit type integer not-null t identity - generated - collation - default -
+column os_clock.queue 4 retry_delay type integer not-null t identity - generated - collation - default -
+column os_clock.queue 5 retry_backoff type boolean not-null t identity - generated - collation - default -
+column os_clock.queue 6 retry_delay_max type integer not-null f identity - generated - collation - default -
+column os_clock.queue 7 expire_seconds type integer not-null t identity - generated - collation - default -
+column os_clock.queue 8 retention_seconds type integer not-null t identity - generated - collation - default -
+column os_clock.queue 9 deletion_seconds type integer not-null t identity - generated - collation - default -
+column os_clock.queue_stats 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.queue_stats 2 name type text not-null t identity - generated - collation - default -
+column os_clock.queue_stats 3 deferred_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 4 queued_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 5 ready_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 6 active_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 7 failed_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 8 total_count type integer not-null t identity - generated - collation - default 0
+column os_clock.queue_stats 9 captured_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.schedule 1 name type text not-null t identity - generated - collation - default -
+column os_clock.schedule 2 key type text not-null t identity - generated - collation - default ''::text
+column os_clock.schedule 3 cron type text not-null t identity - generated - collation - default -
+column os_clock.schedule 4 timezone type text not-null f identity - generated - collation - default -
+column os_clock.schedule 5 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.schedule 6 options type jsonb not-null f identity - generated - collation - default -
+column os_clock.schedule 7 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.schedule 8 updated_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.subscription 1 event type text not-null t identity - generated - collation - default -
+column os_clock.subscription 2 name type text not-null t identity - generated - collation - default -
+column os_clock.subscription 3 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.subscription 4 updated_on type timestamp with time zone not-null t identity - generated - collation - default now()
+column os_clock.version 1 version type integer not-null t identity - generated - collation - default -
+column os_clock.version 2 cron_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.version 3 bam_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.version 4 flow_on type timestamp with time zone not-null f identity - generated - collation - default -
+column os_clock.warning 1 id type uuid not-null t identity - generated - collation - default gen_random_uuid()
+column os_clock.warning 2 type type text not-null t identity - generated - collation - default -
+column os_clock.warning 3 message type text not-null t identity - generated - collation - default -
+column os_clock.warning 4 data type jsonb not-null f identity - generated - collation - default -
+column os_clock.warning 5 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+comment function os.broadcast(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) 00001|door of doors: one private broadcast on an os: topic
+comment function os.fn_actor() 00001|door: the principal of the calling session, or nobody
+comment function os.fn_is_ceo() 00001|door: whether the calling session is the CEO's — true or false, never nothing
+comment function os.liveness_beat() 00001|door: a resident process marks its own row observed, answering
+comment table os.channel_kinds 00001|vocabulary: what an account is for
+comment table os.channel_uses 00001|which company uses a channel, for which of its clients or for its own work, as what, from when to when
+comment table os.channels 00001|one real account or front on a platform, one row in the holding, with whose account it is
+comment table os.clients 00001|the client relationship, one per company and party, under the relationship's own key: the row every client column points at
+comment table os.companies 00001|the holding's own units: the holding itself, one row, and each legal company and each brand of it
+comment table os.company_legal_homes 00001|which legal company contracts, invoices and is paid for a brand or for the holding, from which day
+comment table os.contact_authorities 00001|which contact may speak for its party, in which one relationship, from when to when
+comment table os.contacts 00001|a party's people
+comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
+comment table os.parties 00001|everyone outside the holding that it deals with by name: one row per person or organisation, whichever of its companies meets it
+comment table os.platforms 00001|vocabulary: where an account can stand
+comment table os.principals 00001|who acts: a row for each human, service, agent and outsider, saying what it stands for
+comment table os.relationship_kinds 00001|vocabulary: what a company of the holding can have with a party
+comment table os.relationships 00001|what a company has with a party: dated rows by kind, one open at a time for a kind, several kinds side by side
+comment view os.realtime_messages 00001|the platform's realtime.messages under a name of os: the owner inserts through it and reads nothing
+constraint os.channel_kinds channel_kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
+constraint os.channel_kinds channel_kinds_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.channel_uses channel_uses_channel_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (channel_id) REFERENCES os.channels(id)
+constraint os.channel_uses channel_uses_client_check type c deferrable f deferred f validated t def CHECK (((serves = 'client'::text) = (client_id IS NOT NULL)))
+constraint os.channel_uses channel_uses_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, client_id) REFERENCES os.clients(company_id, id)
+constraint os.channel_uses channel_uses_company_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id) REFERENCES os.companies(id)
+constraint os.channel_uses channel_uses_company_id_key type u deferrable f deferred f validated t def UNIQUE (company_id, id)
+constraint os.channel_uses channel_uses_ends_check type c deferrable f deferred f validated t def CHECK ((ends_at > starts_at))
+constraint os.channel_uses channel_uses_finite_check type c deferrable f deferred f validated t def CHECK ((isfinite(starts_at) AND isfinite(ends_at)))
+constraint os.channel_uses channel_uses_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.channel_uses channel_uses_role_check type c deferrable f deferred f validated t def CHECK ((role = ANY (ARRAY['owner'::text, 'manager'::text, 'staff'::text, 'reader'::text])))
+constraint os.channel_uses channel_uses_serves_check type c deferrable f deferred f validated t def CHECK ((serves = ANY (ARRAY['client'::text, 'own'::text])))
+constraint os.channels channels_account_key type u deferrable f deferred f validated t def UNIQUE (platform, platform_ref)
+constraint os.channels channels_country_check type c deferrable f deferred f validated t def CHECK ((country ~ '^[A-Z]{2}$'::text))
+constraint os.channels channels_holder_check type c deferrable f deferred f validated t def CHECK ((num_nonnulls(holder_company_id, holder_party_id) = 1))
+constraint os.channels channels_holder_company_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (holder_company_id) REFERENCES os.companies(id)
+constraint os.channels channels_holder_party_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (holder_party_id) REFERENCES os.parties(id)
+constraint os.channels channels_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind) REFERENCES os.channel_kinds(slug)
+constraint os.channels channels_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.channels channels_platform_fkey type f deferrable f deferred f validated t def FOREIGN KEY (platform) REFERENCES os.platforms(slug)
+constraint os.channels channels_ref_case_check type c deferrable f deferred f validated t def CHECK (((platform <> ALL (ARRAY['mail'::text, 'web'::text])) OR (platform_ref !~ '[A-Z]'::text)))
+constraint os.channels channels_ref_check type c deferrable f deferred f validated t def CHECK (((platform_ref <> ''::text) AND (platform_ref !~ '[[:space:]]'::text)))
+constraint os.clients clients_company_id_key type u deferrable f deferred f validated t def UNIQUE (company_id, id)
+constraint os.clients clients_kind_check type c deferrable f deferred f validated t def CHECK ((kind = 'client'::text))
+constraint os.clients clients_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.clients clients_relationship_fkey type f deferrable f deferred f validated t def FOREIGN KEY (id, company_id, party_id, kind) REFERENCES os.relationships(id, company_id, party_id, kind)
+constraint os.companies companies_currency_check type c deferrable f deferred f validated t def CHECK ((currency ~ '^[A-Z]{3}$'::text))
+constraint os.companies companies_id_kind_key type u deferrable f deferred f validated t def UNIQUE (id, kind)
+constraint os.companies companies_jurisdiction_check type c deferrable f deferred f validated t def CHECK ((jurisdiction ~ '^[A-Z]{2}(-[A-Z0-9]{1,3})?$'::text))
+constraint os.companies companies_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['holding'::text, 'legal'::text, 'brand'::text])))
+constraint os.companies companies_legal_check type c deferrable f deferred f validated t def CHECK (((kind <> 'legal'::text) OR ((currency IS NOT NULL) AND (jurisdiction IS NOT NULL))))
+constraint os.companies companies_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.companies companies_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.companies companies_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.companies companies_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.company_legal_homes company_legal_homes_company_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, company_kind) REFERENCES os.companies(id, kind)
+constraint os.company_legal_homes company_legal_homes_company_kind_check type c deferrable f deferred f validated t def CHECK ((company_kind = ANY (ARRAY['holding'::text, 'brand'::text])))
+constraint os.company_legal_homes company_legal_homes_legal_fkey type f deferrable f deferred f validated t def FOREIGN KEY (legal_company_id, legal_kind) REFERENCES os.companies(id, kind)
+constraint os.company_legal_homes company_legal_homes_legal_kind_check type c deferrable f deferred f validated t def CHECK ((legal_kind = 'legal'::text))
+constraint os.company_legal_homes company_legal_homes_pkey type p deferrable f deferred f validated t def PRIMARY KEY (company_id, starts_on)
+constraint os.company_legal_homes company_legal_homes_starts_check type c deferrable f deferred f validated t def CHECK (isfinite(starts_on))
+constraint os.contact_authorities contact_authorities_contact_fkey type f deferrable f deferred f validated t def FOREIGN KEY (contact_id, party_id) REFERENCES os.contacts(id, party_id)
+constraint os.contact_authorities contact_authorities_ends_check type c deferrable f deferred f validated t def CHECK ((ends_at > starts_at))
+constraint os.contact_authorities contact_authorities_finite_check type c deferrable f deferred f validated t def CHECK ((isfinite(starts_at) AND isfinite(ends_at)))
+constraint os.contact_authorities contact_authorities_id_relationship_key type u deferrable f deferred f validated t def UNIQUE (id, relationship_id)
+constraint os.contact_authorities contact_authorities_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.contact_authorities contact_authorities_relationship_fkey type f deferrable f deferred f validated t def FOREIGN KEY (relationship_id, party_id) REFERENCES os.relationships(id, party_id)
+constraint os.contacts contacts_email_check type c deferrable f deferred f validated t def CHECK (((email ~ '^[^@[:space:]]+@[^@[:space:]]+$'::text) AND (email !~ '[A-Z]'::text)))
+constraint os.contacts contacts_erased_check type c deferrable f deferred f validated t def CHECK (\nCASE\n    WHEN (erased_at IS NULL) THEN (name IS NOT NULL)\n    ELSE ((name IS NULL) AND (email IS NULL))\nEND)
+constraint os.contacts contacts_id_party_key type u deferrable f deferred f validated t def UNIQUE (id, party_id)
+constraint os.contacts contacts_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.contacts contacts_party_email_key type u deferrable f deferred f validated t def UNIQUE (party_id, email)
+constraint os.contacts contacts_party_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (party_id) REFERENCES os.parties(id)
+constraint os.contacts contacts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))
+constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))
+constraint os.liveness liveness_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['process'::text, 'lane'::text, 'channel_link'::text, 'connector'::text, 'tool_server'::text, 'model_door'::text])))
+constraint os.liveness liveness_login_check type c deferrable f deferred f validated t def CHECK ((((kind = 'process'::text) = (login IS NOT NULL)) AND (login <> ''::text)))
+constraint os.liveness liveness_login_key type u deferrable f deferred f validated t def UNIQUE (login)
+constraint os.liveness liveness_observed_at_check type c deferrable f deferred f validated t def CHECK ((((observed_at IS NULL) = (observed IS NULL)) AND isfinite(observed_at)))
+constraint os.liveness liveness_observed_check type c deferrable f deferred f validated t def CHECK ((observed = ANY (ARRAY['answers'::text, 'failed'::text, 'unknown'::text])))
+constraint os.liveness liveness_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.liveness liveness_readiness_check type c deferrable f deferred f validated t def CHECK ((readiness = ANY (ARRAY['free'::text, 'full'::text])))
+constraint os.parties parties_erased_check type c deferrable f deferred f validated t def CHECK (((name IS NULL) = (erased_at IS NOT NULL)))
+constraint os.parties parties_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['person'::text, 'organisation'::text])))
+constraint os.parties parties_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.parties parties_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.platforms platforms_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
+constraint os.platforms platforms_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.principals principals_ceo_check type c deferrable f deferred f validated t def CHECK (((kind = 'human'::text) OR (NOT is_ceo)))
+constraint os.principals principals_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['human'::text, 'service'::text, 'agent'::text, 'external'::text])))
+constraint os.principals principals_login_check type c deferrable f deferred f validated t def CHECK ((login <> ''::text))
+constraint os.principals principals_login_key type u deferrable f deferred f validated t def UNIQUE (login)
+constraint os.principals principals_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.principals principals_sign_in_key type u deferrable f deferred f validated t def UNIQUE (sign_in)
+constraint os.principals principals_stands_for_check type c deferrable f deferred f validated t def CHECK (\nCASE kind\n    WHEN 'service'::text THEN ((login IS NOT NULL) AND (sign_in IS NULL))\n    WHEN 'human'::text THEN (login IS NULL)\n    ELSE false\nEND)
+constraint os.relationship_kinds relationship_kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
+constraint os.relationship_kinds relationship_kinds_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.relationships relationships_client_check type c deferrable f deferred f validated t def CHECK (((kind <> 'client'::text) OR (ends_at IS NULL)))
+constraint os.relationships relationships_client_fkey type f deferrable t deferred t validated t def FOREIGN KEY (client_id) REFERENCES os.clients(id) DEFERRABLE INITIALLY DEFERRED
+constraint os.relationships relationships_client_id_check type c deferrable f deferred f validated t def CHECK (\nCASE\n    WHEN (kind = 'client'::text) THEN ((client_id IS NOT NULL) AND (client_id = id))\n    ELSE (client_id IS NULL)\nEND)
+constraint os.relationships relationships_client_key type u deferrable f deferred f validated t def UNIQUE (id, company_id, party_id, kind)
+constraint os.relationships relationships_company_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id) REFERENCES os.companies(id)
+constraint os.relationships relationships_ends_check type c deferrable f deferred f validated t def CHECK ((ends_at > starts_at))
+constraint os.relationships relationships_finite_check type c deferrable f deferred f validated t def CHECK ((isfinite(starts_at) AND isfinite(ends_at)))
+constraint os.relationships relationships_id_party_key type u deferrable f deferred f validated t def UNIQUE (id, party_id)
+constraint os.relationships relationships_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind) REFERENCES os.relationship_kinds(slug)
+constraint os.relationships relationships_party_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (party_id) REFERENCES os.parties(id)
+constraint os.relationships relationships_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os_chain.ledger ledger_file_key type u deferrable f deferred f validated t def UNIQUE (file)
+constraint os_chain.ledger ledger_hash_check type c deferrable f deferred f validated t def CHECK ((hash ~ '^[0-9a-f]{64}$'::text))
+constraint os_chain.ledger ledger_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['ledger'::text, 'schema'::text])))
+constraint os_chain.ledger ledger_pkey type p deferrable f deferred f validated t def PRIMARY KEY ("position")
+constraint os_chain.ledger ledger_position_check type c deferrable f deferred f validated t def CHECK (("position" >= 0))
+constraint os_clock.bam bam_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os_clock.job job_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name, id)
+constraint os_clock.job_common dlq_fkey type f deferrable t deferred t validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED
+constraint os_clock.job_common job_common_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name, id)
+constraint os_clock.job_common job_key_strict_fifo_singleton_key_check type c deferrable f deferred f validated t def CHECK ((NOT ((policy = 'key_strict_fifo'::text) AND (singleton_key IS NULL))))
+constraint os_clock.job_common q_fkey type f deferrable t deferred t validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED
+constraint os_clock.job_dependency job_dependency_pkey type p deferrable f deferred f validated t def PRIMARY KEY (child_name, child_id, parent_name, parent_id)
+constraint os_clock.queue queue_check type c deferrable f deferred f validated t def CHECK ((dead_letter IS DISTINCT FROM name))
+constraint os_clock.queue queue_dead_letter_fkey type f deferrable f deferred f validated t def FOREIGN KEY (dead_letter) REFERENCES os_clock.queue(name)
+constraint os_clock.queue queue_in_job_common type c deferrable f deferred f validated t def CHECK (((NOT partition) AND (table_name = 'job_common'::text)))
+constraint os_clock.queue queue_name_plain type c deferrable f deferred f validated t def CHECK ((name ~ '^[A-Za-z0-9_./-]+$'::text))
+constraint os_clock.queue queue_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name)
+constraint os_clock.queue_stats queue_stats_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id, captured_on)
+constraint os_clock.schedule schedule_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE CASCADE
+constraint os_clock.schedule schedule_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name, key)
+constraint os_clock.subscription subscription_name_fkey type f deferrable f deferred f validated t def FOREIGN KEY (name) REFERENCES os_clock.queue(name) ON DELETE CASCADE
+constraint os_clock.subscription subscription_pkey type p deferrable f deferred f validated t def PRIMARY KEY (event, name)
+constraint os_clock.version version_pkey type p deferrable f deferred f validated t def PRIMARY KEY (version)
+constraint os_clock.warning warning_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+database postgres owner postgres encoding UTF8 collate en_US.UTF-8 ctype en_US.UTF-8 connlimit -1
+default-acl for os_owner in * on T to os_owner USAGE option f
+default-acl for os_owner in * on f to os_owner EXECUTE option f
+enum-label os_clock.job_state 1 'created'
+enum-label os_clock.job_state 2 'retry'
+enum-label os_clock.job_state 3 'active'
+enum-label os_clock.job_state 4 'completed'
+enum-label os_clock.job_state 5 'cancelled'
+enum-label os_clock.job_state 6 'failed'
+function os.broadcast(text,text,jsonb) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.fn_actor() kind f owner os_owner language sql returns uuid definer t volatility s strict f parallel u leakproof f cost 100 rows 0
+function os.fn_is_ceo() kind f owner os_owner language sql returns boolean definer t volatility s strict f parallel u leakproof f cost 100 rows 0
+function os.liveness_beat() kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.create_queue(text,jsonb) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.delete_queue(text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.job_table_format(text,text) kind f owner os_owner language sql returns text definer f volatility i strict f parallel u leakproof f cost 100 rows 0
+function os_clock.job_table_run(text,text,text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function os_clock.job_table_run_async(text,integer,text,text,text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function-arguments os.broadcast(text,text,jsonb) topic text, event text, payload jsonb
+function-arguments os_clock.create_queue(text,jsonb) queue_name text, options jsonb
+function-arguments os_clock.delete_queue(text) queue_name text
+function-arguments os_clock.job_table_format(text,text) command text, table_name text
+function-arguments os_clock.job_table_run(text,text,text) command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text
+function-arguments os_clock.job_table_run_async(text,integer,text,text,text) command_name text, version integer, command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text
+function-body os.broadcast(text,text,jsonb) 00001|
+function-body os.broadcast(text,text,jsonb) 00002|declare
+function-body os.broadcast(text,text,jsonb) 00003|  made_id pg_catalog.uuid := pg_catalog.gen_random_uuid();
+function-body os.broadcast(text,text,jsonb) 00004|begin
+function-body os.broadcast(text,text,jsonb) 00005|  if topic is null or pg_catalog.left(topic, 3) <> 'os:' or pg_catalog.length(topic) < 4 then
+function-body os.broadcast(text,text,jsonb) 00006|    raise exception 'os.broadcast: the topic % is not a topic of os', pg_catalog.quote_nullable(topic)
+function-body os.broadcast(text,text,jsonb) 00007|      using errcode = 'invalid_parameter_value';
+function-body os.broadcast(text,text,jsonb) 00008|  end if;
+function-body os.broadcast(text,text,jsonb) 00009|  if event is null or event = '' then
+function-body os.broadcast(text,text,jsonb) 00010|    raise exception 'os.broadcast: a message names its event' using errcode = 'invalid_parameter_value';
+function-body os.broadcast(text,text,jsonb) 00011|  end if;
+function-body os.broadcast(text,text,jsonb) 00012|  if payload is null or pg_catalog.jsonb_typeof(payload) <> 'object' then
+function-body os.broadcast(text,text,jsonb) 00013|    raise exception 'os.broadcast: the payload is an object' using errcode = 'invalid_parameter_value';
+function-body os.broadcast(text,text,jsonb) 00014|  end if;
+function-body os.broadcast(text,text,jsonb) 00015|  insert into os.realtime_messages (id, payload, event, topic, private, extension)
+function-body os.broadcast(text,text,jsonb) 00016|  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast');
+function-body os.broadcast(text,text,jsonb) 00017|end
+function-body os.broadcast(text,text,jsonb) 00018|
+function-body os.fn_actor() 00001|
+function-body os.fn_actor() 00002|  select case
+function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+function-body os.fn_actor() 00004|      select p.id
+function-body os.fn_actor() 00005|        from os.principals p
+function-body os.fn_actor() 00006|       where p.kind = 'human'
+function-body os.fn_actor() 00007|         and p.sign_in = (
+function-body os.fn_actor() 00008|           select case
+function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
+function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
+function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
+function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
+function-body os.fn_actor() 00013|                  end
+function-body os.fn_actor() 00014|             from (select case
+function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+function-body os.fn_actor() 00018|                          end as claims) said))
+function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+function-body os.fn_actor() 00020|  end
+function-body os.fn_actor() 00021|
+function-body os.fn_is_ceo() 00001|
+function-body os.fn_is_ceo() 00002|  select exists (select 1 from os.principals p where p.id = os.fn_actor() and p.is_ceo)
+function-body os.fn_is_ceo() 00003|
+function-body os.liveness_beat() 00001|
+function-body os.liveness_beat() 00002|begin
+function-body os.liveness_beat() 00003|  update os.liveness
+function-body os.liveness_beat() 00004|     set observed_at = pg_catalog.clock_timestamp(), observed = 'answers', failure = null
+function-body os.liveness_beat() 00005|   where login = session_user;
+function-body os.liveness_beat() 00006|  if not found then
+function-body os.liveness_beat() 00007|    raise exception 'liveness_beat: the login % has no row in os.liveness', session_user
+function-body os.liveness_beat() 00008|      using errcode = 'no_data_found';
+function-body os.liveness_beat() 00009|  end if;
+function-body os.liveness_beat() 00010|end
+function-body os.liveness_beat() 00011|
+function-body os_clock.create_queue(text,jsonb) 00001|
+function-body os_clock.create_queue(text,jsonb) 00002|    DECLARE
+function-body os_clock.create_queue(text,jsonb) 00003|      tablename varchar := CASE WHEN options->>'partition' = 'true'
+function-body os_clock.create_queue(text,jsonb) 00004|                            THEN 'j' || encode(sha224(queue_name::bytea), 'hex')
+function-body os_clock.create_queue(text,jsonb) 00005|                            ELSE 'job_common'
+function-body os_clock.create_queue(text,jsonb) 00006|                            END;
+function-body os_clock.create_queue(text,jsonb) 00007|      queue_created_on timestamptz;
+function-body os_clock.create_queue(text,jsonb) 00008|    BEGIN
+function-body os_clock.create_queue(text,jsonb) 00009|
+function-body os_clock.create_queue(text,jsonb) 00010|      WITH q as (
+function-body os_clock.create_queue(text,jsonb) 00011|        INSERT INTO os_clock.queue (
+function-body os_clock.create_queue(text,jsonb) 00012|          name,
+function-body os_clock.create_queue(text,jsonb) 00013|          policy,
+function-body os_clock.create_queue(text,jsonb) 00014|          retry_limit,
+function-body os_clock.create_queue(text,jsonb) 00015|          retry_delay,
+function-body os_clock.create_queue(text,jsonb) 00016|          retry_backoff,
+function-body os_clock.create_queue(text,jsonb) 00017|          retry_delay_max,
+function-body os_clock.create_queue(text,jsonb) 00018|          expire_seconds,
+function-body os_clock.create_queue(text,jsonb) 00019|          retention_seconds,
+function-body os_clock.create_queue(text,jsonb) 00020|          deletion_seconds,
+function-body os_clock.create_queue(text,jsonb) 00021|          warning_queued,
+function-body os_clock.create_queue(text,jsonb) 00022|          dead_letter,
+function-body os_clock.create_queue(text,jsonb) 00023|          partition,
+function-body os_clock.create_queue(text,jsonb) 00024|          table_name,
+function-body os_clock.create_queue(text,jsonb) 00025|          heartbeat_seconds,
+function-body os_clock.create_queue(text,jsonb) 00026|          notify
+function-body os_clock.create_queue(text,jsonb) 00027|        )
+function-body os_clock.create_queue(text,jsonb) 00028|        VALUES (
+function-body os_clock.create_queue(text,jsonb) 00029|          queue_name,
+function-body os_clock.create_queue(text,jsonb) 00030|          options->>'policy',
+function-body os_clock.create_queue(text,jsonb) 00031|          COALESCE((options->>'retryLimit')::int, 2),
+function-body os_clock.create_queue(text,jsonb) 00032|          COALESCE((options->>'retryDelay')::int, 0),
+function-body os_clock.create_queue(text,jsonb) 00033|          COALESCE((options->>'retryBackoff')::bool, false),
+function-body os_clock.create_queue(text,jsonb) 00034|          (options->>'retryDelayMax')::int,
+function-body os_clock.create_queue(text,jsonb) 00035|          COALESCE((options->>'expireInSeconds')::int, 900),
+function-body os_clock.create_queue(text,jsonb) 00036|          COALESCE((options->>'retentionSeconds')::int, 1209600),
+function-body os_clock.create_queue(text,jsonb) 00037|          COALESCE((options->>'deleteAfterSeconds')::int, 604800),
+function-body os_clock.create_queue(text,jsonb) 00038|          COALESCE((options->>'warningQueueSize')::int, 0),
+function-body os_clock.create_queue(text,jsonb) 00039|          options->>'deadLetter',
+function-body os_clock.create_queue(text,jsonb) 00040|          COALESCE((options->>'partition')::bool, false),
+function-body os_clock.create_queue(text,jsonb) 00041|          tablename,
+function-body os_clock.create_queue(text,jsonb) 00042|          (options->>'heartbeatSeconds')::int,
+function-body os_clock.create_queue(text,jsonb) 00043|          COALESCE((options->>'notify')::bool, false)
+function-body os_clock.create_queue(text,jsonb) 00044|        )
+function-body os_clock.create_queue(text,jsonb) 00045|        ON CONFLICT DO NOTHING
+function-body os_clock.create_queue(text,jsonb) 00046|        RETURNING created_on
+function-body os_clock.create_queue(text,jsonb) 00047|      )
+function-body os_clock.create_queue(text,jsonb) 00048|      SELECT created_on into queue_created_on from q;
+function-body os_clock.create_queue(text,jsonb) 00049|
+function-body os_clock.create_queue(text,jsonb) 00050|      IF queue_created_on IS NULL OR options->>'partition' IS DISTINCT FROM 'true' THEN
+function-body os_clock.create_queue(text,jsonb) 00051|        RETURN;
+function-body os_clock.create_queue(text,jsonb) 00052|      END IF;
+function-body os_clock.create_queue(text,jsonb) 00053|
+function-body os_clock.create_queue(text,jsonb) 00054|      EXECUTE format('CREATE TABLE os_clock.%I (LIKE os_clock.job INCLUDING DEFAULTS)', tablename);
+function-body os_clock.create_queue(text,jsonb) 00055|
+function-body os_clock.create_queue(text,jsonb) 00056|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD PRIMARY KEY (name, id)$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00057|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT q_fkey FOREIGN KEY (name) REFERENCES os_clock.queue (name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00058|      EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT dlq_fkey FOREIGN KEY (dead_letter) REFERENCES os_clock.queue (name) ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00059|
+function-body os_clock.create_queue(text,jsonb) 00060|      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i5 ON os_clock.job (name, start_after) WHERE state < 'active' AND NOT blocked$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00061|      EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i4 ON os_clock.job (name, singleton_on, COALESCE(singleton_key, '')) WHERE state <> 'cancelled' AND singleton_on IS NOT NULL$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00062|      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i7 ON os_clock.job (name, group_id) WHERE state = 'active' AND group_id IS NOT NULL$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00063|      EXECUTE os_clock.job_table_format($cmd$CREATE INDEX job_i9 ON os_clock.job (name, id) WHERE blocking AND state = 'completed'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00064|
+function-body os_clock.create_queue(text,jsonb) 00065|      IF options->>'policy' = 'short' THEN
+function-body os_clock.create_queue(text,jsonb) 00066|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i1 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state = 'created' AND policy = 'short'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00067|      ELSIF options->>'policy' = 'singleton' THEN
+function-body os_clock.create_queue(text,jsonb) 00068|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i2 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state = 'active' AND policy = 'singleton'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00069|      ELSIF options->>'policy' = 'stately' THEN
+function-body os_clock.create_queue(text,jsonb) 00070|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i3 ON os_clock.job (name, state, COALESCE(singleton_key, '')) WHERE state <= 'active' AND policy = 'stately'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00071|      ELSIF options->>'policy' = 'exclusive' THEN
+function-body os_clock.create_queue(text,jsonb) 00072|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i6 ON os_clock.job (name, COALESCE(singleton_key, '')) WHERE state <= 'active' AND policy = 'exclusive'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00073|      ELSIF options->>'policy' = 'key_strict_fifo' THEN
+function-body os_clock.create_queue(text,jsonb) 00074|        EXECUTE os_clock.job_table_format($cmd$CREATE UNIQUE INDEX job_i8 ON os_clock.job (name, singleton_key) WHERE state IN ('active', 'retry', 'failed') AND policy = 'key_strict_fifo'$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00075|        EXECUTE os_clock.job_table_format($cmd$ALTER TABLE os_clock.job ADD CONSTRAINT job_key_strict_fifo_singleton_key_check CHECK (NOT (policy = 'key_strict_fifo' AND singleton_key IS NULL))$cmd$, tablename);
+function-body os_clock.create_queue(text,jsonb) 00076|      END IF;
+function-body os_clock.create_queue(text,jsonb) 00077|
+function-body os_clock.create_queue(text,jsonb) 00078|      EXECUTE format('ALTER TABLE os_clock.%I ADD CONSTRAINT cjc CHECK (name=%L)', tablename, queue_name);
+function-body os_clock.create_queue(text,jsonb) 00079|      EXECUTE format('ALTER TABLE os_clock.job ATTACH PARTITION os_clock.%I FOR VALUES IN (%L)', tablename, queue_name);
+function-body os_clock.create_queue(text,jsonb) 00080|    END;
+function-body os_clock.create_queue(text,jsonb) 00081|    
+function-body os_clock.delete_queue(text) 00001|
+function-body os_clock.delete_queue(text) 00002|    DECLARE
+function-body os_clock.delete_queue(text) 00003|      v_table varchar;
+function-body os_clock.delete_queue(text) 00004|      v_partition bool;
+function-body os_clock.delete_queue(text) 00005|    BEGIN
+function-body os_clock.delete_queue(text) 00006|      
+function-body os_clock.delete_queue(text) 00007|      SELECT table_name, partition
+function-body os_clock.delete_queue(text) 00008|      FROM os_clock.queue
+function-body os_clock.delete_queue(text) 00009|      WHERE name = queue_name
+function-body os_clock.delete_queue(text) 00010|      INTO v_table, v_partition;
+function-body os_clock.delete_queue(text) 00011|
+function-body os_clock.delete_queue(text) 00012|      IF v_partition THEN
+function-body os_clock.delete_queue(text) 00013|        EXECUTE format('DROP TABLE IF EXISTS os_clock.%I', v_table);
+function-body os_clock.delete_queue(text) 00014|      ELSE
+function-body os_clock.delete_queue(text) 00015|        EXECUTE format('DELETE FROM os_clock.%I WHERE name = %L', v_table, queue_name);
+function-body os_clock.delete_queue(text) 00016|      END IF;
+function-body os_clock.delete_queue(text) 00017|    
+function-body os_clock.delete_queue(text) 00018|      DELETE FROM os_clock.queue WHERE name = queue_name;
+function-body os_clock.delete_queue(text) 00019|    END;
+function-body os_clock.delete_queue(text) 00020|    
+function-body os_clock.job_table_format(text,text) 00001|
+function-body os_clock.job_table_format(text,text) 00002|      SELECT format(
+function-body os_clock.job_table_format(text,text) 00003|        replace(
+function-body os_clock.job_table_format(text,text) 00004|          replace(command, '.job', '.%1$I'),
+function-body os_clock.job_table_format(text,text) 00005|          'job_i', '%1$s_i'
+function-body os_clock.job_table_format(text,text) 00006|        ),
+function-body os_clock.job_table_format(text,text) 00007|        table_name
+function-body os_clock.job_table_format(text,text) 00008|      );
+function-body os_clock.job_table_format(text,text) 00009|    
+function-body os_clock.job_table_run(text,text,text) 00001|
+function-body os_clock.job_table_run(text,text,text) 00002|    DECLARE
+function-body os_clock.job_table_run(text,text,text) 00003|      tbl RECORD;
+function-body os_clock.job_table_run(text,text,text) 00004|    BEGIN
+function-body os_clock.job_table_run(text,text,text) 00005|      IF queue_name IS NOT NULL THEN
+function-body os_clock.job_table_run(text,text,text) 00006|        SELECT table_name INTO tbl_name FROM os_clock.queue WHERE name = queue_name;
+function-body os_clock.job_table_run(text,text,text) 00007|      END IF;
+function-body os_clock.job_table_run(text,text,text) 00008|
+function-body os_clock.job_table_run(text,text,text) 00009|      IF tbl_name IS NOT NULL THEN
+function-body os_clock.job_table_run(text,text,text) 00010|        EXECUTE os_clock.job_table_format(command, tbl_name);
+function-body os_clock.job_table_run(text,text,text) 00011|        RETURN;
+function-body os_clock.job_table_run(text,text,text) 00012|      END IF;
+function-body os_clock.job_table_run(text,text,text) 00013|
+function-body os_clock.job_table_run(text,text,text) 00014|      EXECUTE os_clock.job_table_format(command, 'job_common');
+function-body os_clock.job_table_run(text,text,text) 00015|
+function-body os_clock.job_table_run(text,text,text) 00016|      FOR tbl IN SELECT table_name FROM os_clock.queue WHERE partition = true
+function-body os_clock.job_table_run(text,text,text) 00017|      LOOP
+function-body os_clock.job_table_run(text,text,text) 00018|        EXECUTE os_clock.job_table_format(command, tbl.table_name);
+function-body os_clock.job_table_run(text,text,text) 00019|      END LOOP;
+function-body os_clock.job_table_run(text,text,text) 00020|    END;
+function-body os_clock.job_table_run(text,text,text) 00021|    
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00001|
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00002|    BEGIN
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00003|      IF queue_name IS NOT NULL THEN
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00004|        SELECT table_name INTO tbl_name FROM os_clock.queue WHERE name = queue_name;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00005|      END IF;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00006|
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00007|      IF tbl_name IS NOT NULL THEN
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00008|        INSERT INTO os_clock.bam (name, version, status, queue, table_name, command)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00009|        VALUES (
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00010|          command_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00011|          version,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00012|          'pending',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00013|          queue_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00014|          tbl_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00015|          os_clock.job_table_format(command, tbl_name)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00016|        );
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00017|        RETURN;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00018|      END IF;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00019|
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00020|      INSERT INTO os_clock.bam (name, version, status, queue, table_name, command)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00021|      SELECT
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00022|        command_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00023|        version,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00024|        'pending',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00025|        NULL,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00026|        'job_common',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00027|        os_clock.job_table_format(command, 'job_common')
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00028|      UNION ALL
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00029|      SELECT
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00030|        command_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00031|        version,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00032|        'pending',
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00033|        queue.name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00034|        queue.table_name,
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00035|        os_clock.job_table_format(command, queue.table_name)
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00036|      FROM os_clock.queue
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00037|      WHERE partition = true;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00038|    END;
+function-body os_clock.job_table_run_async(text,integer,text,text,text) 00039|    
+function-setting os.broadcast(text,text,jsonb) search_path=pg_catalog, pg_temp
+function-setting os.fn_actor() search_path=pg_catalog, pg_temp
+function-setting os.fn_is_ceo() search_path=pg_catalog, pg_temp
+function-setting os.liveness_beat() search_path=pg_catalog, pg_temp
+grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
+grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
+grant database postgres to PUBLIC CONNECT option f by postgres stored
+grant database postgres to PUBLIC TEMPORARY option f by postgres stored
+grant database postgres to dashboard_user CONNECT option f by postgres stored
+grant database postgres to dashboard_user CREATE option f by postgres stored
+grant database postgres to dashboard_user TEMPORARY option f by postgres stored
+grant database postgres to postgres CONNECT option f by postgres stored
+grant database postgres to postgres CREATE option f by postgres stored
+grant database postgres to postgres TEMPORARY option f by postgres stored
+grant database postgres to supabase_etl_admin CREATE option f by postgres stored
+grant database postgres to supabase_storage_admin CREATE option f by postgres stored
+grant function os.broadcast(text,text,jsonb) to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_actor() to os_engine EXECUTE option f by os_owner stored
+grant function os.fn_actor() to os_executor EXECUTE option f by os_owner stored
+grant function os.fn_actor() to os_intake EXECUTE option f by os_owner stored
+grant function os.fn_actor() to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_is_ceo() to authenticated EXECUTE option f by os_owner stored
+grant function os.fn_is_ceo() to os_owner EXECUTE option f by os_owner stored
+grant function os.liveness_beat() to os_engine EXECUTE option f by os_owner stored
+grant function os.liveness_beat() to os_executor EXECUTE option f by os_owner stored
+grant function os.liveness_beat() to os_intake EXECUTE option f by os_owner stored
+grant function os.liveness_beat() to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.create_queue(text,jsonb) to os_engine EXECUTE option f by os_owner stored
+grant function os_clock.create_queue(text,jsonb) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.delete_queue(text) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.job_table_format(text,text) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.job_table_run(text,text,text) to os_owner EXECUTE option f by os_owner stored
+grant function os_clock.job_table_run_async(text,integer,text,text,text) to os_owner EXECUTE option f by os_owner stored
+grant relation os.channel_kinds to os_owner DELETE option f by os_owner default
+grant relation os.channel_kinds to os_owner INSERT option f by os_owner default
+grant relation os.channel_kinds to os_owner MAINTAIN option f by os_owner default
+grant relation os.channel_kinds to os_owner REFERENCES option f by os_owner default
+grant relation os.channel_kinds to os_owner SELECT option f by os_owner default
+grant relation os.channel_kinds to os_owner TRIGGER option f by os_owner default
+grant relation os.channel_kinds to os_owner TRUNCATE option f by os_owner default
+grant relation os.channel_kinds to os_owner UPDATE option f by os_owner default
+grant relation os.channel_uses to os_owner DELETE option f by os_owner default
+grant relation os.channel_uses to os_owner INSERT option f by os_owner default
+grant relation os.channel_uses to os_owner MAINTAIN option f by os_owner default
+grant relation os.channel_uses to os_owner REFERENCES option f by os_owner default
+grant relation os.channel_uses to os_owner SELECT option f by os_owner default
+grant relation os.channel_uses to os_owner TRIGGER option f by os_owner default
+grant relation os.channel_uses to os_owner TRUNCATE option f by os_owner default
+grant relation os.channel_uses to os_owner UPDATE option f by os_owner default
+grant relation os.channels to os_owner DELETE option f by os_owner default
+grant relation os.channels to os_owner INSERT option f by os_owner default
+grant relation os.channels to os_owner MAINTAIN option f by os_owner default
+grant relation os.channels to os_owner REFERENCES option f by os_owner default
+grant relation os.channels to os_owner SELECT option f by os_owner default
+grant relation os.channels to os_owner TRIGGER option f by os_owner default
+grant relation os.channels to os_owner TRUNCATE option f by os_owner default
+grant relation os.channels to os_owner UPDATE option f by os_owner default
+grant relation os.clients to os_owner DELETE option f by os_owner default
+grant relation os.clients to os_owner INSERT option f by os_owner default
+grant relation os.clients to os_owner MAINTAIN option f by os_owner default
+grant relation os.clients to os_owner REFERENCES option f by os_owner default
+grant relation os.clients to os_owner SELECT option f by os_owner default
+grant relation os.clients to os_owner TRIGGER option f by os_owner default
+grant relation os.clients to os_owner TRUNCATE option f by os_owner default
+grant relation os.clients to os_owner UPDATE option f by os_owner default
+grant relation os.companies to os_owner DELETE option f by os_owner default
+grant relation os.companies to os_owner INSERT option f by os_owner default
+grant relation os.companies to os_owner MAINTAIN option f by os_owner default
+grant relation os.companies to os_owner REFERENCES option f by os_owner default
+grant relation os.companies to os_owner SELECT option f by os_owner default
+grant relation os.companies to os_owner TRIGGER option f by os_owner default
+grant relation os.companies to os_owner TRUNCATE option f by os_owner default
+grant relation os.companies to os_owner UPDATE option f by os_owner default
+grant relation os.company_legal_homes to os_owner DELETE option f by os_owner default
+grant relation os.company_legal_homes to os_owner INSERT option f by os_owner default
+grant relation os.company_legal_homes to os_owner MAINTAIN option f by os_owner default
+grant relation os.company_legal_homes to os_owner REFERENCES option f by os_owner default
+grant relation os.company_legal_homes to os_owner SELECT option f by os_owner default
+grant relation os.company_legal_homes to os_owner TRIGGER option f by os_owner default
+grant relation os.company_legal_homes to os_owner TRUNCATE option f by os_owner default
+grant relation os.company_legal_homes to os_owner UPDATE option f by os_owner default
+grant relation os.contact_authorities to os_owner DELETE option f by os_owner default
+grant relation os.contact_authorities to os_owner INSERT option f by os_owner default
+grant relation os.contact_authorities to os_owner MAINTAIN option f by os_owner default
+grant relation os.contact_authorities to os_owner REFERENCES option f by os_owner default
+grant relation os.contact_authorities to os_owner SELECT option f by os_owner default
+grant relation os.contact_authorities to os_owner TRIGGER option f by os_owner default
+grant relation os.contact_authorities to os_owner TRUNCATE option f by os_owner default
+grant relation os.contact_authorities to os_owner UPDATE option f by os_owner default
+grant relation os.contacts to os_owner DELETE option f by os_owner default
+grant relation os.contacts to os_owner INSERT option f by os_owner default
+grant relation os.contacts to os_owner MAINTAIN option f by os_owner default
+grant relation os.contacts to os_owner REFERENCES option f by os_owner default
+grant relation os.contacts to os_owner SELECT option f by os_owner default
+grant relation os.contacts to os_owner TRIGGER option f by os_owner default
+grant relation os.contacts to os_owner TRUNCATE option f by os_owner default
+grant relation os.contacts to os_owner UPDATE option f by os_owner default
+grant relation os.liveness to os_owner DELETE option f by os_owner default
+grant relation os.liveness to os_owner INSERT option f by os_owner default
+grant relation os.liveness to os_owner MAINTAIN option f by os_owner default
+grant relation os.liveness to os_owner REFERENCES option f by os_owner default
+grant relation os.liveness to os_owner SELECT option f by os_owner default
+grant relation os.liveness to os_owner TRIGGER option f by os_owner default
+grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
+grant relation os.liveness to os_owner UPDATE option f by os_owner default
+grant relation os.parties to os_owner DELETE option f by os_owner default
+grant relation os.parties to os_owner INSERT option f by os_owner default
+grant relation os.parties to os_owner MAINTAIN option f by os_owner default
+grant relation os.parties to os_owner REFERENCES option f by os_owner default
+grant relation os.parties to os_owner SELECT option f by os_owner default
+grant relation os.parties to os_owner TRIGGER option f by os_owner default
+grant relation os.parties to os_owner TRUNCATE option f by os_owner default
+grant relation os.parties to os_owner UPDATE option f by os_owner default
+grant relation os.platforms to os_owner DELETE option f by os_owner default
+grant relation os.platforms to os_owner INSERT option f by os_owner default
+grant relation os.platforms to os_owner MAINTAIN option f by os_owner default
+grant relation os.platforms to os_owner REFERENCES option f by os_owner default
+grant relation os.platforms to os_owner SELECT option f by os_owner default
+grant relation os.platforms to os_owner TRIGGER option f by os_owner default
+grant relation os.platforms to os_owner TRUNCATE option f by os_owner default
+grant relation os.platforms to os_owner UPDATE option f by os_owner default
+grant relation os.principals to os_owner DELETE option f by os_owner default
+grant relation os.principals to os_owner INSERT option f by os_owner default
+grant relation os.principals to os_owner MAINTAIN option f by os_owner default
+grant relation os.principals to os_owner REFERENCES option f by os_owner default
+grant relation os.principals to os_owner SELECT option f by os_owner default
+grant relation os.principals to os_owner TRIGGER option f by os_owner default
+grant relation os.principals to os_owner TRUNCATE option f by os_owner default
+grant relation os.principals to os_owner UPDATE option f by os_owner default
+grant relation os.realtime_messages to os_owner DELETE option f by os_owner default
+grant relation os.realtime_messages to os_owner INSERT option f by os_owner default
+grant relation os.realtime_messages to os_owner MAINTAIN option f by os_owner default
+grant relation os.realtime_messages to os_owner REFERENCES option f by os_owner default
+grant relation os.realtime_messages to os_owner SELECT option f by os_owner default
+grant relation os.realtime_messages to os_owner TRIGGER option f by os_owner default
+grant relation os.realtime_messages to os_owner TRUNCATE option f by os_owner default
+grant relation os.realtime_messages to os_owner UPDATE option f by os_owner default
+grant relation os.relationship_kinds to os_owner DELETE option f by os_owner default
+grant relation os.relationship_kinds to os_owner INSERT option f by os_owner default
+grant relation os.relationship_kinds to os_owner MAINTAIN option f by os_owner default
+grant relation os.relationship_kinds to os_owner REFERENCES option f by os_owner default
+grant relation os.relationship_kinds to os_owner SELECT option f by os_owner default
+grant relation os.relationship_kinds to os_owner TRIGGER option f by os_owner default
+grant relation os.relationship_kinds to os_owner TRUNCATE option f by os_owner default
+grant relation os.relationship_kinds to os_owner UPDATE option f by os_owner default
+grant relation os.relationships to os_owner DELETE option f by os_owner default
+grant relation os.relationships to os_owner INSERT option f by os_owner default
+grant relation os.relationships to os_owner MAINTAIN option f by os_owner default
+grant relation os.relationships to os_owner REFERENCES option f by os_owner default
+grant relation os.relationships to os_owner SELECT option f by os_owner default
+grant relation os.relationships to os_owner TRIGGER option f by os_owner default
+grant relation os.relationships to os_owner TRUNCATE option f by os_owner default
+grant relation os.relationships to os_owner UPDATE option f by os_owner default
+grant relation os_chain.ledger to postgres DELETE option f by postgres default
+grant relation os_chain.ledger to postgres INSERT option f by postgres default
+grant relation os_chain.ledger to postgres MAINTAIN option f by postgres default
+grant relation os_chain.ledger to postgres REFERENCES option f by postgres default
+grant relation os_chain.ledger to postgres SELECT option f by postgres default
+grant relation os_chain.ledger to postgres TRIGGER option f by postgres default
+grant relation os_chain.ledger to postgres TRUNCATE option f by postgres default
+grant relation os_chain.ledger to postgres UPDATE option f by postgres default
+grant relation os_clock.bam to os_owner DELETE option f by os_owner default
+grant relation os_clock.bam to os_owner INSERT option f by os_owner default
+grant relation os_clock.bam to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.bam to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.bam to os_owner SELECT option f by os_owner default
+grant relation os_clock.bam to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.bam to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.bam to os_owner UPDATE option f by os_owner default
+grant relation os_clock.job to os_engine INSERT option f by os_owner stored
+grant relation os_clock.job to os_engine SELECT option f by os_owner stored
+grant relation os_clock.job to os_engine UPDATE option f by os_owner stored
+grant relation os_clock.job to os_owner DELETE option f by os_owner stored
+grant relation os_clock.job to os_owner INSERT option f by os_owner stored
+grant relation os_clock.job to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.job to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.job to os_owner SELECT option f by os_owner stored
+grant relation os_clock.job to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.job to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.job to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.job_common to os_engine DELETE option f by os_owner stored
+grant relation os_clock.job_common to os_engine INSERT option f by os_owner stored
+grant relation os_clock.job_common to os_engine SELECT option f by os_owner stored
+grant relation os_clock.job_common to os_engine UPDATE option f by os_owner stored
+grant relation os_clock.job_common to os_owner DELETE option f by os_owner stored
+grant relation os_clock.job_common to os_owner INSERT option f by os_owner stored
+grant relation os_clock.job_common to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.job_common to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.job_common to os_owner SELECT option f by os_owner stored
+grant relation os_clock.job_common to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.job_common to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.job_common to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.job_dependency to os_engine DELETE option f by os_owner stored
+grant relation os_clock.job_dependency to os_engine SELECT option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner DELETE option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner INSERT option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner SELECT option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.job_dependency to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.queue to os_engine INSERT option f by os_owner stored
+grant relation os_clock.queue to os_engine SELECT option f by os_owner stored
+grant relation os_clock.queue to os_engine UPDATE option f by os_owner stored
+grant relation os_clock.queue to os_owner DELETE option f by os_owner stored
+grant relation os_clock.queue to os_owner INSERT option f by os_owner stored
+grant relation os_clock.queue to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.queue to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.queue to os_owner SELECT option f by os_owner stored
+grant relation os_clock.queue to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.queue to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.queue to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.queue_stats to os_owner DELETE option f by os_owner default
+grant relation os_clock.queue_stats to os_owner INSERT option f by os_owner default
+grant relation os_clock.queue_stats to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.queue_stats to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.queue_stats to os_owner SELECT option f by os_owner default
+grant relation os_clock.queue_stats to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.queue_stats to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.queue_stats to os_owner UPDATE option f by os_owner default
+grant relation os_clock.schedule to os_engine SELECT option f by os_owner stored
+grant relation os_clock.schedule to os_owner DELETE option f by os_owner stored
+grant relation os_clock.schedule to os_owner INSERT option f by os_owner stored
+grant relation os_clock.schedule to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.schedule to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.schedule to os_owner SELECT option f by os_owner stored
+grant relation os_clock.schedule to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.schedule to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.schedule to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.subscription to os_owner DELETE option f by os_owner default
+grant relation os_clock.subscription to os_owner INSERT option f by os_owner default
+grant relation os_clock.subscription to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.subscription to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.subscription to os_owner SELECT option f by os_owner default
+grant relation os_clock.subscription to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.subscription to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.subscription to os_owner UPDATE option f by os_owner default
+grant relation os_clock.version to os_engine SELECT option f by os_owner stored
+grant relation os_clock.version to os_owner DELETE option f by os_owner stored
+grant relation os_clock.version to os_owner INSERT option f by os_owner stored
+grant relation os_clock.version to os_owner MAINTAIN option f by os_owner stored
+grant relation os_clock.version to os_owner REFERENCES option f by os_owner stored
+grant relation os_clock.version to os_owner SELECT option f by os_owner stored
+grant relation os_clock.version to os_owner TRIGGER option f by os_owner stored
+grant relation os_clock.version to os_owner TRUNCATE option f by os_owner stored
+grant relation os_clock.version to os_owner UPDATE option f by os_owner stored
+grant relation os_clock.warning to os_owner DELETE option f by os_owner default
+grant relation os_clock.warning to os_owner INSERT option f by os_owner default
+grant relation os_clock.warning to os_owner MAINTAIN option f by os_owner default
+grant relation os_clock.warning to os_owner REFERENCES option f by os_owner default
+grant relation os_clock.warning to os_owner SELECT option f by os_owner default
+grant relation os_clock.warning to os_owner TRIGGER option f by os_owner default
+grant relation os_clock.warning to os_owner TRUNCATE option f by os_owner default
+grant relation os_clock.warning to os_owner UPDATE option f by os_owner default
+grant relation realtime.messages to os_owner INSERT option f by supabase_realtime_admin stored
+grant schema os to authenticated USAGE option f by os_owner stored
+grant schema os to os_engine USAGE option f by os_owner stored
+grant schema os to os_executor USAGE option f by os_owner stored
+grant schema os to os_intake USAGE option f by os_owner stored
+grant schema os to os_owner CREATE option f by os_owner stored
+grant schema os to os_owner USAGE option f by os_owner stored
+grant schema os_chain to postgres CREATE option f by postgres default
+grant schema os_chain to postgres USAGE option f by postgres default
+grant schema os_clock to os_engine USAGE option f by os_owner stored
+grant schema os_clock to os_owner CREATE option f by os_owner stored
+grant schema os_clock to os_owner USAGE option f by os_owner stored
+grant type os_clock.job_state to os_owner USAGE option f by os_owner stored
+index os.channel_kinds valid t replident f clustered f def CREATE UNIQUE INDEX channel_kinds_pkey ON os.channel_kinds USING btree (slug)
+index os.channel_uses valid t replident f clustered f def CREATE UNIQUE INDEX channel_uses_company_id_key ON os.channel_uses USING btree (company_id, id)
+index os.channel_uses valid t replident f clustered f def CREATE UNIQUE INDEX channel_uses_one_open ON os.channel_uses USING btree (channel_id, company_id, client_id) NULLS NOT DISTINCT WHERE (ends_at IS NULL)
+index os.channel_uses valid t replident f clustered f def CREATE UNIQUE INDEX channel_uses_pkey ON os.channel_uses USING btree (id)
+index os.channels valid t replident f clustered f def CREATE UNIQUE INDEX channels_account_key ON os.channels USING btree (platform, platform_ref)
+index os.channels valid t replident f clustered f def CREATE UNIQUE INDEX channels_pkey ON os.channels USING btree (id)
+index os.clients valid t replident f clustered f def CREATE UNIQUE INDEX clients_company_id_key ON os.clients USING btree (company_id, id)
+index os.clients valid t replident f clustered f def CREATE UNIQUE INDEX clients_pkey ON os.clients USING btree (id)
+index os.companies valid t replident f clustered f def CREATE UNIQUE INDEX companies_id_kind_key ON os.companies USING btree (id, kind)
+index os.companies valid t replident f clustered f def CREATE UNIQUE INDEX companies_one_root ON os.companies USING btree (kind) WHERE (kind = 'holding'::text)
+index os.companies valid t replident f clustered f def CREATE UNIQUE INDEX companies_pkey ON os.companies USING btree (id)
+index os.companies valid t replident f clustered f def CREATE UNIQUE INDEX companies_slug_key ON os.companies USING btree (slug)
+index os.company_legal_homes valid t replident f clustered f def CREATE UNIQUE INDEX company_legal_homes_pkey ON os.company_legal_homes USING btree (company_id, starts_on)
+index os.contact_authorities valid t replident f clustered f def CREATE UNIQUE INDEX contact_authorities_id_relationship_key ON os.contact_authorities USING btree (id, relationship_id)
+index os.contact_authorities valid t replident f clustered f def CREATE UNIQUE INDEX contact_authorities_one_open ON os.contact_authorities USING btree (contact_id, relationship_id) WHERE (ends_at IS NULL)
+index os.contact_authorities valid t replident f clustered f def CREATE UNIQUE INDEX contact_authorities_pkey ON os.contact_authorities USING btree (id)
+index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contacts_id_party_key ON os.contacts USING btree (id, party_id)
+index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contacts_party_email_key ON os.contacts USING btree (party_id, email)
+index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contacts_pkey ON os.contacts USING btree (id)
+index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_login_key ON os.liveness USING btree (login)
+index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_pkey ON os.liveness USING btree (id)
+index os.parties valid t replident f clustered f def CREATE UNIQUE INDEX parties_pkey ON os.parties USING btree (id)
+index os.platforms valid t replident f clustered f def CREATE UNIQUE INDEX platforms_pkey ON os.platforms USING btree (slug)
+index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_login_key ON os.principals USING btree (login)
+index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_one_ceo ON os.principals USING btree (is_ceo) WHERE is_ceo
+index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_pkey ON os.principals USING btree (id)
+index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_sign_in_key ON os.principals USING btree (sign_in)
+index os.relationship_kinds valid t replident f clustered f def CREATE UNIQUE INDEX relationship_kinds_pkey ON os.relationship_kinds USING btree (slug)
+index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_client_key ON os.relationships USING btree (id, company_id, party_id, kind)
+index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_id_party_key ON os.relationships USING btree (id, party_id)
+index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_one_open ON os.relationships USING btree (company_id, party_id, kind) WHERE (ends_at IS NULL)
+index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_pkey ON os.relationships USING btree (id)
+index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_file_key ON os_chain.ledger USING btree (file)
+index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_pkey ON os_chain.ledger USING btree ("position")
+index os_clock.bam valid t replident f clustered f def CREATE UNIQUE INDEX bam_pkey ON os_clock.bam USING btree (id)
+index os_clock.job valid t replident f clustered f def CREATE UNIQUE INDEX job_pkey ON ONLY os_clock.job USING btree (name, id)
+index os_clock.job_common valid t replident f clustered f def CREATE INDEX job_common_i5 ON os_clock.job_common USING btree (name, start_after) WHERE ((state < 'active'::os_clock.job_state) AND (NOT blocked))
+index os_clock.job_common valid t replident f clustered f def CREATE INDEX job_common_i7 ON os_clock.job_common USING btree (name, group_id) WHERE ((state = 'active'::os_clock.job_state) AND (group_id IS NOT NULL))
+index os_clock.job_common valid t replident f clustered f def CREATE INDEX job_common_i9 ON os_clock.job_common USING btree (name, id) WHERE (blocking AND (state = 'completed'::os_clock.job_state))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i1 ON os_clock.job_common USING btree (name, COALESCE(singleton_key, ''::text)) WHERE ((state = 'created'::os_clock.job_state) AND (policy = 'short'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i2 ON os_clock.job_common USING btree (name, COALESCE(singleton_key, ''::text)) WHERE ((state = 'active'::os_clock.job_state) AND (policy = 'singleton'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i3 ON os_clock.job_common USING btree (name, state, COALESCE(singleton_key, ''::text)) WHERE ((state <= 'active'::os_clock.job_state) AND (policy = 'stately'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i4 ON os_clock.job_common USING btree (name, singleton_on, COALESCE(singleton_key, ''::text)) WHERE ((state <> 'cancelled'::os_clock.job_state) AND (singleton_on IS NOT NULL))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i6 ON os_clock.job_common USING btree (name, COALESCE(singleton_key, ''::text)) WHERE ((state <= 'active'::os_clock.job_state) AND (policy = 'exclusive'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_i8 ON os_clock.job_common USING btree (name, singleton_key) WHERE ((state = ANY (ARRAY['active'::os_clock.job_state, 'retry'::os_clock.job_state, 'failed'::os_clock.job_state])) AND (policy = 'key_strict_fifo'::text))
+index os_clock.job_common valid t replident f clustered f def CREATE UNIQUE INDEX job_common_pkey ON os_clock.job_common USING btree (name, id)
+index os_clock.job_dependency valid t replident f clustered f def CREATE INDEX job_dep_parent_idx ON os_clock.job_dependency USING btree (parent_name, parent_id)
+index os_clock.job_dependency valid t replident f clustered f def CREATE UNIQUE INDEX job_dependency_pkey ON os_clock.job_dependency USING btree (child_name, child_id, parent_name, parent_id)
+index os_clock.queue valid t replident f clustered f def CREATE UNIQUE INDEX queue_pkey ON os_clock.queue USING btree (name)
+index os_clock.queue_stats valid t replident f clustered f def CREATE INDEX queue_stats_i1 ON ONLY os_clock.queue_stats USING btree (name, captured_on DESC) INCLUDE (deferred_count, queued_count, ready_count, active_count, failed_count, total_count)
+index os_clock.queue_stats valid t replident f clustered f def CREATE UNIQUE INDEX queue_stats_pkey ON ONLY os_clock.queue_stats USING btree (id, captured_on)
+index os_clock.schedule valid t replident f clustered f def CREATE UNIQUE INDEX schedule_pkey ON os_clock.schedule USING btree (name, key)
+index os_clock.subscription valid t replident f clustered f def CREATE UNIQUE INDEX subscription_pkey ON os_clock.subscription USING btree (event, name)
+index os_clock.version valid t replident f clustered f def CREATE UNIQUE INDEX version_pkey ON os_clock.version USING btree (version)
+index os_clock.warning valid t replident f clustered f def CREATE INDEX warning_i1 ON os_clock.warning USING btree (created_on DESC)
+index os_clock.warning valid t replident f clustered f def CREATE UNIQUE INDEX warning_pkey ON os_clock.warning USING btree (id)
+ledger 0 (ledger) ledger 2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0debe74fced00 runner 1
+ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9 runner 1
+ledger 10 0010-who-is-dealt-with.sql schema 61e75b53087b9f3fc2a84333211151fc6161bcbe47d7527997c05078ec071b4d runner 1
+ledger 11 0011-accounts.sql schema f46452e478c92e620b4ccec3f38805218f069998e30aabebb24d9964b9f7af7c runner 1
+ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
+ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
+ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
+ledger 5 0005-broadcast.sql schema d8a0702b656eaae008a7f9f918e204f3ec240dde7b490d47edea678056a875e8 runner 1
+ledger 6 0006-clock.sql schema 1a51c518b8fd93a47b85232138fb17bf10ad70b4d82cc6aa06877da566d052e5 runner 1
+ledger 7 0007-clock-engine.sql schema 2d3190790fdc0482a0b0dd833655436b3d4368f7bacb0f29d92ae12b0f516965 runner 1
+ledger 8 0008-principals.sql schema b425cc8e3143c635e0639706bb17b2bcfed5bb8f0716ab6ad275da5233d26c00 runner 1
+ledger 9 0009-his-sign-in.sql schema 2bdd8c37f93ace5f92f7207f85ed0cc8a20b3e1e034ffba4f17720777ed8c809 runner 1
+member os_engine has postgres admin t inherit f set f by supabase_admin
+member os_executor has postgres admin t inherit f set f by supabase_admin
+member os_intake has postgres admin t inherit f set f by supabase_admin
+member os_owner has postgres admin f inherit f set t by postgres
+member os_owner has postgres admin t inherit f set f by supabase_admin
+member os_reader has postgres admin t inherit f set f by supabase_admin
+outside granted os_owner table realtime.messages
+outside in-policy os_owner policy os_broadcast_send on realtime.messages
+outside in-policy os_owner policy os_broadcast_send_only on realtime.messages
+outside-rowsecurity realtime.messages rowsecurity t force f
+partition-key os_clock.job LIST (name)
+partition-key os_clock.queue_stats RANGE (captured_on)
+partition-of os_clock.job_common os_clock.job DEFAULT
+policy realtime.messages os_broadcast_read cmd r permissive to authenticated
+policy realtime.messages os_broadcast_send cmd a permissive to os_owner
+policy realtime.messages os_broadcast_send_only cmd a restrictive to os_owner
+policy-check realtime.messages os_broadcast_send ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+policy-check realtime.messages os_broadcast_send_only ((topic ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND private AND (event <> ''::text) AND (jsonb_typeof(payload) = 'object'::text) AND ((payload ->> 'id'::text) = (id)::text))
+policy-using realtime.messages os_broadcast_read ((realtime.topic() ~~ 'os:_%'::text) AND (extension = 'broadcast'::text) AND os.fn_is_ceo())
+reference os.channel_kinds {"slug": "advertising"}
+reference os.channel_kinds {"slug": "analytics"}
+reference os.channel_kinds {"slug": "calendar"}
+reference os.channel_kinds {"slug": "mailbox"}
+reference os.channel_kinds {"slug": "number"}
+reference os.channel_kinds {"slug": "payment"}
+reference os.channel_kinds {"slug": "publishing"}
+reference os.channel_kinds {"slug": "site"}
+reference os.channel_kinds {"slug": "social"}
+reference os.channel_kinds {"slug": "store"}
+reference os.platforms {"slug": "mail"}
+reference os.platforms {"slug": "web"}
+reference os.relationship_kinds {"slug": "account-holder"}
+reference os.relationship_kinds {"slug": "adviser"}
+reference os.relationship_kinds {"slug": "client"}
+reference os.relationship_kinds {"slug": "creator"}
+reference os.relationship_kinds {"slug": "expert"}
+reference os.relationship_kinds {"slug": "partner"}
+reference os.relationship_kinds {"slug": "programme"}
+reference os.relationship_kinds {"slug": "provider"}
+reference os.relationship_kinds {"slug": "supplier"}
+relation os.channel_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.channel_uses kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.channels kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.clients kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.companies kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.company_legal_homes kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.contact_authorities kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.contacts kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.parties kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.platforms kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.principals kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
+relation os.relationship_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.relationships kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_chain.ledger kind r owner postgres persistence p rowsecurity f force f replident d options -
+relation os_clock.bam kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.job kind p owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.job_common kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.job_dependency kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.queue kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.queue_stats kind p owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.schedule kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.subscription kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.version kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os_clock.warning kind r owner os_owner persistence p rowsecurity f force f replident d options -
+role os_engine super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_executor super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_intake super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role os_owner super f inherit f createrole f createdb f login f replication f bypassrls f connlimit -1 validuntil -
+role os_reader super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -
+role-setting * in postgres app.settings.jwt_exp=<hidden>
+role-setting * in postgres app.settings.jwt_secret=<hidden>
+schema os owner os_owner
+schema os_chain owner postgres
+schema os_clock owner os_owner
+type os_clock.job_state kind e owner os_owner
+view os.realtime_messages 00001| SELECT id,
+view os.realtime_messages 00002|    payload,
+view os.realtime_messages 00003|    event,
+view os.realtime_messages 00004|    topic,
+view os.realtime_messages 00005|    private,
+view os.realtime_messages 00006|    extension
+view os.realtime_messages 00007|   FROM realtime.messages;

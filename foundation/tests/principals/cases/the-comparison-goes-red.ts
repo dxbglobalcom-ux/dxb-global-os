@@ -9,11 +9,11 @@ import { KEY_OF, putThePrincipalBack, theOwnerSays, thePrincipalKept } from "../
 // written here by hand from SPEC §4 and the rows' form.
 
 /** The read login's row of §4: the seeded row removed. */
-const THE_READERS_LINE = 'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null}';
+const THE_READERS_LINE = 'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null}';
 
 /** One more principal: a human, not the CEO, with no login and no sign-in. */
 const ONE_MORE = "00000000-0000-4000-8000-0000000000f9";
-const ONE_MORE_LINE = 'row os.principals {"id": "00000000-0000-4000-8000-0000000000f9", "kind": "human", "login": null, "is_ceo": false, "sign_in": null}';
+const ONE_MORE_LINE = 'row os.principals {"id": "00000000-0000-4000-8000-0000000000f9", "kind": "human", "login": null, "is_ceo": false, "sign_in": null, "agent_id": null}';
 
 /** The engine's row of os.liveness as the chain wrote it, and as the owner marks it observed — at a fixed time, so its line can be written. */
 const THE_ENGINE_AS_BUILT = 'row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": null, "readiness": null, "observed_at": null}';

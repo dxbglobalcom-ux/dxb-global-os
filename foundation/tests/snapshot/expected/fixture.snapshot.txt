@@ -1,4 +1,17 @@
 snapshot-format 1
+column os.agents 1 id type uuid not-null t identity - generated - collation - default -
+column os.agents 2 slug type text not-null t identity - generated - collation - default -
+column os.agents 3 name type text not-null t identity - generated - collation - default -
+column os.agents 4 seat_role_id type uuid not-null t identity - generated - collation - default -
+column os.agents 5 home_department_id type uuid not-null t identity - generated - collation - default -
+column os.agents 6 status type text not-null t identity - generated - collation - default -
+column os.book_tools 1 book_id type uuid not-null t identity - generated - collation - default -
+column os.book_tools 2 tool_id type uuid not-null t identity - generated - collation - default -
+column os.books 1 id type uuid not-null t identity - generated - collation - default -
+column os.books 2 job_type_id type uuid not-null t identity - generated - collation - default -
+column os.books 3 version type integer not-null t identity - generated - collation - default -
+column os.books 4 path type text not-null t identity - generated - collation - default -
+column os.books 5 hash type text not-null t identity - generated - collation - default -
 column os.channel_kinds 1 slug type text not-null t identity - generated - collation - default -
 column os.channel_uses 1 id type uuid not-null t identity - generated - collation - default -
 column os.channel_uses 2 channel_id type uuid not-null t identity - generated - collation - default -
@@ -41,6 +54,14 @@ column os.contacts 2 party_id type uuid not-null t identity - generated - collat
 column os.contacts 3 name type text not-null f identity - generated - collation - default -
 column os.contacts 4 email type text not-null f identity - generated - collation - default -
 column os.contacts 5 erased_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.departments 1 id type uuid not-null t identity - generated - collation - default -
+column os.departments 2 slug type text not-null t identity - generated - collation - default -
+column os.departments 3 name type text not-null t identity - generated - collation - default -
+column os.job_types 1 id type uuid not-null t identity - generated - collation - default -
+column os.job_types 2 slug type text not-null t identity - generated - collation - default -
+column os.job_types 3 name_en type text not-null t identity - generated - collation - default -
+column os.job_types 4 name_tr type text not-null t identity - generated - collation - default -
+column os.job_types 5 owner_seat_role_id type uuid not-null t identity - generated - collation - default -
 column os.kinds 1 name type text not-null t identity - generated - collation - default -
 column os.kinds 2 label type text not-null t identity - generated - collation - default -
 column os.kinds 3 weight type double precision not-null t identity - generated - collation - default -
@@ -51,6 +72,13 @@ column os.liveness 4 observed_at type timestamp with time zone not-null f identi
 column os.liveness 5 observed type text not-null f identity - generated - collation - default -
 column os.liveness 6 failure type text not-null f identity - generated - collation - default -
 column os.liveness 7 readiness type text not-null f identity - generated - collation - default -
+column os.model_makers 1 id type uuid not-null t identity - generated - collation - default -
+column os.model_makers 2 slug type text not-null t identity - generated - collation - default -
+column os.models 1 id type uuid not-null t identity - generated - collation - default -
+column os.models 2 maker_id type uuid not-null t identity - generated - collation - default -
+column os.models 3 maker_ref type text not-null t identity - generated - collation - default -
+column os.models 4 status type text not-null t identity - generated - collation - default -
+column os.models 5 tier type integer not-null f identity - generated - collation - default -
 column os.parties 1 id type uuid not-null t identity - generated - collation - default -
 column os.parties 2 kind type text not-null t identity - generated - collation - default -
 column os.parties 3 name type text not-null f identity - generated - collation - default -
@@ -73,6 +101,7 @@ column os.principals 2 kind type text not-null t identity - generated - collatio
 column os.principals 3 login type text not-null f identity - generated - collation - default -
 column os.principals 4 sign_in type uuid not-null f identity - generated - collation - default -
 column os.principals 5 is_ceo type boolean not-null t identity - generated - collation - default false
+column os.principals 6 agent_id type uuid not-null f identity - generated - collation - default -
 column os.realtime_messages 1 id type uuid not-null f identity - generated - collation - default -
 column os.realtime_messages 2 payload type jsonb not-null f identity - generated - collation - default -
 column os.realtime_messages 3 event type text not-null f identity - generated - collation - default -
@@ -87,9 +116,21 @@ column os.relationships 4 kind type text not-null t identity - generated - colla
 column os.relationships 5 client_id type uuid not-null f identity - generated - collation - default -
 column os.relationships 6 starts_at type timestamp with time zone not-null t identity - generated - collation - default now()
 column os.relationships 7 ends_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.seat_role_tools 1 seat_role_id type uuid not-null t identity - generated - collation - default -
+column os.seat_role_tools 2 seat_role_wall type text not-null t identity - generated - collation - default -
+column os.seat_role_tools 3 tool_id type uuid not-null t identity - generated - collation - default -
+column os.seat_role_tools 4 tool_reach type text not-null t identity - generated - collation - default -
+column os.seat_roles 1 id type uuid not-null t identity - generated - collation - default -
+column os.seat_roles 2 slug type text not-null t identity - generated - collation - default -
+column os.seat_roles 3 name type text not-null t identity - generated - collation - default -
+column os.seat_roles 4 does type text not-null t identity - generated - collation - default -
+column os.seat_roles 5 wall type text not-null t identity - generated - collation - default -
 column os.ticket_seq 1 last_value type bigint not-null t identity - generated - collation - default -
 column os.ticket_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
 column os.ticket_seq 3 is_called type boolean not-null t identity - generated - collation - default -
+column os.tools 1 id type uuid not-null t identity - generated - collation - default -
+column os.tools 2 slug type text not-null t identity - generated - collation - default -
+column os.tools 3 reach type text not-null t identity - generated - collation - default -
 column os_chain.ledger 1 "position" type integer not-null t identity - generated - collation - default -
 column os_chain.ledger 2 file type text not-null t identity - generated - collation - default -
 column os_chain.ledger 3 kind type text not-null t identity - generated - collation - default -
@@ -237,6 +278,9 @@ column os_clock.warning 4 data type jsonb not-null f identity - generated - coll
 column os_clock.warning 5 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
 comment function os.fn_actor() 00001|door: the principal of the calling session, or nobody
 comment function os.fn_is_ceo() 00001|door: whether the calling session is the CEO's — true or false, never nothing
+comment table os.agents 00001|the workers: an agent in one seat, with its seat role, its home department and its status — no persona
+comment table os.book_tools 00001|the tools a version of a book names as what it needs
+comment table os.books 00001|a job type's book, one row per signed version: where its text lies and the hash of that text
 comment table os.channel_kinds 00001|vocabulary: what an account is for
 comment table os.channel_uses 00001|which company uses a channel, for which of its clients or for its own work, as what, from when to when
 comment table os.channels 00001|one real account or front on a platform, one row in the holding, with whose account it is
@@ -245,8 +289,12 @@ comment table os.companies 00001|the holding's own units: the holding itself, on
 comment table os.company_legal_homes 00001|which legal company contracts, invoices and is paid for a brand or for the holding, from which day
 comment table os.contact_authorities 00001|which contact may speak for its party, in which one relationship, from when to when
 comment table os.contacts 00001|a party's people
+comment table os.departments 00001|the holding's cupboards of staff and of what they know: no head, no budget, nothing on a job's path
+comment table os.job_types 00001|the job-type menu: a row per kind of job the holding takes, named in both locales, with the seat role that owns its jobs
 comment table os.kinds 00001|vocabulary: kinds of parts
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
+comment table os.model_makers 00001|the companies whose models the holding may run: a maker is a row
+comment table os.models 00001|the model register: a model under its maker, by the maker's own name for it, with its status and its tier
 comment table os.parties 00001|everyone outside the holding that it deals with by name: one row per person or organisation, whichever of its companies meets it
 comment table os.parts 00001|parts of the fixture,
 comment table os.parts 00002|in two lines
@@ -254,7 +302,29 @@ comment table os.platforms 00001|vocabulary: where an account can stand
 comment table os.principals 00001|who acts: a row for each human, service, agent and outsider, saying what it stands for
 comment table os.relationship_kinds 00001|vocabulary: what a company of the holding can have with a party
 comment table os.relationships 00001|what a company has with a party: dated rows by kind, one open at a time for a kind, several kinds side by side
+comment table os.seat_role_tools 00001|the tools a seat role is given: a row is the grant, and no row pairs an unwalled seat role with a tool whose reach is the machine
+comment table os.seat_roles 00001|the kinds of seat: what a seat of this role does, and whether it is walled — an unwalled seat role is given no shell and no file tool
+comment table os.tools 00001|one row per tool, whoever is given it and whatever names it as a need, with its reach: a door's handler, or the machine itself — a shell or a file tool
 comment view os.realtime_messages 00001|the platform's realtime.messages under a name of os: the owner inserts through it and reads nothing
+constraint os.agents agents_home_department_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (home_department_id) REFERENCES os.departments(id)
+constraint os.agents agents_id_seat_role_key type u deferrable f deferred f validated t def UNIQUE (id, seat_role_id)
+constraint os.agents agents_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.agents agents_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.agents agents_seat_role_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (seat_role_id) REFERENCES os.seat_roles(id)
+constraint os.agents agents_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.agents agents_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.agents agents_status_check type c deferrable f deferred f validated t def CHECK ((status = ANY (ARRAY['active'::text, 'suspended'::text, 'archived'::text])))
+constraint os.book_tools book_tools_book_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (book_id) REFERENCES os.books(id)
+constraint os.book_tools book_tools_pkey type p deferrable f deferred f validated t def PRIMARY KEY (book_id, tool_id)
+constraint os.book_tools book_tools_tool_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id) REFERENCES os.tools(id)
+constraint os.books books_hash_check type c deferrable f deferred f validated t def CHECK ((hash ~ '^[0-9a-f]{64}$'::text))
+constraint os.books books_id_job_type_key type u deferrable f deferred f validated t def UNIQUE (id, job_type_id)
+constraint os.books books_job_type_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_type_id) REFERENCES os.job_types(id)
+constraint os.books books_job_type_version_key type u deferrable f deferred f validated t def UNIQUE (job_type_id, version)
+constraint os.books books_path_check type c deferrable f deferred f validated t def CHECK (((path ~ '^[^/[:space:]]+(/[^/[:space:]]+)*$'::text) AND (path !~ '(^|/)\\.\\.?(/|$)'::text)))
+constraint os.books books_path_key type u deferrable f deferred f validated t def UNIQUE (path)
+constraint os.books books_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.books books_version_check type c deferrable f deferred f validated t def CHECK ((version > 0))
 constraint os.channel_kinds channel_kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
 constraint os.channel_kinds channel_kinds_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.channel_uses channel_uses_channel_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (channel_id) REFERENCES os.channels(id)
@@ -309,6 +379,16 @@ constraint os.contacts contacts_name_check type c deferrable f deferred f valida
 constraint os.contacts contacts_party_email_key type u deferrable f deferred f validated t def UNIQUE (party_id, email)
 constraint os.contacts contacts_party_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (party_id) REFERENCES os.parties(id)
 constraint os.contacts contacts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.departments departments_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.departments departments_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.departments departments_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.departments departments_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.job_types job_types_name_en_check type c deferrable f deferred f validated t def CHECK (((name_en <> ''::text) AND (name_en !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.job_types job_types_name_tr_check type c deferrable f deferred f validated t def CHECK (((name_tr <> ''::text) AND (name_tr !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.job_types job_types_owner_seat_role_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (owner_seat_role_id) REFERENCES os.seat_roles(id)
+constraint os.job_types job_types_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.job_types job_types_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.job_types job_types_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
 constraint os.kinds kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name)
 constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))
 constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))
@@ -319,6 +399,16 @@ constraint os.liveness liveness_observed_at_check type c deferrable f deferred f
 constraint os.liveness liveness_observed_check type c deferrable f deferred f validated t def CHECK ((observed = ANY (ARRAY['answers'::text, 'failed'::text, 'unknown'::text])))
 constraint os.liveness liveness_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.liveness liveness_readiness_check type c deferrable f deferred f validated t def CHECK ((readiness = ANY (ARRAY['free'::text, 'full'::text])))
+constraint os.model_makers model_makers_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.model_makers model_makers_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.model_makers model_makers_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.models models_active_check type c deferrable f deferred f validated t def CHECK (((status <> 'active'::text) OR (tier IS NOT NULL)))
+constraint os.models models_maker_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (maker_id) REFERENCES os.model_makers(id)
+constraint os.models models_maker_ref_key type u deferrable f deferred f validated t def UNIQUE (maker_id, maker_ref)
+constraint os.models models_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.models models_ref_check type c deferrable f deferred f validated t def CHECK (((maker_ref <> ''::text) AND (maker_ref !~ '[[:space:]]'::text)))
+constraint os.models models_status_check type c deferrable f deferred f validated t def CHECK ((status = ANY (ARRAY['testing'::text, 'active'::text, 'banned'::text, 'retired'::text])))
+constraint os.models models_tier_check type c deferrable f deferred f validated t def CHECK ((tier > 0))
 constraint os.parties parties_erased_check type c deferrable f deferred f validated t def CHECK (((name IS NULL) = (erased_at IS NOT NULL)))
 constraint os.parties parties_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['person'::text, 'organisation'::text])))
 constraint os.parties parties_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
@@ -328,13 +418,15 @@ constraint os.parts parts_pkey type p deferrable f deferred f validated t def PR
 constraint os.parts parts_qty_check type c deferrable f deferred f validated t def CHECK ((qty > 0))
 constraint os.platforms platforms_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
 constraint os.platforms platforms_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.principals principals_agent_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (agent_id) REFERENCES os.agents(id)
+constraint os.principals principals_agent_id_key type u deferrable f deferred f validated t def UNIQUE (agent_id)
 constraint os.principals principals_ceo_check type c deferrable f deferred f validated t def CHECK (((kind = 'human'::text) OR (NOT is_ceo)))
 constraint os.principals principals_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['human'::text, 'service'::text, 'agent'::text, 'external'::text])))
 constraint os.principals principals_login_check type c deferrable f deferred f validated t def CHECK ((login <> ''::text))
 constraint os.principals principals_login_key type u deferrable f deferred f validated t def UNIQUE (login)
 constraint os.principals principals_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.principals principals_sign_in_key type u deferrable f deferred f validated t def UNIQUE (sign_in)
-constraint os.principals principals_stands_for_check type c deferrable f deferred f validated t def CHECK (\nCASE kind\n    WHEN 'service'::text THEN ((login IS NOT NULL) AND (sign_in IS NULL))\n    WHEN 'human'::text THEN (login IS NULL)\n    ELSE false\nEND)
+constraint os.principals principals_stands_for_check type c deferrable f deferred f validated t def CHECK (\nCASE kind\n    WHEN 'service'::text THEN ((login IS NOT NULL) AND (sign_in IS NULL) AND (agent_id IS NULL))\n    WHEN 'human'::text THEN ((login IS NULL) AND (agent_id IS NULL))\n    WHEN 'agent'::text THEN ((agent_id IS NOT NULL) AND (login IS NULL) AND (sign_in IS NULL))\n    ELSE false\nEND)
 constraint os.relationship_kinds relationship_kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
 constraint os.relationship_kinds relationship_kinds_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.relationships relationships_client_check type c deferrable f deferred f validated t def CHECK (((kind <> 'client'::text) OR (ends_at IS NULL)))
@@ -348,6 +440,22 @@ constraint os.relationships relationships_id_party_key type u deferrable f defer
 constraint os.relationships relationships_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind) REFERENCES os.relationship_kinds(slug)
 constraint os.relationships relationships_party_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (party_id) REFERENCES os.parties(id)
 constraint os.relationships relationships_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.seat_role_tools seat_role_tools_pkey type p deferrable f deferred f validated t def PRIMARY KEY (seat_role_id, tool_id)
+constraint os.seat_role_tools seat_role_tools_seat_role_fkey type f deferrable f deferred f validated t def FOREIGN KEY (seat_role_id, seat_role_wall) REFERENCES os.seat_roles(id, wall)
+constraint os.seat_role_tools seat_role_tools_tool_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id, tool_reach) REFERENCES os.tools(id, reach)
+constraint os.seat_role_tools seat_role_tools_wall_check type c deferrable f deferred f validated t def CHECK (((seat_role_wall = 'walled'::text) OR (tool_reach = 'door'::text)))
+constraint os.seat_roles seat_roles_does_check type c deferrable f deferred f validated t def CHECK (((does <> ''::text) AND (does !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.seat_roles seat_roles_id_wall_key type u deferrable f deferred f validated t def UNIQUE (id, wall)
+constraint os.seat_roles seat_roles_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
+constraint os.seat_roles seat_roles_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.seat_roles seat_roles_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+constraint os.seat_roles seat_roles_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.seat_roles seat_roles_wall_check type c deferrable f deferred f validated t def CHECK ((wall = ANY (ARRAY['walled'::text, 'unwalled'::text])))
+constraint os.tools tools_id_reach_key type u deferrable f deferred f validated t def UNIQUE (id, reach)
+constraint os.tools tools_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.tools tools_reach_check type c deferrable f deferred f validated t def CHECK ((reach = ANY (ARRAY['door'::text, 'machine'::text])))
+constraint os.tools tools_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*$'::text))
+constraint os.tools tools_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
 constraint os_chain.ledger ledger_file_key type u deferrable f deferred f validated t def UNIQUE (file)
 constraint os_chain.ledger ledger_hash_check type c deferrable f deferred f validated t def CHECK ((hash ~ '^[0-9a-f]{64}$'::text))
 constraint os_chain.ledger ledger_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['ledger'::text, 'schema'::text])))
@@ -638,6 +746,30 @@ grant function os_clock.delete_queue(text) to os_owner EXECUTE option f by os_ow
 grant function os_clock.job_table_format(text,text) to os_owner EXECUTE option f by os_owner stored
 grant function os_clock.job_table_run(text,text,text) to os_owner EXECUTE option f by os_owner stored
 grant function os_clock.job_table_run_async(text,integer,text,text,text) to os_owner EXECUTE option f by os_owner stored
+grant relation os.agents to os_owner DELETE option f by os_owner default
+grant relation os.agents to os_owner INSERT option f by os_owner default
+grant relation os.agents to os_owner MAINTAIN option f by os_owner default
+grant relation os.agents to os_owner REFERENCES option f by os_owner default
+grant relation os.agents to os_owner SELECT option f by os_owner default
+grant relation os.agents to os_owner TRIGGER option f by os_owner default
+grant relation os.agents to os_owner TRUNCATE option f by os_owner default
+grant relation os.agents to os_owner UPDATE option f by os_owner default
+grant relation os.book_tools to os_owner DELETE option f by os_owner default
+grant relation os.book_tools to os_owner INSERT option f by os_owner default
+grant relation os.book_tools to os_owner MAINTAIN option f by os_owner default
+grant relation os.book_tools to os_owner REFERENCES option f by os_owner default
+grant relation os.book_tools to os_owner SELECT option f by os_owner default
+grant relation os.book_tools to os_owner TRIGGER option f by os_owner default
+grant relation os.book_tools to os_owner TRUNCATE option f by os_owner default
+grant relation os.book_tools to os_owner UPDATE option f by os_owner default
+grant relation os.books to os_owner DELETE option f by os_owner default
+grant relation os.books to os_owner INSERT option f by os_owner default
+grant relation os.books to os_owner MAINTAIN option f by os_owner default
+grant relation os.books to os_owner REFERENCES option f by os_owner default
+grant relation os.books to os_owner SELECT option f by os_owner default
+grant relation os.books to os_owner TRIGGER option f by os_owner default
+grant relation os.books to os_owner TRUNCATE option f by os_owner default
+grant relation os.books to os_owner UPDATE option f by os_owner default
 grant relation os.channel_kinds to os_owner DELETE option f by os_owner default
 grant relation os.channel_kinds to os_owner INSERT option f by os_owner default
 grant relation os.channel_kinds to os_owner MAINTAIN option f by os_owner default
@@ -702,6 +834,22 @@ grant relation os.contacts to os_owner SELECT option f by os_owner default
 grant relation os.contacts to os_owner TRIGGER option f by os_owner default
 grant relation os.contacts to os_owner TRUNCATE option f by os_owner default
 grant relation os.contacts to os_owner UPDATE option f by os_owner default
+grant relation os.departments to os_owner DELETE option f by os_owner default
+grant relation os.departments to os_owner INSERT option f by os_owner default
+grant relation os.departments to os_owner MAINTAIN option f by os_owner default
+grant relation os.departments to os_owner REFERENCES option f by os_owner default
+grant relation os.departments to os_owner SELECT option f by os_owner default
+grant relation os.departments to os_owner TRIGGER option f by os_owner default
+grant relation os.departments to os_owner TRUNCATE option f by os_owner default
+grant relation os.departments to os_owner UPDATE option f by os_owner default
+grant relation os.job_types to os_owner DELETE option f by os_owner default
+grant relation os.job_types to os_owner INSERT option f by os_owner default
+grant relation os.job_types to os_owner MAINTAIN option f by os_owner default
+grant relation os.job_types to os_owner REFERENCES option f by os_owner default
+grant relation os.job_types to os_owner SELECT option f by os_owner default
+grant relation os.job_types to os_owner TRIGGER option f by os_owner default
+grant relation os.job_types to os_owner TRUNCATE option f by os_owner default
+grant relation os.job_types to os_owner UPDATE option f by os_owner default
 grant relation os.kinds to os_owner DELETE option f by os_owner default
 grant relation os.kinds to os_owner INSERT option f by os_owner default
 grant relation os.kinds to os_owner MAINTAIN option f by os_owner default
@@ -718,6 +866,22 @@ grant relation os.liveness to os_owner SELECT option f by os_owner default
 grant relation os.liveness to os_owner TRIGGER option f by os_owner default
 grant relation os.liveness to os_owner TRUNCATE option f by os_owner default
 grant relation os.liveness to os_owner UPDATE option f by os_owner default
+grant relation os.model_makers to os_owner DELETE option f by os_owner default
+grant relation os.model_makers to os_owner INSERT option f by os_owner default
+grant relation os.model_makers to os_owner MAINTAIN option f by os_owner default
+grant relation os.model_makers to os_owner REFERENCES option f by os_owner default
+grant relation os.model_makers to os_owner SELECT option f by os_owner default
+grant relation os.model_makers to os_owner TRIGGER option f by os_owner default
+grant relation os.model_makers to os_owner TRUNCATE option f by os_owner default
+grant relation os.model_makers to os_owner UPDATE option f by os_owner default
+grant relation os.models to os_owner DELETE option f by os_owner default
+grant relation os.models to os_owner INSERT option f by os_owner default
+grant relation os.models to os_owner MAINTAIN option f by os_owner default
+grant relation os.models to os_owner REFERENCES option f by os_owner default
+grant relation os.models to os_owner SELECT option f by os_owner default
+grant relation os.models to os_owner TRIGGER option f by os_owner default
+grant relation os.models to os_owner TRUNCATE option f by os_owner default
+grant relation os.models to os_owner UPDATE option f by os_owner default
 grant relation os.parties to os_owner DELETE option f by os_owner default
 grant relation os.parties to os_owner INSERT option f by os_owner default
 grant relation os.parties to os_owner MAINTAIN option f by os_owner default
@@ -787,10 +951,34 @@ grant relation os.relationships to os_owner SELECT option f by os_owner default
 grant relation os.relationships to os_owner TRIGGER option f by os_owner default
 grant relation os.relationships to os_owner TRUNCATE option f by os_owner default
 grant relation os.relationships to os_owner UPDATE option f by os_owner default
+grant relation os.seat_role_tools to os_owner DELETE option f by os_owner default
+grant relation os.seat_role_tools to os_owner INSERT option f by os_owner default
+grant relation os.seat_role_tools to os_owner MAINTAIN option f by os_owner default
+grant relation os.seat_role_tools to os_owner REFERENCES option f by os_owner default
+grant relation os.seat_role_tools to os_owner SELECT option f by os_owner default
+grant relation os.seat_role_tools to os_owner TRIGGER option f by os_owner default
+grant relation os.seat_role_tools to os_owner TRUNCATE option f by os_owner default
+grant relation os.seat_role_tools to os_owner UPDATE option f by os_owner default
+grant relation os.seat_roles to os_owner DELETE option f by os_owner default
+grant relation os.seat_roles to os_owner INSERT option f by os_owner default
+grant relation os.seat_roles to os_owner MAINTAIN option f by os_owner default
+grant relation os.seat_roles to os_owner REFERENCES option f by os_owner default
+grant relation os.seat_roles to os_owner SELECT option f by os_owner default
+grant relation os.seat_roles to os_owner TRIGGER option f by os_owner default
+grant relation os.seat_roles to os_owner TRUNCATE option f by os_owner default
+grant relation os.seat_roles to os_owner UPDATE option f by os_owner default
 grant relation os.ticket_seq to os_engine USAGE option f by os_owner stored
 grant relation os.ticket_seq to os_owner SELECT option f by os_owner stored
 grant relation os.ticket_seq to os_owner UPDATE option f by os_owner stored
 grant relation os.ticket_seq to os_owner USAGE option f by os_owner stored
+grant relation os.tools to os_owner DELETE option f by os_owner default
+grant relation os.tools to os_owner INSERT option f by os_owner default
+grant relation os.tools to os_owner MAINTAIN option f by os_owner default
+grant relation os.tools to os_owner REFERENCES option f by os_owner default
+grant relation os.tools to os_owner SELECT option f by os_owner default
+grant relation os.tools to os_owner TRIGGER option f by os_owner default
+grant relation os.tools to os_owner TRUNCATE option f by os_owner default
+grant relation os.tools to os_owner UPDATE option f by os_owner default
 grant relation os_chain.ledger to postgres DELETE option f by postgres default
 grant relation os_chain.ledger to postgres INSERT option f by postgres default
 grant relation os_chain.ledger to postgres MAINTAIN option f by postgres default
@@ -921,6 +1109,14 @@ grant type os.code to os_owner USAGE option f by os_owner stored
 grant type os.mood to os_owner USAGE option f by os_owner stored
 grant type os.mood to os_reader USAGE option f by os_owner stored
 grant type os_clock.job_state to os_owner USAGE option f by os_owner stored
+index os.agents valid t replident f clustered f def CREATE UNIQUE INDEX agents_id_seat_role_key ON os.agents USING btree (id, seat_role_id)
+index os.agents valid t replident f clustered f def CREATE UNIQUE INDEX agents_pkey ON os.agents USING btree (id)
+index os.agents valid t replident f clustered f def CREATE UNIQUE INDEX agents_slug_key ON os.agents USING btree (slug)
+index os.book_tools valid t replident f clustered f def CREATE UNIQUE INDEX book_tools_pkey ON os.book_tools USING btree (book_id, tool_id)
+index os.books valid t replident f clustered f def CREATE UNIQUE INDEX books_id_job_type_key ON os.books USING btree (id, job_type_id)
+index os.books valid t replident f clustered f def CREATE UNIQUE INDEX books_job_type_version_key ON os.books USING btree (job_type_id, version)
+index os.books valid t replident f clustered f def CREATE UNIQUE INDEX books_path_key ON os.books USING btree (path)
+index os.books valid t replident f clustered f def CREATE UNIQUE INDEX books_pkey ON os.books USING btree (id)
 index os.channel_kinds valid t replident f clustered f def CREATE UNIQUE INDEX channel_kinds_pkey ON os.channel_kinds USING btree (slug)
 index os.channel_uses valid t replident f clustered f def CREATE UNIQUE INDEX channel_uses_company_id_key ON os.channel_uses USING btree (company_id, id)
 index os.channel_uses valid t replident f clustered f def CREATE UNIQUE INDEX channel_uses_one_open ON os.channel_uses USING btree (channel_id, company_id, client_id) NULLS NOT DISTINCT WHERE (ends_at IS NULL)
@@ -940,13 +1136,22 @@ index os.contact_authorities valid t replident f clustered f def CREATE UNIQUE I
 index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contacts_id_party_key ON os.contacts USING btree (id, party_id)
 index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contacts_party_email_key ON os.contacts USING btree (party_id, email)
 index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contacts_pkey ON os.contacts USING btree (id)
+index os.departments valid t replident f clustered f def CREATE UNIQUE INDEX departments_pkey ON os.departments USING btree (id)
+index os.departments valid t replident f clustered f def CREATE UNIQUE INDEX departments_slug_key ON os.departments USING btree (slug)
+index os.job_types valid t replident f clustered f def CREATE UNIQUE INDEX job_types_pkey ON os.job_types USING btree (id)
+index os.job_types valid t replident f clustered f def CREATE UNIQUE INDEX job_types_slug_key ON os.job_types USING btree (slug)
 index os.kinds valid t replident f clustered f def CREATE UNIQUE INDEX kinds_pkey ON os.kinds USING btree (name)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_login_key ON os.liveness USING btree (login)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_pkey ON os.liveness USING btree (id)
+index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX model_makers_pkey ON os.model_makers USING btree (id)
+index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX model_makers_slug_key ON os.model_makers USING btree (slug)
+index os.models valid t replident f clustered f def CREATE UNIQUE INDEX models_maker_ref_key ON os.models USING btree (maker_id, maker_ref)
+index os.models valid t replident f clustered f def CREATE UNIQUE INDEX models_pkey ON os.models USING btree (id)
 index os.parties valid t replident f clustered f def CREATE UNIQUE INDEX parties_pkey ON os.parties USING btree (id)
 index os.parts valid t replident f clustered f def CREATE INDEX parts_kind_idx ON os.parts USING btree (kind) WHERE (qty > 1)
 index os.parts valid t replident f clustered f def CREATE UNIQUE INDEX parts_pkey ON os.parts USING btree (id)
 index os.platforms valid t replident f clustered f def CREATE UNIQUE INDEX platforms_pkey ON os.platforms USING btree (slug)
+index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_agent_id_key ON os.principals USING btree (agent_id)
 index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_login_key ON os.principals USING btree (login)
 index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_one_ceo ON os.principals USING btree (is_ceo) WHERE is_ceo
 index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_pkey ON os.principals USING btree (id)
@@ -956,6 +1161,13 @@ index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX r
 index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_id_party_key ON os.relationships USING btree (id, party_id)
 index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_one_open ON os.relationships USING btree (company_id, party_id, kind) WHERE (ends_at IS NULL)
 index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_pkey ON os.relationships USING btree (id)
+index os.seat_role_tools valid t replident f clustered f def CREATE UNIQUE INDEX seat_role_tools_pkey ON os.seat_role_tools USING btree (seat_role_id, tool_id)
+index os.seat_roles valid t replident f clustered f def CREATE UNIQUE INDEX seat_roles_id_wall_key ON os.seat_roles USING btree (id, wall)
+index os.seat_roles valid t replident f clustered f def CREATE UNIQUE INDEX seat_roles_pkey ON os.seat_roles USING btree (id)
+index os.seat_roles valid t replident f clustered f def CREATE UNIQUE INDEX seat_roles_slug_key ON os.seat_roles USING btree (slug)
+index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_id_reach_key ON os.tools USING btree (id, reach)
+index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_pkey ON os.tools USING btree (id)
+index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_slug_key ON os.tools USING btree (slug)
 index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_file_key ON os_chain.ledger USING btree (file)
 index os_chain.ledger valid t replident f clustered f def CREATE UNIQUE INDEX ledger_pkey ON os_chain.ledger USING btree ("position")
 index os_clock.bam valid t replident f clustered f def CREATE UNIQUE INDEX bam_pkey ON os_clock.bam USING btree (id)
@@ -984,8 +1196,10 @@ ledger 0 (ledger) ledger 2179aece49242b6bde8643739f2c3bdf4939c21d5f95770b97c0deb
 ledger 1 0001-roles.sql schema 6e4099fff7783a16856bf28b743e48beb4c44fd5ec726e9b9c16b7952a6a7dc9 runner 1
 ledger 10 0010-who-is-dealt-with.sql schema 61e75b53087b9f3fc2a84333211151fc6161bcbe47d7527997c05078ec071b4d runner 1
 ledger 11 0011-accounts.sql schema f46452e478c92e620b4ccec3f38805218f069998e30aabebb24d9964b9f7af7c runner 1
-ledger 12 9003-inside.sql schema a4035d4978c6f4aac58fef4399cdf885688c96982d0cde00cd5a88ba26802eca runner 1
-ledger 13 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
+ledger 12 0012-who-works.sql schema 56576b777dcbe5e9a89a2d9f497c7417bff26f8c198e90b473c90a666ff064a9 runner 1
+ledger 13 0013-the-menu-and-the-register.sql schema 4ee0a9add32d3dc5d44db5dbf457bfc9494424efb7d94071c089593d0a02fe8e runner 1
+ledger 14 9003-inside.sql schema a4035d4978c6f4aac58fef4399cdf885688c96982d0cde00cd5a88ba26802eca runner 1
+ledger 15 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
@@ -1050,6 +1264,9 @@ reference os.relationship_kinds {"slug": "partner"}
 reference os.relationship_kinds {"slug": "programme"}
 reference os.relationship_kinds {"slug": "provider"}
 reference os.relationship_kinds {"slug": "supplier"}
+relation os.agents kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.book_tools kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.books kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.channel_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.channel_uses kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.channels kind r owner os_owner persistence p rowsecurity f force f replident d options -
@@ -1058,8 +1275,12 @@ relation os.companies kind r owner os_owner persistence p rowsecurity f force f 
 relation os.company_legal_homes kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.contact_authorities kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.contacts kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.departments kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.job_types kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.model_makers kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.models kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.parties kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.parts kind r owner os_owner persistence p rowsecurity t force t replident d options autovacuum_enabled=false,fillfactor=90
 relation os.parts_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
@@ -1069,7 +1290,10 @@ relation os.principals kind r owner os_owner persistence p rowsecurity f force f
 relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.relationship_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.relationships kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.seat_role_tools kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.seat_roles kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.ticket_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
+relation os.tools kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os_chain.ledger kind r owner postgres persistence p rowsecurity f force f replident d options -
 relation os_clock.bam kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os_clock.job kind p owner os_owner persistence p rowsecurity f force f replident d options -

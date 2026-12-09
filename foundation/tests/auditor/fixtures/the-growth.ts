@@ -1,11 +1,12 @@
 // SPEC §7.4 item 6, a chain that grew — and §7.2 item 3, every row whatever a row policy says. No relation of the three
 // schemas carries row security as the chain leaves them (measured 2026-12-07: relrowsecurity false on all thirteen
-// then; piece 15's os.principals, the fourteenth, carries none either, nor do piece 17's twelve — before-the-call.ts
-// holds the count at zero; the chain's three policies stand on the platform's realtime.messages, outside), so the row a
-// policy hides is planted here, on a relation the chain "adds" after the call: a table of the owner's in os with row
-// security enabled and forced and a policy that hides its one row from everyone the policy binds — seen hidden from a
-// plain login that holds USAGE and SELECT, and seen by the superuser — beside a table of the installer's in os_chain
-// and a sequence of the owner's in os_clock. Each object of the module's own, by its prefix; removed by the same hands.
+// then; piece 15's os.principals, the fourteenth, carries none either, nor do piece 17's twelve nor piece 18's ten —
+// before-the-call.ts holds the count at zero; the chain's three policies stand on the platform's realtime.messages,
+// outside), so the row a policy hides is planted here, on a relation the chain "adds" after the call: a table of the
+// owner's in os with row security enabled and forced and a policy that hides its one row from everyone the policy binds
+// — seen hidden from a plain login that holds USAGE and SELECT, and seen by the superuser — beside a table of the
+// installer's in os_chain and a sequence of the owner's in os_clock. Each object of the module's own, by its prefix;
+// removed by the same hands.
 import { asTheInstaller, asTheOwner } from "../../snapshot/fixtures/changes.ts";
 
 export const GROWN_IN_OS = "os.aud_grown";

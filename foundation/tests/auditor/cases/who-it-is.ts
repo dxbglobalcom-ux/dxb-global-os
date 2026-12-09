@@ -30,14 +30,14 @@ export function whoItIs(aCase: Step, run: TheRun): void {
     });
   });
 
-  aCase("§7.4 item 2 nothing else (§7.2 item 4): the cluster depends on the auditor for an entry of an ACL on the three schemas and the twenty-six relations, in this database, and for nothing else — no ownership, no policy, no initial privilege, nothing in another database; no default privilege of its own or given it", LOOK_MS, async () => {
+  aCase("§7.4 item 2 nothing else (§7.2 item 4): the cluster depends on the auditor for an entry of an ACL on the three schemas and the thirty-six relations, in this database, and for nothing else — no ownership, no policy, no initial privilege, nothing in another database; no default privilege of its own or given it", LOOK_MS, async () => {
     await onTheInstance(async (installer) => {
       expect(await sharedDependenciesOn(installer, AUDITOR)).toEqual(ITS_SHARED_DEPENDENCIES);
       expect(await defaultPrivilegesOf(installer, AUDITOR)).toEqual([]);
     });
   });
 
-  aCase("§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the twenty-six relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the nine functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it", LOOK_MS, async () => {
+  aCase("§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the thirty-six relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the nine functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it", LOOK_MS, async () => {
     const reach = await reachOf([AUDITOR], THE_THREE);
     expect(reach).toEqual({ besidePublic: [...HELD_IN_THE_THREE], items: [...ITEMS_IN_THE_THREE], policies: [] });
     const { held } = await heldBy(AUDITOR, THE_THREE);

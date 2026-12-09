@@ -62,12 +62,13 @@ describe("piece 8 — the liveness table and the first door on a fresh instance:
     theSetUpStood = true;
   });
 
-  // Not one of §5's nine: SPEC §1's count of the real chain, said by the run that applied it — eleven schema files,
-  // four function files and three vocabularies since piece 17's tenth and eleventh files; the second function file is
+  // Not one of §5's nine: SPEC §1's count of the real chain, said by the run that applied it — thirteen schema files,
+  // four function files and three vocabularies since piece 18's twelfth and thirteenth files (the vocabularies came with
+  // piece 17's tenth and eleventh); the second function file is
   // piece 9's door, the broadcast, the third piece 15's door, the actor, the fourth piece 16's, whether the session is
   // the CEO's.
-  aCase("the real chain is eleven schema files, four function files and three vocabularies: the set-up's chain up said CHAIN_GREEN applied=11 standing=11 functions=4 reference=3", LOOK_MS, async () => {
-    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=11 standing=11 functions=4 reference=3");
+  aCase("the real chain is thirteen schema files, four function files and three vocabularies: the set-up's chain up said CHAIN_GREEN applied=13 standing=13 functions=4 reference=3", LOOK_MS, async () => {
+    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=13 standing=13 functions=4 reference=3");
   });
 
   everyDoorInTheHouseForm(aCase);

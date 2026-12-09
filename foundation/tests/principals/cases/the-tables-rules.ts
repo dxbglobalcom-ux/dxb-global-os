@@ -10,7 +10,9 @@ import { inTheOwnersSession, rowsAlone, theOwnerSays, thePrincipals } from "../f
 // it can, no other; where it cannot — a kind outside the four is also no kind the stands-for rule knows, and a service
 // flagged CEO is also a second CEO — the server names the first it checks: a table's CHECK constraints in the order of
 // their names, every CHECK before a unique index. The expected answers are written here by hand from SPEC §4 and the
-// contract's file; the server's message names the constraint.
+// contract's file; the server's message names the constraint. Since piece 18 (db/schema/0012-who-works.sql) the
+// stands-for rule admits a row of kind agent that names an agent and no login and no sign-in — foundation/tests/workers'
+// case; the two agent rows here name none and are still refused by it, the one with a login breaking it twice.
 
 /** A key no row of §4 holds, and a second for the one statement that writes two rows. */
 const NEW = "00000000-0000-4000-8000-0000000000f1";
@@ -37,8 +39,8 @@ const THE_RULES: readonly Rule[] = [
   ["a service without a login", row("id, kind", `'${NEW}', 'service'`), refusedByTheCheck("stands_for")],
   ["a service with a sign-in", row("id, kind, login, sign_in", `'${NEW}', 'service', 'p15_service', '${A_SIGN_IN}'`), refusedByTheCheck("stands_for")],
   ["a human with a login", row("id, kind, login", `'${NEW}', 'human', 'p15_human'`), refusedByTheCheck("stands_for")],
-  ["an agent without a login", row("id, kind", `'${NEW}', 'agent'`), refusedByTheCheck("stands_for")],
-  ["an agent with a login", row("id, kind, login", `'${NEW}', 'agent', 'p15_agent'`), refusedByTheCheck("stands_for")],
+  ["an agent row naming no agent, without a login", row("id, kind", `'${NEW}', 'agent'`), refusedByTheCheck("stands_for")],
+  ["an agent row naming no agent, with a login", row("id, kind, login", `'${NEW}', 'agent', 'p15_agent'`), refusedByTheCheck("stands_for")],
   ["an external row without a login", row("id, kind", `'${NEW}', 'external'`), refusedByTheCheck("stands_for")],
   ["an external row with a login", row("id, kind, login", `'${NEW}', 'external', 'p15_external'`), refusedByTheCheck("stands_for")],
   ["an empty login", row("id, kind, login", `'${NEW}', 'service', ''`), refusedByTheCheck("login")],
@@ -49,7 +51,7 @@ const THE_RULES: readonly Rule[] = [
 ];
 
 export function theTablesRules(aCase: Step): void {
-  aCase("T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood", LOOK_MS, async () => {
+  aCase("T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row naming no agent and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood", LOOK_MS, async () => {
     const before = await thePrincipals();
     // "As they stood" of no rows would say nothing.
     expect(before).toHaveLength(5);
@@ -62,7 +64,7 @@ export function theTablesRules(aCase: Step): void {
     // "Taken (and removed)", committed and seen: the second human stands beside the five, and is gone again.
     try {
       await theOwnerSays(row("id, kind", `'${NEW}', 'human'`));
-      expect(rowsAlone(await thePrincipals())).toEqual([...rowsAlone(before), { id: NEW, kind: "human", login: null, sign_in: null, is_ceo: false }]);
+      expect(rowsAlone(await thePrincipals())).toEqual([...rowsAlone(before), { id: NEW, kind: "human", login: null, sign_in: null, is_ceo: false, agent_id: null }]);
     } finally {
       await theOwnerSays("delete from os.principals where id = $1::pg_catalog.uuid", [NEW]);
     }

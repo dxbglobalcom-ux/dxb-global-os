@@ -33,11 +33,15 @@ const ofOs = (bare: string, kind: "r" | "p" | "v", column: string): Relation => 
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
 /**
- * The twenty-six relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 14 tables (piece 17
- * brought twelve: nine of the holding's shape and three vocabularies), 1 view; os_chain — the ledger; os_clock — 8 tables
- * and 2 partitioned.
+ * The thirty-six relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 24 tables (piece 17
+ * brought twelve: nine of the holding's shape and three vocabularies; piece 18 ten: who works, the menu and the register),
+ * 1 view; os_chain — the ledger; os_clock — 8 tables and 2 partitioned. The column is `id` where a table has one, else the
+ * first column of its key.
  */
 export const RELATIONS: readonly Relation[] = [
+  ofOs("agents", "r", "id"),
+  ofOs("book_tools", "r", "book_id"),
+  ofOs("books", "r", "id"),
   ofOs("channel_kinds", "r", "slug"),
   ofOs("channel_uses", "r", "id"),
   ofOs("channels", "r", "id"),
@@ -46,13 +50,20 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("company_legal_homes", "r", "company_id"),
   ofOs("contact_authorities", "r", "id"),
   ofOs("contacts", "r", "id"),
+  ofOs("departments", "r", "id"),
+  ofOs("job_types", "r", "id"),
   ofOs("liveness", "r", "id"),
+  ofOs("model_makers", "r", "id"),
+  ofOs("models", "r", "id"),
   ofOs("parties", "r", "id"),
   ofOs("platforms", "r", "slug"),
   ofOs("principals", "r", "id"),
   ofOs("realtime_messages", "v", "id"),
   ofOs("relationship_kinds", "r", "slug"),
   ofOs("relationships", "r", "id"),
+  ofOs("seat_role_tools", "r", "seat_role_id"),
+  ofOs("seat_roles", "r", "id"),
+  ofOs("tools", "r", "id"),
   { name: "os_chain.ledger", schema: "os_chain", bare: "ledger", word: "table", kind: "r", column: '"position"', owner: "postgres" },
   ofTheClock("bam", "r", "id"),
   ofTheClock("job", "p", "id"),
@@ -128,7 +139,7 @@ export const ITEMS_IN_THE_THREE: readonly string[] = [
   ...RELATIONS.map((relation) => `table ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
 ].sort();
 
-/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these twenty-nine, in this database, and nothing else — no owner's, no policy's, no other database's. */
+/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these thirty-nine, in this database, and nothing else — no owner's, no policy's, no other database's. */
 export const ITS_SHARED_DEPENDENCIES: readonly string[] = [
   ...SCHEMAS.map((schema) => `a schema ${schema.name}`),
   ...RELATIONS.map((relation) => `a ${relation.word} ${relation.name}`),

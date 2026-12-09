@@ -18,7 +18,8 @@ import { expectTheChainSaid, giveTheRealRows, theAnchorsRoot } from "./fixtures/
 // logins, then foundation/tests/upgrade/real/rows.sql given as the bench gives it, then the rows taken (before); then
 // the repository's db/ delivers the piece. The rows after it are the committed text, and what the upgrade added is
 // exactly the committed difference — the five rows the eighth file seeds and the holding's row the tenth seeds (piece
-// 17); the ninth (piece 16) and the eleventh seed none — while nothing it found is gone. The
+// 17); the ninth (piece 16), the eleventh, and the twelfth and thirteenth (piece 18) seed none — while nothing it found is
+// gone; every row of os.principals carries agent_id, 0012's column, empty. The
 // comparison is the test's own (fixtures/the-comparison.ts); it rests on no record the bench command keeps.
 
 const step = orderedSteps();
@@ -28,8 +29,8 @@ let before = "";
 let beforeFile = "";
 let directory: string | undefined;
 
-/** What the upgrade's run must say: the four schema files after the anchor's seven applied — the eighth to the eleventh — the eleven standing, the four function files run, the three vocabularies filled. */
-const THE_UPGRADE = "CHAIN_GREEN applied=4 standing=11 functions=4 reference=3";
+/** What the upgrade's run must say: the six schema files after the anchor's seven applied — the eighth to the thirteenth — the thirteen standing, the four function files run, the three vocabularies filled. */
+const THE_UPGRADE = "CHAIN_GREEN applied=6 standing=13 functions=4 reference=3";
 
 describe("piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order", () => {
   afterAll(async () => {

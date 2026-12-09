@@ -71,16 +71,16 @@
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
     "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
-    "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts": "eff0c354ce997c061ee6fe6d28198f090e009966",
+    "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts": "7064432c4a8fae8d90389d04b91aa77abaedb96c",
     "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts": "a2255c7b4d0930aa591539041ec11c89ae8ca1ee",
     "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts": "042cddd8af2773a8799c0d60796063d378d6d82a",
     "foundation/tests/identity/without-the-bench.test.ts": "3263c9b056fc5cf24d23fdbbef7640bfdcc04600",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
-    "foundation/tests/principals/fixtures/the-claims.ts": "3bcd602a8c9ccacc4ce87a7a2e800ab8c48f2a61",
+    "foundation/tests/principals/fixtures/the-claims.ts": "3e2990e68e37a48a1c0a9556587a122b0305d7a7",
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
-    "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
+    "foundation/tests/principals/fixtures/the-principals.ts": "862f7e9c47741b52f8d36f2d992a4d282a1d51d0",
     "foundation/tests/principals/fixtures/the-runs.ts": "aa1fd49de877e338d9a2946dacdf2845633152be",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -102,7 +102,7 @@
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
     "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b0c73fadfe3e491d5c9d7b6bc1f9c11dce535d2d",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "91e55e28c2e455956f540d9249ea11ca5adea387",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
@@ -159,7 +159,7 @@
       "suite": [
         "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
       ],
-      "name": "chain up (the real chain) → CHAIN_GREEN applied=2 standing=11 functions=4 reference=3 — its tenth and eleventh files and its vocabularies beside the nine: the functions pass gives the doors their bodies",
+      "name": "chain up (the real chain) → CHAIN_GREEN applied=4 standing=13 functions=4 reference=3 — its tenth to thirteenth files and its vocabularies beside the nine: the functions pass gives the doors their bodies",
       "count": 1
     },
     {

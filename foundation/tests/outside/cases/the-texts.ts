@@ -119,10 +119,10 @@ export function theTextsCases(): void {
       expect(differing(after, before)).toEqual(["public.a()", "public.b()", "public.c()", "public.d()"]);
     });
 
-    it("the further root, assembled, reads with no offence: revision B's fourteen schema files, then 9006", () => {
+    it("the further root, assembled, reads with no offence: revision B's sixteen schema files, then 9006", () => {
       const chain = readChain(rootFurther());
       expect(chain.offences).toEqual([]);
-      expect(chain.files.map((file) => file.name)).toEqual(["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "0008-principals.sql", "0009-his-sign-in.sql", "0010-who-is-dealt-with.sql", "0011-accounts.sql", "9003-inside.sql", "9004-outside.sql", "9005-grade-size-notes.sql", FURTHER_FILE]);
+      expect(chain.files.map((file) => file.name)).toEqual(["0001-roles.sql", "0002-os.sql", "0003-definer-functions-closed.sql", "0004-liveness.sql", "0005-broadcast.sql", "0006-clock.sql", "0007-clock-engine.sql", "0008-principals.sql", "0009-his-sign-in.sql", "0010-who-is-dealt-with.sql", "0011-accounts.sql", "0012-who-works.sql", "0013-the-menu-and-the-register.sql", "9003-inside.sql", "9004-outside.sql", "9005-grade-size-notes.sql", FURTHER_FILE]);
     });
   });
 }

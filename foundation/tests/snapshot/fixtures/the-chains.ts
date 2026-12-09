@@ -1,6 +1,6 @@
 // Where the snapshot's tests find what they judge with, and the fixture chain as a run is given it (SPEC §6).
 //
-// The fixture chain is the real chain's eleven schema files byte for byte, then the fixture's own. The eleven are
+// The fixture chain is the real chain's thirteen schema files byte for byte, then the fixture's own. The thirteen are
 // READ FROM db/schema AT RUN TIME, not copied here: one copy of them stands in the repository, and an edit to any
 // reaches the fixture's run as it reaches the real one — its expected text carries their ledger hashes, so both
 // texts go red together. Every root a run is given is assembled in a temporary directory outside the repository
@@ -21,7 +21,8 @@
 // left without its file nor dropped first as the other doors are; and fn_is_ceo.sql cannot be made where os.fn_actor()
 // does not stand (42883 function os.fn_actor() does not exist) — so the door its body asks is carried with it. With
 // both → CHAIN_GREEN applied=0 standing=11 functions=5 reference=1 (the real chain's nine schema files then; since
-// piece 17, eleven, and the real vocabularies beside the fixture's: standing=13 reference=4).
+// piece 17, eleven, and the real vocabularies beside the fixture's: standing=13 reference=4; since piece 18, thirteen:
+// standing=15 reference=4).
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,7 +36,7 @@ export const EXPECTED_FIXTURE = fileURLToPath(new URL("../expected/fixture.snaps
 /** The fixture's own files: schema/9003…, schema/9004…, functions/, reference/. */
 export const FIXTURE_FILES = fileURLToPath(new URL("./chain/", import.meta.url));
 
-/** The real chain's eleven schema files that open the fixture chain, by name. */
+/** The real chain's thirteen schema files that open the fixture chain, by name. */
 export const REAL_SCHEMA_FILES = [
   "0001-roles.sql",
   "0002-os.sql",
@@ -48,6 +49,8 @@ export const REAL_SCHEMA_FILES = [
   "0009-his-sign-in.sql",
   "0010-who-is-dealt-with.sql",
   "0011-accounts.sql",
+  "0012-who-works.sql",
+  "0013-the-menu-and-the-register.sql",
 ] as const;
 
 /**
@@ -130,7 +133,7 @@ const filesOfThePass = (pass: "functions" | "reference"): string[] => [
 ];
 
 /**
- * A root holding the fixture chain, but what `leftOut` names: schema/ with the real eleven files and the fixture's,
+ * A root holding the fixture chain, but what `leftOut` names: schema/ with the real thirteen files and the fixture's,
  * functions/ with the fixture's files and the real chain's two (REAL_FUNCTION_FILES), reference/ with the fixture's
  * file and the real chain's three (REAL_REFERENCE_FILES). A directory whose every file is left out still stands, empty.
  */

@@ -21,11 +21,23 @@ export const KEY_OF: Readonly<Record<FoundationLogin, string>> = {
 export const CALLERS = ["os_engine", "os_executor", "os_intake"] as const;
 export type Caller = (typeof CALLERS)[number];
 
-/** A row whole, as `to_jsonb` spells it and JSON reads it back. */
-export type Principal = { id: string; kind: string; login: string | null; sign_in: string | null; is_ceo: boolean };
+/** A row whole, as `to_jsonb` spells it and JSON reads it back — since piece 18 with agent_id, the agent a row of kind agent stands for (0012). */
+export type Principal = { id: string; kind: string; login: string | null; sign_in: string | null; is_ceo: boolean; agent_id: string | null };
 
-/** §4's table of rows, by key. */
+/** §4's table of rows, by key, as the real chain holds them: since piece 18 each with agent_id, empty. */
 export const THE_FIVE: readonly Principal[] = [
+  { id: THE_CEOS, kind: "human", login: null, sign_in: null, is_ceo: true, agent_id: null },
+  { id: KEY_OF.os_engine, kind: "service", login: "os_engine", sign_in: null, is_ceo: false, agent_id: null },
+  { id: KEY_OF.os_executor, kind: "service", login: "os_executor", sign_in: null, is_ceo: false, agent_id: null },
+  { id: KEY_OF.os_intake, kind: "service", login: "os_intake", sign_in: null, is_ceo: false, agent_id: null },
+  { id: KEY_OF.os_reader, kind: "service", login: "os_reader", sign_in: null, is_ceo: false, agent_id: null },
+];
+
+/**
+ * The same five rows as a chain that stops before 0012 holds them — the table without agent_id, the column 0012 adds:
+ * what a case reads on a root of the chain as it stood at an earlier file (the identity's first nine).
+ */
+export const THE_FIVE_BEFORE_0012: readonly Omit<Principal, "agent_id">[] = [
   { id: THE_CEOS, kind: "human", login: null, sign_in: null, is_ceo: true },
   { id: KEY_OF.os_engine, kind: "service", login: "os_engine", sign_in: null, is_ceo: false },
   { id: KEY_OF.os_executor, kind: "service", login: "os_executor", sign_in: null, is_ceo: false },
@@ -62,7 +74,7 @@ export const thePrincipalKept = (id: string): Promise<unknown> =>
 export const putThePrincipalBack = (kept: unknown): Promise<void> =>
   theOwnerSays(
     `insert into os.principals select (pg_catalog.jsonb_populate_record(null::os.principals, $1::pg_catalog.jsonb)).*
-       on conflict (id) do update set kind = excluded.kind, login = excluded.login, sign_in = excluded.sign_in, is_ceo = excluded.is_ceo`,
+       on conflict (id) do update set kind = excluded.kind, login = excluded.login, sign_in = excluded.sign_in, is_ceo = excluded.is_ceo, agent_id = excluded.agent_id`,
     [kept],
   );
 

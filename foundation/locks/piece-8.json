@@ -54,13 +54,13 @@
     "foundation/tests/liveness/cases/every-door-in-the-house-form.ts": "91fe0aba6e030eb5792d524d4739d1ba2f1f5eed",
     "foundation/tests/liveness/cases/names-nothing-borrows-no-one.ts": "1695317e24ec3534f7f18ea22c134d7cd0fb4996",
     "foundation/tests/liveness/cases/no-login-reaches-the-table.ts": "d6640f53275399138394d4a7b5e0235947a2f954",
-    "foundation/tests/liveness/cases/the-chain-again.ts": "946630b67c8e2e50f6a71cbdfc7e072fd251accd",
+    "foundation/tests/liveness/cases/the-chain-again.ts": "0bb4074464e34fd578024e6baa0ac71acff5a535",
     "foundation/tests/liveness/cases/the-tables-rules.ts": "a8a1b14e5c7ad1488b4d4fc27f0c232a606f8165",
     "foundation/tests/liveness/cases/who-may-call.ts": "f160d2bacacf79e1381f420e359a9bbef49c1517",
     "foundation/tests/liveness/cases/who-reads-without-a-grant.ts": "2494a63929ca1f4116f8356ab9e42390fd7593bf",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "2cb219c15306d12a7c4b44f57ce5cbdd2f6b892e",
+    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "381769c08ec1b3803347c821cf6a28e0d60b0a0b",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -80,17 +80,17 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "52f599692263eac9a16b16c727bfdb6de3b2fd1b",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "08de20c5b3ff07ffe51ec8e061f83abdd911906d",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "1988af2d01b7b2c33a2956d7fa28ca0568866f9e",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "e0268fe7376d6c881ad859b7dc9a5579a0265c2f",
     "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b0c73fadfe3e491d5c9d7b6bc1f9c11dce535d2d",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "91e55e28c2e455956f540d9249ea11ca5adea387",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "b6890bc716d9e25fe6f76770edb6ee4d08b6796b",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "0f74dfd71cb80fb4b164cc4139bfa78434a4f418",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -204,7 +204,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row) → ROWS_KEPT rows=10 sequences=0",
+      "name": "T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row) → ROWS_KEPT rows=10 sequences=0",
       "count": 1
     },
     {
@@ -276,7 +276,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "the real chain is eleven schema files, four function files and three vocabularies: the set-up's chain up said CHAIN_GREEN applied=11 standing=11 functions=4 reference=3",
+      "name": "the real chain is thirteen schema files, four function files and three vocabularies: the set-up's chain up said CHAIN_GREEN applied=13 standing=13 functions=4 reference=3",
       "count": 1
     },
     {
@@ -292,7 +292,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=11 functions=4 reference=3 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again",
+      "name": "§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=13 functions=4 reference=3 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again",
       "count": 1
     },
     {
@@ -308,7 +308,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=11 functions=4 reference=3, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone",
+      "name": "§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone",
       "count": 1
     },
     {

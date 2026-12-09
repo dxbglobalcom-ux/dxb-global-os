@@ -13,8 +13,8 @@ import { COMMAND_MS, expectEqual, realText } from "../fixtures/text-check.ts";
 // own stdout, the same bytes each time.
 
 export function clean(step: Step): void {
-  step("chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11", COMMAND_MS, async () => {
-    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=11 standing=11 functions=4 reference=3", 0);
+  step("chain up (the real chain, no --root) → CHAIN_GREEN applied=13 standing=13", COMMAND_MS, async () => {
+    expectChainSaid(await chainCommand(["up"], COMMAND_MS), "CHAIN_GREEN applied=13 standing=13 functions=4 reference=3", 0);
   });
 
   step("instance logins → LOGINS_SET logins=4", COMMAND_MS + LOOK_MS, async () => {

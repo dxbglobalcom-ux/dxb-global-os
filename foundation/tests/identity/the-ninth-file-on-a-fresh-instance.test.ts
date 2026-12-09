@@ -9,6 +9,7 @@ import { chainCommand } from "../chain/fixtures/command.ts";
 import { columnOf } from "../chain/fixtures/looking.ts";
 import { onTheInstance } from "../chain/fixtures/throwaway-database.ts";
 import { THE_CEO, THE_CLAIMS_ALONE, answered, eachOnASessionOfItsOwn, theApisLoginSwitched, withTheMadeUpSignInBound } from "../principals/fixtures/the-claims.ts";
+import { THE_FIVE_BEFORE_0012 } from "../principals/fixtures/the-principals.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, REAL_ROOT, type Step } from "../roles/fixtures/the-run.ts";
 import { THE_FALLBACK, whatTheApiServes } from "./fixtures/the-start-up-list.ts";
 import { anAccountMade, signedIn, theAccountRemoved, thePlatformIsRead } from "./fixtures/the-platform.ts";
@@ -113,14 +114,15 @@ describe("piece 16's audit — around the chain's ninth file on a fresh instance
 
   aCase("after the failed functions pass the way stays closed: the CEO's door stands in the ninth file's closed first form (its body `select false`; os.fn_actor() does not stand — the pass was rolled back whole), and on the data API's own login switched to authenticated, his claims — the made-up sign-in bound to the CEO's row — said alone for the session and for a transaction, each on a session of its own, are answered os.fn_is_ceo() false", LOOK_MS, async () => {
     expect(await theDoors()).toEqual(["fn_is_ceo select false", "fn_actor false"]);
+    // The first nine files stand: os.principals as 0008 made it, without the column 0012 adds.
     await withTheMadeUpSignInBound(async () => {
       expect(await hisClaimsAsked()).toEqual(asItAnswers(false));
-    });
+    }, THE_FIVE_BEFORE_0012);
   });
 
-  step("chain up (the real chain) → CHAIN_GREEN applied=2 standing=11 functions=4 reference=3 — its tenth and eleventh files and its vocabularies beside the nine: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
+  step("chain up (the real chain) → CHAIN_GREEN applied=4 standing=13 functions=4 reference=3 — its tenth to thirteenth files and its vocabularies beside the nine: the functions pass gives the doors their bodies", COMMAND_MS, async () => {
     const chain = await chainCommand(["up"], COMMAND_MS);
-    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=2 standing=11 functions=4 reference=3");
+    expect(chain.lines.at(-1), `${chain.lines.join("\n")}\n${chain.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=4 standing=13 functions=4 reference=3");
   });
 
   aCase("the later good run opens the way: the CEO's door has its file's body and os.fn_actor() stands; the same claims on the API's login switched to authenticated are answered true while they stand, false once a transaction that said them is rolled back", LOOK_MS, async () => {

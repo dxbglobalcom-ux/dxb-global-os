@@ -14,6 +14,12 @@
 // partly made — the owner's transaction without the installer's, or nothing — and the installer's half runs whatever
 // the owner's did. The installer's own count of the planted rows counts each thing planted once: as many as the plant
 // has statements, each of which plants one row or one table.
+// Who works, the menu and the register (piece 18): a row in each of its ten tables, none a vocabulary, each passing its
+// checks and keys, written in the order the keys ask — a department, a door's tool, a walled seat role, the role's grant
+// of the tool carrying the role's wall and the tool's reach as their own rows say them, an active agent in that seat
+// homed in that department, a job type the seat role owns, the type's first book, the book's need of the tool; a
+// maker, and a model of it in testing, which needs no tier. The principal planted above is a human and names no
+// agent. Taken out in the keys' reverse order, in the same transaction as the rest.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
@@ -35,6 +41,16 @@ const PLANTED_CONTACT = "a0d0a0d0-0000-4000-8000-000000000014";
 const PLANTED_AUTHORITY = "a0d0a0d0-0000-4000-8000-000000000015";
 const PLANTED_CHANNEL = "a0d0a0d0-0000-4000-8000-000000000016";
 const PLANTED_USE = "a0d0a0d0-0000-4000-8000-000000000017";
+
+/** The keys of the rows the case plants in who works, the menu and the register (piece 18), each the module's own. */
+const PLANTED_DEPARTMENT = "a0d0a0d0-0000-4000-8000-000000000021";
+const PLANTED_TOOL = "a0d0a0d0-0000-4000-8000-000000000022";
+const PLANTED_SEAT_ROLE = "a0d0a0d0-0000-4000-8000-000000000023";
+const PLANTED_AGENT = "a0d0a0d0-0000-4000-8000-000000000024";
+const PLANTED_JOB_TYPE = "a0d0a0d0-0000-4000-8000-000000000025";
+const PLANTED_BOOK = "a0d0a0d0-0000-4000-8000-000000000026";
+const PLANTED_MAKER = "a0d0a0d0-0000-4000-8000-000000000027";
+const PLANTED_MODEL = "a0d0a0d0-0000-4000-8000-000000000028";
 
 /** What the owner of os plants, in one transaction: a row in each of its tables, the clock's held together by one queue. */
 const AS_THE_OWNER = [
@@ -61,6 +77,16 @@ const AS_THE_OWNER = [
   `insert into os.contact_authorities (id, contact_id, relationship_id, party_id) values ('${PLANTED_AUTHORITY}', '${PLANTED_CONTACT}', '${PLANTED_CLIENT}', '${PLANTED_PARTY}')`,
   `insert into os.channels (id, platform, platform_ref, kind, holder_company_id) values ('${PLANTED_CHANNEL}', 'mail', 'aud@planted.invalid', 'mailbox', '${PLANTED_COMPANY}')`,
   `insert into os.channel_uses (id, channel_id, company_id, serves, client_id, role) values ('${PLANTED_USE}', '${PLANTED_CHANNEL}', '${PLANTED_COMPANY}', 'client', '${PLANTED_CLIENT}', 'manager')`,
+  `insert into os.departments (id, slug, name) values ('${PLANTED_DEPARTMENT}', 'aud-planted', 'Aud planted')`,
+  `insert into os.tools (id, slug, reach) values ('${PLANTED_TOOL}', 'aud_planted', 'door')`,
+  `insert into os.seat_roles (id, slug, name, does, wall) values ('${PLANTED_SEAT_ROLE}', 'aud-planted', 'Aud planted', 'planted by the auditor''s test', 'walled')`,
+  `insert into os.seat_role_tools (seat_role_id, seat_role_wall, tool_id, tool_reach) values ('${PLANTED_SEAT_ROLE}', 'walled', '${PLANTED_TOOL}', 'door')`,
+  `insert into os.agents (id, slug, name, seat_role_id, home_department_id, status) values ('${PLANTED_AGENT}', 'aud-planted', 'Aud planted', '${PLANTED_SEAT_ROLE}', '${PLANTED_DEPARTMENT}', 'active')`,
+  `insert into os.job_types (id, slug, name_en, name_tr, owner_seat_role_id) values ('${PLANTED_JOB_TYPE}', 'aud-planted', 'Aud planted', 'Aud planted', '${PLANTED_SEAT_ROLE}')`,
+  `insert into os.books (id, job_type_id, version, path, hash) values ('${PLANTED_BOOK}', '${PLANTED_JOB_TYPE}', 1, 'aud/planted.md', repeat('a', 64))`,
+  `insert into os.book_tools (book_id, tool_id) values ('${PLANTED_BOOK}', '${PLANTED_TOOL}')`,
+  `insert into os.model_makers (id, slug) values ('${PLANTED_MAKER}', 'aud-planted')`,
+  `insert into os.models (id, maker_id, maker_ref, status) values ('${PLANTED_MODEL}', '${PLANTED_MAKER}', 'aud-planted', 'testing')`,
 ];
 
 const AS_THE_INSTALLER = [
@@ -88,6 +114,16 @@ const TAKEN_OUT_BY_THE_OWNER = [
   `delete from os.company_legal_homes where company_id = '${PLANTED_COMPANY}'`,
   `delete from os.parties where id = '${PLANTED_PARTY}'`,
   `delete from os.companies where id = '${PLANTED_COMPANY}'`,
+  `delete from os.book_tools where book_id = '${PLANTED_BOOK}' and tool_id = '${PLANTED_TOOL}'`,
+  `delete from os.books where id = '${PLANTED_BOOK}'`,
+  `delete from os.job_types where id = '${PLANTED_JOB_TYPE}'`,
+  `delete from os.agents where id = '${PLANTED_AGENT}'`,
+  `delete from os.seat_role_tools where seat_role_id = '${PLANTED_SEAT_ROLE}' and tool_id = '${PLANTED_TOOL}'`,
+  `delete from os.seat_roles where id = '${PLANTED_SEAT_ROLE}'`,
+  `delete from os.tools where id = '${PLANTED_TOOL}'`,
+  `delete from os.departments where id = '${PLANTED_DEPARTMENT}'`,
+  `delete from os.models where id = '${PLANTED_MODEL}'`,
+  `delete from os.model_makers where id = '${PLANTED_MAKER}'`,
   `drop table if exists ${QUEUE_STATS_PARTITION}`,
 ];
 
@@ -158,6 +194,12 @@ export const plantedStillStanding = (): Promise<unknown> =>
              + (select count(*) from os.clients where id = '${PLANTED_CLIENT}') + (select count(*) from os.contacts where id = '${PLANTED_CONTACT}')
              + (select count(*) from os.contact_authorities where id = '${PLANTED_AUTHORITY}') + (select count(*) from os.channels where id = '${PLANTED_CHANNEL}')
              + (select count(*) from os.channel_uses where id = '${PLANTED_USE}')
+             + (select count(*) from os.departments where id = '${PLANTED_DEPARTMENT}') + (select count(*) from os.tools where id = '${PLANTED_TOOL}')
+             + (select count(*) from os.seat_roles where id = '${PLANTED_SEAT_ROLE}')
+             + (select count(*) from os.seat_role_tools where seat_role_id = '${PLANTED_SEAT_ROLE}' and tool_id = '${PLANTED_TOOL}')
+             + (select count(*) from os.agents where id = '${PLANTED_AGENT}') + (select count(*) from os.job_types where id = '${PLANTED_JOB_TYPE}')
+             + (select count(*) from os.books where id = '${PLANTED_BOOK}') + (select count(*) from os.book_tools where book_id = '${PLANTED_BOOK}' and tool_id = '${PLANTED_TOOL}')
+             + (select count(*) from os.model_makers where id = '${PLANTED_MAKER}') + (select count(*) from os.models where id = '${PLANTED_MODEL}')
              + (select count(*) from pg_catalog.pg_class where oid = pg_catalog.to_regclass($1)))::int as n`,
       [QUEUE_STATS_PARTITION],
     );

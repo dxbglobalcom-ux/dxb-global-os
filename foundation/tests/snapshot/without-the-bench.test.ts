@@ -234,7 +234,7 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
   const expectedLedger = (names: readonly string[]): string[] =>
     names.map((name, at) => `ledger ${at + 1} ${name} schema ${sha256(schemaFileOfTheFixture(name))} runner 1`);
 
-  it("real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 and ledger 11 stand before ledger 2", () => {
+  it("real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 to ledger 13 stand before ledger 2", () => {
     const names = readChain(REAL_ROOT).files.map((file) => file.name);
     expect(names).toEqual([...REAL_SCHEMA_FILES]);
     expect(ledgerLines(EXPECTED_REAL)).toEqual(sortedByBytes(expectedLedger(names)));
@@ -246,7 +246,7 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
     expect(passes.reference?.map((file) => file.name)).toEqual([...REAL_REFERENCE_FILES]);
   });
 
-  it("fixture: the real eleven, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 13 stand before ledger 2", () => {
+  it("fixture: the real thirteen, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 15 stand before ledger 2", () => {
     expect(ledgerLines(EXPECTED_FIXTURE)).toEqual(sortedByBytes(expectedLedger([...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES])));
   });
 
