@@ -1,0 +1,18 @@
+RECORDS RULER 2026-09-19 — .planning/STATE.md · HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md
+  PASS  R1 ledger-truth exits 0
+  PASS  R2 no awaiting sentence on an accepted subject
+  PASS  R3 every subject row names a registered approval
+  PASS  R4 every acceptance since the ruler law has its row
+  PASS  R5 every open board row stays under 1600 bytes
+  PASS  R6 every open board row keeps up with the work committed on it
+6/6 PASS, 0 failures
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m3:51AM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m3:51AM[0m [32mINF[0m [1mscanned ~208654 bytes (208.65 KB) in 96.5ms[0m
+[90m3:51AM[0m [32mINF[0m [1mno leaks found[0m

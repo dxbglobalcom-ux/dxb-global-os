@@ -1,0 +1,923 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 552ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-USQeFH/candidate/foundation/tests
+
+ ✓ snapshot/without-the-bench.test.ts (45 tests) 3066ms
+ ❯ upgrade/upgraded.test.ts (13 tests | 12 failed) 34537ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  32257ms
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte 514ms
+     → - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=813' ]
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 read twice by the library, and once through a connection whose own settings are hostile: the same bytes 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.9 (§10.1 row 10) rows --kept, its raw stdout byte for byte, final newline and all: ROWS_KEPT against C.6's text; ROWS_RED against b.rows.txt — C.5's difference 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+   × piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+ ✓ upgrade/chain-at-bent.test.ts (18 tests) 344ms
+ ✓ upgrade/chain-at.test.ts (24 tests) 271ms
+ ❯ snapshot/a-file-left-out.test.ts (6 tests | 5 failed) 33976ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  31786ms
+   × piece 6a — a file left out, on a second fresh instance, in order > C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines 506ms
+     → - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+- grant relation public.snap_probe to os_reader SELECT option f by postgres stored
+- grant relation snap_elsewhere.owned to os_owner DELETE option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner INSERT option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner MAINTAIN option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner REFERENCES option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner SELECT option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner TRIGGER option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner TRUNCATE option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner UPDATE option f by os_owner default
+- grant schema snap_elsewhere to os_owner CREATE option f by postgres stored
+- grant schema snap_elsewhere to os_owner USAGE option f by postgres stored
+- ledger 11 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
+- outside granted os_owner schema snap_elsewhere
+- outside granted os_reader table public.snap_probe
+- outside in-policy os_reader policy snap_probe_reader on public.snap_probe
+- outside owns os_owner table snap_elsewhere.owned
+- outside-rowsecurity public.snap_probe rowsecurity t force f
+- outside-rowsecurity snap_elsewhere.owned rowsecurity f force f
+- policy public.snap_probe snap_probe_reader cmd r permissive to os_reader
+- policy-using public.snap_probe snap_probe_reader true
+SNAPSHOT_RED expected_only=40 database_only=13
+--- stderr
+: expected { expectedOnly: [ …(40) ], …(1) } to deeply equal { expectedOnly: [ …(20) ], …(1) }
+   × piece 6a — a file left out, on a second fresh instance, in order > C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body 1ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+   × piece 6a — a file left out, on a second fresh instance, in order > C.3 one reference file left out: the pass answers reference=0 and writes nothing — the rows C.1 wrote stand, so the check reads them, equal 0ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+   × piece 6a — a file left out, on a second fresh instance, in order > C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road 0ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+   × piece 6a — a file left out, on a second fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+ ❯ upgrade/clean.test.ts (5 tests | 4 failed) 33977ms
+   ✓ piece 6b — B on a fresh instance: clean > fresh makes an instance: INSTANCE_UP, listed  31748ms
+   × piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=12 standing=12 functions=5 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL 526ms
+     → - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=829' ]
+   × piece 6b — B on a fresh instance: clean > rows holds the three rows of os.liveness, none observed, the seeded row, no row of os.parts, the five rows of os.principals and the clock's version row: the text written here, printed by the command and answered by the library 0ms
+     → not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=12 standing=12 functions=5 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6b — B on a fresh instance: clean > C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before 0ms
+     → not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=12 standing=12 functions=5 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6b — B on a fresh instance: clean > down → INSTANCE_DOWN 0ms
+     → not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=12 standing=12 functions=5 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ❯ snapshot/on-a-fresh-instance.test.ts (68 tests | 67 failed) 34036ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  31832ms
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL 472ms
+     → - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=721' ]
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read twice by the library, and once by the command's stdout: the same bytes, the committed text's 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read through a connection whose own settings are hostile (search_path holding os, DateStyle, IntervalStyle, TimeZone, bytea_output, quote_all_identifiers, extra_float_digits=0): the same bytes 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read only: through a session that cannot write (default_transaction_read_only=on) the same bytes, and nothing that stands moved 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal 1ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, fn_actor.sql; put back: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors the fixture chain holds no file of — the broadcast's and the beat's — dropped by the owner (the other two, os.fn_actor() and os.fn_is_ceo(), are the fixture chain's own files too since piece 16); the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.7 nothing stands unseen: every relation, live column, routine, type, constraint, trigger, policy and index the test reads in the covered schemas is named by a line 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each 1ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3) 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a door's own search path names it: the two doors of the real chain the fixture chain carries since piece 16 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 9 the reader's own statements, recorded in process: the guard's, then start transaction … read only, the ten set local before any read, nothing that writes, locks or sets a role, the rollback last 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+   × piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN 0ms
+     → not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ✓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests) 34967ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  31752ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — C1's still open; dropped and seen gone, the file's text is not refused  442ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused  359ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > down → INSTANCE_DOWN  1582ms
+ ✓ outside/on-a-fresh-instance.test.ts (28 tests) 104566ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  31826ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1 an inventory obeys its form; its read and left-out lines name every relation of kind r in pg_catalog; five read lines are the test's own counts; nothing is in before the chain; read twice, and by the library, the same bytes — kept aside  3011ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1b (piece 7b) the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; outside --before <fresh> prints the first line alone; no routine's ACL outside the new side moved  1319ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1c (piece 7b §5 T1.8) the wrong role fails and changes nothing: an open definer function planted by the installer, then the third file's text as os_owner, in one transaction rolled back → refused, naming that function and no other; outside still the first line alone, no routine's ACL moved  1136ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third to ninth files applied and its four doors made; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in  3601ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved  2277ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.3 the real chain's two doors the fixture chain holds no file of dropped by the owner (os.fn_actor() and os.fn_is_ceo() are the fixture chain's own files too since piece 16); chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text  3719ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line  3259ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing  3713ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal  4886ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal  4885ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal  4981ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal  4985ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal  4864ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal  7213ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one  2609ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal  5004ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal  3898ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal  5352ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > down → INSTANCE_DOWN  1582ms
+ ✓ upgrade/without-the-bench.test.ts (102 tests) 6019ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table in before and none in after: lost holds 150,000 lines, the first and the last as written; under ten seconds  318ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table, all kept; under ten seconds  537ms
+ ✓ outside/without-the-bench.test.ts (146 tests) 6840ms
+   ✓ A the usage lines > snapshot's and rows' usage lines are unchanged  393ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 88 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=12 standing=12 functions=5 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL
+AssertionError: - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=829' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "SNAPSHOT_EQUAL lines=829",[39m
+[31m+   "- function-body os.fn_actor() 00002|  select case",[39m
+[31m+   "+ function-body os.fn_actor() 00002|  select coalesce(",[39m
+[31m+   "+ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),",[39m
+[31m+   "- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (",[39m
+[31m+   "- function-body os.fn_actor() 00004|      select p.id",[39m
+[31m+   "+ function-body os.fn_actor() 00004|    (select p.id from os.principals p",[39m
+[31m+   "- function-body os.fn_actor() 00005|        from os.principals p",[39m
+[31m+   "+ function-body os.fn_actor() 00005|      where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case",[39m
+[31m+   "- function-body os.fn_actor() 00006|       where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')",[39m
+[31m+   "- function-body os.fn_actor() 00007|         and p.sign_in = (",[39m
+[31m+   "+ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00008|           select case",[39m
+[31m+   "- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'",[39m
+[31m+   "+ function-body os.fn_actor() 00009|              then case",[39m
+[31m+   "- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'",[39m
+[31m+   "+ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')",[39m
+[31m+   "+ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'",[39m
+[31m+   "- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid",[39m
+[31m+   "+ function-body os.fn_actor() 00012|              end",[39m
+[31m+   "- function-body os.fn_actor() 00013|                  end",[39m
+[31m+   "+ function-body os.fn_actor() 00013|            end))",[39m
+[31m+   "+ function-body os.fn_actor() 00014|",[39m
+[31m+   "- function-body os.fn_actor() 00014|             from (select case",[39m
+[31m+   "- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')",[39m
+[31m+   "- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb",[39m
+[31m+   "- function-body os.fn_actor() 00018|                          end as claims) said))",[39m
+[31m+   "- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)",[39m
+[31m+   "- function-body os.fn_actor() 00020|  end",[39m
+[31m+   "- function-body os.fn_actor() 00021|",[39m
+[31m+   "SNAPSHOT_RED expected_only=20 database_only=13",[39m
+[2m  ][22m
+
+ ❯ expectEqual snapshot/fixtures/the-check.ts:42:35
+     40| export async function expectEqual(file: string, lineCount: number): Pr…
+     41|   const said = await check(file);
+     42|   expect(said.lines, shown(said)).toEqual([`SNAPSHOT_EQUAL lines=${lin…
+       |                                   ^
+     43|   expect(said.code).toBe(0);
+     44| }
+ ❯ upgrade/clean.test.ts:56:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/88]⎯
+
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > rows holds the three rows of os.liveness, none observed, the seeded row, no row of os.parts, the five rows of os.principals and the clock's version row: the text written here, printed by the command and answered by the library
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before
+ FAIL  upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > down → INSTANCE_DOWN
+Error: not run: the step "B from nothing: chain up --root <B> → CHAIN_GREEN applied=12 standing=12 functions=5 reference=1; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/88]⎯
+
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte
+AssertionError: - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=813' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "SNAPSHOT_EQUAL lines=813",[39m
+[31m+   "- function-body os.fn_actor() 00002|  select case",[39m
+[31m+   "+ function-body os.fn_actor() 00002|  select coalesce(",[39m
+[31m+   "+ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),",[39m
+[31m+   "- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (",[39m
+[31m+   "- function-body os.fn_actor() 00004|      select p.id",[39m
+[31m+   "+ function-body os.fn_actor() 00004|    (select p.id from os.principals p",[39m
+[31m+   "- function-body os.fn_actor() 00005|        from os.principals p",[39m
+[31m+   "+ function-body os.fn_actor() 00005|      where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case",[39m
+[31m+   "- function-body os.fn_actor() 00006|       where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')",[39m
+[31m+   "- function-body os.fn_actor() 00007|         and p.sign_in = (",[39m
+[31m+   "+ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00008|           select case",[39m
+[31m+   "- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'",[39m
+[31m+   "+ function-body os.fn_actor() 00009|              then case",[39m
+[31m+   "- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'",[39m
+[31m+   "+ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')",[39m
+[31m+   "+ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'",[39m
+[31m+   "- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid",[39m
+[31m+   "+ function-body os.fn_actor() 00012|              end",[39m
+[31m+   "- function-body os.fn_actor() 00013|                  end",[39m
+[31m+   "+ function-body os.fn_actor() 00013|            end))",[39m
+[31m+   "+ function-body os.fn_actor() 00014|",[39m
+[31m+   "- function-body os.fn_actor() 00014|             from (select case",[39m
+[31m+   "- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')",[39m
+[31m+   "- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb",[39m
+[31m+   "- function-body os.fn_actor() 00018|                          end as claims) said))",[39m
+[31m+   "- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)",[39m
+[31m+   "- function-body os.fn_actor() 00020|  end",[39m
+[31m+   "- function-body os.fn_actor() 00021|",[39m
+[31m+   "SNAPSHOT_RED expected_only=20 database_only=13",[39m
+[2m  ][22m
+
+ ❯ expectEqual snapshot/fixtures/the-check.ts:42:35
+     40| export async function expectEqual(file: string, lineCount: number): Pr…
+     41|   const said = await check(file);
+     42|   expect(said.lines, shown(said)).toEqual([`SNAPSHOT_EQUAL lines=${lin…
+       |                                   ^
+     43|   expect(said.code).toBe(0);
+     44| }
+ ❯ upgrade/upgraded.test.ts:88:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/88]⎯
+
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 read twice by the library, and once through a connection whose own settings are hostile: the same bytes
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.9 (§10.1 row 10) rows --kept, its raw stdout byte for byte, final newline and all: ROWS_KEPT against C.6's text; ROWS_RED against b.rows.txt — C.5's difference
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after
+ FAIL  upgrade/upgraded.test.ts > piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/88]⎯
+
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines
+AssertionError: - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+- grant relation public.snap_probe to os_reader SELECT option f by postgres stored
+- grant relation snap_elsewhere.owned to os_owner DELETE option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner INSERT option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner MAINTAIN option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner REFERENCES option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner SELECT option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner TRIGGER option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner TRUNCATE option f by os_owner default
+- grant relation snap_elsewhere.owned to os_owner UPDATE option f by os_owner default
+- grant schema snap_elsewhere to os_owner CREATE option f by postgres stored
+- grant schema snap_elsewhere to os_owner USAGE option f by postgres stored
+- ledger 11 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1
+- outside granted os_owner schema snap_elsewhere
+- outside granted os_reader table public.snap_probe
+- outside in-policy os_reader policy snap_probe_reader on public.snap_probe
+- outside owns os_owner table snap_elsewhere.owned
+- outside-rowsecurity public.snap_probe rowsecurity t force f
+- outside-rowsecurity snap_elsewhere.owned rowsecurity f force f
+- policy public.snap_probe snap_probe_reader cmd r permissive to os_reader
+- policy-using public.snap_probe snap_probe_reader true
+SNAPSHOT_RED expected_only=40 database_only=13
+--- stderr
+: expected { expectedOnly: [ …(40) ], …(1) } to deeply equal { expectedOnly: [ …(20) ], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,8 +1,42 @@[39m
+[2m  {[22m
+[32m-   "actualOnly": [],[39m
+[31m+   "actualOnly": [[39m
+[31m+     "function-body os.fn_actor() 00002|  select coalesce(",[39m
+[31m+     "function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),",[39m
+[31m+     "function-body os.fn_actor() 00004|    (select p.id from os.principals p",[39m
+[31m+     "function-body os.fn_actor() 00005|      where p.kind = 'human'",[39m
+[31m+     "function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case",[39m
+[31m+     "function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')",[39m
+[31m+     "function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'",[39m
+[31m+     "function-body os.fn_actor() 00009|              then case",[39m
+[31m+     "function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'",[39m
+[31m+     "function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'",[39m
+[31m+     "function-body os.fn_actor() 00012|              end",[39m
+[31m+     "function-body os.fn_actor() 00013|            end))",[39m
+[31m+     "function-body os.fn_actor() 00014|",[39m
+[31m+   ],[39m
+[2m    "expectedOnly": [[22m
+[31m+     "function-body os.fn_actor() 00002|  select case",[39m
+[31m+     "function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (",[39m
+[31m+     "function-body os.fn_actor() 00004|      select p.id",[39m
+[31m+     "function-body os.fn_actor() 00005|        from os.principals p",[39m
+[31m+     "function-body os.fn_actor() 00006|       where p.kind = 'human'",[39m
+[31m+     "function-body os.fn_actor() 00007|         and p.sign_in = (",[39m
+[31m+     "function-body os.fn_actor() 00008|           select case",[39m
+[31m+     "function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'",[39m
+[31m+     "function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'",[39m
+[31m+     "function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')",[39m
+[31m+     "function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid",[39m
+[31m+     "function-body os.fn_actor() 00013|                  end",[39m
+[31m+     "function-body os.fn_actor() 00014|             from (select case",[39m
+[31m+     "function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'",[39m
+[31m+     "function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')",[39m
+[31m+     "function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb",[39m
+[31m+     "function-body os.fn_actor() 00018|                          end as claims) said))",[39m
+[31m+     "function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)",[39m
+[31m+     "function-body os.fn_actor() 00020|  end",[39m
+[31m+     "function-body os.fn_actor() 00021|",[39m
+[2m      "grant relation public.snap_probe to os_reader SELECT option f by postgres stored",[22m
+[2m      "grant relation snap_elsewhere.owned to os_owner DELETE option f by os_owner default",[22m
+[2m      "grant relation snap_elsewhere.owned to os_owner INSERT option f by os_owner default",[22m
+[2m      "grant relation snap_elsewhere.owned to os_owner MAINTAIN option f by os_owner default",[22m
+[2m      "grant relation snap_elsewhere.owned to os_owner REFERENCES option f by os_owner default",[22m
+
+ ❯ expectRedBy snapshot/fixtures/the-check.ts:70:45
+     68| export async function expectRedBy(file: string, expected: { expectedOn…
+     69|   const said = await check(file);
+     70|   expect(differenceSaid(said), shown(said)).toEqual({
+       |                                             ^
+     71|     expectedOnly: sortedByBytes(expected.expectedOnly ?? []),
+     72|     actualOnly: sortedByBytes(expected.actualOnly ?? []),
+ ❯ snapshot/a-file-left-out.test.ts:49:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/88]⎯
+
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.3 one reference file left out: the pass answers reference=0 and writes nothing — the rows C.1 wrote stand, so the check reads them, equal
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road
+ FAIL  snapshot/a-file-left-out.test.ts > piece 6a — a file left out, on a second fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/88]⎯
+
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL
+AssertionError: - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=721' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "SNAPSHOT_EQUAL lines=721",[39m
+[31m+   "- function-body os.fn_actor() 00002|  select case",[39m
+[31m+   "+ function-body os.fn_actor() 00002|  select coalesce(",[39m
+[31m+   "+ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),",[39m
+[31m+   "- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (",[39m
+[31m+   "- function-body os.fn_actor() 00004|      select p.id",[39m
+[31m+   "+ function-body os.fn_actor() 00004|    (select p.id from os.principals p",[39m
+[31m+   "- function-body os.fn_actor() 00005|        from os.principals p",[39m
+[31m+   "+ function-body os.fn_actor() 00005|      where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case",[39m
+[31m+   "- function-body os.fn_actor() 00006|       where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')",[39m
+[31m+   "- function-body os.fn_actor() 00007|         and p.sign_in = (",[39m
+[31m+   "+ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00008|           select case",[39m
+[31m+   "- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'",[39m
+[31m+   "+ function-body os.fn_actor() 00009|              then case",[39m
+[31m+   "- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'",[39m
+[31m+   "+ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')",[39m
+[31m+   "+ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'",[39m
+[31m+   "- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid",[39m
+[31m+   "+ function-body os.fn_actor() 00012|              end",[39m
+[31m+   "- function-body os.fn_actor() 00013|                  end",[39m
+[31m+   "+ function-body os.fn_actor() 00013|            end))",[39m
+[31m+   "+ function-body os.fn_actor() 00014|",[39m
+[31m+   "- function-body os.fn_actor() 00014|             from (select case",[39m
+[31m+   "- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')",[39m
+[31m+   "- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb",[39m
+[31m+   "- function-body os.fn_actor() 00018|                          end as claims) said))",[39m
+[31m+   "- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)",[39m
+[31m+   "- function-body os.fn_actor() 00020|  end",[39m
+[31m+   "- function-body os.fn_actor() 00021|",[39m
+[31m+   "SNAPSHOT_RED expected_only=20 database_only=13",[39m
+[2m  ][22m
+
+ ❯ expectEqual snapshot/fixtures/the-check.ts:42:35
+     40| export async function expectEqual(file: string, lineCount: number): Pr…
+     41|   const said = await check(file);
+     42|   expect(said.lines, shown(said)).toEqual([`SNAPSHOT_EQUAL lines=${lin…
+       |                                   ^
+     43|   expect(said.code).toBe(0);
+     44| }
+ ❯ snapshot/cases/clean.ts:74:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/88]⎯
+
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read twice by the library, and once by the command's stdout: the same bytes, the committed text's
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read through a connection whose own settings are hostile (search_path holding os, DateStyle, IntervalStyle, TimeZone, bytea_output, quote_all_identifiers, extra_float_digits=0): the same bytes
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read only: through a session that cannot write (default_transaction_read_only=on) the same bytes, and nothing that stands moved
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, fn_actor.sql; put back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors the fixture chain holds no file of — the broadcast's and the beat's — dropped by the owner (the other two, os.fn_actor() and os.fn_is_ceo(), are the fixture chain's own files too since piece 16); the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.7 nothing stands unseen: every relation, live column, routine, type, constraint, trigger, policy and index the test reads in the covered schemas is named by a line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a door's own search path names it: the two doors of the real chain the fixture chain carries since piece 16
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 9 the reader's own statements, recorded in process: the guard's, then start transaction … read only, the ten set local before any read, nothing that writes, locks or sets a role, the rollback last
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal
+ FAIL  snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN
+Error: not run: the step "B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/88]⎯
+
+
+ Test Files  4 failed | 7 passed (11)
+      Tests  88 failed | 375 passed (463)
+   Start at  04:06:21
+   Duration  294.66s (transform 354ms, setup 0ms, collect 923ms, tests 292.60s, environment 1ms, prepare 333ms)
+

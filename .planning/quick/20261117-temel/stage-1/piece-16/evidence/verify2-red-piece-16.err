@@ -1,0 +1,409 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 551ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-65syqr/candidate/foundation/tests
+
+ ✓ identity/without-the-bench.test.ts (9 tests) 5ms
+ ❯ identity/the-ninth-file-on-a-fresh-instance.test.ts (9 tests | 8 failed) 35787ms
+   ✓ piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > fresh makes an instance: INSTANCE_UP, listed  33534ms
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found 540ms
+     → expected { anonymous: { …(5) }, …(1) } to deeply equal { anonymous: { …(5) }, …(1) }
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > before the chain, the installer sets authenticated's statement timeout to another value: alter role authenticated set statement_timeout = '3s' — the catalogue says statement_timeout=3s 0ms
+     → not run: the step "before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found" failed before it
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > chain up --root <the real chain, its fn_is_ceo.sql made to fail> → FAILED functions/fn_is_ceo.sql relation "os.no_such_relation" does not exist, then CHAIN_RED functions-failed applied=9, exit 1: the nine schema files applied, the functions pass rolled back whole 0ms
+     → not run: the step "before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found" failed before it
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > after the failed functions pass the way stays closed: the CEO's door stands in the ninth file's closed first form (its body `select false`; os.fn_actor() does not stand — the pass was rolled back whole), and on the data API's own login switched to authenticated, his claims — the made-up sign-in bound to the CEO's row — said alone for the session and for a transaction, each on a session of its own, are answered os.fn_is_ceo() false 0ms
+     → not run: the set-up did not stand
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > chain up (the real chain) → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0: the functions pass gives the doors their bodies 0ms
+     → not run: the step "before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found" failed before it
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > the later good run opens the way: the CEO's door has its file's body and os.fn_actor() stands; the same claims on the API's login switched to authenticated are answered true while they stand, false once a transaction that said them is rolled back 0ms
+     → not run: the set-up did not stand
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > authenticated's statement timeout is the ninth file's: where the installer had said 3s before the chain, the catalogue says statement_timeout=8s after it (0009: alter role authenticated set statement_timeout = '8s') — today's cases, on a platform that starts at 8s, would be green without that statement 0ms
+     → not run: the set-up did not stand
+   × piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > down → INSTANCE_DOWN 0ms
+     → not run: the step "before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found" failed before it
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts (40 tests | 8 failed) 67043ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > fresh makes an instance: INSTANCE_UP, listed  31273ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0, its output holding nothing of his password or his address; the sign-in service holds one account  1888ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 e-mail sign-up with the public key — the anon key, and its new publishable form, as apikey — is refused: 422 signup_disabled Signups not allowed for this instance; no account stands under either address, the accounts as they were 26ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 e-mail sign-up with no key at all — no apikey, no bearer: the gateway checks none (MEASURED.md §A.1) — is refused: 422 signup_disabled Signups not allowed for this instance; no account under the address 21ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 the one-time code that would make the account (/otp, create_user true) is refused: 422 signup_disabled Signups not allowed for this instance; asked not to make one, for an address nobody holds: 422 otp_disabled Signups not allowed for otp; no account under either address 32ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 the magic link (/magiclink) for an address nobody holds is refused: 422 signup_disabled Signups not allowed for this instance; no account under it 24ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 an anonymous sign-up (/signup with nothing) is refused: 422 anonymous_provider_disabled Anonymous sign-ins are disabled; no anonymous account stands 19ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 a phone sign-up (/signup with a number and a password) is refused: 422 signup_disabled Signups not allowed for this instance; a code to a number (/otp): 400 phone_provider_disabled Unsupported phone provider; no account holds the number, in either form 20ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 OAuth (/authorize with a provider) is refused: 400 validation_failed Unsupported provider: provider is not enabled 13ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 the id-token grant (/token, grant_type id_token, a provider's token) is refused: 400 provider_disabled Provider (issuer "https://accounts.google.com") is not enabled 12ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 SSO (/sso for a domain) is refused: 404 saml_provider_disabled SAML 2.0 is disabled 13ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 web3 (/token, grant_type web3) is refused on both chains: 422 web3_provider_disabled Web3 provider is disabled 13ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 passkeys are refused on each of their routes — registration and authentication, options and verify, and /passkeys both ways: 404 passkey_disabled Passkeys are disabled — the route's own refusal: a path that is no route is answered "404 404 page not found" 16ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 manual linking — he, signed in, asks to link an identity of a provider to his account — is refused: 404 manual_linking_disabled Manual linking is disabled 102ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 the OAuth server's client registration (/oauth/clients/register) is refused: 404 feature_disabled OAuth server is disabled 14ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 recovery for an address nobody holds (/recover) is answered 200 {} and makes no account — nor does a resend of a sign-up's mail to such an address (/resend); no account under either address 32ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 after every way above, the sign-in service holds exactly the accounts it held when the set-up ended — his alone — and its own settings say sign-up is disabled: disable_signup true; of its external providers only email is on; SAML and passkeys off 8ms
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 (piece 16's audit, Fable A1) no code is made for HIS address: with the anon key and with no key, the one-time code (/otp, create_user false and by default), the magic link (/magiclink) and recovery (/recover) — and, he signed in, a re-authentication code (GET /reauthenticate) — are each refused by the mail hook: 500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length; his account keeps nothing — read by the installer before and after: recovery_token empty, recovery_sent_at null, confirmation_token and reauthentication_token empty, no row of his in auth.one_time_tokens 281ms
+     → expected [ '200 {}', …(8) ] to deeply equal [ …(9) ]
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 (piece 16's audit, Fable A1) a code guessed for HIS address is refused at /verify — a wrong code of the service's length, as an e-mail code, a magic link's and a recovery's, with the anon key and with no key: each 403 otp_expired Token has expired or is invalid; his own password still signs him in — the password grant answered 200, a session 103ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.2 the public key is refused the admin API's three ways to an account — create, invite, a sign-up link: as bearer, the anon key and its publishable form are each answered 403 not_admin User not allowed; with no bearer each is answered 401 no_authorization This endpoint requires a valid Bearer token; no account stands under any of the nine addresses, the accounts as they were 72ms
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.2 the admin key is answered where no mail is sent — create and a sign-up link: 200, one account under each address (the created one confirmed); its invitation, which sends a mail, is refused by the bench's mail hook — 500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length — and no account stands under its address; each account made is then removed by the same key, answered 200, and the accounts are again as they were 142ms
+     → expected [ '200', …(2) ] to deeply equal [ '200', …(2) ]
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.2 his own sign-in still works — his address and the password the bench keeps, by the password grant: a session, whose token says the sign-in bound to the CEO's row, the role authenticated, the audience authenticated, and his address 70ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.4 he — a session of his own password — asks the door and is answered 200 true; while the owner holds his row unbound, the same session is answered 200 false; bound again, 200 true 108ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.4 a second account — made by the test with the admin key, signed in with its own password: a session of the platform's whose sign-in is its own — asks the door and is answered 200 false; the account is then removed 160ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.4 the public key and no bearer are refused at the schema — the anon key as bearer; no bearer, the anon key as apikey; no bearer and no key; the publishable key as apikey alone: each 401 42501 permission denied for schema os 10ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.4 the admin key is refused at the schema — the service key as bearer, with the anon key as apikey and with itself; the secret key as apikey alone: each 403 42501 permission denied for schema os 2ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.4 an expired token of his — his own session's claims, issued and expired an hour and two ago, signed with the platform's secret — is refused by the API: 401 PGRST303 JWT expired; his claims unexpired, signed with a secret no platform holds: 401 PGRST301 No suitable key or wrong key type 65ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.5 he is refused at each other door of os, each called with its own arguments — rpc/fn_actor, rpc/liveness_beat, rpc/broadcast: 403 42501 permission denied for function <its name>; called without its arguments, rpc/broadcast is not found at all (404 PGRST202): the name was found where it was refused 76ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.5 he is refused at every relation of os the API could serve — every ordinary table, read from the catalogue and none by name (the count said in the message), and every view: 403 42501 permission denied for table|view <its name>; red when the owner grants SELECT on the first table to authenticated — exactly that one is served, 200 — and refused again once the owner takes it back 103ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.5 the profiles public and graphql_public are not served — asked to read by Accept-Profile and to call by Content-Profile, each 406 PGRST106 Invalid schema: <the profile>, the API's hint naming os alone — nor is the GraphQL endpoint (406, graphql_public); the API's own description, asked by him, names his door and nothing else of os: the paths / and /rpc/fn_is_ceo 91ms
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.5 (piece 16's audit, Sol and Astra (b)) the API's fallback is closed: the installer resets authenticator's pgrst.db_schemas and sends the API's two reload notices — waited for, 30000 ms at most, until his door is not found (404 PGRST202 Could not find the function graphql_public.fn_is_ceo without parameters in the schema cache) — then for the anon key and for him alike: the profiles public, os, extensions and auth are not served, to a read and to a call (406 PGRST106 Invalid schema: <profile>; the hint: only graphql_public), GET /rest/v1/ lists / and /rpc/graphql alone, rpc/graphql answers 200 pg_graphql extension is not enabled., his door is not found; 0009's statement and its two notices put back → he is answered 200 true again, waited for, 30000 ms at most 30277ms
+     → waited at most 30000 ms for the API to fall back: expected '404 PGRST202 Could not find the funct…' to be '404 PGRST202 Could not find the funct…' // Object.is equality
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 (piece 16's audit, Fable B7) a setting whose name holds key, token or password is said as (set), never its value: the platform's superuser plants app.dxb_test_api_key, app.dxb_test_token, app.dxb_test_password on anon — exactly those three lines are the catalogue's alone, each `=(set)`, none the other way, and no line says the planted value; equal again once the superuser resets them 11ms
+     → before the plant: expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 the platform's baseline on a fresh instance with the real chain, the logins and his identity: the committed text keeps its form — `baseline-format 1` first, every line after the one before it by its bytes, one newline at the end, no value of a setting whose name holds `secret` — and its lines are exactly the catalogue's: every per-role and per-database setting outside the chain's five roles (authenticator's pgrst.db_schemas=os and authenticated's statement_timeout=8s among them), the extensions with their versions and schemas, the event triggers with their events and filters, authenticator's memberships 9ms
+     → expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 red for a planted role setting — the installer says `alter role anon set lock_timeout = '1s'`: exactly one line the catalogue holds and the text does not, `setting anon in * lock_timeout=1s`, and none the other way; equal again once the installer takes it back 10ms
+     → before the plant: expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 red for a changed value of authenticated's statement timeout — the installer says `alter role authenticated set statement_timeout = '9s'`: the text's `setting authenticated in * statement_timeout=8s` alone and the catalogue's `setting authenticated in * statement_timeout=9s` alone; equal again once it is put back to 8s 9ms
+     → before the change: expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who can sign: PLAN.md §12's row for the signing secret's custody): a token signed with the platform's signing secret under his sign-in — claims the test wrote itself: his row's sign-in as sub, the role and the audience authenticated, an hour to live; no sign-in service issued it — is answered 200 true by the door; the same with a sign-in nobody holds, 200 false 10ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.9 OPEN — turns at stage 5 (PLAN.md §12's row for the signing secret out of the database's defaults and every resident service's reach): each of the chain's four logins, on a session of its own, reads app.settings.jwt_secret from the database's defaults — its digest, computed in the database, equals the digest of the signing secret the bench's stack names 23ms
+   × piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who holds the admin key: PLAN.md §12's row for its custody): the admin key enters any account, his among them — its sign-in link for HIS address (/admin/generate_link, a magic link) is answered 200 with the link's token and a one-time code of the service's length (10 digits), and sends no mail; /verify takes the link's token at once (the code lives one second: otp_expiry 1) — 200, a session whose sub is his row's sign-in, signed in by a one-time code (amr otp); the door answers that session 200 true; the session is then signed out, 204 27ms
+     → 200 (an object: action_link, app_metadata, aud, confirmed_at, created_at, email, email_confirmed_at, email_otp, hashed_token, id, identities, is_anonymous, last_sign_in_at, phone, reauthentication_sent_at, recovery_sent_at, redirect_to, role, updated_at, user_metadata, verification_type): expected [ 200, 'string', false ] to deeply equal [ 200, 'string', true ]
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > the time of this run: the data API served the schema os within the bound after chain up ended — the wait is annotated 2ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > down → INSTANCE_DOWN  1613ms
+ ✓ identity/the-topic-on-a-fresh-instance.test.ts (9 tests) 62493ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > fresh makes an instance: INSTANCE_UP, listed  31632ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > chain up → CHAIN_GREEN; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND for this instance, exit 0, its output holding nothing of his password or his address; the second account is made by the admin key; the trial door is made by the installer as os_owner, and stands  1934ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.6 the same CEO on two clients: two sessions of his at once — two session ids, one sign-in, his row's — each asks the door (rpc/fn_is_ceo in the schema os, by the platform's library) and is answered 200 true; both join one private os: topic and are made ready; one "look" a door of os sent through os.broadcast reaches both, whole, with its row's id, and each holds it exactly once  771ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.7 on a private os: topic he joins — acknowledged and made ready — and receives a "look" a door of os sent through os.broadcast, whole, with its row's id  391ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.7 the second account — made by the test with the admin key, signed in with its own password; the door answers it 200 false — is refused his private topic: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8000 ms; a look through the door reaches his ready client meanwhile; the refused client is watched and holds nothing  10333ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.7 a client that holds the anon key alone is refused his private topic: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8000 ms; a look through the door reaches his ready client meanwhile; the refused client is watched and holds nothing  10248ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who holds the admin key: PLAN.md §12's row for its custody): a client that holds the admin key joins a private os: topic — acknowledged and made ready — and receives a "look" a door of os sent through os.broadcast, whole, with its row's id; on the same topic a client that holds the anon key alone is refused (CHANNEL_ERROR within 8000 ms): the join is the key's, not an open topic's  5331ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > down → INSTANCE_DOWN  1574ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found
+AssertionError: expected { anonymous: { …(5) }, …(1) } to deeply equal { anonymous: { …(5) }, …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,54 +1,52 @@[39m
+[2m  {[22m
+[2m    "anonymous": {[22m
+[32m-     "door": "404 PGRST202 Could not find the function graphql_public.fn_is_ceo without parameters in the schema cache",[39m
+[31m+     "door": "404 PGRST202 Could not find the function public.fn_is_ceo without parameters in the schema cache",[39m
+[2m      "hints": [[22m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[31m+       undefined,[39m
+[31m+       undefined,[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[2m      ],[22m
+[2m      "paths": [[22m
+[2m        "/",[22m
+[32m-       "/rpc/graphql",[39m
+[2m      ],[22m
+[32m-     "placeholder": "200 pg_graphql extension is not enabled.",[39m
+[31m+     "placeholder": "404 PGRST202 Could not find the function public.graphql(query) in the schema cache",[39m
+[2m      "profiles": [[22m
+[32m-       "406 PGRST106 Invalid schema: public",[39m
+[32m-       "406 PGRST106 Invalid schema: public",[39m
+[31m+       "404 PGRST205 Could not find the table 'public.principals' in the schema cache",[39m
+[31m+       "404 PGRST202 Could not find the function public.fn_is_ceo without parameters in the schema cache",[39m
+[2m        "406 PGRST106 Invalid schema: os",[22m
+[2m        "406 PGRST106 Invalid schema: os",[22m
+[2m        "406 PGRST106 Invalid schema: extensions",[22m
+[2m        "406 PGRST106 Invalid schema: extensions",[22m
+[2m        "406 PGRST106 Invalid schema: auth",[22m
+[2m        "406 PGRST106 Invalid schema: auth",[22m
+[2m      ],[22m
+[2m    },[22m
+[2m    "signedIn": {[22m
+[32m-     "door": "404 PGRST202 Could not find the function graphql_public.fn_is_ceo without parameters in the schema cache",[39m
+[31m+     "door": "404 PGRST202 Could not find the function public.fn_is_ceo without parameters in the schema cache",[39m
+[2m      "hints": [[22m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[32m-       "Only the following schemas are exposed: graphql_public",[39m
+[31m+       undefined,[39m
+[31m+       undefined,[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[31m+       "Only the following schemas are exposed: public, graphql_public",[39m
+[2m      ],[22m
+[2m      "paths": [[22m
+[2m        "/",[22m
+[32m-       "/rpc/graphql",[39m
+[2m      ],[22m
+[32m-     "placeholder": "200 pg_graphql extension is not enabled.",[39m
+[31m+     "placeholder": "404 PGRST202 Could not find the function public.graphql(query) in the schema cache",[39m
+[2m      "profiles": [[22m
+[32m-       "406 PGRST106 Invalid schema: public",[39m
+[32m-       "406 PGRST106 Invalid schema: public",[39m
+[31m+       "404 PGRST205 Could not find the table 'public.principals' in the schema cache",[39m
+[31m+       "404 PGRST202 Could not find the function public.fn_is_ceo without parameters in the schema cache",[39m
+[2m        "406 PGRST106 Invalid schema: os",[22m
+[2m        "406 PGRST106 Invalid schema: os",[22m
+[2m        "406 PGRST106 Invalid schema: extensions",[22m
+[2m        "406 PGRST106 Invalid schema: extensions",[22m
+[2m        "406 PGRST106 Invalid schema: auth",[22m
+
+ ❯ identity/the-ninth-file-on-a-fresh-instance.test.ts:96:160
+
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > before the chain, the installer sets authenticated's statement timeout to another value: alter role authenticated set statement_timeout = '3s' — the catalogue says statement_timeout=3s
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > chain up --root <the real chain, its fn_is_ceo.sql made to fail> → FAILED functions/fn_is_ceo.sql relation "os.no_such_relation" does not exist, then CHAIN_RED functions-failed applied=9, exit 1: the nine schema files applied, the functions pass rolled back whole
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > chain up (the real chain) → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0: the functions pass gives the doors their bodies
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > down → INSTANCE_DOWN
+Error: not run: the step "before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > after the failed functions pass the way stays closed: the CEO's door stands in the ninth file's closed first form (its body `select false`; os.fn_actor() does not stand — the pass was rolled back whole), and on the data API's own login switched to authenticated, his claims — the made-up sign-in bound to the CEO's row — said alone for the session and for a transaction, each on a session of its own, are answered os.fn_is_ceo() false
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > the later good run opens the way: the CEO's door has its file's body and os.fn_actor() stands; the same claims on the API's login switched to authenticated are answered true while they stand, false once a transaction that said them is rolled back
+ FAIL  identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > authenticated's statement timeout is the ninth file's: where the installer had said 3s before the chain, the catalogue says statement_timeout=8s after it (0009: alter role authenticated set statement_timeout = '8s') — today's cases, on a platform that starts at 8s, would be green without that statement
+Error: not run: the set-up did not stand
+ ❯ identity/the-ninth-file-on-a-fresh-instance.test.ts:74:31
+     72| const aCase: Step = (name, timeoutMs, body) => {
+     73|   it(name, { timeout: timeoutMs }, async () => {
+     74|     if (!theSetUpStood) throw new Error("not run: the set-up did not s…
+       |                               ^
+     75|     await body();
+     76|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.1 (piece 16's audit, Fable A1) no code is made for HIS address: with the anon key and with no key, the one-time code (/otp, create_user false and by default), the magic link (/magiclink) and recovery (/recover) — and, he signed in, a re-authentication code (GET /reauthenticate) — are each refused by the mail hook: 500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length; his account keeps nothing — read by the installer before and after: recovery_token empty, recovery_sent_at null, confirmation_token and reauthentication_token empty, no row of his in auth.one_time_tokens
+AssertionError: expected [ '200 {}', …(8) ] to deeply equal [ …(9) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[31m+   "200 {}",[39m
+[31m+   "429 over_email_send_rate_limit For security purposes, you can only request this after 0 seconds.",[39m
+[31m+   "429 over_email_send_rate_limit For security purposes, you can only request this after 0 seconds.",[39m
+[31m+   "429 over_email_send_rate_limit For security purposes, you can only request this after 0 seconds.",[39m
+[31m+   "429 over_email_send_rate_limit For security purposes, you can only request this after 0 seconds.",[39m
+[31m+   "429 over_email_send_rate_limit For security purposes, you can only request this after 0 seconds.",[39m
+[31m+   "429 over_email_send_rate_limit For security purposes, you can only request this after 0 seconds.",[39m
+[31m+   "429 over_email_send_rate_limit For security purposes, you can only request this after 0 seconds.",[39m
+[31m+   "200 {}",[39m
+[2m  ][22m
+
+ ❯ identity/cases/his-address-takes-no-code.ts:50:21
+     48|     for (const road of roads) answers.push(await say(road));
+     49|     answers.push(await say({ method: "GET", path: "/auth/v1/reauthenti…
+     50|     expect(answers).toEqual([...roads.map(() => THE_HOOK_REFUSES), THE…
+       |                     ^
+     51|     expect(await whatHisAccountKeeps(), "after").toEqual([NOTHING_KEPT…
+     52|   });
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.2 the admin key is answered where no mail is sent — create and a sign-up link: 200, one account under each address (the created one confirmed); its invitation, which sends a mail, is refused by the bench's mail hook — 500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length — and no account stands under its address; each account made is then removed by the same key, answered 200, and the accounts are again as they were
+AssertionError: expected [ '200', …(2) ] to deeply equal [ '200', …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "200",[22m
+[32m-   "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",[39m
+[31m+   "200 (an object: app_metadata, aud, confirmation_sent_at, created_at, email, id, identities, invited_at, is_anonymous, phone, role, updated_at, user_metadata)",[39m
+[2m    "200",[22m
+[2m  ][22m
+
+ ❯ identity/cases/the-install-road.ts:46:94
+     44|     try {
+     45|       const answers = await Promise.all(requests.map((request) => aske…
+     46|       expect(answers.map(spelled).map((said, at) => (at === 1 ? said :…
+       |                                                                                              ^
+     47|       expect(await Promise.all(requests.map((request) => accountsUnder…
+     48|       const [created] = answers.map(({ body }) => body as { email_conf…
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.5 (piece 16's audit, Sol and Astra (b)) the API's fallback is closed: the installer resets authenticator's pgrst.db_schemas and sends the API's two reload notices — waited for, 30000 ms at most, until his door is not found (404 PGRST202 Could not find the function graphql_public.fn_is_ceo without parameters in the schema cache) — then for the anon key and for him alike: the profiles public, os, extensions and auth are not served, to a read and to a call (406 PGRST106 Invalid schema: <profile>; the hint: only graphql_public), GET /rest/v1/ lists / and /rpc/graphql alone, rpc/graphql answers 200 pg_graphql extension is not enabled., his door is not found; 0009's statement and its two notices put back → he is answered 200 true again, waited for, 30000 ms at most
+AssertionError: waited at most 30000 ms for the API to fall back: expected '404 PGRST202 Could not find the funct…' to be '404 PGRST202 Could not find the funct…' // Object.is equality
+
+Expected: [32m"404 PGRST202 Could not find the function [7mgraphql_[27mpublic.fn_is_ceo without parameters in the schema cache"[39m
+Received: [31m"404 PGRST202 Could not find the function public.fn_is_ceo without parameters in the schema cache"[39m
+
+ ❯ identity/cases/the-start-up-list.ts:35:97
+
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 (piece 16's audit, Fable B7) a setting whose name holds key, token or password is said as (set), never its value: the platform's superuser plants app.dxb_test_api_key, app.dxb_test_token, app.dxb_test_password on anon — exactly those three lines are the catalogue's alone, each `=(set)`, none the other way, and no line says the planted value; equal again once the superuser resets them
+AssertionError: before the plant: expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "databaseOnly": [],[39m
+[32m-   "expectedOnly": [],[39m
+[31m+   "databaseOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=604800",[39m
+[31m+   ],[39m
+[31m+   "expectedOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=3600",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ identity/cases/the-platforms-baseline.ts:38:50
+
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 the platform's baseline on a fresh instance with the real chain, the logins and his identity: the committed text keeps its form — `baseline-format 1` first, every line after the one before it by its bytes, one newline at the end, no value of a setting whose name holds `secret` — and its lines are exactly the catalogue's: every per-role and per-database setting outside the chain's five roles (authenticator's pgrst.db_schemas=os and authenticated's statement_timeout=8s among them), the extensions with their versions and schemas, the event triggers with their events and filters, authenticator's memberships
+AssertionError: expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "databaseOnly": [],[39m
+[32m-   "expectedOnly": [],[39m
+[31m+   "databaseOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=604800",[39m
+[31m+   ],[39m
+[31m+   "expectedOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=3600",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ identity/cases/the-platforms-baseline.ts:52:30
+
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 red for a planted role setting — the installer says `alter role anon set lock_timeout = '1s'`: exactly one line the catalogue holds and the text does not, `setting anon in * lock_timeout=1s`, and none the other way; equal again once the installer takes it back
+AssertionError: before the plant: expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "databaseOnly": [],[39m
+[32m-   "expectedOnly": [],[39m
+[31m+   "databaseOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=604800",[39m
+[31m+   ],[39m
+[31m+   "expectedOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=3600",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ identity/cases/the-platforms-baseline.ts:56:50
+
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 red for a changed value of authenticated's statement timeout — the installer says `alter role authenticated set statement_timeout = '9s'`: the text's `setting authenticated in * statement_timeout=8s` alone and the catalogue's `setting authenticated in * statement_timeout=9s` alone; equal again once it is put back to 8s
+AssertionError: before the change: expected { …(2) } to deeply equal { expectedOnly: [], databaseOnly: [] }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "databaseOnly": [],[39m
+[32m-   "expectedOnly": [],[39m
+[31m+   "databaseOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=604800",[39m
+[31m+   ],[39m
+[31m+   "expectedOnly": [[39m
+[31m+     "setting * in postgres app.settings.jwt_exp=3600",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ identity/cases/the-platforms-baseline.ts:69:51
+
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  identity/the-way-in-on-a-fresh-instance.test.ts > piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who holds the admin key: PLAN.md §12's row for its custody): the admin key enters any account, his among them — its sign-in link for HIS address (/admin/generate_link, a magic link) is answered 200 with the link's token and a one-time code of the service's length (10 digits), and sends no mail; /verify takes the link's token at once (the code lives one second: otp_expiry 1) — 200, a session whose sub is his row's sign-in, signed in by a one-time code (amr otp); the door answers that session 200 true; the session is then signed out, 204
+AssertionError: 200 (an object: action_link, app_metadata, aud, confirmed_at, created_at, email, email_confirmed_at, email_otp, hashed_token, id, identities, is_anonymous, last_sign_in_at, phone, reauthentication_sent_at, recovery_sent_at, redirect_to, role, updated_at, user_metadata, verification_type): expected [ 200, 'string', false ] to deeply equal [ 200, 'string', true ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    200,[22m
+[2m    "string",[22m
+[32m-   true,[39m
+[31m+   false,[39m
+[2m  ][22m
+
+ ❯ identity/cases/open-on-the-bench.ts:81:92
+
+ ❯ identity/the-way-in-on-a-fresh-instance.test.ts:46:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  16 failed | 51 passed (67)
+   Start at  03:53:43
+   Duration  166.11s (transform 196ms, setup 0ms, collect 383ms, tests 165.33s, environment 0ms, prepare 120ms)
+

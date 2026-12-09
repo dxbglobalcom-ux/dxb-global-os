@@ -211,6 +211,31 @@ does not; a stranger cannot sign up by any way the platform offers; the same CEO
 broadcast cases that leaned on open sign-up, turned. *Measured first:* each way to an account and how it closes;
 what the admin key does and where the bench keeps it. Changes the bench: the whole command after it.
 
+*Done 2026-12-09* (`piece-16/SPEC.md`, with §9 what the build corrected and §10 what the blind pass found; tests
+`00b19f74` and `c4adf0e8`, code `3bf24ac6` and `5dfe3ea1`). Sign-up is closed on the bench and every way to an
+account the sign-in service offers over HTTP is held closed by a case — his own address takes no one-time code
+either; the install step `ceo` binds one generated identity to the CEO's row and says so only after the way is
+proven end to end; `os.fn_actor()` answers his sign-in on a session of the platform's two logins and nobody else's,
+`os.fn_is_ceo()` is the question a rule asks; the data API serves `os` alone and falls back to nothing of ours; a
+private `os:` topic is read by him alone; the platform's baseline is a committed text. The real chain is nine
+schema files and four doors. **Built differently from this cut's sentence above, each by decision (SPEC §2):** no
+separate read schema — `os` is served and a door is the unit; the endpoint is `rpc/fn_is_ceo`, no row is read (35's);
+the second account is the test's, made with the admin key; the "read policy" is the door's own test and the one
+rule on the broadcast's table. The lead's verdict: the locks red at the tests' commits (the first: 45, 14, 26, 28
+and 127 offences; the audit's cases against the code before the fixes: 19, 4, 9, 93 and 6), `BENCH_GREEN` at
+`3bf24ac6` (4,248 s) and again at `c4adf0e8` after the fixes (4,526 s; the battery 3,122 of 3,122; `LOCKS_GREEN
+pieces=14`), `tools:test` 967 of 967. One blind pass by three — Sol, Fable and, on his word, Astra. **A flaw of
+the order, said:** the audit's cases were committed after their fixes — the secret scan refused the first tests'
+commit over a file's name (`…apis-fallback.ts` beside a hash in a lock file) and the script went on; the cases were
+then judged red against a candidate holding the code before the fixes. What is open after the piece is in
+`the-chain.md` §9 (five rows) and goes into PLAN.md §12 with the plan's next adaptation.
+**What the piece cost:** one lead session from 13 % to 55 % of its context (a part of it his side errands and
+the revenue reading), nine and a half hours on the clock, the week's quota from 58 % to 65 %. Hands, all Opus at
+max: the measurement first (381k tokens), the step's code (304k), two test hands (685k, 524k), the fixes' code
+(403k) and their cases (704k); the lead wrote the three chain files. Auditors: Sol at xhigh (232k), Astra at
+xhigh (410k), Fable 5.2 at high. Two rounds of the whole bench command, about 75 minutes each, because the audit's
+fixes changed code. The bench is one: hands that need it run one after another, which is most of the clock.
+
 **17 — the shape: who the holding serves.** [F-h] `companies` (the holding as root; legal company or brand;
 currency, jurisdiction), `clients`, `contacts` (who may speak for a client), `channels` (platform, country, whose
 account, who pays). No constraint says a client has a deal. *Tests first:* a client unique inside its company; two
@@ -348,7 +373,8 @@ state is named and unwritten until then.) A login with no row; a beat that count
 second process of one login; the beat's wait bound (§12). *Measured first:* the beat interval.
 
 **35 — the screen's read contract.** [F-h] What his principal reads of jobs, parts, runs, artifacts, alerts and
-liveness — functions or views behind the policy of piece 16 — and the subscription to his topics. *Tests first,
+liveness — doors of `os` granted to `authenticated`, each testing `os.fn_is_ceo()` itself (no view and no table
+grant: piece 16's cases hold any grant on a relation of `os` to a platform role red) — and the subscription to his topics. *Tests first,
 over HTTP:* each read by him, by the second account and by an anonymous client, on the same endpoint; after a
 disconnect the first read is the current state; a "look" from a later writer — a tool call, the executor — reaches
 the same topic; whether a "look" is lost between an acknowledged and a live subscription (measured). *Done when:*

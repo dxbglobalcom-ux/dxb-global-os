@@ -1,0 +1,243 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 533ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-1cLYWL/candidate/foundation/tests
+
+ ✓ bench/pure-decisions.test.ts (39 tests) 11ms
+ ✓ bench/closed-to-the-environment.test.ts (55 tests) 20ms
+ ❯ bench/the-ceo-step.test.ts (18 tests | 18 failed) 501ms
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood 284ms
+     → usage: cli.ts <up|down|fresh|status|logins|auditor>
+
+: expected 'usage: cli.ts <up|down|fresh|status|l…' to be 'CEO_REFUSED no-instance' // Object.is equality
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > fresh makes an instance: INSTANCE_UP, listed 0ms
+     → not run: the step "no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood" failed before it
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > ceo before the chain → CEO_REFUSED no-chain, exit 6: the sign-in service holds no account, and the file stands as it stood 0ms
+     → not run: the step "no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood" failed before it
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > chain up (the real chain) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys 0ms
+     → not run: the step "no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood" failed before it
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0: the one account under his address is that sign-in, and the CEO's row holds it — the other four rows as piece 15 seeded them 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 the file: ceo.json beside logins.json in the bench's state directory — the package's own path — outside the repository; a regular file, mode 600, this user's; exactly the keys email, password, sign_in, sysid: his address, a password of the minted form, the sign-in bound, this instance's cluster as text; the package's reader gives the same address and password; and that password signs in, as the account bound 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a second call on the same instance answers the same line, exit 0, and makes nothing: the one account under his address, the service's count of accounts, the file (not written, not replaced) and the five rows (none written again) all as they were 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's reader) ceoSignIn refuses with reason no-secret when no file names the standing instance — a place where no file stands; the file at its place naming another cluster — and reads the address and the password once the file names this instance again 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 bound-to-another: the owner binds his row to a sign-in this step's file does not name; ceo → CEO_REFUSED bound-to-another, exit 6 — the row still holds that sign-in, the one account under his address and the file stand as they were; the owner puts the row back 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 no-ceo-row: the owner removes the CEO's row — ceo → CEO_REFUSED no-ceo-row, exit 6; put back; the owner takes the CEO's flag off his row, so no row is flagged — the same refusal; put back. Each time the one account under his address and the file stand as they were 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run taken up: the account stands under his address, his row is empty, and the file names the account and its password signs in — ceo → CEO_BOUND with that same sign-in, exit 0; it is still the one account under his address, his row holds it, and the file's password is the one it held 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file does not name it — the file names another cluster 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file names another sign-in 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address, his row is empty and the file names it — but the file's password does not sign in 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when two accounts stand under his address and his row is empty — a second planted beside his, an SSO copy of it: ceo → CEO_REFUSED platform-refused, exit 6; his row still empty, both accounts still standing, the file as it was; the planted one is removed and the row bound again 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when the account his row is bound to no longer stands — removed by the admin key: ceo → CEO_REFUSED platform-refused, exit 6; the row still holds the sign-in, no account is made, the file as it was. Then the owner empties the row, and ceo makes the account again: CEO_BOUND with a new sign-in, the one account under his address 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 no run of the step in this module said his password or his address — each was looked at before its answer was; the passwords looked for were many, not none 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > down → INSTANCE_DOWN 0ms
+     → not run: the step "no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood" failed before it
+ ✓ bench/instance.test.ts (18 tests) 38599ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  31555ms
+   ✓ the instance — made, looked at and destroyed, in order > guarded refuses a throwaway database made in the same cluster  301ms
+   ✓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long  2169ms
+   ✓ the instance — made, looked at and destroyed, in order > with the list emptied, status says INSTANCE_FOREIGN and exits 5, down is refused and exits 4, and the instance still stands  335ms
+   ✓ the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN  2202ms
+   ✓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record  508ms
+ ✓ bench/removal-authority.test.ts (25 tests) 4ms
+ ✓ bench/no-unchecked-removal.test.ts (24 tests) 465ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to  451ms
+ ✓ bench/where-a-connect-stopped.test.ts (11 tests) 8228ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try  1208ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try  1203ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try  1201ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try  1202ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try  1202ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the line holds no password and no address but the local port: not the server's host, not its port, not the user or the database  602ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the event loop held up for 250 ms while the connect waits: the line says the loop ran at least 200 ms late  1002ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the error thrown is the driver's own object: the stack's first line says the line too, and the stack's frames are the driver's  601ms
+ ❯ bench/the-ceo-step-and-the-sign-in-service.test.ts (6 tests | 5 failed) 66525ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > fresh makes an instance: INSTANCE_UP, listed  34021ms
+   × piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > chain up → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys; the sign-in service says sign-up is disabled 30821ms
+     → waited for the sign-in service to say sign-up is disabled: expected '200 disable_signup=false' to be '200 disable_signup=true' // Object.is equality
+   × piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 sign-up-open: the bench's own sign-in service off its network, still running, and a sibling of the same image and settings but sign-up opened at its address and names — the bench says INSTANCE_STANDING; the service behind the gateway says 200 disable_signup=false within 30000 ms, and an e-mail sign-up there is answered a session (the account it made then removed by the admin key); ceo → CEO_REFUSED sign-up-open, exit 6, and makes nothing: no account under his address, his row empty, the service's count of accounts and the file as they were. The bench's own put back says 200 disable_signup=true again, at its address with its aliases 1ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 platform-refused when the sign-in service does not answer — the bench's own off its network, nothing in its place, the bench still INSTANCE_STANDING: ceo → CEO_REFUSED platform-refused, exit 6, within 60000 ms, and makes nothing; the bench's own put back says 200 disable_signup=true again 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 once the bench's own is back — no container of the sibling's name stands — ceo → CEO_BOUND for this instance, exit 0, the one account under his address 0ms
+     → not run: the set-up did not stand
+   × piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > down → INSTANCE_DOWN 0ms
+     → not run: the step "chain up → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys; the sign-in service says sign-up is disabled" failed before it
+ ✓ bench/guard-connection.test.ts (20 tests) 7ms
+ ✓ bench/planted-on-the-logins.test.ts (9 tests) 35571ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > fresh, nothing planted, makes the instance the cases stand on: INSTANCE_UP, listed  31571ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins, nothing planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0  520ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > seen first, on this instance — a session nobody guards: with nothing planted a client backend, under no name, answering a query with parameters; PGAPPNAME alone — under the planted name; PGOPTIONS alone — refused by the server, 42704; PGSSLMODE=require and PGSSLNEGOTIATION=direct alone — ended by the driver; PGREPLICATION=database alone — a walsender, refusing a query with parameters, 08P01; every variable together — ended  506ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > the server sees the names the one rule gives — each read from pg_stat_activity as the one session waiting on a lock the case holds: logins, held at os_reader's row, is dxb-foundation-bench, and then says LOGINS_SET logins=4; chain up, held at the chain's ledger, is dxb-foundation-chain, and then says CHAIN_GREEN applied=0  410ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > down → INSTANCE_DOWN  1508ms
+ ✓ bench/a-change-keeps-the-host-lock.test.ts (6 tests) 25532ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`  4082ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`  4082ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`  4083ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`  4080ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well  4086ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so  5118ms
+ ✓ bench/host-lock.test.ts (12 tests) 2922ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, acquires after the first lets go  1573ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, is refused once that time has passed and the holder has not let go  1069ms
+ ✓ bench/status-of.test.ts (15 tests) 4ms
+ ✓ bench/the-removal-proved.test.ts (6 tests) 35475ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > it begins with nothing standing: down → exit 0, and nothing of the bench stands  309ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (c) no instance at all → the helper passes: its down answered INSTANCE_ABSENT, and status says INSTANCE_ABSENT  316ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > a cleanup that failed is a failure of the module (§6.3.1): a module whose one case passes, run by itself while this process holds the host lock — the case passed with its afterAll's refusal on it, the module failed, and the lock's judge names the file failed  515ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > — the same module run by itself with the host lock free: its case passed with nothing on it, the module passed, and the judge finds nothing  729ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (a) a module that made an instance and failed a step before its end, run by itself: the make passed, the step failed by its own expectation, its own down never ran, nothing of its afterAll on any case — the helper there removed the instance (down said INSTANCE_DOWN) — and after it status says INSTANCE_ABSENT; nothing of the bench stands  33221ms
+ ✓ bench/what-a-make-meets.test.ts (5 tests) 26671ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > it begins with nothing standing  302ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood  24610ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was  721ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name  759ms
+ ✓ bench/instance-unfinished.test.ts (6 tests) 15212ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > it begins with nothing standing  306ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up killed with SIGKILL once a container stands: at once another up says LOCK_REFUSED, exit 2 — the start it left still holds the kernel's lock  872ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > down, waiting for the lock, removes what the killed make left: INSTANCE_DOWN, exit 0, and nothing stands  11651ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up sent SIGTERM once a container stands stops its start, removes what it made and exits 143 — nothing stands, with no command after it  1508ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > a labelled volume that no record explains: status INSTANCE_FOREIGN 5, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — and the volume is untouched  595ms
+ ✓ bench/every-package-is-typechecked.test.ts (7 tests) 25ms
+ ✓ bench/planted-on-the-make.test.ts (4 tests) 137471ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLMODE=require planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  31143ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLNEGOTIATION=direct planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  33536ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGREPLICATION=database planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  32772ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  38353ms
+ ✓ bench/state-directory.test.ts (6 tests) 279ms
+ ✓ bench/guard-decision.test.ts (8 tests) 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > chain up → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys; the sign-in service says sign-up is disabled
+AssertionError: waited for the sign-in service to say sign-up is disabled: expected '200 disable_signup=false' to be '200 disable_signup=true' // Object.is equality
+
+Expected: [32m"200 disable_signup=[7mtru[27me"[39m
+Received: [31m"200 disable_signup=[7mfals[27me"[39m
+
+ ❯ bench/the-ceo-step-and-the-sign-in-service.test.ts:103:141
+    101|     expect(said.code).toBe(0);
+    102|     await thePlatformIsRead();
+    103|     expect(await untilTheSignInServiceSays(SIGN_UP_CLOSED, SETTLES_WIT…
+       |                                                                                                                                             ^
+    104|     theSetUpStood = true;
+    105|   });
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 sign-up-open: the bench's own sign-in service off its network, still running, and a sibling of the same image and settings but sign-up opened at its address and names — the bench says INSTANCE_STANDING; the service behind the gateway says 200 disable_signup=false within 30000 ms, and an e-mail sign-up there is answered a session (the account it made then removed by the admin key); ceo → CEO_REFUSED sign-up-open, exit 6, and makes nothing: no account under his address, his row empty, the service's count of accounts and the file as they were. The bench's own put back says 200 disable_signup=true again, at its address with its aliases
+ FAIL  bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 platform-refused when the sign-in service does not answer — the bench's own off its network, nothing in its place, the bench still INSTANCE_STANDING: ceo → CEO_REFUSED platform-refused, exit 6, within 60000 ms, and makes nothing; the bench's own put back says 200 disable_signup=true again
+ FAIL  bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 once the bench's own is back — no container of the sibling's name stands — ceo → CEO_BOUND for this instance, exit 0, the one account under his address
+Error: not run: the set-up did not stand
+ ❯ bench/the-ceo-step-and-the-sign-in-service.test.ts:48:31
+     46| const aCase: Step = (name, timeoutMs, body) => {
+     47|   it(name, { timeout: timeoutMs }, async () => {
+     48|     if (!theSetUpStood) throw new Error("not run: the set-up did not s…
+       |                               ^
+     49|     await body();
+     50|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > down → INSTANCE_DOWN
+Error: not run: the step "chain up → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys; the sign-in service says sign-up is disabled" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood
+AssertionError: usage: cli.ts <up|down|fresh|status|logins|auditor>
+
+: expected 'usage: cli.ts <up|down|fresh|status|l…' to be 'CEO_REFUSED no-instance' // Object.is equality
+
+Expected: [32m"CEO_REFUSED no-instance"[39m
+Received: [31m"usage: cli.ts <up|down|fresh|status|logins|auditor>"[39m
+
+ ❯ theStepRefuses bench/fixtures/the-ceo-step.ts:127:39
+    125| export async function theStepRefuses(reason: string, timeoutMs?: numbe…
+    126|   const said = await ceo(timeoutMs);
+    127|   expect(said.lastLine, tailOf(said)).toBe(`CEO_REFUSED ${reason}`);
+       |                                       ^
+    128|   expect(said.code).toBe(REFUSED);
+    129| }
+ ❯ bench/the-ceo-step.test.ts:94:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > fresh makes an instance: INSTANCE_UP, listed
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > ceo before the chain → CEO_REFUSED no-chain, exit 6: the sign-in service holds no account, and the file stands as it stood
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > chain up (the real chain) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > down → INSTANCE_DOWN
+Error: not run: the step "no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0: the one account under his address is that sign-in, and the CEO's row holds it — the other four rows as piece 15 seeded them
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 the file: ceo.json beside logins.json in the bench's state directory — the package's own path — outside the repository; a regular file, mode 600, this user's; exactly the keys email, password, sign_in, sysid: his address, a password of the minted form, the sign-in bound, this instance's cluster as text; the package's reader gives the same address and password; and that password signs in, as the account bound
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a second call on the same instance answers the same line, exit 0, and makes nothing: the one account under his address, the service's count of accounts, the file (not written, not replaced) and the five rows (none written again) all as they were
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's reader) ceoSignIn refuses with reason no-secret when no file names the standing instance — a place where no file stands; the file at its place naming another cluster — and reads the address and the password once the file names this instance again
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 bound-to-another: the owner binds his row to a sign-in this step's file does not name; ceo → CEO_REFUSED bound-to-another, exit 6 — the row still holds that sign-in, the one account under his address and the file stand as they were; the owner puts the row back
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 no-ceo-row: the owner removes the CEO's row — ceo → CEO_REFUSED no-ceo-row, exit 6; put back; the owner takes the CEO's flag off his row, so no row is flagged — the same refusal; put back. Each time the one account under his address and the file stand as they were
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run taken up: the account stands under his address, his row is empty, and the file names the account and its password signs in — ceo → CEO_BOUND with that same sign-in, exit 0; it is still the one account under his address, his row holds it, and the file's password is the one it held
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file does not name it — the file names another cluster
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file names another sign-in
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address, his row is empty and the file names it — but the file's password does not sign in
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when two accounts stand under his address and his row is empty — a second planted beside his, an SSO copy of it: ceo → CEO_REFUSED platform-refused, exit 6; his row still empty, both accounts still standing, the file as it was; the planted one is removed and the row bound again
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when the account his row is bound to no longer stands — removed by the admin key: ceo → CEO_REFUSED platform-refused, exit 6; the row still holds the sign-in, no account is made, the file as it was. Then the owner empties the row, and ceo makes the account again: CEO_BOUND with a new sign-in, the one account under his address
+ FAIL  bench/the-ceo-step.test.ts > piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 no run of the step in this module said his password or his address — each was looked at before its answer was; the passwords looked for were many, not none
+Error: not run: the set-up did not stand
+ ❯ bench/the-ceo-step.test.ts:49:31
+     47| const aCase: Step = (name, timeoutMs, body) => {
+     48|   it(name, { timeout: timeoutMs }, async () => {
+     49|     if (!theSetUpStood) throw new Error("not run: the set-up did not s…
+       |                               ^
+     50|     await body();
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+
+ Test Files  2 failed | 18 passed (20)
+      Tests  23 failed | 277 passed (300)
+   Start at  00:53:57
+   Duration  396.80s (transform 309ms, setup 0ms, collect 1.23s, tests 393.52s, environment 2ms, prepare 626ms)
+

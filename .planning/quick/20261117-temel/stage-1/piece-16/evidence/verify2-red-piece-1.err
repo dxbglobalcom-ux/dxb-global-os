@@ -1,0 +1,311 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 555ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-pKge0w/candidate/foundation/tests
+
+ ✓ bench/pure-decisions.test.ts (39 tests) 12ms
+ ✓ bench/closed-to-the-environment.test.ts (55 tests) 21ms
+ ✓ bench/the-ceo-step.test.ts (18 tests) 53163ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood  366ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > fresh makes an instance: INSTANCE_UP, listed  32123ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > chain up (the real chain) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys  825ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0: the one account under his address is that sign-in, and the CEO's row holds it — the other four rows as piece 15 seeded them  1172ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 the file: ceo.json beside logins.json in the bench's state directory — the package's own path — outside the repository; a regular file, mode 600, this user's; exactly the keys email, password, sign_in, sysid: his address, a password of the minted form, the sign-in bound, this instance's cluster as text; the package's reader gives the same address and password; and that password signs in, as the account bound  747ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a second call on the same instance answers the same line, exit 0, and makes nothing: the one account under his address, the service's count of accounts, the file (not written, not replaced) and the five rows (none written again) all as they were  1674ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's reader) ceoSignIn refuses with reason no-secret when no file names the standing instance — a place where no file stands; the file at its place naming another cluster — and reads the address and the password once the file names this instance again  675ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 bound-to-another: the owner binds his row to a sign-in this step's file does not name; ceo → CEO_REFUSED bound-to-another, exit 6 — the row still holds that sign-in, the one account under his address and the file stand as they were; the owner puts the row back  1489ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 no-ceo-row: the owner removes the CEO's row — ceo → CEO_REFUSED no-ceo-row, exit 6; put back; the owner takes the CEO's flag off his row, so no row is flagged — the same refusal; put back. Each time the one account under his address and the file stand as they were  1088ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run taken up: the account stands under his address, his row is empty, and the file names the account and its password signs in — ceo → CEO_BOUND with that same sign-in, exit 0; it is still the one account under his address, his row holds it, and the file's password is the one it held  1532ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file does not name it — the file names another cluster  1610ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file names another sign-in  1911ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address, his row is empty and the file names it — but the file's password does not sign in  1773ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when two accounts stand under his address and his row is empty — a second planted beside his, an SSO copy of it: ceo → CEO_REFUSED platform-refused, exit 6; his row still empty, both accounts still standing, the file as it was; the planted one is removed and the row bound again  1602ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when the account his row is bound to no longer stands — removed by the admin key: ceo → CEO_REFUSED platform-refused, exit 6; the row still holds the sign-in, no account is made, the file as it was. Then the owner empties the row, and ceo makes the account again: CEO_BOUND with a new sign-in, the one account under his address  2557ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > down → INSTANCE_DOWN  1575ms
+ ✓ bench/instance.test.ts (18 tests) 39083ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  31723ms
+   ✓ the instance — made, looked at and destroyed, in order > guarded refuses a throwaway database made in the same cluster  380ms
+   ✓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long  2191ms
+   ✓ the instance — made, looked at and destroyed, in order > with the list emptied, status says INSTANCE_FOREIGN and exits 5, down is refused and exits 4, and the instance still stands  368ms
+   ✓ the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN  2210ms
+   ✓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record  563ms
+ ✓ bench/removal-authority.test.ts (25 tests) 5ms
+stderr | bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given
+a stale sibling of an earlier run was removed: dxb_foundation_test_open_sign_up of run an-earlier-run
+
+ ✓ bench/the-ceo-step-and-the-sign-in-service.test.ts (8 tests) 48401ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > fresh makes an instance: INSTANCE_UP, listed  31489ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > chain up → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys; the sign-in service says sign-up is disabled  877ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given  375ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 sign-up-open: the bench's own sign-in service off its network, still running, and a sibling of the same image and settings but sign-up opened at its address and names — the bench says INSTANCE_STANDING; the service behind the gateway says 200 disable_signup=false within 30000 ms, and an e-mail sign-up there is answered a session (the account it made then removed by the admin key); ceo → CEO_REFUSED sign-up-open, exit 6, and makes nothing: no account under his address, his row empty, the service's count of accounts and the file as they were. The bench's own put back says 200 disable_signup=true again, at its address with its aliases  1774ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 platform-refused when the sign-in service does not answer — the bench's own off its network, nothing in its place, the bench still INSTANCE_STANDING: ceo → CEO_REFUSED platform-refused, exit 6, within 60000 ms, and makes nothing; the bench's own put back says 200 disable_signup=true again  11038ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 once the bench's own is back — no container of the sibling's name stands — ceo → CEO_BOUND for this instance, exit 0, the one account under his address  1013ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > down → INSTANCE_DOWN  1564ms
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts (8 tests | 4 failed) 39970ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > fresh makes an instance: INSTANCE_UP, listed  31972ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > chain up --root <the chain's first eight schema files and their three function files> → CHAIN_GREEN applied=8 standing=8 functions=3 reference=0 — os.principals stands, os.fn_is_ceo() does not; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys  825ms
+   × piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > no-chain while his door does not stand: on the chain's first eight files — os.principals and its CEO row stand, os.fn_is_ceo() does not — ceo → CEO_REFUSED no-chain, exit 6, and nothing is made: the sign-in service holds no account at all, his row is empty, the file stands as it stood 857ms
+     → CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 0.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED no-chain' // Object.is equality
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > chain up (the real chain) → CHAIN_GREEN applied=1 standing=9 functions=4 reference=0: the ninth file and the CEO's door; the data API serves os — waited for, 30000 ms at most  306ms
+   × piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the door os.fn_is_ceo() answered false to his fresh session; the row is left bound"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=9 functions=4 reference=0) → CEO_BOUND with that same sign-in. After every call no session of his stands 858ms
+     → CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+   × piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > a second call after his password was changed through the admin API — the admin key sets another of the minted form — is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is"; the five rows (none written again), his account, the accounts under his address and the file stand as they stood; no session of his. The password put back by the admin key → CEO_BOUND, the same sign-in 1687ms
+     → CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+   × piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > a second call after the file's password is damaged — the test rewrites the file in place with another password of the minted form, mode 600 kept — is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is"; the five rows, his account, the accounts under his address and the file as the test left it all stand; no session of his. The file put back → CEO_BOUND, the same sign-in 1652ms
+     → CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.7 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > down → INSTANCE_DOWN  1564ms
+ ✓ bench/no-unchecked-removal.test.ts (24 tests) 477ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to  464ms
+ ✓ bench/where-a-connect-stopped.test.ts (11 tests) 8231ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try  1208ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try  1203ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try  1204ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try  1203ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try  1203ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the line holds no password and no address but the local port: not the server's host, not its port, not the user or the database  600ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the event loop held up for 250 ms while the connect waits: the line says the loop ran at least 200 ms late  1001ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the error thrown is the driver's own object: the stack's first line says the line too, and the stack's frames are the driver's  601ms
+ ❯ bench/the-ceo-step-at-once-and-under-debug.test.ts (6 tests | 2 failed) 39914ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > fresh makes an instance: INSTANCE_UP, listed  33479ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > chain up (the real chain) → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys, and the data API serves os — waited for, 30000 ms at most  859ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > two calls at once, with nothing of his standing, each of a caller that waits for the bench's host lock (DXB_FOUNDATION_LOCK_WAIT=60 — piece 1's contract: without it a held lock is LOCK_REFUSED, exit 2): both answer the same line — CEO_BOUND sign_in=<uuid> sysid=<the instance's> — exit 0; one account under his address, his row bound to it, no session of his  1612ms
+   × piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > the account moved from under his address between the step's check and its binding — the code hand's road: a trigger of the installer's on the sign-in service's sessions moves the account under his address when its session ends — with nothing of his standing, ceo → CEO_REFUSED platform-refused, exit 6, its stderr "the account to bind no longer stands under his address in the instance; nothing was bound"; his row empty, no account under his address, the one it made moved, no session of it. The trigger taken away and the moved account removed, ceo binds again 1044ms
+     → CEO_BOUND sign_in=372656a0-d27d-4163-863a-cc3bc8a1d305 sysid=7717133922335567911
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 0.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+: expected 'CEO_BOUND sign_in=372656a0-d27d-4163-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+   × piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > the caller's debug variables print no credential: with nothing of his standing, the real command run with NODE_DEBUG=net makes, binds and proves (CEO_BOUND, exit 0), and again with NODE_DEBUG=* proves (CEO_BOUND, the same line) — neither stream of either run holds the file's password (the one it held before the run and the one after), any of the keys the platform's tool names (ANON_KEY, PUBLISHABLE_KEY, SERVICE_ROLE_KEY, SECRET_KEY) or its JWT_SECRET, a token's shape, or the words authorization, apikey, Bearer — said by kind, never by value; under NODE_DEBUG=net not his address either (under NODE_DEBUG=* Node prints every module's source, the bench's naming his address). The instrument: a request of the test's own under NODE_DEBUG=net, carrying a marker in those two headers, is found by the same search 1099ms
+     → NODE_DEBUG=net: expected [ 'the anon key (ANON_KEY)', …(5) ] to deeply equal []
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > down → INSTANCE_DOWN  1580ms
+ ✓ bench/guard-connection.test.ts (20 tests) 7ms
+ ✓ bench/planted-on-the-logins.test.ts (9 tests) 35629ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > fresh, nothing planted, makes the instance the cases stand on: INSTANCE_UP, listed  31355ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins, nothing planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0  542ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > seen first, on this instance — a session nobody guards: with nothing planted a client backend, under no name, answering a query with parameters; PGAPPNAME alone — under the planted name; PGOPTIONS alone — refused by the server, 42704; PGSSLMODE=require and PGSSLNEGOTIATION=direct alone — ended by the driver; PGREPLICATION=database alone — a walsender, refusing a query with parameters, 08P01; every variable together — ended  584ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > the server sees the names the one rule gives — each read from pg_stat_activity as the one session waiting on a lock the case holds: logins, held at os_reader's row, is dxb-foundation-bench, and then says LOGINS_SET logins=4; chain up, held at the chain's ledger, is dxb-foundation-chain, and then says CHAIN_GREEN applied=0  433ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > down → INSTANCE_DOWN  1556ms
+ ✓ bench/a-change-keeps-the-host-lock.test.ts (6 tests) 25603ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`  4091ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`  4095ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`  4096ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`  4095ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well  4105ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so  5120ms
+ ✓ bench/host-lock.test.ts (12 tests) 2980ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, acquires after the first lets go  1584ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, is refused once that time has passed and the holder has not let go  1082ms
+ ✓ bench/status-of.test.ts (15 tests) 4ms
+ ✓ bench/the-removal-proved.test.ts (6 tests) 37133ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > it begins with nothing standing: down → exit 0, and nothing of the bench stands  345ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (c) no instance at all → the helper passes: its down answered INSTANCE_ABSENT, and status says INSTANCE_ABSENT  361ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > a cleanup that failed is a failure of the module (§6.3.1): a module whose one case passes, run by itself while this process holds the host lock — the case passed with its afterAll's refusal on it, the module failed, and the lock's judge names the file failed  520ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > — the same module run by itself with the host lock free: its case passed with nothing on it, the module passed, and the judge finds nothing  677ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (a) a module that made an instance and failed a step before its end, run by itself: the make passed, the step failed by its own expectation, its own down never ran, nothing of its afterAll on any case — the helper there removed the instance (down said INSTANCE_DOWN) — and after it status says INSTANCE_ABSENT; nothing of the bench stands  34793ms
+ ✓ bench/what-a-make-meets.test.ts (5 tests) 26916ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > it begins with nothing standing  328ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood  24688ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was  780ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name  814ms
+ ✓ bench/instance-unfinished.test.ts (6 tests) 15410ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > it begins with nothing standing  330ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up killed with SIGKILL once a container stands: at once another up says LOCK_REFUSED, exit 2 — the start it left still holds the kernel's lock  881ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > down, waiting for the lock, removes what the killed make left: INSTANCE_DOWN, exit 0, and nothing stands  11674ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up sent SIGTERM once a container stands stops its start, removes what it made and exits 143 — nothing stands, with no command after it  1558ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > a labelled volume that no record explains: status INSTANCE_FOREIGN 5, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — and the volume is untouched  655ms
+ ✓ bench/every-package-is-typechecked.test.ts (7 tests) 25ms
+ ✓ bench/planted-on-the-make.test.ts (4 tests) 136924ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLMODE=require planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  34902ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLNEGOTIATION=direct planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  32991ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGREPLICATION=database planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  33444ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  33872ms
+ ✓ bench/state-directory.test.ts (6 tests) 331ms
+ ✓ bench/guard-decision.test.ts (8 tests) 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  bench/the-ceo-step-at-once-and-under-debug.test.ts > piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > the account moved from under his address between the step's check and its binding — the code hand's road: a trigger of the installer's on the sign-in service's sessions moves the account under his address when its session ends — with nothing of his standing, ceo → CEO_REFUSED platform-refused, exit 6, its stderr "the account to bind no longer stands under his address in the instance; nothing was bound"; his row empty, no account under his address, the one it made moved, no session of it. The trigger taken away and the moved account removed, ceo binds again
+AssertionError: CEO_BOUND sign_in=372656a0-d27d-4163-863a-cc3bc8a1d305 sysid=7717133922335567911
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+[bench] the CEO's account …
+[bench] the CEO's account — 0.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+: expected 'CEO_BOUND sign_in=372656a0-d27d-4163-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+
+Expected: [32m"CEO_[7mREFUSED platform-refused[27m"[39m
+Received: [31m"CEO_[7mBOUND sign_in=372656a0-d27d-4163-863a-cc3bc8a1d305 sysid=7717133922335567911[27m"[39m
+
+ ❯ bench/the-ceo-step-at-once-and-under-debug.test.ts:112:43
+    110|       await theAccountMovedAtItsNextSignOut();
+    111|       const said = await ceo();
+    112|       expect(said.lastLine, tailOf(said)).toBe("CEO_REFUSED platform-r…
+       |                                           ^
+    113|       expect(said.code).toBe(REFUSED);
+    114|       expect(said.stderr.includes(THE_ACCOUNT_GONE), `the step's stder…
+ ❯ bench/the-ceo-step-at-once-and-under-debug.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  bench/the-ceo-step-at-once-and-under-debug.test.ts > piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > the caller's debug variables print no credential: with nothing of his standing, the real command run with NODE_DEBUG=net makes, binds and proves (CEO_BOUND, exit 0), and again with NODE_DEBUG=* proves (CEO_BOUND, the same line) — neither stream of either run holds the file's password (the one it held before the run and the one after), any of the keys the platform's tool names (ANON_KEY, PUBLISHABLE_KEY, SERVICE_ROLE_KEY, SECRET_KEY) or its JWT_SECRET, a token's shape, or the words authorization, apikey, Bearer — said by kind, never by value; under NODE_DEBUG=net not his address either (under NODE_DEBUG=* Node prints every module's source, the bench's naming his address). The instrument: a request of the test's own under NODE_DEBUG=net, carrying a marker in those two headers, is found by the same search
+AssertionError: NODE_DEBUG=net: expected [ 'the anon key (ANON_KEY)', …(5) ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "the anon key (ANON_KEY)",[39m
+[31m+   "the service key (SERVICE_ROLE_KEY)",[39m
+[31m+   "the word authorization",[39m
+[31m+   "the word apikey",[39m
+[31m+   "the word bearer",[39m
+[31m+   "a token's shape",[39m
+[31m+ ][39m
+
+ ❯ bench/the-ceo-step-at-once-and-under-debug.test.ts:135:92
+    133|     const theOneBefore = { ...theFilesPasswordSought(), kind: "the fil…
+    134|     const underNet = await ceoWithTheCallersVariables({ NODE_DEBUG: "n…
+    135|     expect(credentialsIn(underNet, [theOneBefore, ...theCredentials()]…
+       |                                                                                            ^
+    136|     expect(saysNotHisAddress(underNet), "NODE_DEBUG=net: his address")…
+    137|     expect([underNet.lastLine, underNet.code], tailOf(underNet)).toEqu…
+ ❯ bench/the-ceo-step-at-once-and-under-debug.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > no-chain while his door does not stand: on the chain's first eight files — os.principals and its CEO row stand, os.fn_is_ceo() does not — ceo → CEO_REFUSED no-chain, exit 6, and nothing is made: the sign-in service holds no account at all, his row is empty, the file stands as it stood
+AssertionError: CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+[bench] the CEO's account …
+[bench] the CEO's account — 0.2 s
+[bench] the CEO's row bound …
+[bench] the CEO's row bound — 0.0 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED no-chain' // Object.is equality
+
+Expected: [32m"CEO_[7mREFUSED no-chain[27m"[39m
+Received: [31m"CEO_[7mBOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599[27m"[39m
+
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:89:41
+     87|     const file = theFileNow();
+     88|     const said = await ceo();
+     89|     expect(said.lastLine, tailOf(said)).toBe("CEO_REFUSED no-chain");
+       |                                         ^
+     90|     expect(said.code).toBe(REFUSED);
+     91|     expect(await howManyAccounts()).toBe(0);
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the door os.fn_is_ceo() answered false to his fresh session; the row is left bound"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=9 functions=4 reference=0) → CEO_BOUND with that same sign-in. After every call no session of his stands
+AssertionError: CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.5 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+
+Expected: [32m"CEO_[7mREFUSED platform-refused[27m"[39m
+Received: [31m"CEO_[7mBOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599[27m"[39m
+
+ ❯ refusedSaying bench/the-ceo-step-proves-what-it-binds.test.ts:45:39
+     43| async function refusedSaying(reason: string, why: string): Promise<Sai…
+     44|   const said = await ceo();
+     45|   expect(said.lastLine, tailOf(said)).toBe(`CEO_REFUSED ${reason}`);
+       |                                       ^
+     46|   expect(said.code).toBe(REFUSED);
+     47|   expect(said.stderr.includes(why), `the step's stderr says "${why}"`)…
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:108:7
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > a second call after his password was changed through the admin API — the admin key sets another of the minted form — is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is"; the five rows (none written again), his account, the accounts under his address and the file stand as they stood; no session of his. The password put back by the admin key → CEO_BOUND, the same sign-in
+AssertionError: CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.6 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+
+Expected: [32m"CEO_[7mREFUSED platform-refused[27m"[39m
+Received: [31m"CEO_[7mBOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599[27m"[39m
+
+ ❯ refusedSaying bench/the-ceo-step-proves-what-it-binds.test.ts:45:39
+     43| async function refusedSaying(reason: string, why: string): Promise<Sai…
+     44|   const said = await ceo();
+     45|   expect(said.lastLine, tailOf(said)).toBe(`CEO_REFUSED ${reason}`);
+       |                                       ^
+     46|   expect(said.code).toBe(REFUSED);
+     47|   expect(said.stderr.includes(why), `the step's stderr says "${why}"`)…
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:138:7
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > a second call after the file's password is damaged — the test rewrites the file in place with another password of the minted form, mode 600 kept — is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is"; the five rows, his account, the accounts under his address and the file as the test left it all stand; no session of his. The file put back → CEO_BOUND, the same sign-in
+AssertionError: CEO_BOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599
+
+[bench] the sign-in service and its settings …
+[bench] the sign-in service and its settings — 0.7 s
+: expected 'CEO_BOUND sign_in=eee0bcf2-e02c-4f13-…' to be 'CEO_REFUSED platform-refused' // Object.is equality
+
+Expected: [32m"CEO_[7mREFUSED platform-refused[27m"[39m
+Received: [31m"CEO_[7mBOUND sign_in=eee0bcf2-e02c-4f13-b89b-51755df7e2f4 sysid=7717133710300610599[27m"[39m
+
+ ❯ refusedSaying bench/the-ceo-step-proves-what-it-binds.test.ts:45:39
+     43| async function refusedSaying(reason: string, why: string): Promise<Sai…
+     44|   const said = await ceo();
+     45|   expect(said.lastLine, tailOf(said)).toBe(`CEO_REFUSED ${reason}`);
+       |                                       ^
+     46|   expect(said.code).toBe(REFUSED);
+     47|   expect(said.stderr.includes(why), `the step's stderr says "${why}"`)…
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:155:7
+ ❯ bench/the-ceo-step-proves-what-it-binds.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed | 20 passed (22)
+      Tests  6 failed | 310 passed (316)
+   Start at  03:57:46
+   Duration  513.80s (transform 347ms, setup 0ms, collect 1.36s, tests 510.24s, environment 2ms, prepare 668ms)
+

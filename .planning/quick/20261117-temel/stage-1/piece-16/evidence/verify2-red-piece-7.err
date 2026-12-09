@@ -1,0 +1,250 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 539ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-HFY1NJ/candidate/foundation/tests
+
+ ❯ separation/the-attempts-on-a-fresh-instance.test.ts (33 tests | 4 failed) 37913ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > fresh makes an instance: INSTANCE_UP, listed  32376ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  550ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the classes: every role of pg_authid and every schema of pg_namespace stands in exactly one class of the table, and every entry of the table stands 8ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the classes can go red: a role and a schema made in a transaction that is rolled back are each named as in no class; an entry that does not stand, and one said twice, are named 21ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the fixture sep_fx is made by the installer and granted to the four: a table whose first column is an identity column, a view that takes no write, a sequence, a function 21ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time  334ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 one privilege at a time, each login: SELECT, INSERT, UPDATE, DELETE or TRUNCATE alone on the table allows its own form and no other — the update names one column and reads none, the insert asks nothing of the identity's sequence; on the sequence SELECT alone allows the read, USAGE alone nextval, UPDATE alone nextval and setval; everything given again: allowed  688ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.2 the sweep, each login: every relation, sequence and function outside — public.sep_swept and a function beside it planted in public by the installer among them — each operation: no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it; by the test's own hand besides, each login is refused SELECT on the planted table and EXECUTE on the planted function, 42501, after the same forms succeeded on the fixture on that connection; the plant dropped  392ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.4 what is permitted is exactly what PUBLIC holds: every privilege the catalogue says a login holds outside is an item granted to PUBLIC, and the schemas it may use there are public and net 64ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the sweep can go red: public.sep_swept planted again, and SELECT on it granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.4 names it; taken back: both clean; the plant dropped 283ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.5 the definer functions, each login: no definer routine outside is open to it or to PUBLIC; public.sep_definer(), a definer function the installer makes in public after the chain, is born closed — its ACL the installer's item alone — and, on the login's own connection, after a call of the fixture's function is allowed, its call is refused with 42501, in a read-only transaction; dropped 70ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > a first is red: public.sep_definer() planted again and EXECUTE on it granted to PUBLIC by the installer — one definer function is open to os_engine and to PUBLIC, it is named, and os_engine's call of it is allowed; dropped: none 28ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the fixture sep_fx is removed: no schema of that name stands 15ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.5 the path, refused: public.sep_a1_writes(), a definer trigger function the installer makes in public after the chain, is born closed; os_engine, refused a direct INSERT into public.sep_a1_written (42501), makes a temporary table of its own and binds public.sep_a1_touches() to it as a BEFORE UPDATE trigger — both allowed — and is refused the same trigger with public.sep_a1_writes(): 42501 permission denied for function; it inserts one row and updates it all the same, and the installer sees no row written. The control: EXECUTE granted to PUBLIC, the same binding on the same connection is allowed and the update runs the function as its owner — one row, ran as postgres; all of it dropped 50ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.6 set role, outward: each login may set role and session authorization to itself, and is refused both (42501) for every other role of the cluster 65ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the cluster's other databases, each login: in _supabase it may use the schema public alone — not _analytics, not _supavisor — may create in none, and holds no privilege on any relation or function; template1 gives no more; template0 takes no connection (55000) — and the same question in the bench's own database names what PUBLIC holds there 158ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the new side's fixture is made by the owner in os: a table with row security on, no policy and two rows, a sequence, a view, an invoker and a definer function 13ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > every role outside the new side that may log in is accounted for: eight identities — seven refused everything, and since piece 16 the signed-in role through authenticator refused all but its one door — three that read it whole, the superuser — and the two the bench's password does not let in (28P01) 11ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.7 the other direction: authenticator — as itself and as anon and service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and a call of os.broadcast, a table in os and in os_chain, and each of the five roles 221ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.7 (piece 16) authenticated, through authenticator, may enter os and holds there only what a door's file grants it: every operation on the fixture and the view os.realtime_messages, and a call of os.broadcast, os.fn_actor and os.liveness_beat, refused at the object (42501); the ledger and all of os_clock refused at the schema; of the new side the catalogue permits it os.fn_is_ceo() alone — left uncalled by the sweep, and called here: false, no claim said; a table in os and in os_chain refused, and each of the five roles 32ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.8 supabase_read_only_user reads both rows and the ledger; its writes are refused with 25006, and with 42501 after begin read write — and C.7's own attempts, made as it, name its reads: the instrument sees what is not refused 40ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.8 supabase_etl_admin, through the superuser, reads both rows and the ledger — and the same question as supabase_functions_admin is refused (42501): the instrument tells the two apart 125ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.8 postgres reads both rows and the ledger without set role, may set role os_owner, and is refused set role os_engine (42501) 8ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 the catalogue is separated by no privilege: anon, who is refused the schema os, reads the fixture table's column names and the definer function's body from it 7ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the new side's fixture is removed: os holds no relation and no function of the test's 17ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 OPEN on this bench — stage 5 measures the company's: the platform hands its signing setting to every role, the new logins among them — os_engine's session holds a non-empty app.settings.jwt_secret 5ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 NOTIFY: anon's on os_wake is delivered to os_engine listening, and os_engine's on sep_heard_outside to anon listening — each from the sender's own backend 13ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 the chain's advisory lock: held by anon, chain up answers CHAIN_REFUSED busy, exit 2; released, it is green and applies nothing 290ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 signals: pg_cancel_backend and pg_terminate_backend are refused (42501) from anon to os_engine and from os_engine to anon; the installer's on os_engine each answer true, and the session is ended 118ms
+   × piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal 171ms
+     → - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=721' ]
+   × piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > at the end the classes hold as at the beginning: the module left no role and no schema of its own 0ms
+     → not run: the step "C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal" failed before it
+   × piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > what the module made, it removed: no schema, role, relation or function of its own stands, and no login of the new side carries a setting 0ms
+     → not run: the step "C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal" failed before it
+   × piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > down → INSTANCE_DOWN 0ms
+     → not run: the step "C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal" failed before it
+ ✓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests) 34907ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > fresh makes an instance: INSTANCE_UP, listed  32243ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > down → INSTANCE_DOWN  1750ms
+ ✓ separation/the-text-on-a-fresh-instance.test.ts (45 tests) 61347ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > fresh makes an instance: INSTANCE_UP, listed  31370ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.1 read twice by the library, and once by the command's stdout: the same bytes, the committed text's  579ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on it to os_engine → that grant's line, to a chain role outside; dropped → equal  816ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant authenticated to os_reader → its member line, and the becomes line of a chain role that may now SET ROLE outward; revoked → equal  549ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated → a member line and a power line; revoked → equal  543ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant usage on schema os to anon (the owner) → that grant's line, on the new side to a role outside; revoked → equal  544ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner with no grant adds no line; one with select granted to authenticated adds that grant's line; both dropped → equal  813ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in os by the owner adds no line — the owner's default closes it to PUBLIC; granted to PUBLIC → that grant's line; dropped → equal  815ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema planted outside by the installer adds no line; grant usage on it to public → that grant's line, to PUBLIC outside; dropped → equal  828ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a new role → its role line, and the member line its maker is given with it; dropped → equal  546ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal  648ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a default privilege of os_owner in os for anon → its default-acl line; taken back → equal  539ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on one column of it to os_reader → its grant column line, to a chain role outside; dropped → equal  819ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant select on one column of os_chain.ledger to anon (the installer owns the ledger) → its grant column line, on the new side to a role outside; revoked → equal  539ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 the schema os_chain given to the superuser, by the superuser → its owner line and its owner's two default items change hands; given back → equal  649ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function put into os by the superuser → an owner function line, and its owner's default items: EXECUTE to PUBLIC and to itself; dropped → equal  644ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in public and given to os_owner, by the superuser → an owner line of a chain role outside, and its eight items; dropped → equal  651ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema made outside for os_engine, by the superuser → an owner schema line of a chain role outside, and its owner's two default items; dropped → equal  651ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 os_owner's global default privileges on sequences emptied (it revokes its own) → a default-acl-none line; granted back → equal  553ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to authenticated with set true (the installer holds ADMIN) → its member line, and a becomes line for authenticated and for each role that may become it; revoked → equal  547ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to os_engine with set true → its member line and becomes os_engine os_reader, from one chain role to another; revoked → equal  546ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated with inherit false, set true → its member line and no power line: SET alone gives no power to a role outside; revoked → equal  543ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to os_engine with inherit false, set true → its member line, no power line, and becomes os_engine pg_signal_backend; revoked → equal  539ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_write_all_data to authenticated, by the superuser → a member line, and a power writes-all line for authenticated and for the installer who inherits from it; revoked → equal  652ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to authenticated (the installer holds ADMIN) → a member line and a power signals line; revoked → equal  545ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a role made with BYPASSRLS by the superuser → its role line and a power passes-row-security line, by attribute; dropped → equal  644ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant connect on database postgres to os_reader → that grant's line, a chain role's item on a database; revoked → equal  547ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trusted language made by the superuser and granted to os_reader → that grant's line, a chain role's item on a language, and PUBLIC's item on it; dropped → equal  647ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 authenticated given REPLICATION by the superuser → its role line changed, and a power reads-changes line, by attribute; taken back → equal  655ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; two views made over it in public by the installer → a depends line for each column the first names and one for the table the second counts; dropped → equal  837ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; a view made in os by the owner over a column of it, with no grant → its depends line, the new side built on what stands outside; dropped → equal  831ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trigger function planted in public by the installer and granted to PUBLIC → its grant line alone; a table made in os by the owner adds no line; a trigger on it that executes public.sep_text_touch() → its depends line; dropped → equal  1119ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.8 a table planted in public by the installer and a table made in os by the owner add no line; a foreign key from the second to the first, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal  1163ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in public by the installer adds no line; an event trigger made on it by the installer → its event-trigger line; dropped → equal  814ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; added to supabase_realtime by the installer → its publishes line; dropped → equal  827ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a publication of all tables and one of the schema os, made by the installer → publishes … all-tables and publishes … schema os; dropped → equal  546ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.7 a definer function made in public by the installer after the chain is born closed — its ACL the installer's item alone — and adds no line; EXECUTE on it granted to PUBLIC → its grant function … to PUBLIC line and its definer line, SEPARATION_RED; dropped → equal  834ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 an invoker function planted in public by the installer and granted to PUBLIC → its grant line alone; alter function public.sep_text_ranked(text) security definer → SEPARATION_RED by exactly its definer line beside it; dropped → equal  828ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function made in os by the owner, with no grant → no line: no grant line names it; EXECUTE on it granted to anon and to authenticated → the two grant lines and its definer line, once; dropped → equal  825ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function and a definer procedure made in public by the installer, born closed → no line: no grant line names either; EXECUTE on the procedure granted to os_engine → its grant line and its definer procedure line, and none for the function; dropped → equal  820ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > down → INSTANCE_DOWN  1853ms
+ ✓ separation/without-the-bench.test.ts (94 tests) 2221ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  separation/the-attempts-on-a-fresh-instance.test.ts > piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal
+AssertionError: - function-body os.fn_actor() 00002|  select case
++ function-body os.fn_actor() 00002|  select coalesce(
++ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
+- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+- function-body os.fn_actor() 00004|      select p.id
++ function-body os.fn_actor() 00004|    (select p.id from os.principals p
+- function-body os.fn_actor() 00005|        from os.principals p
++ function-body os.fn_actor() 00005|      where p.kind = 'human'
++ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
+- function-body os.fn_actor() 00006|       where p.kind = 'human'
++ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
+- function-body os.fn_actor() 00007|         and p.sign_in = (
++ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00008|           select case
+- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
++ function-body os.fn_actor() 00009|              then case
+- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
++ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
+- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
++ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
+- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
++ function-body os.fn_actor() 00012|              end
+- function-body os.fn_actor() 00013|                  end
++ function-body os.fn_actor() 00013|            end))
++ function-body os.fn_actor() 00014|
+- function-body os.fn_actor() 00014|             from (select case
+- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+- function-body os.fn_actor() 00018|                          end as claims) said))
+- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+- function-body os.fn_actor() 00020|  end
+- function-body os.fn_actor() 00021|
+SNAPSHOT_RED expected_only=20 database_only=13
+--- stderr
+: expected [ …(34) ] to deeply equal [ 'SNAPSHOT_EQUAL lines=721' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "SNAPSHOT_EQUAL lines=721",[39m
+[31m+   "- function-body os.fn_actor() 00002|  select case",[39m
+[31m+   "+ function-body os.fn_actor() 00002|  select coalesce(",[39m
+[31m+   "+ function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),",[39m
+[31m+   "- function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (",[39m
+[31m+   "- function-body os.fn_actor() 00004|      select p.id",[39m
+[31m+   "+ function-body os.fn_actor() 00004|    (select p.id from os.principals p",[39m
+[31m+   "- function-body os.fn_actor() 00005|        from os.principals p",[39m
+[31m+   "+ function-body os.fn_actor() 00005|      where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case",[39m
+[31m+   "- function-body os.fn_actor() 00006|       where p.kind = 'human'",[39m
+[31m+   "+ function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')",[39m
+[31m+   "- function-body os.fn_actor() 00007|         and p.sign_in = (",[39m
+[31m+   "+ function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00008|           select case",[39m
+[31m+   "- function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'",[39m
+[31m+   "+ function-body os.fn_actor() 00009|              then case",[39m
+[31m+   "- function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'",[39m
+[31m+   "+ function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')",[39m
+[31m+   "+ function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'",[39m
+[31m+   "- function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid",[39m
+[31m+   "+ function-body os.fn_actor() 00012|              end",[39m
+[31m+   "- function-body os.fn_actor() 00013|                  end",[39m
+[31m+   "+ function-body os.fn_actor() 00013|            end))",[39m
+[31m+   "+ function-body os.fn_actor() 00014|",[39m
+[31m+   "- function-body os.fn_actor() 00014|             from (select case",[39m
+[31m+   "- function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'",[39m
+[31m+   "- function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')",[39m
+[31m+   "- function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb",[39m
+[31m+   "- function-body os.fn_actor() 00018|                          end as claims) said))",[39m
+[31m+   "- function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)",[39m
+[31m+   "- function-body os.fn_actor() 00020|  end",[39m
+[31m+   "- function-body os.fn_actor() 00021|",[39m
+[31m+   "SNAPSHOT_RED expected_only=20 database_only=13",[39m
+[2m  ][22m
+
+ ❯ expectEqual snapshot/fixtures/the-check.ts:42:35
+     40| export async function expectEqual(file: string, lineCount: number): Pr…
+     41|   const said = await check(file);
+     42|   expect(said.lines, shown(said)).toEqual([`SNAPSHOT_EQUAL lines=${lin…
+       |                                   ^
+     43|   expect(said.code).toBe(0);
+     44| }
+ ❯ separation/cases/attempts-without-a-privilege.ts:122:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  separation/the-attempts-on-a-fresh-instance.test.ts > piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > at the end the classes hold as at the beginning: the module left no role and no schema of its own
+ FAIL  separation/the-attempts-on-a-fresh-instance.test.ts > piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > what the module made, it removed: no schema, role, relation or function of its own stands, and no login of the new side carries a setting
+ FAIL  separation/the-attempts-on-a-fresh-instance.test.ts > piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > down → INSTANCE_DOWN
+Error: not run: the step "C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  4 failed | 175 passed (179)
+   Start at  04:11:18
+   Duration  137.32s (transform 298ms, setup 0ms, collect 523ms, tests 136.39s, environment 0ms, prepare 121ms)
+

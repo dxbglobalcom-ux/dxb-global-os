@@ -1,0 +1,30 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 563ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ES3ZcE/candidate/foundation/tests
+
+ ↓ broadcast/delivery-watch-without-the-bench.test.ts (14 tests | 14 skipped)
+ ↓ broadcast/delivery-on-a-fresh-instance.test.ts (23 tests | 23 skipped)
+ ↓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests | 41 skipped)
+
+ Test Files  3 skipped (3)
+      Tests  78 skipped (78)
+   Start at  03:53:21
+   Duration  638ms (transform 179ms, setup 0ms, collect 335ms, tests 0ms, environment 0ms, prepare 89ms)
+
+PROTECTED changed foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts
+PROTECTED added foundation/tests/bench/fixtures/the-ceo-step-proved.ts
+PROTECTED changed foundation/tests/separation/fixtures/attempts-forms.ts
+LOCK_WRITTEN piece=piece-9 cases=78 protected=105

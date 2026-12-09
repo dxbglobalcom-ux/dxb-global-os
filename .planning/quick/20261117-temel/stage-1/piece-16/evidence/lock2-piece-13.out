@@ -1,0 +1,54 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 537ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-rfYkOC/candidate/foundation/tests
+
+ ↓ bench-command/the-upgrade.test.ts (35 tests | 35 skipped)
+ ↓ bench-command/only-what-it-made.test.ts (19 tests | 19 skipped)
+ ↓ bench-command/the-whole.test.ts (9 tests | 9 skipped)
+ ↓ bench-command/the-starter.test.ts (15 tests | 15 skipped)
+ ↓ bench-command/the-witness.test.ts (8 tests | 8 skipped)
+ ↓ auditor/without-the-bench.test.ts (26 tests | 26 skipped)
+ ↓ bench-command/the-stop-between.test.ts (11 tests | 11 skipped)
+ ↓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/the-removal.test.ts (53 tests | 53 skipped)
+ ↓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests | 2 skipped)
+ ↓ bench-command/the-inventories.test.ts (52 tests | 52 skipped)
+ ↓ bench-command/the-records.test.ts (10 tests | 10 skipped)
+ ↓ bench-command/the-guard-on-a-real-instance.test.ts (2 tests | 2 skipped)
+ ↓ bench-command/the-refusals.test.ts (27 tests | 27 skipped)
+ ↓ bench-command/the-revision.test.ts (12 tests | 12 skipped)
+ ↓ bench-command/the-guard-before-the-rows.test.ts (18 tests | 18 skipped)
+ ↓ bench-command/the-words.test.ts (19 tests | 19 skipped)
+ ↓ auditor/on-a-fresh-instance.test.ts (336 tests | 336 skipped)
+ ↓ bench-command/the-look.test.ts (49 tests | 49 skipped)
+ ↓ bench-command/the-stop.test.ts (7 tests | 7 skipped)
+ ↓ bench-command/the-last-resort.test.ts (6 tests | 6 skipped)
+ ↓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests | 3 skipped)
+ ↓ bench-command/every-step-red.test.ts (115 tests | 115 skipped)
+ ↓ bench-command/only-proof.test.ts (103 tests | 103 skipped)
+
+ Test Files  24 skipped (24)
+      Tests  940 skipped (940)
+   Start at  03:53:30
+   Duration  4.20s (transform 427ms, setup 0ms, collect 1.80s, tests 0ms, environment 2ms, prepare 733ms)
+
+PROTECTED changed foundation/tests/auditor/cases/outside.ts
+PROTECTED changed foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts
+PROTECTED added foundation/tests/bench/fixtures/the-ceo-step-proved.ts
+PROTECTED changed foundation/tests/separation/fixtures/attempts-forms.ts
+PROTECTED changed foundation/tests/snapshot/expected/fixture.snapshot.txt
+PROTECTED changed foundation/tests/snapshot/expected/real.snapshot.txt
+LOCK_WRITTEN piece=piece-13 cases=940 protected=156
