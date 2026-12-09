@@ -1,7 +1,7 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-`35f90447` (2026-12-08): stage 0 after its audit's fixes, and stage 1's first chain file — `0008`, principals. Where this text and the locked
+the commits of stage 1's piece 16 (2026-12-09): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals, and `0009`, his sign-in. Where this text and the locked
 tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
@@ -69,8 +69,13 @@ short. The offence kinds, in the order they are said: `unknown-entry`, `duplicat
 `second-signature`.
 
 Beside the chain: `pnpm foundation:instance logins` gives the four logins their passwords — `LOGINS_SET logins=4
-sysid=<n>`, exit 0, or `LOGINS_REFUSED <reason>`, exit 6. On a new instance the order is `foundation:instance
-up`, `foundation:chain up`, `foundation:instance logins`.
+sysid=<n>`, exit 0, or `LOGINS_REFUSED <reason>`, exit 6. `pnpm foundation:instance ceo` makes the one identity of
+the bench with the platform's admin key and binds it to the CEO's row of `os.principals` — `CEO_BOUND
+sign_in=<uuid> sysid=<n>`, exit 0, or `CEO_REFUSED <reason>`, exit 6 (`no-instance`, `no-chain`, `no-ceo-row`,
+`sign-up-open`, `bound-to-another`, `platform-refused`); it binds an empty row only, on an instance whose sign-up
+is closed, and never rebinds; its credential lies in `ceo.json` beside the logins' file (mode 600). On a new
+instance the order is `foundation:instance up`, `foundation:chain up`, `foundation:instance logins`,
+`foundation:instance ceo`.
 
 ## 3. What a file obeys
 
@@ -107,6 +112,14 @@ role reads the catalogue.
   tables: `0004` writes the three liveness rows, `0008` the four principals.)
 - No range type and no extension in `os`: their functions have no file and turn every run red. No write into
   `realtime.messages`: the row lands in a partition named for the day.
+- A file may set a setting of a platform role, by name, and send the data API its reload notices — `0009` does both
+  (`authenticator`'s `pgrst.db_schemas`, `authenticated`'s `statement_timeout`; `notify pgrst`). No text of §6 holds
+  a platform role's setting: the baseline text does (§6). A notice is sent at commit and says nothing of whether the
+  API has reloaded; no run re-applies a setting once its file is applied, and a setting that is lost stays lost
+  until the baseline's case is red (§9).
+- A function a file's policy rests on is made by that file in a first form that needs no other function — on a
+  clean build no function of `db/functions/` stands while schema files run. `0009` makes `os.fn_is_ceo()` closed
+  (`select false`); the functions pass of the same run gives the body.
 
 **A function file — the rule for every door of `os`, whole.**
 - It stands in `db/functions/` alone. Its name matches `^[a-z][a-z0-9_]{0,62}\.sql$` and is the function's.
@@ -131,12 +144,15 @@ role reads the catalogue.
 - No SQL is built from an argument.
 - A door a login may call takes no polymorphic or other pseudo-type, `reg*` or `refcursor` parameter — nor a
   domain or an array of one.
-- A setting its work depends on is fixed by the door, by name.
+- A setting its work depends on is fixed by the door, by name. The one exception is `os.fn_actor()`, whose work
+  is to read what the platform set for the session — `role` and `request.jwt.claims` — and which believes them only
+  on a session of the platform's own two logins (§4).
 - After the pass every routine in `os` has a file, or it is an `orphan`; a name under two signatures is a
   `second-signature`.
 - **A door that needs an actor refuses nobody by an explicit test.** `os.fn_actor()` answers NULL for a session
   that is no principal; a comparison with NULL neither matches nor refuses, so the door tests `is null` and
-  raises — it never lets a NULL actor fall through a comparison.
+  raises — it never lets a NULL actor fall through a comparison. `os.fn_is_ceo()` is the form for a rule that
+  must answer and not raise: `exists (…)` over the actor, true or false, never nothing.
 - **What a machine judges of this rule.** On an instance with the real chain up, a locked case reads every
   function of `os` from the catalogue, none by name
   (`foundation/tests/liveness/cases/every-door-in-the-house-form.ts`): SECURITY DEFINER; its `search_path`
@@ -166,11 +182,17 @@ From the files, and from the catalogue of a fresh instance read 2026-12-08 (Post
 | `os_engine` | login | USAGE on `os`; EXECUTE on `os.liveness_beat()` and on `os.fn_actor()`; and eighteen rights in `os_clock`: USAGE on the schema · `version` SELECT, UPDATE of `cron_on` and of `flow_on` · `queue` SELECT, INSERT, UPDATE · `schedule` SELECT · `job_common` SELECT, INSERT, UPDATE, DELETE · `job` SELECT, INSERT, UPDATE · `job_dependency` SELECT, DELETE · EXECUTE on `create_queue(text, jsonb)` |
 | `os_executor`, `os_intake` | logins | USAGE on `os`; EXECUTE on `os.liveness_beat()` and on `os.fn_actor()` |
 | `os_reader` | login | nothing |
+| `authenticated` | the platform's role of every signed-in client — not a chain role | USAGE on `os`; EXECUTE on `os.fn_is_ceo()`; no table, no view, no other door. `anon` and `service_role` hold nothing and are refused at the schema. The installer is a member of `authenticated` with INHERIT and so holds the same EXECUTE: as itself it is answered `false`. |
 
 The four logins have no attribute but LOGIN and are members of nothing. No login is granted a table of `os`: a
 table is reached through a door. `os.broadcast(text, text, jsonb)` is granted to no one; doors call it. Each of
-the four logins has a row in `os.principals`; `os.fn_actor()` answers a session's principal by its login, and
-NULL for every other session. The
+the four logins has a row in `os.principals`. `os.fn_actor()` answers a session's principal, or NULL: on a
+session of one of the platform's two logins — the data API's (`authenticator`) and the broadcast service's
+(`supabase_admin` on the bench) — only a human is looked for, by the `sub` of `request.jwt.claims`, and only when
+the session's role is `authenticated`, the setting is JSON, the claim's role is `authenticated` and its `sub` is a
+uuid; on every other session only a service, by its login. Whoever holds one of those two logins' passwords or the
+platform's signing secret speaks for any sign-in, for as long as a token lives (§9). `os.fn_is_ceo()` says whether
+the actor is the row flagged CEO. The data API serves the schema `os` and no other. The
 installer (`postgres` on the bench) owns `os_chain`, is a member of `os_owner` with SET and without INHERIT, and
 reads every schema through the platform's `pg_read_all_data`.
 
@@ -234,14 +256,15 @@ roles on that table; anything outside that names no chain role.
 **The outside text — what a build changed outside the covered schemas.** It is the difference of two
 *inventories* of one instance — the catalogue's rows (five catalogues left out by name), owners and ACL items,
 and a digest of what every outside table and sequence holds — taken before and after. Committed:
-`foundation/tests/outside/expected/real.outside.txt`, 24 lines: the installer's default privilege of `0003`, the
-three policies and the grant of `0005`. *It does not see:* what was done — a line says that a thing was added,
+`foundation/tests/outside/expected/real.outside.txt`, 26 lines: the installer's default privilege of `0003`, the
+three policies and the grant of `0005`, and of `0009` the API login's schema setting and the read policy's
+dependency on `os.fn_is_ceo()`. *It does not see:* what was done — a line says that a thing was added,
 removed or changed, and where; what a build made and undid; what leaves no catalogue row (a NOTIFY, a lock, a
 slot); another database. An inventory is never committed, and none is taken of a database that holds the
 company's secrets (§9).
 
 **The separation text — what crosses the line between the covered side and everything else.** Committed:
-`foundation/tests/separation/expected/real.separation.txt`, the one allow-list. Lines: every role and membership
+`foundation/tests/separation/expected/real.separation.txt`, the one allow-list (238 lines). Lines: every role and membership
 of the cluster; each grant outside to PUBLIC or to a chain role, and each grant inside to anyone else; owners
 across the line; `power` (who reads all, writes all, signals, passes row security, reads changes); `becomes`
 (who may SET ROLE to whom); `depends` (a catalogue dependency with its ends on different sides); `event-trigger`;
@@ -256,6 +279,13 @@ stands behind or was turned round. New columns and new rows cost nothing. *Its l
 retyped, a value rewritten and a table renamed are `ROWS_RED` by design; a retype under which every value prints
 the same is not seen; with an engine running the clock's rows move, so it is taken with the engine stopped.
 
+**A fifth text, the tests' own — the platform's baseline.** Committed:
+`foundation/tests/identity/expected/platform.baseline.txt` (lock `piece-16`), read by a locked case and not by a
+chain command: every per-role and per-database setting outside the chain's roles (the value of one whose name
+says a secret is never written), the extensions with their versions and schemas, the event triggers,
+`authenticator`'s memberships. *It does not see:* the server-level settings of the platform's own library
+(`supautils.*`), and anything on an instance no test runs on.
+
 ## 7. The proofs
 
 1. **Built from nothing equals the snapshot.** A new instance whose fresh inventory holds no line marked `in`,
@@ -266,7 +296,7 @@ the same is not seen; with an engine running the clock's rows move, so it is tak
 3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
    `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
    texts are equal and the rows are kept. The anchor holds seven schema files; the delivery applies the files after
-   them — today `0008`, which seeds five rows. That the rows after it are *exactly* the expected ones — none
+   them — today `0008`, which seeds five rows, and `0009` (`applied=2`). That the rows after it are *exactly* the expected ones — none
    missing, none extra, no earlier value changed — is judged by locked cases against hand-written texts
    (`foundation/tests/principals/`, lock `piece-15`), not by this proof, which holds that earlier rows are kept. The proof's parts, and its ways to
    go red, are locked on two revisions of a fixture chain.
@@ -286,7 +316,7 @@ the same is not seen; with an engine running the clock's rows move, so it is tak
    `foundation/tests/principals/` (lock `piece-15`, made again): the count its upgrade case spells
    (`applied=<files after the anchor's seven> standing=<all>`), and — when the file seeds or changes rows — the
    three texts of `principals/expected/`: the rows after a clean build, the rows after the upgrade, and their
-   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`). With anything
+   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`) — unless a schema file's own object rests on it (a policy on `os.fn_is_ceo()`: the drop is refused, `2BP01`, and left alone the door is an orphan of the fixture chain); such a door, and every door it calls, is carried by the fixture chains instead, read from `db/functions` as the real schema files are (`REAL_FUNCTION_FILES`: today `fn_actor.sql`, `fn_is_ceo.sql`), and the fixture texts hold its lines. With anything
    outside the covered schemas: `real.outside.txt` and the fixtures' outside texts, and for each accepted line a
    case that reads that thing's final state. With a grant, an owner or a dependency across the line:
    `real.separation.txt`.
@@ -337,7 +367,11 @@ purpose: its read login reads three named schemas, and a fourth is the lead's de
 | Nothing of any runtime logs in as the installer; `alter role all … set` | the installer's login is the chain's alone; the statement is tried on a disposable twin only | 7 → stage 5 |
 | No inventory of the company's instance before its digests are keyed | `inventory` and `outside` run on the bench only | 6c → stage 5 |
 | The company's own expected texts, its installing role, a pooler in front, TLS to it | the committed texts are the bench's; the chain's session lock means nothing behind a transaction pooler; the bench connects to loopback without TLS and no command takes a target | 5, 7, 7b, 8, 9, 10, 14 → stage 5 |
-| The platform's baseline no committed text holds — per-role settings (`authenticated`'s 8 s statement timeout among them), the extension set and its versions, an event trigger's filter | no committed text holds it: a change of it turns nothing red | 14 → stage 1; stage 5 |
+| The platform's baseline — per-role settings, the extension set and its versions, the event triggers | held on the bench by the baseline text (§6) since piece 16. Still open: the platform library's server-level settings; a living instance — nothing watches a setting between two test runs, and a lost `pgrst.db_schemas` puts `public` back on the API while `os` stops being served | 14 → stage 5 |
+| The platform's own credentials are the wall of his identity | on the bench the signing secret is the platform tool's public constant and every database login reads it from the database's defaults (a superuser's step removes it — the installer is refused); the admin key reads every private topic and enters any account; the API's and the broadcast's logins open with the tool's local password. Held as cases named OPEN (`foundation/tests/identity/cases/open-on-the-bench.ts`) | new, piece 16 → stage 5 |
+| The broadcast service's login on the company | `os.fn_actor()` names the bench's (`supabase_admin`); another login is a new function file | new, piece 16 → stage 5 |
+| A token's life and a session's end | a door believes a token until it expires — after a sign-out, a changed password or a removed account too; no door looks at the session behind a token | new, piece 16 → stage 5 |
+| The read rule of `realtime.messages` | it asks the session's topic, the row's extension and `os.fn_is_ceo()` — not the row's own topic or its private flag — and is permissive: a second permissive SELECT rule beside it would be a second way in. Its cases before the screen's subscription rests on it | new, piece 16 → piece 35's contract |
 | `pg_maintain` on the liveness table | no login is a member on the bench and a new membership is red at the separation text; the beat gets a wait bound, and the membership is read on the company's twin | 8, 14 → stage 1; stage 5 |
 | The clock library's upgrade | a new schema file carrying the library's migration text, rehearsed | 10 → stage 2 |
 | This machine's kernel wall can strike a whole bench run (`timeout expired` at a connect) | until the wall's one line is edited, on his word, a holder keeps the four port numbers beside every run that talks to the bench, and the run's record keeps the holder's own line; no retry and no longer bound is added for it | the cut, 13b–13e, 14 → the machine |

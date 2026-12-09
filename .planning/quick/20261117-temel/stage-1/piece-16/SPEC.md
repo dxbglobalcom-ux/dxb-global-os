@@ -246,3 +246,46 @@ note in BUILD.md with what the piece cost.
 - Found by the installer's membership: it holds EXECUTE on `os.fn_is_ceo()` through `authenticated` (INHERIT) and is
   answered `false` as itself — nobody.
 - Measured since: the data API served `os` 314 ms after `chain up` (the cases wait up to 30 s).
+
+## 10. What the blind pass found, and what was taken (2026-12-09)
+
+One blind pass by three over `9f42390a`: Fable 5.2 at high (`fable-audit.md`), GPT-6.2 Sol at xhigh (`SOL.md`), and —
+on his word of that night, an important piece is audited by Astra too — GPT-6.2 Astra at xhigh (`ASTRA.md`). No
+defect was found by which a stranger is answered as him on the ways the piece closed. Taken, fixed and each held by
+a case (`evidence/T3-report.md`, items 1–21):
+
+- **Fable alone — his own account through a one-time code** (its A1). Measured for his address: a code was stored
+  with the no-op mailer, the gateway applied no rate limit, and the code was found from its stored hash in 0.3 s —
+  a real session of his. Closed by a send-mail hook that refuses every mail (nothing is stored), with a ten-digit
+  code, a one-second life and a day between requests behind it. The admin key's link still enters any account —
+  the platform's design, held as a fourth case named OPEN.
+- **Sol alone — the step printed the admin key and a session token** under a caller's `NODE_DEBUG=net`. Every
+  exchange that carries a credential now runs in a child closed to the caller's environment.
+- **Sol and Astra — `CEO_BOUND` did not prove the credential works.** It is now said, on every call, only after his
+  file signs in and his fresh token is answered `true` at the door; `no-chain` also when the door does not stand;
+  the account is seen again inside the binding's transaction.
+- **All three — a service row named for a platform login would shadow him; a claim in no form raised an error on
+  a trusted session; the sign-in was compared as text.** `fn_actor()` rewritten (`evidence/fn_actor.contract.sql`):
+  the two kinds of session never meet, every test stands before what it guards, the comparison is a uuid's and
+  uses the unique index. Tried by the lead on twelve session shapes before the cases were written.
+- **Sol and Astra — a lost schema setting put `public` back on the API.** The start-up list is now
+  `graphql_public` alone (an empty list serves `public`); before the chain and after a reset nothing of ours or of
+  `public` is served.
+- **Fable — a token lived a week:** an hour now; that a door believes a token until it expires is a limit, written
+  in `the-chain.md` §9. **Fable and Astra — the red run** judged two locks: `piece-1`, `piece-9` and `piece-6` were
+  then judged at the tests' commit and were red (26, 28 and 127 offences; the step's cases answered the usage line).
+- **The tests' own:** a refusal is accepted only at its own object (Astra); the fourth login joins the claims
+  matrix; the second believed login and the door's role test have a case (Fable B2); `0009`'s timeout statement is
+  shown to change something (Sol, Fable); a failed functions pass leaves the door closed; the baseline and the
+  HTTP formatter mask what may carry a credential; the sibling service of the step's cases is labelled by its run;
+  the signing helper is held to a published vector.
+
+Not taken, with the reason: a check of the token's session at every door (decision 4 stands; the limit is said);
+the step still removes an unbound account under his address that its file does not name — right on the bench,
+**not to be carried to the company's install** (Fable (f), Sol); the API's address is the loopback port the config
+names and is not proven this instance's before the first admin request (on the bench the key is public; stage 5);
+`flock`'s environment and a `.writing` file left by a kill are older than this work (C). A second call at the same
+moment answers `LOCK_REFUSED` unless the caller waits for the host lock — piece 1's contract, kept.
+For the pieces after this one: every door granted to `authenticated` carries its own test of who calls, and is the
+installer's too; piece 35 reads through doors, never a view or a table grant, and tries the same real row as him,
+as a second account and as nobody; the read rule of `realtime.messages` is not a rule for rows (`the-chain.md` §9).

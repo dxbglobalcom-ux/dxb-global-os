@@ -118,7 +118,9 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
     The surface's stack is chosen by the lead with B32, measured, and named in STACK.md before piece 36.
 11. **Who audits a piece.** The GPT auditor on every piece. Fable 5.2 beside it by what an error costs — authority,
     an outward effect, lost data, what his eye meets — the lead's call per piece, said in its SPEC; the read
-    contract of his screen is such a piece whatever its writer's class.
+    contract of his screen is such a piece whatever its writer's class. *His word of 2026-12-09, for this build and
+    every successor of it:* the GPT auditor goes on being Sol, and an important piece is audited by Astra too — the
+    GPT side's own quota resets and is there to be used. Piece 16 was the first: Sol, Fable and Astra. <!-- CEO-OK: important-pieces-audited-by-astra-too-2026-12-09 -->
 12. **When the whole bench command runs.** After pieces 31, 43 and 45, and after every piece that changes the
     bench or its command (16, 31, 42). A piece's own verdict is its lock, `verify --all --rev HEAD`, the typecheck
     and the battery; a chain file is tried with `--only proof` before its commit.

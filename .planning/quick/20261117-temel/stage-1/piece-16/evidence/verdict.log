@@ -6,3 +6,6 @@
 00:32:45 bench exit=0 BENCH_GREEN rev=3bf24ac67272e194c57089c279ccc4f020729417 steps=27 seconds=4248
 00:40:40 tools:test exit=0       Tests  967 passed (967)
 00:40:40 END
+01:00:34 red check piece-1 at 00b19f74 exit=0 LOCK_RED piece=piece-1 lock=00b19f7402f0832464b82873630d92bdca57db24 candidate=d38589d5d916a601853a6da68472fb028cc8660f offences=26
+01:01:55 red check piece-9 at 00b19f74 exit=0 LOCK_RED piece=piece-9 lock=00b19f7402f0832464b82873630d92bdca57db24 candidate=d38589d5d916a601853a6da68472fb028cc8660f offences=28
+01:05:45 red check piece-6 at 00b19f74 exit=0 LOCK_RED piece=piece-6 lock=00b19f7402f0832464b82873630d92bdca57db24 candidate=d38589d5d916a601853a6da68472fb028cc8660f offences=127
