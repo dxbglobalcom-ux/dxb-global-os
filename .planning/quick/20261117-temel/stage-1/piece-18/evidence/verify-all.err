@@ -1,0 +1,1047 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 550ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-HB4OsY/candidate/foundation/tests
+
+ ✓ bench/pure-decisions.test.ts (39 tests) 11ms
+ ✓ bench/closed-to-the-environment.test.ts (55 tests) 21ms
+ ✓ bench/the-ceo-step.test.ts (18 tests) 68221ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > no instance stands — whatever stood is removed and proved gone — and ceo → CEO_REFUSED no-instance, exit 6; the file at its place stands as it stood  338ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > fresh makes an instance: INSTANCE_UP, listed  30525ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > chain up (the real chain) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys  875ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0: the one account under his address is that sign-in, and the CEO's row holds it — the other four rows as piece 15 seeded them  2515ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 the file: ceo.json beside logins.json in the bench's state directory — the package's own path — outside the repository; a regular file, mode 600, this user's; exactly the keys email, password, sign_in, sysid: his address, a password of the minted form, the sign-in bound, this instance's cluster as text; the package's reader gives the same address and password; and that password signs in, as the account bound  1356ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a second call on the same instance answers the same line, exit 0, and makes nothing: the one account under his address, the service's count of accounts, the file (not written, not replaced) and the five rows (none written again) all as they were  2606ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's reader) ceoSignIn refuses with reason no-secret when no file names the standing instance — a place where no file stands; the file at its place naming another cluster — and reads the address and the password once the file names this instance again  1277ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 bound-to-another: the owner binds his row to a sign-in this step's file does not name; ceo → CEO_REFUSED bound-to-another, exit 6 — the row still holds that sign-in, the one account under his address and the file stand as they were; the owner puts the row back  1956ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 no-ceo-row: the owner removes the CEO's row — ceo → CEO_REFUSED no-ceo-row, exit 6; put back; the owner takes the CEO's flag off his row, so no row is flagged — the same refusal; put back. Each time the one account under his address and the file stand as they were  1659ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run taken up: the account stands under his address, his row is empty, and the file names the account and its password signs in — ceo → CEO_BOUND with that same sign-in, exit 0; it is still the one account under his address, his row holds it, and the file's password is the one it held  3028ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file does not name it — the file names another cluster  4419ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address and his row is empty, but the file names another sign-in  4499ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 a dead run removed and made again: the account stands under his address, his row is empty and the file names it — but the file's password does not sign in  4938ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when two accounts stand under his address and his row is empty — a second planted beside his, an SSO copy of it: ceo → CEO_REFUSED platform-refused, exit 6; his row still empty, both accounts still standing, the file as it was; the planted one is removed and the row bound again  1903ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > T1.3 (the code hand's) platform-refused when the account his row is bound to no longer stands — removed by the admin key: ceo → CEO_REFUSED platform-refused, exit 6; the row still holds the sign-in, no account is made, the file as it was. Then the owner empties the row, and ceo makes the account again: CEO_BOUND with a new sign-in, the one account under his address  4299ms
+   ✓ piece 16 — the install step `ceo` by the real command: his one identity made with the admin key and bound to the CEO's row, its file, a second call, every refusal by its reason, and a dead run either way > down → INSTANCE_DOWN  1633ms
+ ✓ bench/instance.test.ts (18 tests) 37892ms
+   ✓ the instance — made, looked at and destroyed, in order > fresh makes an instance and says INSTANCE_UP with the cluster's identifier and the loopback address  30986ms
+   ✓ the instance — made, looked at and destroyed, in order > guarded refuses a throwaway database made in the same cluster  302ms
+   ✓ the instance — made, looked at and destroyed, in order > while another holds the host lock the command says LOCK_REFUSED and exits 2 — with DXB_FOUNDATION_LOCK_WAIT, after waiting that long  2166ms
+   ✓ the instance — made, looked at and destroyed, in order > with the list emptied, status says INSTANCE_FOREIGN and exits 5, down is refused and exits 4, and the instance still stands  326ms
+   ✓ the instance — made, looked at and destroyed, in order > a container that is not the bench's, put on the bench's network: down removes the instance's containers and volumes, cannot remove the network and is not INSTANCE_DOWN — exit 1, its line names the network it left — the record is kept, and status says INSTANCE_FOREIGN  2059ms
+   ✓ the instance — made, looked at and destroyed, in order > down says INSTANCE_DOWN and leaves no container, volume, network, listener or record  548ms
+ ✓ bench/removal-authority.test.ts (25 tests) 4ms
+stderr | bench/the-ceo-step-and-the-sign-in-service.test.ts > piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given
+a stale sibling of an earlier run was removed: dxb_foundation_test_open_sign_up of run an-earlier-run
+
+ ✓ bench/the-ceo-step-and-the-sign-in-service.test.ts (8 tests) 48005ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > fresh makes an instance: INSTANCE_UP, listed  29797ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > chain up → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys; the sign-in service says sign-up is disabled  893ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given  399ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 sign-up-open: the bench's own sign-in service off its network, still running, and a sibling of the same image and settings but sign-up opened at its address and names — the bench says INSTANCE_STANDING; the service behind the gateway says 200 disable_signup=false within 30000 ms, and an e-mail sign-up there is answered a session (the account it made then removed by the admin key); ceo → CEO_REFUSED sign-up-open, exit 6, and makes nothing: no account under his address, his row empty, the service's count of accounts and the file as they were. The bench's own put back says 200 disable_signup=true again, at its address with its aliases  1815ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 platform-refused when the sign-in service does not answer — the bench's own off its network, nothing in its place, the bench still INSTANCE_STANDING: ceo → CEO_REFUSED platform-refused, exit 6, within 60000 ms, and makes nothing; the bench's own put back says 200 disable_signup=true again  10961ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > T1.3 once the bench's own is back — no container of the sibling's name stands — ceo → CEO_BOUND for this instance, exit 0, the one account under his address  2311ms
+   ✓ piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back > down → INSTANCE_DOWN  1573ms
+ ✓ bench/the-ceo-step-proves-what-it-binds.test.ts (8 tests) 46246ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > fresh makes an instance: INSTANCE_UP, listed  30227ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > chain up --root <the chain's first eight schema files and their three function files> → CHAIN_GREEN applied=8 standing=8 functions=3 reference=0 — os.principals stands, os.fn_is_ceo() does not; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys  768ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the door os.fn_is_ceo() answered false to his fresh session; the row is left bound"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=13 functions=4 reference=3) → CEO_BOUND with that same sign-in. After every call no session of his stands  5252ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > a second call after his password was changed through the admin API — the admin key sets another of the minted form — is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is"; the five rows (none written again), his account, the accounts under his address and the file stand as they stood; no session of his. The password put back by the admin key → CEO_BOUND, the same sign-in  3861ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > a second call after the file's password is damaged — the test rewrites the file in place with another password of the minted form, mode 600 kept — is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is"; the five rows, his account, the accounts under his address and the file as the test left it all stand; no session of his. The file put back → CEO_BOUND, the same sign-in  3938ms
+   ✓ piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > down → INSTANCE_DOWN  1542ms
+ ✓ bench/no-unchecked-removal.test.ts (24 tests) 555ms
+   ✓ piece 13b — no module leaves its removal unchecked (SPEC 13b §6.3.3 d) > no file under foundation/tests holds the unchecked form — every file there read, every module that makes an instance among those found to  541ms
+ ✓ bench/where-a-connect-stopped.test.ts (11 tests) 8228ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after nothing — it accepts TCP and says nothing — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=none; one connection, no second try  1210ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after the-authentication-request — it asks for SCRAM-SHA-256 and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-request; one connection, no second try  1202ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-continue — it sends the first SCRAM message and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-continue; one connection, no second try  1203ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after sasl-final — it sends the server's signature and says nothing more — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=sasl-final; one connection, no second try  1201ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > a server that stops after authentication-ok — it lets the login in and never says it is ready — at a bound of 600 ms: the driver's own Error, its message `timeout expired` and one line — waited 600 ms, a timer's few milliseconds early at most, the port the server saw, tcp=established, written and read as the server counted them, last=authentication-ok; one connection, no second try  1202ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the line holds no password and no address but the local port: not the server's host, not its port, not the user or the database  601ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the event loop held up for 250 ms while the connect waits: the line says the loop ran at least 200 ms late  1001ms
+   ✓ piece 13 §9.5 item 2 — a connect that stops says where (servers of the case's own, never the bench) > the error thrown is the driver's own object: the stack's first line says the line too, and the stack's frames are the driver's  601ms
+ ✓ bench/the-ceo-step-at-once-and-under-debug.test.ts (6 tests) 46449ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > fresh makes an instance: INSTANCE_UP, listed  32005ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > chain up (the real chain) → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys, and the data API serves os — waited for, 30000 ms at most  871ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > two calls at once, with nothing of his standing, each of a caller that waits for the bench's host lock (DXB_FOUNDATION_LOCK_WAIT=60 — piece 1's contract: without it a held lock is LOCK_REFUSED, exit 2): both answer the same line — CEO_BOUND sign_in=<uuid> sysid=<the instance's> — exit 0; one account under his address, his row bound to it, no session of his  3731ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > the account moved from under his address between the step's check and its binding — the code hand's road: a trigger of the installer's on the sign-in service's sessions moves the account under his address when its session ends — with nothing of his standing, ceo → CEO_REFUSED platform-refused, exit 6, its stderr "the account to bind no longer stands under his address in the instance; nothing was bound"; his row empty, no account under his address, the one it made moved, no session of it. The trigger taken away and the moved account removed, ceo binds again  4305ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > the caller's debug variables print no credential: with nothing of his standing, the real command run with NODE_DEBUG=net makes, binds and proves (CEO_BOUND, exit 0), and again with NODE_DEBUG=* proves (CEO_BOUND, the same line) — neither stream of either run holds the file's password (the one it held before the run and the one after), any of the keys the platform's tool names (ANON_KEY, PUBLISHABLE_KEY, SERVICE_ROLE_KEY, SECRET_KEY) or its JWT_SECRET, a token's shape, or the words authorization, apikey, Bearer — said by kind, never by value; under NODE_DEBUG=net not his address either (under NODE_DEBUG=* Node prints every module's source, the bench's naming his address). The instrument: a request of the test's own under NODE_DEBUG=net, carrying a marker in those two headers, is found by the same search  3771ms
+   ✓ piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables > down → INSTANCE_DOWN  1554ms
+ ✓ bench/guard-connection.test.ts (20 tests) 7ms
+ ✓ bench/planted-on-the-logins.test.ts (9 tests) 33906ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > fresh, nothing planted, makes the instance the cases stand on: INSTANCE_UP, listed  29768ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins, nothing planted → LOGINS_SET logins=4 sysid=<the instance's>, exit 0  562ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > seen first, on this instance — a session nobody guards: with nothing planted a client backend, under no name, answering a query with parameters; PGAPPNAME alone — under the planted name; PGOPTIONS alone — refused by the server, 42704; PGSSLMODE=require and PGSSLNEGOTIATION=direct alone — ended by the driver; PGREPLICATION=database alone — a walsender, refusing a query with parameters, 08P01; every variable together — ended  535ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > the server sees the names the one rule gives — each read from pg_stat_activity as the one session waiting on a lock the case holds: logins, held at os_reader's row, is dxb-foundation-bench, and then says LOGINS_SET logins=4; chain up, held at the chain's ledger, is dxb-foundation-chain, and then says CHAIN_GREEN applied=0  411ms
+   ✓ piece 13b — the caller's shell planted on `logins`: its connections closed to it, by the real command (SPEC 13b §6.2.4) > down → INSTANCE_DOWN  1576ms
+ ✓ bench/a-change-keeps-the-host-lock.test.ts (6 tests) 25496ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-create: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network create --label com.supabase.cli.project=DxB_Foundation --opt com.docker.network.bridge.host_binding_ipv4=127.0.0.1 dxb_foundation_bench`  4078ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > container-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `rm --force -- stand-in-container`  4080ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > volume-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `volume rm -- stand-in-volume`  4080ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > network-rm: its parent killed with SIGKILL while the call runs — a second taker is refused the host lock until the stand-in ends, and is given it then; the stand-in was handed `network rm -- stand-in-network`  4078ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > a removal is never cut short: its parent told to stop by SIGTERM, as the command is, while a container's removal runs — the stand-in runs to its end, and the call ends well  4086ms
+   ✓ piece 14 — every Docker call of the bench that makes or removes keeps the host lock while it runs (SPEC §6.2 item 4) > the network's making is stopped with the command, as the start is: its parent told to stop by SIGTERM while it runs — the stand-in is stopped and never ends by itself, and the call fails saying so  5092ms
+ ✓ bench/host-lock.test.ts (12 tests) 2915ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, acquires after the first lets go  1575ms
+   ✓ the host lock — one holder on the machine, held by the kernel > with waitSeconds, is refused once that time has passed and the holder has not let go  1066ms
+ ✓ bench/status-of.test.ts (15 tests) 3ms
+ ✓ bench/the-removal-proved.test.ts (6 tests) 34646ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (c) no instance at all → the helper passes: its down answered INSTANCE_ABSENT, and status says INSTANCE_ABSENT  322ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > a cleanup that failed is a failure of the module (§6.3.1): a module whose one case passes, run by itself while this process holds the host lock — the case passed with its afterAll's refusal on it, the module failed, and the lock's judge names the file failed  525ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > — the same module run by itself with the host lock free: its case passed with nothing on it, the module passed, and the judge finds nothing  669ms
+   ✓ piece 13b — a failed run leaves no instance: the module's removal, checked (SPEC 13b §6.3) > (a) a module that made an instance and failed a step before its end, run by itself: the make passed, the step failed by its own expectation, its own down never ran, nothing of its afterAll on any case — the helper there removed the instance (down said INSTANCE_DOWN) — and after it status says INSTANCE_ABSENT; nothing of the bench stands  32428ms
+ ✓ bench/what-a-make-meets.test.ts (5 tests) 26519ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > it begins with nothing standing  307ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 1 — a volume of the stack's database name that carries no label stands before the make: up starts the stack, finds that volume mounted and is refused — exit 1, its line naming the volume — what it made is removed, and the volume is left as it stood  24384ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — the bench's network made beforehand, carrying the label, and no record: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3 with nothing made, down REMOVAL_REFUSED 4 — with no record no network is removed — and the network stands as it was  769ms
+   ✓ what a make meets — a volume and a network where the bench's would stand, not the bench's by evidence: never adopted, never removed > item 3 — a network of the bench's name that carries no label, the form the make gave its network before: status INSTANCE_FOREIGN 5 naming it, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — never adopted, never removed by its name  765ms
+ ✓ bench/instance-unfinished.test.ts (6 tests) 15300ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > it begins with nothing standing  313ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up killed with SIGKILL once a container stands: at once another up says LOCK_REFUSED, exit 2 — the start it left still holds the kernel's lock  878ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > down, waiting for the lock, removes what the killed make left: INSTANCE_DOWN, exit 0, and nothing stands  11655ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > up sent SIGTERM once a container stands stops its start, removes what it made and exits 143 — nothing stands, with no command after it  1556ms
+   ✓ the instance — a make that does not finish, and a volume no record explains, in order > a labelled volume that no record explains: status INSTANCE_FOREIGN 5, up INSTANCE_STANDS 3, down REMOVAL_REFUSED 4 — and the volume is untouched  607ms
+ ✓ bench/every-package-is-typechecked.test.ts (7 tests) 26ms
+ ✓ bench/planted-on-the-make.test.ts (4 tests) 129073ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLMODE=require planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  31480ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGSSLNEGOTIATION=direct planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  32451ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with PGREPLICATION=database planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  31738ms
+   ✓ piece 13b — the caller's shell planted on `fresh`: the make's connection closed to it, by the real command (SPEC 13b §6.2.4) > fresh with every variable the driver reads (PGOPTIONS one the server refuses, PGAPPNAME, PGCLIENT_ENCODING and PGBINARY among them) planted → INSTANCE_UP, exit 0 — the make's connection after the start — the instance listed, status saying it stands, and its server served by no walsender  31685ms
+ ✓ bench/state-directory.test.ts (6 tests) 314ms
+ ✓ bench/guard-decision.test.ts (8 tests) 2ms
+
+ Test Files  22 passed (22)
+      Tests  316 passed (316)
+   Start at  17:07:55
+   Duration  527.36s (transform 327ms, setup 0ms, collect 1.32s, tests 523.84s, environment 2ms, prepare 672ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 579ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-zVVLxN/candidate/foundation/tests
+
+ ✓ lock/lock-anew.test.ts (21 tests) 27971ms
+   ✓ lock --anew <reason> on an index that is HEAD's (SPEC §5.3 items 2 and 4) > ends LOCK_WRITTEN, exit 0 — the very line a lock without --anew ends with: piece=piece-a cases=12 protected=<n>  2835ms
+   ✓ lock --anew <reason> with a locked test changed and staged: from the index, against HEAD's lock (SPEC §5.3 items 2 and 4) > records the test with the blob id the index gives it, and the reason as the record  1154ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding no record → the same bytes both times, the reason once; REMADE 1 both times  2256ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > a lock made anew and not committed, then lock <piece> without --anew → HEAD's bytes again: the record carried is HEAD's (SPEC §5.3 item 1)  2271ms
+   ✓ lock --anew run twice before the commit: made against HEAD's record, not the working tree's (SPEC §5.3 item 3) > HEAD holding one reason, another given twice → both times HEAD's reason, then the other; REMADE 2 both times  3406ms
+   ✓ lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > a locked test changed and staged, lock <piece> → the change taken, the record carried as HEAD holds it, in its order; no REMADE line  3388ms
+   ✓ lock without --anew after a lock made anew was committed, twice (SPEC §5.3 item 1, §5.5 Carried) > on an index that is HEAD's, lock <piece> and lock <piece> <dir> → HEAD's bytes, git status empty, no REMADE line  2269ms
+   ✓ a lock never made anew (SPEC §5.2, §5.3 item 4) > lock <piece> again without --anew → no REMADE line, and the same bytes, with no record  1146ms
+   ✓ lock <piece> <dir>… --anew <reason> (SPEC §5.3) > a second directory given beside --anew → DIRS added <it>, then REMADE 1 <reason>; the lock made on both, with the record  1183ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of one character → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1136ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1138ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 letters beyond ASCII — 400 bytes, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1157ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text with inner spaces, quotes and a colon, said as given → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1140ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text of 200 characters beyond the basic plane — 400 code units, and 200 characters → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1162ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a text holding the replacement character — what a terminal shows for bytes it cannot read → REMADE 1 <it>, then LOCK_WRITTEN; the record holds it  1133ms
+   ✓ lock --anew — a reason at the bounds of SPEC §5.2 is taken, and said as it was given > a reason holding quotes → the line says them as given; the lock's text holds the reason as JSON spells it  1140ms
+ ✓ lock/verify-structure.test.ts (19 tests) 14910ms
+   ✓ verify — a staged change to what the lock protects > a locked test → protected-changed <path>, and the tests are not run  1968ms
+   ✓ verify — a staged change under foundation/locks/ > a lock file that is staged and not committed has no lock commit → LOCK_REFUSED, exit 2  1130ms
+   ✓ verify --rev — a lock changed in one commit with product code > another piece's lock committed together with a product file → lock-commit-impure <commit> <path>  1272ms
+   ✓ verify --rev — a lock changed in one commit with product code > the piece's own lock made again and committed together with the product change it was made for → the lock commit itself is impure  1355ms
+   ✓ verify --rev — a merge that brings a change of foundation/locks/ (SPEC §10 item 6) > a side branch that adds another piece's lock alone, merged → lock-commit-impure <the merge> (a merge of 2 commits)  1297ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a lock commit that removes a locked test — the test gone and the lock made again, in one commit → no lock-commit-impure, LOCK_GREEN  2358ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > --rev of a later commit that adds another piece's lock alone → LOCK_GREEN by the first piece's own lock commit  2302ms
+   ✓ verify — what is no structural offence: the tests are run, and they are green > an unstaged edit of a locked test is not in the candidate → no offence from it, LOCK_GREEN  1233ms
+ ✓ lock/verify-anew.test.ts (16 tests) 27776ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > verify → lock-commit-impure <the commit> <the path>, LOCK_RED, exit 1 — nothing installed, and no lock-remade note  3090ms
+   ✓ the trap, shown first (SPEC §5.5): a commit that holds the piece's lock together with a path no lock protects > lock <piece> after it → HEAD's bytes, git status empty — and the piece still red by the same offence  1324ms
+   ✓ the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > lock said REMADE 1 <reason> as the line before LOCK_WRITTEN  1153ms
+   ✓ the heal (SPEC §5.5): lock <piece> --anew <reason>, the lock file committed alone > verify → NOTE lock-remade 1 <reason>, and LOCK_GREEN, exit 0 — judged from the commit that made it anew (SPEC §5.4 items 2 and 3)  1213ms
+   ✓ a second time (SPEC §5.5): --anew <another>, committed alone > lock said REMADE 2 <another>  1155ms
+   ✓ a second time (SPEC §5.5): --anew <another>, committed alone > verify → NOTE lock-remade 2 <another>, and LOCK_GREEN  1242ms
+   ✓ the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > product staged so that a locked case fails, after the heal → the note before the run's offences; LOCK_RED  1268ms
+   ✓ the note, before any offence and whatever the verdict — never an offence (SPEC §5.4 item 2) > a lock never made anew → no lock-remade note: the fixture as built, LOCK_GREEN  1242ms
+   ✓ a lock made anew is a lock commit like any other: committed with a path no lock protects, it is impure in its turn (SPEC §5.4 item 3) > → lock-commit-impure <that commit> <its path>, the note before it; the trap's commit is no longer in the range  1350ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > both lock commits at or before the impure commit → both red by the same offence  2602ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > one made anew → it is green with its note; the other still red by the same offence, with no note  2612ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > the other made anew too → it is green with its own note; verify --all → LOCKS_GREEN pieces=2, a note for each  4638ms
+   ✓ it heals one piece, not its neighbours (SPEC §5.5) > both made anew and committed in one commit of the two lock files alone — such a commit is pure → both green, each with its note  4667ms
+ ✓ lock/verify-run.test.ts (14 tests) 19941ms
+   ✓ verify — the candidate as it was locked > the untouched candidate → LOCK_GREEN, exit 0, naming the lock commit and the tree id of the index  3054ms
+   ✓ verify — the candidate as it was locked > a staged .gitattributes that marks a locked test export-ignore and the product export-subst → still LOCK_GREEN  1264ms
+   ✓ verify — the candidate as it was locked > the same two attributes committed, verified with --rev — where an archive of the commit would expand the placeholder → still LOCK_GREEN  1265ms
+   ✓ verify — the search for the runner's names: a note, never an offence > a product line that spells the runner's name → NOTE runner-name <path>:<line>, and the verdict stays LOCK_GREEN  1264ms
+   ✓ verify — the search for the runner's names: a note, never an offence > the name spelled under foundation/tests/, in the root package file and in a later commit's lock file → no note  2352ms
+   ✓ verify — a work directory an earlier run left standing (SPEC §10 item 9) > is said once — NOTE stale-work-directory <path> — and still stands afterwards, with what was in it; the verdict stays LOCK_GREEN  1248ms
+   ✓ verify — product staged so that a locked case does not pass > the value case fails → case-not-passed for it; the file and the exit code say so too  1262ms
+   ✓ verify — product staged so that a locked case does not pass > the product says unavailable and the case skips itself → case-skipped, though the run ended with 0  1254ms
+   ✓ verify — product staged so that a locked case does not pass > the product says not ready and the case returns before its assertion → case-not-passed  1259ms
+   ✓ verify — product staged so that the cases are not the locked ones > a shorter list → case-missing for the row that is gone, though every case that ran passed  1269ms
+   ✓ verify — product staged so that the cases are not the locked ones > a longer list → case-unknown for the row the lock does not hold  1249ms
+   ✓ verify — product that ends the run its own way > product that calls process.exit(0) when imported → result-missing, red though the runner ended with 0  939ms
+   ✓ verify — product that ends the run its own way > product that leaves an unhandled rejection → red with every case passed  1265ms
+   ✓ verify — product that ends the run its own way > product that writes an earlier run's green result to the result path and exits 0 → result-stale  958ms
+ ✓ lock/verify-one-candidate.test.ts (14 tests) 12204ms
+   ✓ --rev given twice → refused: one verify judges one candidate (piece 14 SPEC §6.1 item 3) > verify <piece> --rev HEAD --rev HEAD — the same revision twice → LOCK_REFUSED, exit 2, its reason naming --rev twice; nothing installed  1868ms
+   ✓ verify <piece> in index mode — a change staged right after the first look wrote the index as a tree (piece 14 SPEC §6.1 item 4) > → the judge judges the tree the first look wrote: LOCK_GREEN candidate=<that tree>, though the index held the change when the judge was handed over  1272ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > the second piece's locked test changed and staged → both judges judge the tree the first look wrote: two LOCK_GREEN naming it, LOCKS_GREEN pieces=2  3449ms
+   ✓ verify --all in index mode — a change made while the first piece is judged, before the second is handed over (piece 14 SPEC §6.1 item 4) > a commit that makes the second piece's lock anew lands → the second is judged by the lock the first look's base holds: no lock-remade note, its own lock commit, the first look's tree  2433ms
+   ✓ one candidate, pinned without writing: the working tree and the index as they were found (piece 14 SPEC §6.1 item 4) > verify <piece>, then verify --all, in index mode, a change staged and another not → after each, the index's entries and the working tree's state are what they were before it  2547ms
+ ✓ lock/lock-anew-refusals.test.ts (36 tests) 8792ms
+   ✓ lock --anew — refused (SPEC §5.3 item 5) > --anew with no value → refused: it names nothing  1871ms
+   ✓ lock --anew — refused (SPEC §5.3 item 5) > a lock made anew and not yet committed, then --anew given a text that is no reason → refused; the lock made anew stands as it was written  1203ms
+   ✓ lock --anew for a piece that has no lock at HEAD — there is nothing to make anew (SPEC §5.3 item 5) > a first lock written and standing uncommitted in the working tree, its directory given → refused: no lock; the standing file as it stood  1139ms
+   ✓ lock reads HEAD's lock as verify does: a lock file whose piece is another's is no lock of the piece asked for (SPEC §9.4 item 1) > lock <piece> <dir> without --anew → LOCK_WRITTEN, a first lock of piece-a: its piece piece-a, no record — the other piece's reason is not carried  1153ms
+   ✓ lock --anew — every refusal of a lock made as before stands (SPEC §5.3 item 2) > a locked test that declares a retry, staged → refused: retry  1123ms
+ ✓ lock/verify-all-whole.test.ts (7 tests) 17790ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > the fixture as built: the other subject's test lies under no lock → test-unlocked <it>, said first; the one piece still verified green; LOCKS_RED pieces=1 red=0 owed=0, exit 1  3074ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > --rev of a commit that adds a test directory no lock names — two test files and a helper → one test-unlocked line per test file, in the order of their paths; both pieces green; LOCKS_RED pieces=2 red=0 owed=0  3474ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a test file staged and not committed → in the index's candidate: test-unlocked <it>, LOCKS_RED; with --rev HEAD it is no file of the candidate: LOCKS_GREEN pieces=2  4855ms
+   ✓ verify --all — every test file of the candidate lies under a directory a lock names (piece 14 SPEC §6.1 item 1) > a lock file written and staged, not committed → it locks nothing: its directory's test is test-unlocked, and the piece verified is red by locks-touched; LOCKS_RED pieces=1 red=1 owed=0  1288ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a piece listed twice → piece-listed-twice <piece>, said first; each piece verified once, in the order of its first row; LOCKS_RED pieces=2 red=0 owed=0  2462ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > a row "lock": false whose lock file stands → lock-disowned <piece>, said first; that lock is not verified, and its directory is still a lock's; LOCKS_RED pieces=1 red=0 owed=0  1304ms
+   ✓ verify --all — the inventory is judged against the lock files (piece 14 SPEC §6.1 item 2) > every fault at once → said in this order: listed twice, owed, unlisted, disowned, then the test files; a piece listed three times said once and verified once; LOCKS_RED pieces=1 red=0 owed=1  1302ms
+ ✓ lock/pure-texts.test.ts (25 tests) 5ms
+ ✓ lock/judge-structure.test.ts (28 tests) 6ms
+ ✓ lock/lock-command.test.ts (27 tests) 12256ms
+   ✓ lock — the cases it holds > holds every case of the locked tests with its file, its suite path and its name, and no other  1841ms
+   ✓ lock — the same input gives the same bytes > run again, with its directory and then without one, it writes the lock it wrote before and stages nothing  2315ms
+   ✓ lock — what it refuses > a locked test that declares a retry  1126ms
+   ✓ lock — what it refuses > a locked test that declares a repeat  1128ms
+   ✓ lock — what it refuses > a locked test that declares .only — run alone it would leave the file's other cases out  1139ms
+   ✓ lock — what it refuses > a test file with no case  1137ms
+   ✓ lock — what it refuses > a locked test that does not parse — the module fails to collect  1109ms
+   ✓ lock — what it refuses > a locked test that throws while it is loaded — the module fails to collect  1148ms
+   ✓ lock — what it refuses > a relative import that leaves foundation/tests/ — the test reaches the product past its package  1163ms
+ ✓ lock/judge-run.test.ts (20 tests) 5ms
+ ✓ lock/verify-copy.test.ts (6 tests) 11692ms
+   ✓ verify — the install is the whole workspace (SPEC §10 item 1) > a locked test that needs the dependency of a package outside the foundation's scope → LOCK_GREEN  4213ms
+   ✓ verify — the install runs nothing of the candidate's (SPEC §10 item 1) > a staged postinstall of the product that would rewrite a locked test so it passes, and product that fails it → case-not-passed: the script did not run  1260ms
+   ✓ verify — the copy is still the candidate's tree after the run (SPEC §10 item 2) > product that answers 41 and writes over the locked test in the copy so it expects 41 → copy-changed <path>, red though every case passed  1240ms
+   ✓ verify — the copy is still the candidate's tree after the run (SPEC §10 item 2) > product that writes a new file into the subject directory of the copy → copy-added <path>, red though every case passed  1264ms
+   ✓ verify — the runner retries nothing, whatever the locked config says (SPEC §10 item 13) > a locked config that sets retry: 2, product whose answer is wrong once and right from then on → case-not-passed, never case-retried  2436ms
+   ✓ verify — the copy keeps what git records of a file beside its bytes (SPEC §10 item 13) > the executable file staged without its bit, the link staged as a regular file → case-not-passed for each of the two cases that assert them  1259ms
+ ✓ lock/verify-anew-reading.test.ts (38 tests) 18898ms
+   ✓ verify — a lock whose record is not a non-empty list of reasons is no lock file (SPEC §5.4 item 1) > remade: an empty list — a lock never made anew has no record at all, one spelling per state → LOCK_REFUSED, exit 2, as for any text that is not the piece's lock; nothing installed, the file as it stood  1854ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of one character → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1266ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1255ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 letters beyond ASCII — 400 bytes, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1272ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason with inner spaces, quotes and a colon, said as given → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1278ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason of 200 characters beyond the basic plane — 400 code units, and 200 characters → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1259ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason holding the replacement character — what a terminal shows for bytes it cannot read → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1258ms
+   ✓ verify — a record of reasons at the bounds of SPEC §5.2 is a lock's > remade: one reason given twice — kept as given, not made a set → NOTE lock-remade <n> <the last reason>, LOCK_GREEN  1254ms
+   ✓ a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > a record of one reason → that lock protects the new test: the commit is pure, this piece LOCK_GREEN  3552ms
+   ✓ a later commit's lock file is read for purity as verify reads it (SPEC §5.2, §5.4 item 3) > an empty record → that file is no lock and protects nothing: lock-commit-impure <that commit> <the new test>, nothing installed  2396ms
+ ✓ lock/lock-closure.test.ts (10 tests) 13241ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled .js while the index holds the .ts → protected  2938ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled without an extension → protected  1155ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, spelled .mjs while the index holds the .mts → protected  1153ms
+   ✓ lock — a relative specifier is resolved as the runner resolves it > a helper outside the subject directory, that names a directory holding an index.ts → protected  1123ms
+   ✓ lock — what a locked test reaches without an import statement > a file named by new URL("…", import.meta.url), under foundation/tests/ → protected  1147ms
+   ✓ lock — what a locked test reaches without an import statement > a new URL that leaves foundation/tests/ — the repository's root — is no import → no refusal, the lock is written  1144ms
+   ✓ lock — what a locked test reaches without an import statement > import.meta.glob in a locked test — what it reaches cannot be listed → LOCK_REFUSED, the standing lock as it stood  1139ms
+   ✓ lock — a relative specifier that resolves to no file of the index > an import spelled inside a string → NOTE unresolved-import <from> <specifier>, and the lock is still written  1142ms
+   ✓ lock — a relative specifier that resolves to no file of the index > the fixture as it was built reaches nothing that is not there → no such note  1138ms
+   ✓ lock — the root's install settings (SPEC §10 item 3) > a committed .npmrc at the root → protected  1132ms
+ ✓ lock/verify-judge.test.ts (6 tests) 5983ms
+   ✓ verify — a staged change that makes the candidate's own tool say LOCK_GREEN for everything > staged, the working tree's tool as it was locked, started through the fixture's own entry → still LOCK_RED, protected-changed  1964ms
+   ✓ verify — which tool judges > the untouched tool → first line JUDGE extracted lock=<the lock commit>  1223ms
+   ✓ verify — which tool judges > an unstaged edit of the fixture's tool, run through the fixture's own entry → first line JUDGE extracted lock=<the lock commit>  1267ms
+   ✓ verify — which tool judges > an unstaged edit that breaks the reporter → the run is judged by the lock commit's reporter, not by the edited one: LOCK_GREEN  1242ms
+ ✓ lock/lock-baseline.test.ts (8 tests) 4156ms
+   ✓ lock — a lock file for the piece that is staged and is not HEAD's > narrowed by hand to another directory and no case → LOCK_REFUSED, exit 2, and nothing is written over it  1842ms
+   ✓ lock — the difference it prints against HEAD's lock: a case, a helper and a script changed, all staged > the lock is written  1146ms
+   ✓ lock — the difference it prints when the piece is given a second directory > DIRS added <dir>, and none removed  1155ms
+ ✓ lock/verify-all.test.ts (5 tests) 10146ms
+   ✓ verify --all — every piece the inventory says is locked > one piece, present and green, every test file under its directory → LOCKS_GREEN pieces=1, exit 0  2990ms
+   ✓ verify --all — every piece the inventory says is locked > two pieces present and green, and one the inventory says is not locked → LOCKS_GREEN, each verified in the inventory's order  3461ms
+   ✓ verify --all — every piece the inventory says is locked > a piece the inventory says is locked and that has no lock file → lock-owed <piece>, and the test of its directory, under no lock, test-unlocked <it>; LOCKS_RED, exit 1  1268ms
+   ✓ verify --all — every piece the inventory says is locked > a lock file whose piece the inventory does not name → lock-unlisted <piece>, red, exit 1  2329ms
+
+ Test Files  17 passed (17)
+      Tests  300 passed (300)
+   Start at  17:16:45
+   Duration  207.74s (transform 141ms, setup 0ms, collect 269ms, tests 205.77s, environment 2ms, prepare 520ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 572ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-ngg8zP/candidate/foundation/tests
+
+ ✓ chain/read-chain.test.ts (33 tests) 12ms
+ ✓ chain/compare.test.ts (16 tests) 4ms
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 30.0 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.0 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ chain/on-the-bench.test.ts (76 tests) 64444ms
+   ✓ the harness — seen to work before a case rests on it > a throwaway database is made on the bench's cluster, the guard allows it through its own list, and it is gone afterwards  315ms
+   ✓ the harness — seen to work before a case rests on it > a session inside pg_sleep is seen as such by another session — and no longer once it woke  1114ms
+   ✓ the caller's shell chooses nothing of a session > with PGOPTIONS, PGAPPNAME and PGCLIENTENCODING set, a file meets the search path, application name and client encoding of a run with none set  466ms
+   ✓ one runner at a time > while a run sits in a file that sleeps, a second run with no wait is refused at once: busy — and the first goes on to its end  3133ms
+   ✓ one runner at a time > a second run with a wait stands at the lock while the first sleeps, runs after it, and applies nothing  3194ms
+   ✓ one runner at a time > a file added while a run waits for the lock is applied by that run: its disk is the disk as it stands under the lock  3183ms
+   ✓ one runner at a time > a wait that runs out is the same refusal: busy, after the wait and not before  3129ms
+   ✓ the ledger moved under a run > another hand writes at the position a run's third file will want: ledger-moved, the third left nothing, the first two stay ledgered  3154ms
+   ✓ the target > a list that loses the identity while a file sleeps: the next file's connection is refused, and the first file stays ledgered  3156ms
+   ✓ the target > the caller's own target changed to a second listed database while a file sleeps: the run finishes on the first, and the second is untouched  3404ms
+ ✓ chain/answer.test.ts (13 tests) 4ms
+
+ Test Files  4 passed (4)
+      Tests  138 passed (138)
+   Start at  17:20:14
+   Duration  65.28s (transform 211ms, setup 0ms, collect 406ms, tests 64.46s, environment 0ms, prepare 122ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 562ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-f5yWb2/candidate/foundation/tests
+
+ ✓ passes/read-passes.test.ts (92 tests) 28ms
+ ✓ passes/function-files-hold-their-function.test.ts (24 tests) 6ms
+ ✓ passes/answer.test.ts (10 tests) 3ms
+[bench] the network dxb_foundation_bench …
+[bench] the network dxb_foundation_bench — 0.1 s
+[bench] supabase start …
+[bench] supabase start — 31.6 s
+[bench] the identity, inside the container and over TCP …
+[bench] the identity, inside the container and over TCP — 0.1 s
+[bench] removing containers (5) …
+[bench] removing containers (5) — 1.1 s
+[bench] removing volumes (2) …
+[bench] removing volumes (2) — 0.1 s
+[bench] removing networks (1) …
+[bench] removing networks (1) — 0.1 s
+ ✓ passes/on-the-bench.test.ts (125 tests) 65892ms
+   ✓ the functions pass — built from nothing > a schema file that makes os and two function files: applied with functions: 2, and both answer what their files say  390ms
+   ✓ the disk of the passes is read with the chain's > a function file changed while a run waits for the lock is applied as it stands under the lock  3194ms
+   ✓ the passes' sessions pass the guard > a list that loses the identity while the schema file sleeps: the functions pass's session is refused — the file stays ledgered, no function is made  3163ms
+   ✓ the passes' sessions pass the guard > a list that loses the identity while a function file sleeps: the reference pass's session is refused — the functions pass stays, no row is written  6225ms
+
+ Test Files  4 passed (4)
+      Tests  251 passed (251)
+   Start at  17:21:22
+   Duration  66.77s (transform 245ms, setup 0ms, collect 423ms, tests 65.93s, environment 0ms, prepare 121ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 553ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-OcfPMW/candidate/foundation/tests
+
+ ✓ roles/without-the-bench.test.ts (20 tests) 11ms
+ ✓ roles/on-a-fresh-instance.test.ts (35 tests) 47437ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  30059ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.2 the chain: foundation:chain up, no --root, by an installer whose own createrole_self_grant is 'set, inherit' (put back after it) → exit 0, CHAIN_GREEN applied=n standing=n, n ≥ 2  383ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.10 what the platform leaves open to every login: a temporary table, a large object made and unlinked, hstore put into os and dropped again by the login — while it stands, the chain is red by its manifest; afterwards green  480ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the step's refusals — createdb on os_intake, pg_monitor to os_reader, the host lock held by another — each leaving every stored password and the file as they were, each put back  716ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.12 the order of SPEC §6 step 2, pinned: a login with two faults says its first reason — os_intake given createdb and made a member of pg_monitor → os_intake createdb; two faulty logins say the first login, not the first reason — os_executor a member, os_reader given createdb → os_executor member  642ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 1: connection limit 0 on os_executor → logins → LOGINS_REFUSED os_executor cannot-log-in, exit 6; the file kept, the verifiers the step's new ones of it; put back, logins green and all four come in  504ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 items 4, 5: another session holds os_reader's row — the last login's — and four are minted → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (55P03)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was, the file ahead; rolled back, logins green with the file as it stood and all four come in  5496ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > §11 item 4, the cancel path: with the installer's own statement_timeout = '2s' (role-level, put back) and os_reader's row held as above → logins ends within 20 s, exit 1, 'the server refused the verifier of os_reader (57014)', nothing secret said, no SCRAM-SHA-256$ in the log's window, every stored verifier as it was; rolled back, logins green and all four come in  2517ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > B.13 a taken name: the real root applied to a throwaway database of the same instance → file-failed at 0001-roles.sql, role "os_owner" already exists, nothing applied, the ledger's bootstrap row alone  859ms
+   ✓ piece 5 — the roles and the schema os on a fresh instance, in order > down → INSTANCE_DOWN, and the secret file stands as it stood: down does not remove it  1605ms
+
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+   Start at  17:22:30
+   Duration  48.00s (transform 221ms, setup 0ms, collect 343ms, tests 47.45s, environment 0ms, prepare 61ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 555ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-chiwJV/candidate/foundation/tests
+
+ ✓ snapshot/without-the-bench.test.ts (46 tests) 2827ms
+ ✓ upgrade/upgraded.test.ts (13 tests) 38310ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  30326ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.1 chain up --root <A> → CHAIN_GREEN; equal to 6a's fixture text; the rows given — the text still equal; rows is expected/a.rows.txt, byte for byte  1424ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.2 an applied file edited: chain up --root <edited> → CHAIN_RED, 9003-inside.sql changed; the snapshot still A's; rows is a.rows.txt, byte for byte; rows --kept a.rows.txt → ROWS_KEPT  490ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept  499ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.4 upgraded equals clean: chain up --root <B> → CHAIN_GREEN; SNAPSHOT_EQUAL to b.snapshot.txt; rows is b.rows.txt, byte for byte, but for os.ticket_seq as C.3 left it (115 called t) — os.liveness as observed when given, among them; ROWS_KEPT against a.rows.txt and against what C.1 read  704ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.5 chain up --root <C> → CHAIN_GREEN; the check is red by exactly 9006's ledger line and the index; rows --kept b.rows.txt → ROWS_RED, its difference whole  473ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.6 (§10.1 row 10) the superuser makes in os a partitioned table and two partitions, a parent and a child that inherits it, an unlogged table, a table with no column, a quoted table and column — rows is exactly the lines written here, by the command and by the library  1060ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text  484ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > C.10 (§10.1 row 8) a table of 150,000 rows made by the superuser in os: rowsOf reads it whole — 150,000 lines of it, the first and the last as written, the rest C.6's text; dropped after  438ms
+   ✓ piece 6b — built at A, given rows, upgraded: on a second fresh instance, in order > down → INSTANCE_DOWN  1607ms
+ ✓ upgrade/chain-at-bent.test.ts (18 tests) 343ms
+ ✓ upgrade/chain-at.test.ts (24 tests) 255ms
+ ✓ snapshot/a-file-left-out.test.ts (6 tests) 33936ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  30444ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.1 from nothing, the fixture chain without its last schema file → CHAIN_GREEN; the check is red by exactly that file's lines  517ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body  327ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.3 the fixture's own reference file left out: the pass answers reference=3 — the real chain's three vocabularies it carries, already equal — and writes nothing; the rows C.1 wrote into the fixture's table stand, so the check reads them, equal  346ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > C.4 the whole fixture chain → CHAIN_GREEN, SNAPSHOT_EQUAL: the committed text's bytes, which B reached on another instance by another road  419ms
+   ✓ piece 6a — a file left out, on a second fresh instance, in order > down → INSTANCE_DOWN  1665ms
+ ✓ upgrade/clean.test.ts (5 tests) 33165ms
+   ✓ piece 6b — B on a fresh instance: clean > fresh makes an instance: INSTANCE_UP, listed  30274ms
+   ✓ piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=16 standing=16 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL  547ms
+   ✓ piece 6b — B on a fresh instance: clean > C on the clean instance: chain up --root <C> → CHAIN_GREEN applied=1; the check is red by 9006's ledger line alone — no index; rows as before  454ms
+   ✓ piece 6b — B on a fresh instance: clean > down → INSTANCE_DOWN  1536ms
+ ✓ snapshot/on-a-fresh-instance.test.ts (68 tests) 59343ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed, and answering it  31147ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=13 standing=13 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL  555ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.2 read twice by the library, and once by the command's stdout: the same bytes, the committed text's  306ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.3 instance logins: LOGINS_SET; then the same bytes, holding none of the file's passwords and no SCRAM-SHA-256  449ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal  404ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, fn_actor.sql; put back: equal  857ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.6 the real chain's two doors the fixture chain holds no file of — the broadcast's and the beat's — dropped by the owner (the other two, os.fn_actor() and os.fn_is_ceo(), are the fixture chain's own files too since piece 16); the fixture chain on top (chain up --root <fixture>) → CHAIN_GREEN; --check expected/fixture.snapshot.txt → SNAPSHOT_EQUAL  387ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a function's body: one function-body line out, one in  347ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 its definer flag: the function line, definer t out, definer f in  350ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 one of its settings: one function-setting line out, one in  350ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a policy's predicate**: exactly one policy-using line out, one in  351ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** added to a login: one grant line in  346ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** to PUBLIC: one grant line in, its grantee PUBLIC  359ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** on a column: one grant column line in  346ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** with grant option: the item's line, option f out, option t in  346ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **a grant** removed: one grant line out  350ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a grant no file says: chain up leaves it standing and is CHAIN_GREEN, the check is red by its line  531ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a default privilege: one default-acl line in  341ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 **the owner of one object in os** (the bench's superuser): its function line and its stored grant, the owner's name in each  476ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a role's attribute: the role line, connlimit -1 out, 3 in  533ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a membership: one member line in  353ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a trigger disabled: the trigger line, enabled O out, D in  392ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 row security off: the relation line, rowsecurity t out, f in  361ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 force off: the relation line, force t out, f in  361ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 an index dropped: its index line out  342ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a constraint dropped: its constraint line out  373ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a column's default: the column line, default 1 out, 2 in  362ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the vocabulary's comment, its mark taken away: the comment line changes and the table's reference lines go  351ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a sequence's increment: the sequence line, increment 5 out, 7 in  352ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 the view: the one view line that changed, out and in  349ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a table nobody's file made: its relation, its column, and its grants — the owner's stored, os_reader's by the default privilege  348ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a reference value changed by hand: one reference line out, one in — and chain up puts it back: equal  524ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 a privileged extension a login (the installer) creates into os: lines of another owner appear, none goes; dropped: equal  363ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a grant to a login on a table of public: its grant line and its outside line  345ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, an object os_owner owns elsewhere: its outside line, the owner's default grants on it and — a table tied by its owner (piece 9b's SPEC §3) — its outside-rowsecurity line  343ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.8 outside os, a policy elsewhere naming a login: its outside line, and its policy and policy-using lines (SPEC §11.1 row 3)  346ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal  646ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal  628ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal  350ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal  351ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 2 the database's connection limit (its owner, the installer): the database line connlimit -1 → 1000; -1 again: equal  343ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 the policy in public that names a login, its predicate changed (the table's owner, the installer): exactly one policy-using line out, one in  347ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 3 a table in public that inherits a table of os (the superuser): its inherits line, and nothing else of it; dropped: equal  462ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a language, with grant option (the superuser): its grant language line and its outside line in; revoked: equal  456ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a tablespace (the superuser): its grant tablespace line and its outside line in; revoked: equal  460ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a chain role's item on a parameter (the superuser): its grant parameter line and its outside line in; revoked: equal  459ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 4 a default-privilege row left with an empty ACL (os_owner revokes its own on sequences): one default-acl-none line in; granted back: equal  353ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal  814ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 8 large objects os_owner owns: one → `outside owns os_owner large object -`; two → the line twice; no oid in the answer; removed: equal  680ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 with a non-ASCII comment standing in os, the text read through a session whose options say client_encoding=LATIN1 equals the text read without them, byte for byte  305ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 6 while a login holds a session in which it made a temporary table: SNAPSHOT_EQUAL, and the printed text holds no temporary schema and nothing of that table — pg_temp stands in it only where a door's own search path names it: the two doors of the real chain the fixture chain carries since piece 16  505ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > §11.1 row 7 a comment holding \r\n: the difference holds the two characters \r and no raw carriage return; snapshot prints no raw one; what it prints, as a file, is SNAPSHOT_EQUAL  676ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2a a policy to PUBLIC made on public.snap_probe, a table os_reader is tied to (its grant, and the policy that names it): its policy line, spelled PUBLIC, and its policy-using line in — and no outside line, PUBLIC being no role; dropped: equal  399ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2b who may hear, changed: os_broadcast_read's predicate on realtime.messages changed — a policy that names no chain role — exactly one policy-using line out, one in; the file's own predicate again: equal  352ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2c a policy naming only a platform role (anon) made on realtime.messages, for all, with a USING and a WITH CHECK: its policy, policy-using and policy-check lines in, nothing else; dropped: equal  378ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security switched off on public.snap_probe, every policy of it void: its outside-rowsecurity line, rowsecurity t out, f in — and no policy line moves; enabled: equal  350ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2d row security forced on public.snap_probe: its outside-rowsecurity line, force f out, t in; no force: equal  383ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 row security off and forced on public.snap_probe, in one change: its outside-rowsecurity line, rowsecurity t force f out, rowsecurity f force t in; enabled and no force: equal  360ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2e a table of public tied only by a grant on one column, holding a policy to PUBLIC: beside the column's grant and its outside line, the policy's two lines and the table's outside-rowsecurity line, f and f; dropped: equal  405ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a grant on the table to os_reader, row security on, holding a policy to PUBLIC: its grant line, its outside granted line, the policy's two lines and the table's outside-rowsecurity line, t and f, in; dropped: equal  342ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a table of public tied only by a policy that names os_reader, no chain role granted anything on it, row security on: the policy's two lines, its outside in-policy line and the table's outside-rowsecurity line, t and f, in; dropped: equal  348ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §3 a relation of another kind tied to a chain role — a view of public granted to os_reader: its grant line and its outside line in, and no outside-rowsecurity line; dropped: equal  354ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > 9b §5.2f the limit, pinned: a table of public no chain role is tied to — granted to PUBLIC and to a platform role, row security on, a policy to PUBLIC — changes nothing: the check is equal; dropped: equal  448ms
+   ✓ piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > down → INSTANCE_DOWN  1798ms
+ ✓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests) 35139ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  31993ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (a) an open definer function the bench's superuser owns: chain up (the real chain) → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_not_ours() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files, no row written again; no routine's ACL, oid or owner moved — C1's still open; dropped and seen gone, the file's text is not refused  410ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C2 (b) PUBLIC's item on a definer function of the installer's, granted by a role that holds the grant option — the owner's own revoked: chain up → FAILED 0003-definer-functions-closed.sql, PUBLIC may still execute … public.out_shape_lent_on() and no other, CHAIN_RED file-failed applied=0; the ledger holds the first two files; no routine's ACL moved — what the file's loop closed is open again; dropped with its role and seen gone, the file's text is not refused  358ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 chain up (the real chain) → CHAIN_GREEN, its third to thirteenth files applied, its four doors made and its three vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the four doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid  346ms
+   ✓ piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > down → INSTANCE_DOWN  1533ms
+ ✓ outside/on-a-fresh-instance.test.ts (28 tests) 110924ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  33048ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1 an inventory obeys its form; its read and left-out lines name every relation of kind r in pg_catalog; five read lines are the test's own counts; nothing is in before the chain; read twice, and by the library, the same bytes — kept aside  3070ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1b (piece 7b) the real chain as it stood before its third file: chain up --root <0001, 0002> → CHAIN_GREEN applied=2 standing=2; outside --before <fresh> prints the first line alone; no routine's ACL outside the new side moved  1366ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.1c (piece 7b §5 T1.8) the wrong role fails and changes nothing: an open definer function planted by the installer, then the third file's text as os_owner, in one transaction rolled back → refused, naming that function and no other; outside still the first line alone, no routine's ACL moved  1155ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third to thirteenth files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in  3952ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.2c (piece 7b §5 T1.7) again, nothing: the third file's text a second time, by the installer; outside against the inventory taken just before prints the first line alone, no routine's ACL moved  2452ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.3 the real chain's two doors the fixture chain holds no file of dropped by the owner (os.fn_actor() and os.fn_is_ceo() are the fixture chain's own files too since piece 16); chain up --root <the fixture chain> → CHAIN_GREEN; --check expected/fixture.outside.txt → OUTSIDE_EQUAL; what 9003 makes in os is read, marked in, and no line of the text  4300ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.4 the rows of 6b given; chain up --root <B> → CHAIN_GREEN; --check expected/fixture.outside.txt still OUTSIDE_EQUAL: an upgrade that changes only os adds no line  3553ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.5 chain up --root <B with 9006> → CHAIN_GREEN; --check expected/further.outside.txt → OUTSIDE_EQUAL; the built inventory kept aside, and against it nothing  3985ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a comment on a platform object (schema extensions, which had none) → added row pg_description; the comment taken away → equal  5422ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a grant on an object whose ACL was NULL (snap_elsewhere.linked) → added acl; revoked → the stored ACL differs, the meaning does not: equal  5286ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 the password of a role that is not the chain's (anon, which had none; the superuser) → changed row pg_authid role anon; taken away → equal  5293ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 disable trigger all on the table with the foreign key (the superuser) → its two internal triggers, by their spelled names, changed; against the fresh inventory nothing; enabled again → equal  5304ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 a row into a platform table (realtime.schema_migrations) → changed held rows; the row deleted → equal  5175ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a dotted setting's value changed alone is not seen: the row seen when it is made, then nothing for its value, then seen for a core setting beside it; reset → equal  7648ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.7 a change made and undone inside one build is not seen: chain up --root <B, 9006 and a file that makes a table and a role outside and drops both> → CHAIN_GREEN; equal against the built inventory and against the fresh one  2743ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 1) a table of os made a child of a table outside (the superuser) → added row pg_inherits, out: the outside table now answers its child's rows; dropped → equal  5331ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 2) a password in the md5 form on the fixture's own role (the superuser) → inventory and outside refused: not exit 0, nothing on stdout, further_role named, the value not; the library rejects; taken away → equal  4143ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > B.6 (§10.1 row 3) a cast on a table's row type (the superuser): a row, a function answering one constant, the cast; an inventory kept aside; the row updated → changed held rows snap_elsewhere.linked; all undone → equal  5673ms
+   ✓ piece 6c — what a build changes outside os, on a fresh instance, in order > down → INSTANCE_DOWN  1586ms
+ ✓ upgrade/without-the-bench.test.ts (102 tests) 5560ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table in before and none in after: lost holds 150,000 lines, the first and the last as written; under ten seconds  310ms
+   ✓ §10.1 row 8 — no list is spread into a call's arguments (SOL B2) > 150,000 rows of one table, all kept; under ten seconds  500ms
+ ✓ outside/without-the-bench.test.ts (146 tests) 6295ms
+   ✓ A the usage lines > snapshot's and rows' usage lines are unchanged  367ms
+
+ Test Files  11 passed (11)
+      Tests  464 passed (464)
+   Start at  17:23:20
+   Duration  328.12s (transform 334ms, setup 0ms, collect 887ms, tests 326.10s, environment 1ms, prepare 339ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 559ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-7ceJek/candidate/foundation/tests
+
+ ✓ separation/the-attempts-on-a-fresh-instance.test.ts (33 tests) 36837ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > fresh makes an instance: INSTANCE_UP, listed  30475ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  584ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 the form controls, each login: with the grant every form is allowed (a write to the view that takes none: 55000); the objects' grant taken back: 42501 at each object; the schema's taken back: 42501 at the schema; given again: allowed — the catalogue's prediction agreeing each time  343ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.1 one privilege at a time, each login: SELECT, INSERT, UPDATE, DELETE or TRUNCATE alone on the table allows its own form and no other — the update names one column and reads none, the insert asks nothing of the identity's sequence; on the sequence SELECT alone allows the read, USAGE alone nextval, UPDATE alone nextval and setval; everything given again: allowed  722ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.2 the sweep, each login: every relation, sequence and function outside — public.sep_swept and a function beside it planted in public by the installer among them — each operation: no mismatch with the catalogue; refused at the schema everywhere but in public and net, and there at the object; what is left untried lies in those two, every function of net in it; by the test's own hand besides, each login is refused SELECT on the planted table and EXECUTE on the planted function, 42501, after the same forms succeeded on the fixture on that connection; the plant dropped  430ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > the sweep can go red: public.sep_swept planted again, and SELECT on it granted to os_reader by the installer — against the catalogue read before it, one mismatch; read again, none, and C.4 names it; taken back: both clean; the plant dropped  307ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.7 the other direction: authenticator — as itself and as anon and service_role — pgbouncer and the platform's three admins are each refused at the schema (42501) every operation on the fixture, the ledger and the view os.realtime_messages and a call of os.broadcast, a table in os and in os_chain, and each of the five roles  374ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > C.9 a login's own setting: alter role os_engine set statement_timeout by os_engine itself is accepted; snapshot --check on the real text is red by that line; after the installer's reset it is equal  526ms
+   ✓ piece 7 — the attempts on a fresh instance, in order: the separation tried on real connections > down → INSTANCE_DOWN  1614ms
+ ✓ separation/the-third-file-on-a-fresh-instance.test.ts (7 tests) 33233ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > fresh makes an instance: INSTANCE_UP, listed  30844ms
+   ✓ piece 7b — the chain's third file on a fresh instance, in order: no routine's ACL outside changed, and the owner's one reach outside > down → INSTANCE_DOWN  1538ms
+ ✓ separation/the-text-on-a-fresh-instance.test.ts (45 tests) 63916ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > fresh makes an instance: INSTANCE_UP, listed  30923ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > chain up (the real chain, no --root) → CHAIN_GREEN applied=13 standing=13  337ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.1 read twice by the library, and once by the command's stdout: the same bytes, the committed text's  684ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on it to os_engine → that grant's line, to a chain role outside; dropped → equal  916ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant authenticated to os_reader → its member line, and the becomes line of a chain role that may now SET ROLE outward; revoked → equal  596ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated → a member line and a power line; revoked → equal  619ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant usage on schema os to anon (the owner) → that grant's line, on the new side to a role outside; revoked → equal  605ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner with no grant adds no line; one with select granted to authenticated adds that grant's line; both dropped → equal  914ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in os by the owner adds no line — the owner's default closes it to PUBLIC; granted to PUBLIC → that grant's line; dropped → equal  915ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema planted outside by the installer adds no line; grant usage on it to public → that grant's line, to PUBLIC outside; dropped → equal  934ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a new role → its role line, and the member line its maker is given with it; dropped → equal  608ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table put into os by the superuser → an owner line, and its owner's default items — on the new side, to a role outside; dropped → equal  713ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a default privilege of os_owner in os for anon → its default-acl line; taken back → equal  593ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; grant select on one column of it to os_reader → its grant column line, to a chain role outside; dropped → equal  922ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant select on one column of os_chain.ledger to anon (the installer owns the ledger) → its grant column line, on the new side to a role outside; revoked → equal  609ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 the schema os_chain given to the superuser, by the superuser → its owner line and its owner's two default items change hands; given back → equal  709ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function put into os by the superuser → an owner function line, and its owner's default items: EXECUTE to PUBLIC and to itself; dropped → equal  715ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in public and given to os_owner, by the superuser → an owner line of a chain role outside, and its eight items; dropped → equal  716ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a schema made outside for os_engine, by the superuser → an owner schema line of a chain role outside, and its owner's two default items; dropped → equal  732ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 os_owner's global default privileges on sequences emptied (it revokes its own) → a default-acl-none line; granted back → equal  618ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to authenticated with set true (the installer holds ADMIN) → its member line, and a becomes line for authenticated and for each role that may become it; revoked → equal  613ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant os_reader to os_engine with set true → its member line and becomes os_engine os_reader, from one chain role to another; revoked → equal  615ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_read_all_data to authenticated with inherit false, set true → its member line and no power line: SET alone gives no power to a role outside; revoked → equal  609ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to os_engine with inherit false, set true → its member line, no power line, and becomes os_engine pg_signal_backend; revoked → equal  613ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_write_all_data to authenticated, by the superuser → a member line, and a power writes-all line for authenticated and for the installer who inherits from it; revoked → equal  724ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant pg_signal_backend to authenticated (the installer holds ADMIN) → a member line and a power signals line; revoked → equal  609ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a role made with BYPASSRLS by the superuser → its role line and a power passes-row-security line, by attribute; dropped → equal  723ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 grant connect on database postgres to os_reader → that grant's line, a chain role's item on a database; revoked → equal  613ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trusted language made by the superuser and granted to os_reader → that grant's line, a chain role's item on a language, and PUBLIC's item on it; dropped → equal  727ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 authenticated given REPLICATION by the superuser → its role line changed, and a power reads-changes line, by attribute; taken back → equal  720ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; two views made over it in public by the installer → a depends line for each column the first names and one for the table the second counts; dropped → equal  937ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table planted in public by the installer adds no line; a view made in os by the owner over a column of it, with no grant → its depends line, the new side built on what stands outside; dropped → equal  927ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a trigger function planted in public by the installer and granted to PUBLIC → its grant line alone; a table made in os by the owner adds no line; a trigger on it that executes public.sep_text_touch() → its depends line; dropped → equal  1278ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.8 a table planted in public by the installer and a table made in os by the owner add no line; a foreign key from the second to the first, added by the superuser → two depends lines, its constraint on the referenced index and on the referenced column, and none for the internal triggers; dropped → equal  1306ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a function made in public by the installer adds no line; an event trigger made on it by the installer → its event-trigger line; dropped → equal  933ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a table made in os by the owner adds no line; added to supabase_realtime by the installer → its publishes line; dropped → equal  915ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > B.2 a publication of all tables and one of the schema os, made by the installer → publishes … all-tables and publishes … schema os; dropped → equal  606ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > T2.7 a definer function made in public by the installer after the chain is born closed — its ACL the installer's item alone — and adds no line; EXECUTE on it granted to PUBLIC → its grant function … to PUBLIC line and its definer line, SEPARATION_RED; dropped → equal  919ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 an invoker function planted in public by the installer and granted to PUBLIC → its grant line alone; alter function public.sep_text_ranked(text) security definer → SEPARATION_RED by exactly its definer line beside it; dropped → equal  937ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function made in os by the owner, with no grant → no line: no grant line names it; EXECUTE on it granted to anon and to authenticated → the two grant lines and its definer line, once; dropped → equal  926ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > C3 a definer function and a definer procedure made in public by the installer, born closed → no line: no grant line names either; EXECUTE on the procedure granted to os_engine → its grant line and its definer procedure line, and none for the function; dropped → equal  926ms
+   ✓ piece 7 — the separation text on a fresh instance, in order: equal, and every act across the line seen > down → INSTANCE_DOWN  1588ms
+ ✓ separation/without-the-bench.test.ts (94 tests) 2038ms
+
+ Test Files  4 passed (4)
+      Tests  179 passed (179)
+   Start at  17:28:50
+   Duration  136.93s (transform 273ms, setup 0ms, collect 485ms, tests 136.02s, environment 0ms, prepare 123ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 551ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-y9ZQNO/candidate/foundation/tests
+
+ ✓ liveness/on-a-fresh-instance.test.ts (32 tests) 36020ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > fresh makes an instance: INSTANCE_UP, listed  31008ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  579ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row) → ROWS_KEPT rows=10 sequences=0  421ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > §10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=13 functions=4 reference=3 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again  740ms
+   ✓ piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it > down → INSTANCE_DOWN  1563ms
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  17:31:09
+   Duration  36.31s (transform 131ms, setup 0ms, collect 179ms, tests 36.02s, environment 0ms, prepare 31ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 569ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-T4JZoZ/candidate/foundation/tests
+
+ ✓ broadcast/delivery-watch-without-the-bench.test.ts (14 tests) 9256ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a subscriber acknowledged once, whose closing message arrives and to whom nothing forbidden comes, passes — and not before it was watched for 500 ms after the closing message; a message of another mark that arrives 100 ms after the closing one is not held against it  507ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CLOSED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  506ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status CHANNEL_ERROR given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  507ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status TIMED_OUT given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  506ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: the status SUBSCRIBED given 100 ms after the closing message, inside the watch, fails the helper though nothing forbidden came — "was given a status while it was watched"  506ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a subscriber that left and came back BEFORE its closing message — CLOSED, then SUBSCRIBED again — fails the helper though nothing changed inside the watch: it was not watching throughout  506ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a subscriber whose closing message never arrives fails the helper — it is not said to be alive  3001ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > the refused subscriber's half — it has no closing message of its own: given CHANNEL_ERROR and nothing after, with nothing arriving, it passes after 500 ms; a forbidden message 100 ms into the watch fails it  600ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a refused subscriber that is refused again 100 ms into the watch — CHANNEL_ERROR, as the library reports a refused join asked again — passes: it is the same refusal  500ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a refused subscriber that is refused again 100 ms into the watch — TIMED_OUT, as the library reports a refused join asked again — passes: it is the same refusal  501ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > green: a refused subscriber that is refused again 100 ms into the watch — CLOSED, as the library reports a refused join asked again — passes: it is the same refusal  500ms
+   ✓ piece 9 — the watch behind every "did not receive" of the delivery cases, without the bench: it can go red > red: a refused subscriber that gains SUBSCRIBED 100 ms into the watch fails — "never acknowledged, was given more than the same refusal"; and so does one given a CHANNEL_ERROR for another reason  1002ms
+ ✓ broadcast/delivery-on-a-fresh-instance.test.ts (23 tests) 82133ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > fresh makes an instance: INSTANCE_UP, listed  30977ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; ceo → CEO_BOUND, exit 0, its output holding nothing of his credential (piece 16's SPEC §4: on a new instance up, chain up, logins, ceo)  2879ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > the bench says the instance's API address and keys; one account that is not his is made in the instance's own auth by its admin key; the trial door is made by the installer as os_owner, and stands  384ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 a signed-in client on a private os: topic receives what a door of os_owner sent from os_engine's own session: once ready — acknowledged, and a mark sent after that arrived — it receives the message by its mark, under its event, with a payload equal to what was sent and one key more, `id`, the id of the row the send wrote — no other key more, none less; the send answered without error and wrote one row, and the arrival is asked apart from both  664ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.1 five sends through the door, one after another, each reach both of two signed-in clients on the topic — the second of them joined after the first was ready — whole, with its row's id, and exactly once: each client then receives a closing message, is watched, and holds each of the five marks one time  1493ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.2 an anonymous client on that private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at the ready signed-in control while it stands refused, and another after the 8 s, each whole and with its row's id; the anonymous client is then watched, was given nothing meanwhile but the same refusal again, holds neither message nor any mark of the control's readiness — and received nothing at all  10252ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ (piece 16) a signed-in client that is not his — an account the test made with the admin key, signed in with its own password — on his private os: topic is refused: its subscription is answered CHANNEL_ERROR, for the reason that it may not read the topic, and is never acknowledged within 8 s of subscribing; a message through the door arrives at his ready client while it stands refused, and another after the 8 s, each whole and with its row's id; the other account's client is then watched, was given nothing meanwhile but the same refusal again, holds neither message nor any mark of his client's readiness — and received nothing at all  10326ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.4 a signed-in and an anonymous client that joined the same os: topic as a public channel, and a signed-in and an anonymous client that joined the public channel named private:os:<x>, receive nothing the door sends: the four are acknowledged and ready by public marks; then the private control is made ready through the door and receives a message through it, whole and with its row's id; each of the four public subscribers then receives a public message of its own, is watched, and holds nothing the door sent — the message, and every mark of the control's readiness; the other way, each of the two says a broadcast of its own on the public channel, answered "ok" and received by the other, and the private control — which then receives a message of its own through the door and is watched — holds neither  3080ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2.5 a send that returns without error is not delivery: realtime.send with a scalar payload on an os: topic answers without error, writes no row, and the ready subscriber of that topic receives nothing of it — it then receives a message of its own and is watched; the door, given the same topic, event and payload, fails with 22023, writes no row and nothing of it is received either, asked the same way  1402ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a second signed-in client's own send on the private os: topic reaches nobody and writes no row: two signed-in clients are ready on the topic; the second says a broadcast on its channel and is answered "ok"; a message through the door then arrives at both — the second stood subscribed, and was given no other status — and the topic holds that one row more and no other; the first then receives a message of its own through the door, is watched, and holds nothing of what the second said — and the second, the sender, is asked the same way and holds nothing of it either  1480ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ the same send by a signed-in client whose channel was joined with the broadcast option self: true still brings the sender nothing, and nobody else anything: it and a second signed-in client are ready on the private os: topic; it says a broadcast on its channel and is answered "ok"; the sender, and then the other client, each receive a message of their own through the door, are watched, and hold nothing of what was said; the topic holds those two rows more and no other  1476ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ the control of the sender's silence — an echo is seen where there is one: on the public channel named os:<x> a signed-in client joined with self: true says a broadcast, is answered "ok", and receives its own message, whole and with no key added; an anonymous client on that channel receives it too  389ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ public sends on a channel named os:<x> and on one named private:os:<x>, by an anonymous and by a signed-in client, do not reach the private subscriber of os:<x>: on each of the two names both clients are ready on the public channel, each says a broadcast answered "ok" and the other receives it; the ready private subscriber then receives a message of its own through the door, and holds none of the four  1049ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a private message said over HTTP on an os: topic with his access token as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other  968ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a private message said over HTTP on an os: topic with the anon key as the bearer reaches nobody and writes no row: the request is answered 202; the ready private subscriber of the topic then receives the control — the same request with the service key as the bearer, answered 202 — and a message of its own through the door, is watched, and holds nothing of what that bearer said; the topic holds that one row more and no other  899ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ a NAMED fact, not a wall — SPEC §8: the platform's service key speaks on every topic. A private message said over HTTP on an os: topic with the service key as the bearer IS delivered: the request is answered 202, the ready private subscriber receives it whole and with no key added, and no row is written for it  395ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ (turned by piece 16) sign-up is closed on this bench: a client that holds only the anon key asks to sign itself up with an address of its own making and is refused — "Signups not allowed for this instance" — and no account stands under that address; on the private os: topic it is refused as an anonymous client is: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8 s of subscribing; a message through the door reaches his ready client meanwhile, whole and with its row's id; the refused client is then watched, holds neither that message nor any mark of his client's readiness — and received nothing at all  10246ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > T2+ two signed-in clients, each ready on a private os: topic of its own, receive only their own topic's messages: a message through the door on the first topic arrives at the first, whole and with its row's id, and one on the second at the second; each then receives a closing message of its own on its own topic, is watched, and holds nothing of the other topic — its message, nor any mark of its readiness  1473ms
+   ✓ piece 9 — delivery on a fresh instance: what a door of os sends by os.broadcast reaches the clients that may read it, and no other — and no client's own send reaches them > down → INSTANCE_DOWN  1769ms
+ ✓ broadcast/the-door-on-a-fresh-instance.test.ts (41 tests) 34368ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > fresh makes an instance: INSTANCE_UP, listed  31040ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  562ms
+   ✓ piece 9 — os.broadcast and its walls on a fresh instance: a door of os sends a private broadcast on an os: topic through one function and one view of the owner's, with nothing borrowed, and nothing else of ours writes there > down → INSTANCE_DOWN  1729ms
+
+ Test Files  3 passed (3)
+      Tests  78 passed (78)
+   Start at  17:31:47
+   Duration  126.41s (transform 185ms, setup 0ms, collect 341ms, tests 125.76s, environment 0ms, prepare 97ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 555ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-eMp7lg/candidate/foundation/tests
+
+ ✓ clock/on-a-platform-closed-to-public.test.ts (9 tests) 40769ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > fresh makes an instance: INSTANCE_UP, listed  31621ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=8 standing=13 functions=4 reference=3  357ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 g. the superuser gives pg_advisory_xact_lock(bigint) to os_engine: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine's clock starts, and within two minutes its worker receives the mark's job and that job is completed; the library raised no error event  6223ms
+   ✓ piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > down → INSTANCE_DOWN  1660ms
+ ✓ clock/on-a-fresh-instance.test.ts (23 tests) 38840ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > fresh makes an instance: INSTANCE_UP, listed  29780ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  587ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > T1.4 a scheduled routine fires and finishes under the login's rights: the owner places a queue and a `* * * * *` schedule row carrying a mark; os_engine opens the clock by openClock and starts it; within two minutes its worker receives a job with the mark and that job is completed; a job the login sent is completed, one made to fail is failed, a supervision pass runs and is seen by what it writes — the queue's monitor_on and maintain_on, null before the clock started, set after it (asked as the owner); every session of it is os_engine's under the name os_clock; the library raised no error event; and what stands in os_clock is what stood before  6217ms
+   ✓ piece 10 — the clock on a fresh instance: the library's own schema, os_owner's, run by the engine's login under eighteen rights and no more > down → INSTANCE_DOWN  1766ms
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  17:33:55
+   Duration  80.06s (transform 138ms, setup 0ms, collect 245ms, tests 79.61s, environment 0ms, prepare 62ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 599ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-VBo0uL/candidate/foundation/tests
+
+ ✓ additions/git-failures.test.ts (13 tests) 696ms
+ ✓ additions/index-not-read.test.ts (12 tests) 491ms
+ ✓ additions/report-kinds-and-places.test.ts (7 tests) 251ms
+ ✓ additions/report-range.test.ts (17 tests) 373ms
+ ✓ additions/command-reads-only-commits.test.ts (7 tests) 614ms
+ ✓ additions/report-text.test.ts (6 tests) 173ms
+ ✓ additions/place-of-a-path.test.ts (74 tests) 6ms
+ ✓ additions/command-order-and-no-git.test.ts (11 tests) 566ms
+ ✓ additions/command-exits.test.ts (18 tests) 1185ms
+ ✓ additions/caller-environment.test.ts (17 tests) 1185ms
+ ✓ additions/commit-graph-not-obeyed.test.ts (3 tests) 161ms
+ ✓ additions/history-not-whole.test.ts (7 tests) 393ms
+ ✓ additions/report-octopus-and-gitlink.test.ts (2 tests) 109ms
+ ✓ additions/the-throwaway-repository.test.ts (4 tests) 77ms
+ ✓ additions/office-words.test.ts (37 tests) 5ms
+ ✓ additions/reader-gone.test.ts (3 tests) 197ms
+ ✓ additions/negated-side.test.ts (4 tests) 171ms
+
+ Test Files  17 passed (17)
+      Tests  242 passed (242)
+   Start at  17:35:17
+   Duration  8.55s (transform 87ms, setup 0ms, collect 215ms, tests 6.65s, environment 1ms, prepare 523ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 563ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-8fLrmA/candidate/foundation/tests
+
+ ✓ bench-command/the-upgrade.test.ts (35 tests) 3460ms
+ ✓ bench-command/only-what-it-made.test.ts (19 tests) 1638ms
+ ✓ bench-command/the-whole.test.ts (9 tests) 1194ms
+ ✓ bench-command/the-starter.test.ts (15 tests) 4047ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > a program over its bound (1.5 s) — run in a process group of its own — is stopped with the child it started, and the call throws did-not-end  1553ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > §9.1 item 3: a group that still stands 10 s after SIGKILL — the kernel's answer planted (process.kill spied: asked a signal of 0 for a group, it says the group stands), the clock run fast (fake timers): the starter rejects with did-not-die > a program that ends by itself at once: its group asked, standing; SIGTERM, the 200 s grace, SIGKILL, 10 s more — did-not-die  1112ms
+   ✓ piece 13d — startClosed, really started (SPEC §8.3, §8.7 A.13) > §9.1 item 3: a group that still stands 10 s after SIGKILL — the kernel's answer planted (process.kill spied: asked a signal of 0 for a group, it says the group stands), the clock run fast (fake timers): the starter rejects with did-not-die > a program stopped at its bound (5 s on the clock) whose group never ends: did-not-die, not did-not-end  1119ms
+ ✓ bench-command/the-witness.test.ts (8 tests) 6158ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a server that answers: ANSWERED lines in probe.mjs's form, and the summary counts them — answered, the slowest first byte, no timeout, the largest lag; each try a startup message of protocol 3.0 for a login that is none of the bench's or the chain's  905ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a server that accepts and says nothing: a timeout at the bound the case gives (300 ms) — TIMEOUT_FIRST_BYTE, tcp= a time, first= the bound — and the summary counts the timeouts, none answered  1002ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > a closed port: ERROR_ lines (ECONNREFUSED), tcp=-, and no throw; nothing answered, no timeout  600ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > §9.1 item 14: a log that cannot be written (its directory does not stand) loses its lines, never the run: no throw, the tries still counted, and notKept says how many lines were lost — every one  700ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > stopped, it tries no more: the log does not grow after stop  901ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > every 500 ms unless told otherwise: over 1.25 s, two to four tries  1251ms
+   ✓ piece 13d — the witness (SPEC §8.3, §8.7 A.14) > stop ends it and nothing of it holds the process open: in a process of its own, started, stopped, its summary said — the process then ends by itself  796ms
+ ✓ auditor/without-the-bench.test.ts (26 tests) 20ms
+ ✓ bench-command/the-stop-between.test.ts (11 tests) 5702ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §8.9 item 7: told to stop during the removal of a run whose steps were all ok — the removal finishes, BENCH_STOPPED … step=removal: a run told to stop is never green > the whole: SIGTERM 300 ms into the removal's down  1697ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §8.9 item 7: told to stop during the removal of a run whose steps were all ok — the removal finishes, BENCH_STOPPED … step=removal: a run told to stop is never green > --only proof: SIGTERM 300 ms into the removal's down  1693ms
+   ✓ piece 13d — told to stop between programs and at a run's ends (SPEC §8.9 item 7, §9.1 items 1, 2, 4, 5) > §9.1 item 5: a run already red stays red when told to stop afterwards — red at 05, told during the removal → BENCH_RED step=clean-snapshot, exit 1; the removal whole  1588ms
+ ✓ bench-command/a-stopped-proof-on-a-real-instance.test.ts (3 tests) 3186ms
+   ✓ piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > B.3 told to stop while the instance is being made (SIGTERM once a container of the project shows) → exit 143, last line BENCH_STOPPED signal=SIGTERM step=clean-up, the removal proved; status INSTANCE_ABSENT, no container carrying the project's label  1998ms
+   ✓ piece 13d — the proof told to stop, on a real instance (SPEC §8.7 B.3) > §9.1 items 7, 15: the real cli.ts --only proof — a load hook imported before it giving its real world a throwaway repository with history to judge and a temporary runs, programs the candidate — told SIGHUP once BENCH_RUN is said, clean-up's up started in the same turn → exit 129; its lines exactly BENCH_ON, BENCH_REV rev=<the throwaway's HEAD> tree=clean, BENCH_RUN dir=<the one run's directory under runs>, no step line, BENCH_WITNESS, BENCH_INSTANCE removed=INSTANCE_DOWN|INSTANCE_ABSENT status=INSTANCE_ABSENT, last BENCH_STOPPED signal=SIGHUP step=clean-up, lines.txt the same; up stopped before it said INSTANCE_UP; status INSTANCE_ABSENT, no container carrying the project's label  973ms
+ ✓ bench-command/the-removal.test.ts (53 tests) 6205ms
+ ✓ bench-command/the-proof-on-a-real-instance.test.ts (2 tests) 76378ms
+   ✓ piece 13d — the proof on a real instance, green (SPEC §8.7 B.1) > B.1 BENCH_PROOF_GREEN, exit 0: every step ok, from= the first commit, the removal proved; steps 03 and 17 said in-lines=0, 12 explained, 19 rows=given; the looks hold the auditor's own lines, written out; the fresh inventories hold no line marked in; witness.log holds answered tries, as many as BENCH_WITNESS says; nothing in the run's directory is a password; status after it INSTANCE_ABSENT  76155ms
+ ✓ bench-command/the-inventories.test.ts (52 tests) 3307ms
+ ✓ bench-command/the-records.test.ts (10 tests) 1239ms
+ ✓ bench-command/the-guard-on-a-real-instance.test.ts (2 tests) 74165ms
+   ✓ piece 14 — the guard before the rows, on a real instance (SPEC §6.4 item 2) > step 16's answer made to name another cluster: psql fed the guard carrying it, then rows.sql's bytes; the server answers its own cluster and psql stops at the guard's error → BENCH_RED step=upgrade-rows-given said=another-cluster, exit 1; the rows read before the removal are the rows before the giving; the instance removed; status INSTANCE_ABSENT  73939ms
+ ✓ bench-command/the-refusals.test.ts (27 tests) 1391ms
+ ✓ bench-command/the-revision.test.ts (12 tests) 1809ms
+ ✓ bench-command/the-guard-before-the-rows.test.ts (18 tests) 2589ms
+ ✓ bench-command/the-words.test.ts (19 tests) 412ms
+ ✓ auditor/on-a-fresh-instance.test.ts (622 tests) 48205ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > fresh makes an instance: INSTANCE_UP with its cluster identifier, listed; the installer is who the bench's address logs in as  30550ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > the chain: foundation:chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; its command made no auditor; logins → LOGINS_SET logins=4  578ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > seen first (§7.4 item 4): every write of the list, said by the object's owner in a transaction rolled back, answers as written out — allowed, a GRANT or REVOKE changing the ACL — but where the owner is refused too: a write through the view past INSERT, a TRUNCATE, a policy or an index on a view, a function's own answer once EXECUTE passed  300ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > seen first (§7.4 item 4): CREATE DATABASE, said by the installer on its own, is allowed — the database dropped again by its name  1660ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §7.1 the target's refusal as every call: the list's record naming another cluster — the instance still standing by it — → auditor says TARGET_REFUSED reason=not-listed, exit 4, nothing secret said; the file, the role and its grants as they stood; the list put back byte for byte  300ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again in the finally of the try that plants them — the installer's own count of them, each thing planted once, all of them standing once planted and none after  2289ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §7.4 item 6 a chain that grew, and §7.2 item 3 every row whatever a policy says: the owner makes a table in os whose one row a forced policy hides — a plain login holding USAGE and SELECT reads 0 rows of it, a superuser session 1 — the installer a table in os_chain, the owner a sequence in os_clock; the auditor is refused each (42501); auditor again → AUDITOR_SET; then it reads the hidden row (1, as the superuser) and the other table, reads the sequence and is refused nextval and setval (42501), each new object granted SELECT alone by its owner; what grew taken back, the grants with it  460ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a relation of os owned by the platform's superuser, the owner of os given SELECT on it without the grant option — the server grants the auditor nothing there and only warns (01007): auditor → AUDITOR_REFUSED not-granted, exit 6, nothing secret said, its log naming the relation and its line not; the file, the role's row and every ACL entry naming it as they stood; the relation dropped, auditor → AUDITOR_SET  608ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 a relation of os owned by the platform's superuser, the owner of os given nothing on it — the server refuses the grant (42501): auditor → AUDITOR_REFUSED not-granted, exit 6, nothing secret said, its log naming the relation; as it stood; the relation dropped, auditor → AUDITOR_SET  585ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > §9.2 item 1 the real cannot-log-in: a login event trigger of the platform's superuser turns the auditor alone away (P0001) — nothing the call puts back: auditor → AUDITOR_REFUSED cannot-log-in, exit 6, nothing secret said, its log naming P0001; the trigger dropped, auditor → AUDITOR_SET and it comes in  565ms
+   ✓ piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4) > down → INSTANCE_DOWN  1650ms
+ ✓ bench-command/the-look.test.ts (49 tests) 53ms
+ ✓ bench-command/the-stop.test.ts (7 tests) 2752ms
+   ✓ piece 13d — told to stop while a program runs (SPEC §8.4, §8.7 A.9, §9.1 item 7) > a second signal while the removal runs cuts nothing: the removal's down — a real one, ending by itself after 1.5 s — finishes, its status is asked; removed=INSTANCE_DOWN; BENCH_STOPPED signal=SIGTERM step=clean-snapshot, exit 143  1680ms
+ ✓ bench-command/the-last-resort.test.ts (6 tests) 390ms
+ ✓ bench-command/a-failed-proof-on-a-real-instance.test.ts (3 tests) 66111ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.4 an instance standing before the call → BENCH_REFUSED instance-stands, exit 2, and the same instance still stands; then it is removed and proved gone  32229ms
+   ✓ piece 13d — a refused proof and a failed one, on a real instance (SPEC §8.7 B.4, B.2) > B.2 a failed run leaves no instance: one line of the repository's committed snapshot changed → BENCH_RED step=clean-snapshot said=SNAPSHOT_RED expected_only=1 database_only=1, exit 1; the instance removed, proved; status INSTANCE_ABSENT  33663ms
+ ✓ bench-command/every-step-red.test.ts (115 tests) 10811ms
+ ✓ bench-command/only-proof.test.ts (103 tests) 9375ms
+
+ Test Files  24 passed (24)
+      Tests  1226 passed (1226)
+   Start at  17:35:28
+   Duration  334.98s (transform 487ms, setup 0ms, collect 1.88s, tests 330.60s, environment 2ms, prepare 744ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 561ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-n6cdy7/candidate/foundation/tests
+
+ ✓ principals/upgraded.test.ts (5 tests) 33060ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  30060ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the anchor's chain: chain up --root <the seven schema files the anchor holds, the two function files that are not this piece's> → CHAIN_GREEN applied=7 standing=7 functions=2 reference=0; logins → LOGINS_SET logins=4  488ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=6 standing=13 functions=4 reference=3; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies and the five rows of os.principals — and before holds no line that after lacks  470ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > down → INSTANCE_DOWN  1556ms
+ ✓ principals/on-a-fresh-instance.test.ts (24 tests) 36868ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > fresh makes an instance: INSTANCE_UP, listed  30852ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  558ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three  823ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=0 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row)  411ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again  431ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > down → INSTANCE_DOWN  1733ms
+
+ Test Files  2 passed (2)
+      Tests  29 passed (29)
+   Start at  17:41:05
+   Duration  70.37s (transform 153ms, setup 0ms, collect 237ms, tests 69.93s, environment 1ms, prepare 59ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 552ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-GtuLRc/candidate/foundation/tests
+
+ ✓ identity/without-the-bench.test.ts (9 tests) 5ms
+ ✓ identity/the-ninth-file-on-a-fresh-instance.test.ts (9 tests) 34941ms
+   ✓ piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > fresh makes an instance: INSTANCE_UP, listed  31971ms
+   ✓ piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found  514ms
+   ✓ piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > down → INSTANCE_DOWN  1618ms
+ ✓ identity/the-way-in-on-a-fresh-instance.test.ts (40 tests) 38370ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > fresh makes an instance: INSTANCE_UP, listed  30613ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0, its output holding nothing of his password or his address; the sign-in service holds one account  3357ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.5 (piece 16's audit, Sol and Astra (b)) the API's fallback is closed: the installer resets authenticator's pgrst.db_schemas and sends the API's two reload notices — waited for, 30000 ms at most, until his door is not found (404 PGRST202 Could not find the function graphql_public.fn_is_ceo without parameters in the schema cache) — then for the anon key and for him alike: the profiles public, os, extensions and auth are not served, to a read and to a call (406 PGRST106 Invalid schema: <profile>; the hint: only graphql_public), GET /rest/v1/ lists / and /rpc/graphql alone, rpc/graphql answers 200 pg_graphql extension is not enabled., his door is not found; 0009's statement and its two notices put back → he is answered 200 true again, waited for, 30000 ms at most  340ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > T1.8 (piece 16's audit, Fable B7) a setting whose name holds key, token or password is said as (set), never its value: the platform's superuser plants app.dxb_test_api_key, app.dxb_test_token, app.dxb_test_password on anon — exactly those three lines are the catalogue's alone, each `=(set)`, none the other way, and no line says the planted value; equal again once the superuser resets them  396ms
+   ✓ piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench > down → INSTANCE_DOWN  1578ms
+ ✓ identity/the-topic-on-a-fresh-instance.test.ts (9 tests) 62266ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > fresh makes an instance: INSTANCE_UP, listed  29865ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > chain up → CHAIN_GREEN; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND for this instance, exit 0, its output holding nothing of his password or his address; the second account is made by the admin key; the trial door is made by the installer as os_owner, and stands  3551ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.6 the same CEO on two clients: two sessions of his at once — two session ids, one sign-in, his row's — each asks the door (rpc/fn_is_ceo in the schema os, by the platform's library) and is answered 200 true; both join one private os: topic and are made ready; one "look" a door of os sent through os.broadcast reaches both, whole, with its row's id, and each holds it exactly once  779ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.7 on a private os: topic he joins — acknowledged and made ready — and receives a "look" a door of os sent through os.broadcast, whole, with its row's id  391ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.7 the second account — made by the test with the admin key, signed in with its own password; the door answers it 200 false — is refused his private topic: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8000 ms; a look through the door reaches his ready client meanwhile; the refused client is watched and holds nothing  10331ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.7 a client that holds the anon key alone is refused his private topic: CHANNEL_ERROR, for the reason that it may not read the topic, never acknowledged within 8000 ms; a look through the door reaches his ready client meanwhile; the refused client is watched and holds nothing  10244ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who holds the admin key: PLAN.md §12's row for its custody): a client that holds the admin key joins a private os: topic — acknowledged and made ready — and receives a "look" a door of os sent through os.broadcast, whole, with its row's id; on the same topic a client that holds the anon key alone is refused (CHANNEL_ERROR within 8000 ms): the join is the key's, not an open topic's  5330ms
+   ✓ piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open > down → INSTANCE_DOWN  1536ms
+
+ Test Files  4 passed (4)
+      Tests  67 passed (67)
+   Start at  17:42:17
+   Duration  136.36s (transform 187ms, setup 0ms, collect 373ms, tests 135.58s, environment 0ms, prepare 122ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 549ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-UUHjXs/candidate/foundation/tests
+
+ ✓ shape/without-the-bench.test.ts (5 tests) 4ms
+ ✓ shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts (16 tests) 34938ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > fresh makes an instance: INSTANCE_UP, listed  30341ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  577ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind taken out of a copy of its file leaves at the next run: a copy of the root whose channel_kinds.json lacks calendar — chain up --root <copy> → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3, and os.channel_kinds is the copy's file, calendar gone; the root's own run, in a finally → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3, and the table is db/reference's file again, calendar back  387ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind a row still names fails the pass, and the table keeps its rows: a relationship of kind supplier committed under keys of its own; a copy of the root whose relationship_kinds.json lacks supplier — chain up --root <copy> → FAILED reference/relationship_kinds.json update or delete on table "relationship_kinds" violates foreign key constraint "relationships_kind_fkey" on table "relationships", then CHAIN_RED reference-failed applied=0, exit 1; os.relationship_kinds is still db/reference's file and the relationship stands; then, in a finally, its rows are removed by key — the three it wrote — and the root's own run puts the vocabularies back  401ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a failed pass leaves nothing of itself — the pass (foundation/chain/src/reference-pass.ts) writes the tables by name, each after any it references: channel_kinds, platforms, relationship_kinds; it adds to them all before it removes, and removes in the opposite order — so in a copy whose channel_kinds.json gains t1-10-7-new and whose relationship_kinds.json lacks supplier, the new channel kind is inserted before the removal of supplier is refused. The addition alone, from a copy of its own, is taken (CHAIN_GREEN applied=0 standing=13 functions=4 reference=3, t1-10-7-new there) and the root's run takes it out; then, a supplier relationship standing, the copy with both changes → the refusal at reference/relationship_kinds.json, CHAIN_RED reference-failed applied=0, exit 1 — and both tables, read after it, are db/reference's files: t1-10-7-new absent, supplier there  781ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 why client is held: with client taken out of a copy of relationship_kinds.json — chain up --root <copy> → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3, client gone — a client relationship can no longer be written (23503 relationships_kind_fkey); the root's own run, in a finally, puts client back, and the same client relationship, with its clients row, is accepted and read back  392ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > down → INSTANCE_DOWN  1589ms
+ ✓ shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts (37 tests) 34316ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > fresh makes an instance: INSTANCE_UP, listed  31193ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  599ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > down → INSTANCE_DOWN  1811ms
+ ✓ shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts (21 tests) 33123ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > fresh makes an instance: INSTANCE_UP, listed  30480ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  559ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > down → INSTANCE_DOWN  1570ms
+
+ Test Files  4 passed (4)
+      Tests  79 passed (79)
+   Start at  17:44:35
+   Duration  103.24s (transform 288ms, setup 0ms, collect 450ms, tests 102.38s, environment 0ms, prepare 122ms)
+
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 554ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-QXLk9v/candidate/foundation/tests
+
+ ✓ workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts (13 tests) 36786ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > fresh makes an instance: INSTANCE_UP, listed  30372ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3430ms
+   ✓ piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it > down → INSTANCE_DOWN  1736ms
+ ✓ workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts (11 tests) 36604ms
+   ✓ piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > fresh makes an instance: INSTANCE_UP, listed  30002ms
+   ✓ piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  4013ms
+   ✓ piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it > down → INSTANCE_DOWN  1556ms
+ ✓ workers/the-rows-that-stand-without-the-bench.test.ts (3 tests) 10ms
+ ✓ workers/without-the-bench.test.ts (4 tests) 4ms
+ ✓ workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts (7 tests) 36647ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line > fresh makes an instance: INSTANCE_UP, listed  31054ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line > T3 the chain as it stood at file 11: chain up --root <its eleven schema files, four function files and three vocabulary files, each listed by name, read from db/> → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3, exit 0; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0 — the CEO's row bound by the install step  3231ms
+   ✓ piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line > down → INSTANCE_DOWN  1556ms
+ ✓ workers/the-agents-principal-on-a-fresh-instance.test.ts (9 tests) 35709ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > fresh makes an instance: INSTANCE_UP, listed  30100ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; the bench's stack says its API address and keys, and the data API serves the schema os — waited for, 30000 ms at most; logins → LOGINS_SET logins=4; ceo → CEO_BOUND sign_in=<uuid> sysid=<the instance's>, exit 0  3364ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > T1.7 no session is answered an agent's row: an agent and its principal committed under keys of the case's own, and removed by key in a finally, the principal first. Before it is written and while it stands, os.fn_actor() answers os_engine, os_executor and os_intake each its own seeded row; os_reader is refused at the schema (42501); the installer itself is refused the door (42501 permission denied for function fn_actor), and is answered nobody (null) only under set local role os_owner; over HTTP his token is answered 200 true at rpc/fn_is_ceo — his own row — and a second account 200 false; the four rows are then removed, each touching its one, and nothing stands under the case's keys  408ms
+   ✓ piece 18 — the agent's principal, on a fresh instance: the seeded rows as they stand, an agent's principal and the rule that admits it, and no session answered an agent's row > down → INSTANCE_DOWN  1563ms
+ ✓ workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts (18 tests) 32501ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > fresh makes an instance: INSTANCE_UP, listed  29840ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  584ms
+   ✓ piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written > down → INSTANCE_DOWN  1586ms
+ ✓ workers/who-works-on-a-fresh-instance.test.ts (25 tests) 32485ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > fresh makes an instance: INSTANCE_UP, listed  29876ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  554ms
+   ✓ piece 18 — who works, on a fresh instance: the departments, the tools, the seat roles, the grants and their wall, the agents, and the key a part will use > down → INSTANCE_DOWN  1599ms
+ ✓ workers/the-menu-and-the-register-on-a-fresh-instance.test.ts (16 tests) 33063ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > fresh makes an instance: INSTANCE_UP, listed  30546ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  561ms
+   ✓ piece 18 — the menu and the register, on a fresh instance: the job types, the books and the key a job will use, what a book needs, and the models under their makers > down → INSTANCE_DOWN  1563ms
+
+ Test Files  9 passed (9)
+      Tests  106 passed (106)
+   Start at  17:46:20
+   Duration  245.37s (transform 317ms, setup 0ms, collect 660ms, tests 243.81s, environment 1ms, prepare 278ms)
+

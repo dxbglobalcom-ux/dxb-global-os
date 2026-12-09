@@ -16,6 +16,9 @@ and of the revenue list was read at its source against this plan (`stage-1/adapt
 A sentence marked **[1d]** entered with the contract of stage 1's piece 17 on 2026-12-09, under the same order: what
 the writing of the shape's first tables decided that this plan had left open (`stage-1/piece-17/SPEC.md`; listed in
 §10, item u).
+A sentence marked **[1e]** entered with the contract of stage 1's piece 18 on 2026-12-09, under the same order: what
+the writing of who works, the menu and the register decided that this plan had left open
+(`stage-1/piece-18/SPEC.md`; listed in §10, item v).
 
 ## 0. What this is, in one paragraph
 
@@ -140,6 +143,24 @@ grouping of units arrives as a column when a screen or a total needs it. A clien
 `clients` stand only together, under one key; a channel's use and a contact's authority each carry a second key
 — with the company, with the relationship — so that what later hangs on them is refused a mismatch by the
 database (`stage-1/piece-17/SPEC.md` §2).
+
+**[1e]** An agent is one worker in one seat, and a seat role is a kind of seat: two checkers of one office are two
+agents of one seat role. An agent's seat role is not meant to change — a part names its seat role and its named
+agent under one key — so a promotion, or any move to another kind of seat, is a new agent's row with a new
+principal, linked to the old one by the lifecycle door; a transfer, a suspension, an archiving change the row. The
+home department is a column, and its start and the decision it came from are the event of the door that sets it;
+the additional assignment is a dated table that arrives with that door. A seat role's wall is one of two words,
+`walled` or `unwalled`, and a tool says its `reach` — `door`, or `machine` for a shell or a file tool, whoever
+serves it: a column of data on the tool's row, beside "tool tags", which stay a vocabulary the code owns. The
+database holds that no grant row pairs an unwalled seat role with a tool declared `machine`; what a seat really
+reaches is the runner's to hold. "Unclear" is not a row of the menu — a row of the menu has an owning seat role —
+and a job says it by having no type, and then pins no book. A book is a job type's, a row is one signed version of
+it, and the version in force is the highest; a row is fixed whole once written, and a changed list of needs is a
+new version. The register is a maker and its models; "tier floor" is read as the model's tier, a rank given with
+gaps in which a floor is said and "equal" and "weaker" are judged, empty until the model has been measured. A name
+of the holding's own org — a department's, a seat role's, an agent's — is given once and shown as given; the
+menu's card is named in both locales. The code's types are generated at their first consumer (piece 33), by the
+package that already reads the catalogue.
 
 **Everyone the holding deals with by name is a party, and an account is one row whoever uses it [1c].** The earning
 rows need more outsiders than clients, and more accounts than a company's own (`stage-1/adapt-1c/WEIGHED.md`).
@@ -1634,6 +1655,14 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   the holding since **[1c]**. **His, with stage 3 and not before:** which legal company contracts and is paid
   for what the holding sells itself.
 
+- v. **What [1e] decides** (the contract of stage 1's piece 18, 2026-12-09; the lead's, under the same order;
+  audited blind before its tests and again over its commits — `stage-1/piece-18/SPEC.md` §9, §11): the sentences
+  of §2 B's **[1e]** paragraph. Read, not changed: §2 D's "job type (the menu, with "unclear")" — the menu's rows
+  and, beside them, a job with no type; §2 G's "tier floor" — the model's rank. **Open after it, each with its
+  piece:** whose seat a book's need is (piece 24, before the first row is seeded); the keeper of a signed
+  version's needs (piece 24); the columns fixed once written — a book's row, a model's maker and name, a tool's
+  slug, a principal's kind and agent (piece 19's one mechanism).
+
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
 ## 11. Not in this job
@@ -1685,6 +1714,7 @@ company database still stood is read as a duty of the company's first install.
 | 14; 13 | the bench's own named limits, none a later stage's: the stop cases and the lock runner do not contain their process trees on a path that is already red; a make that loses the host lock in its middle also answers `LOCK_REFUSED`, and an `up` killed as it is refused dies without its line — what it made stands and the next run refuses `instance-stands`; a cluster made after 2038-01-19 has a signed identifier and the rows' guard fails closed; the lockfile's optional peers (`jiti`, `jsdom`, `lightningcss`) are pruned at the next lockfile change; and the limits each piece named with its reason (`OPEN-CONDITIONS.md`, the rows marked limit) | whoever next changes that part of the bench | read there before the change |
 | 16 | what his sign-in left open: the platform's own credentials are the wall of his identity; the broadcast service's login on the company; his way back into a lost sign-in; a token's life and a session's end; the read rule of the broadcast's table **[1c]** | stage 5 (§6); the read rule at piece 35's contract | each as `foundation/contracts/the-chain.md` §9 has it — on the twin, then on the instance; the rule's cases before the screen's subscription rests on it |
 | 17 | what the shape's first tables leave open **[1d]**: a use's or an authority's identity changed after it is written, an end written ahead, changed or cleared (piece 19's mechanism, before pieces 26 and 28); intervals of one identity that overlap, closed or open; the holding's row removed or turned, a client's pair made again under a new key; what proves two parties are one outsider (an identifier row, with the door that opens a party); the kind of a company no home names; what an erasure writes over an account's own name; the rule of the `external` principal; the holding's legal company | stage 2 — the doors that open, end and change these rows; the first piece where a contact acts (24 or 26); stage 3 for the seller | each as `stage-1/piece-17/SPEC.md` §7 has it; the first and the third held today as cases named OPEN |
+| 18 | what who works, the menu and the register leave open **[1e]**: a book's row, a model's maker and name, a tool's slug and a principal's kind and agent changed after they are written (piece 19's mechanism, before pieces 20, 21 and 37 store their keys); a signed version's needs added to or removed, and whose seat a need is (piece 24's contract, before piece 30 seeds a row); the seat role of an agent nothing names, an agent's status moved in any direction, a model's tier and status; a tool declared `door` that reaches the machine; a row of the menu given the slug `unclear`; a second row for one handler under another slug | stage 2 — the lifecycle door and the policy doors; pieces 19 and 24 for what they are named for; the runner of pieces 32 and 39 for a tool's real reach; stage 3's register | each held as a case named OPEN in `foundation/tests/workers`, turned by the piece that closes it |
 
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]

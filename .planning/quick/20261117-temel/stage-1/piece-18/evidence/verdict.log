@@ -1,0 +1,28 @@
+16:56:38 tests staged exit=0
+16:56:44 lock piece-1 exit=0 LOCK_WRITTEN piece=piece-1 cases=316 protected=89
+16:56:48 lock piece-2 exit=0 LOCK_WRITTEN piece=piece-2 cases=300 protected=45
+16:56:51 lock piece-3 exit=0 LOCK_WRITTEN piece=piece-3 cases=138 protected=61
+16:56:53 lock piece-4 exit=0 LOCK_WRITTEN piece=piece-4 cases=251 protected=81
+16:56:56 lock piece-5 exit=0 LOCK_WRITTEN piece=piece-5 cases=55 protected=74
+16:57:00 lock piece-6 exit=0 LOCK_WRITTEN piece=piece-6 cases=464 protected=131
+16:57:03 lock piece-7 exit=0 LOCK_WRITTEN piece=piece-7 cases=179 protected=118
+16:57:05 lock piece-8 exit=0 LOCK_WRITTEN piece=piece-8 cases=32 protected=92
+16:57:08 lock piece-9 exit=0 LOCK_WRITTEN piece=piece-9 cases=78 protected=105
+16:57:10 lock piece-10 exit=0 LOCK_WRITTEN piece=piece-10 cases=32 protected=82
+16:57:14 lock piece-11 exit=0 LOCK_WRITTEN piece=piece-11 cases=242 protected=43
+16:57:21 lock piece-13 exit=0 LOCK_WRITTEN piece=piece-13 cases=1226 protected=156
+16:57:23 lock piece-15 exit=0 LOCK_WRITTEN piece=piece-15 cases=29 protected=104
+16:57:26 lock piece-16 exit=0 LOCK_WRITTEN piece=piece-16 cases=67 protected=103
+16:57:28 lock piece-17 exit=0 LOCK_WRITTEN piece=piece-17 cases=79 protected=104
+16:57:32 lock piece-18 exit=0 LOCK_WRITTEN piece=piece-18 cases=106 protected=127
+16:57:34 tests' commit exit=0 28b72b62 test(temel stage 1, piece 18): who works, the menu and the re
+17:01:42 red check piece-18 at 28b72b62 exit=1 LOCK_RED piece=piece-18 lock=28b72b62db91c73ac24bb9961cbaf6f53b1e467d candidate=abd95338b3
+17:02:51 red check piece-15 at 28b72b62 exit=1 LOCK_RED piece=piece-15 lock=28b72b62db91c73ac24bb9961cbaf6f53b1e467d candidate=771626700c
+17:06:33 red check piece-6 at 28b72b62 exit=1 LOCK_RED piece=piece-6 lock=28b72b62db91c73ac24bb9961cbaf6f53b1e467d candidate=771626700cd
+17:07:48 proof exit=0 BENCH_PROOF_GREEN rev=cdfdc015727ab33f13c4daa4f804121a400167e4 tree=differs steps=24 seconds=75
+17:07:50 code's commit exit=0 e65b385b feat(temel stage 1, piece 18): the shape — who works, what wo
+17:07:53 typecheck exit=0
+17:50:25 verify --all exit=0 LOCKS_GREEN pieces=16
+18:33:47 battery exit=0       Tests  3594 passed (3594)
+18:42:22 tools:test exit=1       Tests  2 failed | 965 passed (967)
+18:42:22 STOP: tools:test —  FAIL  tools/tests/hooks/opening-budget.test.ts > the repository as it stands > keeps the opening inside every budget, and reports the global skills without jud; FAIL  tools/tests/hooks/session-start-fits.test.ts > the hook as it stands > delivers the position whole: every rule passes;

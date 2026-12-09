@@ -1,0 +1,34 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 565ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-cOBrKd/candidate/foundation/tests
+
+ ↓ identity/without-the-bench.test.ts (9 tests | 9 skipped)
+ ↓ identity/the-ninth-file-on-a-fresh-instance.test.ts (9 tests | 9 skipped)
+ ↓ identity/the-way-in-on-a-fresh-instance.test.ts (40 tests | 40 skipped)
+ ↓ identity/the-topic-on-a-fresh-instance.test.ts (9 tests | 9 skipped)
+
+ Test Files  4 skipped (4)
+      Tests  67 skipped (67)
+   Start at  16:57:24
+   Duration  755ms (transform 173ms, setup 0ms, collect 355ms, tests 0ms, environment 1ms, prepare 121ms)
+
+CASE added foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > chain up (the real chain) → CHAIN_GREEN applied=4 standing=13 functions=4 reference=3 — its tenth to thirteenth files and its vocabularies beside the nine: the functions pass gives the doors their bodies (count 1)
+CASE removed foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts > piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run > chain up (the real chain) → CHAIN_GREEN applied=2 standing=11 functions=4 reference=3 — its tenth and eleventh files and its vocabularies beside the nine: the functions pass gives the doors their bodies (count 1)
+PROTECTED changed foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts
+PROTECTED changed foundation/tests/principals/fixtures/the-claims.ts
+PROTECTED changed foundation/tests/principals/fixtures/the-principals.ts
+PROTECTED changed foundation/tests/snapshot/fixtures/the-chains.ts
+LOCK_WRITTEN piece=piece-16 cases=67 protected=103

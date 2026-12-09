@@ -1,0 +1,74 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 560ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-oewNej/candidate/foundation/tests
+
+ ↓ snapshot/without-the-bench.test.ts (46 tests | 46 skipped)
+ ↓ upgrade/upgraded.test.ts (13 tests | 13 skipped)
+ ↓ upgrade/chain-at-bent.test.ts (18 tests | 18 skipped)
+ ↓ upgrade/chain-at.test.ts (24 tests | 24 skipped)
+ ↓ snapshot/a-file-left-out.test.ts (6 tests | 6 skipped)
+ ↓ upgrade/clean.test.ts (5 tests | 5 skipped)
+ ↓ snapshot/on-a-fresh-instance.test.ts (68 tests | 68 skipped)
+ ↓ outside/the-third-file-on-a-fresh-instance.test.ts (8 tests | 8 skipped)
+ ↓ outside/on-a-fresh-instance.test.ts (28 tests | 28 skipped)
+ ↓ upgrade/without-the-bench.test.ts (102 tests | 102 skipped)
+ ↓ outside/without-the-bench.test.ts (146 tests | 146 skipped)
+
+ Test Files  11 skipped (11)
+      Tests  464 skipped (464)
+   Start at  16:56:57
+   Duration  1.99s (transform 327ms, setup 0ms, collect 887ms, tests 0ms, environment 1ms, prepare 340ms)
+
+CASE added foundation/tests/outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third to thirteenth files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in (count 1)
+CASE added foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts > piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 chain up (the real chain) → CHAIN_GREEN, its third to thirteenth files applied, its four doors made and its three vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the four doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid (count 1)
+CASE added foundation/tests/outside/without-the-bench.test.ts > A the three expected texts obey the outside text's form > the further root, assembled, reads with no offence: revision B's sixteen schema files, then 9006 (count 1)
+CASE added foundation/tests/snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=13 standing=13 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL (count 1)
+CASE added foundation/tests/snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 to ledger 13 stand before ledger 2 (count 1)
+CASE added foundation/tests/snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > fixture: the real thirteen, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 15 stand before ledger 2 (count 1)
+CASE added foundation/tests/upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=16 standing=16 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL (count 1)
+CASE added foundation/tests/upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > its ledger carries each schema file's SHA-256, as the runner writes it: the real thirteen, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 to ledger 16 stand before ledger 2 (count 1)
+CASE added foundation/tests/upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > B's root and C's, assembled, read with no offence: sixteen and seventeen schema files, A's five function files — its own three and the real chain's two it carries since piece 16 — with B's two, B's reference file beside the real chain's three A carries since piece 17 (count 1)
+CASE removed foundation/tests/outside/on-a-fresh-instance.test.ts > piece 6c — what a build changes outside os, on a fresh instance, in order > B.2 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; outside --before <fresh> prints expected/real.outside.txt, byte for byte; --check → OUTSIDE_EQUAL lines=26; what the chain made is read, marked in (count 1)
+CASE removed foundation/tests/outside/the-third-file-on-a-fresh-instance.test.ts > piece 7b — the chain's third file on shapes the bench does not hold, on a fresh instance, in order > C1 chain up (the real chain) → CHAIN_GREEN, its third to eleventh files applied, its four doors made and its three vocabularies filled; read again by the test's own query: the two procedures, the open form and the function and the procedure of one name — both of them, each as its own kind — are closed and handed by name to the platform's 16 roles and the quoted role, the function that was lent keeps authenticated's grant option; the restricted form, the invoker function, the function of os_chain and the one in os_owner's schema stand as they stood; the routines of the database that differ — ACL, oid or owner — are those six, the four doors, new in os, and the clock's five functions, new in os_clock, and no other, each of the six keeping its oid (count 1)
+CASE removed foundation/tests/outside/without-the-bench.test.ts > A the three expected texts obey the outside text's form > the further root, assembled, reads with no offence: revision B's fourteen schema files, then 9006 (count 1)
+CASE removed foundation/tests/snapshot/on-a-fresh-instance.test.ts > piece 6a — the snapshot on a fresh instance, in order: clean, and every change seen > B.1 clean: chain up (the real chain, no --root) → CHAIN_GREEN applied=11 standing=11 functions=4 reference=3; snapshot --check expected/real.snapshot.txt → SNAPSHOT_EQUAL (count 1)
+CASE removed foundation/tests/snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > fixture: the real eleven, then the fixture's own — in the text's order of bytes, where ledger 10 to ledger 13 stand before ledger 2 (count 1)
+CASE removed foundation/tests/snapshot/without-the-bench.test.ts > A.3 the texts carry the chains' ledger: each schema file's SHA-256, as the runner writes it (SPEC §7) > real: the files of db/schema, by position — in the text's order of bytes, where ledger 10 and ledger 11 stand before ledger 2 (count 1)
+CASE removed foundation/tests/upgrade/clean.test.ts > piece 6b — B on a fresh instance: clean > B from nothing: chain up --root <B> → CHAIN_GREEN applied=14 standing=14 functions=5 reference=4; snapshot --check expected/b.snapshot.txt → SNAPSHOT_EQUAL (count 1)
+CASE removed foundation/tests/upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > B's root and C's, assembled, read with no offence: fourteen and fifteen schema files, A's five function files — its own three and the real chain's two it carries since piece 16 — with B's two, B's reference file beside the real chain's three A carries since piece 17 (count 1)
+CASE removed foundation/tests/upgrade/without-the-bench.test.ts > A.3 b.snapshot.txt: 6a's form, and 6a's fixture text with exactly the lines B's files cause > its ledger carries each schema file's SHA-256, as the runner writes it: the real eleven, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 to ledger 14 stand before ledger 2 (count 1)
+PROTECTED changed foundation/tests/outside/cases/pinned-limits.ts
+PROTECTED changed foundation/tests/outside/cases/the-build.ts
+PROTECTED changed foundation/tests/outside/cases/the-texts.ts
+PROTECTED changed foundation/tests/outside/cases/the-third-file-on-shapes.ts
+PROTECTED changed foundation/tests/snapshot/a-file-left-out.test.ts
+PROTECTED changed foundation/tests/snapshot/cases/clean.ts
+PROTECTED changed foundation/tests/snapshot/cases/routines-policies-grants.ts
+PROTECTED changed foundation/tests/snapshot/cases/the-fixture.ts
+PROTECTED changed foundation/tests/snapshot/cases/the-vocabulary-extension-outside.ts
+PROTECTED changed foundation/tests/snapshot/expected/fixture.snapshot.txt
+PROTECTED changed foundation/tests/snapshot/expected/real.snapshot.txt
+PROTECTED changed foundation/tests/snapshot/fixtures/the-chains.ts
+PROTECTED changed foundation/tests/snapshot/without-the-bench.test.ts
+PROTECTED changed foundation/tests/upgrade/cases/after-c5.ts
+PROTECTED changed foundation/tests/upgrade/cases/the-texts.ts
+PROTECTED changed foundation/tests/upgrade/clean.test.ts
+PROTECTED changed foundation/tests/upgrade/expected/a.rows.txt
+PROTECTED changed foundation/tests/upgrade/expected/b.rows.txt
+PROTECTED changed foundation/tests/upgrade/expected/b.snapshot.txt
+PROTECTED changed foundation/tests/upgrade/fixtures/the-roots.ts
+PROTECTED changed foundation/tests/upgrade/upgraded.test.ts
+LOCK_WRITTEN piece=piece-6 cases=464 protected=131

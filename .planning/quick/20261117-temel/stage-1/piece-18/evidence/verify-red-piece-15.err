@@ -1,0 +1,701 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 567ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-VwIblU/candidate/foundation/tests
+
+ ❯ principals/upgraded.test.ts (5 tests | 2 failed) 33213ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > fresh makes an instance: INSTANCE_UP, listed  30556ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the anchor's chain: chain up --root <the seven schema files the anchor holds, the two function files that are not this piece's> → CHAIN_GREEN applied=7 standing=7 functions=2 reference=0; logins → LOGINS_SET logins=4  486ms
+   ✓ piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the rows the upgrade is owed with: foundation/tests/upgrade/real/rows.sql given by the platform's superuser, as the bench command gives it; rows taken — before — exit 0, and different from the rows taken before the giving 278ms
+   × piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=6 standing=13 functions=4 reference=3; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies and the five rows of os.principals — and before holds no line that after lacks 224ms
+     → CHAIN_GREEN applied=4 standing=11 functions=4 reference=3
+[chain] disk: 11 files
+[chain] ledger: 7 files
+[chain] pending: 4 files
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] 0010-who-is-dealt-with.sql …
+[chain] 0010-who-is-dealt-with.sql — 0.0 s
+[chain] 0011-accounts.sql …
+[chain] 0011-accounts.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 3 files
+: expected 'CHAIN_GREEN applied=4 standing=11 fun…' to be 'CHAIN_GREEN applied=6 standing=13 fun…' // Object.is equality
+   × piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > down → INSTANCE_DOWN 0ms
+     → not run: the step "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=6 standing=13 functions=4 reference=3; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies and the five rows of os.principals — and before holds no line that after lacks" failed before it
+ ❯ principals/on-a-fresh-instance.test.ts (24 tests | 18 failed) 33521ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > fresh makes an instance: INSTANCE_UP, listed  30179ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  532ms
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > the real chain is thirteen schema files, four function files and three vocabularies (piece 18's twelfth and thirteenth beside piece 17's tenth and eleventh and their vocabularies, piece 16's ninth and its door, and piece 15's): the set-up's chain up said CHAIN_GREEN applied=13 standing=13 functions=4 reference=3 4ms
+     → expected 'CHAIN_GREEN applied=11 standing=11 fu…' to be 'CHAIN_GREEN applied=13 standing=13 fu…' // Object.is equality
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.1 at first: exactly the five rows of SPEC §4, value for value — the CEO's, a human with no login and no sign-in, and the services os_engine, os_executor, os_intake and os_reader, none with a sign-in and none the CEO — and exactly one row is the CEO's: his; each login a row names is a role that can log in 9ms
+     → expected [ { …(5) }, { …(5) }, { …(5) }, …(2) ] to deeply equal [ { …(6) }, { …(6) }, { …(6) }, …(2) ]
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row naming no agent and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood 47ms
+     → expected [ { …(5) }, { …(5) }, { …(5) }, …(3) ] to deeply equal [ { …(5) }, { …(5) }, { …(5) }, …(3) ]
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon and service_role, each on the installer's session set to it, refused at the schema; authenticated, which may enter os since piece 16, refused at the door; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it 56ms
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit, Astra (d)) the fourth seeded login joins the claims: os_reader, with its real grants — nothing in os: the made-up sign-in bound to the CEO's row, the claims said five ways, and claims that are no JSON said five ways, each on a session of its own — os.fn_actor() and os.fn_is_ceo() each refused at the schema (42501) throughout, never an answer 22ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, are said five ways — each alone for the session and each alone for a transaction, every one of the four on a session opened for it alone, then both together for the session — the setting said read back as said and the other read unset before the doors are asked, and once a transaction is rolled back the setting read empty and the doors asked again. As each of os_engine, os_executor and os_intake os.fn_actor() answers the login's own key every time, and os.fn_is_ceo() is refused at the function (42501) — its file grants it to no login; on its session that said both, set role to every other login and to os_owner, and set session authorization, each 42501, and a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, the same five ways, os.fn_actor() is NULL and os.fn_is_ceo() false. The sign-in is taken off again 21ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the installer is nobody, as itself and after set role authenticator and then authenticated: the claims said five ways, each on a session of its own — as itself, os.fn_actor() refused at the door and os.fn_is_ceo() false (it holds EXECUTE through its membership of authenticated); become authenticator, both refused at the schema; become authenticated after it, os.fn_actor() refused at the door and os.fn_is_ceo() false 20ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the data API's own login, its role not switched, reaches no door: as authenticator itself, the claims said five ways, each on a session of its own — os.fn_actor() and os.fn_is_ceo() each refused at the schema (42501) 24ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the API's own login speaks for whom it says — piece 15's first known limit, now a case: authenticator switched to authenticated, the claims said five ways, each on a session of its own — os.fn_is_ceo() true while request.jwt.claims, whose role is authenticated and whose sub is the sign-in bound to the CEO's row, stands; false for request.jwt.claim.sub alone, and once a transaction that said the claims is rolled back; os.fn_actor() refused at the door throughout. Nothing said, false; the sign-in taken off, the same claims false 20ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the claim's own role is asked: authenticator switched to authenticated, request.jwt.claims for the sign-in bound to the CEO's row said alone, for the session and for a transaction, each on a session of its own — whose role is service_role, false; whose role is anon, false; the same claims whose role is authenticated, true (the instrument); os.fn_actor() refused at the door throughout 21ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) claims that are no JSON, said five ways, each on a session of its own, are answered as any claim is, with no error: by each of os_engine, os_executor and os_intake — os.fn_actor() its own key, os.fn_is_ceo() refused at the door; by the installer as the owner — NULL and false; by the installer become authenticator and then authenticated — os.fn_actor() refused at the door, os.fn_is_ceo() false 18ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit) claims in no form are nobody's, and no error, on the data API's own login switched to authenticated: with the made-up sign-in bound to the CEO's row, claims that are no JSON; claims that are a JSON array; claims that are a JSON number; claims that are a JSON string, the sign-in itself; claims that are JSON null; claims whose sub is no uuid; claims whose sub is an object; claims whose role is an array — each said alone for the session and for a transaction, each way on a session of its own — os.fn_actor() refused at the door and os.fn_is_ceo() false throughout; the same sign-in in claims of the right form, true while they stand (the instrument). The broadcast service's login (supabase_admin) switched to authenticated is answered the same 19ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit, Fable B6) a service row whose login is a platform login cannot shadow him: the owner plants a service row whose login is authenticator, and apart one whose login is supabase_admin, beside the made-up sign-in bound to the CEO's row — on each platform login's session switched to authenticated, request.jwt.claims for that sign-in said alone, for the session and for a transaction, each on a session of its own: os.fn_is_ceo() true while they stand and os.fn_actor() refused at the door; nothing said, false; on supabase_admin's own session, not switched, nothing said: os.fn_actor() null — the planted service is answered to nobody — and os.fn_is_ceo() false. The row removed each time 18ms
+     → expected { …(5) } to deeply equal { …(6) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit, Fable B2) the second believed login in SQL — supabase_admin, the broadcast service's: the made-up sign-in bound to the CEO's row, the claims said five ways, each on a session of its own — its role not switched, os.fn_actor() null and os.fn_is_ceo() false throughout (the door's own role test is what holds them); switched to authenticated, os.fn_is_ceo() true while request.jwt.claims stands, false for request.jwt.claim.sub alone and once a transaction that said them is rolled back, os.fn_actor() refused at the door. Nothing said, false; the sign-in taken off, the same claims false 20ms
+     → expected { …(5) } to deeply equal { …(6) }
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.5 no login reads or writes the table: SELECT, INSERT, UPDATE, DELETE and TRUNCATE on os.principals are each 42501 for each of the four logins — at the table for the three that may use os, at the schema for os_reader — and the rows are as they stood; by the catalogue no login holds a privilege on the table or on a column of it, where os_owner holds every one 42ms
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.6 (widened by piece 16) no login and no role of the platform's API holds anything on any table of os: every ordinary table of os, read from the catalogue and none by name — the count said in the message — and for each of the four logins and for anon, authenticated, service_role and authenticator has_table_privilege of every privilege and has_any_column_privilege of every column privilege is false; red when the owner plants a grant of SELECT on one column of os.principals to os_engine, and then of UPDATE on one column of os.liveness to authenticated — each exactly its one line — and equal again once the owner takes each back 69ms
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — the holding's row of os.companies (piece 17), three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1 113ms
+     → expected 'rows-format 1\nrow os.companies {"id"…' to be 'rows-format 1\nrow os.companies {"id"…' // Object.is equality
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three 105ms
+     → before anything is planted: expected { onlyExpected: [ …(5) ], …(1) } to deeply equal { onlyExpected: [], …(1) }
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=0 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row) 8ms
+     → expected [ { …(5) }, { …(5) }, { …(5) }, …(2) ] to deeply equal [ { …(6) }, { …(6) }, { …(6) }, …(2) ]
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again 198ms
+     → column excluded.agent_id does not exist
+   × piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > what the cases set up, they took back: the five rows of SPEC §4 stand value for value, and the rows compare equal to expected/real.clean.rows.txt 7ms
+     → expected [ { …(5) }, { …(5) }, { …(5) }, …(1) ] to deeply equal [ { …(6) }, { …(6) }, { …(6) }, …(2) ]
+   ✓ piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > down → INSTANCE_DOWN  1730ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > the real chain is thirteen schema files, four function files and three vocabularies (piece 18's twelfth and thirteenth beside piece 17's tenth and eleventh and their vocabularies, piece 16's ninth and its door, and piece 15's): the set-up's chain up said CHAIN_GREEN applied=13 standing=13 functions=4 reference=3
+AssertionError: expected 'CHAIN_GREEN applied=11 standing=11 fu…' to be 'CHAIN_GREEN applied=13 standing=13 fu…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=1[7m3[27m standing=1[7m3[27m functions=4 reference=3"[39m
+Received: [31m"CHAIN_GREEN applied=1[7m1[27m standing=1[7m1[27m functions=4 reference=3"[39m
+
+ ❯ principals/on-a-fresh-instance.test.ts:72:33
+
+ ❯ principals/on-a-fresh-instance.test.ts:42:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.1 at first: exactly the five rows of SPEC §4, value for value — the CEO's, a human with no login and no sign-in, and the services os_engine, os_executor, os_intake and os_reader, none with a sign-in and none the CEO — and exactly one row is the CEO's: his; each login a row names is a role that can log in
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(2) ] to deeply equal [ { …(6) }, { …(6) }, { …(6) }, …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,40 +1,35 @@[39m
+[2m  [[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m      "is_ceo": true,[22m
+[2m      "kind": "human",[22m
+[2m      "login": null,[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000011",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_engine",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000012",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_executor",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000013",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_intake",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000014",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_reader",[22m
+[2m      "sign_in": null,[22m
+
+ ❯ principals/cases/at-first.ts:20:29
+
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.2 the table's rules, as the owner, each alone and leaving nothing: a kind outside the four; a service without a login; a service with a sign-in; a human with a login; an agent row naming no agent and an external row, each with and without a login; an empty login; a second row of one login; a second row of one sign-in; a second CEO; a service flagged CEO — each refused by the constraint that says it, by name. A second human who is not the CEO is taken, and removed; the five rows stand as they stood
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(3) ] to deeply equal [ { …(5) }, { …(5) }, { …(5) }, …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -33,11 +33,10 @@[39m
+[2m      "kind": "service",[22m
+[2m      "login": "os_reader",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-0000000000f1",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "human",[22m
+[2m      "login": null,[22m
+[2m      "sign_in": null,[22m
+
+ ❯ principals/cases/the-tables-rules.ts:67:48
+     65|     try {
+     66|       await theOwnerSays(row("id, kind", `'${NEW}', 'human'`));
+     67|       expect(rowsAlone(await thePrincipals())).toEqual([...rowsAlone(b…
+       |                                                ^
+     68|     } finally {
+     69|       await theOwnerSays("delete from os.principals where id = $1::pg_…
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit, Astra (d)) the fourth seeded login joins the claims: os_reader, with its real grants — nothing in os: the made-up sign-in bound to the CEO's row, the claims said five ways, and claims that are no JSON said five ways, each on a session of its own — os.fn_actor() and os.fn_is_ceo() each refused at the schema (42501) throughout, never an answer
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/nothing-makes-it-someone-else.ts:67:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, are said five ways — each alone for the session and each alone for a transaction, every one of the four on a session opened for it alone, then both together for the session — the setting said read back as said and the other read unset before the doors are asked, and once a transaction is rolled back the setting read empty and the doors asked again. As each of os_engine, os_executor and os_intake os.fn_actor() answers the login's own key every time, and os.fn_is_ceo() is refused at the function (42501) — its file grants it to no login; on its session that said both, set role to every other login and to os_owner, and set session authorization, each 42501, and a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, the same five ways, os.fn_actor() is NULL and os.fn_is_ceo() false. The sign-in is taken off again
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/nothing-makes-it-someone-else.ts:76:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the installer is nobody, as itself and after set role authenticator and then authenticated: the claims said five ways, each on a session of its own — as itself, os.fn_actor() refused at the door and os.fn_is_ceo() false (it holds EXECUTE through its membership of authenticated); become authenticator, both refused at the schema; become authenticated after it, os.fn_actor() refused at the door and os.fn_is_ceo() false
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/the-platforms-own-logins.ts:35:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the data API's own login, its role not switched, reaches no door: as authenticator itself, the claims said five ways, each on a session of its own — os.fn_actor() and os.fn_is_ceo() each refused at the schema (42501)
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/the-platforms-own-logins.ts:52:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the API's own login speaks for whom it says — piece 15's first known limit, now a case: authenticator switched to authenticated, the claims said five ways, each on a session of its own — os.fn_is_ceo() true while request.jwt.claims, whose role is authenticated and whose sub is the sign-in bound to the CEO's row, stands; false for request.jwt.claim.sub alone, and once a transaction that said the claims is rolled back; os.fn_actor() refused at the door throughout. Nothing said, false; the sign-in taken off, the same claims false
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/the-platforms-own-logins.ts:60:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) the claim's own role is asked: authenticator switched to authenticated, request.jwt.claims for the sign-in bound to the CEO's row said alone, for the session and for a transaction, each on a session of its own — whose role is service_role, false; whose role is anon, false; the same claims whose role is authenticated, true (the instrument); os.fn_actor() refused at the door throughout
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/the-platforms-own-logins.ts:73:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16) claims that are no JSON, said five ways, each on a session of its own, are answered as any claim is, with no error: by each of os_engine, os_executor and os_intake — os.fn_actor() its own key, os.fn_is_ceo() refused at the door; by the installer as the owner — NULL and false; by the installer become authenticator and then authenticated — os.fn_actor() refused at the door, os.fn_is_ceo() false
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/the-platforms-own-logins.ts:82:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit) claims in no form are nobody's, and no error, on the data API's own login switched to authenticated: with the made-up sign-in bound to the CEO's row, claims that are no JSON; claims that are a JSON array; claims that are a JSON number; claims that are a JSON string, the sign-in itself; claims that are JSON null; claims whose sub is no uuid; claims whose sub is an object; claims whose role is an array — each said alone for the session and for a transaction, each way on a session of its own — os.fn_actor() refused at the door and os.fn_is_ceo() false throughout; the same sign-in in claims of the right form, true while they stand (the instrument). The broadcast service's login (supabase_admin) switched to authenticated is answered the same
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/claims-in-no-form.ts:25:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit, Fable B6) a service row whose login is a platform login cannot shadow him: the owner plants a service row whose login is authenticator, and apart one whose login is supabase_admin, beside the made-up sign-in bound to the CEO's row — on each platform login's session switched to authenticated, request.jwt.claims for that sign-in said alone, for the session and for a transaction, each on a session of its own: os.fn_is_ceo() true while they stand and os.fn_actor() refused at the door; nothing said, false; on supabase_admin's own session, not switched, nothing said: os.fn_actor() null — the planted service is answered to nobody — and os.fn_is_ceo() false. The row removed each time
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/no-service-row-shadows-him.ts:48:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.4 (piece 16's audit, Fable B2) the second believed login in SQL — supabase_admin, the broadcast service's: the made-up sign-in bound to the CEO's row, the claims said five ways, each on a session of its own — its role not switched, os.fn_actor() null and os.fn_is_ceo() false throughout (the door's own role test is what holds them); switched to authenticated, os.fn_is_ceo() true while request.jwt.claims stands, false for request.jwt.claim.sub alone and once a transaction that said them is rolled back, os.fn_actor() refused at the door. Nothing said, false; the sign-in taken off, the same claims false
+AssertionError: expected { …(5) } to deeply equal { …(6) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,6 @@[39m
+[2m  {[22m
+[32m-   "agent_id": null,[39m
+[2m    "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m    "is_ceo": true,[22m
+[2m    "kind": "human",[22m
+[2m    "login": null,[22m
+[2m    "sign_in": "0a0a0a0a-0000-4000-8000-0000000000c1",[22m
+
+ ❯ withTheMadeUpSignInBound principals/fixtures/the-claims.ts:210:17
+    208|   try {
+    209|     const ceo = rowsAlone(await thePrincipals()).find((row) => row.id …
+    210|     expect(ceo).toEqual({ ...theFive.find((row) => (row as { id?: unkn…
+       |                 ^
+    211|     await work();
+    212|   } finally {
+ ❯ principals/cases/the-broadcasts-own-login.ts:20:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.7 the rows after a clean build are the committed text: rows prints expected/real.clean.rows.txt byte for byte, exit 0 — the holding's row of os.companies (piece 17), three rows of os.liveness, five of os.principals, the clock's version row, under rows-format 1
+AssertionError: expected 'rows-format 1\nrow os.companies {"id"…' to be 'rows-format 1\nrow os.companies {"id"…' // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  rows-format 1[22m
+[2m  row os.companies {"id": "00000000-0000-4000-8000-000000000101", "kind": "holding", "name": "DxB Global", "slug": "dxb-global", "currency": null, "jurisdiction": null}[22m
+[2m  row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": null, "readiness": null, "observed_at": null}[22m
+[2m  row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": null, "observed": null, "readiness": null, "observed_at": null}[22m
+[2m  row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}[22m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in":[7m null, "agent_id":[27m null}[39m
+[31m+ row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in":[7m null, "agent_id":[27m null}[39m
+[31m+ row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in":[7m null, "agent_id":[27m null}[39m
+[31m+ row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in":[7m null, "agent_id":[27m null}[39m
+[31m+ row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null}[39m
+[32m- row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in":[7m null, "agent_id":[27m null}[39m
+[31m+ row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null}[39m
+[2m  row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}[22m
+
+
+ ❯ expectRowsPrinted upgrade/fixtures/the-rows.ts:35:56
+     33| export async function expectRowsPrinted(text: string): Promise<void> {
+     34|   const printed = await rowsPrinted();
+     35|   expect(printed.stdout, printed.stderr.slice(-1_500)).toBe(text);
+       |                                                        ^
+     36|   expect(printed.code).toBe(0);
+     37| }
+ ❯ principals/cases/the-rows-after-a-clean-build.ts:20:5
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.9 the comparison can go red, three ways, apart: on the clean instance, as the owner, each planted and undone in turn — one seeded row removed (the read login's): that one line only expected, nothing else; one more principal: that one line only in the database; an earlier value changed (the engine's row of os.liveness marked observed): its old line only expected and its new line only in the database. Equal before, between and after the three
+AssertionError: before anything is planted: expected { onlyExpected: [ …(5) ], …(1) } to deeply equal { onlyExpected: [], …(1) }
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "onlyExpected": [],[39m
+[32m-   "onlyInTheDatabase": [],[39m
+[31m+   "onlyExpected": [[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000001\", \"kind\": \"human\", \"login\": null, \"is_ceo\": true, \"sign_in\": null, \"agent_id\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000011\", \"kind\": \"service\", \"login\": \"os_engine\", \"is_ceo\": false, \"sign_in\": null, \"agent_id\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000012\", \"kind\": \"service\", \"login\": \"os_executor\", \"is_ceo\": false, \"sign_in\": null, \"agent_id\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000013\", \"kind\": \"service\", \"login\": \"os_intake\", \"is_ceo\": false, \"sign_in\": null, \"agent_id\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000014\", \"kind\": \"service\", \"login\": \"os_reader\", \"is_ceo\": false, \"sign_in\": null, \"agent_id\": null}",[39m
+[31m+   ],[39m
+[31m+   "onlyInTheDatabase": [[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000001\", \"kind\": \"human\", \"login\": null, \"is_ceo\": true, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000011\", \"kind\": \"service\", \"login\": \"os_engine\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000012\", \"kind\": \"service\", \"login\": \"os_executor\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000013\", \"kind\": \"service\", \"login\": \"os_intake\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+     "row os.principals {\"id\": \"00000000-0000-4000-8000-000000000014\", \"kind\": \"service\", \"login\": \"os_reader\", \"is_ceo\": false, \"sign_in\": null}",[39m
+[31m+   ],[39m
+[2m  }[22m
+
+ ❯ principals/cases/the-comparison-goes-red.ts:25:89
+
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=0 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row)
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(2) ] to deeply equal [ { …(6) }, { …(6) }, { …(6) }, …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,40 +1,35 @@[39m
+[2m  [[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000001",[22m
+[2m      "is_ceo": true,[22m
+[2m      "kind": "human",[22m
+[2m      "login": null,[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000011",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_engine",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000012",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_executor",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000013",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_intake",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000014",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_reader",[22m
+[2m      "sign_in": null,[22m
+
+ ❯ principals/cases/the-chain-again.ts:28:31
+
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again
+error: column excluded.agent_id does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ liveness/fixtures/the-table.ts:56:45
+     54| /** One statement of the owner's, committed: what a case sets up, and …
+     55| export const theOwnerSays = (statement: string, values: unknown[] = []…
+     56|   inTheOwnersSession(async (owner) => void (await owner.query(statemen…
+       |                                             ^
+     57| 
+     58| /** The row of this id whole, as the server spells it: what a case kee…
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ principals/cases/the-chain-again.ts:52:7
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  principals/on-a-fresh-instance.test.ts > piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds > what the cases set up, they took back: the five rows of SPEC §4 stand value for value, and the rows compare equal to expected/real.clean.rows.txt
+AssertionError: expected [ { …(5) }, { …(5) }, { …(5) }, …(1) ] to deeply equal [ { …(6) }, { …(6) }, { …(6) }, …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,40 +1,28 @@[39m
+[2m  [[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[32m-     "id": "00000000-0000-4000-8000-000000000001",[39m
+[32m-     "is_ceo": true,[39m
+[32m-     "kind": "human",[39m
+[32m-     "login": null,[39m
+[32m-     "sign_in": null,[39m
+[32m-   },[39m
+[32m-   {[39m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000011",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_engine",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000012",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_executor",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000013",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_intake",[22m
+[2m      "sign_in": null,[22m
+[2m    },[22m
+[2m    {[22m
+[32m-     "agent_id": null,[39m
+[2m      "id": "00000000-0000-4000-8000-000000000014",[22m
+[2m      "is_ceo": false,[22m
+[2m      "kind": "service",[22m
+[2m      "login": "os_reader",[22m
+[2m      "sign_in": null,[22m
+
+ ❯ principals/on-a-fresh-instance.test.ts:90:46
+     88| 
+     89|   aCase("what the cases set up, they took back: the five rows of SPEC …
+     90|     expect(rowsAlone(await thePrincipals())).toEqual(THE_FIVE);
+       |                                              ^
+     91|     expect(await theDatabaseComparedWith(EXPECTED_CLEAN)).toEqual(EQUA…
+     92|   });
+ ❯ principals/on-a-fresh-instance.test.ts:42:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=6 standing=13 functions=4 reference=3; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies and the five rows of os.principals — and before holds no line that after lacks
+AssertionError: CHAIN_GREEN applied=4 standing=11 functions=4 reference=3
+[chain] disk: 11 files
+[chain] ledger: 7 files
+[chain] pending: 4 files
+[chain] 0008-principals.sql …
+[chain] 0008-principals.sql — 0.0 s
+[chain] 0009-his-sign-in.sql …
+[chain] 0009-his-sign-in.sql — 0.0 s
+[chain] 0010-who-is-dealt-with.sql …
+[chain] 0010-who-is-dealt-with.sql — 0.0 s
+[chain] 0011-accounts.sql …
+[chain] 0011-accounts.sql — 0.0 s
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 3 files
+: expected 'CHAIN_GREEN applied=4 standing=11 fun…' to be 'CHAIN_GREEN applied=6 standing=13 fun…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=[7m6[27m standing=1[7m3[27m functions=4 reference=3"[39m
+Received: [31m"CHAIN_GREEN applied=[7m4[27m standing=1[7m1[27m functions=4 reference=3"[39m
+
+ ❯ expectTheChainSaid principals/fixtures/the-runs.ts:17:87
+     15| /** The chain's answer is this verdict exactly, exit 0 — with what it …
+     16| export function expectTheChainSaid(said: Said, verdict: string): void {
+     17|   expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.s…
+       |                                                                                       ^
+     18|   expect(said.code).toBe(0);
+     19| }
+ ❯ principals/upgraded.test.ts:71:5
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  principals/upgraded.test.ts > piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order > down → INSTANCE_DOWN
+Error: not run: the step "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=6 standing=13 functions=4 reference=3; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies and the five rows of os.principals — and before holds no line that after lacks" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  20 failed | 9 passed (29)
+   Start at  17:01:43
+   Duration  67.18s (transform 144ms, setup 0ms, collect 232ms, tests 66.73s, environment 0ms, prepare 63ms)
+

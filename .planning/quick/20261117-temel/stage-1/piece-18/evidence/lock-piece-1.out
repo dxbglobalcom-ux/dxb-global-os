@@ -1,0 +1,53 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 569ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-r5fA0U/candidate/foundation/tests
+
+ ↓ bench/pure-decisions.test.ts (39 tests | 39 skipped)
+ ↓ bench/closed-to-the-environment.test.ts (55 tests | 55 skipped)
+ ↓ bench/the-ceo-step.test.ts (18 tests | 18 skipped)
+ ↓ bench/instance.test.ts (18 tests | 18 skipped)
+ ↓ bench/removal-authority.test.ts (25 tests | 25 skipped)
+ ↓ bench/the-ceo-step-and-the-sign-in-service.test.ts (8 tests | 8 skipped)
+ ↓ bench/the-ceo-step-proves-what-it-binds.test.ts (8 tests | 8 skipped)
+ ↓ bench/no-unchecked-removal.test.ts (24 tests | 24 skipped)
+ ↓ bench/where-a-connect-stopped.test.ts (11 tests | 11 skipped)
+ ↓ bench/the-ceo-step-at-once-and-under-debug.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-connection.test.ts (20 tests | 20 skipped)
+ ↓ bench/planted-on-the-logins.test.ts (9 tests | 9 skipped)
+ ↓ bench/a-change-keeps-the-host-lock.test.ts (6 tests | 6 skipped)
+ ↓ bench/host-lock.test.ts (12 tests | 12 skipped)
+ ↓ bench/status-of.test.ts (15 tests | 15 skipped)
+ ↓ bench/the-removal-proved.test.ts (6 tests | 6 skipped)
+ ↓ bench/what-a-make-meets.test.ts (5 tests | 5 skipped)
+ ↓ bench/instance-unfinished.test.ts (6 tests | 6 skipped)
+ ↓ bench/every-package-is-typechecked.test.ts (7 tests | 7 skipped)
+ ↓ bench/planted-on-the-make.test.ts (4 tests | 4 skipped)
+ ↓ bench/state-directory.test.ts (6 tests | 6 skipped)
+ ↓ bench/guard-decision.test.ts (8 tests | 8 skipped)
+
+ Test Files  22 skipped (22)
+      Tests  316 skipped (316)
+   Start at  16:56:40
+   Duration  4.02s (transform 318ms, setup 0ms, collect 1.49s, tests 0ms, environment 2ms, prepare 808ms)
+
+CASE added foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > chain up (the real chain) → CHAIN_GREEN applied=5 standing=13 functions=4 reference=3: the ninth file and the CEO's door, and the tenth to the thirteenth and the vocabularies beside them; the data API serves os — waited for, 30000 ms at most (count 1)
+CASE added foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the door os.fn_is_ceo() answered false to his fresh session; the row is left bound"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=13 functions=4 reference=3) → CEO_BOUND with that same sign-in. After every call no session of his stands (count 1)
+CASE removed foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > chain up (the real chain) → CHAIN_GREEN applied=3 standing=11 functions=4 reference=3: the ninth file and the CEO's door, and the tenth, the eleventh and their vocabularies beside them; the data API serves os — waited for, 30000 ms at most (count 1)
+CASE removed foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts > piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call > the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr "the door os.fn_is_ceo() answered false to his fresh session; the row is left bound"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=11 functions=4 reference=3) → CEO_BOUND with that same sign-in. After every call no session of his stands (count 1)
+PROTECTED changed foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts
+PROTECTED changed foundation/tests/principals/fixtures/the-claims.ts
+PROTECTED changed foundation/tests/principals/fixtures/the-principals.ts
+LOCK_WRITTEN piece=piece-1 cases=316 protected=89

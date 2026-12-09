@@ -1,7 +1,7 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-the commits of stage 1's piece 17 (2026-12-09): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies. Where this text and the locked
+the commits of stage 1's piece 18 (2026-12-09): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies; `0012` and `0013`, who works, the menu and the register — `0012` the first file that changes a table holding rows. Where this text and the locked
 tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
@@ -109,7 +109,7 @@ role reads the catalogue.
   it back in the same file.
 - A row a login needs — today its row in `os.liveness`, where it is a resident process, and its row in
   `os.principals` — is written by the schema file that makes the login. (The first logins are older than the
-  tables: `0004` writes the three liveness rows, `0008` the four principals.)
+  tables: `0004` writes the three liveness rows, `0008` the five principals — the four logins' and the CEO's.)
 - No range type and no extension in `os`: their functions have no file and turn every run red. No write into
   `realtime.messages`: the row lands in a partition named for the day.
 - A file may set a setting of a platform role, by name, and send the data API its reload notices — `0009` does both
@@ -299,7 +299,7 @@ says a secret is never written), the extensions with their versions and schemas,
 3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
    `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
    texts are equal and the rows are kept. The anchor holds seven schema files; the delivery applies the files after
-   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, and `0011` (`applied=4`). That the rows after it are *exactly* the expected ones — none
+   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, `0011`, `0012`, which adds a column to the table `0008` filled, and `0013` (`applied=6`). That the rows after it are *exactly* the expected ones — none
    missing, none extra, no earlier value changed — is judged by locked cases against hand-written texts
    (`foundation/tests/principals/`, lock `piece-15`), not by this proof, which holds that earlier rows are kept. The proof's parts, and its ways to
    go red, are locked on two revisions of a fixture chain.
@@ -319,10 +319,18 @@ says a secret is never written), the extensions with their versions and schemas,
    vocabulary row is a line of three hand-written texts); `REAL_SCHEMA_FILES`;
    every `applied=`, `standing=`, `functions=` and `reference=` a case spells. The hand-listed roots that stand
    for "the chain as it stood at file N" — the principals' anchor, the bench's first eight, the identity's first
-   nine — keep an empty `reference/`. The fixture chains own names in `os` a real file must not take: `kinds`,
-   `parts`, `parts_view`, `notes`, `ticket_seq`, the type `mood`, `next_ticket`, `parts_touch`. With a relation, a function or a type: the
-   auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`); with rows, the rows' texts of
-   `upgrade/expected/`. **Every later schema file also moves the real chain's own rows proof** in
+   nine — keep an empty `reference/`; the workers' root of the chain at file 11 (`foundation/tests/workers/`, piece 18) is
+   the first that stands after the vocabularies and lists its three by name, as it lists its schema and function
+   files, so that a later piece's file does not reach it. The fixture chains own names in `os` a real file must not take: `kinds`,
+   `parts`, `parts_view`, `notes`, `ticket_seq`, the type `mood`, `next_ticket`, `parts_touch`, the domain `code`, the
+   collation `bytes`, the function `count_parts`. With a relation, a function or a type: the
+   auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`) — and, with an ordinary table, a planted row
+   in `auditor/fixtures/the-rows.ts`, which holds every table at one row or more after the plant; with rows, the rows' texts of
+   `upgrade/expected/`. **A column added to a table that holds rows** moves every exact shape of a row a case spells
+   and every rows' text that prints the table (`0012`: the principals' five rows in three directories), and a fixture
+   used on a root of the chain at an earlier file is told which chain stands (`THE_FIVE_BEFORE_0012`). A case that
+   reads "the tables this piece's files made" is bounded on both sides, by its first and its last file, so that a
+   later piece's tables move no earlier lock. **Every later schema file also moves the real chain's own rows proof** in
    `foundation/tests/principals/` (lock `piece-15`, made again): the count its upgrade case spells
    (`applied=<files after the anchor's seven> standing=<all>`), and — when the file seeds or changes rows — the
    three texts of `principals/expected/`: the rows after a clean build, the rows after the upgrade, and their
@@ -371,7 +379,7 @@ purpose: its read login reads three named schemas, and a fourth is the lead's de
 
 | Open | Until it lands | PLAN §12 row → where |
 |---|---|---|
-| The first change to a populated table | the seeding half landed with `0008` (the rows' texts of `foundation/tests/principals/expected/`). Still open: the first file that changes a table already holding rows builds that table's earlier form with data and carries the change over it; a file that writes into a table whose row security is forced lifts the force and puts it back in the same file | 6b, 14 → stage 1 (`stage-1/BUILD.md` §11) |
+| The first change to a populated table | the seeding half landed with `0008` (the rows' texts of `foundation/tests/principals/expected/`); the changing half with `0012`, which gives `os.principals` a column and rewrites its rule over the rows that stand — the chain as it stood at file 11 built with its rows, the change carried over it, and two red twins (`foundation/tests/workers/`, lock `piece-18`); not proven there: a table changed while a door writes it, a change that rewrites a value, the company's instance. Still open: a file that writes into a table whose row security is forced lifts the force and puts it back in the same file | 6b, 14 → stage 1 (`stage-1/BUILD.md` §11) |
 | What a login needs of the lock functions and `pg_notify()` | granted by name, tried with PUBLIC's taken away; on the company a superuser's grant (§5) | 7b, 10 → stage 1; stage 5 |
 | Temporary objects, large objects and privileged extensions open to every login | the door rule; a stranger's routine in `os` turns the chain red | 5, 13c → stage 5 |
 | Nothing of any runtime logs in as the installer; `alter role all … set` | the installer's login is the chain's alone; the statement is tried on a disposable twin only | 7 → stage 5 |

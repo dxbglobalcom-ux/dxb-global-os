@@ -1,0 +1,30 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 557ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-nx3zSx/candidate/foundation/tests
+
+ ↓ clock/on-a-platform-closed-to-public.test.ts (9 tests | 9 skipped)
+ ↓ clock/on-a-fresh-instance.test.ts (23 tests | 23 skipped)
+
+ Test Files  2 skipped (2)
+      Tests  32 skipped (32)
+   Start at  16:57:09
+   Duration  550ms (transform 164ms, setup 0ms, collect 290ms, tests 0ms, environment 0ms, prepare 99ms)
+
+CASE added foundation/tests/clock/on-a-platform-closed-to-public.test.ts > piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=8 standing=13 functions=4 reference=3 (count 1)
+CASE removed foundation/tests/clock/on-a-platform-closed-to-public.test.ts > piece 10 — on a platform closed to PUBLIC: with PUBLIC's EXECUTE on the 21 advisory-lock functions and pg_notify() taken away before the chain, the chain and the clock run once the superuser gives exactly three grants > T1.9 e. the superuser gives pg_advisory_xact_lock(bigint) to os_owner: chain up goes on from the sixth file → CHAIN_GREEN applied=6 standing=11 functions=4 reference=3 (count 1)
+PROTECTED changed foundation/tests/clock/on-a-platform-closed-to-public.test.ts
+PROTECTED changed foundation/tests/snapshot/fixtures/the-chains.ts
+LOCK_WRITTEN piece=piece-10 cases=32 protected=82

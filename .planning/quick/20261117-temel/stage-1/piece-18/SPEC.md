@@ -81,8 +81,9 @@ yet: the first readers are pieces 20 (a job's type, a part's seat role and named
     unique, a key onto `agents` — and `principals_stands_for_check` gains its third branch: an agent's principal
     names an agent and neither a login nor a sign-in; a human's and a service's name no agent; someone outside is
     still refused (piece 26, BUILD §11). The direction is the plan's ("the sign-in, database login or agent it
-    stands for", §2 C): a principal that stands for nothing cannot be written, while an agent without a principal
-    can — it is nobody and acts through no door. *Why here and not later:* piece 20's actor columns (a job's
+    stands for", §2 C): an agent's principal that names no agent cannot be written and a service's names its
+    login — a human's row alone may stand before its sign-in is bound, as the CEO's does until the install step —
+    while an agent without a principal can: it is nobody and acts through no door. *Why here and not later:* piece 20's actor columns (a job's
     owner, its giver) already name an agent's principal. **It is the chain's first change to a table that holds
     rows** (`the-chain.md` §9, first row; BUILD §11, AS A2): the tests build the table's earlier form — the chain
     as it stood at file 11, the five seeded rows, the CEO's row bound by the install step — and carry the change
@@ -146,8 +147,9 @@ yet: the first readers are pieces 20 (a job's type, a part's seat role and named
 16. **What a book needs is rows, and only tools have rows yet** (§4, (6): "connections, skills and data have no
     rows yet"). `book_tools` names a version and a tool. **Against whose tools the needs check compares it — the owning seat
     role's, or the seat role's of the part that will use the tool, the checker's among them — is piece 24's to
-    decide**; a need that must name its seat role is then a column in this table's key, over the rows piece 30
-    seeds (§7). The other kinds of need arrive each as a table of its own.
+    decide**, with an example of two seats — a master that lacks the check tool and a checker that holds it —
+    before piece 30 seeds the first row: a need that must name its seat role is then a column in this table's key
+    or a table beside it, added while the table is empty (§7, §11). The other kinds of need arrive each as a table of its own.
 17. **The register is two tables: a maker, and a model under its maker.** "A maker is a row, and so is each of its
     models" (§2 G). A model is known by its maker and the maker's own name for it (`maker_ref` — the name the
     maker's runtime takes, with its dots and capitals as the maker writes them, no white space), as a channel is
@@ -198,7 +200,9 @@ difference against the committed snapshot in `evidence/trial-2-snapshot-check.tx
   the first form: `CHAIN_GREEN applied=13 standing=13 functions=4 reference=3`, and a second run `applied=0
   standing=13`.
 - 213 of 216 cases answered as this contract says, each refusal at its own constraint or index, none otherwise;
-  three are readings.
+  three are readings. The file gives each case's statements — eight cases' first statements stand in its shared
+  set-up block — and, for a few, the expectation by its SQLSTATE alone; it is the hand's record, not a transcript
+  of the server's log.
 - **The first change over rows that stand:** the chain to file 11 with the logins, the CEO's row bound and a
   second human's row with a sign-in; then the whole chain — `CHAIN_GREEN applied=2 standing=13 functions=4
   reference=3`, `ROWS_KEPT rows=11 sequences=0`, the rows' text differing only by the new key; his own session
@@ -288,8 +292,8 @@ statement of these cases with the server's own answer; a case is written from th
    among them; someone outside still refused, with and without an agent; an agent a principal stands for cannot be
    removed; an agent's principal cannot be the CEO. **No session is answered an agent's row**: with an agent's
    principal standing, `os.fn_actor()` answers each of the four logins its own seeded row or refuses it as before,
-   the installer refused the function as before, his token his own row and a second account nobody (over HTTP, as
-   piece 16's cases do).
+   the installer refused the function as before; over HTTP, as piece 16's cases do, his token is answered `true`
+   at `rpc/fn_is_ceo` and a second account `false` — the one door a signed-in client may call (§10).
 8. **The job types:** a type accepted with both names; **two types under one owning seat role accepted** (the
    guard against a later unique on the owner, said as that); no owner and one that does not exist; one slug twice
    and the slug's forms; each name empty, padded or absent; a seat role that owns a type cannot be removed.
@@ -413,8 +417,8 @@ the company's instance.
   it (piece 32).
 - The highest version is the book in force: a version cannot be withdrawn by a row here — a newer version is
   signed; a retired or a candidate version as a row is stage 3's.
-- A book's path is refused white space, a start at the root, an empty segment, a closing slash and a segment of
-  dots; a backslash passes. That a file lies there is the reader's to find, against the hash.
+- A book's path is refused white space, a start at the root, an empty segment, a closing slash and a segment that
+  is one dot or two; three dots and a backslash pass. That a file lies there is the reader's to find, against the hash.
 - `maker_ref` is the writer's to choose rightly: the file refuses white space and nothing else, so `GPT-6` and
   `gpt-6` are two rows.
 - Two locales are two columns: a third locale is a schema file.
@@ -489,3 +493,112 @@ older than the piece (C). Taken, all of it in the files before the second trial:
 Not taken: nothing was refused. One reading differs from the auditor's example, said: it wrote the browser check
 as a tool that "can be written true or false"; decision 11 writes it `door`, by the plan's own words for what an
 unwalled seat is denied — a shell and a file tool — and gives what a handler may reach to that handler's contract.
+
+## 10. Corrected during the build (2026-12-09, the lead)
+
+From the three test hands' reports (`evidence/T1-report.md`, `evidence/T2-report.md`, `evidence/T3-report.md`); the
+cases are written to the catalogue, and these sentences of the contract are read with them:
+
+- §5 T1, "every refusal names its constraint or index": a missing value is refused with `23502` and the server names
+  the column, not a constraint — written `23502 column <table>.<column>`, piece 17's form; a tier past the column's
+  range is refused with `22003` before any constraint is asked and names nothing.
+- §5 T1.7, "his token his own row and a second account nobody (over HTTP)": the one door a signed-in client may call
+  is `rpc/fn_is_ceo` — `os.fn_actor()` is refused to it. Over HTTP his token is answered `200 true` and a second
+  account `200 false`, which there cannot be told from "a principal who is not the CEO"; what `os.fn_actor()` itself
+  answers is read on the logins' own sessions and the installer's.
+- §5 T1.4, the three refusals of an unwalled role given a tool whose reach is the machine: each try has a tool of its
+  own. On one pair, as the second trial ran them, a first try wrongly accepted turns the other two into a doubled
+  key — seen when the check was taken out of a copy of the file.
+- §5 T1.6: a case shows why the probe carries its own key onto `seat_roles` — with the pair's key alone a seat role
+  no row holds is taken when the agent is empty.
+- §5 T1.12: the reading is bounded on both sides — the tables made by a schema file numbered after `0011` and not
+  after `0013`, by the transaction of the file's ledger row — and piece 17's own case is bounded the same way
+  (`('0009', '0011']`), so that a later piece's tables move neither lock; each shows, in a transaction rolled back,
+  that a table made by a later file is kept out by the upper bound alone. "`os.principals` holds what it held" is
+  said as piece 15 says it — its owner, its eight privileges held and granted by `os_owner`, no column grant,
+  `agent_id` included; the comparison of before and after is T3's.
+- §5 T1.14: the door named for a model's tier and status is stage 2's policy doors (the model door of piece 37 sets
+  an assignment, not the register's row); the tool turned `door` with its grants is closed by the runner of pieces 32
+  and 39 and stage 3's register, as decision 12 says.
+- §5 T2: the worklist's counts were the reading hand's exactly. Beyond the contract's list: five more files of
+  `foundation/tests/principals` spell a row of `os.principals`; a principals' fixture is also called on the
+  identity's root of the first nine files, where the table has no `agent_id` — it now takes the five rows the
+  standing chain holds, and `THE_FIVE_BEFORE_0012` is written by hand beside `THE_FIVE`; the auditor's plant puts a
+  row in each of the ten tables and takes them out in the keys' reverse order. Roots that keep their earlier form,
+  each "the chain as it stood at file N" or no real chain: the principals' anchor, the bench's first eight, the
+  identity's first nine, the separation's and the outside's first two or three, the clock's stop at the sixth.
+- §3, "no form is new": no new kind of line; `books_path_check` is the first committed line that holds a stored
+  backslash, written doubled by the text's own escape, and it reads back equal.
+- Every hand-written text equalled the catalogue at its first check (`SNAPSHOT_EQUAL lines=1242`, the fixture texts
+  1334 and 1350): no line was taken from the database, and the trial's difference file was opened only afterwards —
+  its 225 and 1 lines are the hand's. 126 test files, 3,560 cases, each run alone with the files present, green,
+  before T3's four files.
+- §5 T3: the root of the chain at file 11 lists its eleven schema files, four function files and three vocabulary
+  files by name — the first hand-listed root that carries vocabularies; the rewritten rule is tried on each of the
+  six rows that stood, not on one; the text of the chain's form at file 11 is the text the last piece committed,
+  kept in the directory (`workers/expected/the-chain-at-file-11.snapshot.txt`, 1018 lines) and held by a case; the
+  twins' copies are byte-equal to the second trial's. Shown beside the twins, uncommitted: the green road delivered
+  a `0012` whose check is `not valid` fails at the snapshot alone, and one that leaves `0008`'s rule in place fails
+  at the rule and at the snapshot.
+- Not made a case: T3's last sentence — what the change over rows does not prove — is a comment of the green file.
+
+## 11. The build's blind pass, and what was taken (2026-12-09)
+
+One blind pass over `28b72b62` and `e65b385b` by GPT-6.2 Sol and GPT-6.2 Astra, each at xhigh, from one brief
+(`blind/BUILD-AUDIT-BRIEF.txt`), with the contract's own audit, the contract's §9 and the measure closed to them
+(`SOL.md`, `ASTRA.md`; set side by side, finding by finding with each citation opened, by a reading hand:
+`AUDITS-SIDE-BY-SIDE.md` — six blocking findings between them, thirty others; a dozen line numbers off, the cited
+text there each time). Both: every owed sentence has its column, key or constraint; no sequence of statements was
+found that leaves a grant row pairing an unwalled seat role with a tool declared `machine`; the texts follow from
+the files; the tests stand before the files and the locks were red for the right reason; the change over standing
+rows is carried and judged. Neither would close the piece as it stood. **No schema file changed for this pass and
+no key of the ten tables has to change**; what was taken is in the tests, the words and the later pieces' rows.
+
+- **Both, A — a signed version is not fixed** (Sol A1, Astra A1): the pin's key carries the book's row and its
+  type, not its number; a pinned version can be renumbered — which also moves "the highest version" — and a
+  standing version's needs can be added to and removed. The contract had asked piece 19 for the path and the hash
+  alone. *Decided:* piece 19's one mechanism holds a book's row whole — job type, version, path, hash — fixed once
+  written; **piece 24's contract names the keeper of a signed version's needs** before its needs check reads them
+  (a version and its needs are published together, and a changed list is a new version). Until then each is a
+  case named OPEN.
+- **Sol, A — the job's probe never tried a job with no type** (A2): under the pair's key alone a job with no type
+  and a book is taken. The probe is rewritten whole — it is what piece 20 copies — with every pairing of an empty
+  and a given type and book, and the check that refuses "no type, a book", which piece 20's table carries (BUILD
+  §11). That a row of the menu could be given the slug `unclear` is a limit, named (§7's reading stands: the menu
+  is his, a door's to keep).
+- **Sol, A — the identity a later record names can be changed** (A3): a model's maker and the maker's name for
+  it, and a tool's slug, under the rows of attempts, calls, grants and needs that name them. *Decided:* fixed once
+  written by piece 19's mechanism, before pieces 21 and 37 store a model's or a tool's key; OPEN cases until then.
+- **Astra, A — whose seat a need is** (A2; Sol B): decision 16 left it to piece 24, and stands so — taken as its
+  sharper form: decided with the two-seat example before piece 30 seeds a row, the key or a table beside it
+  changed while `book_tools` is empty, at no row's cost. Not decided here: the first office's parts are piece
+  20's and 30's, and a key chosen now would be chosen without them. Decision 16's "over the rows piece 30 seeds"
+  had the order backwards and is corrected.
+- **Astra, A — the verdict was not green** (A3; Sol C): `tools:test` 965 of 967 — two cases of the opening's
+  ruler, red on a cut of `.planning/STATE.md` that another job's commits moved during the run; none of this
+  piece's files. The film test named beforehand passed. The second verdict runs after STATE is rewritten at the
+  piece's close and judges a named revision.
+- **The tests' own** (#12, #14 to #21, #26): "nobody but the owner" swept over every role that can log in and
+  every privilege, by membership too; the OPEN cases reading each step; the committing case judged before it
+  commits and its removal by id; his sign-in masked on every path an expectation can print; each of T3's six
+  refusals with an agent of its own; the bytes of the file-11 root's function and vocabulary files pinned; the
+  twin's SQLSTATE shown apart; a slug that begins with a digit accepted.
+- **Words** (#1 to #4, #23 to #25, #29): a principal "that stands for nothing" said exactly (decision 10); §7's
+  dot segments; what the trial's file is; the HTTP reading in §5; a slug is unique within its table — a
+  department and a seat role may share one; BUILD's summary sentence on when the needs check runs. **The
+  catalogue comment of `os.seat_roles` and of `os.seat_role_tools` says "is given no shell and no file tool" where
+  the database holds only what the rows declare** (#1): a committed file is not edited for a comment — the next
+  chain file says both comments again with "declared" (BUILD §11, piece 19).
+- **Given to later contracts, each a row of BUILD §11** (#7 to #11, #30): the browser check's real reach against
+  its `door` row (30, 32, 39, 40); one master chosen at a job's birth and the successor's link at a promotion
+  (24, stage 2); signing and withdrawal of a version (19, 30, stage 3); the tier's measurement source and the
+  rule at a tie (37); the first seeded worker's home with its dated origin (30); the `external` giver (24).
+- **Not run, said** (#5, #6, #13, #24): how a no-break space reads in the POSIX classes on the company's locale;
+  what a concurrent reader meets during `0012`'s five statements; a table made inside a subtransaction (no file
+  makes one; held without the bench); "equal at the first check" is the test hand's report and cannot be shown
+  again.
+
+Where the two disagreed, and what the lead took: whose seat a need is (Astra A, Sol B) — B's substance, A's
+timing: before any row; the verdict's red (Astra A, Sol C) — not this piece's files, and not closed until a green
+run on a named revision; the path's dots (Sol: matches the contract; Astra: §7 says more) — both right, §7
+corrected. Not taken: nothing was refused.
