@@ -7,7 +7,7 @@ Status: designed on his order of 2026-12-09 (planning and design, not installati
 
 ## 0. His correction of 2026-12-09, about 16:40 (conversation) — this stands over what is written below
 
-- **The sample is a showpiece film per sector, made by the holding** — one film per trade (a bakery's advertisement, a gym's, a café's), made as well as the studio can; it is sent to every business of that trade as the example of what the holding makes. Samples made business by business from each one's own photos are not made. (The lead's proposal, not yet answered by him: the business's own name on the film's closing frame.) The same films are the holding's shop window on its site and on every platform profile.
+- **The sample is a showpiece film per sector, made by the holding** — one film per trade (a bakery's advertisement, a gym's, a café's), made as well as the studio can; it is sent to every business of that trade as the example of what the holding makes. Samples made business by business from each one's own photos are not made. With it goes one small touch for that business — its name and logo on the film's closing frame, or one image of its own product (his word, a few minutes later: the mixed form, the small touch included). The same films are the holding's shop window on its site and on every platform profile.
 - **No split test.** Every business receives one mail with the same kind of sample; nothing is sent in two versions to measure one against the other.
 - **Not one trade and one city.** Several trades side by side from the start, in one country, in as many cities as the list gives; what limits the first month is how many mails a new sending address may send a day.
 - Steps 1, 3 and the trial's wording below are read with this.
