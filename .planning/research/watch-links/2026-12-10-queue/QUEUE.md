@@ -14,9 +14,17 @@ atmıştım. Bunlar yani gerçekten bu kanallardan para kazanmamız lazım."
    2026-12-12 09:00). What is left of the week goes to the links: on 2026-12-10 00:50 the account's week stood at
    89 % used and Fable 5.2's own at 95 %. Watching and reading by cheap hands; telling him and the judgement by
    Fable 5.2 until its week ends, then Opus 5.5 at the highest level, said to him when it changes.
-4. **Small things owed, to tell him in the first report:**
-   - STATE's sentence that his Desktop copy of the workbook "is updated on his word" is stale: measured
-     2026-12-10, `~/Desktop/İNCELEMELER/Excel-turbo.xlsx` is byte-identical to the master copy and its tab
-     "Yeni eklenenler" carries the column "İkinci okuma (18 Kas)". Correct the sentence.
-   - The status of YE21, YE22, YE24 and YE25 in the second reading, and whether the tab "Ekim 9-15 linkleri" was
-     walked to its end — a gatherer's lookup; he asked whether that batch was finished.
+4. **Settled the same night (2026-12-10 about 01:00), told to him — nothing owed:**
+   - STATE's stale sentence about his Desktop workbook is corrected: the Desktop copy is the master, byte for byte.
+   - The tab "Yeni eklenenler" has 34 rows; there is no YE22 in the workbook (a gap in the numbering, read in the
+     file itself). YE21 unlazy, YE24 RTK and YE25 Context Mode each carry the second reading's note "Gerek yok" and
+     sit in no board row. One thread stays without a closing record: the October proposal to take unlazy's idea
+     (an acceptance ledger and a stop gate) into W101 for the holding's agents — "No decision given … still open"
+     (`.planning/quick/20261014-tahta-sirasi/HIS-WORDS-2026-10-15.md` 170–174).
+   - The tab "Ekim 9-15 linkleri" (8 rows, EK01–EK08) was re-read on 2026-11-18 with the other three tabs
+     (`../2026-11-18-recheck/rows/e1-a.md`, `e1-b.md`); nothing is recorded as left open.
+5. **Earlier faceless-channel records, for item 2** (a gatherer's lookup, not read by the lead): the nearest is
+   https://www.youtube.com/watch?v=HN_1kEGNu3Y — a drawn faceless YouTube line, in the revenue list
+   (`.planning/research/REVENUE-OPPORTUNITIES.md` 188; B83 H4 #20); also W106 (B83), and the 2026-12-07 notes A26,
+   A16 and A12 (`../2026-12-07-whatsapp/notes/`); his word of 2026-12-07 evening that faceless channels are lines
+   to be built is in `.planning/board-rows/B83.md` 267–279.
