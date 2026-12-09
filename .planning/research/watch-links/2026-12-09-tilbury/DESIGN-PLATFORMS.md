@@ -10,6 +10,13 @@ His order, 2026-12-09 afternoon (conversation): this video is an example of a ki
 
 Status: designed by the lead; **not accepted by him; nothing installed, no account opened, nothing sent.** No blind audit ran; the trial's plan goes through the construction door's audit when he orders it.
 
+## 0. His correction of 2026-12-09, about 16:40 (conversation) — this stands over what is written below
+
+- **The sample is a showpiece film per sector, made by the holding** — one film per trade (a bakery's advertisement, a gym's, a café's), made as well as the studio can; it is sent to every business of that trade as the example of what the holding makes. Samples made business by business from each one's own photos are not made. (The lead's proposal, not yet answered by him: the business's own name on the film's closing frame.) The same films are the holding's shop window on its site and on every platform profile.
+- **No split test.** Every business receives one mail with the same kind of sample; nothing is sent in two versions to measure one against the other.
+- **Not one trade and one city.** Several trades side by side from the start, in one country, in as many cities as the list gives; what limits the first month is how many mails a new sending address may send a day.
+- On the platform door the application carries the trade's showpiece film in place of a sample made for that one client; §4's steps 2 and §6 are read with this.
+
 ## 1. What the second video really shows
 
 - **His memory holds here.** The platform is Upwork. The man applies to posted jobs for 30-second launch films of software products; each application carries two still images of that client's own product made before he is hired; the client answers in the platform's messages, accepts, and pays $1,000 into the platform's escrow before the work starts; the film is made in code by Claude from the client's own screens; one revision; the money is released on approval. He tells the platform's share as 10 %.
