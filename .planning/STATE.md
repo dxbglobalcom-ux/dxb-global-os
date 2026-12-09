@@ -153,8 +153,8 @@ real product photos — the setting must belong to the product.
 ## Waiting on his approval
 
 
-- The sample-first line (2026-12-09), each when he wishes: the first trial's start (trade, city, the mail's text, the daily number — once), a sending address and an account to collect into, and whether the marketing skills package is installed now for this line ahead of the study B84's leg of 2026-11-26 still owes; whether the watch-links door gains the sentence that every step of a design names the shelf skill that does it.
-- The platform door (2026-12-09), each when he wishes: the Upwork account and its identity check, the agency plan and application credits (money out), the trial's start (one lane, 60 applications, four weeks), how the daily sending confirmation reaches him, and the AI-authorship line on that door.
+- The sales line (2026-12-09), when its turn comes after his further revenue videos: the trial's start (the trades, the country, the mail's text, the daily number — once), a sending address and an account to collect into.
+- The platform lines (2026-12-09), when their turn comes — first the holding and its offices present themselves: each platform's account and its identity check, plans and application credits (money out), how the daily sending confirmation reaches him.
 - Watch-links 2026-12-07: what is his is in `JUDGE-AND-ARCHITECTURE.md` §9 (rewritten the same day; nothing is to be bought).
 
 - His, when he wishes: "Daybreak" access on the OpenAI account (the provider's remedy for the content flag that twice stopped a GPT audit of the foundation's security pieces) — looked into on 2026-11-29: the individual route needs a physical FIDO2 key and changes how the account signs in, the organisation route points to a Business plan; the lead's recommendation is to wait, the audits ran to their end since.

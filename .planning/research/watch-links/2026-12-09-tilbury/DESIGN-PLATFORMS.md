@@ -17,6 +17,15 @@ Status: designed by the lead; **not accepted by him; nothing installed, no accou
 - **Not one trade and one city.** Several trades side by side from the start, in one country, in as many cities as the list gives; what limits the first month is how many mails a new sending address may send a day.
 - On the platform door the application carries the trade's showpiece film in place of a sample made for that one client; §4's steps 2 and §6 are read with this.
 
+## 0b. His words of 2026-12-09, about 17:05 — these stand over what is written below <!-- CEO-OK: sales-line-his-words-on-the-two-revenue-videos-2026-12-09 -->
+
+- **Every platform that gives work, one line to each** — not Upwork alone. §4's "order of the doors" is the order in which the lines are opened, not a choice of one; each platform's entry condition is met as it comes (a directory's verified reviews, a maker's delivered sites).
+- **The holding presents itself first.** Its site, its social accounts, each office's own showpieces and advertisements come before any application; the platform profiles show the same work. Nothing is applied to, sent or opened now.
+- **No film made for every applicant.** An application carries the holding's own finished work of that kind, and a touch of three to five seconds from the client's own product. (One fact for this door: before a contract Upwork allows no link that leads to a contact form, so there the work is attached or shown in the profile.)
+- **The client's messages are answered with what he says**, written with the humanizer skill; he enters when a client answers. The risk of not announcing AI is his; to a client who asks, the answer is that Muhittin Bey's words are being passed on. §7's line on AI authorship is settled by this.
+- **The creator's tactics are kept** — §4b below.
+- The trial's start waits for its turn, after more revenue videos.
+
 ## 1. What the second video really shows
 
 - **His memory holds here.** The platform is Upwork. The man applies to posted jobs for 30-second launch films of software products; each application carries two still images of that client's own product made before he is hired; the client answers in the platform's messages, accepts, and pays $1,000 into the platform's escrow before the work starts; the film is made in code by Claude from the client's own screens; one revision; the money is released on approval. He tells the platform's share as 10 %.
@@ -66,6 +75,18 @@ What never changes: one master runs the line with the shelf's skills; the list i
 6. **Money** — each stage is in escrow before its work starts; the platform's share and the application credits are in the price.
 7. **After** — the monthly package inside the platform (the 24-month rule keeps that client there), the review asked for; the finished work goes into the profile and into a fixed-price listing on the same platform, so later clients come by themselves and invitations cost no credits.
 
+### 4b. The creator's tactics, kept as he says them (`notes/2.md` holds them verbatim with their seconds)
+
+- **Where everyone goes wrong, in his words:** they spray applications ("that's how you burn 50 connects in an hour"), and every letter opens with "Hi, my name is, I have this many years of experience, here is my portfolio link" — while the client sees only the first two lines.
+- **The four filters:** a client who is verified, has spent $10,000 or more and hires on more than half of his posts (against clients who post only to look) · a post less than thirty minutes old, because the client is still on the page · fewer than fifteen applications and no interview begun · money on the line — a funding round or a launch date found by a search of the company's name.
+- **Two more:** the words "ASAP", "urgent", "tight deadline" in the post; and a post with a $5–10 budget is checked on the company's own site before it is passed — often a real founder who did not know what number to type; the real price is bid.
+- **The letter in four blocks:** line one only about their product's key moment · their thirty seconds mapped scene by scene · the turnaround and "you pay nothing until you approve" · one practical closing question (is the interface ready in the design tool, or from live screens) — a question that is easy to answer starts the talk.
+- **The sample replaces the portfolio** — theirs, not ours.
+- **The price is quoted with the platform's share on top**, so the client carries it.
+- **In the making:** a storyboard before anything moves; the client's screens taken as vector files so a zoom stays sharp; every number, text and colour in one settings file, so a client's change is one line and two minutes; a checklist before the render (canvas locked, fonts loaded before the first frame, counters eased, cards staggered, the camera eased).
+- **After:** the next launch of the same client is the monthly work.
+- What the master adds from the marketing library at the moment of writing — the offer, the risk taken off the buyer, the answer to an objection — is his own judgement; nothing here is a script.
+
 **The order of the doors** (the research's ranking, the lead's judgement):
 1. **Direct, sample first** — no commission, no account to lose, ours from the first day (`DESIGN.md`).
 2. **Upwork** — the one job platform with an official connection for AI workers, the largest, and one that pays.
@@ -88,7 +109,7 @@ Upwork, one lane (launch and product films), four weeks, 60 applications, each w
 ## 7. Facts and risks, one line each
 
 - The account stands on one person's identity, and a blocked person is not let back in: the account is run only through the official connection, from one place.
-- Upwork's terms ask that AI authorship be said where a reader would take a text for a person's; his ruling of 2026-11-23 is that the holding's sellers do not announce it — the two meet on this door, and the choice is his.
+- Upwork's terms ask that AI authorship be said where a reader would take a text for a person's. His word of 2026-12-09: the messages are his own words passed on, and the risk is his (§0b).
 - The platforms are shrinking as a whole; the line must not rest on one of them.
 - The win rates here are a vendor's counts and one agency's example, not ours; the trial measures ours.
 
@@ -97,4 +118,3 @@ Upwork, one lane (launch and product films), four weeks, 60 applications, each w
 - Opening the account and its identity check (his document, perhaps a short video call); the agency plan and the application credits (money out).
 - The trial's start: the lane, the price, the number a day.
 - How the daily confirmation reaches him (one list a day is the lead's proposal).
-- The AI-authorship line on this door.

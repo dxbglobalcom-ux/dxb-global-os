@@ -11,6 +11,7 @@ Status: designed on his order of 2026-12-09 (planning and design, not installati
 - **No split test.** Every business receives one mail with the same kind of sample; nothing is sent in two versions to measure one against the other.
 - **Not one trade and one city.** Several trades side by side from the start, in one country, in as many cities as the list gives; what limits the first month is how many mails a new sending address may send a day.
 - Steps 1, 3 and the trial's wording below are read with this.
+- **His word of about 17:05 <!-- CEO-OK: sales-line-his-words-on-the-two-revenue-videos-2026-12-09 -->:** the skills named beside the steps below are what the shelf holds, not a binding — the office's master works with a free mind and uses the best there is at that moment; the marketing skills package is on the shelf since today; the trial's start waits for its turn, after more revenue videos.
 
 ## 1. What the video really shows
 
@@ -37,7 +38,7 @@ The earnings of this one video are weakly proven. The method is not in doubt: it
 | The money in | B05 (collection, frozen until the books can record it); shelf: `stripe-best-practices` | an account to collect into is an identity step — his |
 | After delivery | B83's proof ledger; B28's monthly packages | the referral and the monthly offer as a fixed step |
 
-**The marketing skills he named** — `coreyhaines31/marketingskills` (MIT; 65,349 stars, last push 2026-12-09, measured today). Written on the board twice: B84's method of 2026-11-18, and B84's leg of 2026-11-26 that gives its study to Fable 5.2 "before anything is installed". **It is not installed, and no finding of that study exists on disk.** Of its 53 folders today, the ones this line uses: `prospecting`, `cold-email`, `offers`, `pricing`, `copywriting`, `sales-enablement`, `referrals`, `ad-creative`, `video`, and its shared `product-marketing` file.
+**The marketing skills he named** — `coreyhaines31/marketingskills` (MIT; 65,349 stars, last push 2026-12-09, measured today). Written on the board twice: B84's method of 2026-11-18, and B84's leg of 2026-11-26 that gives its study to Fable 5.2 "before anything is installed". It was not installed and no finding of that study existed on disk; **on his word of 2026-12-09 it is on the shelf since that afternoon** (`~/.local/share/dxb/skills/marketingskills/`, 53 folders), the study still owed. Of its 53 folders today, the ones this line uses: `prospecting`, `cold-email`, `offers`, `pricing`, `copywriting`, `sales-enablement`, `referrals`, `ad-creative`, `video`, and its shared `product-marketing` file.
 
 ## 3. The design — one line, eight steps, the same or better
 
@@ -79,4 +80,3 @@ One trade, one city, 50 businesses, four weeks. Measured: cost and minutes per s
 
 - The trial's start: the trade, the city, the mail's text, the daily number — once.
 - A sending address and an account to collect into (identity and money steps).
-- Whether the marketing skills package is installed now for this line, ahead of the study the board still owes (B84 leg 2026-11-26).
