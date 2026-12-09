@@ -250,7 +250,8 @@ Status: a design, read at the sources (both transcripts whole, both readers' not
 ### 12.6 The hub — every platform one card (carried from the first version, weighed again)
 
 - **One card per platform, one page:** how new work is heard there · who sends (the worker, the worker after his confirmation, his hand — by that platform's own terms) · what it costs · what closes the account · its ladder of standing · **the four questions' signs on that platform** · **the clients' morning there** (T4) · how quickly it tells us of a new post. Adding a platform is writing one card and, where one exists, joining its official connection.
-- **How work is heard:** the platform's own notice to its sellers, all into one mailbox of the holding; beside it the official connection where one exists (Upwork's, which reads matches and prepares the application and sends "after confirmation"; Freelancer.com's, which allows bidding — `PLATFORMS.md` §5). No robot on a platform's pages: that is what closes accounts.
+- **How work is heard:** the platform's own notice to its sellers, all into one mailbox of the holding; beside it the official connection where one exists (Upwork's, which reads matches and prepares the application and sends "after confirmation"; Freelancer.com's, which allows bidding — `PLATFORMS.md` §5; Contra's, which prepares and waits for a confirmation — `PLATFORMS-WORLD.md` §0). No robot on a platform's pages: that is what closes accounts.
+- **Where the buyer chooses and nothing is posted** (Fiverr's packages, Malt, the directories, the makers' expert lists) there is no post to filter: the page waits, built from the same showpieces, and the same four questions are asked of each request that arrives.
 - **One record for every chance,** whatever door it came through: the buyer, what is asked, the signs for the four questions, the post's age and pile, what was sent, what became of it.
 - **The screen he asked for is this hub seen:** one card per platform — connected or not, its rung, today's count (heard · passed · applied · answered · won), money held for us, what waits for his hand. The numbers move as the work happens.
 - **Not known, and decisive for filter 2:** how many minutes pass between a post and the platform's notice of it. It is measured on each platform when its account exists, and written on its card.
@@ -273,5 +274,5 @@ Not designed further today; he gave it a day of its own. What stands for that da
 - The makers' own results — neither is proven by a payment on the screen; the tactics are taken for their reasons, and our count replaces their numbers.
 - How many posts a day pass the four filters, on any platform.
 - How quickly each platform tells us of a new post.
-- Which signs each platform other than Upwork shows about its buyers — read when its card is written; the world research was still running when this was written.
+- Which signs each platform other than Upwork shows about its buyers — read when its card is written. The world research (`PLATFORMS-WORLD.md`, 61 platforms, landed the same evening) gives each one's entry, cost and whether a foreign company may join; the lead has read its summary, its order of connection and its closed list, not yet its regional blocks.
 - That a hundred ready applications cost him about half an hour — the first lead's estimate.
