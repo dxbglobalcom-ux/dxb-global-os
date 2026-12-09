@@ -6,9 +6,11 @@ import { boundOn, ceo } from "../bench/fixtures/the-ceo-step.ts";
 import { chainCommand } from "../chain/fixtures/command.ts";
 import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
+import { hisAddressTakesNoCode } from "./cases/his-address-takes-no-code.ts";
 import { noWayMakesAnAccount } from "./cases/no-way-makes-an-account.ts";
 import { nothingElseOfOs } from "./cases/nothing-else-of-os.ts";
-import { aChainLoginReadsTheSigningSecret, aTokenSignedUnderHisSignInIsBelieved } from "./cases/open-on-the-bench.ts";
+import { aChainLoginReadsTheSigningSecret, aTokenSignedUnderHisSignInIsBelieved, theAdminKeyEntersHisAccount } from "./cases/open-on-the-bench.ts";
+import { theApisFallback } from "./cases/the-start-up-list.ts";
 import { theDoorOverHttp } from "./cases/the-door-over-http.ts";
 import { theInstallRoad } from "./cases/the-install-road.ts";
 import { thePlatformsBaseline } from "./cases/the-platforms-baseline.ts";
@@ -20,8 +22,13 @@ import { OS_SERVED, theAccounts, thePlatformIsRead, untilTheApiServesOs } from "
 // ordered steps: once one has failed, the later ones fail at once and do nothing. The cases are in order but are not
 // steps of one another: each runs once the set-up stood, reads what it judges itself and puts back what it changed;
 // only T1.1's last case compares with what the set-up read when it ended. Without the piece's files — the ninth schema
-// file, the two doors, the step and sign-up closed — the set-up is red at `ceo` and every case says it did not run.
-// The broadcast's items (6, 7 and 9's third) are the-topic-on-a-fresh-instance.test.ts.
+// file, the two doors, the step and sign-up closed — the set-up is red before `ceo`: at the tests' commit it failed
+// waiting for the data API to serve os (`404 PGRST202` where `401 42501` is waited for), and every case said it did not
+// run; the step's own absence is seen by lock piece-1's cases (bench/the-ceo-step*.test.ts: `usage:` where `CEO_REFUSED
+// no-instance` is expected). Since piece 16's audit: no code for his address, the API's fallback after a reset, and the
+// admin key's way into his account (registered last: its link leaves a time of sending on his account, which the case
+// of his address reads as nothing). The broadcast's items (6, 7 and 9's third) are the-topic-on-a-fresh-instance.test.ts.
+// The states before and around the ninth file are the-ninth-file-on-a-fresh-instance.test.ts.
 
 const step = orderedSteps();
 let theSetUpStood = false;
@@ -77,12 +84,15 @@ describe("piece 16 — his sign-in and the way to a door, on a fresh instance: e
   });
 
   noWayMakesAnAccount(aCase, () => accountsWhenTheSetUpEnded);
+  hisAddressTakesNoCode(aCase);
   theInstallRoad(aCase);
   theDoorOverHttp(aCase);
   nothingElseOfOs(aCase);
+  theApisFallback(aCase);
   thePlatformsBaseline(aCase);
   aTokenSignedUnderHisSignInIsBelieved(aCase);
   aChainLoginReadsTheSigningSecret(aCase);
+  theAdminKeyEntersHisAccount(aCase);
 
   // Not one of §5's items: SPEC §3's open measure — how long the data API takes to serve os after `chain up` — said by
   // the run itself. The annotation is printed by a reporter that prints annotations (`--reporter=verbose`), and by no other.

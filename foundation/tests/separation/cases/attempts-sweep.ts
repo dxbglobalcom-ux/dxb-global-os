@@ -39,7 +39,7 @@ export function theSweep(step: Step): void {
         const elsewhere = swept.attempts.filter((attempt) => !usable(attempt));
         expect(elsewhere.filter((attempt) => attempt.answered !== refusedAtTheSchema(attempt.schema)).map(said), role).toEqual([]);
         const inTheTwo = swept.attempts.filter(usable).filter((attempt) => isRefused(attempt.answered));
-        expect(inTheTwo.filter((attempt) => !isRefusedAtTheObject(attempt.answered)).map(said), role).toEqual([]);
+        expect(inTheTwo.filter((attempt) => !isRefusedAtTheObject(attempt)).map(said), role).toEqual([]);
         expect([elsewhere.length > 0, inTheTwo.length > 0], role).toEqual([true, true]);
         expect(swept.untried.filter((one) => !usable(one)).map(named), role).toEqual([]);
         // No function of net is called, predicted refused or not: what a login may do with them is judged from the catalogue alone (C.4).

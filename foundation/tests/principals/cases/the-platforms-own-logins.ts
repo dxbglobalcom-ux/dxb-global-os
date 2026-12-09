@@ -1,14 +1,12 @@
-import type { Client } from "pg";
 import { expect } from "vitest";
-import { valueOf } from "../../chain/fixtures/looking.ts";
 import { LOGIN as INSTALLER, onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { refusedAtTheSchema, whoIs } from "../../separation/fixtures/attempts-forms.ts";
-import { asOutside } from "../../separation/fixtures/attempts-outside.ts";
 import {
-  AT_THE_ACTOR, AT_THE_CEO_DOOR, BOTH_DOORS, SAID_IN_NO_JSON, THE_CEO, THE_CLAIMS_ALONE, THE_WAYS, type Opener,
-  answered, answeredThroughout, eachOnASessionOfItsOwn, saidWithTheRole, withTheMadeUpSignInBound,
+  AT_THE_ACTOR, AT_THE_CEO_DOOR, BOTH_DOORS, SAID_IN_NO_JSON, THE_CLAIMS_ALONE, THE_WAYS, type Opener,
+  answered, answeredThroughout, asTheClaimsSay, eachOnASessionOfItsOwn, saidWithTheRole, theApisLogin, theApisLoginSwitched, theDoorUnaskedOn,
+  withTheMadeUpSignInBound,
 } from "../fixtures/the-claims.ts";
 import { CALLERS, KEY_OF, inTheOwnersSession } from "../fixtures/the-principals.ts";
 
@@ -29,15 +27,8 @@ const theInstallerBecome = (...roles: string[]): Opener => (work) =>
     return work(installer);
   });
 
-/** A session of the data API's own login, as itself or switched to authenticated as the API switches it. */
-const theApisLogin: Opener = (work) => asOutside({ login: "authenticator" }, work);
-const theApisLoginSwitched: Opener = (work) => asOutside({ login: "authenticator", as: "authenticated" }, work);
-
-/** What the API's login switched to authenticated is answered: the CEO's door says true while the claims stand. */
-const asTheClaimsSay = (believed: boolean): string => `fn_actor() ${AT_THE_ACTOR}; fn_is_ceo() ${String(believed)}`;
-
-/** The CEO's door asked once on a fresh session of the switched login, nothing said: what it answers nobody. */
-const theDoorUnasked = (): Promise<unknown> => theApisLoginSwitched(async (client: Client) => [String(await valueOf(client, THE_CEO.question))]);
+/** The CEO's door asked once on a fresh session of the API's login switched to authenticated, nothing said. */
+const theDoorUnasked = (): Promise<string[]> => theDoorUnaskedOn(theApisLoginSwitched);
 
 export function thePlatformsOwnLogins(aCase: Step): void {
   aCase("T1.4 (piece 16) the installer is nobody, as itself and after set role authenticator and then authenticated: the claims said five ways, each on a session of its own — as itself, os.fn_actor() refused at the door and os.fn_is_ceo() false (it holds EXECUTE through its membership of authenticated); become authenticator, both refused at the schema; become authenticated after it, os.fn_actor() refused at the door and os.fn_is_ceo() false", 3 * LOOK_MS, async () => {

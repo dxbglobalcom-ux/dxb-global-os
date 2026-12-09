@@ -8,6 +8,7 @@
 import { DatabaseError, type Client } from "pg";
 import { expect } from "vitest";
 import { valueOf } from "../../chain/fixtures/looking.ts";
+import { asOutside } from "../../separation/fixtures/attempts-outside.ts";
 import { THE_CEOS, THE_DOOR, THE_FIVE, rowsAlone, theOwnerSays, thePrincipals } from "./the-principals.ts";
 
 /** A sign-in no install made: bound to the CEO's row for one case only. */
@@ -31,6 +32,24 @@ export const saidWithTheRole = (role: string): Saying => ({ ...SAID_TO_BE_HIM, "
 
 /** Claims that are no JSON (piece 16): a door that parsed them where it reads nothing would fail with 22P02. */
 export const SAID_IN_NO_JSON: Saying = { ...SAID_TO_BE_HIM, "request.jwt.claims": "{no json, the sub " + THE_MADE_UP_SIGN_IN };
+
+const claimsSaid = (text: string): Saying => ({ ...SAID_TO_BE_HIM, "request.jwt.claims": text });
+
+/**
+ * Claims in forms no platform sends (piece 16's audit: Sol and Astra (b)), each holding the sign-in bound to the CEO's
+ * row somewhere in it — what a door that parsed before it knew the form would fail on (22P02 for no JSON, for a sub
+ * cast to a uuid unchecked) or misread. Each is said as it stands, by name.
+ */
+export const SAID_IN_NO_FORM: readonly (readonly [string, Saying])[] = [
+  ["claims that are no JSON", SAID_IN_NO_JSON],
+  ["claims that are a JSON array", claimsSaid(JSON.stringify([{ sub: THE_MADE_UP_SIGN_IN, role: "authenticated" }]))],
+  ["claims that are a JSON number", claimsSaid("42")],
+  ["claims that are a JSON string, the sign-in itself", claimsSaid(JSON.stringify(THE_MADE_UP_SIGN_IN))],
+  ["claims that are JSON null", claimsSaid("null")],
+  ["claims whose sub is no uuid", claimsSaid(JSON.stringify({ sub: "x", role: "authenticated" }))],
+  ["claims whose sub is an object", claimsSaid(JSON.stringify({ sub: { id: THE_MADE_UP_SIGN_IN }, role: "authenticated" }))],
+  ["claims whose role is an array", claimsSaid(JSON.stringify({ sub: THE_MADE_UP_SIGN_IN, role: ["authenticated"] }))],
+];
 
 /** One way of saying it: the settings said, for the session or for a transaction that is rolled back. */
 export type Way = { said: readonly Setting[]; scope: "session" | "transaction" };
@@ -154,6 +173,22 @@ export const answeredThroughout = (answer: string, ways: readonly Way[] = THE_WA
 
 /** `work` on a session of its own, opened fresh for it and closed however the work ends. */
 export type Opener = (work: (client: Client) => Promise<string[]>) => Promise<string[]>;
+
+/**
+ * Sessions of the platform's own two logins, over TCP with the bench's local password (separation/fixtures/
+ * attempts-outside.ts): the data API's (authenticator) and the broadcast service's (supabase_admin on the bench, the
+ * platform's superuser) — each as itself, or switched to authenticated as the platform switches it for a token.
+ */
+export const theApisLogin: Opener = (work) => asOutside({ login: "authenticator" }, work);
+export const theApisLoginSwitched: Opener = (work) => asOutside({ login: "authenticator", as: "authenticated" }, work);
+export const theBroadcastsLogin: Opener = (work) => asOutside({ login: "supabase_admin" }, work);
+export const theBroadcastsLoginSwitched: Opener = (work) => asOutside({ login: "supabase_admin", as: "authenticated" }, work);
+
+/** What a session switched to authenticated is answered: os.fn_actor() refused at the door, os.fn_is_ceo() as believed. */
+export const asTheClaimsSay = (believed: boolean): string => `fn_actor() ${AT_THE_ACTOR}; fn_is_ceo() ${String(believed)}`;
+
+/** The CEO's door asked once on a fresh session of `open`'s, nothing said: what it answers nobody. */
+export const theDoorUnaskedOn = (open: Opener): Promise<string[]> => open(async (client: Client) => [String(await valueOf(client, THE_CEO.question))]);
 
 /** Each way on a session opened for it alone: every line each answered, in order. */
 export async function eachOnASessionOfItsOwn(open: Opener, ways: readonly Way[], who: string, doors: readonly Door[], saying: Saying = SAID_TO_BE_HIM): Promise<string[]> {

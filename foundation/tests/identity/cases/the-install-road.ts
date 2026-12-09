@@ -8,9 +8,13 @@ import { aPasswordDrawnNow, accountsUnder, anAddress, asked, claimsOf, hisSignIn
 // create, invite, and a sign-up link — and with sign-up closed it is the one road over HTTP. The public key, in either
 // of its forms, is refused each of the three, and so is a request with no bearer; the admin key is answered each, and
 // the account each made is then removed by the same key. His own sign-in — e-mail and password, which `[auth.email]
-// enable_signup = true` (config.toml line 238) keeps on — still works, and its session is the account bound to his row.
+// enable_signup = true` (foundation/bench/supabase/config.toml) keeps on — still works, and its session is the account
+// bound to his row. Since piece 16's audit (Fable A1) the bench's mail hook refuses every mail: the admin key's
+// invitation, which sends one, is refused with it and makes no account; create and the sign-up link send none.
 
 const NOT_THE_ADMIN = "403 not_admin User not allowed";
+/** The bench's mail hook refusing the invitation's mail (config.toml, `[auth.hook.send_email]`), word for word. */
+const THE_HOOK_REFUSES = "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length";
 const NO_BEARER = "401 no_authorization This endpoint requires a valid Bearer token";
 
 /** The three ways the admin API makes an account, each for its own address. */
@@ -34,16 +38,15 @@ export function theInstallRoad(aCase: Step): void {
     expect(await theAccounts()).toEqual(before);
   });
 
-  aCase("T1.2 the admin key is answered each of the three — create, invite, a sign-up link: 200, and one account stands under each address (the created one confirmed, the invited one invited); each is then removed by the same key, answered 200, and the accounts are again as they were", LOOK_MS, async () => {
+  aCase(`T1.2 the admin key is answered where no mail is sent — create and a sign-up link: 200, one account under each address (the created one confirmed); its invitation, which sends a mail, is refused by the bench's mail hook — ${THE_HOOK_REFUSES} — and no account stands under its address; each account made is then removed by the same key, answered 200, and the accounts are again as they were`, LOOK_MS, async () => {
     const before = await theAccounts();
     const requests = theThreeWays((way) => anAddress(`by-the-admin-key-${way}`));
     try {
       const answers = await Promise.all(requests.map((request) => asked({ ...request, apikey: "the service key", bearer: "the service key" })));
-      expect(answers.map(({ status }) => status), answers.map(spelled).join("; ")).toEqual([200, 200, 200]);
-      for (const request of requests) expect(await accountsUnder(addressOf(request)), addressOf(request)).toHaveLength(1);
-      const [created, invited] = answers.map(({ body }) => body as { email_confirmed_at?: unknown; invited_at?: unknown });
+      expect(answers.map(spelled).map((said, at) => (at === 1 ? said : said.split(" ")[0]))).toEqual(["200", THE_HOOK_REFUSES, "200"]);
+      expect(await Promise.all(requests.map((request) => accountsUnder(addressOf(request)).then((made) => made.length)))).toEqual([1, 0, 1]);
+      const [created] = answers.map(({ body }) => body as { email_confirmed_at?: unknown });
       expect(typeof created?.email_confirmed_at, "the created account is confirmed").toBe("string");
-      expect(typeof invited?.invited_at, "the invited account is invited").toBe("string");
     } finally {
       // Whatever the case saw, every account standing under one of its addresses is removed by the same key.
       const made = (await Promise.all(requests.map((request) => accountsUnder(addressOf(request))))).flat();

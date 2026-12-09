@@ -19,7 +19,8 @@ import { clientsOpen, everyClientIsClosed } from "./fixtures/the-topic-clients.t
 // trial door of broadcast/fixtures/delivery-senders.ts made by the installer as os_owner: a door of os that sends a
 // "look" through os.broadcast, called by os_engine on its own session. Ordered steps; then cases that each run once the
 // set-up stood, on topics and clients of their own, and close what they opened. Without the piece's files the set-up
-// is red at `ceo`, and every case says it did not run.
+// is red before `ceo` — waiting for the data API to serve os, as the way-in module's was at the tests' commit — and
+// every case says it did not run; the step's own absence is lock piece-1's to see.
 
 const step = orderedSteps();
 let theSetUpStood = false;

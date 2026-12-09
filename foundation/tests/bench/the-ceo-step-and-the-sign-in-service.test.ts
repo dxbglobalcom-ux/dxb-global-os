@@ -6,12 +6,19 @@ import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS } from "../roles/fixtures/the-run.ts";
 import { aPasswordDrawnNow, accountsUnder, anAddress, say, theAccountRemoved, thePlatformIsRead } from "../identity/fixtures/the-platform.ts";
 import {
+  THE_FIXTURES_LABEL,
+  THE_RUNS_LABEL_KEY,
   THE_SIBLING,
+  THIS_RUN,
+  aContainerUnderTheSiblingsName,
   aSiblingWhoseSignUpIsOpen,
   theBenchsPutBack,
   theBenchsTakenOffItsNetwork,
+  theContainerRemovedById,
+  theFixturesContainers,
   theSiblingRemoved,
   theSiblingStands,
+  theStaleSiblingsRemoved,
   untilTheSignInServiceSays,
   whereTheBenchsStands,
   type TakenOff,
@@ -27,7 +34,10 @@ import { accountsUnderHisAddress, howManyAccounts, theFileNow, theStepBinds, the
 // settings with sign-up opened stands at its address and under its names (fixtures/a-sibling-sign-in-service.ts); for
 // the second, nothing stands there. Each case puts the bench's own back where it was and waits, bounded, until it says
 // sign-up is disabled again. On an instance made for this module: `fresh`, the chain, the logins; `ceo` itself runs
-// only in the cases — first while sign-up is open, when it must make nothing.
+// only in the cases — first while sign-up is open, when it must make nothing. Since piece 16's audit (Astra (d)) the
+// sibling carries the fixture's label and this run's; the module's first step, before `fresh`, removes a stale sibling
+// that a killed run left (the fixture's label, another run's) and says so — what a killed run leaves is said at the top
+// of the fixture — and a case holds that the clean-up removes only a container that carries this run's label.
 
 /** How long the sign-in service behind the gateway is waited for after a change: measured within 0.3 s — the bound is room. */
 const SETTLES_WITHIN_MS = 30_000;
@@ -72,8 +82,8 @@ async function expectNothingMade(before: { howMany: number; file: ReturnType<typ
 
 describe("piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back", () => {
   afterAll(async () => {
-    // Whatever happened above: the sibling goes by its literal name, the bench's own back on its network, the instance
-    // removed and proved gone — each tried whatever the one before it did, a failure said.
+    // Whatever happened above: this run's sibling goes — by its labels, never its name alone — the bench's own back on
+    // its network, the instance removed and proved gone — each tried whatever the one before it did, a failure said.
     const failed: string[] = [];
     await putBack().catch((reason: unknown) => void failed.push(`not put back: ${reason instanceof Error ? reason.message : String(reason)}`));
     try {
@@ -83,6 +93,11 @@ describe("piece 16 — the install step `ceo` against its sign-in service: refus
     }
     expect(failed, "the module's last clean-up").toEqual([]);
   }, 2 * SETTLES_WITHIN_MS + DESTROY_MS + PROVED_GONE_MS);
+
+  step(`no stale sibling of an earlier run stands: each container carrying the fixture's label (${THE_FIXTURES_LABEL}) and another run's — what a killed run leaves — is removed and said on stderr; after it no container carries the fixture's label`, LOOK_MS, async () => {
+    await theStaleSiblingsRemoved();
+    expect(await theFixturesContainers()).toEqual([]);
+  });
 
   step("fresh makes an instance: INSTANCE_UP, listed", MAKE_MS + DESTROY_MS, async () => {
     const fresh = await command("fresh", MAKE_MS + DESTROY_MS - 5_000);
@@ -102,6 +117,25 @@ describe("piece 16 — the install step `ceo` against its sign-in service: refus
     await thePlatformIsRead();
     expect(await untilTheSignInServiceSays(SIGN_UP_CLOSED, SETTLES_WITHIN_MS), "waited for the sign-in service to say sign-up is disabled").toBe(SIGN_UP_CLOSED);
     theSetUpStood = true;
+  });
+
+  aCase(`T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given`, 3 * LOOK_MS, async () => {
+    const anEarlierRun = await aContainerUnderTheSiblingsName([THE_FIXTURES_LABEL, `${THE_RUNS_LABEL_KEY}=an-earlier-run`]);
+    try {
+      expect(await theSiblingRemoved(), "the clean-up, a container of an earlier run's under the name").toBe(false);
+      expect(await theSiblingStands()).toBe(true);
+      expect(await theStaleSiblingsRemoved()).toEqual([`${THE_SIBLING} of run an-earlier-run`]);
+      expect(await theSiblingStands()).toBe(false);
+    } finally {
+      await theContainerRemovedById(anEarlierRun).catch(() => undefined);
+    }
+    const nobodys = await aContainerUnderTheSiblingsName([]);
+    try {
+      expect([await theSiblingRemoved(), await theStaleSiblingsRemoved(), await theSiblingStands()], "a container under the name with no label").toEqual([false, [], true]);
+    } finally {
+      await theContainerRemovedById(nobodys);
+    }
+    expect([await theSiblingStands(), (await theFixturesContainers()).filter((container) => container.run === THIS_RUN)]).toEqual([false, []]);
   });
 
   aCase(`T1.3 sign-up-open: the bench's own sign-in service off its network, still running, and a sibling of the same image and settings but sign-up opened at its address and names — the bench says INSTANCE_STANDING; the service behind the gateway says ${SIGN_UP_OPEN} within ${SETTLES_WITHIN_MS} ms, and an e-mail sign-up there is answered a session (the account it made then removed by the admin key); ceo → CEO_REFUSED sign-up-open, exit 6, and makes nothing: no account under his address, his row empty, the service's count of accounts and the file as they were. The bench's own put back says ${SIGN_UP_CLOSED} again, at its address with its aliases`, COMMAND_MS + 3 * SETTLES_WITHIN_MS, async () => {

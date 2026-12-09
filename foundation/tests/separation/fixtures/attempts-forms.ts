@@ -43,8 +43,71 @@ export const isRefused = (answer: string): boolean => answer.startsWith("42501 "
 /** The server's refusal at a schema that gives no USAGE, word for word: it stands before any refusal of an object in it. */
 export const refusedAtTheSchema = (schema: string): string => `42501 permission denied for schema ${schema}`;
 
-/** A refusal at the object itself, as the server words it for the four kinds the bench holds. */
-export const isRefusedAtTheObject = (answer: string): boolean => /^42501 permission denied for (table|view|sequence|function) \S+$/.test(answer);
+/** An attempt as a refusal at its object is judged: the operation, the object its statement names, and the answer. */
+export type Refused = { operation: Operation; object: string; schema: string; answered: string };
+
+/** The server's words for the kind of object an operation is said on: a relation's two, a sequence's, a function's. */
+const WORDS_OF: Readonly<Record<Operation, readonly string[]>> = {
+  select: ["table", "view"],
+  insert: ["table", "view"],
+  update: ["table", "view"],
+  delete: ["table", "view"],
+  truncate: ["table"],
+  read: ["sequence"],
+  nextval: ["sequence"],
+  setval: ["sequence"],
+  call: ["function"],
+};
+
+/**
+ * The identifiers of a qualified name as `format('%I.%I', …)` spells it — a part in double quotes undone, `""` read as
+ * one quote — up to a `(` outside quotes, where a function's arguments begin.
+ */
+export function identifiersOf(qualified: string): string[] {
+  const parts: string[] = [];
+  let at = 0;
+  while (at < qualified.length && qualified[at] !== "(") {
+    let part = "";
+    if (qualified[at] === '"') {
+      at += 1;
+      for (;;) {
+        const quote = qualified.indexOf('"', at);
+        if (quote < 0) return [];
+        part += qualified.slice(at, quote);
+        if (qualified[quote + 1] === '"') {
+          part += '"';
+          at = quote + 2;
+        } else {
+          at = quote + 1;
+          break;
+        }
+      }
+    } else {
+      const end = qualified.slice(at).search(/[.(]/);
+      part = end < 0 ? qualified.slice(at) : qualified.slice(at, at + end);
+      at = end < 0 ? qualified.length : at + end;
+    }
+    parts.push(part);
+    if (qualified[at] === ".") at += 1;
+  }
+  return parts;
+}
+
+/** The object's own name as a refusal names it — its schema and a call's arguments taken off — or "" when the object is not of its schema. */
+export function bareNameOf(attempt: Pick<Refused, "object" | "schema">): string {
+  const [schema, name, ...more] = identifiersOf(attempt.object);
+  return schema === attempt.schema && name !== undefined && more.length === 0 ? name : "";
+}
+
+/**
+ * A refusal at the object itself: SQLSTATE 42501, worded for the kind the operation is said on, naming the very object
+ * the attempt's statement names (piece 16's audit, Astra (d): a 42501 that names another object — or any object — is
+ * not the proof that this attempt was refused at its own).
+ */
+export const isRefusedAtTheObject = (attempt: Refused): boolean => {
+  const bare = bareNameOf(attempt);
+  return bare !== "" && WORDS_OF[attempt.operation].some((word) => attempt.answered === `42501 permission denied for ${word} ${bare}`);
+};
 
 /**
  * One attempt as a statement of its own, in no transaction of the caller's: "allowed", or the server's

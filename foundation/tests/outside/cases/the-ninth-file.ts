@@ -40,11 +40,16 @@ const THE_DOOR_IT_ASKS = `
                                       from pg_catalog.aclexplode(f.proacl) a) g)
     from pg_catalog.pg_proc f where f.oid = 'os.fn_is_ceo()'::pg_catalog.regprocedure`;
 
-// A role's own settings for every database, each item as the server stores it, in the order of their bytes.
+// A role's own settings for every database, each item as the server stores it, in the order of their bytes — but the
+// value of one whose name holds secret, key, token or password, said `(set)` inside the database (piece 16's audit,
+// Astra (d)): no raw value of such a setting can reach an assertion's message.
 const THE_SETTINGS_OF = `
-  select item from pg_catalog.pg_db_role_setting s cross join pg_catalog.unnest(s.setconfig) as item
-   where s.setrole = $1::pg_catalog.regrole and s.setdatabase = 0
-   order by item collate "C"`;
+  select r.said from (
+    select case when pg_catalog.split_part(item, '=', 1) operator(pg_catalog.~*) '(secret|key|token|password)'
+                then pg_catalog.split_part(item, '=', 1) || '=(set)' else item end as said
+      from pg_catalog.pg_db_role_setting s cross join pg_catalog.unnest(s.setconfig) as item
+     where s.setrole = $1::pg_catalog.regrole and s.setdatabase = 0
+  ) r order by r.said collate "C"`;
 
 /** This query's rows, read by the installer in a transaction of their own under an empty search_path. */
 async function readUnderAnEmptyPath(client: Client, sql: string, values: unknown[] = []): Promise<string[]> {

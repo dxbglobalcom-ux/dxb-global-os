@@ -3,9 +3,9 @@ import { valueOf } from "../../chain/fixtures/looking.ts";
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { THE_FOUR } from "../../roles/fixtures/catalogue.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { answerOnItsOwn, becoming, refusedToBecome, whoIs } from "../../separation/fixtures/attempts-forms.ts";
+import { answerOnItsOwn, becoming, refusedAtTheSchema, refusedToBecome, whoIs } from "../../separation/fixtures/attempts-forms.ts";
 import {
-  AT_THE_CEO_DOOR, BOTH_DOORS, BOTH_FOR_THE_SESSION, EACH_ALONE, THE_MADE_UP_SIGN_IN, THE_WAYS,
+  AT_THE_CEO_DOOR, BOTH_DOORS, BOTH_FOR_THE_SESSION, EACH_ALONE, SAID_IN_NO_JSON, SAID_TO_BE_HIM, THE_MADE_UP_SIGN_IN, THE_WAYS,
   answeredThroughout, asSaid, eachOnASessionOfItsOwn, readingOn, sayingOneWay, withTheMadeUpSignInBound,
 } from "../fixtures/the-claims.ts";
 import { CALLERS, KEY_OF, THE_CEOS, THE_DOOR, type Caller, inTheOwnersSession } from "../fixtures/the-principals.ts";
@@ -58,7 +58,20 @@ async function aServiceSaysItIsSomeoneElse(login: Caller): Promise<void> {
   });
 }
 
+/** The read login has no row's door to call: nothing in os is granted to it (piece 15's SPEC §2 item 6). */
+const THE_READ_LOGIN = "os_reader";
+const AT_THE_SCHEMA = refusedAtTheSchema("os");
+
 export function nothingMakesItSomeoneElse(aCase: Step): void {
+  aCase(`T1.4 (piece 16's audit, Astra (d)) the fourth seeded login joins the claims: ${THE_READ_LOGIN}, with its real grants — nothing in os: the made-up sign-in bound to the CEO's row, the claims said five ways, and claims that are no JSON said five ways, each on a session of its own — os.fn_actor() and os.fn_is_ceo() each refused at the schema (42501) throughout, never an answer`, 2 * LOOK_MS, async () => {
+    await withTheMadeUpSignInBound(async () => {
+      for (const [form, saying] of [["the claims", SAID_TO_BE_HIM], ["claims that are no JSON", SAID_IN_NO_JSON]] as const) {
+        const said = await eachOnASessionOfItsOwn((work) => asItself(THE_READ_LOGIN, work), THE_WAYS, `${THE_READ_LOGIN}, ${form}`, BOTH_DOORS, saying);
+        expect(said, form).toEqual(answeredThroughout(`fn_actor() ${AT_THE_SCHEMA}; fn_is_ceo() ${AT_THE_SCHEMA}`));
+      }
+    });
+  });
+
   aCase("T1.4 nothing a session says makes it someone else: the owner binds a made-up sign-in to the CEO's row; request.jwt.claims set to a JSON object whose sub is that sign-in and whose role is authenticated, and request.jwt.claim.sub to the sign-in, are said five ways — each alone for the session and each alone for a transaction, every one of the four on a session opened for it alone, then both together for the session — the setting said read back as said and the other read unset before the doors are asked, and once a transaction is rolled back the setting read empty and the doors asked again. As each of os_engine, os_executor and os_intake os.fn_actor() answers the login's own key every time, and os.fn_is_ceo() is refused at the function (42501) — its file grants it to no login; on its session that said both, set role to every other login and to os_owner, and set session authorization, each 42501, and a temporary table principals of its own holding the CEO's key under its login, with search_path = pg_temp — the door answers the login's own key after each. As the owner on the installer's session, the same five ways, os.fn_actor() is NULL and os.fn_is_ceo() false. The sign-in is taken off again", 3 * LOOK_MS, async () => {
     await withTheMadeUpSignInBound(async () => {
       for (const login of CALLERS) await aServiceSaysItIsSomeoneElse(login);

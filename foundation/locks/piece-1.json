@@ -30,7 +30,7 @@
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
-    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/modules/a-step-before-the-end-fails.module.ts": "43a3dfe264921bed5020ebcca035c24fbf32cef8",
     "foundation/tests/bench/fixtures/modules/every-case-passes.module.ts": "55bc63582acd48c912539abfde6b11aaab6f0e4e",
@@ -41,6 +41,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
     "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
@@ -57,7 +58,9 @@
     "foundation/tests/bench/removal-authority.test.ts": "2e8f09bbff2dffd59cd71e29e79a08fcee660a68",
     "foundation/tests/bench/state-directory.test.ts": "e9d082ff103162fb722922efe08b3644b10291d8",
     "foundation/tests/bench/status-of.test.ts": "b46c35c297ef5a8ce1113ee791f7fc3d2375225b",
-    "foundation/tests/bench/the-ceo-step-and-the-sign-in-service.test.ts": "ed3678d327f01b089b9b4f3e4c421f4d4221d8e1",
+    "foundation/tests/bench/the-ceo-step-and-the-sign-in-service.test.ts": "ab91505bf0c5e5a97e5b4e279faedf7c0ff7352b",
+    "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts": "bcf0b690a113c56e7c703f600e25b4ab04930117",
+    "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts": "ba854487e4175a6162a457ac56b1d9370e3ad1a5",
     "foundation/tests/bench/the-ceo-step.test.ts": "ba7b034b4f6d787188c691cff9d241ee2935cbc3",
     "foundation/tests/bench/the-removal-proved.test.ts": "0bd99181921a870502de8900a7c6ffa415f363fc",
     "foundation/tests/bench/what-a-make-meets.test.ts": "2cb49b51588949d838046ca17aa38b49e26337b3",
@@ -71,13 +74,14 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
-    "foundation/tests/identity/fixtures/the-baseline.ts": "37214d691be7d12189017b4a6414630895f104de",
-    "foundation/tests/identity/fixtures/the-platform.ts": "8ff317f2514081498de2b4abff637052963c2e95",
-    "foundation/tests/identity/fixtures/the-topic-clients.ts": "3ff0121b5982821edc065c8f27f5725bd3664be0",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
-    "foundation/tests/principals/fixtures/the-claims.ts": "c524d72838870ae1428147dc23fd5b7d6cc15aff",
+    "foundation/tests/principals/fixtures/the-claims.ts": "3bcd602a8c9ccacc4ce87a7a2e800ab8c48f2a61",
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
     "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
     "foundation/tests/principals/fixtures/the-runs.ts": "fb99e494084e4d086708b50570040084ed5be50c",
@@ -2141,6 +2145,14 @@
       "suite": [
         "piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back"
       ],
+      "name": "T1.3 (piece 16's audit, Astra (d)) the sibling's clean-up removes only a container that carries this run's label, never one by its name alone: a container made by the case under the sibling's name with the fixture's label and another run's is left standing by the clean-up, and is then recognised as stale and removed; one under that name with no label at all is left standing by both — the case removes it by the id it was given",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-and-the-sign-in-service.test.ts",
+      "suite": [
+        "piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back"
+      ],
       "name": "T1.3 once the bench's own is back — no container of the sibling's name stands — ceo → CEO_BOUND for this instance, exit 0, the one account under his address",
       "count": 1
     },
@@ -2182,6 +2194,126 @@
         "piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-and-the-sign-in-service.test.ts",
+      "suite": [
+        "piece 16 — the install step `ceo` against its sign-in service: refused when the service says sign-up is open, and when it does not answer; bound once the bench's own is back"
+      ],
+      "name": "no stale sibling of an earlier run stands: each container carrying the fixture's label (dxb.foundation.test.fixture=a-sibling-sign-in-service) and another run's — what a killed run leaves — is removed and said on stderr; after it no container carries the fixture's label",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables"
+      ],
+      "name": "chain up (the real chain) → CHAIN_GREEN; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys, and the data API serves os — waited for, 30000 ms at most",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables"
+      ],
+      "name": "the account moved from under his address between the step's check and its binding — the code hand's road: a trigger of the installer's on the sign-in service's sessions moves the account under his address when its session ends — with nothing of his standing, ceo → CEO_REFUSED platform-refused, exit 6, its stderr \"the account to bind no longer stands under his address in the instance; nothing was bound\"; his row empty, no account under his address, the one it made moved, no session of it. The trigger taken away and the moved account removed, ceo binds again",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables"
+      ],
+      "name": "the caller's debug variables print no credential: with nothing of his standing, the real command run with NODE_DEBUG=net makes, binds and proves (CEO_BOUND, exit 0), and again with NODE_DEBUG=* proves (CEO_BOUND, the same line) — neither stream of either run holds the file's password (the one it held before the run and the one after), any of the keys the platform's tool names (ANON_KEY, PUBLISHABLE_KEY, SERVICE_ROLE_KEY, SECRET_KEY) or its JWT_SECRET, a token's shape, or the words authorization, apikey, Bearer — said by kind, never by value; under NODE_DEBUG=net not his address either (under NODE_DEBUG=* Node prints every module's source, the bench's naming his address). The instrument: a request of the test's own under NODE_DEBUG=net, carrying a marker in those two headers, is found by the same search",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-at-once-and-under-debug.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` called twice at once, its account moved from under his address before the binding, and run with the caller's debug variables"
+      ],
+      "name": "two calls at once, with nothing of his standing, each of a caller that waits for the bench's host lock (DXB_FOUNDATION_LOCK_WAIT=60 — piece 1's contract: without it a held lock is LOCK_REFUSED, exit 2): both answer the same line — CEO_BOUND sign_in=<uuid> sysid=<the instance's> — exit 0; one account under his address, his row bound to it, no session of his",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "a second call after his password was changed through the admin API — the admin key sets another of the minted form — is refused: CEO_REFUSED platform-refused, exit 6, its stderr \"the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is\"; the five rows (none written again), his account, the accounts under his address and the file stand as they stood; no session of his. The password put back by the admin key → CEO_BOUND, the same sign-in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "a second call after the file's password is damaged — the test rewrites the file in place with another password of the minted form, mode 600 kept — is refused: CEO_REFUSED platform-refused, exit 6, its stderr \"the step's file does not sign in as the account the CEO's row is bound to; the row is left as it is\"; the five rows, his account, the accounts under his address and the file as the test left it all stand; no session of his. The file put back → CEO_BOUND, the same sign-in",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "chain up (the real chain) → CHAIN_GREEN applied=1 standing=9 functions=4 reference=0: the ninth file and the CEO's door; the data API serves os — waited for, 30000 ms at most",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "chain up --root <the chain's first eight schema files and their three function files> → CHAIN_GREEN applied=8 standing=8 functions=3 reference=0 — os.principals stands, os.fn_is_ceo() does not; logins → LOGINS_SET logins=4; the bench's stack says its API address and keys",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "no-chain while his door does not stand: on the chain's first eight files — os.principals and its CEO row stand, os.fn_is_ceo() does not — ceo → CEO_REFUSED no-chain, exit 6, and nothing is made: the sign-in service holds no account at all, his row is empty, the file stands as it stood",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/bench/the-ceo-step-proves-what-it-binds.test.ts",
+      "suite": [
+        "piece 16's audit — the install step `ceo` proves what it binds: no-chain while his door does not stand, refused while the door answers him false, refused when the file's password no longer signs in — the row, the account and the file left as they stood, and no session of his left after any call"
+      ],
+      "name": "the door answering false: the owner puts os.fn_is_ceo() back in its closed first form (create or replace … select false) — ceo makes his account and binds it, then is refused: CEO_REFUSED platform-refused, exit 6, its stderr \"the door os.fn_is_ceo() answered false to his fresh session; the row is left bound\"; one account under his address, his row bound to it, the file naming it. Asked again: the same refusal and sentence, and nothing of the row, the accounts or the file written, nor of the account but the sign-in times its proof writes (last_sign_in_at, updated_at). The real door put back by chain up (CHAIN_GREEN applied=0 standing=9 functions=4 reference=0) → CEO_BOUND with that same sign-in. After every call no session of his stands",
       "count": 1
     },
     {

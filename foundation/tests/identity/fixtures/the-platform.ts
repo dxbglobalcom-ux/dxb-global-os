@@ -5,10 +5,15 @@
 // is the bench's file, read through its package (`ceoSignIn`), held the same way.
 // What a request is answered is said by `spelled`: its status and the platform's own code and words — or, for a body
 // that is no error, only its kind — never anything of the request, and never a token the answer carries.
+// Since piece 16's audit (Sol and Astra (d), "the HTTP formatter keeps the raw text and the platform's message"): the
+// words kept are the platform's `msg` or `message` alone, and every run of them — and of a text body — of a token's,
+// a key's or a secret's shape is cut out first (`withoutACredential`); no other field of an error is kept. And the
+// fixture's HTTP clients refuse to run while the caller's environment would route them through a proxy.
 import { execFile } from "node:child_process";
 import { createHmac, randomBytes } from "node:crypto";
 import { join } from "node:path";
 import type { Client } from "pg";
+import { expect } from "vitest";
 import { BENCH, ceoSignIn } from "@dxb-foundation/bench";
 import { repositoryRoot } from "../../bench/fixtures/real-bench.ts";
 import { columnOf } from "../../chain/fixtures/looking.ts";
@@ -25,8 +30,25 @@ export const ASKED_WITHIN_MS = 10_000;
 type Platform = { url: string; anon: string; publishable: string; service: string; secret: string; signingSecret: string };
 let platform: Platform | undefined;
 
+/**
+ * The variables by which the caller's environment could route an HTTP client of this process through a proxy — each in
+ * both cases: what the fixture's requests carry (keys, passwords, tokens) would pass through it.
+ */
+export const THE_PROXY_VARIABLES = ["HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NODE_USE_ENV_PROXY"].flatMap((name) => [name, name.toLowerCase()]);
+
+/** The proxy variables the environment sets, by name — never their values, which may carry a credential of their own. */
+export const proxyVariablesSet = (environment: NodeJS.ProcessEnv = process.env): string[] => THE_PROXY_VARIABLES.filter((name) => (environment[name] ?? "") !== "");
+
+/** The fixture's HTTP clients refuse to run while a proxy variable is set: the error names the variables, not their values. */
+export function refusingAProxy(): void {
+  const set = proxyVariablesSet();
+  if (set.length > 0) throw new Error(`the caller's environment would route this fixture's HTTP clients through a proxy (${set.join(", ")}): refused, they carry keys, passwords and tokens`);
+}
+
 /** The address and the keys, read from the bench's stack now. A stack on any other address than the bench's is refused. */
 export async function thePlatformIsRead(): Promise<void> {
+  // The set-up's one assertion of it, said plainly: no proxy variable stands in the caller's environment.
+  expect(proxyVariablesSet(), "no variable of the caller's environment routes this fixture's HTTP clients through a proxy").toEqual([]);
   const said = await new Promise<Record<string, unknown>>((resolve, reject) => {
     const options = { cwd: repositoryRoot, timeout: STATUS_MS, env: { PATH: process.env.PATH } };
     execFile(SUPABASE, ["status", "--workdir", BENCH_DIRECTORY, "-o", "json"], options, (error, stdout) => {
@@ -78,6 +100,7 @@ export type Answer = { status: number; body: unknown };
 
 /** One request to the instance's API. Its headers hold a key or a token: no error here carries anything of it but its path. */
 export async function asked(request: Request): Promise<Answer> {
+  refusingAProxy();
   const { url } = thePlatform();
   const headers: Record<string, string> = { ...(request.headers ?? {}) };
   const apikey = request.apikey ?? "the anon key";
@@ -87,7 +110,7 @@ export async function asked(request: Request): Promise<Answer> {
   if (request.body !== undefined) headers["content-type"] = "application/json";
   const init = { method: request.method, headers, body: request.body === undefined ? undefined : JSON.stringify(request.body), signal: AbortSignal.timeout(ASKED_WITHIN_MS) };
   const answer = await fetch(`${url}${request.path}`, init).catch(() => undefined);
-  if (answer === undefined) throw new Error(`the instance's API gave no answer within ${ASKED_WITHIN_MS} ms to ${request.method} ${request.path}`);
+  if (answer === undefined) throw new Error(`the instance's API gave no answer within ${ASKED_WITHIN_MS} ms to ${request.method} ${withoutACredential(request.path)}`);
   const text = await answer.text();
   let body: unknown = text;
   try {
@@ -102,26 +125,42 @@ const isObject = (value: unknown): value is Record<string, unknown> => typeof va
 const textOf = (value: unknown): string | undefined => (typeof value === "string" ? value : typeof value === "number" ? String(value) : undefined);
 
 /**
- * What an answer says, as a case spells it: an error of the sign-in service — `<status> <error_code> <msg>`; of the data
- * API — `<status> <code> <message>`; a body that is no error — its JSON when it is a scalar or `{}`, `(rows: <n>)` for an
- * array, `(a session)` for a sign-in's, `(an object: <its keys>)` otherwise; a text — the text. Nothing else of the body.
+ * A run of a token's, a key's or a secret's shape: a JSON Web Token (its first part and one or two more), a key of the
+ * platform's new form (`sb_publishable_…`, `sb_secret_…`), and any unbroken run of forty or more base64url characters —
+ * a minted password is 43, a uuid's longest run 12.
+ */
+const A_CREDENTIALS_SHAPE = /eyJ[A-Za-z0-9_-]*(\.[A-Za-z0-9_-]*){1,2}|sb_(publishable|secret)_[A-Za-z0-9_-]+|[A-Za-z0-9_-]{40,}/g;
+
+/** The text with every run of a credential's shape cut out: what a case may keep of words an answer carried. */
+export const withoutACredential = (text: string): string => text.replace(A_CREDENTIALS_SHAPE, "(cut)");
+
+/**
+ * What an answer says, as a case spells it — from a fixed set of fields, never the raw body: an error of the sign-in
+ * service — `<status> <error_code> <msg>`; of the data API — `<status> <code> <message>` (the code a text — the sign-in
+ * service's `error_code` a text or a number — the words those two fields alone, each run of a credential's shape cut out); a body that is no error — `true`,
+ * `false`, a number, `null` or `{}` as JSON, `(rows: <n>)` for an array, `(a session)` for a sign-in's, `(an object:
+ * <its keys>)` otherwise; a text or a JSON string — the text, each run of a credential's shape cut out.
  */
 export function spelled({ status, body }: Answer): string {
   if (isObject(body)) {
     const code = textOf(body.error_code) ?? (typeof body.code === "string" ? body.code : undefined);
     const words = textOf(body.msg) ?? textOf(body.message);
-    if (code !== undefined && words !== undefined) return `${status} ${code} ${words}`;
+    if (code !== undefined && words !== undefined) return `${status} ${withoutACredential(code)} ${withoutACredential(words)}`;
     if (Object.keys(body).length === 0) return `${status} {}`;
     if ("access_token" in body) return `${status} (a session)`;
     return `${status} (an object: ${Object.keys(body).sort().join(", ")})`;
   }
   if (Array.isArray(body)) return `${status} (rows: ${body.length})`;
-  if (typeof body === "string") return `${status} ${body.trim()}`;
-  return `${status} ${JSON.stringify(body)}`;
+  if (typeof body === "string") return `${status} ${withoutACredential(body.trim())}`;
+  if (typeof body === "boolean" || typeof body === "number" || body === null) return `${status} ${JSON.stringify(body)}`;
+  return `${status} (an answer of no kind kept)`;
 }
 
-/** The hint the data API gave beside its refusal, when it gave one. */
-export const hintOf = ({ body }: Answer): string | undefined => (isObject(body) ? textOf(body.hint) : undefined);
+/** The hint the data API gave beside its refusal, when it gave one — a run of a credential's shape cut out. */
+export const hintOf = ({ body }: Answer): string | undefined => {
+  const hint = isObject(body) ? textOf(body.hint) : undefined;
+  return hint === undefined ? undefined : withoutACredential(hint);
+};
 
 /** Asked, and spelled. */
 export const say = async (request: Request): Promise<string> => spelled(await asked(request));
@@ -150,12 +189,14 @@ export async function untilTheApiServesOs(withinMs: number): Promise<{ said: str
 
 const base64url = (bytes: Buffer | string): string => Buffer.from(bytes).toString("base64url");
 
+/** HS256 of a JWS signing input — `<header>.<payload>` as sent — under a key's bytes: HMAC-SHA-256, base64url (RFC 7515 §A.1). */
+export const hs256 = (signingInput: string, key: string | Buffer): string => createHmac("sha256", key).update(signingInput).digest("base64url");
+
 /** A token signed HS256 with `secret` — the form of the anon and service keys, and of a token anyone with the secret can make. */
 export function signed(claims: Readonly<Record<string, unknown>>, secret: string): Token {
   const head = base64url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
   const body = base64url(JSON.stringify(claims));
-  const signature = createHmac("sha256", secret).update(`${head}.${body}`).digest("base64url");
-  return { token: `${head}.${body}.${signature}` };
+  return { token: `${head}.${body}.${hs256(`${head}.${body}`, secret)}` };
 }
 
 /** A token's claims, read in memory. */

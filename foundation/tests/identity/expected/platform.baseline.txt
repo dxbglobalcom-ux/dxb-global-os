@@ -16,7 +16,7 @@ member authenticator of authenticated admin false inherit false set true by supa
 member authenticator of service_role admin false inherit false set true by supabase_admin
 member postgres of authenticator admin true inherit true set true by supabase_admin
 member supabase_storage_admin of authenticator admin false inherit false set true by supabase_admin
-setting * in postgres app.settings.jwt_exp=604800
+setting * in postgres app.settings.jwt_exp=3600
 setting * in postgres app.settings.jwt_secret=(set)
 setting anon in * statement_timeout=3s
 setting authenticated in * statement_timeout=8s

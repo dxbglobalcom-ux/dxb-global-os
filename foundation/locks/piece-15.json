@@ -27,7 +27,7 @@
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
-    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
@@ -35,6 +35,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
     "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
@@ -52,23 +53,26 @@
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/principals/cases/at-first.ts": "89c0b46cfcf80034a1ac185c25811d8a9e5852ee",
+    "foundation/tests/principals/cases/claims-in-no-form.ts": "57b1ffa67aba32bd7831df0fefae5860317f33ed",
     "foundation/tests/principals/cases/no-login-holds-a-table-of-os.ts": "82a6eb956cdf7b46f54cd2ddb0865ab1d8f01a61",
     "foundation/tests/principals/cases/no-login-reaches-the-table.ts": "213ba06049b9bec44e4ccfdcdf821182c9ae129f",
-    "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "42d2f74e125211a7badf6f8e5e07a83f0de00c28",
+    "foundation/tests/principals/cases/no-service-row-shadows-him.ts": "4180178c79f7f425d7107ecb5791c0e6b09434c1",
+    "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "8251ef7930d442c81d5bed6d3affc2b1822750d1",
+    "foundation/tests/principals/cases/the-broadcasts-own-login.ts": "59727c83991a8492eb976ce1ae3ccc72c79a8911",
     "foundation/tests/principals/cases/the-chain-again.ts": "f8c8d9097b7a9f1db9ac53351632325c806ba52e",
     "foundation/tests/principals/cases/the-comparison-goes-red.ts": "26229597d1dca9ef3741a89450042bce2910db77",
     "foundation/tests/principals/cases/the-door-answers-the-caller.ts": "d72d27944dee3614971b7cce5f056815d9050ea5",
-    "foundation/tests/principals/cases/the-platforms-own-logins.ts": "2ef6d487269b3675f5c6831eaa6de2c4552bdbae",
+    "foundation/tests/principals/cases/the-platforms-own-logins.ts": "75a8cffc2110d77e7b94073a6b629b254649b6f6",
     "foundation/tests/principals/cases/the-rows-after-a-clean-build.ts": "98c02a42cc82484950cfe2d67a7f440cf4ecc0e2",
     "foundation/tests/principals/cases/the-tables-rules.ts": "7dfc0956735f9335e7efd66697f6180ce44665ac",
     "foundation/tests/principals/expected/real.clean.rows.txt": "5b53a17dfa2f7c3503ff4ba87e528e9dfcb2ca9e",
     "foundation/tests/principals/expected/real.upgrade.difference.txt": "64b57a027f4e54df64b857cd4411f3198a2bf515",
     "foundation/tests/principals/expected/real.upgraded.rows.txt": "e96f4ea58000c43b0ae0506581ad3d7fca2b65a9",
-    "foundation/tests/principals/fixtures/the-claims.ts": "c524d72838870ae1428147dc23fd5b7d6cc15aff",
+    "foundation/tests/principals/fixtures/the-claims.ts": "3bcd602a8c9ccacc4ce87a7a2e800ab8c48f2a61",
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
     "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
     "foundation/tests/principals/fixtures/the-runs.ts": "fb99e494084e4d086708b50570040084ed5be50c",
-    "foundation/tests/principals/on-a-fresh-instance.test.ts": "8c6fa3b5bdaf04204155db5326b0f7b2666c6ad4",
+    "foundation/tests/principals/on-a-fresh-instance.test.ts": "66677ecfafc0f171a08035cd9daff7ccdd0c5871",
     "foundation/tests/principals/upgraded.test.ts": "eca6ac267616718066ecae6cb200400ce66e40a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -80,7 +84,7 @@
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
     "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
-    "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
     "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
     "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
     "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
@@ -157,6 +161,38 @@
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
       "name": "T1.3 the door answers the caller: as each of os_engine, os_executor and os_intake, on its own session, select os.fn_actor() is that login's key of SPEC §4 — three different answers; os_reader is refused at the schema (42501); as the owner on the installer's session the answer is NULL; os.fn_actor('x') is 42883. No EXECUTE — by an attempt: the installer as itself, refused at the door; anon and service_role, each on the installer's session set to it, refused at the schema; authenticated, which may enter os since piece 16, refused at the door; by has_function_privilege: PUBLIC, which no session can be, and all of these — the three callers alone hold it",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16's audit) claims in no form are nobody's, and no error, on the data API's own login switched to authenticated: with the made-up sign-in bound to the CEO's row, claims that are no JSON; claims that are a JSON array; claims that are a JSON number; claims that are a JSON string, the sign-in itself; claims that are JSON null; claims whose sub is no uuid; claims whose sub is an object; claims whose role is an array — each said alone for the session and for a transaction, each way on a session of its own — os.fn_actor() refused at the door and os.fn_is_ceo() false throughout; the same sign-in in claims of the right form, true while they stand (the instrument). The broadcast service's login (supabase_admin) switched to authenticated is answered the same",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16's audit, Astra (d)) the fourth seeded login joins the claims: os_reader, with its real grants — nothing in os: the made-up sign-in bound to the CEO's row, the claims said five ways, and claims that are no JSON said five ways, each on a session of its own — os.fn_actor() and os.fn_is_ceo() each refused at the schema (42501) throughout, never an answer",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16's audit, Fable B2) the second believed login in SQL — supabase_admin, the broadcast service's: the made-up sign-in bound to the CEO's row, the claims said five ways, each on a session of its own — its role not switched, os.fn_actor() null and os.fn_is_ceo() false throughout (the door's own role test is what holds them); switched to authenticated, os.fn_is_ceo() true while request.jwt.claims stands, false for request.jwt.claim.sub alone and once a transaction that said them is rolled back, os.fn_actor() refused at the door. Nothing said, false; the sign-in taken off, the same claims false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/principals/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
+      ],
+      "name": "T1.4 (piece 16's audit, Fable B6) a service row whose login is a platform login cannot shadow him: the owner plants a service row whose login is authenticator, and apart one whose login is supabase_admin, beside the made-up sign-in bound to the CEO's row — on each platform login's session switched to authenticated, request.jwt.claims for that sign-in said alone, for the session and for a transaction, each on a session of its own: os.fn_is_ceo() true while they stand and os.fn_actor() refused at the door; nothing said, false; on supabase_admin's own session, not switched, nothing said: os.fn_actor() null — the planted service is answered to nobody — and os.fn_is_ceo() false. The row removed each time",
       "count": 1
     },
     {

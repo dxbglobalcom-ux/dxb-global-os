@@ -9,8 +9,9 @@ import { aSecretOfNobodys, anAccountMade, claimsOf, hisSession, say, signed, sig
 // binding's and not the token's alone. A second account, made by the test with the admin key and signed in with its own
 // password, is answered false. The anon key, and no bearer at all, are refused at the schema (the data API says 401 for
 // its anonymous role); the admin key is refused at the schema too (403): it passes row security, not a missing grant
-// (MEASURED.md §B). His token cannot expire within a run — the service issues them for a week (`jwt_expiry` 604800) —
-// so his own claims, their two times moved an hour into the past, are signed with the platform's signing secret (the
+// (MEASURED.md §B). His token cannot expire within a case — the service issues them for an hour (`jwt_expiry` 3600,
+// since piece 16's audit: no door looks at the session behind a token, so a token is believed until it expires) — so
+// his own claims, their two times moved an hour into the past, are signed with the platform's signing secret (the
 // bench's public one, SPEC §2 decision 9; that such a token is believed while it lives is OPEN, open-on-the-bench.ts):
 // the API refuses it as expired. His claims, unexpired, signed with a secret no platform holds, are refused by the API.
 

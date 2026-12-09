@@ -269,19 +269,26 @@ function-arguments os_clock.job_table_run(text,text,text) command text, tbl_name
 function-arguments os_clock.job_table_run_async(text,integer,text,text,text) command_name text, version integer, command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text
 function-body os.count_parts(integer) 00001|select count(*) from os.parts where qty > min_qty
 function-body os.fn_actor() 00001|
-function-body os.fn_actor() 00002|  select coalesce(
-function-body os.fn_actor() 00003|    (select p.id from os.principals p where p.login = session_user),
-function-body os.fn_actor() 00004|    (select p.id from os.principals p
-function-body os.fn_actor() 00005|      where p.kind = 'human'
-function-body os.fn_actor() 00006|        and p.sign_in::pg_catalog.text = case
-function-body os.fn_actor() 00007|              when session_user in ('authenticator', 'supabase_admin')
-function-body os.fn_actor() 00008|               and current_setting('role', true) = 'authenticated'
-function-body os.fn_actor() 00009|              then case
-function-body os.fn_actor() 00010|                when (nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'role') = 'authenticated'
-function-body os.fn_actor() 00011|                then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb ->> 'sub'
-function-body os.fn_actor() 00012|              end
-function-body os.fn_actor() 00013|            end))
-function-body os.fn_actor() 00014|
+function-body os.fn_actor() 00002|  select case
+function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
+function-body os.fn_actor() 00004|      select p.id
+function-body os.fn_actor() 00005|        from os.principals p
+function-body os.fn_actor() 00006|       where p.kind = 'human'
+function-body os.fn_actor() 00007|         and p.sign_in = (
+function-body os.fn_actor() 00008|           select case
+function-body os.fn_actor() 00009|                    when pg_catalog.jsonb_typeof(said.claims) = 'object'
+function-body os.fn_actor() 00010|                     and said.claims ->> 'role' = 'authenticated'
+function-body os.fn_actor() 00011|                     and pg_catalog.pg_input_is_valid(said.claims ->> 'sub', 'uuid')
+function-body os.fn_actor() 00012|                    then (said.claims ->> 'sub')::pg_catalog.uuid
+function-body os.fn_actor() 00013|                  end
+function-body os.fn_actor() 00014|             from (select case
+function-body os.fn_actor() 00015|                            when current_setting('role', true) = 'authenticated'
+function-body os.fn_actor() 00016|                             and pg_catalog.pg_input_is_valid(nullif(current_setting('request.jwt.claims', true), ''), 'jsonb')
+function-body os.fn_actor() 00017|                            then nullif(current_setting('request.jwt.claims', true), '')::pg_catalog.jsonb
+function-body os.fn_actor() 00018|                          end as claims) said))
+function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
+function-body os.fn_actor() 00020|  end
+function-body os.fn_actor() 00021|
 function-body os.fn_is_ceo() 00001|
 function-body os.fn_is_ceo() 00002|  select exists (select 1 from os.principals p where p.id = os.fn_actor() and p.is_ceo)
 function-body os.fn_is_ceo() 00003|

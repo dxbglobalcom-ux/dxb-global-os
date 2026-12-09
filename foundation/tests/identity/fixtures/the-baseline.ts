@@ -3,8 +3,9 @@
 // each thing, in four forms — the text's own first line, `baseline-format 1`, says which:
 //   setting <role|*> in <database|*> <name>=<value>
 //       each per-role and per-database setting (pg_db_role_setting) of every role that is not one of the chain's five,
-//       `*` where it holds for every role or every database. A setting whose name holds `secret` never says its value:
-//       it says `(set)` — inside the database, so that the value never reaches this process.
+//       `*` where it holds for every role or every database. A setting whose name holds `secret`, `key`, `token` or
+//       `password` (any case) never says its value: it says `(set)` — inside the database, so that the value never
+//       reaches this process (since piece 16's audit, Fable B7: `secret` alone before).
 //   extension <name> <version> in <schema>
 //   event-trigger <name> on <event> tags <tag,…|(any)> enabled <O|D|R|A> owner <role> executes <schema>.<function>(<arguments>)
 //   member <role> of <role> admin <true|false> inherit <true|false> set <true|false> by <grantor>
@@ -28,7 +29,7 @@ const THE_CHAINS_ROLES = ["os_owner", "os_engine", "os_executor", "os_intake", "
 const THE_LINES = `
 select 'setting ' || coalesce(r.rolname, '*') || ' in ' || coalesce(d.datname, '*') || ' '
        || split_part(c.item, '=', 1) || '='
-       || case when split_part(c.item, '=', 1) ilike '%secret%' then '(set)'
+       || case when split_part(c.item, '=', 1) ~* '(secret|key|token|password)' then '(set)'
                else substr(c.item, pg_catalog.strpos(c.item, '=') + 1) end
   from pg_catalog.pg_db_role_setting s
   left join pg_catalog.pg_roles r on r.oid = s.setrole
@@ -63,10 +64,13 @@ export const baselineOn = async (client: Client): Promise<string[]> => byBytes(a
 /** The text the lines make: the format line, the lines, one newline after the last. */
 export const textOfTheLines = (lines: readonly string[]): string => `${[BASELINE_FORMAT, ...lines].join("\n")}\n`;
 
+/** The words that make a setting's value one never written: in its name, in any case. */
+export const A_SECRETS_NAME = /secret|key|token|password/i;
+
 /**
  * What is wrong with a text's form, each said — none for a text that keeps it: the format line first; each line after
  * the one before it by its bytes, so no line twice; no empty line; one newline at the end; and no setting line whose
- * name holds `secret` that says anything but `(set)`.
+ * name holds `secret`, `key`, `token` or `password` that says anything but `(set)`.
  */
 export function offencesOfTheForm(text: string): string[] {
   const offences: string[] = [];
@@ -78,7 +82,7 @@ export function offencesOfTheForm(text: string): string[] {
     const before = lines[index - 1];
     if (before !== undefined && Buffer.compare(Buffer.from(before), Buffer.from(line)) >= 0) offences.push(`line ${index + 2} does not come after line ${index + 1} by its bytes`);
     const setting = /^setting \S+ in \S+ ([^=]*)=(.*)$/.exec(line);
-    if (setting !== null && /secret/i.test(setting[1] ?? "") && setting[2] !== "(set)") offences.push(`line ${index + 2} says the value of a setting whose name holds "secret"`);
+    if (setting !== null && A_SECRETS_NAME.test(setting[1] ?? "") && setting[2] !== "(set)") offences.push(`line ${index + 2} says the value of a setting whose name holds "${A_SECRETS_NAME.exec(setting[1] ?? "")?.[0]?.toLowerCase()}"`);
   });
   return offences;
 }

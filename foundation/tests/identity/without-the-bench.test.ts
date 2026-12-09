@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { BASELINE_FORMAT, EQUAL, byBytes, compared, linesOfTheText, offencesOfTheForm, textOfTheLines, theExpectedText } from "./fixtures/the-baseline.ts";
-import { signed, claimsOf, spelled } from "./fixtures/the-platform.ts";
+import { THE_PROXY_VARIABLES, asked, claimsOf, hintOf, hs256, proxyVariablesSet, signed, spelled, withoutACredential } from "./fixtures/the-platform.ts";
 
 // Piece 16's SPEC §5 T1.8, the half that needs no instance: the committed baseline text keeps its form, and the two
 // instruments that judge it — the form's check and the comparison — are each seen to go red on a text planted wrong.
 // Beside them, `spelled`, which every HTTP case's answer goes through, is seen to say what a case compares and never
-// a token an answer carries. Nothing here starts a process or opens a connection.
+// a token an answer carries — since piece 16's audit, from a fixed set of fields with every run of a credential's shape
+// cut out — the fixture's HTTP clients are seen to refuse a proxy variable, and the HS256 signer is held to RFC 7515's
+// own example. Nothing here starts a process or opens a connection.
 
 const A_TEXT = textOfTheLines(["extension a 1.0 in s", "setting * in postgres app.settings.jwt_secret=(set)", "setting anon in * statement_timeout=3s"]);
 
@@ -32,6 +34,13 @@ describe("piece 16 — the platform's baseline text and the instruments that jud
     expect(offencesOfTheForm(`${A_TEXT}\n`)).toEqual(["the text does not end with exactly one newline", "line 5 is empty", "line 5 does not come after line 4 by its bytes"]);
     expect(offencesOfTheForm(textOfTheLines(["setting * in postgres app.settings.jwt_secret=a-value"]))).toEqual(['line 2 says the value of a setting whose name holds "secret"']);
     expect(offencesOfTheForm(textOfTheLines(["setting x in * my.SECRET_thing=a-value"]))).toEqual(['line 2 says the value of a setting whose name holds "secret"']);
+    // Since piece 16's audit (Fable B7): key, token and password are such names too, in any case; `(set)` is their only value.
+    expect(offencesOfTheForm(textOfTheLines(["setting x in * app.api_KEY=a-value", "setting x in * app.refresh_token=a-value", "setting x in * app.the_Password=a-value"]))).toEqual([
+      'line 2 says the value of a setting whose name holds "key"',
+      'line 3 says the value of a setting whose name holds "token"',
+      'line 4 says the value of a setting whose name holds "password"',
+    ]);
+    expect(offencesOfTheForm(textOfTheLines(["setting x in * app.api_key=(set)", "setting x in * app.refresh_token=(set)", "setting x in * app.the_password=(set)"]))).toEqual([]);
   });
 
   it("T1.8 lines are sorted by their bytes, not by any collation: upper case before lower, `*` before a letter, `_` after an upper-case letter and before a lower-case one", () => {
@@ -72,11 +81,76 @@ describe("piece 16 — the platform's baseline text and the instruments that jud
     expect(said.some((line) => line.includes(session.access_token))).toBe(false);
   });
 
-  it("a token signed here carries the claims it was given and reads them back; its signature is HS256 of its two parts", () => {
+  it("a token signed here carries the claims it was given and reads them back; its header says HS256, and its signature is the HS256 of its own two parts under the secret's bytes", () => {
     const token = signed({ sub: "his", role: "authenticated", exp: 1 }, "a secret of this case");
     expect(claimsOf(token)).toEqual({ sub: "his", role: "authenticated", exp: 1 });
-    const [head] = token.token.split(".");
-    expect(JSON.parse(Buffer.from(head ?? "", "base64url").toString("utf8"))).toEqual({ alg: "HS256", typ: "JWT" });
-    expect(signed({ sub: "his", role: "authenticated", exp: 1 }, "another secret").token).not.toBe(token.token);
+    const [head = "", body = "", signature] = token.token.split(".");
+    expect(JSON.parse(Buffer.from(head, "base64url").toString("utf8"))).toEqual({ alg: "HS256", typ: "JWT" });
+    expect(signature).toBe(hs256(`${head}.${body}`, Buffer.from("a secret of this case", "utf8")));
+  });
+
+  // Piece 16's audit (Sol, Astra (d)): "the HS256 helper is held to two outputs differing, not to a known vector". RFC
+  // 7515, Appendix A.1 — "Example JWS Using HMAC SHA-256" — written here by hand: the JWK's `k`, the JWS Signing Input
+  // (its header {"typ":"JWT",CRLF "alg":"HS256"} and its payload {"iss":"joe",CRLF "exp":1300819380,CRLF
+  // "http://example.com/is_root":true}, each BASE64URL as the RFC prints them) and the signature the RFC gives.
+  const RFC_7515_A_1 = {
+    k: "AyM1SysPpbyDfgZld3umj1qzKObwVMkoqQ-EstJQLr_T-1qS0gZH75aKtMN3Yj0iPS4hcgUuTwjAzZr1Z9CAow",
+    signingInput:
+      "eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ",
+    signature: "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  } as const;
+
+  it("the HS256 signer is RFC 7515's: Appendix A.1's key (the JWK's k, its bytes) and JWS Signing Input give exactly the RFC's signature — and the same input under the key's text, not its bytes, does not (the instrument)", () => {
+    expect(hs256(RFC_7515_A_1.signingInput, Buffer.from(RFC_7515_A_1.k, "base64url"))).toBe(RFC_7515_A_1.signature);
+    expect(hs256(RFC_7515_A_1.signingInput, RFC_7515_A_1.k)).not.toBe(RFC_7515_A_1.signature);
+    // The input is the RFC's own: its two parts read back as the RFC's header and payload, line breaks and all.
+    const [header = "", payload = ""] = RFC_7515_A_1.signingInput.split(".");
+    expect([Buffer.from(header, "base64url").toString("utf8"), Buffer.from(payload, "base64url").toString("utf8")]).toEqual([
+      '{"typ":"JWT",\r\n "alg":"HS256"}',
+      '{"iss":"joe",\r\n "exp":1300819380,\r\n "http://example.com/is_root":true}',
+    ]);
+  });
+
+  it("an answer is spelled from a fixed set of fields with every run of a credential's shape cut out (piece 16's audit, Sol and Astra (d)): a token, a key of the platform's new form, a run of forty base64url characters — in an error's words, its hint, a text body — each said `(cut)`; no other field of an error is kept; the platform's words and a uuid stand as they are", () => {
+    const aToken = signed({ sub: "s" }, "a secret of this case").token;
+    const aRun = "A".repeat(20) + "b-c_d".repeat(5);
+    const answers = [
+      { status: 401, body: { code: "PGRST301", message: `No suitable key: ${aToken}`, hint: `try ${aRun}`, details: aToken } },
+      { status: 400, body: { error_code: "bad_jwt", msg: `invalid ${aToken.split(".").slice(0, 2).join(".")}` } },
+      { status: 403, body: { code: 403, error_code: "not_admin", msg: "User not allowed: sb_secret_abcdefghij0123" } },
+      { status: 500, body: `a page holding ${aRun} and ${aToken}` },
+      { status: 200, body: "a text naming 0a0a0a0a-0000-4000-8000-0000000000c1" },
+      { status: 200, body: { some: "object", with: aToken } },
+    ];
+    // The instrument: the raw answers carry them — the token in the first's words, hint and details, the run in the fourth.
+    expect([JSON.stringify(answers[0]).includes(aToken), JSON.stringify(answers[3]).includes(aRun)]).toEqual([true, true]);
+    expect(answers.map(spelled)).toEqual([
+      "401 PGRST301 No suitable key: (cut)",
+      "400 bad_jwt invalid (cut)",
+      "403 not_admin User not allowed: (cut)",
+      "500 a page holding (cut) and (cut)",
+      "200 a text naming 0a0a0a0a-0000-4000-8000-0000000000c1",
+      "200 (an object: some, with)",
+    ]);
+    expect(hintOf(answers[0] as { status: number; body: unknown })).toBe("try (cut)");
+    expect(withoutACredential("500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length")).toBe(
+      "500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length",
+    );
+  });
+
+  it("the fixture's HTTP clients refuse to run while the caller's environment would route them through a proxy — HTTP_PROXY, HTTPS_PROXY, ALL_PROXY, NODE_USE_ENV_PROXY and their lower-case forms: each one set alone is named, by name; a request is refused before anything is sent, its value never said; with none set, none is named", async () => {
+    expect(THE_PROXY_VARIABLES).toEqual(["HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy", "NODE_USE_ENV_PROXY", "node_use_env_proxy"]);
+    expect(proxyVariablesSet({})).toEqual([]);
+    for (const name of THE_PROXY_VARIABLES) expect(proxyVariablesSet({ [name]: "http://user:a-password@proxy.example.test:3128" }), name).toEqual([name]);
+    const kept = process.env.HTTPS_PROXY;
+    process.env.HTTPS_PROXY = "http://user:a-password@proxy.example.test:3128";
+    try {
+      const refused = await asked({ method: "GET", path: "/auth/v1/settings" }).then(() => "asked", (refusal: unknown) => (refusal instanceof Error ? refusal.message : String(refusal)));
+      expect(refused).toMatch(/through a proxy \(HTTPS_PROXY\): refused/);
+      expect(refused.includes("a-password")).toBe(false);
+    } finally {
+      if (kept === undefined) delete process.env.HTTPS_PROXY;
+      else process.env.HTTPS_PROXY = kept;
+    }
   });
 });

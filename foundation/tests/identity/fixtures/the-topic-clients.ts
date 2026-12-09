@@ -2,9 +2,10 @@
 // API, as his screen will use it — the data API asked in the schema os, the broadcast joined privately. Four kinds:
 // his (a new session by his own password each time, the bench's credential read through its package), the second
 // account's (made by the test with the admin key), one that holds the anon key alone, and one that holds the admin key.
-// Every key, password and token is held in memory only. Every client made here is closed here — its channels removed,
-// its socket shut — and stays in the register of open clients until that removal was answered "ok", so the module's
-// last clean-up finds one that a failing case left. A case stands in a scene: these clients, os_engine's own session
+// Every key, password and token is held in memory only; no client is made while a proxy variable is set, and words of
+// an error kept here are cut of any run of a credential's shape (fixtures/the-platform.ts). Every client made here is
+// closed here — its channels removed, its socket shut — and stays in the register of open clients until that removal
+// was answered "ok", so the module's last clean-up finds one that a failing case left. A case stands in a scene: these clients, os_engine's own session
 // for the trial door of broadcast/fixtures/delivery-senders.ts (a door of os_owner that calls os.broadcast — the way a
 // door of os sends a "look"), and the installer's session that reads the rows the sends wrote.
 import type { Client } from "pg";
@@ -13,7 +14,7 @@ import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { rowIdOf, throughTheDoor, type Channel, type Message, type Send } from "../../broadcast/fixtures/delivery-senders.ts";
 import { subscribe, type Subscriber } from "../../broadcast/fixtures/delivery-subscriber.ts";
-import { ASKED_WITHIN_MS, claimsOf, hisSignIn, thePlatform, type Account, type Token } from "./the-platform.ts";
+import { ASKED_WITHIN_MS, claimsOf, hisSignIn, refusingAProxy, thePlatform, withoutACredential, type Account, type Token } from "./the-platform.ts";
 
 // A client keeps no session anywhere and refreshes none: what it is ends with it.
 const NOTHING_KEPT = { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false };
@@ -24,6 +25,7 @@ const boundedFetch: typeof fetch = (input, init) => fetch(input, { ...init, sign
 const open = new Set<SupabaseClient>();
 
 function aClientHolding(key: string): SupabaseClient {
+  refusingAProxy();
   const client = createClient(thePlatform().url, key, { auth: NOTHING_KEPT, global: { fetch: boundedFetch } });
   open.add(client);
   return client;
@@ -33,7 +35,7 @@ function aClientHolding(key: string): SupabaseClient {
 async function signedInClient(account: { email: string; password: string }, whose: string): Promise<{ client: SupabaseClient; session: Token }> {
   const client = aClientHolding(thePlatform().anon);
   const { data, error } = await client.auth.signInWithPassword(account);
-  if (error !== null || data.session === null) throw new Error(`${whose} account could not sign in: ${error?.message ?? "no session came"}`);
+  if (error !== null || data.session === null) throw new Error(`${whose} account could not sign in: ${withoutACredential(error?.message ?? "no session came")}`);
   const session = { token: data.session.access_token };
   await client.realtime.setAuth(session.token);
   return { client, session };
@@ -42,7 +44,7 @@ async function signedInClient(account: { email: string; password: string }, whos
 /** What a client's question to the door was answered — asked in the schema os, as his screen asks it: its status, and the value or the refusal's code and words. */
 export async function askedTheDoor(client: SupabaseClient): Promise<string> {
   const { data, error, status } = await client.schema("os").rpc("fn_is_ceo");
-  return error === null ? `${status} ${JSON.stringify(data)}` : `${status} ${error.code} ${error.message}`;
+  return error === null ? `${status} ${JSON.stringify(data)}` : `${status} ${error.code} ${withoutACredential(error.message)}`;
 }
 
 /** A session's sign-in and its session id, read off its claims in memory: who it is, and which of his sessions. */

@@ -27,7 +27,7 @@
     "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
     "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
     "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
-    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "634721b9f255ed64c7dc277d13f449e4858bc56c",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
     "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
     "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
     "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
@@ -35,6 +35,7 @@
     "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
     "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
     "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
     "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
     "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
     "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
@@ -55,25 +56,29 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/identity/cases/his-address-takes-no-code.ts": "0c86bb0cb3969dbf5e32fc0e2d015fdd6811290c",
     "foundation/tests/identity/cases/his-two-clients.ts": "b8321d87921b7c2d63fd193e9081965272fa66e2",
     "foundation/tests/identity/cases/no-way-makes-an-account.ts": "ba4c903f0cb4e473a3da783593d482c8e349e338",
     "foundation/tests/identity/cases/nothing-else-of-os.ts": "e66311438f3bf096390e28ea006eceec4f1bb1df",
-    "foundation/tests/identity/cases/open-on-the-bench.ts": "f3702c2f33ad0ee439c1fb050e9569de79e74b54",
-    "foundation/tests/identity/cases/the-door-over-http.ts": "b6bf01678b94ef2c48d181ea9d4cf7d40dead6fc",
-    "foundation/tests/identity/cases/the-install-road.ts": "c3f4d0d942c12bef5353d90e4803cfaca7380286",
-    "foundation/tests/identity/cases/the-platforms-baseline.ts": "2b3bf33c449821784513b6f4ae7151b65443614e",
+    "foundation/tests/identity/cases/open-on-the-bench.ts": "dd982ddd2d9b7f657230ff5366cd860391597de8",
+    "foundation/tests/identity/cases/the-door-over-http.ts": "e756279fa8bbdabe160166b5d60163b770fe0cbb",
+    "foundation/tests/identity/cases/the-install-road.ts": "eaa86749e72cf0a80351a56f0ddf349d5884f868",
+    "foundation/tests/identity/cases/the-platforms-baseline.ts": "4cb2fcd988833210eda93ec7f3d2ae58fc8e53e9",
     "foundation/tests/identity/cases/the-private-topic.ts": "6d4f2514ab679fda4da6677d85241aea09fb3a80",
-    "foundation/tests/identity/expected/platform.baseline.txt": "653831a2f1ead3ff432b7bf4a6ea433f5cae0b7f",
-    "foundation/tests/identity/fixtures/the-baseline.ts": "37214d691be7d12189017b4a6414630895f104de",
-    "foundation/tests/identity/fixtures/the-platform.ts": "8ff317f2514081498de2b4abff637052963c2e95",
-    "foundation/tests/identity/fixtures/the-topic-clients.ts": "3ff0121b5982821edc065c8f27f5725bd3664be0",
-    "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts": "f28128be505c3475285732daffc1b1ab5f132394",
-    "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts": "e1c8f88a23760c4597eff4cf008365b3a94550c1",
-    "foundation/tests/identity/without-the-bench.test.ts": "2f9801350f51756af49d1851b37c3efd491e727f",
+    "foundation/tests/identity/cases/the-start-up-list.ts": "0ac89b7ccd7cc011970cd0cc1f1260a59d5a65e1",
+    "foundation/tests/identity/expected/platform.baseline.txt": "f46b47d171cbbde3e783be109b3ea9fe4de9561f",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
+    "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts": "973470cb37c7c162dfc8d4ccfb801d04d067b7d5",
+    "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts": "a2255c7b4d0930aa591539041ec11c89ae8ca1ee",
+    "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts": "042cddd8af2773a8799c0d60796063d378d6d82a",
+    "foundation/tests/identity/without-the-bench.test.ts": "3263c9b056fc5cf24d23fdbbef7640bfdcc04600",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
-    "foundation/tests/principals/fixtures/the-claims.ts": "c524d72838870ae1428147dc23fd5b7d6cc15aff",
+    "foundation/tests/principals/fixtures/the-claims.ts": "3bcd602a8c9ccacc4ce87a7a2e800ab8c48f2a61",
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
     "foundation/tests/principals/fixtures/the-principals.ts": "512fa47ccb1fb2798f5cd541a8b836d970ef3def",
     "foundation/tests/principals/fixtures/the-runs.ts": "fb99e494084e4d086708b50570040084ed5be50c",
@@ -87,7 +92,7 @@
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
     "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
-    "foundation/tests/separation/fixtures/attempts-forms.ts": "cebd693270b1ea2b254dafeeb2bca758d0bba5c0",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
     "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
     "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
     "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
@@ -95,6 +100,11 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
+    "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "b74f3fcead634b82a69926eb284d1c7fe339c404",
+    "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
+    "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
@@ -112,6 +122,78 @@
     "foundation:verify": "node foundation/lock/src/cli.ts verify"
   },
   "cases": [
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "after the failed functions pass the way stays closed: the CEO's door stands in the ninth file's closed first form (its body `select false`; os.fn_actor() does not stand — the pass was rolled back whole), and on the data API's own login switched to authenticated, his claims — the made-up sign-in bound to the CEO's row — said alone for the session and for a transaction, each on a session of its own, are answered os.fn_is_ceo() false",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "authenticated's statement timeout is the ninth file's: where the installer had said 3s before the chain, the catalogue says statement_timeout=8s after it (0009: alter role authenticated set statement_timeout = '8s') — today's cases, on a platform that starts at 8s, would be green without that statement",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "before the chain, the API serves its fallback alone — the bench's stack says its API address and keys; for the anon key and for a signed-in client (an account made by the admin key, signed in with its password, removed after) alike: the profiles public, os, extensions and auth not served (406 PGRST106), the hint naming graphql_public alone, GET /rest/v1/ listing / and /rpc/graphql alone, rpc/graphql answering that pg_graphql is not enabled, his door not found",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "before the chain, the installer sets authenticated's statement timeout to another value: alter role authenticated set statement_timeout = '3s' — the catalogue says statement_timeout=3s",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "chain up (the real chain) → CHAIN_GREEN applied=0 standing=9 functions=4 reference=0: the functions pass gives the doors their bodies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "chain up --root <the real chain, its fn_is_ceo.sql made to fail> → FAILED functions/fn_is_ceo.sql relation \"os.no_such_relation\" does not exist, then CHAIN_RED functions-failed applied=9, exit 1: the nine schema files applied, the functions pass rolled back whole",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-ninth-file-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16's audit — around the chain's ninth file on a fresh instance: the API's fallback before the chain, authenticated's timeout said by 0009, and a failed functions pass that leaves the way closed until a good run"
+      ],
+      "name": "the later good run opens the way: the CEO's door has its file's body and os.fn_actor() stands; the same claims on the API's login switched to authenticated are answered true while they stand, false once a transaction that said them is rolled back",
+      "count": 1
+    },
     {
       "file": "foundation/tests/identity/the-topic-on-a-fresh-instance.test.ts",
       "suite": [
@@ -149,7 +231,7 @@
       "suite": [
         "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
       ],
-      "name": "T1.9 OPEN (turned by PLAN.md §12's row for the admin key's custody — stage 5): a client that holds the admin key joins a private os: topic — acknowledged and made ready — and receives a \"look\" a door of os sent through os.broadcast, whole, with its row's id; on the same topic a client that holds the anon key alone is refused (CHANNEL_ERROR within 8000 ms): the join is the key's, not an open topic's",
+      "name": "T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who holds the admin key: PLAN.md §12's row for its custody): a client that holds the admin key joins a private os: topic — acknowledged and made ready — and receives a \"look\" a door of os sent through os.broadcast, whole, with its row's id; on the same topic a client that holds the anon key alone is refused (CHANNEL_ERROR within 8000 ms): the join is the key's, not an open topic's",
       "count": 1
     },
     {
@@ -182,6 +264,22 @@
         "piece 16 — his private topic on a fresh instance: the same CEO on two clients, the topic his alone, and the admin key's join held as open"
       ],
       "name": "what the cases opened, they closed, and the trial door goes: no client is open; the door stood until now, the installer removes it as os_owner, and no function of its name is left in os",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 (piece 16's audit, Fable A1) a code guessed for HIS address is refused at /verify — a wrong code of the service's length, as an e-mail code, a magic link's and a recovery's, with the anon key and with no key: each 403 otp_expired Token has expired or is invalid; his own password still signs him in — the password grant answered 200, a session",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.1 (piece 16's audit, Fable A1) no code is made for HIS address: with the anon key and with no key, the one-time code (/otp, create_user false and by default), the magic link (/magiclink) and recovery (/recover) — and, he signed in, a re-authentication code (GET /reauthenticate) — are each refused by the mail hook: 500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length; his account keeps nothing — read by the installer before and after: recovery_token empty, recovery_sent_at null, confirmation_token and reauthentication_token empty, no row of his in auth.one_time_tokens",
       "count": 1
     },
     {
@@ -317,7 +415,7 @@
       "suite": [
         "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
       ],
-      "name": "T1.2 the admin key is answered each of the three — create, invite, a sign-up link: 200, and one account stands under each address (the created one confirmed, the invited one invited); each is then removed by the same key, answered 200, and the accounts are again as they were",
+      "name": "T1.2 the admin key is answered where no mail is sent — create and a sign-up link: 200, one account under each address (the created one confirmed); its invitation, which sends a mail, is refused by the bench's mail hook — 500 unexpected_failure Error running hook URI: pg-functions://postgres/pg_catalog/jsonb_array_length — and no account stands under its address; each account made is then removed by the same key, answered 200, and the accounts are again as they were",
       "count": 1
     },
     {
@@ -373,6 +471,14 @@
       "suite": [
         "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
       ],
+      "name": "T1.5 (piece 16's audit, Sol and Astra (b)) the API's fallback is closed: the installer resets authenticator's pgrst.db_schemas and sends the API's two reload notices — waited for, 30000 ms at most, until his door is not found (404 PGRST202 Could not find the function graphql_public.fn_is_ceo without parameters in the schema cache) — then for the anon key and for him alike: the profiles public, os, extensions and auth are not served, to a read and to a call (406 PGRST106 Invalid schema: <profile>; the hint: only graphql_public), GET /rest/v1/ lists / and /rpc/graphql alone, rpc/graphql answers 200 pg_graphql extension is not enabled., his door is not found; 0009's statement and its two notices put back → he is answered 200 true again, waited for, 30000 ms at most",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
       "name": "T1.5 he is refused at each other door of os, each called with its own arguments — rpc/fn_actor, rpc/liveness_beat, rpc/broadcast: 403 42501 permission denied for function <its name>; called without its arguments, rpc/broadcast is not found at all (404 PGRST202): the name was found where it was refused",
       "count": 1
     },
@@ -390,6 +496,14 @@
         "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
       ],
       "name": "T1.5 the profiles public and graphql_public are not served — asked to read by Accept-Profile and to call by Content-Profile, each 406 PGRST106 Invalid schema: <the profile>, the API's hint naming os alone — nor is the GraphQL endpoint (406, graphql_public); the API's own description, asked by him, names his door and nothing else of os: the paths / and /rpc/fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.8 (piece 16's audit, Fable B7) a setting whose name holds key, token or password is said as (set), never its value: the platform's superuser plants app.dxb_test_api_key, app.dxb_test_token, app.dxb_test_password on anon — exactly those three lines are the catalogue's alone, each `=(set)`, none the other way, and no line says the planted value; equal again once the superuser resets them",
       "count": 1
     },
     {
@@ -421,7 +535,7 @@
       "suite": [
         "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
       ],
-      "name": "T1.9 OPEN (turned by PLAN.md §12's row for the signing secret out of the database's defaults — stage 5): each of the chain's four logins, on a session of its own, reads app.settings.jwt_secret from the database's defaults — its digest, computed in the database, equals the digest of the signing secret the bench's stack names",
+      "name": "T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who can sign: PLAN.md §12's row for the signing secret's custody): a token signed with the platform's signing secret under his sign-in — claims the test wrote itself: his row's sign-in as sub, the role and the audience authenticated, an hour to live; no sign-in service issued it — is answered 200 true by the door; the same with a sign-in nobody holds, 200 false",
       "count": 1
     },
     {
@@ -429,7 +543,15 @@
       "suite": [
         "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
       ],
-      "name": "T1.9 OPEN (turned by PLAN.md §12's row for the signing secret's custody — stage 5): a token signed with the platform's signing secret under his sign-in — claims the test wrote itself: his row's sign-in as sub, the role and the audience authenticated, an hour to live; no sign-in service issued it — is answered 200 true by the door; the same with a sign-in nobody holds, 200 false",
+      "name": "T1.9 OPEN — stays at stage 5, the platform's design, a positive control (what turns is who holds the admin key: PLAN.md §12's row for its custody): the admin key enters any account, his among them — its sign-in link for HIS address (/admin/generate_link, a magic link) is answered 200 with the link's token and a one-time code of the service's length (10 digits), and sends no mail; /verify takes the link's token at once (the code lives one second: otp_expiry 1) — 200, a session whose sub is his row's sign-in, signed in by a one-time code (amr otp); the door answers that session 200 true; the session is then signed out, 204",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/the-way-in-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 16 — his sign-in and the way to a door, on a fresh instance: every way to an account closed but the install's, the door's answer over HTTP, nothing else of os his, the platform's baseline, and what is open on the bench"
+      ],
+      "name": "T1.9 OPEN — turns at stage 5 (PLAN.md §12's row for the signing secret out of the database's defaults and every resident service's reach): each of the chain's four logins, on a session of its own, reads app.settings.jwt_secret from the database's defaults — its digest, computed in the database, equals the digest of the signing secret the bench's stack names",
       "count": 1
     },
     {
@@ -501,7 +623,15 @@
       "suite": [
         "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
       ],
-      "name": "a token signed here carries the claims it was given and reads them back; its signature is HS256 of its two parts",
+      "name": "a token signed here carries the claims it was given and reads them back; its header says HS256, and its signature is the HS256 of its own two parts under the secret's bytes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "an answer is spelled from a fixed set of fields with every run of a credential's shape cut out (piece 16's audit, Sol and Astra (d)): a token, a key of the platform's new form, a run of forty base64url characters — in an error's words, its hint, a text body — each said `(cut)`; no other field of an error is kept; the platform's words and a uuid stand as they are",
       "count": 1
     },
     {
@@ -510,6 +640,22 @@
         "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
       ],
       "name": "every HTTP case's answer is spelled from the platform's own words: the sign-in service's error — status, error_code, msg; the data API's — status, code, message; a scalar or {} as JSON; an array by its count; a sign-in's body as `(a session)`, never its token; another object by its keys alone; a text as itself",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "the HS256 signer is RFC 7515's: Appendix A.1's key (the JWK's k, its bytes) and JWS Signing Input give exactly the RFC's signature — and the same input under the key's text, not its bytes, does not (the instrument)",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/identity/without-the-bench.test.ts",
+      "suite": [
+        "piece 16 — the platform's baseline text and the instruments that judge it, without the bench"
+      ],
+      "name": "the fixture's HTTP clients refuse to run while the caller's environment would route them through a proxy — HTTP_PROXY, HTTPS_PROXY, ALL_PROXY, NODE_USE_ENV_PROXY and their lower-case forms: each one set alone is named, by name; a request is refused before anything is sent, its value never said; with none set, none is named",
       "count": 1
     }
   ]

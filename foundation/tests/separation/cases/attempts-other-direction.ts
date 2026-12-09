@@ -40,7 +40,14 @@ const PERMITTED_TO_THE_SIGNED_IN_ROLE = ["call os.fn_is_ceo()"];
 
 /** Where the signed-in role may enter — os — each refusal is the object's; where it may not, the schema's. */
 const refusedAsTheSignedInRoleIs = (attempt: Attempt): boolean =>
-  attempt.schema === "os" ? isRefusedAtTheObject(attempt.answered) : attempt.answered === refusedAtTheSchema(attempt.schema);
+  attempt.schema === "os" ? isRefusedAtTheObject(attempt) : attempt.answered === refusedAtTheSchema(attempt.schema);
+
+/**
+ * The one refusal of the read-only login that names another object than the attempt's (0005: the view the owner
+ * writes through rests on the platform's table, of which the owner "reads nothing"): a SELECT on the view is checked
+ * as the view's owner on what it rests on, and refused there — written here by hand, not taken from the catalogue.
+ */
+const THE_VIEWS_OWNER_READS_NOTHING = "select os.realtime_messages → 42501 permission denied for table messages";
 
 const MAKING = ["create table os.sep_stray (n integer)", "create table os_chain.sep_stray (n integer)"];
 const REFUSED_TO_MAKE = [refusedAtTheSchema("os"), refusedAtTheSchema("os_chain")];
@@ -128,8 +135,9 @@ export function theNamedExceptions(step: Step): void {
       const allowed = attempts.filter((attempt) => attempt.answered === ALLOWED);
       expect(allowed.map(named)).toEqual(expect.arrayContaining(["select os.sep_notes", "select os.sep_rows", "select os_chain.ledger", "read os.sep_numbers"]));
       expect(allowed.filter((attempt) => attempt.operation !== "select" && attempt.operation !== "read").map(said)).toEqual([]);
-      // What it is refused, it is refused at the object: the schema stands open to it.
-      expect(attempts.filter((attempt) => attempt.answered !== ALLOWED && !isRefusedAtTheObject(attempt.answered)).map(said)).toEqual([]);
+      // What it is refused, it is refused at the object the attempt names — the schema stands open to it — but for the
+      // view whose owner reads nothing of the table it rests on: refused at that table.
+      expect(attempts.filter((attempt) => attempt.answered !== ALLOWED && !isRefusedAtTheObject(attempt)).map(said)).toEqual([THE_VIEWS_OWNER_READS_NOTHING]);
     });
   });
 
