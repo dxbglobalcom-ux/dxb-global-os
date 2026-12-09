@@ -172,5 +172,5 @@ A post is worth most in its first half hour, and a client's answer in its first 
 
 ### 12.7 What it costs him, said once
 
-With his hand on the sending, a prepared application is two touches — it opens at the post with the text ready. A hundred a day is about half an hour of his day; the list reaches him sorted by worth, so the best go first if he stops early. Credits are bought inside a monthly sum he approves once.
+With his hand on the sending, a prepared application is two touches — it opens at the post with the text ready. A hundred a day is by the lead's estimate, not a measurement, about half an hour of his day; the list reaches him sorted by worth, so the best go first if he stops early. Credits are bought inside a monthly sum he approves once.
 
