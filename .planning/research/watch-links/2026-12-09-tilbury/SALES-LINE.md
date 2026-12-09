@@ -114,3 +114,13 @@ Four numbers, per door: what a conversation costs · conversations that become a
 - Each platform's account and its identity check; plans and credits (money out); a sending address; an account to collect into.
 - The trial's start on the direct door: the trades, the country, the letter, the daily number — once.
 - How the ready words reach his phone.
+
+## 11. His words of about 17:45 the same day <!-- CEO-OK: sales-line-every-filtered-job-platforms-worldwide-marketing-library-a-day-2026-12-09 -->
+
+- **Winning clients is vital.** A finished system without clients is zero; the aim is that the holding takes as much work as it can.
+- **Every post that passes the filter is applied to — and none that fails it.** Not three of a hundred out of thrift, and not a hundred sprayed: the filter decides, never the worker's convenience. Each application is fitted to its category and its job and written with the humanizer. What proves itself becomes a standing workflow. (What bounds the number on a platform is the platform's own: its credits, its limits on outbound messages, and — under his decision of §5 — his hand on the sending; the ready applications therefore reach him as one list to send.)
+- **The creator's tactics and the filter are kept; a better tactic replaces his where one exists.**
+- **As many platforms as possible, from the whole world;** each one's entry condition is completed as it comes. A second research, of the regional and local-language platforms and of the places where work is taken without commission, was opened the same hour: `PLATFORMS-WORLD.md` beside this file when it returns.
+- **A place in the holding for them:** one screen where the connected platforms are seen at a click — each door's card of §2 with its state: connected or not, its rung, what waits there. An input for the screens' design, not drawn.
+- **The marketing library gets a day of careful work of its own** — B41's leg of 2026-12-09.
+
