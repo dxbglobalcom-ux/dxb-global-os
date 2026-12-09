@@ -1,0 +1,18 @@
+24 hours to land a paying motion design client on Upwork with just Claude and Higgsfield AI. No After Effects, no code, no portfolio.
+
+Full workflow: https://higgsfield.ai/s/claude-motion-2-sanji-chien-CDDZGp
+
+SaaS launch videos sell for $1,500 to $10,000, and motion design is one of the highest-paying creative skills on freelance platforms. In this video you'll see how to connect Higgsfield AI to Claude through the MCP connector (free trial, $0 to start), the 4 Upwork filters that surface funded startups, and the proposal framework that gets replies without a portfolio. Then Claude Fable 5.2 builds a 30-second, 60fps launch video straight from code using the motion skill, and you'll watch the first render break and get fixed with five one-line prompts. It ends with a client revision, the full cost breakdown, and how one project turns into a monthly retainer.
+
+00:00 Selling a launch video in 24 hours
+01:04 Why SaaS launch videos pay $1,500–$10,000
+02:37 The 3 rules and the $1,000 bet
+03:44 Setup: connecting Higgsfield to Claude for free
+06:35 4 Upwork filters for finding funded clients
+09:03 The proposal that works with no portfolio
+11:17 The waiting game
+12:45 Building the video in Claude: storyboard to render
+16:31 Delivery and a 2-minute revision
+17:22 The final hours
+18:19 The money breakdown
+20:09 Everything you need to start

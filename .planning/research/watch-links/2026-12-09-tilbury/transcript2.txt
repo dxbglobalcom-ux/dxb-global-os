@@ -1,0 +1,219 @@
+language: en
+[00:00] Videos like this, right here on your screen, sell for anywhere between $1500 and $10,000.
+[00:07] But what most people out there don't even realize is that every single frame that you just watched
+[00:11] was actually made inside of Claude using the new Fable 5.2 paired with a visual connector
+[00:17] plugged straight into it. So today, I'm giving myself exactly 24 hours to land a client and get
+[00:24] paid for one of these videos. I'm not opening After Effects. I'm not writing a single line of
+[00:29] code myself. I'm literally just using plain English prompts, my laptop, and a countdown clock.
+[00:35] And the best part is this, you don't need a single dollar to follow along. I'm going to show you
+[00:40] every single step of these next 24 hours. How I connect takes you to Claude, the four
+[00:45] Upwork filters that I use to find funded startups, the exact pitch that lands the job without an
+[00:51] existing portfolio, how I fix the code when the layout completely explodes, and whether that $1000
+[00:57] actually hits my account before the timer hits zero. So without further ado, let's go ahead and
+[01:03] start the clock. Now, before we apply to anything, you might ask, well, why motion design? If you
+[01:15] actually go and look up freelance data on Upwork and on Fiber, motion design is consistently the
+[01:21] highest paying creative skill on literally the entire platform. While basic video editors and
+[01:26] copywriters fight over $20 scraps, motion projects routinely start at four figures. And until this
+[01:33] very moment, the barrier to entry was honestly brutal. You needed years to master easing curves,
+[01:39] physics, and complex animation software. But with AI today, that barrier is completely gone.
+[01:46] Now, within motion design, you've got things like 3D character animation,
+[01:51] logo stings, kinetic typography, and explainer cartoons. But if you want to get paid real money
+[01:57] and you need that money fast, then there's only one category that you need to be caring about,
+[02:01] SaaS and tech launch videos. Tech startups pay anywhere from those 1500 to $10,000 for literally
+[02:08] just like 30 seconds of video. And unlike a local bakery, a tech company doesn't just buy one video
+[02:15] and then disappear. They need a teaser for product hunt, a launch video for their homepage,
+[02:20] short motion clips for their feature updates, and fresh video ads for paid traffic every single
+[02:26] month. So honestly, the demand, it's massive. They actually have venture funding to spend.
+[02:31] And as you're about to see, you don't need years of agency experience to land those gigs.
+[02:44] To keep this completely honest, I'm locking in three strict rules for the next 24 hours.
+[02:49] First, we have 24 hours from a blank Upwork profile to money cleared in my account.
+[02:54] Second, there's going to be zero manual animation. You don't need to pay Adobe $60 a
+[02:59] month for After Effects, and you don't need to spend hours learning open source tools like Effect
+[03:04] Craft. Claude literally does all of the lifting. And third, the software budget stays strictly
+[03:10] under $100. So to prove that this is 100% real and not another staged YouTube challenge,
+[03:17] I'm running a continuous time lapse camera in the room and recording my screen the entire time.
+[03:22] I just to put some real skin in the game, if the clock does hit zero and I'm not paid an invoice,
+[03:27] then I'm sending $1,000 cash to one random person who comments below in this video.
+[03:33] Now our checklist is super simple. Set up, search, outreach, client, assembly, delivery, and payout.
+[03:41] Now the timer is running, so let's get to work. Now for this all to work,
+[03:51] you need two engines running together. You need an engine to write the code that animates the
+[03:56] motion, and you need an engine to make the visual assets look like a million bucks. Claude is going
+[04:01] to handle the code and build our virtual stage. But for the visual assets, things like the lighting,
+[04:07] the textures, and the 3D depth, I'm going to be using Higgs Field. Now the magic here is that
+[04:12] Higgs Field connects directly into Claude through a custom connector. So you never need to jump back
+[04:17] and forth between 10 browser tabs because everything is going to happen right inside
+[04:21] of one single chat. And setting it up takes literally less than five minutes. So the first thing
+[04:27] you're going to do is head over to Higgs Field, hit sign up, and click through the onboarding.
+[04:31] When asked what you're here for, you're going to select for work, then pick create videos,
+[04:36] and for experience level, why don't we select beginner, which honestly in my case is pretty
+[04:41] accurate. Now you're going to land on the pricing page, and here's the part that most people get
+[04:46] wrong. Do not pay for anything yet. I have no client, and I honestly have no proof that this
+[04:52] works. So I'm not going to spend a single dollar until somebody pays me. Instead, you want to start
+[04:58] on the MCP free trial, and you'll actually activate it right inside of Claude. Now inside of Claude,
+[05:05] head over to the left sidebar, click customize, open connectors and choose add a custom connector.
+[05:11] I'm going to name mine Higgs Field. And in the endpoint field, you're going to paste the connector
+[05:15] link that's linked directly in my blog post. You'll click add, hit connect, and authorize your account.
+[05:22] And then I'm going to type one single line in the chat. Start my free trial. Now just a few clicks
+[05:28] later, you're in, and you've paid exactly $0. So just like that, Claude has full access to generate
+[05:35] visual assets on demand. And to test the connection, you'll ask Claude to generate a clean dark tech
+[05:42] background. And just a couple seconds later, the image should appear right inside of the
+[05:46] conversation. So we have proof that it works. And the last step here is the motion skill.
+[05:53] So in the same exact customized window, we're going to select skills, hit upload, and drop in
+[05:58] the motion skill from the blog post. The skill is typically a brain transplant. It teaches Claude
+[06:04] the exact easing curves, camera math, and the rules that professional motion designers use
+[06:10] all over the world. I'm running this on standard Claude pro with the new fable 5.2 model. And just
+[06:16] like that, setup is complete. Now we're 28 minutes in. And here's where the scary part comes in.
+[06:23] We need to convince a total stranger to hire somebody who's got zero reviews. Now it's just
+[06:28] past 8am in California, which means that startup founders and marketing leads are grabbing a coffee
+[06:34] and checking their dashboard. You want to open Upwork and run four targeted searches,
+[06:46] product launch video, UI animation, app promo video, and SaaS explainer. Most beginners are
+[06:52] going to get on Upwork and make the classic mistake. They'll spray their proposals at every
+[06:57] single job they see, and then sit there and just pray that somebody hires them. That's how you burn
+[07:03] 50 connects in an hour, hear crickets, and convince yourself that freelance platforms
+[07:08] just don't work for you. So don't apply to a job unless it passes four super strict filters.
+[07:15] First of all, the client needs to be verified, have at least $10,000 in platform spend, and hold
+[07:21] a higher rate above 50% because you don't want to waste your time on ghost clients who just post
+[07:26] jobs to browse portfolios. Second is freshness. You're going to sort by newest and target posts
+[07:32] that went live less than 30 minutes ago. If you apply in that first half hour window,
+[07:37] the client is usually still sitting on the job page watching those proposals roll in.
+[07:42] Third is competition. We want less than 15 proposals submitted, zero interviews active.
+[07:48] You want your proposals sitting at the very top of a small pile, not buried under page three.
+[07:54] And fourth is money on the line. You want to do a quick search on their company name.
+[07:59] Did they just close a seed round? Are they launching on product hunt next week?
+[08:03] A startup with an impending launch date doesn't negotiate over a few hundred dollars.
+[08:08] They simply want the problem solved yesterday. And because my clock is ticking, I'm going to add
+[08:13] one specific keyword filter, urgency. You want words like ASAP, urgent or tight deadline.
+[08:21] Those are the kind of clients who are ready to make decisions in a matter of minutes.
+[08:25] And here's another insider trick. If you see a post with a placeholder budget of 10 or $5 an hour,
+[08:32] then check their company website before you skip it. Half of the time, it's a legitimate
+[08:36] founder who just doesn't know what number to type into the field. So apply with your real price,
+[08:41] and you're often going to find that you're the only serious person who ever reached out.
+[08:46] I buy a small pack of Upward Connects for $15, which goes on to our expense tracker.
+[08:52] And after 90 minutes of digging, I have 12 open jobs that check every single box.
+[08:57] So the searching is done and the clock shows two hours. So now we need to write the pitch.
+[09:10] Now, when a client looks at proposals on Upwork, they'll typically only see the first two lines
+[09:15] of text before deciding whether to open it or whether or not to. Almost every single freelancer
+[09:20] starts with something like, Hi, my name is, I have this many years of experience in After Effects,
+[09:26] and here is my Behance link. That kind of language doesn't separate you from the rest of the pack.
+[09:31] You just blend in with the rest of the pile. Nobody notices you and your proposal gets archived
+[09:36] instantly. So here's the exact framework that I use instead. Line one is going to be exclusively
+[09:43] about the product. Hey, I just checked out your product. The way your AI search instantly scans
+[09:49] through messy documentation is the exact moment that we'll sell this software in a launch video.
+[09:54] And then I'll do this, I'll map out their 30 second timeline right in front of them.
+[10:00] 0 to 5 seconds, the pain point in one punchy kinetic headline, 5 to 20 seconds, the UI in action.
+[10:07] So things like dynamic camera sweeps over their actual dashboard with no fluff.
+[10:11] And for those last 20 to 30 seconds, the payoff, their branding, and a clean call to action.
+[10:18] Then comes the hook that eliminates all friction. I can turn around the complete video in 24 hours,
+[10:24] and you don't have to pay a single dollar until you review and approve the final result.
+[10:29] And I'll close with a simple, logistical question. Is your interface ready in Figma,
+[10:34] or should we pull directly from live screenshots? Now, here's the move that makes an empty portfolio
+[10:40] completely irrelevant. Before you hit send, ask Claude. Look at this company's website and generate
+[10:46] two clean visual style frames showing what their launch video could look like.
+[10:50] Claude will talk to Higgsfield through our connector, and two sleek,
+[10:53] custom branded style frames are going to pop up in the chat. You're going to attach those
+[10:57] custom images to the proposal that you sent to the client. So think about how that looks to the
+[11:03] founder. Everybody else out there sent a link to random projects that they did for other people.
+[11:08] You sent them a preview of their own product before they even replied.
+[11:12] And I'm going to send all 12 proposals out, so outreach is now checked off.
+[11:24] Now comes the psychological battle. The timer hits three hours and 30 minutes,
+[11:29] and there's nothing. When you're sitting on an empty profile with zero past earnings,
+[11:33] your brain starts to tell you things. Nobody's ever going to hire you without reviews.
+[11:38] But then, around hour four, the first notification dings. Out of 12 applications,
+[11:43] ultimately three of the clients right back. One of them is an early stage startup building an AI
+[11:49] workflow automation workspace. Their public launch on product hunt is scheduled in three days,
+[11:54] and their whole UI is already finished in Figma, and the founder is looking for somebody who can
+[12:00] move quickly. We're going to jump on chat, trade a few messages about the pacing, and I'll quote
+[12:04] them $1,000 for a 30 second launch video delivered within those 24 hours. He accepts the offer on
+[12:11] the spot, funds the $1,000 milestone into Upwork Escrow, and drops the Figma link directly into
+[12:17] our chat. So up until this point, I haven't paid Higgsfield a single dollar. But now that there's
+[12:22] a real $1,000 on the line, I'm an upgrade to the monthly plan. Now it's $49 and the annual plan
+[12:29] is the better deal. So I'm going to come back to that, but probably at the end of this video.
+[12:33] Checklist item number four, client is locked in. The clock is at five hours and 30 minutes.
+[12:40] We have roughly 18 hours left to build, deliver, and get this invoice released.
+[12:53] Here's rule number one of AI motion. Without a storyboard, the output is pure garbage. If you
+[12:58] tell an AI to just make a cool tech video, it's going to guess and the results end up being a
+[13:03] chaotic mess of random floating shapes. You're going to want to open a new clean chat in Claude
+[13:09] with our motion skill loaded. You'll feed it everything in order. First the client's brief,
+[13:15] then the approved foreseen storyboard, and their brand hex codes and typography.
+[13:20] Next, you jump into their Figma file. And this is a crucial step. You want to export their UI
+[13:24] components as clean SVGs and never PNGs or screenshots. When the virtual camera does something
+[13:30] like zoom in onto a type button or a toggle, SVG vectors are going to stay sharp while raster
+[13:36] images turn into a pixelated blur. And then you're going to have Claude generate dark atmospheric
+[13:41] tech backgrounds through Higgs field right inside of the conversation. Now prompt number one,
+[13:46] using our motion skill, build this 30 second storyboard scene by scene in code, animating our
+[13:52] SVG UI assets over the generated backgrounds. Claude is going to get to work writing the code
+[13:57] that renders the animation frame by frame. And while it compiles, this is what the skill is
+[14:02] actually enforcing under the hood. First narrative structure. So we're going to have hook, problem,
+[14:08] feature demo, and payoff. Next is visual pacing. Key interfaces have to stay on screen for roughly
+[14:14] a second and a half, which is long enough to digest, but fast enough to keep the retention high.
+[14:20] Third is organic physics. Overlapping keyframes, gentle overshoot on entries, and continuous
+[14:26] camera drifts. So the scene never feels static. And lastly, technical specs, 1080p 60 frames per
+[14:33] second lock safe margins. And then an hour nine on the timer, the render finishes. And honestly,
+[14:41] it's a complete train wreck 15 hours left on the clock. And the preview is broken. The layout
+[14:46] scaled way past the borders. The text reverted back to default Sarah fonts. The task counter ends
+[14:52] up shooting from zero to 200 and literally a split seconds and three UI cards slammed into the same
+[14:58] spot all on top of each other. This is the exact moment where 90% of people give up and claim AI
+[15:04] animation is just a gimmick. But if you look closely, every single bug has a very specific
+[15:10] cause and literally a one sentence fix. The layout blew up because their Figma artboards were 1440
+[15:17] wide, while our video canvas is 1920. So you want to tell Claude to lock the canvas to 1920 by 1080
+[15:24] and anchor all elements to the center coordinate. The fonts broke because the style sheet didn't
+[15:30] load ahead of the render. One prompt preload typography assets before initiating the frame
+[15:35] sequence. The counter was unreadable. One prompt ease the counter interpolation across 30 frames.
+[15:43] The overlapping cards are fixed by telling Claude to stagger card entry transitions by six frames
+[15:48] and that erratic camera motion we need to apply a gentle ease out curve to the primary camera
+[15:54] path. Once those bugs were cleared, I spent another hour polishing the aesthetic feel. So I added a
+[15:59] soft neon glow around active toggles introduced a brief hesitation to the mouse cursor before it
+[16:05] clicks and I pulled the camera back right as the dashboard resolves. Every single one of those
+[16:10] adjustments is already saved inside the skill template in the blog post below. So you don't
+[16:15] have to debug this from scratch. An hour 16, everything has fallen into place. A fluid 60 FPS
+[16:23] SAS launch video rendered purely from code without opening an animation suite a single time assembly
+[16:30] is now checked off. I package the MP4 and submit the milestone through Upwork. And here's the exact
+[16:43] video that I sent over to the clients 20 minutes pass and my phone lights up. Hey, I didn't expect
+[16:48] this back so fast. It looks super clean, but just one tiny edit before we approve. Can we change the
+[16:54] task counter from 200 to 999? Think about what that request looks like in a traditional production.
+[17:00] You open up an After Effects project, hunt down the pre comp, rekey the text animator,
+[17:05] check the render queue and wait an hour for a re export. But with Claude, I literally type
+[17:10] change the counter target value to 999 and re render. Just two minutes later, the new cut
+[17:17] is done. I'll drop in the updated file into the chat and delivery is now checked off.
+[17:30] Now comes the hardest part of the entire 24 hours. Waiting. The clock hits 18 hours,
+[17:37] then 19, then 21 hours. The client hasn't checked Upwork in hours. There's no messages,
+[17:43] no updates and the countdown is still running and it's now dangerously low. If they don't click
+[17:49] that approve button before the timer hits 24, I lose the bet and somebody in the comments is
+[17:54] going to get $1,000. But at hour 22 14, my phone vibrates on my desk. The payment has been released
+[18:01] for $1,000. So the timer ultimately stops at 22 hours and 14 minutes. Every single item on our
+[18:08] checklist is marked complete. So we went from a totally blank Upwork profile with zero history
+[18:14] to $1,000 cleared in the bank with almost two whole hours to spare. Let's look at the financial
+[18:26] reality of this project. Gross client payment is $1,000. The Upwork platform fee is 10%. So they
+[18:33] take $100. Upwork connects purchase is $15 and Claude pro subscription is $20. The Higgs field
+[18:40] plus monthly subscription is $49. So my net take home profit is $816 for less than a day of real
+[18:48] work. Now remember everything up to the signed contract ran on the mcp free trial. I didn't pay
+[18:54] Higgs field a single dollar until I felt that the client's money was already sitting in escrow.
+[18:59] And here's another insider tip for your next proposal. Tell the client upfront. My quote is
+[19:04] $1,000 with platform fees included. When a client like this is under a tight deadline and sees somebody
+[19:10] who can solve their problem immediately, they're almost always going to cover the fee,
+[19:14] keeping that extra hundred or so dollars in your pocket. Now flip the perspective. Look at this
+[19:20] through the client's eyes. A traditional agency quotes two weeks charges three grand and asks for
+[19:25] endless meetings and inevitably will push the deadline. You just showed up with a custom visual
+[19:30] concept before you're even hired, delivered a polished cut the very next day and fixed the
+[19:35] revision in two minutes. Who do you think that they're going to call when they ship their next
+[19:39] product feature in three weeks? That's how one quick thousand dollar project turns into a consistent
+[19:45] three to $5,000 monthly retainer. Now it's not magic and it's not an effortless button that
+[19:51] you can press while you're sleeping. The custom skill and the storyboard do the work and both
+[19:57] are already ready for you in the link below. So here
+[20:00] Here's the bottom line, clients aren't paying for keyframes or lines of code.
+[20:04] They're paying for the certainty of having a launch ready video before their public
+[20:08] release.
+[20:09] Now, everything that I used across this 24 hour challenge, so that includes the custom
+[20:14] motion skill, the storyboard breakdown, the outreach script, the prompt list, the checklist
+[20:19] and the connector setup, it's all completely free in the blog post in the description below.
+[20:25] At the beginning of this challenge, I started on the free trial because I honestly didn't
+[20:28] know if Claude Fable and Hicksfield could actually deliver under real pressure.
+[20:33] And now, I know they do.
+[20:35] So start where I started, the MCP free trial, it's free and it's live right now.
+[20:41] And once your first client is ready to pay, don't do what I did.
+[20:45] I took the monthly plan because I was in the middle of a challenge, but the annual plan
+[20:49] is up to 60% off right now and that's the one that I grabbed today.
+[20:53] All the discount details and dates are in the description.
+[20:56] So drop a comment below with what niche you want to build in, follow along on Instagram
+[21:01] for those more frequent daily breakdowns, hit subscribe and I'll see you guys in the
+[21:05] next one.
