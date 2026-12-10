@@ -104,6 +104,8 @@ __pycache__/
 # (CEO 2026-10-06, accepting the recommendation of the Fable-review job).
 work/jobs/**/*.raw
 work/jobs/**/*brief*.txt
+work/jobs/**/*BRIEF*.txt
+work/jobs/**/*Brief*.txt
 
 # Codex CLI project config — this machine's local tool wiring (env paths, MCP binaries), never shared
 .codex/config.toml
