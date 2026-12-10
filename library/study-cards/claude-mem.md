@@ -5,10 +5,10 @@
 - **Tool:** claude-mem (cross-session observation memory: auto-capture hooks, mem-search, timeline)
 - **Slug:** claude-mem
 - **Category:** Claude Code ecosystem
-- **Status:** ADOPT
+- **Status:** DISABLED for evaluation (2026-12-10); historical database retained. Current evidence: `work/jobs/20261210-claude-mem-transition/EVIDENCE.md`.
 - **Target Phase:** 6 (Memory Router & Knowledge Stores)
 - **Owner (dept/tier):** Cross-session memory, all agents
-- **Trigger Type:** hook (auto)
+- **Trigger Type:** hook (auto) — currently disabled.
 - **Source:** claude-mem plugin (marketplace)
 - **Pinned Version:** installed plugin at runtime (marketplace-managed)
 - **Purpose:** Session-observation store: captures work observations automatically, injects session context, searchable across sessions. In DXB architecture it remains an AUTONOMOUS hook — **LOCKED (MASTER-PLAN PHASE-06): claude-mem stays OUTSIDE the router write path; the router only pointer-syncs its observations into memory_index. The router NEVER writes into claude-mem.**
@@ -32,7 +32,7 @@
 - DB is live-written by hooks (WAL): adapter opens read-only and tolerates busy/locked with retry; never writes, never migrates that schema.
 
 - **Install Command:** already installed (plugin, auto hooks); no Phase-6 install action
-- **Legitimacy Verdict:** OK — in live use since project start
+- **Legitimacy Verdict:** previously adopted; automatic capture disabled for cost/benefit evaluation on 2026-12-10.
 
 ## Lifecycle Checklist
 - [x] STUDY (backfilled 2026-07-06; read-surface study completed 2026-07-08)
