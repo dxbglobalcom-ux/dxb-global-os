@@ -4716,5 +4716,13 @@
     "conditions": "Dictated, with a screenshot of the eight steps. The lead's reading, not his words: a piece's contract in a build cut into pieces is a design of that piece, so it too is written and committed without an auditor. The risk was named to him once: a fault in a plan is then met at the build's audit, where it costs more to mend.",
     "session": "Fable 5.2 session a9a148e9, 2026-12-10 about 14:30.",
     "where": ".claude/skills/dxb-team3/SKILL.md §1, §3, §4, §7"
+  },
+  "plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10": {
+    "date": "2026-12-10",
+    "what": "His yes to the lead's recommendation, given after he removed the audit of plans before the build the same afternoon: the removal stands for ordinary work, and one blind auditor pass comes back only for a plan, design, architecture or piece's contract that touches money, security, the approval gate or the halal boundary.",
+    "verbatim": "Tamam, o zaman öyle yapalım. Önerini kabul ediyorum.",
+    "conditions": "The recommendation he answers, as put to him in the reply before: 'Kaldırdığınız kural olağan işler için yerinde kalsın… Yalnız paraya, güvenliğe, onay kapısına ya da helal sınırına dokunan planlarda tek bir denetçi geçişi geri gelsin.' He had asked whether the plan audits had been of use lately; he was told from the record of 2026-12-07 (the foundation's plan from zero: nineteen headings found by Astra and Fable before the plan reached him, four named to him). Which auditor runs the pass is the lead's engineering: the door's auditor, one pass.",
+    "session": "Fable 5.2 session a9a148e9, 2026-12-10 about 14:55.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §1, §3, §7"
   }
 }

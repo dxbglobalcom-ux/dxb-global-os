@@ -28,7 +28,7 @@ PLAN      the talk turns to plan, design or architecture → the lead sets its o
           high; a truly complex, important job → xhigh, said to him in one line with its reason (§2);
           his "plan konuşacağız" opens this door at once, the job is asked inside it
           the lead writes the plan
-          → the lead checks it and signs (below); no auditor reads a plan — the audit comes after the build (§4)
+          → the lead checks it and signs (below); a plan on money, security, the approval gate or the halal boundary gets one blind auditor pass first; every other audit comes after the build (§4)
           the plan goes to him once, in his language → his yes
    │
 ARRANGE   the lead chooses the hands (§3) and says it in one line
@@ -64,7 +64,12 @@ catalogue `archify-tr.json` beside this door as `meta.translations`) opened in h
 him; not a small job. The lead writes it: the stronger side plans, and a second planner is not a standing
 step <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. **No plan, design, architecture or piece's contract
 goes to an auditor before it is built** <!-- CEO-OK: plans-and-architecture-are-not-audited-before-the-build-2026-12-10 -->: what is built is tested, and the
-independent auditors read it then (§4).
+independent auditors read it then (§4). **One exception** <!-- CEO-OK: plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10 -->: a plan, design,
+architecture or contract that touches money, security, the approval gate or the halal boundary gets one blind pass by
+the auditor before it goes to him — the brief and the plan, no model or effort named, go into `<job>/blind/`; the
+auditor runs through `tools/scripts/governance/refuter.sh` with the lead's scratchpad, the transcripts and its memory
+denied (`--deny-read`); it first writes, from the brief alone, the conditions and risks the job carries, then the
+plan's errors and what it lacks. The lead fixes what it found and signs; no second round.
 1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
    <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
    job belongs to a business line, that line's mission and vision; then his words verbatim, the scope, the facts measured.
@@ -150,7 +155,7 @@ His word on the level overrides: "bunu high'da düşün" is done.
 | **Gatherer** | `gatherer` (Sonnet 5.5 · `medium`, read-only) | simple-to-middle work: gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
 | **Reader** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
 | **Stand-in planner** | Opus 5.5 · `high` or `max` by the job's importance — the `Plan` agent, opened with that model and level <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 --> | writes the plan when Fable 5.2's quota runs short (§1) | is a standing step; audits; writes code |
-| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `tools/scripts/governance/refuter.sh` — the default's model is named here and in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4) | writes; audits the same thing twice; sees the lead's reasoning or verdict |
+| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `tools/scripts/governance/refuter.sh` — the default's model is named here and in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4); the one blind pass over a plan that §1's exception names | writes; audits the same thing twice; sees the lead's reasoning or verdict |
 | **Second auditor** | Fable 5.2 — `high` — through `tools/scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
 
 `design-eye` is not a seat of this door.
@@ -309,7 +314,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 - **The 4-minute rules** (held by `~/.claude/hooks/dxb-cost-gate.py`): a command over 4 minutes is the
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
-  its contract written and committed · built, the suite green (a piece that is not heavy: its own tests and the
+  its contract written — audited where §1's exception holds — and committed · built, the suite green (a piece that is not heavy: its own tests and the
   typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two). From 45 % of its context a session hands over at the first of them —
   the tree committed, nothing running, the report sent — and never between two: a half-finished phase handed over
   is the worst source of defects. The handover is for a sound head — a full context thinks worse — and it never
