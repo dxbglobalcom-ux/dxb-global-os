@@ -10,6 +10,16 @@ atmıştım. Bunlar yani gerçekten bu kanallardan para kazanmamız lazım."
 2. **Added by him:** https://youtu.be/9AEl1WTpdJ8 — a faceless channel as a revenue channel; reviewed the same way,
    together with the day's links, as a revenue video (a system to build, by the revenue-review rule). He remembers
    having sent another faceless-channel link before: find it in the records and read the two side by side.
+2b. **Added by him, 2026-12-10 about 01:15:** https://www.instagram.com/reel/DgFmaSWCdC9/ — a system that runs
+   YouTube channels with many agents ("41 agents", in his telling; not watched yet). His note, verbatim, to be
+   carried into the review: "Şimdi mesela YouTube kanalının işte tamam ben bizim sistemde şey yok. Öyle 41 tane ajan
+   falan filan diyor burada da. Bu notumu da geç yani aynı zamanda. Bu yazdıklarımı. Biz 41 tane ajan değil ama
+   buradaki sistem iyi hani. Bizim çalışma sistemine göre böyle bir YouTube kanallarımız hani kanal gelirleri falan
+   var ya, orada böyle bir sistem lazım bize de. Bunu bir incelemeye alabilirler mi? Hani daha güzelini, daha
+   iyisini yapabilir miyiz? Çok törensiz böyle, daha güzel, daha iyi şekilde bizim sistemi holdinge uyacak şekilde.
+   Bunu da yarın konuşmamız lazım." What he asks: study how that system runs its channels, and design ours for the
+   holding's own channel-revenue lines — the same or better, without ceremony, in the holding's way of working (not
+   41 agents); it is talked with him on 2026-12-10, together with item 2's faceless-channel video.
 3. **The quota, as he decided it:** the foundation (B85, piece 19's build) waits for the weekly reset (about
    2026-12-12 09:00). What is left of the week goes to the links: on 2026-12-10 00:50 the account's week stood at
    89 % used and Fable 5.2's own at 95 %. Watching and reading by cheap hands; telling him and the judgement by
