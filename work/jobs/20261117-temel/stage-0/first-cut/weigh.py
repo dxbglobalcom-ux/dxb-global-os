@@ -4,8 +4,8 @@ Rule: a job folder in hand or named whole by a living record stays whole; a fold
 records name only some files keeps those files; every other job folder leaves. Sizes from lstat."""
 import csv, os, re, subprocess, sys, json
 ROOT = "/home/dxb/DxB Global OS"
-FC = ROOT + "/work/jobs/20261117-temel/stage-0/first-cut"
-Q = "work/jobs/"
+FC = ROOT + "/.planning/quick/20261117-temel/stage-0/first-cut"
+Q = ".planning/quick/"
 # DOUBT folders the lead keeps whole, with the reason
 KEEP_DOUBT = {
  "20261108-kisayol": "code names it (tools/studio-prompts/kisayol)",
@@ -20,7 +20,7 @@ CODE_READ = {"20260823-construction-company-separation": ["company-write-baselin
 KEEP_NEW = {"20261122-b72-yedek": "work in hand (B72)"}
 def git(*a):
     return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, check=True).stdout
-tracked = set(git("ls-files", "-z", "--", "work/jobs", ".archify", ".playwright-mcp").split("\0"))
+tracked = set(git("ls-files", "-z", "--", ".planning/quick", ".archify", ".playwright-mcp").split("\0"))
 rows = list(csv.DictReader(open(FC + "/first-cut.tsv"), delimiter="\t"))
 cls = {r["path"]: r for r in rows}
 # named sub-paths of partial folders, from FIRST-CUT.md section 6

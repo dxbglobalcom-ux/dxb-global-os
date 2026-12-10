@@ -15,8 +15,8 @@ def line(rel, n):
 out = {}
 for r in rows:
     c = r["path"]
-    if r["cls"] != "STAYS" or not (c.startswith("work/jobs/") or c.startswith("library/")) or c.endswith(".md"): continue
-    if c == "work/jobs/20261117-temel": continue
+    if r["cls"] != "STAYS" or not (c.startswith(".planning/quick/") or c.startswith(".planning/research/")) or c.endswith(".md"): continue
+    if c == ".planning/quick/20261117-temel": continue
     name = c.split("/",2)[2]  # e.g. 20261022-iki-yol or watch-links
     rx = re.compile(re.escape(name) + r"(/[^\s`'\")\],;|*<>]*)?")
     subs = set(); whole = False

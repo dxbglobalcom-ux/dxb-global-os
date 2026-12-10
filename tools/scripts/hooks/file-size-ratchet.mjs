@@ -16,7 +16,9 @@
 // the new blob of every entry), so a size is read from a blob id and never looked up by path.
 // It needs no dependency, and judges hand-written code only: records, data, migrations, seeds,
 // fixtures, snapshots, minified files, the `.agents` mirror and everything under `work/`, `board/`, `library/`
-// (the records and each job's evidence, which is filed as it was) are outside it (a migration
+// (the records and each job's evidence, which is filed as it was — all of it once `.planning/`) are
+// outside it, except `library/design-direction/`, `library/engineering-craft/` and `library/kelam/`,
+// which came from `references/` and `docs/` and are judged as they were before the move (a migration
 // is never split). A script without an extension is not seen.
 //
 // It stands aside while git replays commits that were judged when they were made — a merge, a
@@ -47,7 +49,10 @@ export const LIMIT_BYTES = LIMIT_TOKENS * BYTES_PER_TOKEN;
 
 const CODE = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs|py|sh|bash|zsh|sql|php|rb|go|rs|vue|svelte|css|scss|sass|less)$/i;
 const OUTSIDE = [
-  /^db\/migrations\//, /^db\/seed\//, /^\.agents\//, /^work\//, /^board\//, /^library\//, /(^|\/)node_modules\//,
+  // work/, board/ and library/ hold what was .planning/; the three library/ folders that came from
+  // references/ and docs/ (8fcc70a3) were judged before the move and still are.
+  /^db\/migrations\//, /^db\/seed\//, /^\.agents\//, /^work\//, /^board\//,
+  /^library\/(?!(design-direction|engineering-craft|kelam)\/)/, /(^|\/)node_modules\//,
   /(^|\/)fixtures?\//, /(^|\/)__snapshots__\//, /\.min\.(js|css)$/i,
 ];
 const REGULAR = new Set(['100644', '100755']);

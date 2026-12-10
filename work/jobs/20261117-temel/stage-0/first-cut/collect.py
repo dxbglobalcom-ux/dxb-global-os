@@ -51,12 +51,12 @@ for sub in ["quick","research","phases","graphs","study-cards","governance"]:
         toks = [esc(f"{sub}/{n}"), r"['\"]"+esc(sub)+r"['\"]\s*,\s*['\"]"+esc(n)+r"['\"]"]
         if sub in ("quick","phases") or (sub=="research" and n.endswith(".md")): toks.append(r"(?<![\w\-])"+esc(n)+r"(?![\w\-])")
         cands.append((f"{P}/{sub}/{n}", sub, n, toks))
-for top2 in ["var","references",".archify","docs","tmp",".agents",".codex","graphify-out","ceo/directives/2026-07-reanalysis"]:
+for top2 in ["var","references",".archify","docs","tmp",".agents",".codex","graphify-out","docs/ceo-directives/2026-07-reanalysis"]:
     base=os.path.join(R,top2)
     for n in sorted(os.listdir(base)):
         cands.append((f"{top2}/{n}", top2, n, [esc(f"{top2}/{n}"), r"['\"]"+esc(os.path.basename(top2))+r"['\"]\s*,\s*['\"]"+esc(n)+r"['\"]"]))
 
-B = "board/00-BOARD-OPEN-WORK.md"
+B = "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md"
 blines = open(os.path.join(R,B),encoding="utf-8").read().split("\n")
 sec5 = next(i for i,l in enumerate(blines) if l.startswith("## Section 5"))
 open_ids = subprocess.run(["awk", r"/^## Section 5/{exit} /^\| [A-Z]+[0-9]+[a-z-]* \|/{print $2}", os.path.join(R,B)],capture_output=True,text=True).stdout.split()
@@ -79,29 +79,29 @@ def textfiles(root_rel, maxsz=3_000_000):
     return out
 
 sources = []
-sources.append(("STATE", "work/STATE.md"))
-for f in sorted(os.listdir(os.path.join(R,"board/rows"))):
-    p=f"board/rows/{f}"
+sources.append(("STATE", ".planning/STATE.md"))
+for f in sorted(os.listdir(os.path.join(R,".planning/board-rows"))):
+    p=f".planning/board-rows/{f}"
     if os.path.isdir(os.path.join(R,p)):
         for g in textfiles(p): sources.append(("ROWFILE_CLOSED", g))
     elif f[:-3] in open_ids: sources.append(("ROWFILE_OPEN", p))
     else: sources.append(("ROWFILE_CLOSED", p))
-sources.append(("TEMEL_PLAN", "work/jobs/20261117-temel/PLAN.md"))
-sources.append(("TEMEL_ORDER", "work/jobs/20261117-temel/reorder/ORDER.md"))
-sources.append(("APPROVALS", "ceo/ceo-approvals.json"))
+sources.append(("TEMEL_PLAN", ".planning/quick/20261117-temel/PLAN.md"))
+sources.append(("TEMEL_ORDER", ".planning/quick/20261117-temel/reorder/ORDER.md"))
+sources.append(("APPROVALS", "scripts/governance/ceo-approvals.json"))
 sources.append(("CLAUDE_MD", ".claude/CLAUDE.md"))
 for g in textfiles(".claude/skills"): sources.append(("SKILLS", g))
 for f in sorted(os.listdir(os.path.join(R,"HOLDING-OS-MASTER-PLAN"))):
     if f.endswith(".md") and f != os.path.basename(B): sources.append(("SPECS", "HOLDING-OS-MASTER-PLAN/"+f))
-for g in textfiles("ceo/directives"): sources.append(("DIRECTIVES", g))
+for g in textfiles("docs/ceo-directives"): sources.append(("DIRECTIVES", g))
 for root in ["tests","scripts","packages","apps","tools","db","vps","supabase","construction",".claude/hooks",".claude/settings.json",".github","package.json","vitest.config.ts",".gitignore",".graphifyignore",".ripgreprc",".mcp.json",".codex","DXB.code-workspace",".vscode","tsconfig.json","tsconfig.tests.json","pnpm-workspace.yaml"]:
     for g in textfiles(root):
-        if g == "ceo/ceo-approvals.json": continue
+        if g == "scripts/governance/ceo-approvals.json": continue
         sources.append(("CODE", g))
 for g in textfiles(".planning"):
-    if g == "work/STATE.md" or g.startswith("board/rows/") or g in ("work/jobs/20261117-temel/PLAN.md","work/jobs/20261117-temel/reorder/ORDER.md"): continue
-    sources.append(("TEMEL_OTHER" if g.startswith("work/jobs/20261117-temel/") else "PAPER", g))
-for g in ["AGENTS.md","README.md",".claude/CUPBOARD.md","MUSTS from Fable 5 - English.md"]+textfiles("references")+textfiles("library/kelam")+textfiles("Dış Denetim Raporu")+textfiles(".agents"):
+    if g == ".planning/STATE.md" or g.startswith(".planning/board-rows/") or g in (".planning/quick/20261117-temel/PLAN.md",".planning/quick/20261117-temel/reorder/ORDER.md"): continue
+    sources.append(("TEMEL_OTHER" if g.startswith(".planning/quick/20261117-temel/") else "PAPER", g))
+for g in ["AGENTS.md","README.md",".claude/CUPBOARD.md","MUSTS from Fable 5 - English.md"]+textfiles("references")+textfiles("docs/kelam")+textfiles("Dış Denetim Raporu")+textfiles(".agents"):
     sources.append(("OTHER_DOC", g))
 MEM="/home/dxb/.claude/projects/-home-dxb-DxB-Global-OS/memory"
 for f in sorted(os.listdir(MEM)):

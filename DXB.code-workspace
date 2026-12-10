@@ -1,40 +1,34 @@
 {
-  // DXB GLOBAL OS — iki bölümlü ağaç (CEO emri 2026-07-11):
-  // üstte KOKPİT (iş gördüğün her şey), altında MAKİNE bölümleri (istediğinde açarsın).
-  // Açılış: bu dosyaya çift tık → "Open Workspace". Hiçbir şey gizli-silinmiş değildir.
+  // DXB GLOBAL OS — one root, the repository itself, showing the ten headings he approved on
+  // 2026-12-07: .claude, board, ceo, db, foundation, library, offices, sites, tools, work.
+  // Opening: double-click this file → "Open Workspace". Nothing hidden here is deleted.
   "folders": [
-    { "name": "🏢 KOKPİT — DXB GLOBAL OS", "path": "." },
-    { "name": "⚙ MAKİNE — araçlar (tools)", "path": "tools" }
+    { "name": "🏢 KOKPİT — DXB GLOBAL OS", "path": "." }
   ],
   "settings": {
-    // KOKPİT temizliği: makine klasörleri kokpit ağacında tekrarlanmaz
-    // (aşağıdaki MAKİNE bölümlerinde tam içerikleriyle açıktır).
+    // The same files.exclude as .vscode/settings.json, so the folder and the workspace show one tree.
     "files.exclude": {
-      ".planning": true,
+      "node_modules": true,
+      "graphify-out": true,
+      "var": true,
       ".agents": true,
-      ".claude": true,
-      ".playwright-mcp": true,
-      ".gitleaks.toml": true,
       ".codex": true,
       ".github": true,
-      ".impeccable": true,
-      ".obsidian": true,
+      ".archify": true,
+      ".playwright-mcp": true,
       ".vscode": true,
-      "playwright-mcp": true,
-      "graphify-out": true,
-      "memory-store": true,
-      "node_modules": true,
-      "tmp": true,
-      "tools": true,
-      "vps": true,
+      ".env*": true,
+      ".git*": true,
+      ".gitleaks.toml": true,
+      ".graphifyignore": true,
+      ".mcp.json": true,
+      ".ripgreprc": true,
+      ".scrollcraft.json": true,
+      "AGENTS.md": true,
+      "DXB.code-workspace": true,
       "package.json": true,
       "pnpm-lock.yaml": true,
-      "pnpm-workspace.yaml": true,
-      ".gitignore": true,
-      ".gitattributes": true,
-      ".dockerignore": true,
-      ".env": true,
-      ".env.*": true
+      "pnpm-workspace.yaml": true
     },
     "search.exclude": {
       "node_modules": true,

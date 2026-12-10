@@ -141,6 +141,9 @@ const SCOPE = [
 // own documents, never corpus — so the wishes are named alone, here and in check 4's scope, and read
 // only where they exist, as the folder was (the ten headings, 2026-12-10).
 const SCOPE_FILES = ["ceo/00-CEO-WISHES.md"];
+// Came from .planning/study-cards/ (the only file it held: speaches.md), a folder this scan never read;
+// the move put it beside the scanned cards as speaches-2.md, so it is named out to keep the scan as it was.
+const NOT_CORPUS = new Set(["library/study-cards/speaches-2.md"]);
 
 const MARK_STATE = /<!--\s*STATE:\s*([a-z0-9_]+)\s*=\s*(.+?)\s*@\s*(\d{4}-\d{2}-\d{2})\s*-->/i;
 const MARK_OPEN = /<!--\s*OPEN:\s*([A-Za-z0-9.\-]+)\s*-->/;
@@ -157,7 +160,7 @@ function corpusFiles() {
     const abs = path.join(REPO, dir);
     if (!existsSync(abs)) continue;
     for (const f of readdirSync(abs)) {
-      if (f.endsWith(".md")) out.push(path.join(dir, f));
+      if (f.endsWith(".md") && !NOT_CORPUS.has(path.join(dir, f))) out.push(path.join(dir, f));
     }
   }
   for (const f of SCOPE_FILES) if (existsSync(path.join(REPO, f))) out.push(f);

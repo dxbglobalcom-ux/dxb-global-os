@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-J="/home/dxb/DxB Global OS/work/jobs/20261117-temel/zero"
+J="/home/dxb/DxB Global OS/.planning/quick/20261117-temel/zero"
 cd "/home/dxb/DxB Global OS" || exit 1
-tools/scripts/governance/refuter.sh --model astra --effort xhigh \
+scripts/governance/refuter.sh --model astra --effort xhigh \
   --deny-read /tmp/claude-1000 --deny-read /home/dxb/.claude/projects --deny-read /home/dxb/.claude-mem \
   "$(cat "$J/blind/AUDIT-BRIEF.txt")" > "$J/ASTRA.raw" 2>&1
 echo "EXIT $?" >> "$J/ASTRA.raw"

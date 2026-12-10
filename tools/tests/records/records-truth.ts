@@ -329,13 +329,19 @@ export function r6RowsKeepUpWithWork(root: string): Verdict {
  * cannot see its subject; the commit-msg hook can. When STATE is staged, every open row named in the
  * subject's scope must have its line changed in the staged board (a `+| <ID> |` line in its diff).
  * Only a commit that ADVANCES work is held to it — one staging at least one path outside the records
- * (STATE, the board, the ledger, work/, board/, library/): a records-only STATE commit at a job's end, whose row was
+ * (STATE, the board, the ledger, work/, board/, library/ — what came from .planning/): a records-only STATE commit at a job's end, whose row was
  * already rewritten by the job's own commit, is measured by pre-commit's R6 instead (Fable, 2026-10-09).
  * Answers the ids that are not.
  */
+/** under library/ but never records: they came from references/ and docs/, not from .planning/ (8fcc70a3) */
+const NOT_RECORDS = ["library/design-direction/", "library/engineering-craft/", "library/kelam/"];
+const isRecord = (f: string) =>
+  ((f.startsWith("work/") || f.startsWith("board/") || f.startsWith("library/")) && !NOT_RECORDS.some((p) => f.startsWith(p))) ||
+  f === C.board || f === C.ledger;
+
 export function commitMsgRefusals(subject: string, staged: string[], boardText: string, boardDiff: string): string[] {
   if (!staged.includes(C.records[0])) return [];
-  const recordsOnly = staged.every((f) => f.startsWith("work/") || f.startsWith("board/") || f.startsWith("library/") || f === C.board || f === "ceo/ceo-approvals.json");
+  const recordsOnly = staged.every(isRecord);
   if (recordsOnly) return [];
   const changed = new Set(boardDiff.split("\n").filter((l) => l.startsWith("+| ")).map((l) => l.slice(1).split("|")[1].trim()));
   return scopeIds(subject, openRowIds(boardText)).filter((id) => !changed.has(id));

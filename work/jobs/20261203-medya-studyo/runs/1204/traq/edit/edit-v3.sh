@@ -4,7 +4,7 @@
 # Picture: B 0.20-1.20 (hook: the phone coming down, cut before it lands) | A3 1.00-3.80 | B 1.20-4.45 (lands at B 1.50, released) | A3 7.05-10.125
 # A3 sits at its own times, so the lips stay in sync with its own sound.
 set -eu
-D="/home/dxb/DxB Global OS/work/jobs/20261203-medya-studyo/runs/1204/traq"; C="$D/edit"
+D="/home/dxb/DxB Global OS/.planning/quick/20261203-medya-studyo/runs/1204/traq"; C="$D/edit"
 F=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
 cap() { echo "drawtext=fontfile=$F:textfile='$C/$1':fontsize=33:fontcolor=white:borderw=3:bordercolor=black@0.85:x=(w-text_w)/2:y=h*$4:enable='between(t,$2,$3)'"; }
 ffmpeg -v error -y -i "$D/out/A3.mp4" -i "$D/out/B.mp4" -filter_complex "

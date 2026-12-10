@@ -184,4 +184,17 @@ describe("R6 at commit time — the commit being made cannot slip past (commit-m
     expect(commitMsgRefusals("fix(B03-bis): the leg", STAGED, board, otherRowChanged)).toEqual([]);
     expect(commitMsgRefusals("fix(B03-bis): the leg", [...STAGED, "packages/x.ts"], board, rowChanged)).toEqual(["B03-bis"]);
   });
+  // The ten-headings move (8fcc70a3) put three folders that were never records under library/:
+  // references/design-direction, references/engineering-craft and docs/kelam. They advance work,
+  // as they did before the move; only what came from .planning/ stays a record (auditor, 2026-12-10).
+  const b84Board = ["<!-- BOARD-SECTION: open -->", "| B84 | 2026-12-01 | the design work | - | - | AUTHOR | - |", "<!-- BOARD-SECTION: closed -->"].join("\n");
+  it("refuses: STATE staged with a file under library/design-direction, engineering-craft or kelam, B84 row unchanged", () => {
+    for (const f of ["library/design-direction/tokens.md", "library/engineering-craft/x.md", "library/kelam/y.md"]) {
+      expect(commitMsgRefusals("feat(B84 the design): the direction moves", ["work/STATE.md", f], b84Board, "")).toEqual(["B84"]);
+    }
+  });
+  it("passes: STATE staged with records that came from .planning/ only — jobs, rows, research", () => {
+    const records = ["work/STATE.md", "work/jobs/a/b.md", "board/rows/B84.md", "library/rival-intel/x.md", "library/study-cards/y.md"];
+    expect(commitMsgRefusals("feat(B84 the design): the direction moves", records, b84Board, "")).toEqual([]);
+  });
 });

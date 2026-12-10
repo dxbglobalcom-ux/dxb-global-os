@@ -8,12 +8,12 @@ INDEX_CITERS = (".planning/graphs/", "graphify-out/")   # generated graph indexe
 RECENT = "2026-11-12"
 # Readers verified by hand (file:line read in this session)
 READERS = {
- "work/jobs/20261003-runtime-isolation": ("STAYS","read by a test: tests/governance/usage-cost.test.ts:13 runs work/jobs/20261003-runtime-isolation/usage.mjs (file exists)"),
- "work/jobs/20261112-motion-graphics": ("STAYS","read by a test: tests/b43/motion-graphics.test.ts:1789 reads its CONTRACT.md (file exists)"),
- "work/jobs/20260823-construction-company-separation": ("STAYS","read by a script: scripts/b36/company-write-watch.mjs:46-47 reads company-write-baseline.json (file exists)"),
- "work/jobs/20261009-masa-b51": ("STAYS","written by a script: scripts/models/side-by-side.mjs:35 defaults its evidence to this folder's evidence/; db/migrations/20261010070000_b51_p4_opus_5_5_takes_its_seats.sql:38 records a path in it as data; also open board rows B65, B69"),
- "work/jobs/20261108-kisayol": ("DOUBT","named by a reader: tools/studio-prompts/kisayol/quarry/build_quarry.py:29-33 reads catalog-*.tsv from this folder — but no catalog-*.tsv exists there today (find returned nothing), so the reader is already broken; open row files cite it too"),
- "work/jobs/20261117-temel": ("STAYS","the foundation's own job folder (B85) — stays whole by the brief; named by STATE and the open board"),
+ ".planning/quick/20261003-runtime-isolation": ("STAYS","read by a test: tests/governance/usage-cost.test.ts:13 runs .planning/quick/20261003-runtime-isolation/usage.mjs (file exists)"),
+ ".planning/quick/20261112-motion-graphics": ("STAYS","read by a test: tests/b43/motion-graphics.test.ts:1789 reads its CONTRACT.md (file exists)"),
+ ".planning/quick/20260823-construction-company-separation": ("STAYS","read by a script: scripts/b36/company-write-watch.mjs:46-47 reads company-write-baseline.json (file exists)"),
+ ".planning/quick/20261009-masa-b51": ("STAYS","written by a script: scripts/models/side-by-side.mjs:35 defaults its evidence to this folder's evidence/; db/migrations/20261010070000_b51_p4_opus_5_5_takes_its_seats.sql:38 records a path in it as data; also open board rows B65, B69"),
+ ".planning/quick/20261108-kisayol": ("DOUBT","named by a reader: tools/studio-prompts/kisayol/quarry/build_quarry.py:29-33 reads catalog-*.tsv from this folder — but no catalog-*.tsv exists there today (find returned nothing), so the reader is already broken; open row files cite it too"),
+ ".planning/quick/20261117-temel": ("STAYS","the foundation's own job folder (B85) — stays whole by the brief; named by STATE and the open board"),
 }
 FIXED = {}  # path -> (class, reason) for non-generic candidates
 def F(p,c,r): FIXED[p]=(c,r)
@@ -28,48 +28,48 @@ F(".codex","(expanded)","x"); F(".codex/config.toml",NC,"Codex config"); F(".cod
 F("AGENTS.md",NC,"Codex's instruction file (counterpart of .claude/CLAUDE.md) — mechanism")
 F("README.md",NC,"repository readme — not a job paper")
 F(".planning","(expanded)","expanded below"); F("docs","(expanded)","expanded below"); F("var","(expanded)","expanded below"); F("references","(expanded)","expanded below"); F("tmp","(expanded)","expanded below"); F("graphify-out","(expanded)","expanded below"); F(".archify","(expanded)","expanded below")
-F("work/jobs","(expanded)","expanded below"); F("library","(expanded)","expanded below"); F(".planning/phases","(expanded)","expanded below"); F(".planning/graphs","(expanded)","expanded below"); F("library/study-cards","(expanded)","expanded below"); F(".planning/governance","(expanded)","expanded below")
-F("work/STATE.md","STAYS","the state record itself — read by .claude/hooks/spec-bootstrap.sh:32 and tests/b43/records-truth.ts:56")
-F("board/rows","STAYS","the board's row files — written by tools/scripts/board/note-done.mjs:33, read by tests/b43/records-truth.ts:239 and tools/scripts/governance/ledger-truth.mjs:143")
-F(".planning/STATE-ARCHIVE.md","STAYS","named by STATE.md (4 lines) and tools/scripts/governance/rules.json:3; read flat by tools/scripts/governance/ledger-truth.mjs:140 SCOPE")
-F(".planning/REQUIREMENTS.md","STAYS","named by ceo-approvals.json (4) and specs (3); read flat by tools/scripts/governance/ledger-truth.mjs:140 SCOPE")
-F(".planning/graphs/BUILD.json","STAYS","canonical graph copy: tools/scripts/governance/graph-refresh.mjs:28 CANON, tests/b23/graph-is-not-stale.test.ts:10")
-for g in ["GRAPH_REPORT.md","README.md","graph.html","graph.json"]: F(f".planning/graphs/{g}","STAYS","canonical graph copy: tools/scripts/governance/graph-refresh.mjs:28 CANON, tests/b23/graph-is-not-stale.test.ts:10")
-F("library/study-cards/speaches-2.md","STAYS","read by scripts/library/intake.mjs:230 (legacy study-card dir)")
+F(".planning/quick","(expanded)","expanded below"); F(".planning/research","(expanded)","expanded below"); F(".planning/phases","(expanded)","expanded below"); F(".planning/graphs","(expanded)","expanded below"); F(".planning/study-cards","(expanded)","expanded below"); F(".planning/governance","(expanded)","expanded below")
+F(".planning/STATE.md","STAYS","the state record itself — read by .claude/hooks/spec-bootstrap.sh:32 and tests/b43/records-truth.ts:56")
+F(".planning/board-rows","STAYS","the board's row files — written by scripts/board/note-done.mjs:33, read by tests/b43/records-truth.ts:239 and scripts/governance/ledger-truth.mjs:143")
+F(".planning/STATE-ARCHIVE.md","STAYS","named by STATE.md (4 lines) and scripts/governance/rules.json:3; read flat by scripts/governance/ledger-truth.mjs:140 SCOPE")
+F(".planning/REQUIREMENTS.md","STAYS","named by ceo-approvals.json (4) and specs (3); read flat by scripts/governance/ledger-truth.mjs:140 SCOPE")
+F(".planning/graphs/BUILD.json","STAYS","canonical graph copy: scripts/governance/graph-refresh.mjs:28 CANON, tests/b23/graph-is-not-stale.test.ts:10")
+for g in ["GRAPH_REPORT.md","README.md","graph.html","graph.json"]: F(f".planning/graphs/{g}","STAYS","canonical graph copy: scripts/governance/graph-refresh.mjs:28 CANON, tests/b23/graph-is-not-stale.test.ts:10")
+F(".planning/study-cards/speaches.md","STAYS","read by scripts/library/intake.mjs:230 (legacy study-card dir)")
 F(".planning/governance/model-routing-hierarchy.md","STAYS","named by specs (5) and ceo-approvals.json (3); the model-routing copy the memory index points to")
-F("library/.cache","GOES","ignored cache (.gitignore:25), 22 files from 2026-07-06; only CODE hit is .gitignore")
-F("library/rival-intel","STAYS","read by tests/c42/rival-intel-ledger.test.ts:20, tools/scripts/rival-intel/{next.sh:12,fetch.sh:16,motion.py:53}, tools/scripts/governance/ledger-truth.mjs:142; PLAN.md cites rival-intel/00-SYNTHESIS.md")
-F("library/study-cards","STAYS","read by scripts/library/intake.mjs:230, scripts/library/register-media-engines.mjs:49, tools/scripts/governance/ledger-truth.mjs:141; named by STATE and 14 open-row-file lines")
-F("library/INTEGRATION-TRACKER.md","STAYS","read by scripts/check-integration-tracker.mjs:17 and tests/phase6/fixtures/known-facts.json:16; 9 open-row-file lines")
-F("library/STACK.md","STAYS",".claude/CLAUDE.md §5 names it ('read before installing'); tests/phase6/fixtures/known-facts.json:15")
+F(".planning/research/.cache","GOES","ignored cache (.gitignore:25), 22 files from 2026-07-06; only CODE hit is .gitignore")
+F(".planning/research/rival-intel","STAYS","read by tests/c42/rival-intel-ledger.test.ts:20, scripts/rival-intel/{next.sh:12,fetch.sh:16,motion.py:53}, scripts/governance/ledger-truth.mjs:142; PLAN.md cites rival-intel/00-SYNTHESIS.md")
+F(".planning/research/study-cards","STAYS","read by scripts/library/intake.mjs:230, scripts/library/register-media-engines.mjs:49, scripts/governance/ledger-truth.mjs:141; named by STATE and 14 open-row-file lines")
+F(".planning/research/INTEGRATION-TRACKER.md","STAYS","read by scripts/check-integration-tracker.mjs:17 and tests/phase6/fixtures/known-facts.json:16; 9 open-row-file lines")
+F(".planning/research/STACK.md","STAYS",".claude/CLAUDE.md §5 names it ('read before installing'); tests/phase6/fixtures/known-facts.json:15")
 # top-level papers / CEO material
 F("Dış Denetim Raporu","STAYS","named by a spec (HOLDING-OS-MASTER-PLAN); an audit report addressed to the CEO's plan — his material")
 F("MUSTS from Fable 5 - English.md","STAYS","named by 3 spec lines in HOLDING-OS-MASTER-PLAN")
 F("Solo -kadro denetim raporu.odt","STAYS","named by 3 spec lines; ignored by git (not in history) — an .odt document, likely his own")
 F("dashboard ve hamza ornekleri ve complaints","STAYS","the CEO's own samples and complaints (folder name); named by a spec")
 F("d07-desktop.jpeg","GOES","a loose screenshot (2026-11-04), untracked, named by nothing")
-F(".playwright-mcp","DOUBT","ignored Playwright-MCP screenshot dump (172 files); named by open row file board/rows/B62.md:16 — check whether B62 needs a file from it; .gitignore:60 says durable evidence is copied into .planning/phases/*/evidence/")
-F("ceo/directives","(expanded)","expanded below")
-F("library/kelam","STAYS","named by an open row file and 3 spec lines")
+F(".playwright-mcp","DOUBT","ignored Playwright-MCP screenshot dump (172 files); named by open row file .planning/board-rows/B62.md:16 — check whether B62 needs a file from it; .gitignore:60 says durable evidence is copied into .planning/phases/*/evidence/")
+F("docs/ceo-directives","(expanded)","expanded below")
+F("docs/kelam","STAYS","named by an open row file and 3 spec lines")
 F("docs/source-architecture-notes-sanitized.md","DOUBT","named only by papers: STATE-ARCHIVE.md, research/rival-intel/00-LEDGER.md (stays), research/rival-intel/16-openjarvis-repo.md (stays)")
 for n in ["00_READ_FIRST_MASTER_DIRECTIVE.md","DXB_GLOBAL_OS_CEO_MASTER_DIRECTIVE.BACKUP-2026-08-04.docx","DXB_GLOBAL_OS_CEO_MASTER_DIRECTIVE.docx","README.txt","evidence","source"]:
-    F(f"ceo/directives/2026-07-reanalysis/{n}","STAYS","the CEO's directives (ceo/directives/) — his material by the brief")
+    F(f"docs/ceo-directives/2026-07-reanalysis/{n}","STAYS","the CEO's directives (docs/ceo-directives/) — his material by the brief")
 for n in ["ceo-complaints-2026-07-19","ceo-complaints-2026-07-28","design-bank","design-direction","engineering-craft"]:
-    F(f"references/{n}","STAYS","references/** is 'the CEO's own documents' (tools/scripts/governance/ledger-truth.mjs:130-132 comment); also named by specs/skills")
+    F(f"references/{n}","STAYS","references/** is 'the CEO's own documents' (scripts/governance/ledger-truth.mjs:130-132 comment); also named by specs/skills")
 F("tmp/outbox-proof","NOT A CANDIDATE","test scratch: written by tests/phase4/{toctou,gate-canary,double-fire}.test.ts and packages/outbox-executor/src/actions/test-write-file.ts:13 — regenerated each run, ignored (.gitignore:43)")
 for n in [".graphify_analysis.json",".graphify_labels.json",".graphify_labels.json.sig",".graphify_root","GRAPH_REPORT.md","cache","graph.html","graph.json","manifest.json"]:
-    F(f"graphify-out/{n}","NOT A CANDIDATE","graphify's working output: written by tools/scripts/hooks/post-commit (graphify hook) and read by tools/scripts/governance/graph-refresh.mjs:29 WORKING; ignored (.gitignore:28)")
+    F(f"graphify-out/{n}","NOT A CANDIDATE","graphify's working output: written by scripts/hooks/post-commit (graphify hook) and read by scripts/governance/graph-refresh.mjs:29 WORKING; ignored (.gitignore:28)")
 VAR = {
  "var/b36": ("NOT A CANDIDATE","runtime state written/read by scripts/b36/install-company-window.mjs:346 and prove-*.mjs"),
- "var/board": ("NOT A CANDIDATE","board render output: tools/scripts/board/render.mjs:37,538, movement.mjs:31"),
- "var/board-watch.log": ("NOT A CANDIDATE","service log of the board watcher (tools/scripts/board/watch.mjs)"),
+ "var/board": ("NOT A CANDIDATE","board render output: scripts/board/render.mjs:37,538, movement.mjs:31"),
+ "var/board-watch.log": ("NOT A CANDIDATE","service log of the board watcher (scripts/board/watch.mjs)"),
  "var/company-read-gateway.log": ("NOT A CANDIDATE","service log (company read gateway)"),
  "var/construction-fixtures": ("NOT A CANDIDATE","empty runtime dir"),
  "var/construction-gateway-profiles": ("NOT A CANDIDATE","read by vitest.config.ts:93"),
  "var/construction-memory": ("NOT A CANDIDATE","read by tests/phase6/memory-drawer.test.ts:65 and vitest.config.ts:98"),
- "var/freeze-guard.log": ("NOT A CANDIDATE","written by tools/scripts/ops/freeze-guard.sh:61; named by open row file B62.md:36"),
+ "var/freeze-guard.log": ("NOT A CANDIDATE","written by scripts/ops/freeze-guard.sh:61; named by open row file B62.md:36"),
  "var/jarvis.log": ("DOUBT","voice daemon log, last written 2026-09-14; named by open row file C38.md:16 and ceo-approvals.json:723,725 — runtime log, not a job paper"),
- "var/measure": ("NOT A CANDIDATE","written by tools/scripts/measure/startup-budget.sh:74,154,358"),
+ "var/measure": ("NOT A CANDIDATE","written by scripts/measure/startup-budget.sh:74,154,358"),
  "var/media-factory": ("NOT A CANDIDATE","runtime dir named by open row file B28.md:17 and ceo-approvals.json:340"),
  "var/research": ("NOT A CANDIDATE","research engine's run store: .claude/skills/dxb-research/fleet/fleet.sh:490-510, tests/b46/completion-gate.test.ts:155 — 443 MB, ignored"),
  "var/scheduler.log": ("NOT A CANDIDATE","read by scripts/hr/wave-monitor.sh:45; scheduler service log"),
@@ -128,8 +128,8 @@ for c, v in inv.items():
         else:
             cls = "GOES"; reason = "named by nothing living, read by nothing (no hit in any living record, code, paper or memory)"
         # research flat .md: intake reads all of them generically
-        if c.startswith("library/") and c.endswith(".md") and cls in ("GOES","DOUBT"):
-            cls = "DOUBT"; reason += "; NOTE scripts/library/intake.mjs:193 lists every .md in library as a library asset, and ledger-truth.mjs:141 reads the folder flat"
+        if c.startswith(".planning/research/") and c.endswith(".md") and cls in ("GOES","DOUBT"):
+            cls = "DOUBT"; reason += "; NOTE scripts/library/intake.mjs:193 lists every .md in .planning/research as a library asset, and ledger-truth.mjs:141 reads the folder flat"
     rows.append(dict(path=c, cls=cls, reason=reason, **v))
 
 # second pass: DOUBT 'named only by other papers' — say whether the naming paper itself goes

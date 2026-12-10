@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # The blind pass over piece 15: the GPT auditor (Sol, xhigh) and Fable 5.2 (high) side by side, one wake for the lead.
-J="/home/dxb/DxB Global OS/work/jobs/20261117-temel/stage-1/piece-16"
+J="/home/dxb/DxB Global OS/.planning/quick/20261117-temel/stage-1/piece-16"
 cd "/home/dxb/DxB Global OS" || exit 1
 (
-  tools/scripts/governance/refuter.sh --effort xhigh \
+  scripts/governance/refuter.sh --effort xhigh \
     --deny-read /tmp/claude-1000 --deny-read /home/dxb/.claude/projects --deny-read /home/dxb/.claude-mem \
     "$(cat "$J/blind/AUDIT-BRIEF.txt")" > "$J/SOL.raw" 2>&1
   echo "EXIT $?" >> "$J/SOL.raw"
 ) &
 A=$!
 (
-  tools/scripts/governance/fable-audit.sh "$J" "$J/blind/AUDIT-BRIEF.txt" high > "$J/fable-audit.out" 2>&1
+  scripts/governance/fable-audit.sh "$J" "$J/blind/AUDIT-BRIEF.txt" high > "$J/fable-audit.out" 2>&1
   echo "EXIT $?" >> "$J/fable-audit.out"
 ) &
 F=$!

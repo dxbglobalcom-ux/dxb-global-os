@@ -30,8 +30,9 @@ fi
 #      above 5,000 tokens (bytes / 4) and a smaller one may not be taken over it; a code file
 #      already above it is left alone — its growth is named in one line and stops nothing (his
 #      word the same evening, `file-size-ratchet-binds-the-new-leaves-the-old-2026-11-17`).
-#      Code only — records and job evidence (work/, board/, library/), data, migrations, seeds and
-#      fixtures are outside it. It reads the staged content, costs a few milliseconds — so it
+#      Code only — records and job evidence (work/, board/, library/ — what was .planning/), data,
+#      migrations, seeds and fixtures are outside it; library/design-direction/, engineering-craft/
+#      and kelam/ came from references/ and docs/ and are judged, as before the move. It reads the staged content, costs a few milliseconds — so it
 #      runs first, before the rulers and suites that take seconds or a minute — and tells how to
 #      split by responsibility. DXB_SKIP_SIZE=1 lets one commit through; the report says so.
 #      It is called beside this hook, not in the checkout: a worktree based on an older commit
