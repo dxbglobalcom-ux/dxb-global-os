@@ -28,7 +28,7 @@ PLAN      the talk turns to plan, design or architecture → the lead sets its o
           high; a truly complex, important job → xhigh, said to him in one line with its reason (§2);
           his "plan konuşacağız" opens this door at once, the job is asked inside it
           the lead writes the plan
-          → the auditor audits it blind — on an important job Fable too, side by side → the lead fixes, signs (below)
+          → the lead checks it and signs (below); no auditor reads a plan — the audit comes after the build (§4)
           the plan goes to him once, in his language → his yes
    │
 ARRANGE   the lead chooses the hands (§3) and says it in one line
@@ -60,10 +60,11 @@ catalogue `archify-tr.json` beside this door as `meta.translations`) opened in h
 <!-- CEO-OK: every-plan-comes-with-an-archify-map-2026-11-09 -->; not who writes, which the lead chooses after his yes (§3)
 <!-- CEO-OK: plan-names-no-arrangement-2026-10-08 -->. No file changes before his yes.
 
-**The plan's writer and its audit** — every plan, design or architecture of a board row, before it goes to
+**The plan's writer** — every plan, design or architecture of a board row, before it goes to
 him; not a small job. The lead writes it: the stronger side plans, and a second planner is not a standing
-step <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 --> — the blind audit below already writes,
-from the brief alone, what the job needs and what the plan lacks.
+step <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. **No plan, design, architecture or piece's contract
+goes to an auditor before it is built** <!-- CEO-OK: plans-and-architecture-are-not-audited-before-the-build-2026-12-10 -->: what is built is tested, and the
+independent auditors read it then (§4).
 1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
    <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
    job belongs to a business line, that line's mission and vision; then his words verbatim, the scope, the facts measured.
@@ -71,28 +72,19 @@ from the brief alone, what the job needs and what the plan lacks.
    nothing of the earlier build is opened, read, compared with or drawn on (the core, §2)
    <!-- CEO-OK: built-from-zero-nothing-of-the-earlier-build-2026-11-30 -->.
 2. The lead writes its plan in its scratchpad.
-3. The audit — the auditor, and on an important job Fable beside it (§4), blind, one pass each, from the same brief
-   <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 -->. The brief and the plan — no
-   model or effort named — go into `<job>/blind/`; the auditor runs through `tools/scripts/governance/refuter.sh` with the
-   lead's scratchpad, the transcripts and its memory denied (`--deny-read`), and
-   `tools/scripts/governance/fable-audit.sh <job> <audit-brief> high` runs Fable 5.2 read-only in its walled box, at
-   the same time. Each first writes, from the brief alone, the conditions and risks the job carries; then the
-   plan's errors, what it lacks, and what the brief needs that the plan does not meet. They may read the
-   sources a claim rests on and write nothing into the plan.
-4. The lead fixes what the audits found, checks each unmeasured claim at its source, and signs. An auditor
-   down → the plan waits for it; a writer never audits.
-5. **What he says yes to is what is recorded.** A change to the scope, the money or the architecture goes
+3. The lead checks each unmeasured claim at its source, and signs.
+4. **What he says yes to is what is recorded.** A change to the scope, the money or the architecture goes
    back to him first, marked as the writer's, with its reason; nothing is written into the row or the ledger
    as his decision after his yes. An improvement found inside the scope during the work is the lead's: it is
    made, and named in the report.
-6. **The measure:** the job folder keeps the audits that ran; one line per job goes into
+5. **The measure:** the job folder keeps the audits that ran; one line per job goes into
    `work/jobs/20261019-degerli-is-danisma/MEASURE.md` — where Fable audited and what it found that Sol
    did not, the minutes, the quota. After three or four jobs the lead tells him the table.
 
 **When Fable 5.2's quota runs short**, Opus 5.5 writes the plan in the lead's place — at `high` or `max`,
 the lead choosing by the job's importance <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->:
 the lead opens it as a hand — the `Plan` agent with `model: opus` and `effort: high` or `max` — and gives it
-the same brief. Its plan is audited like the lead's own.
+the same brief. The lead checks its plan like its own.
 
 **A side study or a side task inside the talk** <!-- CEO-OK: side-study-offered-to-the-team-2026-10-14 -->:
 when the plan rests on something still to be learned — a tool he sent, a measurement, the holding's own
@@ -158,8 +150,8 @@ His word on the level overrides: "bunu high'da düşün" is done.
 | **Gatherer** | `gatherer` (Sonnet 5.5 · `medium`, read-only) | simple-to-middle work: gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
 | **Reader** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
 | **Stand-in planner** | Opus 5.5 · `high` or `max` by the job's importance — the `Plan` agent, opened with that model and level <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 --> | writes the plan when Fable 5.2's quota runs short (§1) | is a standing step; audits; writes code |
-| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `tools/scripts/governance/refuter.sh` — the default's model is named here and in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4); on a plan job, also the blind plan audit (§1) | writes; audits the same thing twice; sees the lead's reasoning or verdict |
-| **Second auditor** | Fable 5.2 — `high` — through `tools/scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§1, §4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
+| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `tools/scripts/governance/refuter.sh` — the default's model is named here and in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4) | writes; audits the same thing twice; sees the lead's reasoning or verdict |
+| **Second auditor** | Fable 5.2 — `high` — through `tools/scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
 
 `design-eye` is not a seat of this door.
 
@@ -226,7 +218,7 @@ four, not the default.
 
 ## 4. The audit — the auditor, Fable beside it on an important job
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. The auditor audits every job <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->; an important job or plan gets one Fable pass beside it, at the same time <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->; a change to the records
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. The auditor audits every job <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->; an important job gets one Fable pass beside it, at the same time <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->; a change to the records
 alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
@@ -317,7 +309,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 - **The 4-minute rules** (held by `~/.claude/hooks/dxb-cost-gate.py`): a command over 4 minutes is the
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
-  its contract audited and committed · built, the suite green (a piece that is not heavy: its own tests and the
+  its contract written and committed · built, the suite green (a piece that is not heavy: its own tests and the
   typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two). From 45 % of its context a session hands over at the first of them —
   the tree committed, nothing running, the report sent — and never between two: a half-finished phase handed over
   is the worst source of defects. The handover is for a sound head — a full context thinks worse — and it never
