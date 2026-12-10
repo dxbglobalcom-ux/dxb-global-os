@@ -5,7 +5,7 @@ WHY IT EXISTS. 2026-10-18: three parallel research helpers made about 60 X calls
 through the copy of HIS signed-in session and drew `HTTP 429 (session quota)` twice. X counts per
 account, so the research door, the Gözlem Odası and anything else that reads X on this machine
 share ONE budget — his. Nothing guarded it: every caller paced itself, and none of them knew about
-the others. (Plan: .planning/quick/20261018-gozlem-odasi/PLAN.md, D2.)
+the others. (Plan: work/jobs/20261018-gozlem-odasi/PLAN.md, D2.)
 
 THE RULES, for all callers together:
   * one X reader at a time (an exclusive lock), calls at least SPACING_S apart;

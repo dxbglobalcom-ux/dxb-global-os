@@ -4,7 +4,7 @@
 // dikkat edin sakın kapatmayın herşey tamamen bitince satır kapanır. bir kısmı
 // değil. oraya sadece ne bittiği ile ilgili not düşülür hikaye değil."
 //
-// These cases pin scripts/board/note-done.mjs: the note lands at the end of the
+// These cases pin tools/scripts/board/note-done.mjs: the note lands at the end of the
 // row's third cell and nowhere else, a closed row is never touched, a story is
 // refused, and the R5 ceiling (1,600 bytes) holds. Every case runs on a temp
 // copy of a small synthetic board — the real board is never written.
@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = fileURLToPath(new URL("../../..", import.meta.url));
-const SCRIPT = join(REPO, "scripts/board/note-done.mjs");
+const SCRIPT = join(REPO, "tools/scripts/board/note-done.mjs");
 const DATE = "2026-10-09";
 
 const OPEN_ROW = "| B90 | 2026-09-21 | **The test row.** Some *italic* and a [link](x.md) <!-- OPEN: B90 --> | [[SOME_SPEC]] §1 | Not yet built | CEO | One command goes green |";

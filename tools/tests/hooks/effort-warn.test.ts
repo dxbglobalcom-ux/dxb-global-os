@@ -43,7 +43,7 @@ function box(): string {
   return dir;
 }
 
-// the case's directory is its home too: a reading the hook starts (scripts/ops/dxb-usage --refresh) finds no
+// the case's directory is its home too: a reading the hook starts (tools/scripts/ops/dxb-usage --refresh) finds no
 // sign-in key there, so no case ever reaches the network
 const env = (dir: string, sid?: string) => {
   const e: NodeJS.ProcessEnv = { ...process.env, XDG_RUNTIME_DIR: dir, HOME: dir, PYTHONDONTWRITEBYTECODE: "1" };
@@ -793,7 +793,7 @@ describe("the quota is said on every turn, from the status line's record (CEO 20
 });
 
 // Measured 2026-11-13: at 15:15 Fable 5.2's own weekly window ran out while the 5-hour window and the week stood
-// at 11 % and 59 % -- the status line is not given that window. scripts/ops/dxb-usage reads it from the address
+// at 11 % and 59 % -- the status line is not given that window. tools/scripts/ops/dxb-usage reads it from the address
 // Claude Code's /usage reads and keeps it in usage-scoped.json; the quota line says a model's own week from 80 %,
 // and when a reading is due by dxb-usage's rule the hook starts one and does not wait for it.
 describe("a model's own week, from dxb-usage's record (2026-11-13)", () => {

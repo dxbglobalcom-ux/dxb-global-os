@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 const ROOT = resolve(__dirname, "../../..");
-const TOOL = join(ROOT, "scripts/governance/fable-audit.sh");
+const TOOL = join(ROOT, "tools/scripts/governance/fable-audit.sh");
 const VERDICT = "A1 the seam leaks.";
 const tmp: string[] = [];
 afterAll(() => { for (const d of tmp) rmSync(d, { recursive: true, force: true }); });
@@ -103,7 +103,7 @@ describe("fable-audit.sh", () => {
   it("refuses a brief that names the live repository's path, before the one pass is spent", () => {
     const t = setup();
     const live = join(t.dir, "live.md");
-    writeFileSync(live, `Repository: ${ROOT}. Read .planning/STATE.md and audit blind/A.md.\n`);
+    writeFileSync(live, `Repository: ${ROOT}. Read work/STATE.md and audit blind/A.md.\n`);
     const r = t.run([t.job, live]);
     expect(r.status).not.toBe(0);
     expect(r.stderr).toContain("relative");
@@ -120,7 +120,7 @@ describe("fable-audit.sh", () => {
     mkdirSync(join(job, "blind"), { recursive: true });
     writeFileSync(join(job, "blind", "A.md"), "plan A\n");
     const brief = join(t.dir, "inside.md");
-    writeFileSync(brief, `Read ${job}/blind/A.md first, then .planning/STATE.md.\n`);
+    writeFileSync(brief, `Read ${job}/blind/A.md first, then work/STATE.md.\n`);
     const r = t.run([job, brief]);
     expect(r.status, r.stderr).toBe(0);
     expect(readFileSync(join(job, "fable-audit.md"), "utf8")).toBe(`${VERDICT}\n`);

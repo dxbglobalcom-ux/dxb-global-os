@@ -6,10 +6,10 @@
 // compared although no door owns them.
 //
 // THE REAL SCRIPT, RUN WHERE IT CANNOT REACH THE REPOSITORY. Each case copies the script's bytes,
-// at run time, into <scratch>/scripts/governance/, so its own `$(dirname BASH_SOURCE)/../..` is the
+// at run time, into <scratch>/tools/scripts/governance/, so its own `$(dirname BASH_SOURCE)/../..` is the
 // scratch root: no mode of it — the write mode that builds the clean mirror here included — can
 // touch the real .agents/ or AGENTS.md. It is the real file, never a copy of its logic: put the
-// `head -10` back into scripts/governance/sync-codex-mirror.sh and the eleven-file case turns red.
+// `head -10` back into tools/scripts/governance/sync-codex-mirror.sh and the eleven-file case turns red.
 // TMPDIR points inside the same scratch tree, so the script's own mktemp stage lands there too.
 import { spawnSync } from "node:child_process";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const REL = join("scripts", "governance", "sync-codex-mirror.sh");
+const REL = join("tools", "scripts", "governance", "sync-codex-mirror.sh");
 const SCRIPT = join(import.meta.dirname, "..", "..", "..", REL);
 // Eleven: one more than the old `head -10` let through.
 const PAGES = Array.from({ length: 11 }, (_, i) => `page-${String(i + 1).padStart(2, "0")}.md`);

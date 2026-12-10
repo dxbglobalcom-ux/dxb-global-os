@@ -5,7 +5,7 @@ description: Use when studying a competitor system, video, reel, repository or P
 
 # Reading a rival system
 
-**Controlling document: `docs/ceo-directives/2026-07-reanalysis/00_READ_FIRST_MASTER_DIRECTIVE.md`
+**Controlling document: `ceo/directives/2026-07-reanalysis/00_READ_FIRST_MASTER_DIRECTIVE.md`
 (CEO, 2026-07-29). It supersedes the previous competitor-analysis conclusions and any plan built
 on them.** Read it in full before touching this work.
 

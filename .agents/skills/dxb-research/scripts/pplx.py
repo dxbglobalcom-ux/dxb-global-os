@@ -370,7 +370,7 @@ def _refuse(msg: str):
 def _prepare(out: Path) -> str | None:
     """A previous pplx.py run — its own marker, timing.json — is moved aside. Any other non-empty
     folder is refused, and so is any folder inside the repository: every deep record under
-    .planning/research/answers/ holds a question.txt (refuter, 2026-09-24), so question.txt proves
+    library/answers/ holds a question.txt (refuter, 2026-09-24), so question.txt proves
     nothing about whose folder it is."""
     if REPO and out.resolve().is_relative_to(REPO):
         _refuse(f"{out} depo icinde — kosular depoya yazmaz, kayit yalniz o \"kaydet\" deyince keep.sh ile; depo disinda bir klasor ver")

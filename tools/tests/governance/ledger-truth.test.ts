@@ -1,6 +1,6 @@
 // U41 — the gate that keeps the corpus honest, and its own regression.
 //
-// The gate itself (`scripts/governance/ledger-truth.mjs`) reads only this
+// The gate itself (`tools/scripts/governance/ledger-truth.mjs`) reads only this
 // repository's files: the board, the corpus, the rule book and the approvals
 // ledger. No case here needs a database. The first group reads the real
 // corpus; the second RUNS the gate on a small tree built for the case.
@@ -16,17 +16,19 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const REPO = process.cwd();
-const SCRIPT = join(REPO, "scripts/governance/ledger-truth.mjs");
-const BOARD = join(REPO, "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md");
+const SCRIPT = join(REPO, "tools/scripts/governance/ledger-truth.mjs");
+const BOARD = join(REPO, "board/00-BOARD-OPEN-WORK.md");
 
 const SCOPE = [
-  "HOLDING-OS-MASTER-PLAN",
-  ".planning",
-  ".planning/research",
-  ".planning/research/study-cards",
-  ".planning/research/rival-intel",
-  ".planning/board-rows",
+  "board",
+  "ceo/directives",
+  "work",
+  "library",
+  "library/study-cards",
+  "library/rival-intel",
+  "board/rows",
 ];
+const SCOPE_FILES = ["ceo/00-CEO-WISHES.md"];
 
 const ALL_MARKERS =
   /<!--\s*(?:STATE:\s*([a-z0-9_]+)\s*=\s*(.+?)\s*@\s*(\d{4}-\d{2}-\d{2})|OPEN:\s*([A-Za-z0-9.\-]+)|(HISTORY))\s*-->/gi;
@@ -38,6 +40,7 @@ function corpusFiles(): string[] {
     if (!existsSync(abs)) continue;
     for (const f of readdirSync(abs)) if (f.endsWith(".md")) out.push(join(dir, f));
   }
+  for (const f of SCOPE_FILES) if (existsSync(join(REPO, f))) out.push(f);
   return out;
 }
 
@@ -106,7 +109,7 @@ describe("U41 ledger-truth gate", () => {
 });
 
 // THE ROW FILES ARE CORPUS (2026-11-17). Since 2026-09-28 a board row's full
-// text lives in `.planning/board-rows/<id>.md`, and the gate walked five folders
+// text lives in `board/rows/<id>.md`, and the gate walked five folders
 // that did not include it: measured that day, thirteen lines the gate would have
 // convicted stood there unseen. These cases RUN the gate — the copy of its scope
 // above can agree with itself while the real gate reads nothing (B39's lesson) —
@@ -124,16 +127,16 @@ const BENCH_APPROVALS = {
   "bench-b91-closed": { date: "2026-11-17", what: "row B91 closed", verbatim: "kapat" },
   "bench-shells-deleted": { date: "2026-11-17", what: "the shells deleted", verbatim: "sil" },
 };
-const ROW_FILE = ".planning/board-rows/B90.md";
-const ARCHIVED_ROW_FILE = ".planning/board-rows/archive/B90.md";
+const ROW_FILE = "board/rows/B90.md";
+const ARCHIVED_ROW_FILE = "board/rows/archive/B90.md";
 
 /** Run the real gate on a tree holding the bench board, an empty rule book, the bench approvals, and `files`. */
 async function gateOn(files: Record<string, string>): Promise<{ code: number; out: string }> {
   const root = mkdtempSync(join(tmpdir(), "ledger-truth-"));
   const tree: Record<string, string> = {
-    "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md": BENCH_BOARD,
-    "scripts/governance/rules.json": "{}",
-    "scripts/governance/ceo-approvals.json": JSON.stringify(BENCH_APPROVALS),
+    "board/00-BOARD-OPEN-WORK.md": BENCH_BOARD,
+    "tools/scripts/governance/rules.json": "{}",
+    "ceo/ceo-approvals.json": JSON.stringify(BENCH_APPROVALS),
     ...files,
   };
   for (const [rel, text] of Object.entries(tree)) {
@@ -204,7 +207,7 @@ describe("the gate reads the board's row files", () => {
 
 // The gate's other checks, each run once on the bench tree with the one defect it exists to catch.
 describe("the gate's board, rule-book and approval checks", () => {
-  const BOARD_FILE = "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md";
+  const BOARD_FILE = "board/00-BOARD-OPEN-WORK.md";
 
   it("a claim that the CEO approved something, with no registered approval behind it, is reported", async () => {
     const run = await gateOn({ [ROW_FILE]: "The plan was Accepted by the CEO on the bench." });
@@ -232,7 +235,7 @@ describe("the gate's board, rule-book and approval checks", () => {
 
   it("a registered rule restated outside its owner is reported", async () => {
     const run = await gateOn({
-      "scripts/governance/rules.json": JSON.stringify({
+      "tools/scripts/governance/rules.json": JSON.stringify({
         "bench-rule": { owner: ".claude/CLAUDE.md", fingerprint: "the bench rule sentence", what: "a bench rule" },
       }),
       ".claude/CLAUDE.md": "Owner: the bench rule sentence.",

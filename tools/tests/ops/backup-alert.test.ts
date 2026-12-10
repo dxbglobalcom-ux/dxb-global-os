@@ -1,12 +1,12 @@
 // B72 — A FAILED NIGHT IS SAID ALOUD, and only about the night that failed. These tests drive the real
-// scripts/backup/backup-alert.sh and scripts/backup/install-units.sh on the fakes of tools/tests/ops/backup-fakes.ts
+// tools/scripts/backup/backup-alert.sh and tools/scripts/backup/install-units.sh on the fakes of tools/tests/ops/backup-fakes.ts
 // (`notify-send`, `sleep`, `systemctl`), and read the two units as they are written. No systemd is touched.
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NEVER, ROOT, setup } from "./backup-fakes";
 
-const UNITS = join(ROOT, "scripts/systemd");
+const UNITS = join(ROOT, "tools/scripts/systemd");
 const THIS = "11111111111111111111111111111111";
 const OTHER = "22222222222222222222222222222222";
 const runOf = (invocation: string, date: string, legs: string) => `BACKUP_RUN ${date} invocation=${invocation} ${legs} bytes=5 exit=1`;
@@ -95,7 +95,7 @@ describe("the two units — neither waits on a file, both have an end", () => {
   });
 
   it("the alert is given longer than the time it keeps trying the desktop", () => {
-    const alert = readFileSync(join(ROOT, "scripts/backup/backup-alert.sh"), "utf8");
+    const alert = readFileSync(join(ROOT, "tools/scripts/backup/backup-alert.sh"), "utf8");
     expect(alert).toMatch(/^WAIT=600$/m);
     expect(seconds(unit("dxb-backup-alert.service"))).toBeGreaterThan(600);
   });

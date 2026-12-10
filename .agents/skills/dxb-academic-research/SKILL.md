@@ -121,4 +121,4 @@ both; `!! DENETLENMEYEN İDDİA` + exit 1 when a claim went unread; `--no-audit`
 - Publish `final.html` as a designed Artifact through the Artifact tool and put it in front of him
   **at once**. No question first, no "md mi sayfa mı" (his word, 2026-09-26). Nothing is saved to the
   repository unless he says **"kaydet"**: then copy `final.html`, `final.md` and `evidence.jsonl` to
-  `.planning/research/answers/<YYYYMMDD-HHMM>-<slug>/`.
+  `library/answers/<YYYYMMDD-HHMM>-<slug>/`.

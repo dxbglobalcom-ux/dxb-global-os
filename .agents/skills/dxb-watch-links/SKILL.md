@@ -43,26 +43,74 @@ caption is bait; the content decides. Every link is opened; nothing is skipped.
 Other links: Instagram image posts → `python3 $K/carousel.py <url> $J/carousel/<id>` and read every
 slide · GitHub → `gh api repos/O/R` and the README · X → `opencli twitter thread` · pages → the
 dxb-research `fetch.py`. A tool a video names is looked up for real; the creator's hype is not repeated.
-**When YouTube refuses the downloader** ("confirm you're not a bot" — it comes after many downloads in a
-row, and the hidden Chrome gets the same wall): open it like a person, in HIS Chrome (claude-in-chrome),
-your own new tab — pause the video, click "Transkripti göster", and `get_page_text` returns the whole timed
-transcript (measured 2026-10-08). Frames the same way: pause, set `video.currentTime`, screenshot.
+**When YouTube refuses the downloader** ("confirm you're not a bot"): measured 2026-12-07, the machine's IPv6
+address was the flagged one — `--force-ipv4` passes and stands in `~/.config/yt-dlp/config`; if the wall returns,
+test `--force-ipv4` / `--force-ipv6` first. A 429 on subtitles is answered by the audio download and the local
+transcription (`watch.sh` does it). Everything is read in the background: no window on his screen, no video
+aloud; his visible Chrome only when nothing else works, your own tab, muted (his order, 2026-12-07).
 A link that still will not open (deleted, private) — the row says so and what was tried. Its content is
 never guessed.
 
 **Who reads** <!-- CEO-OK: watch-links-opus-reads-fable-judges-2026-11-11 -->. The reading is a hand's
 work, never a second judge's: a reader fetches, reads and writes the content down; it does not decide.
-- **The links he gives — one or a few:** an Opus 5.5 · medium reader (`Agent`, `general-purpose`,
-  `model: opus`, `effort: medium`) with `$K/reader.md` filled ({IDS}, {JOB}, {OUTFILE}); it writes
-  `$J/rows/<n>.jsonl`. It reads the whole transcript and picks the frames itself: no moment where a name, a
-  repo, code, a number or a table stands on the screen may be missed. Nobody watches the same video twice.
-- **A channel, or any large group:** the lead splits the links between Opus 5.5 · medium readers and
-  Sonnet 5.5 · high readers (`model: sonnet`, `effort: high`), about half each, to lower the cost, the same `reader.md`. Which half goes to
-  whom is the lead's call; as a guide, not a rule, what the screen carries (reels, demonstrations,
-  carousels) goes to Opus first and what the speech or the text carries (talks, repositories, pages) to Sonnet.
+- **Sonnet fetches, Opus High brings what matters, the lead analyses and judges** (his order, 2026-12-07
+  <!-- CEO-OK: watch-links-sonnet-fetches-opus-prepares-lead-cooks-2026-12-07 -->: *"Sonnet sadece indirir, getirir.
+  Malzemeleri getirir. Opus High… Ferrari seviyesinde önemli şeyleri getirir… özet falan çıkarmaz… Hüküm, analiz
+  sende."*).
+  - **The fetcher — Sonnet 5.5** (`Agent`, `general-purpose`, `model: sonnet`): downloads and brings the material
+    only — the video, the transcript, the frames, the pages, the repository, the board's rows on the link's
+    subject — into the job folder. It does not read for meaning, summarise or score.
+  - **The reader — Opus 5.5 · high** (`model: opus`, `effort: high`) with `$K/reader.md` filled ({IDS}, {JOB},
+    {OUTFILE}): reads the material at its source to the Ferrari standard and brings what matters, never a summary —
+    `$J/rows/<n>.jsonl` and a notes file per item (`$J/notes/<id>.md`); the whole transcript read, the frames picked
+    itself: no moment where a name, a repo, code, a number or a table stands on the screen may be missed. Nobody
+    watches the same video twice.
+  - **The analysis and the judgement are the lead's.** The lead reads his notes and the readers' notes whole,
+    opens the source again wherever a reading was partial, and analyses each item against the holding itself: is it
+    real, can it be done here, what would the perfected system be, what else of the same kind could be built.
+  - **Where Sonnet cannot use a tool well, Opus steps in** (the same order): that fetch goes to an Opus 5.5 hand,
+    that link only, and the report names it.
 - A small thing — one post, a short page — you may read yourself, same row keys.
 
 ## 3. Judge them yourself, and say how we would use the good ones
+
+**What he is owed for every link is a way to build it, not a verdict** (his order, 2026-12-07: *"Böyle hüküm
+verilmez. Sana getirdiği şeyi nasıl çok güzel bir şekilde yapabiliriz… bu sistemi nasıl kurabiliriz? Önemli
+şeyleri veriyorum… 3 cümleyle getirip ondan sonra niye yapılmadı diye peşinden koşuyorum."*). He chose each
+link because he saw something in it. So the question is never "is it needed" but "what did he see, and how
+would the holding build it at its best" — the creator's version, what a master of that trade would do, our
+perfected system, its first trial. A score and a word ("Gerek yok", "Araştır") are a column in his workbook,
+never the answer. "We already have it", "ours is better" and "truly not needed" are honest ends when
+the analysis behind them is real and shown — where we have it, why ours is better, what was examined and
+tested; never as the answer of one who did not look. A risk, a platform rule or the creator's exaggeration is one line beside the design, never
+the reason a road is closed; only the constitutional boundaries close a road, and then the row says which
+part of the idea still stands and how. **The reader's brief is how the lead's quota is spared and the depth kept** (his orders, 2026-12-07). Each
+reader's notes open with a **brief for the lead** — written so that a clever person who has not seen
+the source can analyse from it: per item, what it really is (with its evidence), what stands on the screen and in
+the speech that matters — the method step by step, the names, the numbers, the tools — what a master of the trade
+does that the creator does not, the facts and risks in one line each, and the two or three points where the reader
+is unsure and the lead should open the source. It is not a summary: nothing that matters is left out to make it
+short. The lead reads every brief whole, at `high` — strategy, architecture and product questions at `high` or
+`xhigh` — and the analysis is its own: what he saw in the link, the system as the holding would build it, the first
+trial and its measure. It opens the notes or the source at the marked points and for whatever will be built. The
+lead never cuts a reader's text down itself and judges from the cut.
+
+**Before a link is analysed, two things are known — and the lead finds them without being told** (his order,
+2026-12-07 <!-- CEO-OK: link-review-knows-the-holdings-system-and-the-boards-rows-first-2026-12-07 -->: *"bir link
+incelenirken bizim holding sistemi nasıl kurulacak ve ikincisi o konuyla ilgili holdingin satırlarında ne var…
+Bunu benim size söylememem lazım."*). (1) How the holding's system is built: his rulings on how the holding works —
+wishes §7, the approved foundation plan's worker section, the ledger — so that no design is told to him in a shape
+his own rulings have closed (on 2026-12-07 a studio of "five directors" was told to him against one master per
+office). (2) What the board's rows already hold on the link's subject, across the whole board and not only the row
+the link lands in: what is built, what is decided, what two rows own twice, what no row owns. The fetcher brings
+both lists for the whole batch before the telling starts, not link by link while he waits; the lead reads the
+decisive passages at their place, and every item is told with them — each gap with its fix. The turn that analyses
+or tells a link runs at `high`.
+
+**A working thing is used; a better one is built only when it pays** (his order, 2026-12-07). When a link
+shows a repository or tool that works well and is free, the design uses it as it is. We build our own only
+when it is poor, or wants money (we do not pay; we build the better one), or ours would clearly be better —
+and that is weighed in time, quota and quality, with the weighing written down.
 
 The readers bring the content; **the judgement is yours alone** — the Fable 5.2 lead, at `high`: opening
 `Skill("dxb-effort-high")` is the first action of the turn you judge in (dxb-team3 §2). No second judge, no
@@ -80,7 +128,7 @@ reader's `holding_puan`, `teknoloji_puan`, `teknoloji_katki`, `gelir_puan`, `gel
 
 Many links → a new tab in his ONE workbook, never a new file <!-- CEO-OK: new-links-a-dated-tab-in-his-one-workbook-2026-10-19 -->,
 every link scored and explained for technology and for revenue <!-- CEO-OK: link-tabs-carry-technology-and-revenue-2026-10-19 -->:
-the master is `.planning/research/watch-links/2026-10-08-whatsapp/turbo/Excel-turbo.xlsx` (committed), his
+the master is `library/watch-links/2026-10-08-whatsapp/turbo/Excel-turbo.xlsx` (committed), his
 copy `~/Desktop/İNCELEMELER/Excel-turbo.xlsx`. In this order — his unsaved edits are never overwritten:
 (1) while `~/Desktop/İNCELEMELER/.~lock.Excel-turbo.xlsx#` exists his LibreOffice holds the file — ask him to save
 and close it, and wait; (2) compare the two (`sha256sum`): if his copy differs it holds his edits — stop and ask

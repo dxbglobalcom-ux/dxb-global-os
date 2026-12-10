@@ -36,9 +36,9 @@ at a boundary, a security check wherever authorisation, secrets or isolation mov
 |---|---|---|
 | Code | `pnpm foundation:typecheck` · `pnpm foundation:test` · `pnpm tools:test` · `pnpm foundation:verify --all --rev HEAD` | the author, per job (`dxb-team3` §5) |
 | Records — STATE, the board, the ledger | `node --no-warnings tools/tests/records/records-truth.ts` · `pnpm verify:ledger` (markers, registered approvals, rule owners and closures agree) · parity (`dxb-close-row`) | the commit hook runs records-truth; `verify:ledger` by the author |
-| A door, the core, the opening hook | `node --no-warnings tools/tests/hooks/opening-budget.ts` · `bash scripts/governance/sync-codex-mirror.sh` (regenerates the auditor's copy; `--check` must pass) | the hook runs the budget; the mirror by the author |
-| Research engine | `bash scripts/research-ruler.sh` · `tools/tests/research/` · `.agents/skills/dxb-research/scripts/accept.sh` (the live run, before claiming the engine works) | the hook runs the first two |
-| His vitrin or its catalogue (`~/tools/h3/studio`) | `bash scripts/b43/vitrin-register-gate.sh` | the author, by hand — nothing calls it (measured 2026-11-07) |
+| A door, the core, the opening hook | `node --no-warnings tools/tests/hooks/opening-budget.ts` · `bash tools/scripts/governance/sync-codex-mirror.sh` (regenerates the auditor's copy; `--check` must pass) | the hook runs the budget; the mirror by the author |
+| Research engine | `bash tools/scripts/research-ruler.sh` · `tools/tests/research/` · `.agents/skills/dxb-research/scripts/accept.sh` (the live run, before claiming the engine works) | the hook runs the first two |
+| His vitrin or its catalogue (`~/tools/h3/studio`) | `bash tools/scripts/b43/vitrin-register-gate.sh` | the author, by hand — nothing calls it (measured 2026-11-07) |
 | A CEO-visible surface | the design pass, door `dxb-surface` — a human eye, `⚠ UNVERIFIED` until his | the author |
 | Anything | `gitleaks` | the commit hook, every commit |
 
@@ -91,7 +91,7 @@ One hand builds, another checks; the checker only checks (the audit law, `AGENTS
 Who audits, when, at what depth and with which read-only tool — and the light lane that skips it —
 has one owner: `dxb-team3` §4. The extra triggers (his acceptance session, a closing leg no machine
 can check, a defect he caught → sweep its class) are in
-`HOLDING-OS-MASTER-PLAN/00-CEO-DIRECTIVE-AUDIT-TWIN.md` §4. A finding is evidence, never a verdict,
+`ceo/directives/00-CEO-DIRECTIVE-AUDIT-TWIN.md` §4. A finding is evidence, never a verdict,
 and an auditor's CONFIRMED is never an acceptance.
 
 ## 6. The perfection gate — RULE #0-B
@@ -102,4 +102,4 @@ matching the CEO's mental model rather than the implementer's convenience. "It s
 row" is not a defence; the spec is the floor, this is the ceiling. Small work — a fix, a record, a
 one-line change — does not go through this gate (his word, 2026-09-24)
 <!-- CEO-OK: h6-perfection-gate-for-deliverables-2026-09-24 -->. Full text:
-`HOLDING-OS-MASTER-PLAN/00-CEO-DIRECTIVE-PERFECTION-GATE.md`.
+`ceo/directives/00-CEO-DIRECTIVE-PERFECTION-GATE.md`.

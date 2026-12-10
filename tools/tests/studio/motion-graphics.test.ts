@@ -1786,7 +1786,7 @@ describe("B43 dxb-motion-graphics — the command says what it takes", () => {
   };
 
   it.each(["SKILL.md", "CONTRACT.md"])("%s's command table gives each command the flags its help prints, and no other", (name) => {
-    const table = tabled(name === "SKILL.md" ? join(SKILL, name) : join(REPO, ".planning/quick/20261112-motion-graphics", name));
+    const table = tabled(name === "SKILL.md" ? join(SKILL, name) : join(REPO, "work/jobs/20261112-motion-graphics", name));
     // --job is said once, in the words around the table.
     const helped = Object.fromEntries(Object.keys(FLAGS).map((command) => [command, FLAGS[command].filter((flag) => flag.startsWith("--") && flag !== "--job").sort()]));
     expect(table).toEqual(helped);

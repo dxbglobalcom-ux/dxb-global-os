@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """HIS QUESTION, SPLIT BEFORE THE FLEET RUNS — the sub-questions his DERT holds, each to own a section (B56 K3).
 
-WHY. The K2 answer of 2026-09-26 (kept: .planning/research/answers/20260926-2143-astra-6-vs-fable-5-1/) stood in
+WHY. The K2 answer of 2026-09-26 (kept: library/answers/20260926-2143-astra-6-vs-fable-5-1/) stood in
 nine sections of the writer's own choosing: no line of the page said which part of his question a section
 answered, and a part no row spoke to was simply not there. The CEO took the K3 plan on 2026-09-26 23:05 ("Tamam
 o zaman önerini kabul ediyorum. Devam edin."), its stage 1 this: before the ground opens, one claude-opus-5-5

@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 const REPO = join(import.meta.dirname, "..", "..", "..");
-const REFUTER = join(REPO, "scripts", "governance", "refuter.sh");
+const REFUTER = join(REPO, "tools", "scripts", "governance", "refuter.sh");
 const box = mkdtempSync(join(tmpdir(), "refuter-gate-"));
 afterAll(() => rmSync(box, { recursive: true, force: true }));
 
@@ -24,7 +24,7 @@ describe("refuter.sh holds the gate", () => {
   mkdirSync(bin, { recursive: true });
   mkdirSync(codexHome, { recursive: true });
   mkdirSync(home, { recursive: true });
-  copyFileSync(join(REPO, "scripts", "governance", "codex-refuter.config.toml"), join(codexHome, "refuter.config.toml"));
+  copyFileSync(join(REPO, "tools", "scripts", "governance", "codex-refuter.config.toml"), join(codexHome, "refuter.config.toml"));
   writeFileSync(join(bin, "codex"), `#!/usr/bin/env bash
 case " $* " in
   *" mcp list "*) if [ -n "\${MCP_LIST_FAILS:-}" ]; then echo "mcp list broke" >&2; exit 3; fi
@@ -82,7 +82,7 @@ esac
 
   it("runs the model the profile names — the one place it is named — and passes Codex no model of its own", () => {
     // CEO 2026-11-23: the auditor is switched by one line of the profile; the script names no model.
-    const profile = readFileSync(join(REPO, "scripts", "governance", "codex-refuter.config.toml"), "utf8");
+    const profile = readFileSync(join(REPO, "tools", "scripts", "governance", "codex-refuter.config.toml"), "utf8");
     const named = /^model = "([^"]+)"$/m.exec(profile)?.[1];
     expect(named, "the profile names exactly one model").toBeTruthy();
     expect(profile.match(/^model = /gm)).toHaveLength(1);
@@ -214,7 +214,7 @@ esac
 
   it("starts the auditor with no MCP server enabled, and passes Codex no server switch of its own", () => {
     // An MCP server runs outside the command sandbox; the read-only profile leaves every one off.
-    const profile = readFileSync(join(REPO, "scripts", "governance", "codex-refuter.config.toml"), "utf8");
+    const profile = readFileSync(join(REPO, "tools", "scripts", "governance", "codex-refuter.config.toml"), "utf8");
     const servers = profile.split(/^(?=\[)/m).filter((s) => /^\[mcp_servers\.[^.\]]+\]/.test(s));
     expect(servers.length).toBeGreaterThan(0);
     for (const s of servers) expect(s, s.split("\n")[0]).toMatch(/^enabled = false$/m);

@@ -29,7 +29,7 @@ const describe = (title: string, fn: () => void) =>
 const CLAUDE = join(FOUND ?? CANDIDATES[0], ".claude");
 const GATE = join(CLAUDE, "hooks", "dxb-cost-gate.py");
 const REBIND = "unset -f grep 2>/dev/null; ";
-/** {0,260}, built at runtime so this file never carries the shape (as scripts/ops/test-cost-gate.py) */
+/** {0,260}, built at runtime so this file never carries the shape (as tools/scripts/ops/test-cost-gate.py) */
 const W = "{0," + "260}";
 
 const tmp = mkdtempSync(join(tmpdir(), "cost-gate-"));
@@ -225,12 +225,12 @@ describe("dxb-cost-gate.py — GNU grep, a slice not the file, no long wait in a
   });
 });
 
-// The repository's scripts/ops/dxb-cost-gate.py is the source install-cost-gate.sh puts in place; the
+// The repository's tools/scripts/ops/dxb-cost-gate.py is the source install-cost-gate.sh puts in place; the
 // live copy had drifted from it (rule 5's switch-off and the cold-resume advice lived only in the CEO's
 // home — Fable's review, 2026-10-06). The two are one text.
-describe("the live cost gate equals scripts/ops/dxb-cost-gate.py", () => {
+describe("the live cost gate equals tools/scripts/ops/dxb-cost-gate.py", () => {
   it("byte for byte", () => {
-    const tracked = join(__dirname, "..", "..", "..", "scripts", "ops", "dxb-cost-gate.py");
+    const tracked = join(__dirname, "..", "..", "..", "tools", "scripts", "ops", "dxb-cost-gate.py");
     expect(readFileSync(GATE, "utf8") === readFileSync(tracked, "utf8"),
       `${GATE} differs from ${tracked} — bring the change into the repository and run install-cost-gate.sh`).toBe(true);
   });

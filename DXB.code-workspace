@@ -4,10 +4,7 @@
   // Açılış: bu dosyaya çift tık → "Open Workspace". Hiçbir şey gizli-silinmiş değildir.
   "folders": [
     { "name": "🏢 KOKPİT — DXB GLOBAL OS", "path": "." },
-    { "name": "⚙ MAKİNE — süreç defteri (.planning)", "path": ".planning" },
-    { "name": "⚙ MAKİNE — hafıza deposu (memory-store)", "path": "memory-store" },
-    { "name": "⚙ MAKİNE — araçlar (tools)", "path": "tools" },
-    { "name": "⚙ MAKİNE — sunucu scriptleri (vps)", "path": "vps" }
+    { "name": "⚙ MAKİNE — araçlar (tools)", "path": "tools" }
   ],
   "settings": {
     // KOKPİT temizliği: makine klasörleri kokpit ağacında tekrarlanmaz

@@ -30,7 +30,7 @@ import { tmpdir } from "node:os";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const REPO = process.cwd();
-const GUARD = join(REPO, "scripts/ops/freeze-guard.sh");
+const GUARD = join(REPO, "tools/scripts/ops/freeze-guard.sh");
 const LOG = join(tmpdir(), "freeze-guard-test.log");
 const STATE = join(tmpdir(), "freeze-guard-test.state");
 

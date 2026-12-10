@@ -1,8 +1,8 @@
 // B72 — THE BACKUP TELLS THE TRUTH. Measured 2026-11-22: the nightly job had exited 0 for 55 nights while its
 // off-site copy failed every one of them (`scp … && echo OFFSITE_OK` under `set -e`), and on the 22nd it left a
 // 0-byte file under a backup's name because it dumped before the database accepted connections. These tests
-// drive the real scripts/backup/laptop-pg-dump.sh on the fakes of tools/tests/ops/backup-fakes.ts. One night's backup
-// is a SET of three files (.planning/quick/20261122-b72-yedek/SET-CONTRACT.md). The off-site copy and the far
+// drive the real tools/scripts/backup/laptop-pg-dump.sh on the fakes of tools/tests/ops/backup-fakes.ts. One night's backup
+// is a SET of three files (work/jobs/20261122-b72-yedek/SET-CONTRACT.md). The off-site copy and the far
 // side's prune are in tools/tests/ops/backup-offsite.test.ts, the alert and the units in tools/tests/ops/backup-alert.test.ts.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
@@ -48,7 +48,7 @@ describe("laptop-pg-dump.sh — the local set", () => {
     expect(t.files()).toEqual(t.tonightSet); // and nothing of the run's own is left lying
     const calls = t.log("docker.log").trim().split("\n").map((call) => call.replace(/^exec (-i )?\S+ /, ""));
     // the fake hands the snapshot out only in a read-only REPEATABLE READ transaction and lets pg_dump have it only
-    // while that session is open; the inventory it gives only to scripts/backup/inventory.sql itself
+    // while that session is open; the inventory it gives only to tools/scripts/backup/inventory.sql itself
     expect(calls).toContain(`pg_dump -U postgres -d postgres -Fc --snapshot=${SNAPSHOT}`);
     expect(calls).toContain("pg_restore -f /dev/null"); // the FULL read
     expect(t.log("docker.log")).not.toContain("--list");

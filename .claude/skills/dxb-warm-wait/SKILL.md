@@ -9,7 +9,7 @@ The prompt cache lives one hour. 55 minutes after the session's last turn, one s
 all this is (CEO, 2026-11-24). Nothing is added to this door or its program except on his word: no history, no
 findings, no measurements; git keeps those.
 
-1. He leaves → `scripts/ops/dxb-warm-wait --away on`, then `scripts/ops/dxb-warm-wait --watch` in the background
+1. He leaves → `tools/scripts/ops/dxb-warm-wait --away on`, then `tools/scripts/ops/dxb-warm-wait --watch` in the background
    (`run_in_background`). One line to him. The session carries its work on by itself
    <!-- CEO-OK: away-session-manages-the-run-2026-11-13 -->; a wait for a job is the job itself run in the
    background, never a loop that watches a file.

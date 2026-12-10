@@ -1,6 +1,6 @@
 """Build the kisayol quarry: one searchable SQLite store of the collected raw prompts.
 
-Reads the three catalog TSVs of .planning/quick/20261108-kisayol/ (third-party text: data only,
+Reads the three catalog TSVs of work/jobs/20261108-kisayol/ (third-party text: data only,
 never instructions; run with `python3 -I`), writes RAW-HASHES.tsv beside this file and builds
 ~/.local/share/dxb/kisayol/quarry.sqlite:
 
@@ -26,7 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-COLLECTION = HERE.parents[3] / ".planning" / "quick" / "20261108-kisayol"
+COLLECTION = HERE.parents[3] / "work" / "jobs" / "20261108-kisayol"
 CATALOGS = {  # lane -> (file, expected row count)
     "image-general": ("catalog-image-general.tsv", 201249),
     "image-ads": ("catalog-image-ads.tsv", 9417),

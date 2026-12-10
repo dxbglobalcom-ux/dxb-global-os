@@ -12,7 +12,7 @@ describe("the session-start ruler bites", () => {
     expect(r.verdicts[0].pass).toBe(false);
   });
   it("rings on a cut that ends mid-word", () => {
-    const out = "--- WHERE WE LEFT OFF ---\nhe ordered a diagnos\n(+3 more lines — the rest of this section is in .planning/STATE.md)\n--- NEXT ---\n--- WAITING ON HIS APPROVAL ---\n=== END ===\n";
+    const out = "--- WHERE WE LEFT OFF ---\nhe ordered a diagnos\n(+3 more lines — the rest of this section is in work/STATE.md)\n--- NEXT ---\n--- WAITING ON HIS APPROVAL ---\n=== END ===\n";
     expect(measure(out, root).verdicts[2].pass).toBe(false);
   });
   it("rings when a heading is missing", () => {

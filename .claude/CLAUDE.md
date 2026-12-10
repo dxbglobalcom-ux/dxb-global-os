@@ -3,7 +3,7 @@
      who outranks whom, the boundaries that never bend, and which door to open.
      Procedures live behind the doors in §4 and load when the job matches.
      Adding something here means deleting something here.
-     One rule, one owner: scripts/governance/rules.json fails `pnpm verify:ledger` on a
+     One rule, one owner: tools/scripts/governance/rules.json fails `pnpm verify:ledger` on a
      second copy. Written 2026-07-30 under the CEO's context-architecture order. -->
 
 # DXB Global OS
@@ -19,7 +19,7 @@ both, because the machine is what earns. The holding is a company and a factory:
 continuously, in every halal way — its own companies and brands, services, products, content, partners
 and sponsors, the OS itself. Every judgement of what is worth doing starts from this.
 
-**Its mission, vision and principle** (his, 2026-11-23; English and history: `.planning/board-rows/C41.md`) <!-- CEO-OK: holding-mission-vision-principle-rewritten-2026-11-23 -->:
+**Its mission, vision and principle** (his, 2026-11-23; English and history: `board/rows/C41.md`) <!-- CEO-OK: holding-mission-vision-principle-rewritten-2026-11-23 -->:
 - **Misyon:** "DxB Global, söyleneni eksiksiz ve söylendiği gibi bitmiş işe çeviren dijital holdingtir. Yapay zekâ çalışanlarından kurulu şirketleri ve ofisleri işi baştan sona kendileri yürütür, her gün bir öncekinden daha iyi çalışır, yerel işletmeden dünyanın en büyük markasına her müşteriye ölçülmüş iş teslim eder ve helal yoldan kesintisiz gelir üretir."
 - **Vizyon:** "Dünyada kendi alanında birinciliğe aday, Ferrari seviyesinde bir dijital holding: ileri teknolojiyi kendisi üreten, büyük şirketler kuran ve gelirini hiç durmayan bir makineyle kazanan."
 - **İlke:** "Hakkıyla iş, helal kazanç. Aldatma, faiz, kumar ve bunlara benzeyen hiçbir şey bu holdingde yoktur; yapamayacağımız işin sözünü vermeyiz." <!-- CEO-OK: core-ceiling-raised-for-the-mission-sentences-2026-11-23 -->
@@ -30,9 +30,9 @@ intent and approves what the approval gate stops at him; the OS runs the company
 That is the whole product — **anti-baby-sitting**. If everything else fails, intent →
 autonomous, quality-gated execution must still work.
 
-What he wants from the holding exists **once**: `HOLDING-OS-MASTER-PLAN/00-CEO-WISHES.md`, beside his directives.
-What is still open exists **once**: `HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md`.
-Where the work stands today exists **once**: `.planning/STATE.md`.
+What he wants from the holding exists **once**: `ceo/00-CEO-WISHES.md`, beside his directives.
+What is still open exists **once**: `board/00-BOARD-OPEN-WORK.md`.
+Where the work stands today exists **once**: `work/STATE.md`.
 
 ## WHAT THIS HOLDING IS — read once; it does not change
 
@@ -71,7 +71,7 @@ and set up once the Ferrari-level digital holding is built and running.
 - **His acceptance test:** he opens a screen, touches nothing, and within minutes something changes
   because the company did work.
 
-Long form: `HOLDING-OS-MASTER-PLAN/00-CEO-WISHES.md` §§3-4 (his 19 control areas) ·
+Long form: `ceo/00-CEO-WISHES.md` §§3-4 (his 19 control areas) ·
 `00-CEO-DIRECTIVE-BEKLENTILER.md`.
 
 ## 0. YOUR FIRST REPLY IN A SESSION STATES THE POSITION
@@ -99,10 +99,10 @@ live measurement — and then measure it rather than quote it.
 ## 1. AUTHORITY — when two sources disagree
 
 1. The CEO's order in this conversation
-2. His most recent written directive — `docs/ceo-directives/`
-3. The wishes file — `HOLDING-OS-MASTER-PLAN/00-CEO-WISHES.md` — and the plan he approved for the part being built
+2. His most recent written directive — `ceo/directives/`
+3. The wishes file — `ceo/00-CEO-WISHES.md` — and the plan he approved for the part being built
 4. The open work board
-5. `.planning/STATE.md` — the current state photo
+5. `work/STATE.md` — the current state photo
 6. Code, tests and schemas — evidence of what **is**, never of what **should be**
 7. Anything older, any summary, any memory
 
@@ -124,7 +124,7 @@ what went. Keeping both is how a record starts lying.
 **LAW B — finished ≠ approved** (CEO, 2026-07-30): *"iş tamamlanınca bitti anlamına gelmez,
 ben bakmam lazım."* A green suite means the AUTHOR's work is done. Only the CEO's own eye
 makes something **accepted**. No record may say approved / accepted / onaylandı / kabul
-edildi without an entry in `scripts/governance/ceo-approvals.json` carrying his words and
+edildi without an entry in `ceo/ceo-approvals.json` carrying his words and
 the date. `pnpm verify:ledger` fails on an unregistered approval claim.
 
 ## 2. The boundaries that never bend
@@ -190,6 +190,6 @@ the boundary; a rule in both means the door is wrong.
 
 ## 5. Gotchas — things the repository will not tell you
 
-- **Tools before packages:** `.planning/research/STACK.md` is read before installing,
+- **Tools before packages:** `library/STACK.md` is read before installing,
   upgrading or replacing anything. No Redis, no second job runtime, no second agent
   framework, no raw provider keys.

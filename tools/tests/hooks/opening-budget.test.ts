@@ -20,8 +20,8 @@ function copy(): string {
   cpSync(join(root, ".claude", "CLAUDE.md"), join(dir, ".claude", "CLAUDE.md"));
   cpSync(join(root, ".claude", "skills"), join(dir, ".claude", "skills"), { recursive: true });
   cpSync(join(root, ".claude", "hooks", "spec-bootstrap.sh"), join(dir, ".claude", "hooks", "spec-bootstrap.sh"));
-  mkdirSync(join(dir, ".planning"), { recursive: true });
-  cpSync(join(root, ".planning", "STATE.md"), join(dir, ".planning", "STATE.md"));
+  mkdirSync(join(dir, "work"), { recursive: true });
+  cpSync(join(root, "work", "STATE.md"), join(dir, "work", "STATE.md"));
   return dir;
 }
 

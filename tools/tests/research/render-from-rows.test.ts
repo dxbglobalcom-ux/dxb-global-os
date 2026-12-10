@@ -1,6 +1,6 @@
 // B56 — THE PAGE IS BUILT FROM THE EVIDENCE ROWS, NEVER FROM WHAT THE MODEL TYPED.
 //
-// WHAT WENT WRONG (plan v2 §1 cause 2, .planning/quick/20260924-research-door-perplexity/PLAN.md):
+// WHAT WENT WRONG (plan v2 §1 cause 2, work/jobs/20260924-research-door-perplexity/PLAN.md):
 // on the answer the CEO rejected on 2026-09-24 the writer had the X quotes in hand and dropped
 // them — it wrote from the hunters' prose, not from what had been read. The lead measured the run
 // (EVIDENCE-B56-2026-09-26.md): X found 294, cited 0. A quote the model types can be invented; a

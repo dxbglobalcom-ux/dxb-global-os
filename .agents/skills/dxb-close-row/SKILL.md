@@ -5,7 +5,7 @@ description: Use when taking a row on the open work board from open to closed �
 
 # Closing a row on the open work board
 
-The board (`HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md`) is the single answer to *"what is
+The board (`board/00-BOARD-OPEN-WORK.md`) is the single answer to *"what is
 left"*. Before it existed, that answer lived in six ledgers at once, and the CEO's measured
 complaint was that the project *"advances in a mess and specs stay half-finished"*.
 
@@ -21,7 +21,7 @@ What follows is the procedure the board does not carry.
 
 **LAW B.** A row may reach `✓ evidenced` on the author's suite. It becomes **accepted** only
 when the CEO has looked at it himself. Never write approved / accepted / onaylandı against his
-name without an entry in `scripts/governance/ceo-approvals.json` carrying his own words and the
+name without an entry in `ceo/ceo-approvals.json` carrying his own words and the
 date — `pnpm verify:ledger` fails on it.
 
 Rows whose closing evidence has a leg the machine cannot check go to the audit twin first
@@ -29,7 +29,7 @@ Rows whose closing evidence has a leg the machine cannot check go to the audit t
 
 **The machine enforces it (his order "1-KOY", 2026-08-27).** A board row written `✓ CLOSED`
 carries `<!-- CEO-OK: <id> -->` naming a registered approval, or the suite goes red
-(`scripts/governance/closure-guard.mjs`, `tools/tests/governance/no-closure-without-his-word.test.ts`).
+(`tools/scripts/governance/closure-guard.mjs`, `tools/tests/governance/no-closure-without-his-word.test.ts`).
 There is no "closed on evidence" exemption. You never close a row, including one whose premise
 seems gone; he does.
 
@@ -40,7 +40,7 @@ The board defines the STATE-versus-EVENT rule; this is how you satisfy it.
 - A statement about what is true **now** carries `<!-- STATE: id = value @ date -->`.
 - A statement about what happened **once** carries its date and `<!-- HISTORY -->`.
 - On a board row, a part that finished is ONE dated note — `✓ <date> — <what finished>`, written with
-  `node scripts/board/note-done.mjs <ID> "<note>"` — never a story; the story may stay in the row's own file.
+  `node tools/scripts/board/note-done.mjs <ID> "<note>"` — never a story; the story may stay in the row's own file.
   The note's `✓ <date>` is its event mark: a HISTORY marker covers from its own line and cannot stand inside a
   table row, so the row carries the date and the row file's `## Done notes` is the dated record.
   A row closes only when ALL of it is finished, never on a part. The job that advances a row rewrites it in
@@ -49,7 +49,7 @@ The board defines the STATE-versus-EVENT rule; this is how you satisfy it.
 - An `<!-- OPEN: <row> -->` marker, where one is written, names a live board row. A board row is
   opened only on the CEO's word (board law 1).
 - A claim that the CEO approved something carries `<!-- CEO-OK: <id> -->` and an entry in
-  `scripts/governance/ceo-approvals.json`.
+  `ceo/ceo-approvals.json`.
 
 An unregistered approval claim fails `pnpm verify:ledger`.
 

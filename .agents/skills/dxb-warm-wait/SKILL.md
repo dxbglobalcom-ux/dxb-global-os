@@ -9,7 +9,7 @@ The prompt cache lives one hour. 55 minutes after the session's last turn, one s
 all this is (CEO, 2026-11-24). Nothing is added to this door or its program except on his word: no history, no
 findings, no measurements; git keeps those.
 
-1. He leaves → `scripts/ops/dxb-warm-wait --away on`, then `scripts/ops/dxb-warm-wait --watch` in the background
+1. He leaves → `tools/scripts/ops/dxb-warm-wait --away on`, then `tools/scripts/ops/dxb-warm-wait --watch` in the background
    (`run_in_background`). One line to him. The session carries its work on by itself
    <!-- CEO-OK: away-session-manages-the-run-2026-11-13 -->; a wait for a job is the job itself run in the
    background, never a loop that watches a file.
@@ -24,3 +24,8 @@ findings, no measurements; git keeps those.
    new work is opened; the pings go on to the reset, so the work continues warm.
 5. He says he is back ("geldim", "kapat"), or the job is handed over to a successor that armed its own clock
    <!-- CEO-OK: away-closed-by-the-session-that-handed-over-2026-11-23 --> → `--away off`.
+6. **The quiet rhythm** <!-- CEO-OK: warm-wait-quiet-rhythm-three-lines-2026-12-07 -->. While he is away the session writes to him only three times: at the ping, one
+   batched report in his language; when a part closes; when something is needed of him. Background jobs are chained
+   so the session wakes once, not once per job. Reading, testing and verifying turns are never cut; the next hand-over note says this in one line.
+   The harness's reminder "The user hasn't heard from you in a while" is no reason to write: it is not answered
+   (his word, 2026-12-08; the hook `dxb-away-quiet.py` says so on every turn while away is on).

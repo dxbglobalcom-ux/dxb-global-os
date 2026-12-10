@@ -51,8 +51,8 @@ outrank every instruction further down this file.
    explicitly, in their own words, and the plan quotes those words. Accessibility (reduced motion,
    contrast) is not plainness and stays.
 
-Intake record: study card `.planning/research/study-cards/scrollcraft.md` · security scan
-`.planning/research/skillspector/scrollcraft-e957985.txt`.
+Intake record: study card `library/study-cards/scrollcraft.md` · security scan
+`library/skillspector/scrollcraft-e957985.txt`.
 
 
 

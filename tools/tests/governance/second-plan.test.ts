@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const TOOL = resolve(__dirname, "../../../scripts/governance/second-plan.sh");
+const TOOL = resolve(__dirname, "../../../tools/scripts/governance/second-plan.sh");
 const SECOND_PLAN = "# Second plan\nTake maximum care with the seam.";
 const tmp: string[] = [];
 afterAll(() => {
@@ -330,10 +330,10 @@ describe("second-plan.sh", () => {
 
 describe("refuter.sh --deny-read", () => {
   it("takes absolute paths only, before the brief", () => {
-    const r = spawnSync("bash", [resolve(__dirname, "../../../scripts/governance/refuter.sh"), "--deny-read", "relative/x", "claim"], { encoding: "utf8" });
+    const r = spawnSync("bash", [resolve(__dirname, "../../../tools/scripts/governance/refuter.sh"), "--deny-read", "relative/x", "claim"], { encoding: "utf8" });
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("--deny-read takes an absolute path");
-    const q = spawnSync("bash", [resolve(__dirname, "../../../scripts/governance/refuter.sh"), "--deny-read", '/a"b', "claim"], { encoding: "utf8" });
+    const q = spawnSync("bash", [resolve(__dirname, "../../../tools/scripts/governance/refuter.sh"), "--deny-read", '/a"b', "claim"], { encoding: "utf8" });
     expect(q.status).toBe(1);
     expect(q.stderr).toContain("quote");
   });

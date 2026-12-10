@@ -34,7 +34,7 @@ Examine EVERY link of each item:
    `python3 "/home/dxb/DxB Global OS/.agents/skills/dxb-research/scripts/fetch.py" <url>`.
 6. A name with no link: find the real thing (gh search repos, web search) and read it.
 When a video names a tool, check it exists and what it really does — never repeat the creator's hype.
-Check whether we already have it (context.md; read-only grep of the repository's .planning and .claude).
+Check whether we already have it (context.md; read-only grep of the repository's work/, board/, library/ and .claude).
 
 Read only toward the world and the repository: never like, comment, follow, post or message; change no
 repository file; write only under $J; never kill processes.

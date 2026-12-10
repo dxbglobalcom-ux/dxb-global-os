@@ -1,4 +1,4 @@
-// B72 — THE RESTORE DRILL CAN ONLY EVER TOUCH ITS OWN CONTAINER. scripts/backup/restore-drill.sh replays a
+// B72 — THE RESTORE DRILL CAN ONLY EVER TOUCH ITS OWN CONTAINER. tools/scripts/backup/restore-drill.sh replays a
 // dump with `pg_restore --clean`, which drops what it replaces: aimed at the company it would be the end of
 // the company's data. So the first thing proven here is the refusal — an ID that is empty, is not an ID, or
 // belongs to the company's or the construction bench's container stops the drill before any `exec`. The rest

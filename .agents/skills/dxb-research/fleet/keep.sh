@@ -27,7 +27,7 @@
 set -uo pipefail
 
 QF="${1:?question file}"; OUT="${2:?out dir}"; SUM="${3:-$OUT/SUMMARY.txt}"
-ROOT="${DXB_RESEARCH_ANSWERS:-/home/dxb/DxB Global OS/.planning/research/answers}"
+ROOT="${DXB_RESEARCH_ANSWERS:-/home/dxb/DxB Global OS/library/answers}"
 
 [ -d "$OUT" ] || { echo "keep: out dizini yok: $OUT" >&2; exit 1; }
 reports=$(ls "$OUT"/HUNTER-*.md 2>/dev/null | wc -l)

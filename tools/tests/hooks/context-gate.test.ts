@@ -483,13 +483,13 @@ describe("his numbers stand in one place, and the gate is wired", () => {
   });
 });
 
-// The repository holds these hooks' source (scripts/ops/, installed by scripts/ops/install-cost-gate.sh);
+// The repository holds these hooks' source (tools/scripts/ops/, installed by tools/scripts/ops/install-cost-gate.sh);
 // a live copy edited by hand and never brought back is how the cost gate's twin drifted (Fable's review,
 // 2026-10-06). The live file and its tracked copy are one text.
-describe("the live hooks equal their tracked copies in scripts/ops", () => {
+describe("the live hooks equal their tracked copies in tools/scripts/ops", () => {
   for (const [name, live] of [["dxb-context-gate.py", GATE], ["dxb-statusline.js", STATUS_LINE]] as const) {
     it(name, () => {
-      const tracked = join(__dirname, "..", "..", "..", "scripts", "ops", name);
+      const tracked = join(__dirname, "..", "..", "..", "tools", "scripts", "ops", name);
       expect(readFileSync(live, "utf8") === readFileSync(tracked, "utf8"),
         `${live} differs from ${tracked} — bring the change into the repository and run install-cost-gate.sh`).toBe(true);
     });

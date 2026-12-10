@@ -9,8 +9,8 @@ import { join, resolve } from "node:path";
 import { afterAll } from "vitest";
 
 const ROOT = resolve(__dirname, "../../..");
-export const DRILL = join(ROOT, "scripts/backup/restore-drill.sh");
-const INVENTORY_SQL = join(ROOT, "scripts/backup/inventory.sql");
+export const DRILL = join(ROOT, "tools/scripts/backup/restore-drill.sh");
+const INVENTORY_SQL = join(ROOT, "tools/scripts/backup/inventory.sql");
 export const COMPANY = "supabase_db_DxB_Global_OS";
 export const BENCH = "supabase_db_DxB_Build";
 export const OWN_ID = "a".repeat(64);
@@ -57,7 +57,7 @@ export type Manifest = Record<string, unknown> & { inventory: Inventory };
 // lists nothing, and exits so); `inspect` answers the formats the drill asks, and a bare `inspect <name>` succeeds
 // while it exists. `exec` on the company answers nothing and fails; on the drill's own container:
 //   pg_restore  keeps what it was fed (restored.dump), says restore.err, exits STUB_RESTORE_EXIT.
-//   psql        told by what it is fed. scripts/backup/inventory.sql byte for byte: the restored copy's inventory.
+//   psql        told by what it is fed. tools/scripts/backup/inventory.sql byte for byte: the restored copy's inventory.
 //               A script that speaks of pg_default_acl: how many default privileges are left (defaults.left).
 //               Anything else is a globals file, taken as the real psql takes it — a role the image has "already
 //               exists", a role nobody made "does not exist", a repeated membership is a NOTICE; it goes on after

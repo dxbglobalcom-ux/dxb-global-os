@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
-const SWEEP = resolve(__dirname, "../../../scripts/governance/sol-dump-sweep.sh");
+const SWEEP = resolve(__dirname, "../../../tools/scripts/governance/sol-dump-sweep.sh");
 const tmp: string[] = [];
 afterAll(() => { for (const d of tmp) rmSync(d, { recursive: true, force: true }); });
 
@@ -17,12 +17,12 @@ function repo(): string {
   tmp.push(dir);
   const git = (...a: string[]) => execFileSync("git", ["-C", dir, ...a], { stdio: "pipe" });
   git("init", "-q");
-  writeFileSync(join(dir, ".gitignore"), ".planning/quick/**/*.raw\n.planning/quick/**/*brief*.txt\n");
-  mkdirSync(join(dir, ".planning/quick/job"), { recursive: true });
+  writeFileSync(join(dir, ".gitignore"), "work/jobs/**/*.raw\nwork/jobs/**/*brief*.txt\n");
+  mkdirSync(join(dir, "work/jobs/job"), { recursive: true });
   return dir;
 }
 const put = (dir: string, name: string, daysOld: number) => {
-  const file = join(dir, ".planning/quick/job", name);
+  const file = join(dir, "work/jobs/job", name);
   writeFileSync(file, "x");
   execFileSync("touch", ["-d", `${daysOld} days ago`, file]);
   return file;
@@ -47,7 +47,7 @@ describe("sol-dump-sweep.sh", () => {
   it("the limit is 90 days to the hour, not day 91: 90 days and an hour goes, 89 days and 23 hours stays", () => {
     const dir = repo();
     const at = (hours: number) => {
-      const file = join(dir, ".planning/quick/job", `h${hours}.raw`);
+      const file = join(dir, "work/jobs/job", `h${hours}.raw`);
       writeFileSync(file, "x");
       execFileSync("touch", ["-d", `@${Math.floor(Date.now() / 1000) - hours * 3600}`, file]);
       return file;
@@ -66,7 +66,7 @@ describe("sol-dump-sweep.sh", () => {
     expect(r.status, r.stderr).toBe(0);
     expect(existsSync(tracked)).toBe(true);
   });
-  it("leaves an old ignored file outside .planning/quick alone", () => {
+  it("leaves an old ignored file outside work/jobs alone", () => {
     const dir = repo();
     writeFileSync(join(dir, ".gitignore"), "*.raw\n");
     const outside = join(dir, "elsewhere.raw");

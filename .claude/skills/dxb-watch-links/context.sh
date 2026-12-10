@@ -32,7 +32,7 @@ echo; echo "## What we already have"; echo "### Project skills"; ls "$R/.claude/
 echo "### Global skills"; ls ~/.claude/skills 2>/dev/null
 echo "### Plugins (enabled and disabled)"; claude plugin list 2>/dev/null | grep -E '❯|Status'
 echo "### MCP servers"; claude mcp list 2>/dev/null | sed -E 's/^([^:]+):.*(✔|✘).*/\1 \2/'
-echo; echo "## Open board rows (id | title) — full rows in HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md"
-grep -E '^\| B[0-9]' "$R/HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md" | grep -v 'CLOSED' | awk -F'|' '{print $2 "|" substr($4,1,160)}'
+echo; echo "## Open board rows (id | title) — full rows in board/00-BOARD-OPEN-WORK.md"
+grep -E '^\| B[0-9]' "$R/board/00-BOARD-OPEN-WORK.md" | grep -v 'CLOSED' | awk -F'|' '{print $2 "|" substr($4,1,160)}'
 } > "$J/context.md"
 echo "CONTEXT $J/context.md ($(wc -l < "$J/context.md") lines)"

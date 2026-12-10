@@ -61,7 +61,7 @@ echo
 # ── 0. THE RULER FIRST. A prose number that disagrees with the code is a fault on its own. ──
 echo "── 0/5 · cetvel ──────────────────────────────────────────────────────────────"
 ruler_rc=0
-bash "$REPO/scripts/research-ruler.sh" | tail -16 || ruler_rc=1
+bash "$REPO/tools/scripts/research-ruler.sh" | tail -16 || ruler_rc=1
 echo
 
 # ── 1. THE RUN ───────────────────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // B72 — THE NIGHT LEAVES THE MACHINE ENCRYPTED, AND IS PROVEN WHERE IT LANDED. The off-site leg of
-// scripts/backup/laptop-pg-dump.sh: the set's three files travel as ONE file, a tar encrypted on this machine to a
+// tools/scripts/backup/laptop-pg-dump.sh: the set's three files travel as ONE file, a tar encrypted on this machine to a
 // public key, and land as the one asset of a GitHub release named after the night. These tests drive the real job
 // on the fakes of tools/tests/ops/backup-fakes.ts: `gh` is a fake that keeps its GitHub in a folder, gpg is the real one
 // on a throwaway key pair — so a test opens what was shipped with the private half and looks inside. The local set
@@ -156,11 +156,11 @@ describe("laptop-pg-dump.sh — the off-site copy", () => {
 });
 
 describe("laptop-pg-dump.sh — its off-site half is a file beside it", () => {
-  it("says so and does nothing when scripts/backup/offsite-github.sh is not there", () => {
+  it("says so and does nothing when tools/scripts/backup/offsite-github.sh is not there", () => {
     const t = setup();
     const alone = join(t.dir, "the-job-alone");
     mkdirSync(alone);
-    for (const name of ["laptop-pg-dump.sh", "inventory.sql"]) copyFileSync(join(ROOT, "scripts/backup", name), join(alone, name));
+    for (const name of ["laptop-pg-dump.sh", "inventory.sql"]) copyFileSync(join(ROOT, "tools/scripts/backup", name), join(alone, name));
     const r = t.script(join(alone, "laptop-pg-dump.sh"))(DEST);
     expect(r.status).not.toBe(0);
     expect(t.lines(r)).toEqual([`BACKUP_FAIL ${TODAY} offsite-github.sh is not beside the job`, runLine("local=fail offsite=fail prune=skipped bytes=0", 1)]);

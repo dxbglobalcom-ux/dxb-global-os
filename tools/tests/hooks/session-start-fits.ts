@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 /** THE CONSTANTS — the budget and the shape, in one place. */
 export const C = {
   hook: ".claude/hooks/spec-bootstrap.sh",
-  state: ".planning/STATE.md",
+  state: "work/STATE.md",
   /** the whole block must be delivered by the harness as one piece: measured refused at 51,738 */
   maxBytes: 8000,
   headings: ["--- WHERE WE LEFT OFF ---", "--- NEXT ---", "--- WAITING ON HIS APPROVAL ---", "=== END ==="],

@@ -10,10 +10,10 @@ import { join, resolve } from "node:path";
 import { afterAll } from "vitest";
 
 export const ROOT = resolve(__dirname, "../../..");
-const JOB = join(ROOT, "scripts/backup/laptop-pg-dump.sh");
-const ALERT = join(ROOT, "scripts/backup/backup-alert.sh");
-const INSTALL = join(ROOT, "scripts/backup/install-units.sh");
-export const INVENTORY_SQL = join(ROOT, "scripts/backup/inventory.sql");
+const JOB = join(ROOT, "tools/scripts/backup/laptop-pg-dump.sh");
+const ALERT = join(ROOT, "tools/scripts/backup/backup-alert.sh");
+const INSTALL = join(ROOT, "tools/scripts/backup/install-units.sh");
+export const INVENTORY_SQL = join(ROOT, "tools/scripts/backup/inventory.sql");
 
 /**
  * YYYY-MM-DD in local time, as `date +%F`, `daysAgo` days back — by the calendar, not by 24-hour steps: measured
@@ -56,7 +56,7 @@ export const DEST = { BACKUP_DEST: `github:${FAR_REPO}` };
 //   pg_isready  ready from the STUB_READY_AFTER-th probe on.
 //   psql        ONE session. A request is everything up to a `\echo <mark>` line; it is answered, then the mark is
 //               echoed. It hands out a snapshot only inside a REPEATABLE READ, READ ONLY transaction, and the
-//               inventory only for a request that is scripts/backup/inventory.sql byte for byte.
+//               inventory only for a request that is tools/scripts/backup/inventory.sql byte for byte.
 //   pg_dump     as the real one, cannot import a snapshot that no open session holds.
 //   pg_restore  as the real one: `--list` reads only the head; the full read (-f /dev/null) needs the end too.
 //   pg_dumpall  writes a role's password unless it is told --no-role-passwords.

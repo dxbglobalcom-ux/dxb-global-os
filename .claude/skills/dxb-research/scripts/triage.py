@@ -5,7 +5,7 @@ WHY. A hunter handed 130 bodies and a clock reads what it likes and declares the
 the x hunter of the deep run saw 73 of 130 X bodies and wrote "okundu 130". From here the ledger
 knows which addresses are worth a hunter's reading (`triage=relevant`) before any hunter starts, and
 `evidence.py batch` hands out exactly those. Measured the same morning
-(.planning/quick/20260924-research-door-perplexity/x-deneme-2026-09-26/triage-haiku.json): the 130 X
+(work/jobs/20260924-research-door-perplexity/x-deneme-2026-09-26/triage-haiku.json): the 130 X
 bodies in ONE prompt to Haiku 4.5, effort low, no tools — 130 of 130 judged, relevant 105 ·
 irrelevant 23 · duplicate 2, in 96 s, for $0.14. PROMPT below is that prompt, generalised from
 "X posts about Astra 6 and Fable 5.1" to any platform and any question.

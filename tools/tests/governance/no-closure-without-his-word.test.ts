@@ -21,11 +21,11 @@ import { describe, expect, it } from "vitest";
 import {
   closuresWithoutHisWord,
   closedRowCount,
-} from "../../../scripts/governance/closure-guard.mjs";
+} from "../../../tools/scripts/governance/closure-guard.mjs";
 
 const REPO = join(import.meta.dirname, "..", "..", "..");
-const BOARD = join(REPO, "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md");
-const APPROVALS = join(REPO, "scripts/governance/ceo-approvals.json");
+const BOARD = join(REPO, "board/00-BOARD-OPEN-WORK.md");
+const APPROVALS = join(REPO, "ceo/ceo-approvals.json");
 
 const KAYITLI = { "gercek-onay-2026-08-27": { date: "2026-08-27" } };
 

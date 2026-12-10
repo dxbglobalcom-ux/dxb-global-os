@@ -42,7 +42,7 @@
 # A PREVIOUS RUN IN <outdir> IS MOVED ASIDE, NEVER REUSED: its sources.json may already be cited by
 # an answer, and a new registry in the same folder would silently re-point every [n]. It goes to
 # <outdir>.prev-<time>, and the line saying so is printed. A run is known by its own marker, .t0 —
-# every deep record under .planning/research/answers/ holds a question.txt too — and any other
+# every deep record under library/answers/ holds a question.txt too — and any other
 # non-empty folder is refused (exit 2). So is any folder inside the repository, for the gather and
 # the judge alike: runs never write into the repo; a record is fleet/keep.sh's, on his "kaydet"
 # (SKILL.md, "The answer").

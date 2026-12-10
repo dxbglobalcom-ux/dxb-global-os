@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """THE CLAIM LEDGER — every claim of an answer stands on rows the machine counted (B56 K2 §2.2).
 
-WHY. The K1 answer of 2026-09-26 (kept: .planning/research/answers/20260926-1608-astra-6-vs-fable-5-1-
+WHY. The K1 answer of 2026-09-26 (kept: library/answers/20260926-1608-astra-6-vs-fable-5-1-
 k1-live-run/) cites 150 ids on 49 lines, and nothing could say how many PEOPLE stand behind a line: its
 line 66 cites six rows by six authors, five of them in ONE Reddit thread (1w9h3zh); 12 of the 150 ids
 are addresses a hunter had read and judged `none` (L1071 on line 71: "benchmark/promo, no user

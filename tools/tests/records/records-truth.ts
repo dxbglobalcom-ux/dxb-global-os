@@ -22,7 +22,7 @@
 //
 // R5 (CEO 2026-09-28, "Tamam bu iki küçük şeyi yaz bakalım." — board-thin-row-ceiling-2026-09-28):
 // an open row on the board stays thin. The thinning of 2026-09-28 left each row its six parts and
-// moved the rest to .planning/board-rows/<ID>.md; the same evening a session wrote a new leg with
+// moved the rest to board/rows/<ID>.md; the same evening a session wrote a new leg with
 // its measurements straight into B43 (2,415 → 3,534 bytes) and nothing rang, because the rule lived
 // only in the approvals ledger. A row over the ceiling now turns the ruler red until its detail
 // moves to its own file.
@@ -36,7 +36,7 @@
 // body is never read (it gave 8 false positives out of 9). The newest such commit later than the
 // row line's last edit (git blame of the working tree, so an uncommitted rewrite counts as fresh)
 // turns the ruler red until the row is rewritten. Pre-commit cannot see the commit being made, so
-// the commit-msg hook (scripts/hooks/commit-msg) runs `--commit-msg`: a commit that stages STATE and
+// the commit-msg hook (tools/scripts/hooks/commit-msg) runs `--commit-msg`: a commit that stages STATE and
 // names an open row in its scope must change that row's line in the staged board too.
 //
 // Usage:
@@ -53,10 +53,10 @@ import { fileURLToPath } from "node:url";
 /** THE CONSTANTS — every subject, pattern and path of this ruler lives here. */
 export const C = {
   /** the two records the CEO's position is read from */
-  records: [".planning/STATE.md", "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md"],
-  ledger: "scripts/governance/ceo-approvals.json",
-  ledgerGate: "scripts/governance/ledger-truth.mjs",
-  board: "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md",
+  records: ["work/STATE.md", "board/00-BOARD-OPEN-WORK.md"],
+  ledger: "ceo/ceo-approvals.json",
+  ledgerGate: "tools/scripts/governance/ledger-truth.mjs",
+  board: "board/00-BOARD-OPEN-WORK.md",
   /** R5 — the most UTF-8 bytes one open row may carry (the longest thin row measured 1,566 that day) */
   rowCeiling: 1600,
   /**
@@ -236,7 +236,7 @@ export function r5OpenRowsStayThin(root: string, boardOverride?: string): Verdic
     const size = Buffer.byteLength(line, "utf8");
     if (size > C.rowCeiling) {
       const id = line.split("|")[1].trim();
-      failures.push(`${id} is ${size} bytes, over ${C.rowCeiling} — move its detail word for word to .planning/board-rows/${id}.md and keep the six parts on the row`);
+      failures.push(`${id} is ${size} bytes, over ${C.rowCeiling} — move its detail word for word to board/rows/${id}.md and keep the six parts on the row`);
     }
   }
   return { rule: `R5 every open board row stays under ${C.rowCeiling} bytes`, pass: failures.length === 0, failures };
@@ -329,13 +329,13 @@ export function r6RowsKeepUpWithWork(root: string): Verdict {
  * cannot see its subject; the commit-msg hook can. When STATE is staged, every open row named in the
  * subject's scope must have its line changed in the staged board (a `+| <ID> |` line in its diff).
  * Only a commit that ADVANCES work is held to it — one staging at least one path outside the records
- * (STATE, the board, the ledger, .planning/): a records-only STATE commit at a job's end, whose row was
+ * (STATE, the board, the ledger, work/, board/, library/): a records-only STATE commit at a job's end, whose row was
  * already rewritten by the job's own commit, is measured by pre-commit's R6 instead (Fable, 2026-10-09).
  * Answers the ids that are not.
  */
 export function commitMsgRefusals(subject: string, staged: string[], boardText: string, boardDiff: string): string[] {
   if (!staged.includes(C.records[0])) return [];
-  const recordsOnly = staged.every((f) => f.startsWith(".planning/") || f === C.board || f === "scripts/governance/ceo-approvals.json");
+  const recordsOnly = staged.every((f) => f.startsWith("work/") || f.startsWith("board/") || f.startsWith("library/") || f === C.board || f === "ceo/ceo-approvals.json");
   if (recordsOnly) return [];
   const changed = new Set(boardDiff.split("\n").filter((l) => l.startsWith("+| ")).map((l) => l.slice(1).split("|")[1].trim()));
   return scopeIds(subject, openRowIds(boardText)).filter((id) => !changed.has(id));
@@ -367,7 +367,7 @@ function main() {
     const refused = commitMsgRefusalsOfIndex(repoRoot(), msgFile);
     for (const id of refused) {
       console.error(`COMMIT DURDURULDU — R6: the subject's scope names ${id} and STATE is staged, but the staged board does not change ${id}'s row.`);
-      console.error(`  Fix: node scripts/board/note-done.mjs ${id} "<what finished>"  then  git add ${C.board}  and commit again.`);
+      console.error(`  Fix: node tools/scripts/board/note-done.mjs ${id} "<what finished>"  then  git add ${C.board}  and commit again.`);
     }
     process.exit(refused.length === 0 ? 0 : 1);
   }

@@ -29,7 +29,7 @@
 # 2500/2200/1000 + 1500, the last equal to ruler R5 so a page the ruler passes arrives whole), measured; tools/tests/hooks/opening-budget.ts R5 keeps the page one page.
 set -euo pipefail
 ROOT="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-STATE="$ROOT/.planning/STATE.md"
+STATE="$ROOT/work/STATE.md"
 CUPBOARD="$ROOT/.claude/CUPBOARD.md"   # B47 (2026-09-19): the warrior knows the cupboard at the opening
 
 # One reader for the state photograph's sections, so a heading change breaks in one place.
@@ -65,7 +65,7 @@ clip() {
   rest=$(( total - kept ))
   [ "$rest" -lt 0 ] && rest=0
   # a cut ALWAYS says so, even when it fell inside the first paragraph (rest = 0)
-  printf '(+%d more lines, and the cut paragraph continues — the rest of this section is in .planning/STATE.md)\n' "$rest"
+  printf '(+%d more lines, and the cut paragraph continues — the rest of this section is in work/STATE.md)\n' "$rest"
   return 0
 }
 
@@ -103,23 +103,23 @@ if [[ -n "$notices" ]]; then next_budget=$(( next_budget - ${#notices} - 120 ));
 cat <<EOF
 === DXB — WHERE THE WORK STANDS ===
 Always-on core: AGENTS.md (authority order, the boundaries, the doors).
-Open work: HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md — the single register.
+Open work: board/00-BOARD-OPEN-WORK.md — the single register.
 Asked to learn the holding? dxb-start. A job: dxb-team3.
 ${stale_line:+$stale_line
 }
 YOUR FIRST REPLY TELLS HIM WHERE THE WORK STANDS, THEN ANSWERS HIM (core §0).
-Everything below was read from .planning/STATE.md just now —
+Everything below was read from work/STATE.md just now —
 answer him FROM IT. Before this session ends, REWRITE these three headings in STATE.md —
-replace, never append. What he accepted is in scripts/governance/ceo-approvals.json.
+replace, never append. What he accepted is in ceo/ceo-approvals.json.
 
 --- WHERE WE LEFT OFF ---
-$(clip "${left:-"(no 'Where we left off' heading in .planning/STATE.md — read it yourself before any work)"}" 2000)
+$(clip "${left:-"(no 'Where we left off' heading in work/STATE.md — read it yourself before any work)"}" 2000)
 
 --- NEXT ---
-$(clip "${next:-"(no 'Next' heading in .planning/STATE.md — read it before answering him)"}" "$next_budget")
+$(clip "${next:-"(no 'Next' heading in work/STATE.md — read it before answering him)"}" "$next_budget")
 
 --- WAITING ON HIS APPROVAL ---
-$(clip "${waiting:-"(no 'Waiting on his approval' heading in .planning/STATE.md — read it before answering him)"}" 1500)
+$(clip "${waiting:-"(no 'Waiting on his approval' heading in work/STATE.md — read it before answering him)"}" 1500)
 
 --- THE CUPBOARD ---
 $(clip "${cupboard:-"(.claude/CUPBOARD.md is missing — the drawers are listed in AGENTS.md §4)"}" 1500)

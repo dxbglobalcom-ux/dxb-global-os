@@ -73,9 +73,9 @@ from the brief alone, what the job needs and what the plan lacks.
 2. The lead writes its plan in its scratchpad.
 3. The audit — the auditor, and on an important job Fable beside it (§4), blind, one pass each, from the same brief
    <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 -->. The brief and the plan — no
-   model or effort named — go into `<job>/blind/`; the auditor runs through `scripts/governance/refuter.sh` with the
+   model or effort named — go into `<job>/blind/`; the auditor runs through `tools/scripts/governance/refuter.sh` with the
    lead's scratchpad, the transcripts and its memory denied (`--deny-read`), and
-   `scripts/governance/fable-audit.sh <job> <audit-brief> high` runs Fable 5.2 read-only in its walled box, at
+   `tools/scripts/governance/fable-audit.sh <job> <audit-brief> high` runs Fable 5.2 read-only in its walled box, at
    the same time. Each first writes, from the brief alone, the conditions and risks the job carries; then the
    plan's errors, what it lacks, and what the brief needs that the plan does not meet. They may read the
    sources a claim rests on and write nothing into the plan.
@@ -86,7 +86,7 @@ from the brief alone, what the job needs and what the plan lacks.
    as his decision after his yes. An improvement found inside the scope during the work is the lead's: it is
    made, and named in the report.
 6. **The measure:** the job folder keeps the audits that ran; one line per job goes into
-   `.planning/quick/20261019-degerli-is-danisma/MEASURE.md` — where Fable audited and what it found that Sol
+   `work/jobs/20261019-degerli-is-danisma/MEASURE.md` — where Fable audited and what it found that Sol
    did not, the minutes, the quota. After three or four jobs the lead tells him the table.
 
 **When Fable 5.2's quota runs short**, Opus 5.5 writes the plan in the lead's place — at `high` or `max`,
@@ -158,8 +158,8 @@ His word on the level overrides: "bunu high'da düşün" is done.
 | **Gatherer** | `gatherer` (Sonnet 5.5 · `medium`, read-only) | simple-to-middle work: gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
 | **Reader** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
 | **Stand-in planner** | Opus 5.5 · `high` or `max` by the job's importance — the `Plan` agent, opened with that model and level <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 --> | writes the plan when Fable 5.2's quota runs short (§1) | is a standing step; audits; writes code |
-| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `scripts/governance/refuter.sh` — the default's model is named here and in one line of `scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4); on a plan job, also the blind plan audit (§1) | writes; audits the same thing twice; sees the lead's reasoning or verdict |
-| **Second auditor** | Fable 5.2 — `high` — through `scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§1, §4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
+| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `tools/scripts/governance/refuter.sh` — the default's model is named here and in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4); on a plan job, also the blind plan audit (§1) | writes; audits the same thing twice; sees the lead's reasoning or verdict |
+| **Second auditor** | Fable 5.2 — `high` — through `tools/scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§1, §4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
 
 `design-eye` is not a seat of this door.
 
@@ -215,7 +215,7 @@ four, not the default.
 - Each writer gets a spec it can work from alone: the files, the
   behaviour, the measured facts it must not re-litigate, the test it writes first, what it reports.
 - Whoever writes — lead, fork, `helper-writer`, an Opus writer, `easy-writer` — writes by the principles in
-  `references/engineering-craft/codebase-design.md` and, before hand-over, checks only its own lines once
+  `library/engineering-craft/codebase-design.md` and, before hand-over, checks only its own lines once
   against its 12 smells: fixed there, or named with a reason. No extra agent, no extra round; the lead
   never sends work back on a smell <!-- CEO-OK: ye18-pocock-skills-trimmed-for-both-2026-10-19 -->.
 - The lead verifies each piece before it is committed — it reads the diff and the hand's report of its tests — and
@@ -233,9 +233,9 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
   records or security: both auditors, with the suite run at that piece before them. **Any other piece** — the
   auditor alone, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
-- **Launch:** `scripts/governance/refuter.sh [--effort medium|high|xhigh] [--model astra] "<brief>"` — the effort is the lead's
+- **Launch:** `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] [--model astra] "<brief>"` — the effort is the lead's
   choice per audit: `high` by default; `xhigh` usually for money, a database, security, approval, governance or the
-  agents; `medium` for a text-only change. On an important job, Fable at the same moment: `scripts/governance/fable-audit.sh <job> <brief-file>
+  agents; `medium` for a text-only change. On an important job, Fable at the same moment: `tools/scripts/governance/fable-audit.sh <job> <brief-file>
   high` — the same brief; its findings take the same form and
   the same A/B/C. An audit can run long: launch each as the background command itself (a small
   script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
@@ -290,7 +290,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **Commit:** one per job, or one per independent piece; the message says what changed and why.
 - **The row:** a job that advances a board row rewrites that row in the same commit — what finished becomes
-  one dated note, `node scripts/board/note-done.mjs <ID> "<what finished>"`, never a story; what remains open
+  one dated note, `node tools/scripts/board/note-done.mjs <ID> "<what finished>"`, never a story; what remains open
   stays; the row closes only when all of it is finished (`dxb-close-row`)
   <!-- CEO-OK: rows-keep-up-note-not-story-2026-10-09 -->. The commit's subject names the row in its scope —
   `type(B51 …): …` — and the records ruler's R6 stops the STATE commit while a row is behind work so named. A row left behind by
@@ -299,16 +299,16 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   Bulunan* <!-- CEO-OK: job-report-three-headings-2026-10-03 -->: what waits on him; what changed;
   what was found outside the job, each with a recommendation. An empty heading is not written; a
   defect fixed inside the job is not listed; the proof stays in the work until he asks.
-- **His words** are written once, in `scripts/governance/ceo-approvals.json`, and only where a record
+- **His words** are written once, in `ceo/ceo-approvals.json`, and only where a record
   must rest on his order or approval (LAW B) — never copied into commits, doors or STATE.
 - **STATE** is written once, when the job is told and nothing is left in hand (a session's end cannot
   be seen coming): the three headings, a few lines each — what
   finished and waits for his eye, what is next, what waits on him. No conversation, no quotes, no
   hashes or counts beyond the one that names a job.
-- **The job folder** (`.planning/quick/<date>-<slug>/`) holds the auditor's report and the raw evidence — only
+- **The job folder** (`work/jobs/<date>-<slug>/`) holds the auditor's report and the raw evidence — only
   for a job that went to the auditor. The auditor's raw dump (`*.raw`) and its brief (`*brief*.txt`, his words verbatim)
   stay on the disk and out of git (`.gitignore`), and leave the disk after 90 days
-  (`scripts/governance/sol-dump-sweep.sh`, run after every commit)
+  (`tools/scripts/governance/sol-dump-sweep.sh`, run after every commit)
   <!-- CEO-OK: sol-dumps-swept-after-90-days-2026-10-06 -->; `SOL.md`, the verdict, is committed
   <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->.
 

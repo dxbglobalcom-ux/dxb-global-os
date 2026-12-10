@@ -23,8 +23,8 @@
 // here; it is executed in tools/tests/research/*.test.ts.
 //
 // Run it:
-//   bash scripts/research-ruler.sh              — the ruler's table
-//   bash scripts/research-ruler.sh --verdicts   — plus one RULER-VERDICT line per rule
+//   bash tools/scripts/research-ruler.sh              — the ruler's table
+//   bash tools/scripts/research-ruler.sh --verdicts   — plus one RULER-VERDICT line per rule
 //   npx vitest run --config tools/tests/vitest.config.ts tools/tests/research/research-ruler.test.ts
 //
 // Exit: 0 when every rule passes, 1 on any failure.
@@ -41,7 +41,7 @@ export const RULER = {
   /** the engine this ruler measures */
   SKILL: ".claude/skills/dxb-research",
   /** the records that also carry claims about the engine */
-  RECORDS: [".planning/STATE.md", "HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md"] as const,
+  RECORDS: ["work/STATE.md", "board/00-BOARD-OPEN-WORK.md"] as const,
   /** the file that OWNS the channel count: its map is the only source of that number */
   MAP_FILE: "scripts/sweep.sh",
   /** the map is the heredoc between these two markers */
@@ -761,7 +761,7 @@ export function formatReport(report: RulerReport): string {
   return out.join("\n");
 }
 
-// ── the shell door (scripts/research-ruler.sh runs this file directly) ───────
+// ── the shell door (tools/scripts/research-ruler.sh runs this file directly) ───────
 
 const invokedDirectly = process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(import.meta.filename);
 if (invokedDirectly) {

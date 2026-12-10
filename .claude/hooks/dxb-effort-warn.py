@@ -58,7 +58,7 @@ QUOTA_MAX_AGE_S, from the future, unreadable or with both windows not known give
 wrong while the quota is read costs the quota line alone, never the text about the level (Sol's pass,
 2026-11-12: an integer of 400 digits in the record silenced the whole answer). A model's own weekly window, which
 the status line is not given (2026-11-13: Fable 5.2's ran out while the two stood at 11 % and 59 %), is said on
-the same line from 80 %, as scripts/ops/dxb-usage last read it -- a reading over 30 minutes old is not known; when
+the same line from 80 %, as tools/scripts/ops/dxb-usage last read it -- a reading over 30 minutes old is not known; when
 a reading is due by that command's rule the hook starts `dxb-usage --refresh` on its own and does not wait for it,
 so the next turn has the figure.
 
@@ -94,7 +94,7 @@ SMALL_BYTES = 4 * 1024  # the status line's record is a few dozen bytes
 QUOTA_FILE = "rate-limits.json"  # one for the whole machine: the quota is the account's, not a session's
 QUOTA_MAX_AGE_S = 6 * 3600  # an older record is not trusted -- the same age ~/.local/bin/dxb-quota stops at
 LONGEST_WINDOW_S = 8 * 86400  # the longest window is the week; a reset further away than this is no reset time
-OWN_WEEKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts", "ops", "dxb-usage")
+OWN_WEEKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "scripts", "ops", "dxb-usage")
 FIVE_HOUR = "the account's 5-hour window"
 WEEK = "the week"
 # the whole row is the command's output -- a quotation of it inside his own words is not a switch (Sol A3)

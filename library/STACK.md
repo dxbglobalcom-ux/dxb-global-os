@@ -1,0 +1,70 @@
+# The stack — what the holding's system is built with
+
+Rewritten 2026-12-07 to what stands, with the foundation's plan for a build from zero
+(`work/jobs/20261117-temel/PLAN.md`; its record of this rewrite: `zero/RECORDS.md` §7). The research of
+2026-07-05 this file used to hold described a stack for an earlier build and is gone with it.
+
+**Read this before installing, upgrading or replacing anything** (the core, §5). The four standing refusals:
+no Redis, no second job runtime, no second agent framework, no raw provider keys. A tool not named here is not
+installed on a hunch: it is measured for the part that needs it, named here with its version and its reason, and
+only then installed. A paid thing is his click.
+
+## 1. Installed today — measured 2026-12-07 (`pnpm-workspace.yaml`, `package.json`, the workstation)
+
+| What | Version | What it is for |
+|---|---|---|
+| Node | 22 (22.23.3 on the workstation) | the one language's runtime: every part of the system is TypeScript on Node |
+| pnpm | 11.10.0 | the workspace: its members are `foundation/*` and nothing else |
+| TypeScript | 6.0.3 | pinned exactly in the workspace catalogue |
+| vitest | ^3.0.0 | the foundation's tests and the tools' tests |
+| pg | 8.22.0 | the one database driver — the chain's runner, the bench, the tests |
+| supabase (CLI) | 2.109.0 | the bench: a disposable local platform stack — Postgres with the real sign-in and broadcast (PLAN §0, §1) |
+| @supabase/supabase-js | 2.110.0 | the tests' client for sign-in and broadcast; no service of the system uses it yet |
+| pg-boss | 12.25.1 | the clock, in its own schema `os_clock`: **system routines only** — never the queue of work (PLAN §2 F) |
+| @anthropic-ai/claude-agent-sdk | 0.3.337 (its runtime binary: `claude` 2.1.337) | Anthropic's session runtime — a seat on that subscription runs through it (PLAN §2 G); installed 2026-12-07 for the seat's trial (stage 0, piece 12), in `foundation/seat` |
+| zod | 4.6.7 | the session runtime's peer: the shape of a tool's input at the tool door |
+
+Versions are pinned in the catalogue of `pnpm-workspace.yaml`; every foundation lock hashes that file and
+`pnpm-lock.yaml`, so a version changes only as a piece of its own, with its locks made again on purpose.
+
+## 2. Fixed by the plan — installed with the part that needs it, measured then
+
+| What | The plan's word | Open until it is built |
+|---|---|---|
+| One database per instance, the application in the schema `os` | PLAN §1, decision 1 | — (it stands on the bench) |
+| The company's platform stack, on his workstation | the same self-hosted platform as the bench, its version pinned, its secrets made new (PLAN §6, stage 5) | every point measured on a disposable twin first (PLAN §8, item 17) |
+| The session runtimes of the model companies in use — Anthropic and OpenAI today | a seat on a subscription runs through its maker's session runtime (PLAN §2 G; wishes §10) | the tool door served in the runner's process and per-turn usage: piece 12 (PLAN §8, item 1); the second maker's runtime: item 19 |
+| One key-holding proxy, on the loopback only | whatever needs a provider key passes it; it alone holds the keys; prepaid balance, automatic top-up off (PLAN §2 G) | **the tool is not chosen yet.** It is chosen, pinned and named here when the model door is built; the unit of its recorded spend is measured then (PLAN §8, item 4) |
+| The work queue | parts, the outbox and the clock — nothing beyond them (PLAN §9, risk 7) | — |
+| The broadcast | a private `os:` topic through the broadcast's own door (PLAN §0) | the "look" window and what can be lost (PLAN §8, item 12) |
+| Memory's stores, embeddings | behind memory's door; brought by B87 | the time and cost of an embedding on the hot path (PLAN §8, item 6) |
+| The voice line | B12's, on the model door and the one conversation store (PLAN §6, stage 4) | its tools are named here by B12 |
+| Hermes — the holding's hands and eyes | B09–B11; his decision of 2026-10-14 <!-- CEO-OK: b64-decision15-hermes-holding-hands-and-eyes-2026-10-14 --> | a pinned release at install; where a browser seat's credentials live is designed with it (PLAN §2 H) |
+| The backup | B72's: database, artifact store, configuration and the list of secrets together (PLAN §6, stage 5) | — |
+
+**The model companies are not a closed list** (his word of 2026-12-07 <!-- CEO-OK: model-companies-not-limited-to-two-others-may-be-added-2026-12-07 -->): Anthropic and
+OpenAI today; another company's model may be added as a brain or as a helper worker — Google's Gemini is named as
+one that may come. The small sorting model reached through a third gateway, which he approved on 2026-10-13
+<!-- CEO-OK: b64-decision7-jev-first-sonnet-on-doubt-2026-10-13 -->, stands and is installed with the model door.
+Every added company or gateway enters through the model register and the one key-holding proxy, is measured for
+the seat it is meant for, and is named in this file with its version before it is installed.
+
+## 3. Not used
+
+| Not this | Why | What stands instead |
+|---|---|---|
+| Redis, BullMQ, Celery | a second stateful service for a load the system will not have | Postgres: parts, the outbox, the clock |
+| A second job runtime, a workflow engine | two truths about what runs | the one engine (PLAN §10, decision 4) |
+| A second agent framework (LangChain, LangGraph, CrewAI, AutoGen and their kind) | a second model of what an agent is, over what the session runtimes already do | the seat runner on the model door |
+| A provider key in an agent's environment, a prompt, the repository or any output | untraceable spend and a leak that cannot be rotated | the one proxy; the outbox executor alone with the outward credentials |
+| A vector database of its own | not measured as needed | decided behind memory's door, by B87's measurement |
+| Kubernetes and its kind | an operations tax for one machine | the platform stack and system units |
+| A text-to-speech voice laid under a video | cancelled for every video production, his word <!-- CEO-OK: w7-voice-hand-removed-2026-09-15 --> | the video model's own voice |
+
+## 4. The construction's own tools
+
+These build and check the holding; they are not parts of its system and are not installed into it: the
+construction's sessions and their hands, the two blind auditors' command-line runs, the tools under `tools/`
+(the film tool, the studio's recipes, the site and video tools and their tests) and the scripts under `scripts/`.
+The studios' production tools are named in their own rows (B43, B84), where each is weighed with its paid twin
+as the fallback.

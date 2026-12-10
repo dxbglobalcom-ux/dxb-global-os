@@ -24,7 +24,7 @@ QA layer.
 horizontal overflow · a locale leak in either direction.
 
 Kill overflow at the data source; render a field only when its value is informative.
-Full text: `HOLDING-OS-MASTER-PLAN/00-CEO-DIRECTIVE-DESIGN-VERIFICATION.md`.
+Full text: `ceo/directives/00-CEO-DIRECTIVE-DESIGN-VERIFICATION.md`.
 
 **The browser leg currently needs one thing from the CEO** — automated login is forbidden because
 no second factor is enrolled and a form login would enrol one on his account. Until he mints a

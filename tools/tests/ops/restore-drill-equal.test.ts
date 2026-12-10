@@ -1,5 +1,5 @@
-// B72 — THE RESTORE DRILL DEMANDS EQUALITY. scripts/backup/restore-drill.sh computes the inventory of the restored
-// copy with scripts/backup/inventory.sql and compares it with the one the night's manifest holds: every part equal,
+// B72 — THE RESTORE DRILL DEMANDS EQUALITY. tools/scripts/backup/restore-drill.sh computes the inventory of the restored
+// copy with tools/scripts/backup/inventory.sql and compares it with the one the night's manifest holds: every part equal,
 // a sequence not behind — and every difference printed by name with both values. One difference is a failure.
 // `docker` is a fake on PATH (restore-drill-fakes.ts); no container and no database is touched.
 import { describe, expect, it } from "vitest";

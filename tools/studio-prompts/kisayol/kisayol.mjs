@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "..", "..", "..");
 export const SKILL_DIR = join(HERE, "plugin/skills/kisayol");
-const APPROVALS = join(REPO, "scripts/governance/ceo-approvals.json");
+const APPROVALS = join(REPO, "ceo/ceo-approvals.json");
 const VERDICTS = join(HERE, "verdicts.tsv");
 
 const MAX_FILE = 4096, MAX_INDEX = 4096, MAX_PAGE = 6144, PAGE_ROWS = 40;

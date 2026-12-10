@@ -128,7 +128,7 @@ reader's `holding_puan`, `teknoloji_puan`, `teknoloji_katki`, `gelir_puan`, `gel
 
 Many links → a new tab in his ONE workbook, never a new file <!-- CEO-OK: new-links-a-dated-tab-in-his-one-workbook-2026-10-19 -->,
 every link scored and explained for technology and for revenue <!-- CEO-OK: link-tabs-carry-technology-and-revenue-2026-10-19 -->:
-the master is `.planning/research/watch-links/2026-10-08-whatsapp/turbo/Excel-turbo.xlsx` (committed), his
+the master is `library/watch-links/2026-10-08-whatsapp/turbo/Excel-turbo.xlsx` (committed), his
 copy `~/Desktop/İNCELEMELER/Excel-turbo.xlsx`. In this order — his unsaved edits are never overwritten:
 (1) while `~/Desktop/İNCELEMELER/.~lock.Excel-turbo.xlsx#` exists his LibreOffice holds the file — ask him to save
 and close it, and wait; (2) compare the two (`sha256sum`): if his copy differs it holds his edits — stop and ask

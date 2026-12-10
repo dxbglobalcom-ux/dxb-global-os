@@ -7,24 +7,24 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, mkdirSync, readFileSync, renameSync, symlinkSync, appendFileSync, copyFileSync, chmodSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { blocks, judged, message, note, parseRaw, tokens, verdicts } from '../../../scripts/hooks/file-size-ratchet.mjs';
+import { blocks, judged, message, note, parseRaw, tokens, verdicts } from '../../../tools/scripts/hooks/file-size-ratchet.mjs';
 
-const SCRIPT = resolve(__dirname, '../../../scripts/hooks/file-size-ratchet.mjs');
-const PRE_COMMIT = resolve(__dirname, '../../../scripts/hooks/pre-commit');
+const SCRIPT = resolve(__dirname, '../../../tools/scripts/hooks/file-size-ratchet.mjs');
+const PRE_COMMIT = resolve(__dirname, '../../../tools/scripts/hooks/pre-commit');
 const TEST_HOME = mkdtempSync(join(tmpdir(), 'ratchet-home-'));
 
 describe('file-size ratchet — what it judges', () => {
   it('judges code, whatever the case of its extension', () => {
-    for (const p of ['packages/kernel/src/a.ts', 'scripts/ops/x.py', 'a.MTS', 'styles/a.scss', 'scripts/x.sql',
-      'src/build/a.ts', 'src/a.generated.ts', 'src/a.d.ts', 'wp/plugin.php', 'apps/web/src/Page.tsx', 'scripts/ops/run.sh',
+    for (const p of ['packages/kernel/src/a.ts', 'tools/scripts/ops/x.py', 'a.MTS', 'styles/a.scss', 'scripts/x.sql',
+      'src/build/a.ts', 'src/a.generated.ts', 'src/a.d.ts', 'wp/plugin.php', 'apps/web/src/Page.tsx', 'tools/scripts/ops/run.sh',
       'scripts/x.js', 'scripts/x.mjs', 'scripts/x.cjs', 'apps/web/src/a.css', 'tests/b43/a.test.ts',
       '.claude/skills/dxb-research/fleet/fleet.sh', 'tools/scrollcraft/skill/engine/scrollcraft.js']) expect(judged(p), p).toBe(true);
   });
   it('leaves records, data, migrations, seeds, fixtures and the mirror alone', () => {
-    for (const p of ['db/migrations/20260101000000_x.sql', 'db/seed/build-seed.ts', '.planning/board-rows/B43.md',
-      'scripts/governance/ceo-approvals.json', 'tests/x/fixtures/big.ts', 'apps/web/public/lib.min.js',
-      'pnpm-lock.yaml', '.agents/skills/x/run.py', 'HOLDING-OS-MASTER-PLAN/00-BOARD-OPEN-WORK.md',
-      '.planning/quick/20261022-job/evidence/pre-fix/studio.mjs', '.planning/quick/x/playwright-report/assets/a.js']) expect(judged(p), p).toBe(false);
+    for (const p of ['db/migrations/20260101000000_x.sql', 'db/seed/build-seed.ts', 'board/rows/B43.md',
+      'ceo/ceo-approvals.json', 'tests/x/fixtures/big.ts', 'apps/web/public/lib.min.js',
+      'pnpm-lock.yaml', '.agents/skills/x/run.py', 'board/00-BOARD-OPEN-WORK.md',
+      'work/jobs/20261022-job/evidence/pre-fix/studio.mjs', 'work/jobs/x/playwright-report/assets/a.js']) expect(judged(p), p).toBe(false);
   });
 });
 
@@ -275,7 +275,7 @@ describe('file-size ratchet — on real staged changes', () => {
     writeFileSync(join(dir, 'src/new big.ts'), BIG);
     git(dir, 'add', '-A');
     const via = join(mkdtempSync(join(tmpdir(), 'ratchet-link-')), 'hooks');
-    symlinkSync(resolve(__dirname, '../../../scripts/hooks'), via);
+    symlinkSync(resolve(__dirname, '../../../tools/scripts/hooks'), via);
     const out = spawnSync('node', [join(via, 'file-size-ratchet.mjs')], { cwd: dir, encoding: 'utf8', env: { ...process.env, HOME: TEST_HOME } });
     expect(out.status).toBe(1);
   });
@@ -313,7 +313,7 @@ describe('file-size ratchet — wired into the commit hook', () => {
     const dir = mkdtempSync(join(tmpdir(), 'ratchet-real-'));
     const g = (...args: string[]) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', `core.hooksPath=${hooks}`, ...args], { cwd: dir, encoding: 'utf8', env: { ...process.env, HOME: TEST_HOME, PATH: `${bin}:${process.env.PATH}` } });
     g('init', '-q');
-    expect(existsSync(join(dir, 'scripts/hooks/file-size-ratchet.mjs'))).toBe(false);
+    expect(existsSync(join(dir, 'tools/scripts/hooks/file-size-ratchet.mjs'))).toBe(false);
     writeFileSync(join(dir, 'small.ts'), 'export const a = 1;\n');
     g('add', '.');
     expect(g('commit', '-q', '-m', 'small').status).toBe(0);
