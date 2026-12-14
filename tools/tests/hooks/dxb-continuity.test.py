@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import sqlite3
 from pathlib import Path
 import subprocess
 import sys
@@ -101,6 +102,64 @@ class Jobs(unittest.TestCase):
         self.run_job("offer", self.b, to=self.a, checked=True)
         self.assertRaises(Conflict, self.run_job, "accept", self.a, revision=offer["revision"],
                           previous=self.b, checked=True)
+
+    def test_exact_ready_recipient_and_double_loss(self):
+        self.start()
+        self.run_job("ready", self.a)
+        self.assertRaises(Conflict, self.run_job, "ready", self.c)
+        self.assertRaises(Conflict, self.run_job, "offer", self.b, to=self.c, checked=True)
+        offer = self.run_job("offer", self.b, checked=True)
+        self.assertEqual(self.a, offer["to"])
+        opts = dict(previous=self.b, revision=offer["revision"], checked=True)
+        self.assertRaises(Conflict, self.run_job, "recover", self.c, recipient=self.c, **opts)
+        self.assertRaises(Conflict, self.run_job, "recover", self.c, recipient=self.a,
+                          **{**opts, "revision": 1})
+        record = self.run_job("recover", self.c, recipient=self.a, **opts)
+        self.assertEqual(record["owner"], self.c)
+        self.assertNotIn("ready", record)
+        self.assertNotIn("to", record)
+        self.assertRaises(Conflict, self.run_job, "accept", self.a, **opts)
+        self.reg.check("job", self.c, ["@bench"])
+
+    def test_done_keeps_the_evidence_revision(self):
+        self.start()
+        record = self.run_job("note", self.b, notes={"done": "25/25"})
+        with patch.object(self.reg, "head", return_value="later"):
+            offer = self.run_job("offer", self.b, to=self.a, checked=True)
+        self.assertEqual(record["head"], offer["done_head"])
+        self.assertEqual(offer["head"], "later")
+        self.assertEqual(offer["done_by"], self.b)
+
+    def test_indexed_topics_and_closed_jobs(self):
+        self.start()
+        self.run_job("note", self.b, notes={"done": "verified"})
+        self.run_job("close", self.b, checked=True)
+        self.assertFalse(self.reg.snapshot())
+        self.assertEqual("verified", self.reg.snapshot(job="job")["job"]["done"])
+        self.assertRaises(Conflict, self.start)
+        self.assertIn("job", self.reg.related("TÜRKÇE DİKTE"))
+        with sqlite3.connect(self.reg.file) as db:
+            db.execute("INSERT INTO jobs VALUES ('archive', ?)", (json.dumps({"phase":"closed"}),))
+        with patch("dxb_continuity.json.loads", side_effect=AssertionError("history read")):
+            self.assertIn("job", self.reg.related("Türkçe dikte"))
+            self.assertEqual(self.reg.opening(), "")
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_failed_first_write_does_not_break_effort(self, change):
+        self.assertRaises(Conflict, self.run_job, "claim", self.a)
+        self.assertEqual("", self.reg.opening())
+        self.assertIn("high", self.event(self.a, "UserPromptSubmit", prompt="Kod yaz"))
+        with patch.object(self.reg, "snapshot", side_effect=sqlite3.Error):
+            output = self.event(self.a, "UserPromptSubmit", prompt="Selam")
+            self.assertIn("unavailable", output)
+            self.assertEqual(change.call_args.args[2], "low")
+
+    def test_ambiguous_jobs_do_not_share_counts(self):
+        self.start()
+        self.reg.update("claim", "second", self.b, paths=["board"])
+        before = self.reg.snapshot()
+        self.reg.observe(self.b, "command", (7, 7))
+        self.assertEqual(self.reg.snapshot(), before)
 
     def test_real_concurrent_claims(self):
         def claim(owner):

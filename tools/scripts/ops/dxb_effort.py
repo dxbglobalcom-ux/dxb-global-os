@@ -15,8 +15,17 @@ _LEVEL = r"\b(low|medium|high|xhigh)\b"
 _REQUEST = re.compile(
     _LEVEL + r"(?: (?:da|de|ta|te|a|e|ile|effort|modunda|seviyesinde|duzeyinde|seviyesine))?"
     r" (?:dusun|calis|yaz|kullan|gec|devam et|yanitla|cevap ver|ilerle|yap|ayarla)\b"
-    r"|\b(?:use|switch to|work at|think at|set (?:reasoning )?effort to|"
-    r"(?:dusunme |efor )?(?:seviyesini|duzeyini|eforu)) " + _LEVEL
+    r"|(?:^(?:please )?(?:use|switch to|work at|think at)|\bset (?:reasoning )?effort to|"
+    r"\b(?:dusunme |efor )?(?:seviyesini|duzeyini|eforu)) " + _LEVEL
+    + r"(?=$| (?:reasoning )?effort\b| (?:yap|ayarla)\b)"
+)
+_LEAD = re.compile(
+    r"\b(?:devral|devralin|devre al ve yonet|sen yonet|yonetimi al|take over|take the lead|"
+    r"(?:ekibi|isi|sureci|projeyi|ajanlari|calismayi) (?:yonet|koordine et)|"
+    r"(?:ekibe|ajanlara|yardimcilara|ekip arasinda) (?:dagit|paylastir|bol|devret)|"
+    r"(?:isleri|isi|gorevleri) (?:dagit|paylastir)|gorev dagilimi yap|"
+    r"(?:manage|coordinate|lead|supervise) (?:the )?(?:team|agents|project|work|workers)|"
+    r"(?:delegate|distribute|assign) (?:the )?(?:tasks|work|jobs))\b"
 )
 _HYPOTHETICAL = re.compile(
     r"\b(?:if|suppose|hypothetical|example|what would|what does|what happens|"
@@ -29,17 +38,23 @@ def choose(prompt: str, *, leading: bool = False) -> str:
     if re.match(r"^\s*warm_ping\b", prompt, re.I):
         return "low"
     plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
-    text = re.sub(r"[^a-z0-9]+", " ", plain).strip()
-    text = re.sub(r"\b(?:x|extra) high\b", "xhigh", text)
-    if not _HYPOTHETICAL.search(text):
-        request = _REQUEST.search(text)
-        if request and not re.search(r"\b(?:do not|don t|never|not) $", text[:request.start()]):
+    sentences = []
+    manage = False
+    for part in re.split(r"[.?!;\n]+", plain):
+        phrase = re.sub(r"[^a-z0-9]+", " ", part).strip()
+        phrase = re.sub(r"\b(?:x|extra) high\b", "xhigh", phrase)
+        if not phrase or _HYPOTHETICAL.search(phrase):
+            continue
+        sentences.append(phrase)
+        request = _REQUEST.search(phrase)
+        if request and not re.search(r"\b(?:do not|don t|never|not) $", phrase[:request.start()]):
             return request[1] or request[2]
-        if re.search(r"\b(?:devral|devralin|devre al ve yonet|sen yonet|yonetimi al|take over|take the lead)\b", text) \
-                and not re.search(r"\b(?:do not|don t|never|not) (?:take|lead)\b", text):
-            return "xhigh"
-    if leading:
+        lead = _LEAD.search(phrase)
+        if lead and not re.search(r"\b(?:do not|don t|never|not) $", phrase[:lead.start()]):
+            manage = True
+    if manage:
         return "xhigh"
+    text = " ".join(sentences)
     if len(text) < 80 and re.fullmatch(r"(?:(?:hi|hey|hello|merhaba|selam|gunaydin|iyi aksamlar|"
                     r"nasilsin|thanks|tesekkurler|sag ol|tamam|tmm|ok|astra|codex) *)+", text):
         return "low"
@@ -48,12 +63,15 @@ def choose(prompt: str, *, leading: bool = False) -> str:
     architecture = re.search(r"\b(?:mimari\w*|architecture|architectural|system design|sistem tasarim\w*)\b", text)
     if critical and (decision or architecture):
         return "xhigh"
-    if architecture or re.search(
+    if critical or architecture or re.search(
+        r"\b(?:design|tasarla\w*|tasarim\w*|planla\w*|plan (?:yap|hazirla|cikar|olustur|the|a|an)|"
+        r"(?:make|write|prepare|create) (?:a |the )?plan|"
+        r"onemli (?:bir )?(?:is|gorev|karar)|important (?:work|task|decision))\b|"
         r"\b(?:kod|kodu|kodun\w*|kodla\w*|code|coding|implement\w*|refactor\w*|debug\w*|"
         r"bug|fix|hata\w*|fonksiyon\w*|function|patch|migration|test yaz|write tests?)\b", text
     ):
         return "high"
-    return "medium"
+    return "xhigh" if leading else "medium"
 
 
 def _update(session_id, turn_id, effort, deadline):

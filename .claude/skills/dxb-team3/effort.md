@@ -13,7 +13,7 @@ The session sets its own level by the course of the talk and the work; he does n
   session recommends; an evaluation that carries weight (an easy one is the session's call by what an error costs);
   managing — the lead opens a hand, writes a brief or verifies a piece that came back
   <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->, the holding's build included; weighty code (Code, below).
-- `xhigh` — only for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
+- `xhigh` in Claude Code — only for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
   architecture of a truly complex, important job — said to him in one line with its reason. Thinking is paid like
   writing: the session and every Fable 5.2 writer write nothing at `xhigh`, and a turn that only manages, reads or
   verifies does not open it.

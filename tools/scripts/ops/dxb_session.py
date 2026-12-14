@@ -60,15 +60,27 @@ def handle(client, data, registry):
             return ""
         if client == "fable":
             return registry.related(prompt)
-        active = [k for k, v in registry.snapshot().items()
-                  if v["owner"] == owner and v["phase"] == "active" and v["lane"] != "regular"]
+        unavailable = False
+        try:
+            active = [k for k, v in registry.snapshot(owner=owner).items()
+                      if v["phase"] == "active" and v["lane"] != "regular"]
+        except (Conflict, KeyError, ValueError, OSError, sqlite3.Error):
+            active, unavailable = [], True
         level = choose(prompt, leading=bool(active))
         applied = apply_turn(sid, data.get("turn_id"), level)
         context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
                    "No runtime change confirmed. Use a matching writing or reasoning hand for substantial work.")]
         if not prompt.lstrip().startswith("WARM_PING"):
-            if related := registry.related(prompt):
-                context.append(related)
+            if level == "xhigh":
+                context.append("Keep management separate from writing. Use high for substantial writers.")
+            if not unavailable:
+                try:
+                    if related := registry.related(prompt):
+                        context.append(related)
+                except (Conflict, ValueError, OSError, sqlite3.Error):
+                    unavailable = True
+            if unavailable:
+                context.append("Local handoff status unavailable. Verify ownership before writing.")
             if hint := suggestions(prompt, registry.root):
                 context.append(hint)
         return "\n".join(context)

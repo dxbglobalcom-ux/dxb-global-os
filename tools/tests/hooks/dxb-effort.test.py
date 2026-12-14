@@ -37,9 +37,34 @@ class Routing(unittest.TestCase):
                     self.assertEqual(expected, effort.choose(prompt))
 
     def test_active_lead(self):
-        self.assertEqual("xhigh", effort.choose("Kodu düzenle", leading=True))
+        self.assertEqual("high", effort.choose("Kodu düzenle", leading=True))
+        self.assertEqual("xhigh", effort.choose("Devam et", leading=True))
+        self.assertEqual("low", effort.choose("tamam", leading=True))
+        self.assertEqual("low", effort.choose("Merhaba!", leading=True))
         self.assertEqual("medium", effort.choose("Medium'da çalış", leading=True))
         self.assertEqual("low", effort.choose("WARM_PING (1/5). Only acknowledge with a dot.", leading=True))
+
+    def test_explicit_requests_are_sentence_local(self):
+        examples = {
+            "Bunu low seviyesinde yap. Hata olursa örnek ver.": "low",
+            "Use low latency storage": "medium",
+            "use high quality images": "medium",
+            "We use medium instances. Critical architecture decision needed": "xhigh",
+            "Örneğin 'devral' dersem? Şimdi low seviyesinde yap.": "low",
+            "Do not use high effort. Use medium effort for this code.": "medium",
+            "“İşi ekibe dağıt ve sonuçları denetle” ne demek?": "medium",
+        }
+        for task, expected in examples.items():
+            with self.subTest(task=task):
+                self.assertEqual(expected, effort.choose(task))
+
+    def test_management_and_planning(self):
+        for task in ("İşi ekibe dağıt ve sonuçları denetle", "Ekibi yönet", "Görevleri paylaştır",
+                     "Coordinate the team", "Delegate the work and review the results"):
+            self.assertEqual("xhigh", effort.choose(task), task)
+        for task in ("Servisi tasarla", "Uygulamayı planla", "Plan hazırla", "Design the API",
+                     "Create a plan", "Önemli bir karar", "Important task"):
+            self.assertEqual("high", effort.choose(task), task)
 
 
 class Protocol(unittest.TestCase):

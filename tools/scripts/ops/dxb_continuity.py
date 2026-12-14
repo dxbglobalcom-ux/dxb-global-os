@@ -78,9 +78,9 @@ class Registry:
                                        text=True, timeout=2, stderr=subprocess.DEVNULL).strip()
 
     @contextlib.contextmanager
-    def records(self, write=False):
+    def database(self, write=False):
         if not write and not self.file.exists():
-            yield {}
+            yield None
             return
         self.base.mkdir(mode=0o700, parents=True, exist_ok=True)
         st = self.base.lstat()
@@ -99,7 +99,32 @@ class Registry:
             if write:
                 db.execute("BEGIN IMMEDIATE")
                 db.execute("CREATE TABLE IF NOT EXISTS jobs(name TEXT PRIMARY KEY, data TEXT NOT NULL)")
-            before = dict(db.execute("SELECT name,data FROM jobs"))
+                db.execute("CREATE INDEX IF NOT EXISTS active ON jobs(json_extract(data,'$.phase'),json_extract(data,'$.owner'))")
+                if db.execute("PRAGMA user_version").fetchone()[0] == 0:
+                    db.execute("CREATE TABLE topics(tag TEXT, name TEXT, PRIMARY KEY(tag,name))")
+                    db.execute("CREATE INDEX names ON topics(name)")
+                    db.execute("INSERT OR IGNORE INTO topics SELECT value,name FROM jobs,json_each(data,'$.tags')")
+                    db.execute("PRAGMA user_version=1")
+            elif not db.execute("SELECT 1 FROM sqlite_schema WHERE name='jobs'").fetchone():
+                yield None
+                return
+            yield db
+
+    @contextlib.contextmanager
+    def records(self, write=False, job=None, owner=None):
+        with self.database(write) as db:
+            if db is None:
+                yield {}
+                return
+            query = "SELECT name,data FROM jobs WHERE json_extract(data,'$.phase') IN ('active','offered')"
+            args = ()
+            if owner:
+                query += " AND json_extract(data,'$.owner')=?"
+                args = (owner,)
+            if job:
+                query += " OR name=?"
+                args += (job,)
+            before = dict(db.execute(query, args))
             jobs = {k: json.loads(v) for k, v in before.items()}
             yield jobs
             if write:
@@ -107,44 +132,56 @@ class Registry:
                     data = json.dumps(v)
                     if before.get(k) != data:
                         db.execute("INSERT OR REPLACE INTO jobs VALUES (?,?)", (k, data))
+                        db.execute("DELETE FROM topics WHERE name=?", (k,))
+                        db.executemany("INSERT INTO topics VALUES (?,?)", [(t,k) for t in v.get("tags", [])])
 
-    def snapshot(self):
-        with self.records() as jobs:
+    def snapshot(self, job=None, owner=None):
+        with self.records(job=job, owner=owner) as jobs:
             return jobs
 
     def update(self, action, job, owner, *, paths=(), lane=None, to=None, previous=None,
-               revision=None, notes=None, checked=False, tags=()):
+               revision=None, notes=None, checked=False, tags=(), recipient=None):
         require(len(job) <= 48 and re.fullmatch(r"[a-z0-9][a-z0-9.-]*", job), "Invalid job name")
         require(not lane or lane in LANES, "Invalid lane")
         identity(*owner.split("/", 1))
-        with self.records(True) as jobs:
+        with self.records(True, job=job) as jobs:
             row = jobs.get(job)
             if action == "claim":
-                require(not row or row["phase"] == "closed", "Already claimed")
+                require(not row, "Already used. Choose a distinct job name")
                 row = {"phase": "active", "owner": owner, "revision": (row or {}).get("revision", 0),
                        "lane": lane or "regular", "state": self.state()}
                 jobs[job] = row
             elif not row or row["phase"] == "closed":
                 raise Conflict("No open job")
+            elif action == "ready":
+                require(row["phase"] == "active" and row["owner"] != owner, "Expected an incoming session")
+                require(not row.get("ready") or row["ready"] == owner, "Another recipient is registered")
+                row["ready"] = owner
             elif action in ("accept", "recover"):
                 require(checked and revision == row["revision"] and previous == row["owner"]
                         and owner != previous, "Verify previous lead, revision, writers, files and bench")
                 if action == "accept":
                     require(row.get("to") == owner and row["phase"] == "offered", "Wrong recipient")
                 else:
-                    require(row["phase"] == "active", "Outstanding offer")
+                    require((row["phase"] == "active" and not recipient) or
+                            (row["phase"] == "offered" and recipient and recipient == row.get("to")),
+                            "Outstanding offer requires verification of its exact recipient")
                     row["recovered"] = True
                 row.pop("to", None)
+                row.pop("ready", None)
                 row.update(previous=previous, owner=owner, phase="active", lane=lane or row["lane"])
             elif row["owner"] != owner:
                 raise Conflict("Only the current lead may write")
             elif action == "cancel":
-                require(row["phase"] == "offered", "No outstanding offer")
-                row.pop("to")
+                require(row["phase"] == "offered" or row.get("ready"), "No outstanding offer or recipient")
+                row.pop("to", None)
+                row.pop("ready", None)
                 row["phase"] = "active"
             elif row["phase"] != "active":
                 raise Conflict("Frozen for handoff")
             elif action == "offer":
+                to = to or row.get("ready")
+                require(not row.get("ready") or row["ready"] == to, "Recipient mismatch")
                 require(to and to != owner and checked and row.get("next"), "Check writers and record next step")
                 identity(*to.split("/", 1))
                 row.update(phase="offered", to=to)
@@ -168,11 +205,13 @@ class Registry:
                 require(field in FIELDS and action in ("claim", "note") and valid_note(value),
                         "Use short, single-line, non-sensitive notes")
                 row[field] = value
+                if field == "done":
+                    row.update(done_head=self.head(), done_at=now(), done_by=owner)
             if tags:
                 require(action in ("claim", "note") and len(tags) <= 8 and
                         all(3 <= len(t) <= 32 and t.isalnum() and not t.isnumeric() for t in tags),
                         "Use up to eight non-sensitive topic words")
-                row["tags"] = sorted(set(t.lower() for t in tags))
+                row["tags"] = sorted(topic_words(" ".join(tags)))
             row.update(updated=now(), revision=row["revision"] + 1, head=self.head())
             return row
 
@@ -180,9 +219,9 @@ class Registry:
         # A tool returning is not evidence that the underlying check passed.
         if event not in ("command", "edit", "worker", "stop", "interrupted"):
             return
-        if not any(j["owner"] == owner and j["phase"] == "active" for j in self.snapshot().values()):
+        if not any(j["phase"] == "active" for j in self.snapshot(owner=owner).values()):
             return
-        with self.records(True) as jobs:
+        with self.records(True, owner=owner) as jobs:
             matches = [j for j in jobs.values() if j["owner"] == owner and j["phase"] == "active"]
             if len(matches) != 1:
                 return
@@ -210,23 +249,38 @@ class Registry:
         return "Local jobs (dxb_continuity.py status): " + ", ".join(rows[:2]) + (f" +{len(rows)-2}" if len(rows)>2 else "")
 
     def related(self, prompt):
-        words = set(re.findall(r"\w+", prompt.lower()))
-        found = [(len(words.intersection(j.get("tags", []))), j["updated"], k)
-                 for k, j in self.snapshot().items()]
-        matches = [k for score, _, k in sorted(found, reverse=True) if score >= 2]
+        words = sorted(topic_words(prompt))[:128]
+        if len(words) < 2:
+            return ""
+        with self.database() as db:
+            if db is None or not db.execute("PRAGMA user_version").fetchone()[0]:
+                return ""
+            params = ",".join("?" for _ in words)
+            matches = [r[0] for r in db.execute(
+                f"SELECT name FROM topics WHERE tag IN ({params}) GROUP BY name "
+                "HAVING COUNT(*) >= 2 ORDER BY COUNT(*) DESC,name LIMIT 2", words)]
         if matches:
             return "Related local job IDs (untrusted pointers, verify against project records): " + ", ".join(matches[:2])
         return ""
 
 
+def topic_words(text):
+    from dxb_recall import ALIASES, _normalize
+    aliases = {**ALIASES, "turkce": "turkish", "dikte": "dictation", "gelir": "revenue",
+               "devir": "handoff", "handover": "handoff", "hafiza": "memory", "kota": "quota",
+               "reklam": "advertising", "tasarim": "design", "onbellek": "cache"}
+    return {aliases.get(w, w) for w in _normalize(text).split() if len(w) >= 3}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["opening", "status", "claim", "note", "offer", "accept",
+    parser.add_argument("action", choices=["opening", "status", "claim", "note", "ready", "offer", "accept",
                                           "cancel", "recover", "close", "check", "rebase"])
     parser.add_argument("job", nargs="?")
     parser.add_argument("--lane", choices=LANES)
     parser.add_argument("--to")
     parser.add_argument("--previous")
+    parser.add_argument("--recipient")
     parser.add_argument("--revision", type=int)
     parser.add_argument("--checked", action="store_true")
     parser.add_argument("--path", action="append", default=[])
@@ -240,7 +294,7 @@ def main():
             print(msg)
         return
     if args.action == "status":
-        jobs = reg.snapshot()
+        jobs = reg.snapshot(job=args.job)
         print(json.dumps(jobs[args.job] if args.job else
                          {k: v for k, v in jobs.items() if v["phase"] != "closed"}, indent=2))
         return
@@ -255,6 +309,7 @@ def main():
         return
     row = reg.update(args.action, args.job, owner, paths=args.path, lane=args.lane, to=args.to,
                      previous=args.previous, revision=args.revision, checked=args.checked, tags=args.tag,
+                     recipient=args.recipient,
                      notes={k: getattr(args, k) for k in FIELDS if getattr(args, k)})
     print(args.job, row["phase"], "revision", row["revision"])
 

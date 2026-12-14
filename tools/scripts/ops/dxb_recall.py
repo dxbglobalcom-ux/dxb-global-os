@@ -1,5 +1,6 @@
 """Suggest project memory filenames from one bounded index. Never open a note."""
 
+from datetime import date
 import os
 from pathlib import Path
 import re
@@ -10,30 +11,23 @@ PROJECT = Path("/home/dxb/DxB Global OS")
 MEMORY = Path(".claude/projects/-home-dxb-DxB-Global-OS/memory")
 MAX_BYTES = 65536
 LINK = re.compile(r"\s*[-*] \[([^\]]+)\]\(([A-Za-z0-9][A-Za-z0-9_-]{0,119}\.md)\)(.*)")
-EARLIER = re.compile(
-    r"\b(?:v1|legacy|(?:old|former|earlier|previous|prior) (?:build|system|version|implementation)"
-    r"|(?:eski|onceki) (?:surum|sistem|yapi|insaa|kod|proje)\w*)\b"
+BUILD = re.compile(
+    r"\b(?:v1|legacy|builds?|(?:old|older|first|former|earlier|previous|prior) (?:system|version|implementation)"
+    r"|(?:ilk|eski|onceki) (?:surum|sistem|yapi|insaa|kod|proje|kurulum)\w*)\b"
 )
 
-# A single term must name a distinctive subject. Other terms need corroboration.
-SUBJECTS = set("""
-adb camofox context7 dictation docx gmail handover ipv4 ipv6 lacivert mcp
-pdf scrapling tailscale vscode whatsapp youtube
-""".split())
-COMMON = set("""
-about again also answer check claude code codex continue dxb every first from
-global have help holding last memory more needs next only please project read
-same session should task test that then this what where which with work write
-bana bellek bunu devam daha dosya evet gorev hafiza hangi hemen
-icin incele kontrol nasil neler neden olsun once oturum proje simdi sonra tamam
-tekrar tumunu yapalim yapar yazalim yeni
-""".split())
+# Require a dated filename entirely within a reviewed infrastructure vocabulary.
+# A date alone or a keyword in a label cannot establish scope.
+TOPICS = (
+    (re.compile(r"vscode-[0-9]+-[0-9]+-(?:skill|extension|update)"), {"vscode"}),
+    (re.compile(r"youtube-(?:(?:bot|wall|is|force|network|routing|fix|ip|ipv[46])-)*ipv[46]"),
+     {"youtube", "ipv4", "ipv6"}),
+    (re.compile(r"astra-comparison(?:-(?:filled|by|every|session|report|benchmark|results))*"),
+     {"astra", "comparison"}),
+)
 ALIASES = {
-    "arsiv": "archive", "arsive": "archive", "dikte": "dictation", "devir": "handover",
-    "dil": "language", "dili": "language", "karsilastirmasi": "comparison",
-    "gelir": "revenue", "karsilastirma": "comparison", "kota": "quota", "onay": "approval",
-    "rapor": "report", "reklam": "advertising", "telefon": "phone", "turkce": "turkish",
-    "tarayici": "browser", "arastirma": "research", "pdfs": "pdf",
+    "karsilastirmasi": "comparison", "karsilastirma": "comparison", "karsilastir": "comparison",
+    "compare": "comparison", "guncelleme": "update", "eklenti": "extension", "ag": "network",
 }
 
 
@@ -43,12 +37,25 @@ def _normalize(text):
 
 
 def _terms(text):
-    words = set()
-    for word in text.split():
-        word = ALIASES.get(word, word)
-        if word in SUBJECTS or (len(word) >= 4 and word not in COMMON and not word.isdigit()):
-            words.add(word)
-    return words
+    return {ALIASES.get(word, word) for word in text.split() if len(word) >= 4 or word in ALIASES}
+
+
+def _topic(name):
+    dated = re.fullmatch(r"(.+)-(\d{4}-\d{2}-\d{2})\.md", name)
+    if not dated:
+        return None
+    try:
+        if not date(2026, 11, 30) < date.fromisoformat(dated[2]) <= date.today():
+            return None
+    except ValueError:
+        return None
+    return next((words for pattern, words in TOPICS if pattern.fullmatch(dated[1])), None)
+
+
+def _relevant(query, topic):
+    if "astra" in topic:
+        return topic <= query
+    return bool(topic & query)
 
 
 def _candidates(index, query):
@@ -72,14 +79,15 @@ def _candidates(index, query):
         candidates = {}
         for line in data.decode().splitlines():
             link = LINK.fullmatch(line)
-            if not link or EARLIER.search(_normalize(line)):
+            if not link:
                 continue
             label, name, description = link.groups()
-            if name.lower() == "memory.md" or "](" in description:
+            topic = _topic(name)
+            if not topic or not _relevant(query, topic) or "](" in description or BUILD.search(_normalize(line)):
                 continue
             title = _terms(_normalize(label + " " + name[:-3]))
             hits = query & (title | _terms(_normalize(description)))
-            if len(hits) < 2 and not hits & SUBJECTS:
+            if not _relevant(hits, topic):
                 continue
             try:
                 note = os.stat(name, dir_fd=directory, follow_symlinks=False)
@@ -98,7 +106,7 @@ def suggestions(prompt: str, root: Path, *, index: Path | None = None) -> str:
         return ""
     text = _normalize(prompt)
     query = _terms(text)
-    if EARLIER.search(text) or (len(query) < 2 and not query & SUBJECTS):
+    if BUILD.search(text) or not any(_relevant(query, topic) for _, topic in TOPICS):
         return ""
     try:
         if index is None:
