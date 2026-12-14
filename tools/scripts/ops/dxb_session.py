@@ -1,15 +1,44 @@
 #!/usr/bin/env python3
 """Task hints and activity markers for the project's two interactive terminals."""
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
 import subprocess
 import sys
+import time
 
 from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_effort import apply_turn, choose
 from dxb_recall import suggestions
+
+
+RUNTIME = Path(f"/run/user/{os.getuid()}/dxb-astra")
+
+
+def handover_hint(sid):
+    """Read only this session's fresh footer. A hint never interrupts a command."""
+    try:
+        path = RUNTIME / (sid + ".json")
+        if not -5 <= time.time() - path.stat().st_mtime < 45:
+            return ""
+        state = json.loads(path.read_text())
+        pct = state.get("used_pct") if isinstance(state, dict) else None
+        if type(pct) not in (int, float) or not 45 <= pct <= 100:
+            return ""
+        level = 50 if pct >= 50 else 45
+        marker = RUNTIME / f"{sid}.handover-{level}"
+        if level == 45 and (RUNTIME / f"{sid}.handover-50").exists():
+            return ""
+        marker.touch(mode=0o600, exist_ok=False)
+    except (OSError, ValueError):
+        return ""
+    return (f"Astra context {pct}% (threshold {level}%). Read dxb-team3 §7 and handover.md. "
+            "Run ~/.local/bin/dxb-astra-handoff prepare from the project root now. "
+            "Finish the current phase including its hands. At the first clean break, "
+            "verify and hand over to a fresh Astra before starting another phase. "
+            "Keep the exact transcript and verify the receiver. Do not interrupt ongoing work.")
 
 
 EVENTS = {"Bash": "command", "exec_command": "command", "Edit": "edit", "Write": "edit",
@@ -70,6 +99,8 @@ def handle(client, data, registry):
         applied = apply_turn(sid, data.get("turn_id"), level)
         context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
                    "No runtime change confirmed. Use a matching writing or reasoning hand for substantial work.")]
+        if hint := handover_hint(sid):
+            context.append(hint)
         if not prompt.lstrip().startswith("WARM_PING"):
             if level == "xhigh":
                 context.append("Keep management separate from writing. Use high for substantial writers.")
@@ -88,6 +119,8 @@ def handle(client, data, registry):
         registry.observe(owner, "stop")
     elif event == "PostToolUse":
         registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data))
+        if client == "astra":
+            return handover_hint(sid)
     return ""
 
 
@@ -99,9 +132,10 @@ def main():
         raw = sys.stdin.buffer.read(2_000_001)
         if len(raw) > 2_000_000:
             return
-        text = handle(sys.argv[1], json.loads(raw), Registry(ROOT))
+        data = json.loads(raw)
+        text = handle(sys.argv[1], data, Registry(ROOT))
         if text:
-            print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": data["hook_event_name"],
                                                      "additionalContext": text}}))
     except (Conflict, KeyError, TypeError, ValueError, OSError, sqlite3.Error, subprocess.SubprocessError):
         print("DxB session hints unavailable. Verify local job status before any transfer.", file=sys.stderr)

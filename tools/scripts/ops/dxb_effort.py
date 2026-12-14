@@ -1,6 +1,7 @@
 """Choose reasoning effort locally and request a change for one running Codex turn."""
 
 import json
+import os
 from pathlib import Path
 import re
 import threading
@@ -95,6 +96,8 @@ def _update(session_id, turn_id, effort, deadline):
             return reply["result"]
 
     path = Path.home() / ".codex/app-server-control/app-server-control.sock"
+    if os.environ.get("DXB_ASTRA_INTERACTIVE") == "1":
+        path = Path(f"/run/user/{os.getuid()}/dxb-astra/interactive.sock")
     with unix_connect(str(path), open_timeout=remaining(), close_timeout=0.05, proxy=None) as ws:
         rpc(1, "initialize", {
             "clientInfo": {"name": "dxb_effort", "title": None, "version": "1"},

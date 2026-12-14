@@ -119,6 +119,36 @@ DRY_KILL="${FREEZE_GUARD_DRY_KILL:-0}"
 MEMINFO="${FREEZE_GUARD_MEMINFO:-/proc/meminfo}"
 WORKER_PIDFILE="${FREEZE_GUARD_WORKER_PIDFILE:-$HOME/.claude-mem/worker.pid}"
 
+# A managed server can be reparented on a restart. Confirm ownership using
+# its actual arguments plus the manager's PID record or the exact user unit.
+codex_service() {
+  local pid="$1" proc=/proc manager="$HOME/.codex/app-server-daemon" comm group record info
+  local -a argv=()
+  if [[ "$DRY_KILL" == 1 && -n "${FREEZE_GUARD_PROCS:-}" && -n "${FREEZE_GUARD_CODEX_FIXTURE:-}" ]]; then
+    proc="$FREEZE_GUARD_CODEX_FIXTURE"
+    manager="$proc"
+  fi
+  read -r comm 2>/dev/null < "$proc/$pid/comm" || return 1
+  [[ "$comm" == codex ]] || return 1
+  mapfile -d '' -t argv 2>/dev/null < "$proc/$pid/cmdline" || return 1
+  [[ "${argv[1]:-}" == app-server ]] || return 1
+  if [[ "${argv[2]:-}" == --listen && "${argv[3]:-}" == "unix:///run/user/$UID/dxb-astra/interactive.sock" ]]; then
+    while IFS= read -r group; do
+      [[ "$group" == */dxb-astra-interactive.service ]] && return 0
+    done 2>/dev/null < "$proc/$pid/cgroup"
+    return 1
+  elif [[ "${argv[2]:-}" == daemon && "${argv[3]:-}" == pid-update-loop ]]; then
+    record=daemon-updater.pid
+  elif [[ " ${argv[*]} " == *" --managed-daemon "* ]]; then
+    record=daemon.pid
+  else
+    return 1
+  fi
+  [[ -r "$manager/$record" ]] || return 1
+  info=$(< "$manager/$record") || return 1
+  [[ "$info" =~ ^[[:space:]]*\{[[:space:]]*\"pid\"[[:space:]]*:[[:space:]]*$pid([,\}]|[[:space:]]) ]]
+}
+
 process_table() { # pid ppid sid etimes stat args, one line per process
   if [[ -n "${FREEZE_GUARD_PROCS:-}" ]]; then cat -- "$FREEZE_GUARD_PROCS"
   else ps -weo pid=,ppid=,sid=,etimes=,stat=,args=; fi
@@ -238,6 +268,7 @@ run_once() {
         # parent; it hosts live sessions. It is never a widow.
         *"/.bun/bin/bun"*) : ;;
         *"kilo serve"* | *app-server* | *mcp*)
+          if [[ "$args" == *app-server* ]] && codex_service "$pid"; then continue; fi
           # Two kinds of evidence, kept apart in the log so a human reading it
           # can tell WHICH one convicted the process (B24).
           if is_reaper "$ppid"; then ghost_hosts+="$pid"$'\n'

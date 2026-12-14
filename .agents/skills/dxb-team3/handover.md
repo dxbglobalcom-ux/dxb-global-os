@@ -5,6 +5,38 @@ Read at the clean break (`dxb-team3` §7), not before. The text below stood in t
 For a transfer between Fable and Astra or a sudden quota stop, use `continuity.md`. The same-model
 terminal and clipboard steps below apply only to an ordinary Claude-to-Claude successor.
 
+## Astra to Astra on this workstation
+
+The same clean breaks in §7 apply. In a fresh interactive Bash shell at the checkout root,
+bare `codex` opens the separate workstation server. The explicit launcher is
+`~/.local/bin/dxb-astra-cli`. The current terminal keeps its original connection.
+A shared server restart need not interrupt that separate server. A new context needs a new
+terminal without `resume`. Use `resume UUID` only to reconnect to the same context.
+
+1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. The project hooks
+   can remind the lead at the two §7 thresholds if trusted and the footer is fresh. Check
+   `/hooks` after changes. Missing reminders do not replace the lead's own checks.
+2. Run `~/.local/bin/dxb-astra-handoff prepare` at the checkout root. The private file indexes
+   the exact source transcript and message lines. Distinguish the CEO's messages from injected
+   context. Read the relevant original lines, including corrections. Fill the four sections
+   described below, including current ownership, evidence, remaining work, next action, pending
+   decisions, the last verified revision and the predecessor's address if work was inherited.
+   Keep the original instructions at their indexed source. No credentials or raw transcript copies.
+3. At the clean break verify commits, commands, helpers, bench and report. Run `prepare` again,
+   review the refreshed note and run `~/.local/bin/dxb-astra-handoff seal --checked`.
+   A new user message, changed note or changed HEAD requires review and another seal.
+4. The engineer opens a fresh VS Code terminal as below, using the Astra launcher with one
+   prompt naming the exact source UUID and seal. Ask the successor to open dxb-team3, run
+   `~/.local/bin/dxb-astra-handoff read SOURCE_UUID`, check the cited original lines, assignment,
+   records and evidence, report what it inherits and wait for ownership. After review it runs
+   `~/.local/bin/dxb-astra-handoff receipt SOURCE_UUID --sha256 HASH --checked`. The sender
+   verifies `~/.local/bin/dxb-astra-handoff status` against that exact recipient and its reply.
+   For a registered job use the ready, offer and accept sequence in continuity.md with the
+   actual lane. A receipt proves review was recorded. It grants no ownership. On interruption
+   use the recovery checks in continuity.md. Do not revive the old lead in parallel.
+
+## Claude to Claude
+
 - **The handover** is done by the engineer, never the CEO
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->. A note in the scratchpad, in the author's
   own voice, whose first line tells the successor to open this door — `Skill("dxb-team3")` — before

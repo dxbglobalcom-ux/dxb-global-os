@@ -1,6 +1,7 @@
 """Synthetic turn selection and RPC tests. No connection to a running app server."""
 
 import json
+import os
 from pathlib import Path
 import sys
 import threading
@@ -74,6 +75,14 @@ class Protocol(unittest.TestCase):
         self.connect = mocked.start()
         self.ws = self.connect.return_value.__enter__.return_value
 
+    @patch.dict(os.environ, {"DXB_ASTRA_INTERACTIVE": "1"})
+    def test_private_socket_only(self):
+        self.ws.recv.side_effect = ['{"id":1,"result":{}}', '{"id":2,"result":{"status":"applied"}}']
+        self.assertTrue(effort.apply_turn(THREAD, TURN, "high"))
+        self.assertEqual((f"/run/user/{os.getuid()}/dxb-astra/interactive.sock",),
+                         self.connect.call_args.args)
+
+    @patch.dict(os.environ, {"DXB_ASTRA_INTERACTIVE": ""})
     def test_applied(self):
         self.ws.recv.side_effect = [
             '{"method":"notice"}', '{"id":1,"result":{}}', '{"id":8,"result":{}}',

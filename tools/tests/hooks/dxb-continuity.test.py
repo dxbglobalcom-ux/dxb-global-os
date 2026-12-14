@@ -47,6 +47,31 @@ class Jobs(unittest.TestCase):
                      hook_event_name=name, turn_id=str(uuid.uuid4()))
         return handle(client, {**event, **more}, self.reg)
 
+    def test_astra_context_is_local_and_warns_once_per_threshold(self):
+        import time
+        runtime = self.root / "runtime"
+        runtime.mkdir()
+        target = runtime / (self.a.split("/")[1]+".json")
+        def event():
+            return self.event(self.a, "PostToolUse", tool_name="Bash")
+        with patch("dxb_session.RUNTIME", runtime):
+            self.assertEqual(event(), "")
+            for pct in [True, -1, 44, 101, "50"]:
+                target.write_text(json.dumps({"used_pct": pct}))
+                self.assertEqual(event(), "")
+            target.write_text('{"used_pct":45}')
+            os.utime(target, (time.time()-50,)*2)
+            self.assertEqual(event(), "")
+            target.touch()
+            self.assertEqual(self.event(self.c, "PostToolUse", tool_name="Bash"), "")
+            self.assertIn("45%", event())
+            self.assertEqual(event(), "")
+            target.write_text('{"used_pct":52}')
+            self.assertEqual(self.event(self.a, "PostToolUse", agent_id="child"), "")
+            self.assertIn("clean break", event())
+            self.assertEqual(event(), "")
+            self.assertEqual(self.event(self.a, "Stop"), "")
+
     def test_round_trip(self):
         self.assertEqual(self.reg.opening(), "")
         self.assertFalse(self.reg.base.exists())

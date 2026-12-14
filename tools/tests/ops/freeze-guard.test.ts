@@ -24,7 +24,7 @@
 // value being asserted is the one it writes into /proc.
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -543,4 +543,38 @@ describe("freeze-guard — the claude-mem worker's own index is not stuck by age
       4_194_400, 4_194_401,
     ]);
   });
+});
+
+it("keeps owned Codex services while sweeping an abandoned server and lookalikes", () => {
+  const dir = mkdtempSync(join(tmpdir(), "dxb-services-"));
+  try {
+    const endpoint = `unix:///run/user/${process.getuid!()}/dxb-astra/interactive.sock`;
+    const cases = [
+      ["codex", "app-server", "--listen", "unix://", "--managed-daemon"],
+      ["codex", "app-server", "daemon", "pid-update-loop"],
+      ["codex", "app-server", "--listen", endpoint],
+      ["codex", "app-server", "--listen", endpoint],
+      ["codex", "app-server", "--listen", "unix://", "--managed-daemon"],
+      ["bash", "-c", "codex app-server --managed-daemon"],
+      ["codex", "app-server"],
+    ];
+    const rows = cases.map((args, i) => {
+      const pid = String(9000000 + i);
+      mkdirSync(join(dir, pid));
+      writeFileSync(join(dir, pid, "comm"), args[0] + "\n");
+      writeFileSync(join(dir, pid, "cmdline"), args.join("\0") + "\0");
+      writeFileSync(join(dir, pid, "cgroup"), i === 2 ? "0::/app.slice/dxb-astra-interactive.service\n" : "0::/other.scope\n");
+      return `${pid} 1 ${pid} 60 Sl ${args.join(" ")}`;
+    });
+    writeFileSync(join(dir, "daemon.pid"), '{"pid":9000000}');
+    writeFileSync(join(dir, "daemon-updater.pid"), '{"pid":9000001}');
+    writeFileSync(join(dir, "rows"), rows.join("\n") + "\n");
+    runGuard({ FREEZE_GUARD_PROCS: join(dir, "rows"), FREEZE_GUARD_CODEX_FIXTURE: dir,
+      FREEZE_GUARD_LOG: join(dir, "log") });
+    expect(readFileSync(join(dir, "log"), "utf8").match(/900000\d/g)).toEqual([
+      "9000003", "9000004", "9000005", "9000006",
+    ]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
