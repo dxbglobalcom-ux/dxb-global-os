@@ -1,7 +1,8 @@
 // How a case of piece 19's T1 acts on what os.fn_fixed() guards (its SPEC §5): as the owner of os, on a session of the
 // installer's past the bench's guard, in UTC, in one transaction rolled back however the case ends — the house's road
 // (shape/fixtures/the-owners-acts.ts), with its acts, statements and read-backs as they are: each act in a savepoint of
-// its own; an accepted row read back whole by its key; an UPDATE or a DELETE with no read-back held to one row. One
+// its own; an accepted row read back whole by its key; an UPDATE or a DELETE held to one row, read back or not — a
+// write of the value a row already holds that touched no row would read back the same row all the same. One
 // thing is this road's own, and is why it stands beside that one: a refusal at which the server names no constraint is
 // said by its message. A guard raises naming no constraint (SPEC §2 decision 22), and a case accepts its refusal only
 // with its SQLSTATE and the guard's own words — the guard, the column, the table; a refusal at a constraint is said as
@@ -65,8 +66,8 @@ const theSameRow = (read: Row, row: Row): boolean =>
 /**
  * One statement in a savepoint of its own — the house's `tried`, but for the words of a refusal: ACCEPTED, and what it
  * did stays; or the refusal, undone. A taken statement is held to the rows it must touch — `touches`, or one for an
- * UPDATE or a DELETE with no read-back — and one with a read-back is read back by its key at once, whole. Any failure
- * but the server's refusal is thrown.
+ * UPDATE or a DELETE, with a read-back too — and one with a read-back is read back by its key at once, whole. Any
+ * failure but the server's refusal is thrown.
  */
 async function said(client: Client, statement: Statement, touches?: number): Promise<string> {
   const [sql, values, readBack]: readonly [string, readonly unknown[], ReadBack?] = typeof statement === "string" ? [statement, []] : statement;
@@ -81,7 +82,7 @@ async function said(client: Client, statement: Statement, touches?: number): Pro
     throw refusal;
   }
   await client.query("release savepoint an_act");
-  const mustTouch = touches ?? (readBack === undefined && ONE_ROW_UNLESS_SAID.has(done.command) ? 1 : undefined);
+  const mustTouch = touches ?? (ONE_ROW_UNLESS_SAID.has(done.command) ? 1 : undefined);
   if (mustTouch !== undefined && done.rowCount !== mustTouch) return `${ACCEPTED}, but touched ${String(done.rowCount)} rows`;
   if (readBack === undefined) return ACCEPTED;
   const columns = Object.keys(readBack.key);

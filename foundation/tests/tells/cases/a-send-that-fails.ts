@@ -14,16 +14,19 @@ import { asWritten, theEvent, told, type Told } from "../fixtures/the-writer.ts"
 // Piece 19's SPEC §5 T4.6 — a send that fails (§2 decisions 13 and 16; SPEC §3). Each on its own, in a transaction of
 // the owner's where the door has already done its work — a brand written — the writer is called for that brand: the
 // send's two policies dropped (42501), the day's partition detached (23514), the platform's table locked by another
-// session (55P03, back within the quarter second, the session's own lock_timeout as it was). In each the event is written
+// session (55P03 — the writer seen waiting for that lock, and back; the session's own lock_timeout as it was; the bound
+// itself, 250ms, is read exactly in cases/a-stand-in-sender.ts). In each the event is written
 // all the same with look_failed saying the server's code, and the door's earlier work stands. What is not caught: a
 // statement's time run out during the send (57014) — the door's work is undone with it. The event's own row is not
-// bounded: the actor's row held by another session for a second is waited out. A session with row security switched
+// bounded: the actor's row held by another session is waited out — let go only once the writer is seen waiting, and
+// waiting still after twice the send's bound. A wait is seen, not timed: another session reads the writer's own process
+// in pg_stat_activity. A session with row security switched
 // off, and sessions at the two far time zones: the send lands, in the day the platform keeps. Said as a limit, with its
 // case (SPEC §7): a caller whose own wait for a lock is shorter waits the quarter second for the send. Every
 // transaction is rolled back; one the server dooms is seen doomed.
 
 /** The door's earlier work in its transaction — a brand under the case's key 1 — and what the door then tells the writer of it. */
-async function theDoorsEarlierWork(owner: Client, K: (n: number) => string): Promise<{ brand: Row; said: Told; topic: string }> {
+export async function theDoorsEarlierWork(owner: Client, K: (n: number) => string): Promise<{ brand: Row; said: Told; topic: string }> {
   const brand = company(K(1), "brand");
   const acts: Act[] = [["the door's earlier work: a brand", aRowOfTheShape("companies", brand), ACCEPTED]];
   expect(await answered(owner, acts)).toEqual(asExpected(acts));
@@ -37,7 +40,7 @@ async function expectTheDoorsWorkStanding(owner: Client, made: number, said: Tol
 }
 
 /** `work` while another session of the installer's — a member of the platform table's owner — holds realtime.messages in ACCESS EXCLUSIVE mode; let go however the work ends. */
-const whileTheTableIsLocked = <T>(work: () => Promise<T>): Promise<T> =>
+export const whileTheTableIsLocked = <T>(work: () => Promise<T>): Promise<T> =>
   onTheInstance(async (holder) => {
     await holder.query("begin");
     try {
@@ -49,24 +52,64 @@ const whileTheTableIsLocked = <T>(work: () => Promise<T>): Promise<T> =>
     }
   });
 
-/** `work` while another session of the owner's holds the principal's row FOR UPDATE, let go after `forMs` — the work begun before the wait. */
-const whileItsRowIsHeld = <T>(principal: string, forMs: number, work: () => Promise<T>): Promise<T> =>
-  onTheInstance(async (holder) => {
-    await holder.query("begin");
-    let open = true;
-    try {
-      await holder.query("set local role os_owner");
-      await holder.query("select 1 from os.principals p where p.id = $1 for update", [principal]);
-      const working = work();
-      working.catch(() => undefined);
-      await new Promise((resolve) => setTimeout(resolve, forMs));
-      open = false;
-      await holder.query("rollback");
-      return await working;
-    } finally {
-      if (open) await holder.query("rollback");
-    }
+/** `work` begun — its failure left to whoever awaits it — and whether it has ended. */
+function begun<T>(work: () => Promise<T>): { working: Promise<T>; over: () => boolean } {
+  let ended = false;
+  const working = work().finally(() => {
+    ended = true;
   });
+  working.catch(() => undefined);
+  return { working, over: () => ended };
+}
+
+/** Whether a process waits for a lock, as pg_stat_activity says it. */
+const WAITS_FOR_A_LOCK = "select a.wait_event_type = 'Lock' from pg_catalog.pg_stat_activity a where a.pid = $1";
+
+/** Whether the server process `backend` is read waiting for a lock before its work is over: asked again and again on the watcher's session — in no transaction, each statement a reading of its own — until it is seen or the work has ended. */
+async function seenWaiting(watcher: Client, backend: unknown, over: () => boolean): Promise<boolean> {
+  while (!over()) {
+    if ((await valueOf(watcher, WAITS_FOR_A_LOCK, [backend])) === true) return true;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  return false;
+}
+
+/** `work` on the server process `backend`, begun under the eye of a session of its own: what it answered, and whether that process was read waiting for a lock before the work was over. */
+const watched = <T extends object>(backend: unknown, work: () => Promise<T>): Promise<T & { waited: boolean }> =>
+  onTheInstance(async (watcher) => {
+    const { working, over } = begun(work);
+    const waited = await seenWaiting(watcher, backend, over);
+    return { ...(await working), waited };
+  });
+
+/**
+ * `work` — the writer's, on the server process `backend` — while another session of the owner's holds the principal's row FOR
+ * UPDATE: let go only once a third session has read that process waiting for a lock and, half a second later — twice
+ * the send's bound — waiting still. What the work answered, beside the two readings.
+ */
+const whileItsRowIsHeld = <T>(principal: string, backend: unknown, work: () => Promise<T>): Promise<{ answered: T; waiting: boolean[] }> =>
+  onTheInstance((watcher) =>
+    onTheInstance(async (holder) => {
+      await holder.query("begin");
+      let open = true;
+      try {
+        await holder.query("set local role os_owner");
+        await holder.query("select 1 from os.principals p where p.id = $1 for update", [principal]);
+        const { working, over } = begun(work);
+        const atFirst = await seenWaiting(watcher, backend, over);
+        await holder.query("select pg_catalog.pg_sleep(0.5)");
+        const still = await seenWaiting(watcher, backend, over);
+        open = false;
+        await holder.query("rollback");
+        return { answered: await working, waiting: [atFirst, still] };
+      } finally {
+        if (open) await holder.query("rollback");
+      }
+    }),
+  );
+
+/** A session's server process, as the server numbers it: what another session looks for in pg_stat_activity. */
+const backendOf = (session: Client): Promise<unknown> => valueOf(session, "select pg_catalog.pg_backend_pid()");
 
 /** What `work` answered, and how many milliseconds it took. */
 async function timed<T>(work: () => Promise<T>): Promise<{ answered: T; ms: number }> {
@@ -100,10 +143,10 @@ export function aSendThatFails(aCase: Step): void {
     }),
   );
 
-  aCase("T4.6 a send that fails — the day's partition detached by the installer, in a transaction rolled back (the instrument: a row of today the installer writes is refused, 23514 no partition found): after the door's earlier work the writer answers, the event written with look_failed 23514, no look on the brand's topic, and the brand standing", LOOK_MS, async () => {
-    const partition = await theDaysPartition();
-    expect(partition).toMatch(/^realtime\.messages_\w+$/);
+  aCase("T4.6 a send that fails — the day's partition, asked inside the transaction it is detached in, detached by the installer, in a transaction rolled back (the instrument: a row of today the installer writes is refused, 23514 no partition found): after the door's earlier work the writer answers, the event written with look_failed 23514, no look on the brand's topic, and the brand standing", LOOK_MS, async () => {
     await asTheOwner(async (owner) => {
+      const partition = await theDaysPartition(owner);
+      expect(partition).toMatch(/^realtime\.messages_\w+$/);
       await owner.query("reset role");
       await owner.query(`alter table realtime.messages detach partition ${partition}`);
       const control: Act[] = [["a row of today, written by the installer", "insert into realtime.messages (topic, extension, private, event, payload) values ('os:t4-6-2', 'broadcast', true, 'look', '{}')", '23514 no partition of relation "messages" found for row']];
@@ -116,19 +159,22 @@ export function aSendThatFails(aCase: Step): void {
     });
   });
 
-  aCase("T4.6 a send that fails — realtime.messages locked by another session: with the session's own lock_timeout set to three seconds, the writer is back within the bound — a quarter second at least, two seconds at most — the event written with look_failed 55P03, and the session's lock_timeout reads 3s after it; said as a limit (SPEC §7), a caller whose own bound is 100ms waits the quarter second all the same, 55P03, its bound reading 100ms after; on the plain road, the table let go, the session's 3s reads 3s after the call and the event's look is written; the brand stands, and the one look on its topic is the plain road's", LOOK_MS, () =>
+  aCase("T4.6 a send that fails — realtime.messages locked by another session: with the session's own lock_timeout set to three seconds, the writer's own process is read by a third session waiting for a lock, and the writer is back — within a quarter second at least and two seconds at most, a band that says only that the wait ended: the bound itself, 250ms, is read exactly in the stand-in sender's case — the event written with look_failed 55P03, and the session's lock_timeout reads 3s after it; said as a limit (SPEC §7), a caller whose own bound is 100ms is seen waiting and waits the quarter second all the same, 55P03, its bound reading 100ms after; on the plain road, the table let go, the session's 3s reads 3s after the call and the event's look is written; the brand stands, and the one look on its topic is the plain road's", LOOK_MS, () =>
     asTheOwner(async (owner) => {
       const { brand, said, topic } = await theDoorsEarlierWork(owner, keysOf(6, 3));
       const itsBound = (): Promise<unknown> => valueOf(owner, "show lock_timeout");
+      const itsBackend = await backendOf(owner);
       await owner.query("set local lock_timeout = '3s'");
-      const locked = await whileTheTableIsLocked(() => timed(() => told(owner, said)));
+      const locked = await whileTheTableIsLocked(() => watched(itsBackend, () => timed(() => told(owner, said))));
       expect(await itsBound(), "after the send given up").toBe("3s");
       await owner.query("set local lock_timeout = '100ms'");
-      const shorter = await whileTheTableIsLocked(() => timed(() => told(owner, said)));
+      const shorter = await whileTheTableIsLocked(() => watched(itsBackend, () => timed(() => told(owner, said))));
       expect(await itsBound(), "a shorter bound, after the send given up").toBe("100ms");
       await owner.query("set local lock_timeout = '3s'");
       const plain = await timed(() => told(owner, said));
       expect(await itsBound(), "on the plain road").toBe("3s");
+      expect({ locked: locked.waited, shorter: shorter.waited }, "each seen waiting for a lock").toEqual({ locked: true, shorter: true });
+      // Liveness only — the wait ended, and not at once: what the bound is, the stand-in sender's case reads.
       expect({ locked: locked.ms >= 250 && locked.ms <= 2_000, shorter: shorter.ms >= 250 && shorter.ms <= 2_000 }, `${locked.ms} ms, ${shorter.ms} ms`).toEqual({ locked: true, shorter: true });
       await expectTheDoorsWorkStanding(owner, locked.answered, said, "55P03", brand);
       expect(await theEvent(owner, shorter.answered)).toEqual([asWritten(shorter.answered, said, "55P03")]);
@@ -168,12 +214,12 @@ export function aSendThatFails(aCase: Step): void {
     ).toEqual({ brand: [], events: [], looks: [] });
   });
 
-  aCase("T4.6 the event's own row is not bounded — the actor's row held FOR UPDATE by another session for a second, the caller's lock_timeout three seconds: the writer waits it out — back after nine tenths of a second at least — and the event is written, look_failed empty, the brand standing", LOOK_MS, () =>
+  aCase("T4.6 the event's own row is not bounded — the actor's row held FOR UPDATE by another session, the caller's lock_timeout twenty seconds, a ceiling that says only that the wait must end: the holder lets go only after a third session has read the writer's own process waiting for a lock, and waiting still half a second later — twice the send's bound; the writer waits it out, and the event is written, look_failed empty, the brand standing", LOOK_MS, () =>
     asTheOwner(async (owner) => {
       const { brand, said } = await theDoorsEarlierWork(owner, keysOf(6, 5));
-      await owner.query("set local lock_timeout = '3s'");
-      const waited = await whileItsRowIsHeld(THE_TESTS_ACTOR, 1_000, () => timed(() => told(owner, said)));
-      expect(waited.ms, "waited out").toBeGreaterThanOrEqual(900);
+      await owner.query("set local lock_timeout = '20s'");
+      const waited = await whileItsRowIsHeld(THE_TESTS_ACTOR, await backendOf(owner), () => told(owner, said));
+      expect(waited.waiting, "seen waiting for a lock, and half a second later still").toEqual([true, true]);
       await expectTheDoorsWorkStanding(owner, waited.answered, said, null, brand);
     }),
   );
@@ -191,12 +237,13 @@ export function aSendThatFails(aCase: Step): void {
     }),
   );
 
-  aCase("T4.6 sessions at the two far time zones, Pacific/Kiritimati (UTC+14) and Etc/GMT+12 (UTC-12): in each the writer's look lands, look_failed empty, in the day the platform keeps — the day's partition, where a row the installer writes in UTC goes — at the true time: its inserted_at is the transaction's start as UTC reads it, where the session's own reading of that start is not; the session's zone still reads as set after the call", LOOK_MS, async () => {
-    const partition = await theDaysPartition();
+  aCase("T4.6 sessions at the two far time zones, Pacific/Kiritimati (UTC+14) and Etc/GMT+12 (UTC-12): in each the writer's look lands, look_failed empty, in the day the platform keeps — the day's partition, where a row the installer writes in UTC goes, asked inside the same transaction — at the true time: its inserted_at is the transaction's start as UTC reads it, where the session's own reading of that start is not; the session's zone still reads as set after the call", LOOK_MS, async () => {
     for (const [nth, zone] of [[7, "Pacific/Kiritimati"], [8, "Etc/GMT+12"]] as const) {
       await asTheOwner(async (owner) => {
-        const { brand, said, topic } = await theDoorsEarlierWork(owner, keysOf(6, nth));
         await owner.query(`set local timezone = '${zone}'`);
+        // Asked under the far zone: the session comes back the owner's, in that zone — the brand's insert and the zone read below would say otherwise.
+        const partition = await theDaysPartition(owner);
+        const { brand, said, topic } = await theDoorsEarlierWork(owner, keysOf(6, nth));
         const { answered: made, written } = await writtenOn(owner, [topic], () => told(owner, said));
         expect(written, zone).toEqual([aPrivateBroadcast(topic, "look", { id: written[0]?.id })]);
         await expectTheDoorsWorkStanding(owner, made, said, null, brand);

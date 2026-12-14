@@ -31,7 +31,6 @@ select l.relation::pg_catalog.regclass::pg_catalog.text || ' ' || l.mode || ' gr
 
 export function aBurst(aCase: Step): void {
   aCase(`T4.7 a burst: ${A_BURST} events in one transaction, each through the writer, for one brand — ${A_BURST} numbers, each its own; ${A_BURST} looks on the brand's topic, each a private row whose payload is its id alone; every event's look_failed empty; and the lock the sending transaction holds, read from pg_locks by its own process before anything of the table is read — from inside it and from a session of its own: realtime.messages RowExclusiveLock and the day's partition RowExclusiveLock, each granted`, LOOK_MS, async () => {
-    const partition = await theDaysPartition();
     const K = keysOf(7, 1);
     await asTheOwner(async (owner) => {
       const setUp: Act[] = [["set-up: a brand", aRowOfTheShape("companies", company(K(1), "brand")), ACCEPTED]];
@@ -49,6 +48,8 @@ export function aBurst(aCase: Step): void {
         return byCodeUnit(await columnOf(other, ITS_LOCKS, [itsProcess]));
       });
       await owner.query("set local role os_owner");
+      // The day is this transaction's own, asked once its locks are read: no midnight lies between the sends and it.
+      const partition = await theDaysPartition(owner);
       expect({ held, seenFromOutside }).toEqual({
         held: [`realtime.messages RowExclusiveLock granted=true`, `${partition} RowExclusiveLock granted=true`],
         seenFromOutside: [`realtime.messages RowExclusiveLock granted=true`, `${partition} RowExclusiveLock granted=true`],

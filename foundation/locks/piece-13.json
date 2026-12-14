@@ -25,7 +25,7 @@
     "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
     "foundation/tests/auditor/cases/before-the-call.ts": "53855242152d31bc1ad8ea9ef4b09d6de2d35957",
-    "foundation/tests/auditor/cases/it-reads.ts": "5ca3bd45ac0c90e92aa9ad084f2b899afad14f45",
+    "foundation/tests/auditor/cases/it-reads.ts": "39529dfc18da10d708b3aebe368db0fdf5478625",
     "foundation/tests/auditor/cases/it-writes-nothing.ts": "2fc833c6bd84b49ed6d259121e54782b31636739",
     "foundation/tests/auditor/cases/outside.ts": "6ad8569fc6e09a091047bd0d66c4d57a211db8c2",
     "foundation/tests/auditor/cases/the-call.ts": "b99feaf2221dbf7f1427a739cf046630a44eadfc",
@@ -41,7 +41,7 @@
     "foundation/tests/auditor/fixtures/the-lists.ts": "51f607b013d5a657eecc37fd972367438a65b06c",
     "foundation/tests/auditor/fixtures/the-module.ts": "2cc0e58dc4952c4189fc3518b0622533f5d552e1",
     "foundation/tests/auditor/fixtures/the-outside.ts": "fb5385b683d3f8034bc594e84779a2de0a6ce22d",
-    "foundation/tests/auditor/fixtures/the-rows.ts": "0c2ad731a6f4a957646e4707c805b3ad4ad058d0",
+    "foundation/tests/auditor/fixtures/the-rows.ts": "fe8e591b22453fc535d702af732ee192e9348bbf",
     "foundation/tests/auditor/fixtures/the-superuser.ts": "5f57696c0535490164da6abf544845ab2206fb2b",
     "foundation/tests/auditor/fixtures/the-writes.ts": "1dfece86d9a7668cc664e4644fd05f0ee96fc9a8",
     "foundation/tests/auditor/fixtures/throwaway-logins.ts": "d07a18df7b24828b5ceb35163d6f60f01f648335",
@@ -453,7 +453,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again in the finally of the try that plants them — the installer's own count of them, each thing planted once, all of them standing once planted and none after",
+      "name": "§7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again in the finally of the try that plants them — the planted alert, the event it names and the planted word each removed by its key, one row each — the installer's own count of them, each thing planted once, all of them standing once planted and none after",
       "count": 1
     },
     {
@@ -461,7 +461,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 3 the partition: a row planted through os_clock.job is read by the auditor in its partition os_clock.job_common and through its table alike; the planted rows taken out in the finally of the try that plants them, none standing after",
+      "name": "§7.4 item 3 the partition: a row planted through os_clock.job is read by the auditor in its partition os_clock.job_common and through its table alike; the planted rows taken out in the finally of the try that plants them — the alert, its event and the word one row each — none standing after",
       "count": 1
     },
     {

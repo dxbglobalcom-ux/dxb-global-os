@@ -9,7 +9,9 @@ import { benchCommand, guarded, logins, tailOf } from "../roles/fixtures/bench-c
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { asExpected, committed } from "../shape/fixtures/the-owners-acts.ts";
 import { aBurst } from "./cases/a-burst.ts";
+import { aFailedSendCommitted } from "./cases/a-failed-send-committed.ts";
 import { aSendThatFails } from "./cases/a-send-that-fails.ts";
+import { aStandInSender } from "./cases/a-stand-in-sender.ts";
 import { aWordAnEventNames } from "./cases/a-word-an-event-names.ts";
 import { delivery } from "./cases/delivery.ts";
 import { theWriter } from "./cases/the-writer.ts";
@@ -19,12 +21,13 @@ import { THE_TESTS_ACTOR, THE_UNNAMED_WORD, THE_WORD, aWord, theActorWritten } f
 // Piece 19's SPEC §5 T4 on its second instance — the one where words of the test's own are committed first, and said
 // as that: the catalogue's file holds no word, so from then on every `chain up` of this instance is red by T4.3's
 // second half, and the one run here is that case's. Here: T4.3's second half (a word an event names cannot leave), T4.5
-// the writer's plain road, T4.6 a send that fails, T4.7 a burst, T4.8 delivery. One module on an instance made for it:
+// the writer's plain road, T4.6 a send that fails — with a stand-in sender, which reads the send's bound exactly and
+// raises what no real send does, and once through a commit — T4.7 a burst, T4.8 delivery. One module on an instance made for it:
 // it begins with `fresh` and ends with `down`. The set-up — the instance, the real chain, the logins, his identity bound
 // by the bench's `ceo` (piece 16), the instance's API address and keys read from the bench, the words and the test's
 // actor committed — is ordered steps: once one has failed, the later ones fail at once and do nothing. The cases are in
 // order but are not steps of one another: each runs once the set-up stood, on rows and topics of its own; the writer's
-// cases roll back, the delivery cases and the word's case commit what they need — rows that stay on the instance, which
+// cases roll back, the delivery cases, the word's case and the send seen through a commit commit what they need — rows that stay on the instance, which
 // is the test's own (SPEC §7) — and every client a case opens it closes.
 
 const step = orderedSteps();
@@ -92,6 +95,8 @@ describe("piece 19 — what the system tells, on a fresh instance where words of
   aWordAnEventNames(aCase);
   theWriter(aCase);
   aSendThatFails(aCase);
+  aStandInSender(aCase);
+  aFailedSendCommitted(aCase);
   aBurst(aCase);
   delivery(aCase);
 

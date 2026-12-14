@@ -10,7 +10,8 @@ import { APR, FEB, JAN, MAR, authority, channel, clientsRow, company, contact, i
 // once written, and an end written once, never ahead. Each refusal is said with its SQLSTATE and the guard's own words
 // — the guard, the column, the table (piece 19 §2 decision 22) — through the guards' road (fixed/fixtures). What stays
 // stage 2's ending door's — one identity's rows that overlap in time — is held beside it as it is, named for it. Each
-// is the owner's act in a transaction rolled back: nothing of it stays.
+// is the owner's act in a transaction rolled back: nothing of it stays. The table a case makes is keyed onto
+// os.channel_uses ON DELETE RESTRICT, as every key onto a guarded table is from piece 19 on (its SPEC §2 decision 7).
 
 const BY_USE = "os.t1_11_by_use";
 
@@ -32,7 +33,7 @@ export function heldSincePiece19(aCase: Step): void {
         `set-up: the table ${BY_USE}`,
         `create table ${BY_USE} (company_id uuid not null, use_id uuid not null,
           constraint t1_11_by_use_company_fkey foreign key (company_id) references os.companies (id),
-          constraint t1_11_by_use_fkey foreign key (company_id, use_id) references os.channel_uses (company_id, id))`,
+          constraint t1_11_by_use_fkey foreign key (company_id, use_id) references os.channel_uses (company_id, id) on delete restrict)`,
         ACCEPTED,
       ],
       ["set-up: a record of the use, by its company and key", [`insert into ${BY_USE} (company_id, use_id) values ($1, $2)`, [K(1), K(7)]], ACCEPTED, 1],

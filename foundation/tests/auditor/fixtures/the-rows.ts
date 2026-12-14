@@ -28,7 +28,10 @@
 // sessions. So the owner takes the two rows out as only the owner can — by changing the table, the limit piece 19 names
 // (its SPEC §7, "switched off and on inside one transaction"): each keeper's trigger switched off, the row removed by
 // key, the trigger said again `enable always`, in the one transaction of the take-out, first of all, before the
-// principal the event names; then the word. A take-out that fails leaves each trigger as it was, with the rest.
+// principal the event names; then the word. The event's key is the table's own to give, so it is read through the
+// planted alert, which names it: the event is removed under that number and no other — another event of the planted
+// word would stand, and stop the word's removal loudly. A take-out that fails leaves each trigger as it was, with the
+// rest; it answers how many rows the three removals touched, for the case to hold at one each.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
@@ -61,7 +64,7 @@ const PLANTED_BOOK = "a0d0a0d0-0000-4000-8000-000000000026";
 const PLANTED_MAKER = "a0d0a0d0-0000-4000-8000-000000000027";
 const PLANTED_MODEL = "a0d0a0d0-0000-4000-8000-000000000028";
 
-/** The word, and the alert's key, the case plants in what the system tells (piece 19), each the module's own; the event is found by its word. */
+/** The word, and the alert's key, the case plants in what the system tells (piece 19), each the module's own; the event is found through its alert. */
 const PLANTED_WORD = "aud.planted";
 const PLANTED_ALERT = "a0d0a0d0-0000-4000-8000-000000000031";
 
@@ -110,14 +113,26 @@ const AS_THE_INSTALLER = [
      values (1000000, 'aud-planted.sql', 'schema', repeat('a', 64), now(), 'postgres', '1')`,
 ];
 
+/** How many rows the take-out's three removals of what the system tells touched: the planted alert, the event it names, the planted word. */
+export type KeptRowsTakenOut = { alert: number | null; event: number | null; word: number | null };
+
+/**
+ * The planted alert, the event it names and the planted word taken out by the owner, on its session, inside the
+ * take-out's transaction: each keeper's trigger switched off, the row removed by its key, the trigger said `enable
+ * always` again. The event's number is read from the alert as it is removed; where no alert stood, no event is asked.
+ */
+async function theKeptRowsTakenOut(owner: Client): Promise<KeptRowsTakenOut> {
+  await owner.query("alter table os.alerts disable trigger alerts_kept");
+  const alert = await owner.query<{ event_id: string }>(`delete from os.alerts where id = '${PLANTED_ALERT}' returning event_id::pg_catalog.text`);
+  await owner.query("alter table os.alerts enable always trigger alerts_kept");
+  await owner.query("alter table os.events disable trigger events_kept");
+  const event = await owner.query("delete from os.events where id = $1::pg_catalog.int8", [alert.rows[0]?.event_id ?? null]);
+  await owner.query("alter table os.events enable always trigger events_kept");
+  const word = await owner.query(`delete from os.event_types where slug = '${PLANTED_WORD}'`);
+  return { alert: alert.rowCount, event: event.rowCount, word: word.rowCount };
+}
+
 const TAKEN_OUT_BY_THE_OWNER = [
-  "alter table os.alerts disable trigger alerts_kept",
-  `delete from os.alerts where id = '${PLANTED_ALERT}'`,
-  "alter table os.alerts enable always trigger alerts_kept",
-  "alter table os.events disable trigger events_kept",
-  `delete from os.events where type = '${PLANTED_WORD}'`,
-  "alter table os.events enable always trigger events_kept",
-  `delete from os.event_types where slug = '${PLANTED_WORD}'`,
   "delete from os_clock.job where name = 'aud_queue'",
   "delete from os_clock.job_dependency where child_name = 'aud_queue'",
   "delete from os_clock.schedule where name = 'aud_queue'",
@@ -161,10 +176,26 @@ export const plantARowInEveryTable = async (): Promise<void> => {
   await asTheInstaller(...AS_THE_INSTALLER);
 };
 
-/** The take-out, by key: the owner's transaction, then — whatever the owner's did — the installer's. Takes what stands of a plant made whole, in part or not at all. */
-export const takeThePlantedRowsOut = async (): Promise<void> => {
+/**
+ * The take-out, by key: the owner's transaction — the three kept rows first, then the rest — then, whatever the
+ * owner's did, the installer's. Takes what stands of a plant made whole, in part or not at all, and answers how many
+ * rows the three kept removals touched: one each after a plant made whole.
+ */
+export const takeThePlantedRowsOut = async (): Promise<KeptRowsTakenOut> => {
   try {
-    await asTheOwner(...TAKEN_OUT_BY_THE_OWNER);
+    return await onTheInstance(async (owner) => {
+      await owner.query("begin");
+      try {
+        await owner.query("set local role os_owner");
+        const kept = await theKeptRowsTakenOut(owner);
+        for (const statement of TAKEN_OUT_BY_THE_OWNER) await owner.query(statement);
+        await owner.query("commit");
+        return kept;
+      } catch (failure) {
+        await owner.query("rollback").catch(() => undefined);
+        throw failure;
+      }
+    });
   } finally {
     await asTheInstaller(...TAKEN_OUT_BY_THE_INSTALLER);
   }

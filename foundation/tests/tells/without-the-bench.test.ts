@@ -1,13 +1,16 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { builtAtRunTime, callsOf, verbsWriting, type Named } from "./fixtures/reading-a-function-file.ts";
 import { THE_ROOT } from "./fixtures/the-root.ts";
 
 // Piece 19's SPEC §5 T4.10 — one writer, one sender (§2 decision 19) and the guard's first form (decision 9) — and
-// T4.9's half that needs no instance, read from the root's own files, db/: nothing started, nothing connected. A file is
-// read as the server runs it: its comments taken off — `--` to the end of the line and `/* … */` — wherever no
-// single-quoted text is open; what is left, string literals included, is its code: a statement built in a literal is
-// still found. The names are spelled here by hand from the contract; the files are read whole.
+// T4.9's half that needs no instance, read from the root's own files, db/: nothing started, nothing connected. One
+// writer and one sender are read as the server reads a name (fixtures/reading-a-function-file.ts): in every spelling it
+// takes for one — quoted, spaced, broken over lines, a comment between — a statement held in a literal still found,
+// and closed where a text cannot be read: a function file that runs a statement built at run time is refused. The
+// keeper's making and a grant are read with a file's comments taken off — `--` to the end of the line and `/* … */` —
+// wherever no single-quoted text is open. The names are spelled here by hand from the contract; the files are read whole.
 
 const textOf = (...path: string[]): string => readFileSync(join(THE_ROOT, ...path), "utf8");
 
@@ -38,28 +41,109 @@ function codeOf(text: string): string {
   return code;
 }
 
-/** The code of each file of a directory that `holds` finds something in, as `<directory>/<file>`. */
-const filesWhereIn = (directory: "schema" | "functions", holds: (code: string) => boolean): string[] =>
-  filesOf(directory).filter((name) => holds(codeOf(textOf(directory, name)))).map((name) => `${directory}/${name}`);
+/** The files of a directory whose text `holds` finds something in, as `<directory>/<file>`. */
+const filesWhere = (directory: "schema" | "functions", holds: (text: string) => boolean): string[] =>
+  filesOf(directory).filter((name) => holds(textOf(directory, name))).map((name) => `${directory}/${name}`);
 
-/** A call or a naming of the one sender: `os.broadcast(`. */
-const NAMES_THE_SENDER = /\bos\.broadcast\s*\(/i;
+/** The same, of each file's code — its comments taken off. */
+const filesWhereIn = (directory: "schema" | "functions", holds: (code: string) => boolean): string[] => filesWhere(directory, (text) => holds(codeOf(text)));
 
-/** Every way a statement writes rows into os.<table>, each by its verb: insert into, update, delete from, merge into, truncate (a list among its tables too), copy … from. */
-const WAYS_OF_WRITING = (table: string): readonly (readonly [verb: string, matcher: RegExp])[] => [
-  ["insert", new RegExp(`\\binsert\\s+into\\s+os\\.${table}\\b`, "i")],
-  ["update", new RegExp(`\\bupdate\\s+(?:only\\s+)?os\\.${table}\\b`, "i")],
-  ["delete", new RegExp(`\\bdelete\\s+from\\s+(?:only\\s+)?os\\.${table}\\b`, "i")],
-  ["merge", new RegExp(`\\bmerge\\s+into\\s+(?:only\\s+)?os\\.${table}\\b`, "i")],
-  ["truncate", new RegExp(`\\btruncate\\s+(?:table\\s+)?(?:only\\s+)?(?:[a-z_][a-z0-9_.]*\\s*,\\s*)*os\\.${table}\\b`, "i")],
-  ["copy", new RegExp(`\\bcopy\\s+os\\.${table}\\b[^;]*\\bfrom\\b`, "i")],
+/** The three tables of 0015, the one sender, and the two relations a message row is written through — the view of 0005 and the platform's table behind it, a day's partition of it too — each by its schema and its name, spelled by hand. */
+const EVENTS: Named = ["os", "events"];
+const ALERTS: Named = ["os", "alerts"];
+const EVENT_TYPES: Named = ["os", "event_types"];
+const THE_SENDER: Named = ["os", "broadcast"];
+const THE_VIEW: Named = ["os", "realtime_messages"];
+const THE_PLATFORMS_TABLE: Named = ["realtime", /^messages(_\w+)?$/];
+
+/** The eight files of db/functions as piece 19 leaves them: a reading that did not read them read nothing. */
+const THE_EIGHT = ["broadcast.sql", "fn_actor.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "liveness_beat.sql"];
+
+/** A made-up function file in the house's form, one statement in its body: what a control hands the reading. */
+const aFileOf = (statement: string): string =>
+  [
+    "-- a door of the control's own: insert into os.events, os.broadcast(…) and execute are said here, in a comment",
+    "create or replace function os.fn_made_up(topic pg_catalog.text) returns pg_catalog.void",
+    "  language plpgsql security definer set search_path = pg_catalog, pg_temp",
+    "as $door$",
+    "begin",
+    `  ${statement}`,
+    "end",
+    "$door$;",
+    "revoke all on function os.fn_made_up(pg_catalog.text) from public;",
+    "grant execute on function os.fn_made_up(pg_catalog.text) to os_engine;",
+    "",
+  ].join("\n");
+
+/** The spellings the server takes for <schema>.<name> — and the name left bare, which a changed search path would make it. */
+const spellingsOf = (schema: string, name: string): readonly (readonly [what: string, spelled: string])[] => [
+  ["plain", `${schema}.${name}`],
+  ["in capitals", `${schema.toUpperCase()}.${name.toUpperCase()}`],
+  ["quoted", `"${schema}"."${name}"`],
+  ["its schema quoted", `"${schema}".${name}`],
+  ["its name quoted", `${schema}."${name}"`],
+  ["spaced", `${schema} . ${name}`],
+  ["broken over lines", `${schema}\n    .\n    ${name}`],
+  ["a comment between", `${schema}/* a */./* b */${name}`],
+  ["a nested comment between", `${schema} /* a /* nested */ still the comment */ . ${name}`],
+  ["a line comment between", `${schema} -- a\n    . -- b\n    ${name}`],
+  ["the database before it", `postgres.${schema}.${name}`],
+  ["left bare", name],
 ];
 
-/** The verbs by which a code writes into os.<table>. */
-const verbsWriting = (code: string, table: string): string[] => WAYS_OF_WRITING(table).filter(([, matcher]) => matcher.test(code)).map(([verb]) => verb);
+/** One statement of each way of writing rows, around the relation as it is spelled, and the verb the reading must answer for it. */
+const WRITES: readonly (readonly [verb: string, statement: (relation: string) => string])[] = [
+  ["insert", (relation) => `insert into ${relation} (x) values (1);`],
+  ["update", (relation) => `update ${relation} set x = 1;`],
+  ["update", (relation) => `update only (${relation}) set x = 1;`],
+  ["delete", (relation) => `delete from only ${relation} where x = 1;`],
+  ["merge", (relation) => `merge into ${relation} t using os.liveness s on true when matched then delete;`],
+  ["truncate", (relation) => `truncate table os.liveness, only ${relation} cascade;`],
+  ["copy", (relation) => `copy ${relation} (x) from stdin;`],
+];
 
-/** The three tables of 0015. */
-const THE_THREE = ["events", "alerts", "event_types"] as const;
+/** One call of a routine, around its name as it is spelled: the bracket at once, after a space, after a line and a comment. */
+const CALLS: readonly ((routine: string) => string)[] = [
+  (routine) => `perform ${routine}(topic, 'look', '{}'::pg_catalog.jsonb);`,
+  (routine) => `perform ${routine} (topic, 'look', '{}'::pg_catalog.jsonb);`,
+  (routine) => `perform ${routine}\n    -- its arguments\n    (topic, 'look', '{}'::pg_catalog.jsonb);`,
+];
+
+/** The controls the reading misses — a write of the relation under each spelling of it by each statement — each said `<spelling>, <verb>: <statement>`; none when every one is found by its verb alone. */
+const writesMissed = (relation: Named, schema: string, name: string): string[] =>
+  spellingsOf(schema, name).flatMap(([what, spelled]) =>
+    WRITES.filter(([verb, statement]) => verbsWriting(aFileOf(statement(spelled)), relation).join(" ") !== verb).map(([verb, statement]) => `${what}, ${verb}: ${statement(spelled)}`),
+  );
+
+/** The same of a routine's calls: each spelling of it under each call, found once. */
+const callsMissed = (routine: Named, schema: string, name: string): string[] =>
+  spellingsOf(schema, name).flatMap(([what, spelled]) => CALLS.filter((call) => callsOf(aFileOf(call(spelled)), routine) !== 1).map((call) => `${what}: ${call(spelled)}`));
+
+/** A statement that builds what it runs, or is spelled past the reading, and what the reading says of the file that holds it — spelled by hand. */
+const BUILT: readonly (readonly [statement: string, said: string[]])[] = [
+  ["execute 'insert into ' || the_table || ' (x) values (1)';", ["execute"]],
+  ["EXECUTE said;", ["execute"]],
+  ["execute\n    -- a comment between\n    said using topic;", ["execute"]],
+  ["open found for execute said;", ["execute"]],
+  ["execute format('insert into %I.%I (x) values (1)', 'os', 'events');", ["execute", "format("]],
+  ["said := pg_catalog.format('insert into %I.%I (x) values (1)', 'os', 'events');", ["format("]],
+  ['said := "pg_catalog" . "format" /* a */ (\'%s\', topic);', ["format("]],
+  ["perform pg_catalog.query_to_xml('select os.' || 'broadcast(''os:x'', ''look'', ''{}'')', true, true, '');", ["query_to_xml("]],
+  ["perform 1 from pg_catalog.ts_stat('select ' || said);", ["ts_stat("]],
+  ['insert into U&"os".U&"\\0065vents" (x) values (1);', ['U&"']],
+];
+
+/** Statements that write no row of os.events, call no sender and build nothing: the reading says nothing of the file that holds one. */
+const NOT_ITS_OWN: readonly string[] = [
+  "perform 1 from os.events e where e.id = 1 for update of e;",
+  "copy os.events to stdout;",
+  'insert into "OS"."Events" (x) values (1);',
+  "insert into os_clock.events (x) values (1);",
+  "-- insert into os.events (x) values (1); perform os.broadcast(topic, 'look', '{}'); execute said;\n  /* update os.events set x = 1; /* os.broadcast( */ execute said; */ null;",
+  "insert into os.liveness (id) values ('x') on conflict (id) do update set kind = 'lane';",
+  "perform pg_catalog.broadcast('10.0.0.0/8'::pg_catalog.inet);",
+  'perform "OS".broadcast(topic);',
+];
 
 /** The making of os.fn_keep, `create function` or `create or replace function`. */
 const MAKES_THE_KEEPER = /\bcreate\s+(?:or\s+replace\s+)?function\s+os\.fn_keep\s*\(/i;
@@ -91,25 +175,45 @@ const THE_REVOKES: readonly (readonly [directory: "schema" | "functions", file: 
 ];
 
 describe("piece 19 — what the system tells, read from its files, without the bench", () => {
-  it("T4.10 one sender: no file of db/functions names os.broadcast( outside its comments but fn_look.sql — which calls it once — and broadcast.sql, which makes it. The instrument: the matcher finds the sender in a text that calls it, a comment's mention of it is no naming, and a literal's is", () => {
-    expect(filesWhereIn("functions", (code) => NAMES_THE_SENDER.test(code))).toEqual(["functions/broadcast.sql", "functions/fn_look.sql"]);
-    expect(codeOf(textOf("functions", "fn_look.sql")).match(new RegExp(NAMES_THE_SENDER.source, "gi"))).toEqual(["os.broadcast("]);
-    expect(NAMES_THE_SENDER.test(codeOf("begin perform os.broadcast (topic, 'look', '{}'); end"))).toBe(true);
-    expect(NAMES_THE_SENDER.test(codeOf("-- says look through os.broadcast(topic, …)\n/* os.broadcast( */ select 1;"))).toBe(false);
-    expect(NAMES_THE_SENDER.test(codeOf("execute 'select os.broadcast($1, $2, $3)';"))).toBe(true);
+  it("T4.10 one sender: no file of db/functions calls os.broadcast, in any spelling the server takes for it, but fn_look.sql — which calls it once — and broadcast.sql, which makes it; and none but broadcast.sql writes into a relation a message row is written through — it inserts into the view os.realtime_messages, and none names the platform's table realtime.messages or a day's partition of it. The instrument: the sender's call under twelve spellings of its name by three forms of the call, and a write of the view, of the table and of a partition under twelve spellings by seven statements, each found; a comment's mention, a nested comment's, pg_catalog's own broadcast and another schema's are no call, and a literal's is", () => {
+    expect(filesOf("functions")).toEqual(expect.arrayContaining(THE_EIGHT));
+    expect(filesWhere("functions", (text) => callsOf(text, THE_SENDER) > 0)).toEqual(["functions/broadcast.sql", "functions/fn_look.sql"]);
+    expect(callsOf(textOf("functions", "fn_look.sql"), THE_SENDER)).toBe(1);
+    const writers = (relation: Named): string[] => filesWhere("functions", (text) => verbsWriting(text, relation).length > 0);
+    expect(writers(THE_VIEW)).toEqual(["functions/broadcast.sql"]);
+    expect(verbsWriting(textOf("functions", "broadcast.sql"), THE_VIEW)).toEqual(["insert"]);
+    expect(writers(THE_PLATFORMS_TABLE)).toEqual([]);
+    expect(callsMissed(THE_SENDER, "os", "broadcast")).toEqual([]);
+    expect(writesMissed(THE_VIEW, "os", "realtime_messages")).toEqual([]);
+    expect(writesMissed(THE_PLATFORMS_TABLE, "realtime", "messages")).toEqual([]);
+    expect(writesMissed(THE_PLATFORMS_TABLE, "realtime", "messages_2026_12_14")).toEqual([]);
+    expect([spellingsOf("os", "broadcast").length, CALLS.length, WRITES.length], "the controls tried: spellings, calls, statements").toEqual([12, 3, 7]);
+    expect(NOT_ITS_OWN.map((statement) => callsOf(aFileOf(statement), THE_SENDER))).toEqual(NOT_ITS_OWN.map(() => 0));
+    expect(callsOf(aFileOf("execute 'select os.broadcast($1, $2, $3)' using topic, 'look', '{}'::pg_catalog.jsonb;"), THE_SENDER)).toBe(1);
   });
 
-  it("T4.10 one writer: no file of db/functions writes into os.events or os.alerts but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: each way of writing — insert into, update, delete from, merge into, truncate (also in a list), copy … from — is found in a text that holds it, and a trigger naming truncate on a table is no truncate", () => {
-    const writers = (directory: "schema" | "functions", table: string): string[] => filesWhereIn(directory, (code) => verbsWriting(code, table).length > 0);
-    expect(writers("functions", "events")).toEqual(["functions/fn_event.sql"]);
-    expect(writers("functions", "alerts")).toEqual(["functions/fn_event.sql"]);
-    expect(writers("functions", "event_types")).toEqual([]);
-    const theWriters = codeOf(textOf("functions", "fn_event.sql"));
-    expect(THE_THREE.map((table) => `${table}: ${verbsWriting(theWriters, table).join(" ") || "nothing"}`)).toEqual(["events: insert", "alerts: insert", "event_types: nothing"]);
-    for (const table of THE_THREE) expect(writers("schema", table), table).toEqual([]);
+  it("T4.10 one writer: no file of db/functions writes into os.events or os.alerts, in any spelling the server takes for the name, but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: for each of the three tables a write under twelve spellings of its name — plain, in capitals, quoted whole and by halves, spaced, broken over lines, a comment, a nested comment and a line comment between, the database before it, left bare — by seven statements — insert into, update, update only (…), delete from only, merge into, truncate in a list, copy … from — each found by its verb; a statement held in a literal is found; a read, a copy out, another relation of the name in capitals or in another schema, a comment's mention and a trigger naming truncate on a table are no write", () => {
+    const writers = (directory: "schema" | "functions", table: Named): string[] => filesWhere(directory, (text) => verbsWriting(text, table).length > 0);
+    expect(writers("functions", EVENTS)).toEqual(["functions/fn_event.sql"]);
+    expect(writers("functions", ALERTS)).toEqual(["functions/fn_event.sql"]);
+    expect(writers("functions", EVENT_TYPES)).toEqual([]);
+    const theWriters = textOf("functions", "fn_event.sql");
+    expect([EVENTS, ALERTS, EVENT_TYPES].map((table) => `${String(table[1])}: ${verbsWriting(theWriters, table).join(" ") || "nothing"}`)).toEqual(["events: insert", "alerts: insert", "event_types: nothing"]);
+    for (const table of [EVENTS, ALERTS, EVENT_TYPES]) expect(writers("schema", table), String(table[1])).toEqual([]);
+    expect(writesMissed(EVENTS, "os", "events")).toEqual([]);
+    expect(writesMissed(ALERTS, "os", "alerts")).toEqual([]);
+    expect(writesMissed(EVENT_TYPES, "os", "event_types")).toEqual([]);
     const everyWay = "insert into os.events values (1); update only os.events set x = 1; delete from os.events; merge into os.events e using s on true when matched then delete; truncate table os.alerts, os.events; copy os.events from stdin;";
-    expect(verbsWriting(everyWay, "events")).toEqual(["insert", "update", "delete", "merge", "truncate", "copy"]);
-    expect(verbsWriting("create trigger events_kept before update or delete or truncate on os.events for each statement execute function os.fn_keep();", "events")).toEqual([]);
+    expect(verbsWriting(everyWay, EVENTS)).toEqual(["insert", "update", "delete", "merge", "truncate", "copy"]);
+    expect(verbsWriting(aFileOf("perform pg_catalog.query_to_xml('insert into os.events (x) values (1) returning x', true, true, '');"), EVENTS)).toEqual(["insert"]);
+    expect(NOT_ITS_OWN.map((statement) => verbsWriting(aFileOf(statement), EVENTS).join(" "))).toEqual(NOT_ITS_OWN.map(() => ""));
+    expect(verbsWriting("create trigger events_kept before update or delete or truncate on os.events for each statement execute function os.fn_keep();", EVENTS)).toEqual([]);
+  });
+
+  it("T4.10 closed where it cannot read: no file of db/functions runs a statement built at run time — none says PL/pgSQL's execute, none calls format(, and none calls query_to_xml( or ts_stat(, which run a text as a query — and none spells a name in Unicode escapes: a write or a send such a file made, the reading of names could not follow, so the file is refused whatever it builds. The instrument: execute alone, in capitals, a comment after it, behind open … for; format( with its schema, quoted and spaced; execute format(; query_to_xml( and ts_stat( over a text glued together; a name in U&\"…\" — each said by what the file holds; and a grant's `execute on function`, which every made-up file carries, is none", () => {
+    expect(filesOf("functions").flatMap((name) => builtAtRunTime(textOf("functions", name)).map((found) => `${name}: ${found}`))).toEqual([]);
+    expect(BUILT.map(([statement]) => builtAtRunTime(aFileOf(statement)))).toEqual(BUILT.map(([, said]) => said));
+    expect(NOT_ITS_OWN.map((statement) => builtAtRunTime(aFileOf(statement)))).toEqual(NOT_ITS_OWN.map(() => []));
   });
 
   it("T4.10 the first form is the whole form (decision 9): 0015-what-the-system-tells.sql is the first schema file that makes os.fn_keep(), and the keeper's text in the last that makes it equals db/functions/fn_keep.sql's, byte for byte, from the word function to the closing tag of its body — each read whole, from `function os.fn_keep()` to `$guard$`. The instrument: the same reading of fn_keep.sql with one character of its body changed is not equal, and a text that makes no keeper reads as nothing", () => {

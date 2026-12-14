@@ -8,8 +8,6 @@
 import type { Client } from "pg";
 import type { Message } from "../../broadcast/fixtures/the-door.ts";
 import { valueOf } from "../../chain/fixtures/looking.ts";
-import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
-import { rolledBack } from "../../separation/fixtures/attempts-forms.ts";
 
 export type { Message };
 
@@ -37,12 +35,21 @@ export async function writtenOn<T>(session: Client, topics: readonly string[], a
   return { answered, written: after.filter((row) => !before.some((stood) => stood.id === row.id)) };
 }
 
-/** The day's partition of realtime.messages by its name with its schema — where a row the installer writes in UTC goes — asked in a transaction of its own, rolled back. */
-export const theDaysPartition = (): Promise<string> =>
-  onTheInstance((installer) =>
-    rolledBack(installer, async () => {
-      await installer.query("set local timezone = 'UTC'");
-      const into = "insert into realtime.messages (topic, extension, private, event, payload) values ('os:t4-the-day', 'broadcast', true, 'look', '{}')";
-      return String(await valueOf(installer, `${into} returning tableoid::pg_catalog.regclass::pg_catalog.text`));
-    }),
-  );
+/**
+ * The day's partition of realtime.messages by its name with its schema — where a row the installer writes in UTC goes —
+ * asked on the owner's session inside the transaction a case judges, so that the day is that transaction's own and no
+ * midnight lies between the asking and the judging. The session leaves the owner's role and its own zone to write the
+ * row, all in a savepoint that is rolled back: the row, its lock on the table, the role and the zone are as they were.
+ */
+export async function theDaysPartition(session: Client): Promise<string> {
+  await session.query("savepoint the_day");
+  try {
+    await session.query("reset role");
+    await session.query("set local timezone = 'UTC'");
+    const into = "insert into realtime.messages (topic, extension, private, event, payload) values ('os:t4-the-day', 'broadcast', true, 'look', '{}')";
+    return String(await valueOf(session, `${into} returning tableoid::pg_catalog.regclass::pg_catalog.text`));
+  } finally {
+    await session.query("rollback to savepoint the_day");
+    await session.query("release savepoint the_day");
+  }
+}

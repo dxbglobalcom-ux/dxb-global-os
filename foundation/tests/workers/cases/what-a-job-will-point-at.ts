@@ -14,6 +14,8 @@ import { book, inserted, jobType, keysOf, seatRole, slugsOf } from "../fixtures/
 // TYPE is empty too — so with the two keys alone a job with no type may pin a book of any type: the hazard. The whole
 // table therefore carries a check, `book_id is null or job_type_id is not null`: a job with no type pins no book
 // (decision 14, said for piece 20). Every key and the check are named by the case, so a refusal is judged at its name.
+// The pair's key stands onto a table os.fn_fixed() guards, and is said ON DELETE RESTRICT: piece 19's rule for every
+// later piece (its SPEC §2 decision 7).
 
 /**
  * A job's table of os the case makes, `os.<name>`: its type, which may be empty, and the book it pins — the type by a
@@ -22,7 +24,7 @@ import { book, inserted, jobType, keysOf, seatRole, slugsOf } from "../fixtures/
  */
 export const aJobsTable = (name: string, withTheCheck = true): string => `create table os.${name} (job_type_id uuid, book_id uuid,
   constraint ${name}_job_type_fkey foreign key (job_type_id) references os.job_types (id),
-  constraint ${name}_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id)${
+  constraint ${name}_fkey foreign key (book_id, job_type_id) references os.books (id, job_type_id) on delete restrict${
     withTheCheck ? `,\n  constraint ${name}_book_needs_a_type_check check (book_id is null or job_type_id is not null)` : ""
   })`;
 

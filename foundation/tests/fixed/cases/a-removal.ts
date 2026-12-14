@@ -150,6 +150,7 @@ export function aRemoval(aCase: Step): void {
     await actedOut(acts, async (owner) => {
       expect(await byKeys(owner, "os.relationships", [K(4), K(5), aside(4), aside(5)])).toEqual([clientOf, partnership]);
       expect(await byKeys(owner, "os.tools", [K(9), K(10), aside(9), aside(10)])).toEqual([granted, needed]);
+      expect(await byKeys(owner, "os.tools", [K(9), aside(9)]), "after the writing that does not read the moving: the granted tool as it was, none under the key aside").toEqual([granted]);
       expect(await byKeys(owner, "os.books", [K(12), aside(12)])).toEqual([version]);
       expect(await byKeys(owner, "os.model_makers", [K(13), aside(13)])).toEqual([itsMaker]);
     });

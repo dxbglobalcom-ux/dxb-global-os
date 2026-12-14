@@ -7,7 +7,7 @@ import { asTheAuditor } from "../fixtures/the-auditor.ts";
 import { definitionsOn, grantsOn, labelsOn, policiesOn, viewDefinitionOn } from "../fixtures/the-catalogue.ts";
 import { FUNCTIONS, RELATIONS, SCHEMAS, THE_CHAINS_POLICIES, THE_ENUM, THE_PARTITION, THE_VIEW, THE_VIEWS_DEFINITION, signatureOf } from "../fixtures/the-lists.ts";
 import { LOOK_MS, type Step } from "../fixtures/the-module.ts";
-import { PLANTED, QUEUE_STATS_PARTITION, countOn, countsOn, plantARowInEveryTable, plantedStillStanding, takeThePlantedRowsOut } from "../fixtures/the-rows.ts";
+import { PLANTED, QUEUE_STATS_PARTITION, countOn, countsOn, plantARowInEveryTable, plantedStillStanding, takeThePlantedRowsOut, type KeptRowsTakenOut } from "../fixtures/the-rows.ts";
 import { countAsTheSuperuser } from "../fixtures/the-superuser.ts";
 
 // SPEC §7.4 item 3: it reads everything — every relation of the list, counted against a superuser session after a
@@ -22,11 +22,15 @@ async function countsAsTheSuperuser(): Promise<string[]> {
   return counts;
 }
 
+/** What the take-out's three removals of what the system tells must touch — the planted alert, the event it names, the planted word: one row each, spelled by hand. */
+const ONE_EACH: KeptRowsTakenOut = { alert: 1, event: 1, word: 1 };
+
 /** The view's refusal at its owner's half, met by every session that holds SELECT on the view itself — a superuser's among them. */
 const AT_THE_OWNERS_HALF = "refused 42501 permission denied for table messages";
 
 export function itReads(aCase: Step): void {
-  aCase("§7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again in the finally of the try that plants them — the installer's own count of them, each thing planted once, all of them standing once planted and none after", 3 * LOOK_MS, async () => {
+  aCase("§7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again in the finally of the try that plants them — the planted alert, the event it names and the planted word each removed by its key, one row each — the installer's own count of them, each thing planted once, all of them standing once planted and none after", 3 * LOOK_MS, async () => {
+    let takenOut: KeptRowsTakenOut | undefined;
     try {
       await plantARowInEveryTable();
       expect(await plantedStillStanding()).toBe(PLANTED);
@@ -41,12 +45,14 @@ export function itReads(aCase: Step): void {
       // The partition of the case's own is read through its table alone: the auditor holds nothing on it.
       expect(await asTheAuditor((client) => rolledBack(client, () => countOn(client, QUEUE_STATS_PARTITION)))).toBe("refused 42501 permission denied for table aud_queue_stats_planted");
     } finally {
-      await takeThePlantedRowsOut();
+      takenOut = await takeThePlantedRowsOut();
     }
+    expect(takenOut, "the three kept rows, each removed by its key").toEqual(ONE_EACH);
     expect(await plantedStillStanding()).toBe(0);
   });
 
-  aCase(`§7.4 item 3 the partition: a row planted through ${THE_PARTITION.of} is read by the auditor in its partition ${THE_PARTITION.name} and through its table alike; the planted rows taken out in the finally of the try that plants them, none standing after`, 2 * LOOK_MS, async () => {
+  aCase(`§7.4 item 3 the partition: a row planted through ${THE_PARTITION.of} is read by the auditor in its partition ${THE_PARTITION.name} and through its table alike; the planted rows taken out in the finally of the try that plants them — the alert, its event and the word one row each — none standing after`, 2 * LOOK_MS, async () => {
+    let takenOut: KeptRowsTakenOut | undefined;
     try {
       await plantARowInEveryTable();
       expect(await plantedStillStanding()).toBe(PLANTED);
@@ -54,8 +60,9 @@ export function itReads(aCase: Step): void {
       expect(read).toEqual([await countAsTheSuperuser(THE_PARTITION.of), await countAsTheSuperuser(THE_PARTITION.name)]);
       expect(read.map(Number).every((count) => count >= 1)).toBe(true);
     } finally {
-      await takeThePlantedRowsOut();
+      takenOut = await takeThePlantedRowsOut();
     }
+    expect(takenOut, "the three kept rows, each removed by its key").toEqual(ONE_EACH);
     expect(await plantedStillStanding()).toBe(0);
   });
 

@@ -116,7 +116,7 @@ export function anEventsRules(aCase: Step): void {
     }),
   );
 
-  aCase(`T4.4 the payload's forms, by direct writes as the owner — taken: ${TAKEN_PAYLOADS.map(([what]) => what).join("; ")}; refused 23514 events_payload_check, never as a path's error: ${REFUSED_PAYLOADS.map(([what]) => what).join("; ")}; none at all refused 23502; the taken payloads read back, by the case's actor, in order. The instrument: the server's own count of each sized payload — 1,024 and 1,025 bytes, and 1,104 bytes that are 592 characters`, LOOK_MS, () =>
+  aCase(`T4.4 the payload's forms, by direct writes as the owner — taken: ${TAKEN_PAYLOADS.map(([what]) => what).join("; ")}; refused 23514 events_payload_check, never as a path's error: ${REFUSED_PAYLOADS.map(([what]) => what).join("; ")}; none at all refused 23502; the taken payloads read back, by the case's actor, in order — and the number of twenty digits as the server's own text of it, digit for digit, which a number read back into JavaScript does not hold. The instrument: the server's own count of each sized payload — 1,024 and 1,025 bytes, and 1,104 bytes that are 592 characters`, LOOK_MS, () =>
     asTheOwner(async (owner) => {
       const K = keysOf(4, 2);
       const written = (payload: string | null) => intoTheLog({ type: THE_WORD, actor_id: K(1), payload });
@@ -128,6 +128,8 @@ export function anEventsRules(aCase: Step): void {
       ];
       expect(await answered(owner, acts)).toEqual(asExpected(acts));
       expect(await theCasesEvents(owner, K(1), "t.payload")).toEqual(TAKEN_PAYLOADS.map(([, payload]) => ({ payload: JSON.parse(payload) })));
+      // JSON.parse reads 12345678901234567890 and its neighbour as one number: the server's text of it is judged.
+      expect(await valueOf(owner, "select t.payload ->> 'big' from os.events t where t.actor_id = $1 and t.payload ? 'big'", [K(1)])).toBe("12345678901234567890");
       const measured = async (payload: string) => valueOf(owner, "select pg_catalog.octet_length($1::pg_catalog.jsonb::pg_catalog.text) || ' bytes, ' || pg_catalog.length($1::pg_catalog.jsonb::pg_catalog.text) || ' characters'", [payload]);
       expect([await measured(aPayloadOf(1024)), await measured(aPayloadOf(1025)), await measured(TWO_BYTE_LETTERS)]).toEqual([
         "1024 bytes, 1024 characters",

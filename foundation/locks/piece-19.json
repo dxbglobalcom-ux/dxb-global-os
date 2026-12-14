@@ -57,7 +57,7 @@
     "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
     "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
-    "foundation/tests/fixed/cases/a-removal.ts": "563c527ecdbd8bae3cf5aa7b9b7a643c1bb3866c",
+    "foundation/tests/fixed/cases/a-removal.ts": "89362322a596596c5348365f45530331a3b2f972",
     "foundation/tests/fixed/cases/a-row-that-stood-before-its-guard.ts": "223a831552b392699b60ca28e6a4746e94aeaf2b",
     "foundation/tests/fixed/cases/always.ts": "7b9bc9e1e5dc33ef2b3318ec5bd9b049a5b04c49",
     "foundation/tests/fixed/cases/an-end.ts": "1a211ae1068f47a3febd16b0a5c4566aa6f8c2a4",
@@ -68,7 +68,7 @@
     "foundation/tests/fixed/cases/the-guard-hung-wrongly.ts": "ed907bdfb397a85f6f77562131078f56fb302892",
     "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
     "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
-    "foundation/tests/fixed/fixtures/the-guards-road.ts": "05173d039275c124360b3b659b16903963486a24",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
     "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
     "foundation/tests/fixed/what-stands-fixed-on-a-fresh-instance.test.ts": "69347c48c2c07f6a91fe46ae82c099a9400aeffe",
     "foundation/tests/fixed/without-the-bench.test.ts": "dc33485ff35dd7057e01f06e5a45286bd1f8dc97",
@@ -102,10 +102,12 @@
     "foundation/tests/snapshot/fixtures/the-chains.ts": "3a54661dc58832afbcdf5ad2ba2483778e33c13e",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
-    "foundation/tests/tells/cases/a-burst.ts": "63d8e90f7f741861d3f6217c2b5ac2687c6fa73d",
-    "foundation/tests/tells/cases/a-send-that-fails.ts": "6e1b5523c25369ed5bb078c9d3c18417bcd10d3d",
+    "foundation/tests/tells/cases/a-burst.ts": "ada969be74ab6f6beafd0de6baa6e20e74b92721",
+    "foundation/tests/tells/cases/a-failed-send-committed.ts": "0f1fda065c9a26642882d6f1fb51d0a4fe67cff8",
+    "foundation/tests/tells/cases/a-send-that-fails.ts": "beb90970578a9d6b21e7187749448f14044d8897",
+    "foundation/tests/tells/cases/a-stand-in-sender.ts": "65a39ba588a986acb771e59d995c83adb9a6ba84",
     "foundation/tests/tells/cases/a-word-an-event-names.ts": "60f20bad3412de18dcd0140dabe2a3ae1efa603c",
-    "foundation/tests/tells/cases/an-events-rules.ts": "51542ebcf3b412cc659ada7f698e5237567ddcd9",
+    "foundation/tests/tells/cases/an-events-rules.ts": "c7e010753dcebc13c71220323e71589e0ddb77b9",
     "foundation/tests/tells/cases/delivery.ts": "5c04999800f06d68d1bbee357f6c1e101d88efb0",
     "foundation/tests/tells/cases/nobody-but-the-owner.ts": "643a72238c86f271659a18ea6ebbd019dbf63a78",
     "foundation/tests/tells/cases/the-catalogue.ts": "754cbdf2d3359c3c5703c76a5387ca03f70feb96",
@@ -113,14 +115,15 @@
     "foundation/tests/tells/cases/the-triggers.ts": "b6d3ddc7f60dfb2ffcd85c13da8b61a319a285a8",
     "foundation/tests/tells/cases/the-writer.ts": "bdfd6032ac5b06f1f7e613afb0e5221934ca8c0e",
     "foundation/tests/tells/cases/what-the-owner-can-still-do.ts": "94e12683af2acea41bba7da429d4b1242030d67a",
+    "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
     "foundation/tests/tells/fixtures/the-keeper.ts": "b5e87da172c3b3797236275eb8539683f8550216",
-    "foundation/tests/tells/fixtures/the-looks.ts": "bdd6a041f7982230637ac5933caed5d9f5481a29",
+    "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
     "foundation/tests/tells/fixtures/the-root.ts": "c7861d22615ca642e395e161330c9d4439c14993",
     "foundation/tests/tells/fixtures/the-rows.ts": "d2baba1b7c5663934470524868976d561d912909",
     "foundation/tests/tells/fixtures/the-writer.ts": "61071bb916af1f05b9df5aba4c15bf05b3553f7d",
     "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts": "ca4eb061d76d3257ec813b20f6d356c8243b26c0",
-    "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "f8745698a327a4c73535849fe20b99298423a396",
-    "foundation/tests/tells/without-the-bench.test.ts": "a5abb4b68d0133cf294382ad0c56b580423f069e",
+    "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "1f70b658f89639cb08cecfa4e53adfd50daa0b8e",
+    "foundation/tests/tells/without-the-bench.test.ts": "aedd6a00ba45d2291df7693b25a46a028e6b1514",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "c3720955a15501878c59aaaefd2d4bea6bcbcbc6",
     "foundation/tests/workers/cases/nobody-but-the-owner-over-every-login.ts": "5c8be67a21217fc96b3a210f2198a65b54043350",
@@ -137,7 +140,7 @@
     "foundation/tests/workers/cases/the-seat-roles.ts": "37b9e16db13fce02d85cb39209a2665b214a5978",
     "foundation/tests/workers/cases/the-tools.ts": "214952e4899d5170ff364d9dd5946cdd80ca59ca",
     "foundation/tests/workers/cases/what-a-book-needs.ts": "163094d4a4cab230b5c87ab2747d5f8dd16f3922",
-    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "00506ccb527d9c730ce2d289481e31c576617e2c",
+    "foundation/tests/workers/cases/what-a-job-will-point-at.ts": "98abce6ad548e90a60e20d9ac7bdc9bd900f2bd4",
     "foundation/tests/workers/cases/what-a-part-will-point-at.ts": "0d7b9fb2440fe96c5249cf8cc380f61d458f7f71",
     "foundation/tests/workers/cases/what-stays-open-once-written.ts": "23a66e033ad6e15b2e38c844674871f151a7b1f7",
     "foundation/tests/workers/cases/what-stays-open.ts": "8a2becec714b94a49558276174cd4933191944b8",
@@ -478,7 +481,7 @@
       "suite": [
         "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4.4 the payload's forms, by direct writes as the owner — taken: the empty object; texts, numbers, true, false and null; a uuid, a hash, a slug and an instant; a text of sixty-four characters; one of sixty-four with a line break inside; one of sixty-four two-byte letters; 1,024 bytes as the server prints it; refused 23514 events_payload_check, never as a path's error: an object inside; an empty object inside; a list inside; an empty list inside; a text of sixty-five characters; one of sixty-five with a line break inside; one of sixty-five two-byte letters; 1,025 bytes as the server prints it; 592 characters that are 1,104 bytes; a list; an empty list; a number; a text; true; JSON's null; none at all refused 23502; the taken payloads read back, by the case's actor, in order. The instrument: the server's own count of each sized payload — 1,024 and 1,025 bytes, and 1,104 bytes that are 592 characters",
+      "name": "T4.4 the payload's forms, by direct writes as the owner — taken: the empty object; texts, numbers, true, false and null; a uuid, a hash, a slug and an instant; a text of sixty-four characters; one of sixty-four with a line break inside; one of sixty-four two-byte letters; 1,024 bytes as the server prints it; refused 23514 events_payload_check, never as a path's error: an object inside; an empty object inside; a list inside; an empty list inside; a text of sixty-five characters; one of sixty-five with a line break inside; one of sixty-five two-byte letters; 1,025 bytes as the server prints it; 592 characters that are 1,104 bytes; a list; an empty list; a number; a text; true; JSON's null; none at all refused 23502; the taken payloads read back, by the case's actor, in order — and the number of twenty digits as the server's own text of it, digit for digit, which a number read back into JavaScript does not hold. The instrument: the server's own count of each sized payload — 1,024 and 1,025 bytes, and 1,104 bytes that are 592 characters",
       "count": 1
     },
     {
@@ -582,7 +585,7 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "T4.6 a send that fails — realtime.messages locked by another session: with the session's own lock_timeout set to three seconds, the writer is back within the bound — a quarter second at least, two seconds at most — the event written with look_failed 55P03, and the session's lock_timeout reads 3s after it; said as a limit (SPEC §7), a caller whose own bound is 100ms waits the quarter second all the same, 55P03, its bound reading 100ms after; on the plain road, the table let go, the session's 3s reads 3s after the call and the event's look is written; the brand stands, and the one look on its topic is the plain road's",
+      "name": "T4.6 a send that fails — a stand-in sender that raises an ordinary error, 22012: the control beside the two above — the writer answers its event's number, and the event is written with look_failed 22012; after the rollback os.broadcast's real body stands",
       "count": 1
     },
     {
@@ -590,7 +593,15 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "T4.6 a send that fails — the day's partition detached by the installer, in a transaction rolled back (the instrument: a row of today the installer writes is refused, 23514 no partition found): after the door's earlier work the writer answers, the event written with look_failed 23514, no look on the brand's topic, and the brand standing",
+      "name": "T4.6 a send that fails — realtime.messages locked by another session: with the session's own lock_timeout set to three seconds, the writer's own process is read by a third session waiting for a lock, and the writer is back — within a quarter second at least and two seconds at most, a band that says only that the wait ended: the bound itself, 250ms, is read exactly in the stand-in sender's case — the event written with look_failed 55P03, and the session's lock_timeout reads 3s after it; said as a limit (SPEC §7), a caller whose own bound is 100ms is seen waiting and waits the quarter second all the same, 55P03, its bound reading 100ms after; on the plain road, the table let go, the session's 3s reads 3s after the call and the event's look is written; the brand stands, and the one look on its topic is the plain road's",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
+      ],
+      "name": "T4.6 a send that fails — the day's partition, asked inside the transaction it is detached in, detached by the installer, in a transaction rolled back (the instrument: a row of today the installer writes is refused, 23514 no partition found): after the door's earlier work the writer answers, the event written with look_failed 23514, no look on the brand's topic, and the brand standing",
       "count": 1
     },
     {
@@ -606,6 +617,14 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
+      "name": "T4.6 a send that fails, seen through a commit — realtime.messages locked by another session: in one transaction of the owner's the door's earlier work, a brand, then the writer for that brand with the alert asked — it answers its event's number, the send given up — and COMMIT; the table let go, a second session reads the brand as written, the event with look_failed 55P03, the one alert that names it — a key of its own and the event's number — and no look on the brand's topic",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
+      ],
       "name": "T4.6 a session with row security switched off: the writer's look lands — look_failed empty, one private look on the brand's topic — and the session's own setting still reads off after it; the instrument: os.broadcast said in that same session is refused it, 42501, the query would be affected by row security",
       "count": 1
     },
@@ -614,7 +633,7 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "T4.6 sessions at the two far time zones, Pacific/Kiritimati (UTC+14) and Etc/GMT+12 (UTC-12): in each the writer's look lands, look_failed empty, in the day the platform keeps — the day's partition, where a row the installer writes in UTC goes — at the true time: its inserted_at is the transaction's start as UTC reads it, where the session's own reading of that start is not; the session's zone still reads as set after the call",
+      "name": "T4.6 sessions at the two far time zones, Pacific/Kiritimati (UTC+14) and Etc/GMT+12 (UTC-12): in each the writer's look lands, look_failed empty, in the day the platform keeps — the day's partition, where a row the installer writes in UTC goes, asked inside the same transaction — at the true time: its inserted_at is the transaction's start as UTC reads it, where the session's own reading of that start is not; the session's zone still reads as set after the call",
       "count": 1
     },
     {
@@ -622,7 +641,31 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "T4.6 the event's own row is not bounded — the actor's row held FOR UPDATE by another session for a second, the caller's lock_timeout three seconds: the writer waits it out — back after nine tenths of a second at least — and the event is written, look_failed empty, the brand standing",
+      "name": "T4.6 the event's own row is not bounded — the actor's row held FOR UPDATE by another session, the caller's lock_timeout twenty seconds, a ceiling that says only that the wait must end: the holder lets go only after a third session has read the writer's own process waiting for a lock, and waiting still half a second later — twice the send's bound; the writer waits it out, and the event is written, look_failed empty, the brand standing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
+      ],
+      "name": "T4.6 the send's bound read exactly, by a stand-in sender — os.broadcast said again by the owner, in a transaction rolled back, with a body that writes what it sees into a table of the case's own: a session at lock_timeout 3s, row security off and the zone Pacific/Kiritimati calls the writer, and the stand-in saw lock_timeout 250ms, row_security on, TimeZone UTC — the quarter second of decision 16, which the band of elapsed time on a locked table cannot tell from a whole second; the event is written, look_failed empty, and the session reads 3s, off and its own zone after the call; after the rollback os.broadcast's real body stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
+      ],
+      "name": "T4.6 what is not caught — a stand-in sender that raises a serialization failure, 40001: the writer's call is refused 40001 in the stand-in's own words — passed on, not answered as look_failed — and no event of the brand is written; after the rollback os.broadcast's real body stands",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
+      ],
+      "name": "T4.6 what is not caught — a stand-in sender whose assertion fails, P0004 (PL/pgSQL's assert false): `when others` does not catch it, so the writer's call is refused P0004 in the stand-in's own words — passed on, not answered as look_failed — and no event of the brand is written; after the rollback os.broadcast's real body stands",
       "count": 1
     },
     {
@@ -710,7 +753,7 @@
       "suite": [
         "piece 19 — what the system tells, read from its files, without the bench"
       ],
-      "name": "T4.10 one sender: no file of db/functions names os.broadcast( outside its comments but fn_look.sql — which calls it once — and broadcast.sql, which makes it. The instrument: the matcher finds the sender in a text that calls it, a comment's mention of it is no naming, and a literal's is",
+      "name": "T4.10 closed where it cannot read: no file of db/functions runs a statement built at run time — none says PL/pgSQL's execute, none calls format(, and none calls query_to_xml( or ts_stat(, which run a text as a query — and none spells a name in Unicode escapes: a write or a send such a file made, the reading of names could not follow, so the file is refused whatever it builds. The instrument: execute alone, in capitals, a comment after it, behind open … for; format( with its schema, quoted and spaced; execute format(; query_to_xml( and ts_stat( over a text glued together; a name in U&\"…\" — each said by what the file holds; and a grant's `execute on function`, which every made-up file carries, is none",
       "count": 1
     },
     {
@@ -718,7 +761,15 @@
       "suite": [
         "piece 19 — what the system tells, read from its files, without the bench"
       ],
-      "name": "T4.10 one writer: no file of db/functions writes into os.events or os.alerts but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: each way of writing — insert into, update, delete from, merge into, truncate (also in a list), copy … from — is found in a text that holds it, and a trigger naming truncate on a table is no truncate",
+      "name": "T4.10 one sender: no file of db/functions calls os.broadcast, in any spelling the server takes for it, but fn_look.sql — which calls it once — and broadcast.sql, which makes it; and none but broadcast.sql writes into a relation a message row is written through — it inserts into the view os.realtime_messages, and none names the platform's table realtime.messages or a day's partition of it. The instrument: the sender's call under twelve spellings of its name by three forms of the call, and a write of the view, of the table and of a partition under twelve spellings by seven statements, each found; a comment's mention, a nested comment's, pg_catalog's own broadcast and another schema's are no call, and a literal's is",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/without-the-bench.test.ts",
+      "suite": [
+        "piece 19 — what the system tells, read from its files, without the bench"
+      ],
+      "name": "T4.10 one writer: no file of db/functions writes into os.events or os.alerts, in any spelling the server takes for the name, but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: for each of the three tables a write under twelve spellings of its name — plain, in capitals, quoted whole and by halves, spaced, broken over lines, a comment, a nested comment and a line comment between, the database before it, left bare — by seven statements — insert into, update, update only (…), delete from only, merge into, truncate in a list, copy … from — each found by its verb; a statement held in a literal is found; a read, a copy out, another relation of the name in capitals or in another schema, a comment's mention and a trigger naming truncate on a table are no write",
       "count": 1
     },
     {

@@ -11,7 +11,8 @@ import { authority, channel, company, contact, inserted, keysOf, theStore, use }
 // builder copies, so each is whole: beside the two-column key, each column that names a row elsewhere has a key of its
 // own onto that row's table — a two-column key is MATCH SIMPLE, not checked at all when one of its columns is empty,
 // so an empty client's company is held by the company's own key alone. Every key is named by the case, so a refusal
-// is judged at it by name.
+// is judged at it by name. A key onto a table os.fn_fixed() guards — a use's, an authority's — is said ON DELETE
+// RESTRICT: piece 19's rule for every later piece (its SPEC §2 decision 7).
 
 const BY_CLIENT = "os.t1_5_by_client";
 const BY_USE = "os.t1_5_by_use";
@@ -77,7 +78,7 @@ export function whatLaterTablesWillPointAt(aCase: Step): void {
         `the table ${BY_USE}, whole`,
         `create table ${BY_USE} (company_id uuid not null, use_id uuid not null,
           constraint t1_5_by_use_company_fkey foreign key (company_id) references os.companies (id),
-          constraint t1_5_by_use_fkey foreign key (company_id, use_id) references os.channel_uses (company_id, id))`,
+          constraint t1_5_by_use_fkey foreign key (company_id, use_id) references os.channel_uses (company_id, id) on delete restrict)`,
         ACCEPTED,
       ],
       ["the use with its own company", row(K(1), K(4)), ACCEPTED, 1],
@@ -103,7 +104,7 @@ export function whatLaterTablesWillPointAt(aCase: Step): void {
         `the table ${BY_AUTHORITY}, whole`,
         `create table ${BY_AUTHORITY} (authority_id uuid not null, client_id uuid not null,
           constraint t1_5_by_authority_client_fkey foreign key (client_id) references os.clients (id),
-          constraint t1_5_by_authority_fkey foreign key (authority_id, client_id) references os.contact_authorities (id, relationship_id))`,
+          constraint t1_5_by_authority_fkey foreign key (authority_id, client_id) references os.contact_authorities (id, relationship_id) on delete restrict)`,
         ACCEPTED,
       ],
       ["the partner relationship's authority, paired with the client relationship", row(K(7), S.clientOf.id), "23503 t1_5_by_authority_fkey"],
