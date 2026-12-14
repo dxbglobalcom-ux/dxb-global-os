@@ -4753,5 +4753,12 @@
     "verbatim": "Astra Medium kullanılabilir yani… watch link'e onu yazabilirsin. Parantez içerisinde nedenle video ve ses aynı anda yapabiliyor. Video analizi için. Gemini ucuz. Astra'nın da high seviyesinde kesinlikle bu video analizlerinde çıkmasın. Low veya medium çünkü pahalı bir şey.",
     "conditions": "Asked to be measured the same hour; the first measurement is in the door's line.",
     "where": ".claude/skills/dxb-watch-links/SKILL.md §2"
+  },
+  "comparison-screen-b-astra-his-eye-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "Of the two comparison screens built from one brief and shown to him as A and B without their makers' names, he chose B by eye. B is GPT-6.3 Astra's; A is Opus 5.5's. B becomes the screen on which he follows the month's comparison; round 1 (screen and interface) goes to Astra 6.3.",
+    "verbatim": "Bu B'yi kim yaptıysa mükemmel yapmış.",
+    "conditions": "Said before he was told which was whose. A verdict on this screen only, not on the dashboard of the holding.",
+    "where": "work/jobs/20261214-astra-karsilastirma/ekran/"
   }
 }

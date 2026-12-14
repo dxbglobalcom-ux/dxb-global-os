@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title></title>
+<style>
+*{box-sizing:border-box}
+:root{
+  font-size:clamp(14px,min(1.18vw,1.91vh),30px);
+  --muted:#aba9a6;--line:rgba(255,251,242,.095);--light:#ffe4b6;
+  --left:#ffb077;--right:#86ccff;--pad:2.05rem;
+  font-family:"Lato","Segoe UI",system-ui,sans-serif;
+  color:#faf8f3;background:#0c0c0d;
+  font-variant-numeric:tabular-nums;
+}
+body{margin:0;min-height:100svh;isolation:isolate;background:
+  radial-gradient(ellipse at 50% 7%,#24221f80,transparent 50%),
+  radial-gradient(ellipse at 24% 54%,#43352942,transparent 53%),
+  radial-gradient(ellipse at 80% 47%,#22303e55,transparent 51%),#0c0c0d}
+body::before{content:"";position:absolute;inset:0 0 auto;height:100vh;pointer-events:none;z-index:-1;
+  background:linear-gradient(112deg,transparent 18%,#fff5d908 34%,transparent 42% 60%,#ffffff04 79%,transparent)}
+button{border:none;background:none;cursor:pointer;color:inherit;font:inherit;padding:0;letter-spacing:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #fff3da;outline-offset:-3px;border-radius:.5rem}
+button:disabled{opacity:.3;cursor:default}
+button,dialog{overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+svg{display:block;width:1.26em;height:1.26em;flex:none}
+.flex,.team,.period,.brand,.status,.filter,.nav,.eyebrow,.close,.icon,.count,.update{display:flex;align-items:center}
+header{height:5.25rem;width:min(88%,100rem);margin:auto;justify-content:space-between;gap:1rem}
+.brand{gap:1.3rem}
+.logo{width:4.7rem;height:2rem;color:#f9f8f2}
+h1{font-size:1.34rem;letter-spacing:-.032em;font-weight:600;line-height:1.24;border-left:1px solid #ffffff36;padding-left:1.3rem}
+.period,.team{gap:.65rem;font-size:.99rem;font-weight:500;white-space:nowrap}
+.period{color:#cecac2;margin-left:auto;margin-right:1.1rem}
+.period svg{color:#a7a5a1}
+.team,.close,.nav button{background:linear-gradient(#ffffff0e,#ffffff05);border:1px solid #fff2;box-shadow:inset 0 1px #ffffff08,0 .3rem 1rem #0002;transition:.24s}
+.team{padding:.76rem 1.06rem;border-radius:.82rem}
+.team svg:last-child{width:1rem;color:#bbb}
+.team:hover,.nav button:enabled:hover,.close:hover{border-color:#fff6;box-shadow:inset 0 0 1rem #fff1}
+.arena{position:relative;display:grid;align-content:center;justify-items:center;min-height:18.75rem;padding:1rem 0 1.75rem;isolation:isolate}
+canvas{position:absolute;z-index:-1;left:0;top:-16%;width:100%;height:145%;pointer-events:none;mask-image:linear-gradient(transparent 16%,#000 32% 73%,transparent)}
+.match{width:min(55rem,72%);display:grid;grid-template-columns:1fr 1.06fr 1fr;align-items:center;text-align:center;gap:.7rem}
+.player{display:grid;justify-items:center;gap:.84rem;color:var(--tone);font-size:1.88rem;letter-spacing:-.035em;font-weight:600;line-height:1.12;text-shadow:0 0 2rem color-mix(in srgb,currentColor 36%,transparent),0 2px 6px #000}
+.side0{--tone:var(--left)}
+.side1{--tone:var(--right)}
+.emblem{width:4.6rem;height:4.6rem;filter:drop-shadow(0 0 1rem color-mix(in srgb,var(--tone) 28%,transparent))}
+.score{display:grid;justify-items:center;gap:.4rem}
+.eyebrow{font-size:.77rem;line-height:1.45;text-transform:uppercase;letter-spacing:.23em;font-weight:700;color:#c5c0b9;justify-content:center;gap:1rem}
+.score .eyebrow::before,.score .eyebrow::after{content:"";width:2.55rem;height:1px;background:linear-gradient(90deg,transparent,#fff5)}
+.score .eyebrow::after{transform:rotate(180deg)}
+.figures{font-size:7.95rem;font-weight:400;line-height:1;letter-spacing:-.065em;gap:.25em;justify-content:center;white-space:nowrap}
+.figures span{padding:0 .065em .06em 0;min-width:.58em;background:linear-gradient(170deg,#fff 25%,#e0dbd4 81%,#ada99f);background-clip:text;color:transparent}
+.figures i{width:.062em;display:grid;gap:.135em}
+.figures i::before,.figures i::after{content:"";height:.062em;background:#bdb9b2;border-radius:50%}
+.draws{color:#d6d1c9;font-size:.95rem;margin-top:.35rem}
+.time{display:flex;align-items:center;gap:1.05rem;color:#b8b5ae;font-size:.98rem;margin-top:1.92rem}
+.time strong{color:#eeeae2;font-weight:600}
+.rail{display:flex;align-items:center;justify-content:space-between;gap:2px;width:13.6rem;height:1.05rem;position:relative}
+.rail i{background:#ffffff35;border-radius:2px;width:2px;height:53%}
+.rail i:nth-child(5n+1){height:85%}
+.rail .passed{background:#f0d7b4}
+.rail i.now{background:#fff6d8;box-shadow:0 0 .45rem #ffd698;height:100%}
+.rounds,dialog{border:1px solid #fffaef29;box-shadow:0 1.1rem 3.6rem #0005,inset 0 1px #ffffff09;
+  background:linear-gradient(118deg,#fff9e70b,transparent 33%,#f4fcff04 69%,transparent),
+  linear-gradient(180deg,#2c2b2a9c,#19191ae0);backdrop-filter:blur(1.45rem) saturate(120%);border-radius:1.62rem}
+.rounds{margin:auto;width:min(82%,79rem);position:relative}
+.rounds::before,dialog::before{content:"";position:absolute;inset:-1px 5% auto;height:1px;background:linear-gradient(90deg,transparent,#ffe6bc50 12%,#ffffff12 48%,#cee4ff40 89%,transparent)}
+.list-head{min-height:4.4rem;justify-content:space-between;margin:0 var(--pad);gap:.8rem}
+.list-head h2{font-size:1.48rem;letter-spacing:-.035em;font-weight:600}
+.count{font-size:.96rem;color:var(--muted);gap:.32rem;margin-left:1rem;border-left:1px solid #ffffff30;padding-left:1rem}
+.count b{color:#efede8;font-weight:600}
+.filters{display:flex;position:relative;align-self:stretch;gap:1.5rem}
+.filter{font-weight:500;font-size:.98rem;color:#bcb9b3;gap:.55rem;justify-content:center;transition:color .25s;padding-inline:.35rem}
+.filter b{font-size:.88rem;color:#ffe7c0;min-width:1.55rem;padding:.15rem .36rem;border-radius:.45rem;background:#ffd29113;border:1px solid #ffe4bb1f}
+.filter[aria-pressed=true],.filter:hover{color:white}
+.lamp{position:absolute;bottom:-1px;left:0;height:2px;background:#fff2d6;box-shadow:0 0 .7rem #ffe3b0a1;transition:transform .35s ease,width .35s ease;pointer-events:none}
+.lamp::before{content:"";position:absolute;inset:-2.7rem -.6rem 0;background:radial-gradient(ellipse at 50% 110%,#ffdfa72b,transparent 70%)}
+.round{position:relative;display:grid;grid-template-columns:2.6rem 3.6rem 1fr auto 1.5rem;align-items:center;gap:1.14rem;width:100%;padding:.55rem var(--pad);min-height:4.04rem;text-align:left;isolation:isolate}
+.round::before{content:"";position:absolute;inset:0 var(--pad) auto;height:1px;background:var(--line)}
+.round:last-child{border-radius:0 0 1.6rem 1.6rem}
+.round::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:.28s;background:radial-gradient(ellipse 52% 145% at var(--x,50%) 0,#fff6e915,transparent)}
+.round:hover::after,.round:focus-visible::after{opacity:1}
+.round.wait{background:radial-gradient(ellipse 34% 150% at 82% 0,#ffca7220,transparent 90%),linear-gradient(90deg,#ffdf9a04,transparent)}
+.round.wait::before{background:linear-gradient(90deg,var(--line) 54%,#ffdf9650 76%,#ffe4b088 85%,var(--line))}
+.icon{justify-content:center;width:2.55rem;aspect-ratio:1;border:1px solid #ffffff1a;border-radius:.72rem;background:linear-gradient(135deg,#ffffff0e,#ffffff03);box-shadow:inset 0 1px #ffffff08;color:#d4d2cc;font-size:1.14rem}
+.turn{color:var(--muted);font-size:.96rem}
+.subject{font-size:1.15rem;letter-spacing:-.012em;font-weight:500}
+.status{color:#aba9a7;gap:.6rem;font-size:.99rem;justify-self:end}
+.status svg{width:1.12rem;height:1.12rem}
+.wait .status,.wait .icon,.wait .turn,.status.wait{color:var(--light)}
+.wait .icon{border-color:#ffd38942;background:linear-gradient(150deg,#ffdb8d14,#ffc46806)}
+.wait .status svg{filter:drop-shadow(0 0 5px #ffcd8680);animation:waiting 3s ease-in-out infinite}
+.active .status,.status.active{color:#e2e0dc}
+.done .status{color:var(--tone,#e0ddd4)}
+.arrow{justify-self:end;color:#a6a29c;transition:transform .25s}
+.round:hover .arrow{transform:translateX(.24rem);color:white}
+.empty{text-align:center;border-top:1px solid var(--line);padding:3rem;color:#ccc}
+.update{font-size:.86rem;color:#999793;gap:.5rem;justify-content:center;min-height:3.26rem}
+.update svg{width:1.02rem}
+:focus:not(:focus-visible){outline:none}
+[hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;color:inherit;width:min(93vw,51rem);padding:0;max-width:none;max-height:92svh;background:
+ radial-gradient(ellipse at 9% 0,#eebd7d0f,transparent 55%),linear-gradient(130deg,#282827f7,#191a1cf7);scrollbar-width:thin}
+dialog::backdrop{background:#070708b0;backdrop-filter:blur(.58rem)}
+dialog[open]{animation:resolve .34s both}
+.dialog-body{padding:1.75rem 2rem 1.5rem}
+.dialog-head,.nav,.outcome{justify-content:space-between;gap:.8rem}
+.dialog-head{color:#c6c2ba;font-size:.95rem;flex-wrap:wrap}
+.dialog-head .status{margin-right:auto}
+.close,.nav button{display:flex;align-items:center;justify-content:center;height:2.55rem;min-width:2.55rem;border-radius:.72rem}
+dialog h2{font-size:1.97rem;letter-spacing:-.034em;font-weight:600;margin:.45rem 0}
+dialog p{line-height:1.45;color:#c5c2bc;font-size:1.04rem}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:1rem;margin:1.5rem 0 1.25rem;border:1px solid var(--line);overflow:hidden;background:#09090933}
+.comparison h3,.value{padding:.92rem 1.18rem;gap:.64rem;border-bottom:1px solid var(--line)}
+.comparison h3{color:var(--tone);font-size:1.24rem;background:linear-gradient(180deg,color-mix(in srgb,var(--tone) 12%,transparent),transparent);border-top:1px solid color-mix(in srgb,var(--tone) 60%,transparent)}
+.comparison .emblem{width:1.65rem;height:1.65rem}
+.comparison > :nth-child(even){border-left:1px solid var(--line)}
+.value:nth-last-child(-n+2){border-bottom:none}
+.value,.outcome{line-height:1.42;font-size:1.05rem}
+.label{font-size:.87rem;font-weight:500;display:block;margin-bottom:.2rem;color:#aaa9a5}
+.missing{color:#cecbc6}
+.outcome{align-items:flex-start}
+.outcome>div:first-child{flex:1}
+.outcome>div:last-child{text-align:right;max-width:45%;color:var(--tone)}
+.nav{margin-top:1.3rem;border-top:1px solid var(--line);padding-top:1rem}
+.nav button{gap:.4rem;padding:0 .8rem;font-size:.93rem}
+.nav svg{width:1rem}
+.person{padding:1.05rem 0;border-top:1px solid var(--line)}
+.person h3{display:flex;align-items:baseline;gap:.72rem;color:var(--tone);font-size:1.14rem;margin-bottom:.28rem}
+.person small{font-weight:400;color:#adaba6}
+.rule{margin:1rem 0 1.3rem;padding:1rem 1.1rem;border-left:2px solid #ffe4bb;color:#ffe4bb;background:linear-gradient(90deg,#ffdfa30c,transparent)}
+@keyframes waiting{50%{opacity:.62;filter:none}}
+@keyframes resolve{from{opacity:0;transform:translateY(.7rem);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes beam{from{opacity:0;transform:scaleX(1.38);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ignite{from{opacity:0;filter:blur(.7rem);transform:scale(.92)}to{opacity:1;filter:none;transform:none}}
+header,.update,.time,.rounds{animation:resolve .68s .44s backwards}
+canvas{animation:beam 1.35s cubic-bezier(.16,.7,.24,1) backwards}
+main{overflow:clip}
+.player{animation:ignite .88s .12s both}
+.score{animation:ignite .82s .32s both}
+.rounds{animation-delay:.64s}
+.update{animation-delay:.82s}
+@media(min-aspect-ratio:21/10){
+  .match{width:64rem}
+  .rounds{width:min(77%,91rem)}
+}
+@media(max-aspect-ratio:13/10){
+  :root{font-size:clamp(14px,1.63vw,25px)}
+  header,.rounds{width:92%}
+  .arena{min-height:23rem}
+  .match{width:90%}
+  .round{min-height:4.7rem}
+}
+@media(max-width:900px){
+  :root{--pad:1.3rem}
+  header{height:5.7rem}
+  .period{font-size:.88rem;margin-right:0}
+  .figures{font-size:6.4rem}
+  .player{font-size:1.65rem}
+  .round{gap:.7rem;grid-template-columns:2.7rem 3rem 1fr auto 1.3rem}
+  .list-head h2{font-size:1.33rem}
+  .filters{gap:.85rem}
+}
+@media(max-width:740px){
+  header.flex{position:relative;height:7.6rem;align-items:flex-start;padding-top:1.2rem}
+  .brand{gap:.8rem;height:3rem}
+  .period{position:absolute;bottom:.4rem;left:0;right:0;justify-content:center;font-size:.94rem}
+  .logo{width:3.85rem}
+  h1{font-size:1.18rem;padding-left:.8rem}
+  .team{font-size:.95rem;padding:.69rem .77rem}
+  .team svg:last-child{display:none}
+  .arena{min-height:18rem;padding:1.55rem 0 1.6rem}
+  .match{width:96%;gap:.28rem;grid-template-columns:1fr 1.25fr 1fr}
+  .player{font-size:clamp(1.05rem,4.2vw,1.65rem);gap:.68rem}
+  .emblem{width:2.74em;height:2.74em}
+  .score{gap:.5rem}
+  .figures{font-size:clamp(3.55rem,15.4vw,6.3rem);gap:.2em}
+  .score .eyebrow{font-size:.66rem;gap:.6rem}
+  .score .eyebrow::before,.score .eyebrow::after{width:1.4rem}
+  canvas{height:125%;top:-19%}
+  .time{font-size:.9rem;gap:.72rem;margin-top:2.4rem}
+  .rail{width:32vw;gap:1px}
+  .list-head{flex-wrap:wrap;gap:0;padding-top:1.28rem}
+  .list-head>.flex{width:100%;justify-content:space-between}
+  .count{border:0;padding:0;font-size:.92rem}
+  .filters{width:100%;height:3.7rem;gap:1.18rem}
+  .filter{padding:0 .14rem}
+  .round{grid-template-columns:2.62rem 1fr 1rem;grid-template-rows:auto auto;gap:.32rem .88rem;min-height:5.64rem;padding-block:1.05rem}
+  .round .icon{grid-row:1/3}
+  .round .subject{grid-area:1/2;font-size:1.09rem}
+  .round .arrow{grid-area:1/3/3}
+  .round .status,.turn{grid-area:2/2;justify-self:start;font-size:.88rem;gap:.44rem}
+  .round .status{margin-left:3.7rem}
+  .turn{width:3.18rem;border-right:1px solid #fff3}
+  .round .status svg{width:1rem}
+  .update{min-height:4.1rem}
+  .dialog-body{padding:1.06rem}
+  dialog h2{font-size:1.46rem}
+  dialog p,.value,.outcome{font-size:.98rem}
+  .comparison{margin:1.15rem 0}
+  .comparison h3,.value{padding:.78rem .75rem;gap:.45rem}
+  .comparison h3{font-size:1.06rem}
+  .comparison .emblem{width:1.3rem;height:1.3rem}
+  .dialog-head,.dialog-head .status{font-size:.86rem;gap:.46rem}
+  .dialog-head time{order:3;flex:0 0 100%}
+}
+@media(max-width:480px){
+  :root{--pad:1.02rem}
+  header.flex{gap:.4rem;height:6.9rem}
+  h1{font-size:1.09rem}
+  .team{font-size:.86rem;gap:.42rem;padding-inline:.57rem}
+  .arena{min-height:15rem}
+  .rounds{border-radius:1.25rem}
+  .round{column-gap:.7rem}
+  .dialog-head .status svg{display:none}
+}
+@media(max-width:370px){
+  .team svg,.comparison .emblem{display:none}
+  .logo{width:3.05rem}
+  .brand{gap:.5rem}
+  h1{padding-left:.5rem;font-size:1rem}
+  .round{grid-template-columns:2.2rem 1fr 1rem}
+  .icon{width:2.2rem}
+  .time{font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<script id="veri" type="application/json">{
+  "baslik": "Astra 6.3 Sınaması",
+  "aciklama": "Bir ay boyunca aynı iş, aynı tarifle iki ekibe verilir; sonucu baş mühendis ölçer, güzelliğine CEO'nun gözü karar verir.",
+  "baslangic": "2026-12-14",
+  "bitis": "2027-01-13",
+  "guncelleme": "2026-12-14T12:10:00+01:00",
+  "ekip": [
+    {"ad": "Fable 5.2", "uretici": "Anthropic", "gorev": "Baş mühendis: mimari, yönetim, en kritik parçalar, Astra'nın yazdığının denetimi"},
+    {"ad": "Astra 6.3", "uretici": "OpenAI", "gorev": "Ağır kodun yazıcısı; video ve ses analizi (orta seviyede)"},
+    {"ad": "Opus 5.5", "uretici": "Anthropic", "gorev": "Kodu yargılayan testler, araştırma, doküman, yaratıcı işler"},
+    {"ad": "Sol 6.2", "uretici": "OpenAI", "gorev": "Bağımsız denetçi: Anthropic ekibinin yazdığını denetler"}
+  ],
+  "kural": "Yazan ile denetleyen ayrı üreticiden olur.",
+  "yarismacilar": ["Opus 5.5", "Astra 6.3"],
+  "turlar": [
+    {
+      "no": 1, "alan": "Ekran ve arayüz", "is": "Bu ekranın kendisi: aynı tarif, iki ayrı yapım",
+      "durum": "gozunuzu_bekliyor", "tarih": "2026-12-14",
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 2, "alan": "Video ve ses analizi", "is": "Aynı kısa video: Astra 6.3 (orta seviye) ile bugünkü yöntemimiz yan yana",
+      "durum": "suruyor", "tarih": "2026-12-14",
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 3, "alan": "Temel ve kod kalitesi", "is": "Temelin 19. parçası: olayların ve uyarıların kaydı",
+      "durum": "planlandi", "tarih": null,
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 4, "alan": "Profesyonel doküman", "is": "Henüz seçilmedi",
+      "durum": "planlandi", "tarih": null,
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 5, "alan": "3D animasyon ve hareketli grafik", "is": "Henüz seçilmedi",
+      "durum": "planlandi", "tarih": null,
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('veri').textContent);
+const {turlar: rounds, yarismacilar: players} = data;
+const $ = selector => document.querySelector(selector);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const fmt = new Intl.NumberFormat('tr-TR',{maximumFractionDigits: 3});
+const dateFmt = new Intl.DateTimeFormat('tr-TR',{day:'numeric', month:'long', year:'numeric'});
+const dateText = value => value ? dateFmt.format(new Date(value+'T12:00:00')) : 'Tarih henüz seçilmedi';
+const statusMap = {
+  planlandi: ['planned','clock','Planlandı'],
+  suruyor: ['active','progress','Sürüyor'],
+  gozunuzu_bekliyor: ['wait','eye','Gözünüzü bekliyor'],
+  bitti: ['done','check','Tamamlandı']
+};
+const icons = {
+  people:'<circle cx="9" cy="8" r="3.3"/><path d="M2.5 20v-1.6C2.5 13 15.5 13 15.5 18.4V20M16 5a3.3 3.3 0 0 1 0 6.3M18.5 15c2 .6 3 1.7 3 3.6V20"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  right:'<path d="m9 5 7 7-7 7"/>',
+  left:'<path d="m15 5-7 7 7 7"/>',
+  cross:'<path d="m6 6 12 12M6 18 18 6"/>',
+  eye:'<path d="M1.8 12S5.4 4.9 12 4.9 22.2 12 22.2 12 18.6 19.1 12 19.1 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.15"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.35 2.2"/>',
+  progress:'<circle cx="12" cy="12" r="9" stroke-dasharray="2 4"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/>',
+  screen:'<rect x="2.3" y="3.8" width="19.4" height="13" rx="2.3"/><path d="M12 17v3.4m-4 0h8"/>',
+  audio:'<path d="M2.5 10v4m3.8-7v10M10 3v18m4-15v12m3.8-10v8m3.7-6v4"/>',
+  code:'<path d="m6.7 6.8-5.2 5.2 5.2 5.2m10.6-10.4 5.2 5.2-5.2 5.2M14 4l-4 16"/>',
+  file:'<path d="M13.5 2.5H6.9A2 2 0 0 0 5 4.4v15.2a2 2 0 0 0 1.9 1.9h10.2a2 2 0 0 0 1.9-1.9V8zm0 0V8H19M8.8 12h6.4m-6.4 4h4.5"/>',
+  cube:'<path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+  history:'<path d="M3 5v5h5m-5 0a9 9 0 1 1 1.1 7M12 7v5l3 2"/>'
+};
+function icon(name, cls=''){
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+}
+function areaIcon(title) {
+  const match = [['ekran|arayüz','screen'],['video|ses','audio'],['kod|temel','code'],['animasyon|grafik','cube']]
+    .find(([pattern])=>new RegExp(pattern).test(title.toLocaleLowerCase('tr-TR')));
+  return match?.[1] || 'file';
+}
+function emblem(index) {
+  const sun = Array.from({length:18},(_,i)=>
+    `<path transform="rotate(${i*20} 50 50)" d="M46 39 43 7Q48 3 53 5L51 39 49 48Z" fill="currentColor" opacity="${.78+.22*Math.cos(i*.35)}"/>`).join('');
+  const star = '<path fill="currentColor" d="M50 1C57 34 66 44 99 50 66 56 57 66 50 99 43 66 34 56 1 50 34 44 43 34 50 1Z"/><path fill="#fff" opacity=".56" d="M1 50Q42 45 50 1V50Zm98 0Q58 55 50 99V50Z"/><path fill="#fff" opacity=".24" d="M50 1Q55 42 99 50L50 50Z"/>';
+  return `<svg aria-hidden="true" class="emblem" viewBox="0 0 100 100">${index ? star : sun}</svg>`;
+}
+// Values from the replaceable block are text, including free-form judgements.
+function text(value) {
+  const plain = String(value)
+    .replace(/[\p{L}\d_./\\-]+\.(?:html?|js|ts|json|md|css|py|jsx|tsx|pdf|docx?|pptx?|xlsx?|txt|csv|zip|webm|mov|mp[34]|wav|m4a|avi|mkv|gif|webp|png|jpe?g|svg)(?![\p{L}\d])/giu,'dosya')
+    .replace(/\btokens?['’]?l[ıiuü]k/gi,'birimlik')
+    .replace(/\btokens?['’]?(?:lar|ler)/gi,'kullanım birimleri')
+    .replace(/\btokens?['’]?/gi,'kullanım birimi')
+    .replace(/\bcommit['’]?/gi,'kayıt')
+    .replace(/\bbenchmark['’]?/gi,'karşılaştırma')
+    .replace(/\bdeploy['’]?/gi,'yayına alma')
+    .replace(/\bAPI['’]?/gi,'bağlantı')
+    .replace(/\bJSON['’]?/gi,'veri');
+  return plain.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+}
+const waiting = r => r.durum === 'gozunuzu_bekliyor';
+const finished = rounds.filter(r=>r.durum==='bitti');
+const pending = rounds.filter(waiting);
+const wins = players.map(name=>finished.filter(r=>r.kazanan===name).length);
+const ties = finished.filter(r=>r.kazanan==='berabere').length;
+function winner(round) {
+  if(round.kazanan == null) return 'Henüz seçilmedi';
+  return round.kazanan==='berabere' ? 'Berabere' : text(round.kazanan);
+}
+function status(round,withWinner=false) {
+  const [cls,symbol,label]=statusMap[round.durum];
+  const result = withWinner && cls==='done' && round.kazanan!=null;
+  return `<span class="status ${cls}">${icon(symbol)}${result?winner(round):label}</span>`;
+}
+function row(round,i) {
+  const cls=statusMap[round.durum][0];
+  return `<button class="round ${cls} side${players.indexOf(round.kazanan)}" data-index="${i}" aria-haspopup="dialog">
+    <span class="icon">${icon(areaIcon(round.alan))}</span>
+    <span class="turn">${text(round.no)}. Tur</span>
+    <span class="subject">${text(round.alan)}</span>
+    ${status(round,true)}${icon('right','arrow')}</button>`;
+}
+function player(name,i) {
+  return `<div class="player side${i}">${emblem(i)}<span>${text(name)}</span></div>`;
+}
+const updated = data.guncelleme ? new Date(data.guncelleme) : null;
+const updateText = updated ? 'Son güncelleme　'+dateFmt.format(updated)+' · '+updated.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}) : 'Henüz güncellenmedi';
+document.title = data.baslik;
+document.body.insertAdjacentHTML('beforeend',`
+<header class="flex">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 101 36" aria-label="DxB" role="img" fill="currentColor">
+      <path d="M1 2h17a16 16 0 0 1 0 32H1V14h8v13h9a9 9 0 0 0 0-18H1Z"/>
+      <path d="M32 10h10l6 7 6-7h10L53 22l11 12H54l-6-7-6 7H32l11-12Z"/>
+      <path fill-rule="evenodd" d="M66 2h22c11 0 13 11 7 15 8 4 5 17-6 17H66Zm8 7v6h12a3 3 0 1 0 0-6Zm0 12v6h14a3 3 0 1 0 0-6Z"/>
+    </svg>
+    <h1>${text(data.baslik)}</h1>
+  </div>
+  <div class="period">${icon('calendar')}${dateText(data.baslangic)} – ${dateText(data.bitis)}</div>
+  <button class="team" aria-haspopup="dialog">${icon('people')}Ekip ve kural${icon('down')}</button>
+</header>
+<main>
+  <section class="arena" aria-label="Karşılaştırma">
+    <canvas aria-hidden="true"></canvas>
+    <div class="match">
+      ${player(players[0],0)}
+      <div class="score">
+        <h2 class="eyebrow">Skor</h2>
+        <div class="figures flex" role="img" aria-label="${players.map((name,i)=>text(name)+' '+wins[i]).join(', ')}">
+          <span>${wins[0]}</span><i></i><span>${wins[1]}</span>
+        </div>
+        ${ties ? '<div class="draws">'+ties+' beraberlik</div>' : ''}
+      </div>
+      ${player(players[1],1)}
+    </div>
+    <div class="time"></div>
+  </section>
+  <section class="rounds" aria-labelledby="round-title">
+    <div class="list-head flex">
+      <div class="flex"><h2 id="round-title">Turlar</h2>
+        <div class="count"><b>${finished.length}</b> / ${rounds.length} tamamlandı</div>
+      </div>
+      <div class="filters">
+        <button class="filter" aria-pressed="true">Tümü</button>
+        <button class="filter" aria-pressed="false">${icon('eye')}Gözünüzü bekleyenler <b>${pending.length}</b></button>
+        <span class="lamp"></span>
+      </div>
+    </div>
+    <div class="list">${rounds.map(row).join('')}</div>
+    <p class="empty" ${rounds.length?'hidden':''}>Henüz tur yok.</p>
+  </section>
+  <footer class="update">${icon('history')}${updateText}</footer>
+</main>
+<dialog aria-labelledby="dialog-title"></dialog>`);
+const dialog=$('dialog');
+const figures=$('.figures');
+function fitScore(){
+  figures.style.fontSize='';
+  const available=$('.match').clientWidth*(innerWidth<=740 ? .365 : .32);
+  if(figures.offsetWidth>available) figures.style.fontSize=parseFloat(getComputedStyle(figures).fontSize)*available/figures.offsetWidth+'px';
+}
+
+// Compare calendar days instead of durations across local clock changes.
+function refreshDays() {
+  const now=new Date();
+  const day=86400000;
+  const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const start=Date.parse(data.baslangic);
+  const length=Math.max(0,(Date.parse(data.bitis)-start)/day);
+  const elapsed=Math.max(0,Math.min(length,(today-start)/day));
+  const marks=Array.from({length:length+1},(_,i)=>
+    '<i class="'+(i===elapsed?'now':i<elapsed?'passed':'')+'"></i>').join('');
+  $('.time').innerHTML=`<span><strong>${elapsed}</strong> gün geçti</span>
+    <div class="rail" aria-hidden="true">${marks}</div>
+    <span><strong>${length-elapsed}</strong> gün kaldı</span>`;
+  clearTimeout(refreshDays.timer);
+  refreshDays.timer=setTimeout(refreshDays,new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+250);
+}
+refreshDays();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDays()});
+function moveLamp(){
+  const chosen=$('.filter[aria-pressed=true]');
+  $('.lamp').style.width=chosen.offsetWidth+'px';
+  $('.lamp').style.transform='translateX('+chosen.offsetLeft+'px)';
+}
+let onlyWaiting=false;
+document.querySelectorAll('.filter').forEach((button,index)=>{
+  button.onclick=()=>{
+    onlyWaiting=index===1;
+    $('.filter[aria-pressed=true]').setAttribute('aria-pressed','false');
+    button.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.round').forEach((el,i)=>el.hidden=onlyWaiting&&!waiting(rounds[i]));
+    $('.empty').hidden=!!(onlyWaiting?pending:rounds).length;
+    $('.empty').textContent=onlyWaiting?'Gözünüzü bekleyen tur yok.':'Henüz tur yok.';
+    moveLamp();
+  };
+});
+function show(header,contents) {
+  dialog.innerHTML=`<div class="dialog-body">
+    <div class="dialog-head flex">${header}
+    <button class="close" aria-label="Kapat" autofocus>${icon('cross')}</button></div>
+    ${contents}</div>`;
+  $('.close').onclick=()=>dialog.close();
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
+}
+dialog.onclick=event=>{
+  if(event.target===dialog)dialog.close();
+};
+$('.team').onclick=()=>{
+  const roster=data.ekip.map(m=>`<section class="person side${players.indexOf(m.ad)}">
+    <h3>${text(m.ad)}<small>${text(m.uretici)}</small></h3>
+    <p>${text(m.gorev)}</p></section>`).join('');
+  show('<h2 id="dialog-title">Ekip ve kural</h2>',`
+    <p>${text(data.aciklama)}</p><p class="rule">${text(data.kural)}</p>${roster}`);
+};
+const fields=[
+  ['sure_dk','Çalışma süresi',v=>fmt.format(v)+' dakika'],
+  ['harcama','Harcama',text],
+  ['hata','Hata sayısı',v=>fmt.format(v)],
+  ['muhendis_notu','Baş mühendisin notu',text]
+];
+function value(label,content){
+  return `<div class="value"><span class="label">${label}</span>${content??'<span class="missing">Henüz ölçülmedi</span>'}</div>`;
+}
+function openRound(r,focus) {
+  const group=onlyWaiting?pending:rounds;
+  const pos=group.indexOf(r);
+  const headings=players.map((p,i)=>`<h3 class="flex side${i}">${emblem(i)}${text(p)}</h3>`).join('');
+  const results=fields.map(([key,label,format])=>players.map(p=>{
+    const v=r.sonuc?.[p]?.[key];
+    return value(label,v==null?null:format(v));
+  }).join('')).join('');
+  show(`<b>${text(r.no)}. Tur</b>${status(r)}<time>${dateText(r.tarih)}</time>`,`
+    <h2 id="dialog-title">${text(r.alan)}</h2>
+    <p>${r.is==null?'Henüz seçilmedi':text(r.is)}</p>
+    <div class="comparison">${headings}${results}</div>
+    <div class="outcome flex">
+      <div><span class="label">Kararınız</span>${r.ceo_karari==null?'Karar bekliyor':text(r.ceo_karari)}</div>
+      <div class="side${players.indexOf(r.kazanan)}"><span class="label">Kazanan</span>${winner(r)}</div>
+    </div>
+    ${group.length>1?`<div class="nav">
+      <button class="prev" ${pos===0?'disabled':''}>${icon('left')}Önceki tur</button>
+      <button class="next" ${pos===group.length-1?'disabled':''}>Sonraki tur${icon('right')}</button>
+    </div>`:''}`);
+  if(group.length>1){
+    $('.prev').onclick=()=>openRound(group[pos-1],'.prev');
+    $('.next').onclick=()=>openRound(group[pos+1],'.next');
+    if(focus) ($(focus+':enabled') || $('.nav button:enabled')).focus({preventScroll:true});
+  }
+}
+document.querySelectorAll('.round').forEach((button,i)=>{
+  button.onclick=()=>openRound(rounds[i]);
+  button.onpointermove=e=>button.style.setProperty('--x',e.clientX-button.getBoundingClientRect().left+'px');
+});
+// The two fields of light share a contour, with separate hues and folds.
+// Paint once at rest. Only a change in available space needs a new frame.
+const canvas=$('canvas');
+function paintLight(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const scale=Math.min(2,devicePixelRatio);
+  canvas.width=w*scale;
+  canvas.height=h*scale;
+  const ctx=canvas.getContext('2d');
+  ctx.scale(scale,scale);
+  let seed=213;
+  function random(){seed=seed*16807%2147483647;return seed/2147483647}
+  ctx.globalCompositeOperation='lighter';
+  const compact=w<741;
+  for(let side=0;side<2;side++){
+    ctx.save();
+    if(side){ctx.translate(w,0);ctx.scale(-1,1)}
+    const glow=side?'60,152,255':'255,130,54';
+    const hot=side?'151,218,255':'255,190,126';
+    function haze(x,y,rx,ry,alpha,color=glow) {
+      ctx.save();
+      ctx.translate(x*w,y*h);ctx.scale(rx*w,ry*h);
+      const gradient=ctx.createRadialGradient(0,0,0,0,0,1);
+      gradient.addColorStop(0,'rgba('+color+','+alpha+')');
+      gradient.addColorStop(.38,'rgba('+color+','+alpha*.45+')');
+      gradient.addColorStop(1,'rgba('+color+',0)');
+      ctx.fillStyle=gradient;ctx.fillRect(-1,-1,2,2);
+      ctx.restore();
+    }
+    const anchor=(side? w-$('.side1.player').getBoundingClientRect().left-$('.player').offsetWidth/2 :
+      $('.side0.player').getBoundingClientRect().left+$('.player').offsetWidth/2)/w;
+    haze(anchor,.38,.16,.34,.12);
+    haze(.075,.45,.26,.45,.14);
+    haze(.12,.48,.125,.19,.15);
+    const reach=compact ? .32 : Math.min(.46,anchor+.108);
+    function thread(layer,t) {
+      const curve=new Path2D();
+      const a=reach*w;
+      const shift=side ? .035 : 0;
+      if(layer===0){
+        curve.moveTo(-a*.09,h*(.12+.55*t+shift));
+        curve.bezierCurveTo(a*.24,h*(.98-.61*t),a*.39,h*(.11+.69*t),a*.68,h*(.49+.12*t));
+        curve.bezierCurveTo(a*.8,h*(.64-.15*t),a*.91,h*(.59-.3*t),a,h*.41);
+      }else if(layer===1){
+        curve.moveTo(-a*.09,h*(.51+.31*t-shift));
+        curve.bezierCurveTo(a*.28,h*(.55-.5*t),a*.34,h*(.24+.3*t),a*.63,h*(.43+.22*t));
+        curve.bezierCurveTo(a*.78,h*(.64+.13*t),a*.92,h*.45,a,h*.43);
+      }else{
+        curve.moveTo(-a*.05,h*(.64-.17*t));
+        curve.bezierCurveTo(a*.25,h*(.1+.14*t),a*.48,h*(.88-.36*t),a,h*.34);
+      }
+      return curve;
+    }
+    for(let layer=0;layer<3;layer++){
+      const ink=ctx.createLinearGradient(0,0,reach*w,0);
+      for(const [x,a] of [[0,.5],[.22,.91],[.41,.7],[.61,.21],[1,0]])ink.addColorStop(x,'rgba('+glow+','+a+')');
+      ctx.strokeStyle=ink;
+      for(let j=0;j<=82;j++){
+        const t=j/82;
+        ctx.globalAlpha=(layer===0 ? .43 : layer===1 ? .21 : .1)*(.18+.82*Math.pow(t,3))*(.48+random())*(compact ? .37 : 1);
+        ctx.lineWidth=(.48+random()*.42)*Math.max(1,h/550);
+        ctx.stroke(thread(layer,t));
+      }
+      if(layer!==2){
+        const edge=thread(layer,.985);
+        const light=ctx.createLinearGradient(0,0,reach*w,0);
+        for(const [x,a] of [[0,.2],[.24,.92],[.48,.57],[.77,.04],[1,0]])light.addColorStop(x,'rgba('+hot+','+a+')');
+        ctx.strokeStyle=light;
+        for(const [size,alpha] of [[.06,.023],[.026,.05],[.011,.095],[.002,.7]]){
+          ctx.globalAlpha=alpha*(compact ? .32 : 1);
+          ctx.lineWidth=Math.max(.65,size*h);ctx.stroke(edge);
+        }
+      }
+    }
+    ctx.fillStyle='rgb('+hot+')';
+    for(let j=0;j<w*.24;j++){
+      const x=random(),y=(random()+random()+random())/3;
+      ctx.globalAlpha=(1-x)*random()*.66;
+      ctx.beginPath();ctx.arc(x*reach*w,(y*.93-.01)*h,Math.max(.35,random()**3*h*.0026),0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.beginPath();ctx.rect(0,0,w/2,h);ctx.clip();
+    ctx.globalCompositeOperation='destination-in';
+    const fade=ctx.createLinearGradient(0,0,reach*w,0);
+    fade.addColorStop(0,'#000');
+    fade.addColorStop(compact ? .12 : .43,'#000');
+    fade.addColorStop(.94,'transparent');
+    ctx.fillStyle=fade;
+    ctx.fillRect(0,0,w/2,h);
+    ctx.restore();
+  }
+}
+function layout(){
+  fitScore();moveLamp();paintLight();
+}
+layout();
+window.addEventListener('resize',layout);
+if(!reduced.matches){
+  const counters=[...figures.querySelectorAll('span')];
+  const start=performance.now()+320;
+  function count(now){
+    const t=Math.max(0,Math.min(1,(now-start)/820));
+    counters.forEach((node,i)=>node.textContent=Math.round(wins[i]*(1-(1-t)**3)));
+    if(t<1)requestAnimationFrame(count);
+  }
+  if(wins.some(Boolean)) requestAnimationFrame(count);
+}
+</script>
+</body>
+</html>

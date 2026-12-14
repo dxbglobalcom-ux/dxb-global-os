@@ -3,60 +3,149 @@
   "aciklama": "Bir ay boyunca aynı iş, aynı tarifle iki ekibe verilir; sonucu baş mühendis ölçer, güzelliğine CEO'nun gözü karar verir.",
   "baslangic": "2026-12-14",
   "bitis": "2027-01-13",
-  "guncelleme": "2026-12-14T12:10:00+01:00",
+  "guncelleme": "2026-12-14T12:35:00+01:00",
   "ekip": [
-    {"ad": "Fable 5.2", "uretici": "Anthropic", "gorev": "Baş mühendis: mimari, yönetim, en kritik parçalar, Astra'nın yazdığının denetimi"},
-    {"ad": "Astra 6.3", "uretici": "OpenAI", "gorev": "Ağır kodun yazıcısı; video ve ses analizi (orta seviyede)"},
-    {"ad": "Opus 5.5", "uretici": "Anthropic", "gorev": "Kodu yargılayan testler, araştırma, doküman, yaratıcı işler"},
-    {"ad": "Sol 6.2", "uretici": "OpenAI", "gorev": "Bağımsız denetçi: Anthropic ekibinin yazdığını denetler"}
+    {
+      "ad": "Fable 5.2",
+      "uretici": "Anthropic",
+      "gorev": "Baş mühendis: mimari, yönetim, en kritik parçalar, Astra'nın yazdığının denetimi"
+    },
+    {
+      "ad": "Astra 6.3",
+      "uretici": "OpenAI",
+      "gorev": "Ağır kodun yazıcısı; video ve ses analizi (orta seviyede)"
+    },
+    {
+      "ad": "Opus 5.5",
+      "uretici": "Anthropic",
+      "gorev": "Kodu yargılayan testler, araştırma, doküman, yaratıcı işler"
+    },
+    {
+      "ad": "Sol 6.2",
+      "uretici": "OpenAI",
+      "gorev": "Bağımsız denetçi: Anthropic ekibinin yazdığını denetler"
+    }
   ],
   "kural": "Yazan ile denetleyen ayrı üreticiden olur.",
-  "yarismacilar": ["Opus 5.5", "Astra 6.3"],
+  "yarismacilar": [
+    "Opus 5.5",
+    "Astra 6.3"
+  ],
   "turlar": [
     {
-      "no": 1, "alan": "Ekran ve arayüz", "is": "Bu ekranın kendisi: aynı tarif, iki ayrı yapım",
-      "durum": "gozunuzu_bekliyor", "tarih": "2026-12-14",
+      "no": 1,
+      "alan": "Ekran ve arayüz",
+      "is": "Bu ekranın kendisi: aynı tarif, iki ayrı yapım",
+      "durum": "bitti",
+      "tarih": "2026-12-14",
       "sonuc": {
-        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
-        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+        "Opus 5.5": {
+          "sure_dk": 11.5,
+          "harcama": "yaklaşık 134 bin birim (Anthropic kotası)",
+          "hata": 0,
+          "muhendis_notu": "Tarife uydu, veriyi doğru okuyor. İlk bakışta çok şey gösteriyor; dizüstünde aşağı kaydırmak gerekiyor."
+        },
+        "Astra 6.3": {
+          "sure_dk": 10,
+          "harcama": "yaklaşık 86 bin birim (OpenAI kotası)",
+          "hata": 0,
+          "muhendis_notu": "Tarife uydu, veriyi doğru okuyor. Sakin, tek odaklı; her boyutta kaydırmadan sığıyor. İstenmeyen bir yazı-amblemi eklemiş."
+        }
       },
-      "ceo_karari": null, "kazanan": null
+      "ceo_karari": "Bu B'yi kim yaptıysa mükemmel yapmış.",
+      "kazanan": "Astra 6.3"
     },
     {
-      "no": 2, "alan": "Video ve ses analizi", "is": "Aynı kısa video: Astra 6.3 (orta seviye) ile bugünkü yöntemimiz yan yana",
-      "durum": "suruyor", "tarih": "2026-12-14",
+      "no": 2,
+      "alan": "Video ve ses analizi",
+      "is": "Aynı kısa video: Astra 6.3 (orta seviye) ile bugünkü yöntemimiz yan yana",
+      "durum": "suruyor",
+      "tarih": "2026-12-14",
       "sonuc": {
-        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
-        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+        "Opus 5.5": {
+          "sure_dk": null,
+          "harcama": null,
+          "hata": null,
+          "muhendis_notu": null
+        },
+        "Astra 6.3": {
+          "sure_dk": 2.6,
+          "harcama": "yaklaşık 44 bin birim, 18,6 saniyelik video için",
+          "hata": 0,
+          "muhendis_notu": "Sesi kendisi dinledi, konuşmayı doğru çıkardı; görüntüyü kare kare okudu. Kısa video için pahalı."
+        }
       },
-      "ceo_karari": null, "kazanan": null
+      "ceo_karari": null,
+      "kazanan": null
     },
     {
-      "no": 3, "alan": "Temel ve kod kalitesi", "is": "Temelin 19. parçası: olayların ve uyarıların kaydı",
-      "durum": "planlandi", "tarih": null,
+      "no": 3,
+      "alan": "Temel ve kod kalitesi",
+      "is": "Temelin 19. parçası: olayların ve uyarıların kaydı",
+      "durum": "planlandi",
+      "tarih": null,
       "sonuc": {
-        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
-        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+        "Opus 5.5": {
+          "sure_dk": null,
+          "harcama": null,
+          "hata": null,
+          "muhendis_notu": null
+        },
+        "Astra 6.3": {
+          "sure_dk": null,
+          "harcama": null,
+          "hata": null,
+          "muhendis_notu": null
+        }
       },
-      "ceo_karari": null, "kazanan": null
+      "ceo_karari": null,
+      "kazanan": null
     },
     {
-      "no": 4, "alan": "Profesyonel doküman", "is": "Henüz seçilmedi",
-      "durum": "planlandi", "tarih": null,
+      "no": 4,
+      "alan": "Profesyonel doküman",
+      "is": "Henüz seçilmedi",
+      "durum": "planlandi",
+      "tarih": null,
       "sonuc": {
-        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
-        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+        "Opus 5.5": {
+          "sure_dk": null,
+          "harcama": null,
+          "hata": null,
+          "muhendis_notu": null
+        },
+        "Astra 6.3": {
+          "sure_dk": null,
+          "harcama": null,
+          "hata": null,
+          "muhendis_notu": null
+        }
       },
-      "ceo_karari": null, "kazanan": null
+      "ceo_karari": null,
+      "kazanan": null
     },
     {
-      "no": 5, "alan": "3D animasyon ve hareketli grafik", "is": "Henüz seçilmedi",
-      "durum": "planlandi", "tarih": null,
+      "no": 5,
+      "alan": "3D animasyon ve hareketli grafik",
+      "is": "Henüz seçilmedi",
+      "durum": "planlandi",
+      "tarih": null,
       "sonuc": {
-        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
-        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+        "Opus 5.5": {
+          "sure_dk": null,
+          "harcama": null,
+          "hata": null,
+          "muhendis_notu": null
+        },
+        "Astra 6.3": {
+          "sure_dk": null,
+          "harcama": null,
+          "hata": null,
+          "muhendis_notu": null
+        }
       },
-      "ceo_karari": null, "kazanan": null
+      "ceo_karari": null,
+      "kazanan": null
     }
   ]
 }
