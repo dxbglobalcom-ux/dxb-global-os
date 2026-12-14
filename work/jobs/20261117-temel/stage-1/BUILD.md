@@ -349,7 +349,7 @@ work. *Tests first:* the owner's UPDATE, DELETE and TRUNCATE of a log; a send th
 the event names and characters the service treats specially, the topic's length, the row's day, the lock a sending
 door holds; a client's "ok" is no proof of delivery (§12's sender rows).
 
-*Contract 2026-12-09* (`piece-19/SPEC.md`; not built). Seven files tried twice on fresh instances, audited blind
+*Contract 2026-12-09* (`piece-19/SPEC.md`). Seven files tried twice on fresh instances, audited blind
 before any test (Fable 5.2 at high; Astra stopped at the GPT side's quota, which opens again 2026-12-10 09:00) —
 one blocking finding and twenty-seven smaller, taken before the second trial (SPEC §9). **Decided there, beyond
 this cut's sentences:** two guards — `os.fn_keep()` for a log, `os.fn_fixed()` for named columns and an end — hung
@@ -358,6 +358,32 @@ guarded "look" is a function of its own, `os.fn_look`, which a write that is no 
 row that names its event; the catalogue starts empty; an event's job, part and run arrive with their tables.
 **One build**, with a hand-over allowed at its green verdict before the blind pass; the cut at `0014` | `0015` is
 the fallback (SPEC §2, decision 1). What it hands later pieces is SPEC §8, written into §11 at the build's close.
+
+*Done 2026-12-14* (`piece-19/SPEC.md`, with §9 what the contract's blind pass found, §10 what the build decided
+and corrected and §11 what the build's blind pass found; tests `0d373254`, files `7d91e253`, tests `49bace27` and
+`2c06329a`). Fifteen schema files, eight functions and four vocabularies stand: `os.fn_fixed()` on eight tables of
+pieces 15, 17 and 18 with the six keys onto them said ON DELETE RESTRICT, and the nine cases held OPEN turned;
+`os.fn_keep()`, `os.event_types` (empty), `os.events`, `os.alerts`, `os.fn_look` and `os.fn_event` — no grant, no
+seeded row, no door a login may call. The seven files were committed byte for byte as the contract had them and
+none changed afterwards. **One build, handed over at its green verdict** (decision 1): the tests by three hands
+that did not write the files (72 cases in the new directories `fixed` and `tells`, 56 files moved under 11 locks),
+the locks red at the tests' commit with the files absent, `BENCH_PROOF_GREEN`, and at `49bace27` the typecheck,
+`LOCKS_GREEN pieces=17`, `foundation:test` 3,750 of 3,750 (`tools:test` 990 of 990 at `167c95b4`). **The build's
+own pass, by Sol and Astra over the commits** (SPEC §11): no file of `db/` changed; sixteen test files did — the
+reading that holds one writer and one sender, the send's bound proven by a stand-in sender, what a failed send
+passes on, a failed send read through a commit, and five smaller — 78 cases in the piece's lock; at the one
+revision `2c06329a` the typecheck, `LOCKS_GREEN pieces=17` and `tools:test` 990 of 990 (`evidence/verdict-3.log`;
+the battery was not run a third time: no code changed, and the locks run the same cases). The event's keys onto a
+company and a client, the table's comment on gaps and the word's check are piece 20's, in the file that changes
+`os.events` anyway (§11). **What the piece cost:** three lead sessions (the contract's, the build's from 13:38 to
+20:25, the close's from 20:50 to 23:10); hands: two reading hands and two trials on the bench (Opus at high), three
+test hands (Opus at max and high), one fixing hand (Fable 5.2 at high, 437k tokens, 42 minutes); auditors: Fable
+5.2 at high on the contract, Sol and Astra at xhigh on the commits (250k, 242k, eleven minutes). The whole checks:
+locks 43 minutes three times, the battery 43 once, `tools:test` 8 twice. **For the next chain piece:** the locks'
+run and the battery are the same 3,750 cases — one of them judges a round in which no code changed; the auditor's
+door is tried (`refuter.sh --proof`) before a pass is launched, since a change to the base Codex config can stop
+it; a rule read from source text is given its negative controls in every spelling the server takes, at the test's
+first writing; and a bound in time is proven by reading the setting where it acts, not by a clock.
 
 **20 — jobs, parts and the law.** [F-h] `jobs`, `parts`, `part_dependencies`; `part_transition` and
 `job_transition` hold the allowed moves through the one writer; a status column refuses any other write. A job is
@@ -708,3 +734,11 @@ verdict:** the author of each SPEC reads the finding at its line in `ASTRA.md` (
 | FA B15 | the stub's own cases; piece 28 changes the bench (the whole command after it); the `steps=27` lock moves at 31 | 37, 28, 31 |
 | FA, a C note | which piece names `bubblewrap` in STACK.md | 32 |
 | AS B14, FA D4 | the wishes file's "calls a specialist" beside his ruling of 2026-12-07 — named to him once, unanswered; PLAN.md keeps his wording until he answers | his word |
+| piece 19, decision 7 | a key onto a table that carries `os.fn_fixed` is ON DELETE RESTRICT; a trigger said again says `enable always` again, and is named in small letters | every piece that makes such a key |
+| piece 19, §8, §11 | the job's and the part's columns on `os.events` with their composite keys and the check that a job has its company, a job with no client under MATCH SIMPLE; the writer's signature with the job and its topic, a birth said on the parent's topic; the first words of the catalogue, each door spelling its payload's fixed names; in the same file: the event's keys onto a company and a client said RESTRICT, the table's comment on gaps, the word's check written `[.]`; what of `foundation/tests/tells` moves with the signature and the first word (decision 16) | 20 |
+| piece 19, §8 | the run's column; the wake; `on_behalf_of` — the source message's table arrives at 28 and 29, so the piece that first writes a delegated act names the relation and its key | 21, 28, 29 |
+| piece 19, §8, decision 17 | the desk takes `os.fn_keep`, and `os.fn_fixed` on what must not change — a kept row cannot also hold the choice in force; a "look" that is no event calls `os.fn_look`: a topic's grammar held, what the door does with a send that failed, the function's header said right | 22 |
+| piece 19, §8 | a door that must leave a record of its refusal answers the refusal and does not raise; that record read, committed, from a second session; a standing condition looks for its own earlier alert under a lock or a key | 25, 33 |
+| piece 19, decision 6 | `contacts.party_id` and `channels.platform` fixed where their key is first stored | 26, 28 |
+| piece 19, §8 | an alert read with its event; the topics and how many a screen holds open, the tenant's limit read first; `look_failed` shown as the last event's send, with its time; a report sorts by time, then number; an old event beside a row's present values shows them as present | 35 |
+| piece 19, §8, decision 19 | the window of one "look" a second; an alert's assignment and muting with the sole writer's rule read as it then must be; his policy of what alerts; history rows held by the ending doors | stage 2 |

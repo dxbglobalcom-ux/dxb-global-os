@@ -154,10 +154,13 @@ piece 22's desk.
     own on their own instance, and say so.
 12. **The payload is small and flat, by a check**: a JSON object whose values are text of sixty-four characters
     at most (a uuid, a hash, a slug, an instant fit; a sentence does not), numbers, true, false or null — no object
-    and no list inside — and 1,024 bytes at most as text. A door with several ids to tell writes several events or
-    a count. **No value of a payload is a person's data or text a human or a model wrote** — the rows can never
+    and no list inside — and 1,024 bytes at most as text. A door with several ids to tell writes a count and keeps the ids in its own rows: one state change stays one
+    event (PLAN.md §2 E). **No value of a payload is a person's data or text a human or a model wrote** — the rows can never
     be erased. "Without content" (PLAN.md §2 E) cannot
-    be read off a value; that a payload has no room for a document and no depth to hide one in can. The audit of
+    be read off a value; that a payload has no room for a document and no depth to hide one in can. **What the
+    check holds is a shape and no more**: a short sentence fits sixty-four characters, and a member's name is
+    bounded only by the whole. With its first word a door spells its payload's fixed names and takes each value
+    from a typed column of its own rows — that is the door's contract, and its tests'. The audit of
     his own changes — "the previous and the new value" (PLAN.md §2 O) — is a record of its own (stage 2), not this
     payload.
 13. **`look_failed`**: empty when the row of the "look" was written; else the server's five-character code for
@@ -180,10 +183,13 @@ piece 22's desk.
     the writer calls it as every such door will.
     - *It answers nothing when the row of the "look" was written, and the server's code when it was not.* The
       refusal is caught inside a block, so the caller's work stands. **Stage 0's open question — "whether a door
-      of `os` lets that failure undo its own work" (piece 9 §4.2) — is answered: no, with two exceptions that are
-      not the send's to forgive:** a failure of class `40` (a serialization failure, a deadlock) is passed on, and
-      a cancellation — a statement's time run out, a cancel — is caught by no handler of this kind and undoes the
-      door, as it must.
+      of `os` lets that failure undo its own work" (piece 9 §4.2) — is answered: no, with the exceptions that are
+      not the send's to forgive:** a failure of class `40` (a serialization failure, a deadlock) is passed on; a
+      cancellation — a statement's time run out, a cancel — and a failed assertion (`P0004`) are caught by no
+      handler of this kind and undo the door, as they must; a session that ends and an error raised at commit
+      are outside any block. Every other error of the send — a mistake of configuration or of code among them —
+      is answered as `look_failed`, which is why that column has a reader (§8, piece 35). `fn_look.sql`'s header
+      still says "two failures"; it is said right when the file is next said (§8, piece 22).
     - *Two settings are fixed by name on the function* (the-chain §3), which settles piece 9's two open points
       without touching `broadcast.sql`, whose bytes the workers' root of the chain at file 11 pins:
       `row_security = on` (a session that switched it off made every send fail `42501`) and `timezone = 'UTC'`
@@ -203,14 +209,20 @@ piece 22's desk.
       `os.principals` then failed the event, and the door with it.
     - *The signature changes at piece 20* (the job), again at 21 (the run): a schema file that drops the old one,
       and the function's file (PLAN.md §2 A). Nothing can be keyed before its table stands. So that the change
-      moves one file of the tests, every call of T4 goes through one fixture function.
+      moves one file of the calls, every call of T4 goes through one fixture function. What else of `tells/` moves
+      at piece 20, by name: the signature in the case of who may call, in the grant fixture and in the source's
+      revoke line; the event's row where a case reads it whole; and "the catalogue is empty" — from the first word
+      on, that case holds the table equal to its file, and the empty catalogue is held on a root of the chain at
+      file 15.
 17. **The envelope.** Topic: `os:company:<the company's uuid>`, or `os:shared` where the event names no company —
     the shared org's; the holding as a company has its own row and its own topic, so the word is not `holding`.
     Formed by the writer from the event's own company, never given by its caller. Event: `look`. Payload: the
     empty object, to which `os.broadcast` adds the message's own id — nothing of the change. So no caller's text
     reaches the service as a topic or an event name, and "the event names and characters the service treats
-    specially" (BUILD §6) is held as that: two fixed forms, small letters, colons, a uuid, forty-seven characters
-    at most. The job's topic (PLAN.md N.2, "its job's channel") arrives with piece 20. **A birth is said on the
+    specially" (BUILD §6) is held as that **for the writer**: two fixed forms, small letters, colons, a uuid, forty-seven characters
+    at most. `os.fn_look` itself takes any text that begins `os:` (the second trial wrote one with a line break):
+    a direct caller forms its topic from typed rows of its own, and piece 22 — the first — says the grammar of a
+    topic and holds it (§8). The job's topic (PLAN.md N.2, "its job's channel") arrives with piece 20. **A birth is said on the
     parent's topic**: a new company's first event on its own topic would reach nobody — piece 20 keeps this for a
     job (§8). "Topics by principal" (PLAN.md §12) landed at piece 16, where a private `os:` topic is read by him
     alone, and returns at piece 35 with the screen's subscription.
@@ -219,7 +231,9 @@ piece 22's desk.
     sends n rows and opens n blocks; §7 names what that costs and where it stops.
 19. **A "look" that is no event** — N.2's other writes — calls `os.fn_look` from its own door. A locked case
     holds that no function file but `fn_look.sql` names `os.broadcast(`, and none but `fn_event.sql` writes into
-    `os.events` or `os.alerts`, and none writes into `os.event_types`.
+    `os.events` or `os.alerts`, and none writes into `os.event_types`. When assigning and muting arrive (stage 2),
+    their door changes an alert's own new columns: the rule then reads "none but `fn_event.sql` writes an event or
+    raises an alert", and that piece moves the case.
 20. **`os.liveness_beat()` does not call the writer**: a beat changes no state a surface shows as one — liveness
     states are derived by the reader (PLAN.md N.1). The wake of the engine — a statement NOTIFY — is piece 21's.
 21. **The writer's class is the cut's, F-h** (BUILD §6). PLAN.md §5 marks parts 6, 18 and 28 `M` and gives
@@ -256,7 +270,9 @@ What stood as the files say:
   three columns and three grants, `identity a`, a `bigint` column, a function that `returns trigger`, a
   `function-setting` that is not the search path. `SEPARATION_EQUAL lines=238`. The rows' text prints the
   sequence's position.
-- **The fixed columns.** Every pair of decision 6's table refused `23001` with the guard's message naming the
+- **The fixed columns.** Every pair of decision 6's table as that first form had it (a row's own key and a
+  principal's login were not yet named: each changed freely in this trial, and is held since by the second trial
+  and T1) refused `23001` with the guard's message naming the
   column — but three, which have no change of one column alone that the table's own rules accept, and where the
   constraint therefore answers first: an authority's `party_id` (`23503`; under a replication role set aside, the
   guard), a use's `serves` (`23514`; changed with its client, the guard), a principal's `kind` (`23514`; changed
@@ -277,7 +293,8 @@ What stood as the files say:
   `agents`, `clients`, `companies`, `departments`, `event_types`, `parties`, `principals`, `relationship_kinds`,
   `relationships`, `seat_roles`. A direct call of either guard: `0A000`. Each login refused the three tables and
   the writer (`42501`).
-- **The writer.** The plain road as decision 17 says: `os:company:<uuid>` and `os:holding`, the event `look`, a
+- **The writer.** The plain road as decision 17 then said: `os:company:<uuid>` and `os:holding` (the word in that
+  first form; `os:shared` since the blind pass, and so in the second trial and the files), the event `look`, a
   payload that holds the message's id alone, private, in the day's partition. Each refusal at its own key or
   check; each empty argument `22023` by name. **A send that fails:** the two policies dropped — the event written
   with `look_failed = 42501`; the day's partition detached or dropped — `23514`; the table locked by another
@@ -289,7 +306,8 @@ What stood as the files say:
   same thousand without the inner block 25 ms. The sending transaction holds a row-exclusive lock on the
   platform's table and on the day's partition until it ends.
 - **Delivery, once:** a subscriber signed in as him on a company's topic received `look` with the message's id and
-  nothing else, 325 ms after the commit; the instance's first message to its first client ever was not received,
+  nothing else, at 325 ms on the subscriber's own clock (the commit's time on that clock was not kept: receipt is
+  measured, the delay is not); the instance's first message to its first client ever was not received,
   as the broadcast's own fixture already says.
 - **A word an event names:** with the file emptied, `FAILED reference/event_types.json … violates foreign key
   constraint "events_type_fkey"`, `CHAIN_RED reference-failed applied=0`.
@@ -303,7 +321,8 @@ lines leave and 209 arrive (function-body 101, grant 31, constraint 20 for 6, co
 actor's, and no other exists.** Removed and written again in one statement, a row something names is refused at
 its key (`23503`), seven of seven; its key moved aside is refused `23001` where the writing reads the moving, and
 by the table's own primary key (`23505`) where it does not — refused in every form; a row nothing names is removed
-and written again, as decision 7 says. **Every standing flow still passes**: the auditor's plant and take-out, the
+and written again, as decision 7 says. **The standing flows, said again by hand in that trial, still pass** (the test files themselves were not run
+there — §10's battery ran them; the list of removals was read, not run): the auditor's plant and take-out, the
 shape's and the workers' removals, the install step's binding, the CEO's row removed and put back (no event names
 it there; once one does, that removal is refused, §7). The payload's check refuses a scalar, a list and `null`
 as itself and never as a path's error; sixty-four characters taken and sixty-five refused, with a line break
@@ -513,6 +532,14 @@ commits; the fixes verified on each finding's own case; the records.
   company. Whether a job's event is also said on the company's topic is piece 20's to decide with piece 35.
 - **A word's form says nothing of its meaning**, and nothing ties a word to the payload its events carry: that is
   each door's contract.
+- **An event holds keys, not what the rows it names said then.** A company's name and kind, a client's party, a
+  principal's sign-in can change under an event that names them (each by its own door, with its own record,
+  stage 2); a screen that shows an old event beside a row's present values shows them as present. The event's
+  keys onto a company and a client are NO ACTION — only its actor's is RESTRICT, the one target that carries
+  `fn_fixed`: piece 20, whose file changes `os.events` and brings the first door that writes an event, says them
+  RESTRICT (§8). No event exists before that door.
+- **An insert with an update half** (`insert … on conflict do update`, a MERGE with an update or a delete arm)
+  into a kept table is refused whole, also when that half would touch nothing: the guard judges the statement.
 - **Tests leave rows**: an event written and committed by a test stays — the instance is the test's own.
 - **Deleting a conversation he orders deleted (C52) and a person's erasure (the tombstone)** are doors of stage 2:
   neither touches `os.events` or `os.alerts` — a payload has no content to erase, and an event names a contact by
@@ -527,15 +554,22 @@ form in §3, the functions a fixture chain carries in §8, the fourth vocabulary
 something to — every piece that makes a key onto a guarded table (ON DELETE RESTRICT); 20 (the job's and the part's columns on
 `os.events` with their composite keys and the check that a job has its company; whether the writer takes company
 and client from the job; the writer's signature with the job and its topic, a birth said on the parent's topic;
-the first words of the catalogue), 21 (the run's column; `on_behalf_of` with the source message, PLAN.md §2 C;
-the wake), 22 (the desk takes `fn_keep`, and `fn_fixed` on what must not change; a "look" that is no event calls
-`os.fn_look`), 25 and 33 (a door that must leave a record of its refusal — "refuses and alerts", "records the
+the first words of the catalogue; the event's keys onto a company and a client said ON DELETE RESTRICT, the
+table's comment on gaps said as §7 says it — a gap is no removal and names no door — and the word's check
+written `[.]`, each in the file that changes `os.events` anyway; a job with no client under MATCH SIMPLE), 21
+(the run's column; `on_behalf_of` with the source message, PLAN.md §2 C — the tables a source message lives in
+arrive at 28 and 29, so the piece that first writes a delegated act names the relation and its key, and no
+delegated act is written before it; the wake), 22 (the desk takes `fn_keep`, and `fn_fixed` on what must not change; a "look" that is no event calls
+`os.fn_look` — its contract says a topic's grammar, what its door does with a send that failed, and says the
+function's header right; a desk row that is kept cannot also be the row that holds the choice in force), 25 and 33 (a door that must leave a record of its refusal — "refuses and alerts", "records the
 refusal" — answers the refusal and does not raise: a raised refusal takes its event and its alert back with it;
-a standing condition looks for its own earlier alert before it raises another), 26 (`contacts.party_id`), 28
+a standing condition looks for its own earlier alert before it raises another — under a lock or a key, where
+two callers can see the same condition; the refusal that must stay is read, committed, from a second session), 26 (`contacts.party_id`), 28
 (`channels.platform`), 35 (an alert read with its event; the topics, and how many a screen may hold open — the
-tenant's limit read first; the latest `look_failed` shown as the state of the "look" path; a report sorts by
+tenant's limit read first; the latest `look_failed` shown as "the last event's send", with its time, unknown before the first — a send
+that is no event leaves no row, and a row written is no message delivered; a report sorts by
 time, then number), stage 2
-(the window; an alert's assignment and muting; his policy of what alerts; removal of history rows held by the
+(the window; an alert's assignment and muting, with decision 19's rule read as it then must be; his policy of what alerts; removal of history rows held by the
 ending doors); PLAN.md brought up to what this contract decided, as a named adaptation.
 
 ## 9. The contract's blind pass, and what was taken (2026-12-09)
@@ -569,3 +603,89 @@ commits stands as §6 says. One blocking finding and twenty-seven smaller; what 
   cut as the fallback.
 - **Not run by the auditor, run by the second trial:** A1's statements; `truncate os.events, os.alerts`; a scalar
   payload against the check; the bound's two cases.
+
+## 10. What the build decided and corrected (2026-12-14)
+
+The tests were written by three hands that did not write the files (`evidence/T1-report.md`, `T4-report.md`,
+`T2-report.md`; each report's §0 says what its hand decided that this contract did not). The seven files were
+committed byte for byte as §4 names them; no file of the piece changed in the build.
+
+- **The guards' own road.** The house's road (`shape/fixtures/the-owners-acts.ts`) says a refusal as its SQLSTATE
+  and its constraint; a guard names no constraint. `fixed/fixtures/the-guards-road.ts` says the server's message
+  where no constraint is named, and the nine turned cases of the locks `piece-17` and `piece-18` go through it — so
+  those two locks now protect that file.
+- **§5 T2, "four functions' lines (each body whole, in each text)"** is true of the real text alone: the fixture
+  chains carry the two guards and drop `os.fn_event` and `os.fn_look`, as the same paragraph says further on.
+- **§5 T2, the auditor's plant.** "A transaction that is never committed" cannot hold "every table at one row or
+  more": the counts are read by other sessions. The plant of `os.event_types`, `os.events` and `os.alerts` is
+  committed — a word of the plant's own, an event acted by the plant's own principal, its alert — and taken out by
+  the owner in one transaction: each keeper's trigger switched off, the row deleted by key, the trigger said
+  `enable always` again. This is §7's limit ("switched off and on inside one transaction") used on purpose, on an
+  instance that is the test's own, and said in the fixture's header. No door and no file of `db/` does it.
+- **§5 T2, "UPDATE … where false no longer allowed on the kept tables"** is not true of `os.alerts`: decision 15
+  leaves an alert's UPDATE to `fn_fixed`.
+- **T1.11's half that is stage 2's changed form**: with an end ahead refused, a second open use of one identity is
+  refused at `channel_uses_one_open`; what stays open is an overlap of two rows of one identity in time, named as
+  stage 2's.
+- **Two exports renamed** (`heldSincePiece19`, `heldOnceWritten`); the two files that hold them keep names that
+  now say less than they hold (`shape/cases/what-stays-open-until-piece-19.ts`,
+  `workers/cases/what-stays-open-once-written.ts`).
+- **T4 commits two words and a principal of its own on its second instance**; every call of the writer goes through
+  `tells/fixtures/the-writer.ts`.
+- **Measured by the hands, for later pieces:** `create or replace trigger` brings a guard back `enabled O` — a file
+  that says a trigger again says `enable always` again; a guard's trigger whose name sorts before `RI_` answers
+  before the keys (decision 5 rests on the small letters); in a transaction that has just written a client
+  relationship a `truncate … cascade` that reaches `os.relationships` is refused `55006` by the deferred key before
+  any guard, and `set constraints all immediate` clears it.
+- **The first whole check was red at `7d91e253`** on one step of `tells/` that read the instance without an
+  assertion — the lock's runner refuses a case without one; made a case and the lock `piece-19` made again at
+  `49bace27`, where the typecheck, `LOCKS_GREEN pieces=17`, the battery (3,750) and the tools' suite (990) stand
+  (`evidence/verdict.log`, `verdict-2.log`).
+
+## 11. The build's blind pass, and what was taken (2026-12-14)
+
+Sol and Astra (GPT-6.2, each at xhigh) read the three commits side by side from one brief, blind to the contract's
+own audit (`SOL-build.md`, `ASTRA-build.md`; eleven minutes, 250k and 242k tokens). Both found the guards, the
+seven RESTRICT keys, the writer's order, the moved texts and counts, the nine turned cases, the order of the
+commits and the red and green outputs to stand after trying to refute them; neither found a row of the log that an
+ordinary statement can change. No file of `db/` changes for this pass.
+
+- **Taken into the tests** (the fixing hand, Fable 5.2 at high; each finding on its own case):
+  the reading of the function files that holds "one writer, one sender" saw only plain spellings — it now reads
+  quoted and spaced names, a write through the message relation itself and SQL built at run time, with a negative
+  control for each route (both auditors, blocking); the quarter-second bound proven by a stand-in sender that
+  reads the setting inside the send, where the elapsed band could not; `40001` and a failed assertion passed on,
+  an ordinary error answered; the waits of T4.6 observed in the server before the holder lets go; the day's
+  partition read inside the transaction under test; a failed send seen through a commit from a second session; a
+  large number judged as text; one affected row asked of an accepted update that is read back; the auditor's
+  take-out by the event's key; a test's own key onto a guarded table said RESTRICT.
+  The hand's report is `evidence/FIX-report.md`. What it decided: the reading also refuses `format(`,
+  `query_to_xml(` and `ts_stat(` in a function file — each can run or build a text as a query (measured: a
+  "look" was sent through each of the last two) — so a later door that needs `format(` for a message says so in
+  its contract and moves that case; a name left bare is read as the name asked. §5's T4.6 and T4.10 are read
+  with this: the holder lets go once the writer is seen waiting, and the bound's proof is the stand-in's.
+- **Taken into this contract's text:** §3's three sentences that said more than their outputs (Trial 1's pairs,
+  the 325 ms, "every standing flow"); decision 12 — the check holds a shape, the content is each door's; decision
+  16 — the failures that are passed on, by kind, and what moves at piece 20 beyond the one fixture; decision 17 —
+  the two forms are the writer's; decision 19 — the rule as stage 2 will read it; §7 — an event holds keys, an
+  insert with an update half; §8 — the hand-overs to 20, 21, 22, 25, 33, 35 and stage 2. `the-chain.md` §3 says
+  the guard's prefix `end=` is its own and its column a `timestamptz`.
+- **Decided otherwise, with the reason.** *The event's keys onto a company and a client are not changed here*
+  (Sol held it blocking; Astra found no basis to change them): what a company's row says is free to change by
+  UPDATE by decision 6, so RESTRICT alone would hold nothing more of "what the event meant"; no event exists
+  before piece 20's first door; and piece 20's file changes `os.events` and moves every text anyway — the two keys
+  are said RESTRICT there at no cost, where here they would move three texts and eleven locks a second time. *The
+  table's comment on gaps and the word's `\.`* wait for the same file, for the same reason (the earlier files
+  write `\.` too; the server's default reads it as meant, and the snapshot's reader pins that setting).
+  *Not written as cases:* an alert's insert refused after its event (no installed path makes it; the transaction
+  is the server's); delivery "not before the commit" (not claimed); event numbers past 2^53 in the fixture (no
+  instance of a test reaches them); a quoted column and an ambiguous `end=` name for `fn_fixed` (the rule is in
+  the chain's text; no installed argument has either).
+- **The verdict's revision** (Astra, blocking): the tools' suite of the first verdict ran at `167c95b4`, not at
+  `49bace27` — `db/` and `foundation/` equal between the two. The verdict after these fixes is one run at one
+  named revision.
+- **Older than this piece, named only:** the house's own road (`shape/fixtures/the-owners-acts.ts`, lock
+  `piece-17`) drops its one-row requirement for an UPDATE that is read back, as the guards' road did — left for
+  the piece that next moves that lock. `os.broadcast` answers nothing and does not count its row — a platform
+  that silently dropped the insert would read as a send made; the sender's cases read the row back, and that
+  control is run again at every platform upgrade.

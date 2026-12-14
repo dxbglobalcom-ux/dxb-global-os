@@ -19,6 +19,9 @@ the writing of the shape's first tables decided that this plan had left open (`s
 A sentence marked **[1e]** entered with the contract of stage 1's piece 18 on 2026-12-09, under the same order: what
 the writing of who works, the menu and the register decided that this plan had left open
 (`stage-1/piece-18/SPEC.md`; listed in §10, item v).
+A sentence marked **[1g]** entered with the contract of stage 1's piece 19 on 2026-12-09, built 2026-12-14, under
+the same order: what the writing of the two guards, the events, the alerts and the one writer decided that this
+plan had left open (`stage-1/piece-19/SPEC.md`; listed in §10, item w).
 A sentence marked **[1f]** entered on 2026-12-14 on his word <!-- CEO-OK: holding-checker-from-a-different-maker-2026-12-14 -->: a piece's
 checker comes from a different model maker than its author (§4, rule 3).
 
@@ -90,7 +93,11 @@ is for his eye: the first living screen is stage 1's.
   vocabularies, validated FKs with NO ACTION by default. An index goes under a FK where a query or a delete path needs
   it (measured, not by rule). No cascade out of a log or a dedupe record. A jsonb column that carries a contract gets a
   shape check or becomes columns.
-- **Append-only is enforced for everyone**, the owner included, TRUNCATE too. Nothing deletes history: "remove from
+- **Append-only is enforced for everyone**, the owner included, TRUNCATE too. **[1g]** The mechanism is a trigger
+  that fires always and calls one of two guards: one refuses a log's UPDATE, DELETE and TRUNCATE as a statement;
+  the other holds named columns of a row fixed once written and an end written once, never ahead — and a key onto
+  a table so guarded is ON DELETE RESTRICT. It holds every statement that writes rows; a statement that changes
+  the table itself stays the owner's, and no door holds one. Nothing deletes history: "remove from
   my list" hides a row from his list and leaves the record; retention is not built now, and when a log needs it a
   whole period moves to the archive by a versioned change. The one exception is a conversation he orders deleted
   (C52): the conversation, its turns and its share of the day summary are removed, the deletion itself is one audit
@@ -345,6 +352,10 @@ possible are there. What is built now is the boundary a seat meets (C).
 
 - `events`: one row per state change — time, company, job, part, run, actor, a type from the closed catalogue, a
   small payload without content — written by the door that changes the state.
+  **[1g]** The door writes it through one internal writer, which also says "look" and raises the alert when asked;
+  an alert is a row that names its event and repeats nothing of it. An event's job, part and run arrive as columns
+  with their tables (pieces 20, 21). "Without content" is held as a shape — a flat object of short values, 1,024
+  bytes at most — and, beyond the shape, by each door's contract.
 - **The state rows are the truth; the trail is the record and the wake.** Nothing derives state by tailing events:
   the engine is woken and reads the state; a live surface gets a notification that means "look" and, after a
   disconnect, reads the current state again. No replay and no cursor for a live surface; reading a closed
@@ -1667,6 +1678,18 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   version's needs (piece 24); the columns fixed once written — a book's row, a model's maker and name, a tool's
   slug, a principal's kind and agent (piece 19's one mechanism).
 
+- w. **What [1g] decides** (the contract of stage 1's piece 19, 2026-12-09, built 2026-12-14; the lead's, under
+  the same order; audited blind before its tests and again over its commits — `stage-1/piece-19/SPEC.md` §9,
+  §11): the **[1g]** sentences of §2 A and §2 E. Read, not changed: N.2's "notifies its job's channel" — until the
+  job's table stands (piece 20) the topic is the company's, or the shared one where the event names no company,
+  formed by the writer and never given by its caller; a write that is no event says "look" through the same
+  guarded send. A send that fails never undoes the door's work — but a failure that dooms the transaction, a
+  cancellation and a failed assertion are passed on — and the event says the code of a send that failed. The
+  catalogue of event words starts empty: a word arrives with the door that writes it, and a word an event names
+  never leaves. **Open after it, each with its piece:** the event's keys onto a company and a client said
+  RESTRICT, and the first words (piece 20); a topic's grammar for a direct caller (piece 22); the window of one
+  "look" a second (stage 2); assigning and muting an alert (stage 2).
+
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
 ## 11. Not in this job
@@ -1717,8 +1740,9 @@ company database still stood is read as a duty of the company's first install.
 | 5, 6b, 6c, 7, 7b, 9, 9b, 10 | the points of the company's platform no row above names, each read at its source in `stage-0/piece-14/OPEN-CONDITIONS.md`: a login's own persistent setting; the anchor never moved once a database that is not disposable holds the chain; a role named `os_…` that stood before the chain; the texts' reading under a role that may not read every table; where the passwords of the three platform roles that read everything live; the selection run before the chain's first file; what the installer holds on `os` before a file runs; what a policy's names resolve to and who passes row security without a policy; the rows proof with the engine stopped | stage 5 (§6) | each on the twin, then on the instance |
 | 14; 13 | the bench's own named limits, none a later stage's: the stop cases and the lock runner do not contain their process trees on a path that is already red; a make that loses the host lock in its middle also answers `LOCK_REFUSED`, and an `up` killed as it is refused dies without its line — what it made stands and the next run refuses `instance-stands`; a cluster made after 2038-01-19 has a signed identifier and the rows' guard fails closed; the lockfile's optional peers (`jiti`, `jsdom`, `lightningcss`) are pruned at the next lockfile change; and the limits each piece named with its reason (`OPEN-CONDITIONS.md`, the rows marked limit) | whoever next changes that part of the bench | read there before the change |
 | 16 | what his sign-in left open: the platform's own credentials are the wall of his identity; the broadcast service's login on the company; his way back into a lost sign-in; a token's life and a session's end; the read rule of the broadcast's table **[1c]** | stage 5 (§6); the read rule at piece 35's contract | each as `foundation/contracts/the-chain.md` §9 has it — on the twin, then on the instance; the rule's cases before the screen's subscription rests on it |
-| 17 | what the shape's first tables leave open **[1d]**: a use's or an authority's identity changed after it is written, an end written ahead, changed or cleared (piece 19's mechanism, before pieces 26 and 28); intervals of one identity that overlap, closed or open; the holding's row removed or turned, a client's pair made again under a new key; what proves two parties are one outsider (an identifier row, with the door that opens a party); the kind of a company no home names; what an erasure writes over an account's own name; the rule of the `external` principal; the holding's legal company | stage 2 — the doors that open, end and change these rows; the first piece where a contact acts (24 or 26); stage 3 for the seller | each as `stage-1/piece-17/SPEC.md` §7 has it; the first and the third held today as cases named OPEN |
-| 18 | what who works, the menu and the register leave open **[1e]**: a book's row, a model's maker and name, a tool's slug and a principal's kind and agent changed after they are written (piece 19's mechanism, before pieces 20, 21 and 37 store their keys); a signed version's needs added to or removed, and whose seat a need is (piece 24's contract, before piece 30 seeds a row); the seat role of an agent nothing names, an agent's status moved in any direction, a model's tier and status; a tool declared `door` that reaches the machine; a row of the menu given the slug `unclear`; a second row for one handler under another slug | stage 2 — the lifecycle door and the policy doors; pieces 19 and 24 for what they are named for; the runner of pieces 32 and 39 for a tool's real reach; stage 3's register | each held as a case named OPEN in `foundation/tests/workers`, turned by the piece that closes it |
+| 17 | what the shape's first tables leave open **[1d]**: a use's or an authority's identity changed after it is written, an end written ahead, changed or cleared (closed by piece 19's mechanism, 2026-12-14 **[1g]**); intervals of one identity that overlap, closed or open; the holding's row removed or turned, a client's pair made again under a new key; what proves two parties are one outsider (an identifier row, with the door that opens a party); the kind of a company no home names; what an erasure writes over an account's own name; the rule of the `external` principal; the holding's legal company | stage 2 — the doors that open, end and change these rows; the first piece where a contact acts (24 or 26); stage 3 for the seller | each as `stage-1/piece-17/SPEC.md` §7 has it; the first and the third held today as cases named OPEN |
+| 18 | what who works, the menu and the register leave open **[1e]**: a book's row, a model's maker and name, a tool's slug and a principal's kind and agent changed after they are written (closed by piece 19's mechanism, 2026-12-14 **[1g]**); a signed version's needs added to or removed, and whose seat a need is (piece 24's contract, before piece 30 seeds a row); the seat role of an agent nothing names, an agent's status moved in any direction, a model's tier and status; a tool declared `door` that reaches the machine; a row of the menu given the slug `unclear`; a second row for one handler under another slug | stage 2 — the lifecycle door and the policy doors; pieces 19 and 24 for what they are named for; the runner of pieces 32 and 39 for a tool's real reach; stage 3's register | each held as a case named OPEN in `foundation/tests/workers`, turned by the piece that closes it |
+| 19 | what the guards, the events and the writer leave open **[1g]**: the owner changing a table and not a row — a trigger switched off or dropped, a function replaced (no door does; an event trigger that refused it is a superuser's); an event's keys onto a company and a client under NO ACTION; what a company's or a client's row says changing under an event that names it; a topic given to the guarded send by a direct caller; one send for one event, with no window; the service's own limit past a burst; a standing condition that alerts again | piece 20 for the two keys and the first words; piece 22 for a topic's grammar; stage 2 for the window, the change doors and an alert's assignment and muting; stage 5 (§6) for the event trigger | each as `stage-1/piece-19/SPEC.md` §7 has it, with its case in `foundation/tests/tells` and `fixed` where §7 names one |
 
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]

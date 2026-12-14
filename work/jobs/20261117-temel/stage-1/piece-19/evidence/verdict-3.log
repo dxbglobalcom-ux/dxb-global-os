@@ -1,0 +1,27 @@
+22:09:15 tests staged exit=0 files=16
+22:09:20 lock piece-1 exit=0 LOCK_WRITTEN piece=piece-1 cases=316 protected=89
+22:09:24 lock piece-2 exit=0 LOCK_WRITTEN piece=piece-2 cases=300 protected=45
+22:09:27 lock piece-3 exit=0 LOCK_WRITTEN piece=piece-3 cases=138 protected=61
+22:09:30 lock piece-4 exit=0 LOCK_WRITTEN piece=piece-4 cases=251 protected=81
+22:09:32 lock piece-5 exit=0 LOCK_WRITTEN piece=piece-5 cases=55 protected=74
+22:09:37 lock piece-6 exit=0 LOCK_WRITTEN piece=piece-6 cases=464 protected=131
+22:09:40 lock piece-7 exit=0 LOCK_WRITTEN piece=piece-7 cases=179 protected=118
+22:09:42 lock piece-8 exit=0 LOCK_WRITTEN piece=piece-8 cases=32 protected=92
+22:09:44 lock piece-9 exit=0 LOCK_WRITTEN piece=piece-9 cases=78 protected=105
+22:09:47 lock piece-10 exit=0 LOCK_WRITTEN piece=piece-10 cases=32 protected=82
+22:09:51 lock piece-11 exit=0 LOCK_WRITTEN piece=piece-11 cases=242 protected=43
+22:09:57 lock piece-13 exit=0 LOCK_WRITTEN piece=piece-13 cases=1302 protected=156
+22:09:59 lock piece-15 exit=0 LOCK_WRITTEN piece=piece-15 cases=29 protected=104
+22:10:02 lock piece-16 exit=0 LOCK_WRITTEN piece=piece-16 cases=67 protected=103
+22:10:05 lock piece-17 exit=0 LOCK_WRITTEN piece=piece-17 cases=79 protected=108
+22:10:09 lock piece-18 exit=0 LOCK_WRITTEN piece=piece-18 cases=114 protected=134
+22:10:12 lock piece-19 exit=0 LOCK_WRITTEN piece=piece-19 cases=78 protected=144
+22:10:12 locks that moved: foundation/locks/piece-13.json foundation/locks/piece-17.json foundation/locks/piece-18.json foundation/locks/piece-19.json 
+22:10:13 tests' commit exit=0 2c06329a test(temel stage 1, piece 19): what the build's blind pass fo
+22:10:13 the revision judged: 2c06329a6a44b5be1ef71472c5a761d352728e31
+22:10:17 typecheck exit=0
+22:53:07 verify --all --rev 2c06329a exit=0 LOCKS_GREEN pieces=17
+22:53:07 HEAD at tools:test: 2c06329a6a44b5be1ef71472c5a761d352728e31; paths that differ from the revision judged: 0; uncommitted under tools: 1
+23:01:06 tools:test exit=0       Tests  990 passed (990)
+23:01:06 HEAD after tools:test: 2c06329a6a44b5be1ef71472c5a761d352728e31
+23:01:06 END
