@@ -4760,5 +4760,12 @@
     "verbatim": "Bu B'yi kim yaptıysa mükemmel yapmış.",
     "conditions": "Said before he was told which was whose. A verdict on this screen only, not on the dashboard of the holding.",
     "where": "work/jobs/20261214-astra-karsilastirma/ekran/"
+  },
+  "his-taste-changes-ask-before-designing-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "His design taste recorded in the screen row is the taste of its date, not for life: it is marked so in capital letters where it is written, and before a screen is designed or briefed from it he is asked whether it still holds or he thinks of something different.",
+    "verbatim": "Ama bak benim zevkim değişebilir yani… Benim ömür boyu bu zevkim olmayacak. Ya bunu koca harflerle büyük harflerle yazın orada… bu benim zevkim bulduğun yerin nereden okuduysam bunu oraya yaz. Ve sorulsun yani bu şey hala geçerli mi? Farklı bir şey düşünüyor musunuz? Bak bu çok önemli ya.",
+    "conditions": "Said after the comparison screens were briefed from his notes of 2026-11-28. The same message: the models are compared on the holding's real work as it is done, not by separate test jobs; the tests are run again when a new model arrives (he named Opus 5.6).",
+    "where": "board/rows/B32.md, leg 2026-11-28"
   }
 }
