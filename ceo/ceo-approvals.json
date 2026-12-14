@@ -4795,5 +4795,12 @@
     "verbatim": "Yani her şey de değil yani. Böyle test amaçlı bazı şeyler girebilir… Sadece bizim bazı testler yapıyoruz. Performans testi… Bütün işleri değil. Seçici… DxB tree'ye bunu yazabilirsin. … Astra da işin içerisine girdiği için aynı dosyada çalışabiliyor. Ben belki bazı işleri ona, başka işlerle ilgili ona veririm yani. Beraber sen mesela çalışırken seninle konuşur, iletişim kurar. Yani bir önceki şeyi değiştiriyoruz… bu en güncel olan şu an aldığımız karar.",
     "conditions": "In the same message: Fable 5.2 at high or medium, not much xhigh, never max; a Fable audit at high is enough — the door already says so (effort.md, audit.md), nothing changed there.",
     "where": ".claude/skills/dxb-team3/hands.md, the arrangement of 2026-12-14"
+  },
+  "astra-writes-tests-and-code-in-two-sessions-fable-audits-2026-12-15": {
+    "date": "2026-12-15",
+    "what": "From piece 20 of the foundation's build: the lead (Fable 5.2) writes the contract and its list of cases, with no code in it; GPT-6.3 Astra writes the tests in one session and the code in another session that sees only the contract and the tests; a fresh Fable 5.2 audits. This replaces 'Opus 5.5 writes the tests that judge that code' in the arrangement of 2026-12-14; Opus 5.5 stays for research, documents and simple work.",
+    "verbatim": "Evet, önerin evet. İki kodu testleri ve kodu astıra iki ayrı oturumda yazsın. Denetimi Fable yapsın. Tamam.",
+    "conditions": "Said on the lead's proposal of 2026-12-14, after his words of that day on Opus as a test writer. In the same message he asked what 'two separate sessions' means, and for a representation of piece 19 by Astra at medium.",
+    "where": ".claude/skills/dxb-team3/hands.md, the arrangement of 2026-12-14"
   }
 }

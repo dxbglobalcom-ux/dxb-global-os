@@ -19,8 +19,11 @@ Holds from §3 of the door (`SKILL.md`) the seats table, "The same hand or a fre
 `design-eye` is not a seat of this door.
 
 **The arrangement of 2026-12-14, to 2027-01-13** <!-- CEO-OK: astra-6-3-writes-heavy-code-different-maker-audits-2026-12-14 -->.
-GPT-6.3 Astra at `high`, through Codex, is the writer of heavy and important code in Opus 5.5's place — its place of work said below. Opus 5.5 writes the tests that judge that code, before it is written, and does the
-research, the documents and the creative work. The lead writes the most critical piece itself when it judges so, and
+GPT-6.3 Astra at `high`, through Codex, is the writer of heavy and important code in Opus 5.5's place — its place of work said below. **The tests are Astra's too, in a session of their own** <!-- CEO-OK: astra-writes-tests-and-code-in-two-sessions-fable-audits-2026-12-15 -->:
+the lead's contract carries the list of cases and no code; one Astra session writes the tests from it, before the
+code; another Astra session, which sees only the contract and the tests, writes the code; a fresh Fable 5.2 audits —
+the tests against the list, then the code. Opus 5.5 does the
+research, the documents, the creative work and simple work. The lead writes the most critical piece itself when it judges so, and
 reads every line Astra wrote. **Writer and auditor come from different makers:** what Astra wrote is audited by Fable
 5.2, Sol beside it as a second eye; what an Anthropic model wrote is audited by Sol or Astra. A seat is a role, not a
 model: the model in it changes when a better one is measured. The month's comparison — five areas, one after another,
