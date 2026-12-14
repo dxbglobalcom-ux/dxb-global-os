@@ -109,6 +109,11 @@ the rest follows — and waits for the reset when it does not (a film, a tightly
 line. The quota never lowers the model or the level: an important piece stays Fable 5.2's at `high`, and a
 lighter hand takes a piece only because the piece is light (§2).
 
+**Weekly limit handover.** If Fable 5.2 reaches its weekly limit, the CEO can ask the interactive Astra
+session to take over as sole lead for the current job. Astra checks the handover (§7) and the working tree,
+confirms who owns active tasks, files and the test environment, then resumes from the last verified step.
+The plan, team roles, tests, independent audits and approval gates stay in place.
+
 **The arrangement — four, all equal**
 <!-- CEO-OK: orchestration-three-arrangements-lead-chooses-2026-10-03 --> <!-- CEO-OK: four-equal-arrangements-lead-chooses-2026-10-08 -->:
 
