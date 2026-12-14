@@ -1,0 +1,62 @@
+{
+  "baslik": "Astra 6.3 Sınaması",
+  "aciklama": "Bir ay boyunca aynı iş, aynı tarifle iki ekibe verilir; sonucu baş mühendis ölçer, güzelliğine CEO'nun gözü karar verir.",
+  "baslangic": "2026-12-14",
+  "bitis": "2027-01-13",
+  "guncelleme": "2026-12-14T12:10:00+01:00",
+  "ekip": [
+    {"ad": "Fable 5.2", "uretici": "Anthropic", "gorev": "Baş mühendis: mimari, yönetim, en kritik parçalar, Astra'nın yazdığının denetimi"},
+    {"ad": "Astra 6.3", "uretici": "OpenAI", "gorev": "Ağır kodun yazıcısı; video ve ses analizi (orta seviyede)"},
+    {"ad": "Opus 5.5", "uretici": "Anthropic", "gorev": "Kodu yargılayan testler, araştırma, doküman, yaratıcı işler"},
+    {"ad": "Sol 6.2", "uretici": "OpenAI", "gorev": "Bağımsız denetçi: Anthropic ekibinin yazdığını denetler"}
+  ],
+  "kural": "Yazan ile denetleyen ayrı üreticiden olur.",
+  "yarismacilar": ["Opus 5.5", "Astra 6.3"],
+  "turlar": [
+    {
+      "no": 1, "alan": "Ekran ve arayüz", "is": "Bu ekranın kendisi: aynı tarif, iki ayrı yapım",
+      "durum": "gozunuzu_bekliyor", "tarih": "2026-12-14",
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 2, "alan": "Video ve ses analizi", "is": "Aynı kısa video: Astra 6.3 (orta seviye) ile bugünkü yöntemimiz yan yana",
+      "durum": "suruyor", "tarih": "2026-12-14",
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 3, "alan": "Temel ve kod kalitesi", "is": "Temelin 19. parçası: olayların ve uyarıların kaydı",
+      "durum": "planlandi", "tarih": null,
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 4, "alan": "Profesyonel doküman", "is": "Henüz seçilmedi",
+      "durum": "planlandi", "tarih": null,
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    },
+    {
+      "no": 5, "alan": "3D animasyon ve hareketli grafik", "is": "Henüz seçilmedi",
+      "durum": "planlandi", "tarih": null,
+      "sonuc": {
+        "Opus 5.5": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null},
+        "Astra 6.3": {"sure_dk": null, "harcama": null, "hata": null, "muhendis_notu": null}
+      },
+      "ceo_karari": null, "kazanan": null
+    }
+  ]
+}

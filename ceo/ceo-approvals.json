@@ -4739,5 +4739,19 @@
     "verbatim": "Bu denetim ağırlığı yani senin önerdiğin gibi yapılsın zaten. O çok önemli.",
     "conditions": "Said in the talk on the founding architecture's evaluation, after he asked why a simple record table would pass three auditors.",
     "where": ".claude/skills/dxb-team3/audit.md §4"
+  },
+  "astra-6-3-writes-heavy-code-different-maker-audits-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "Until about 2027-01-13 GPT-6.3 Astra is the writer of important code in Opus 5.5's place, and the lead's six corrections to the team chart he showed are accepted: writer and auditor come from different makers (Astra's code is audited by Fable, Sol beside it); design, 3D and animation are not given to Astra on assumption but decided by a test; video analysis may go to Astra; Opus writes the tests that judge Astra's code, and research and documents; the comparison runs one area after another on real work; the lead still writes the most critical piece when it judges so. The lead sets the levels and judges the tests; his eye decides what is more beautiful.",
+    "verbatim": "Şu an Opus yerine kullanmanı istiyorum… Ocak 13'e kadar Astra 6.3 önemli kodların yazıcısı olacak. | Tamam. Altıyı da kabul ediyorum. | Seviyelerini sen belirle… Yönetici baş mühendis mimari mimar hepsi sensin… Testinde şeyini değerlendirmesini sen yaparsın.",
+    "conditions": "Three messages of the same talk, joined with '|'. A trial of one month; the comparison is followed on a screen built twice from one brief, by Opus 5.5 and by Astra 6.3, and he chooses between them by eye.",
+    "where": ".claude/skills/dxb-team3/hands.md; work/jobs/20261214-astra-karsilastirma/"
+  },
+  "astra-6-3-video-reader-medium-never-high-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "GPT-6.3 Astra may read videos for the link reviews because it takes sound and picture together — at medium or low, never high: video analysis is constant work and Astra's allowance is kept for code; Gemini stays the cheap lane.",
+    "verbatim": "Astra Medium kullanılabilir yani… watch link'e onu yazabilirsin. Parantez içerisinde nedenle video ve ses aynı anda yapabiliyor. Video analizi için. Gemini ucuz. Astra'nın da high seviyesinde kesinlikle bu video analizlerinde çıkmasın. Low veya medium çünkü pahalı bir şey.",
+    "conditions": "Asked to be measured the same hour; the first measurement is in the door's line.",
+    "where": ".claude/skills/dxb-watch-links/SKILL.md §2"
   }
 }

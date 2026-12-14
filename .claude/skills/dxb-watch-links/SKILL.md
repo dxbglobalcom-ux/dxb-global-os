@@ -40,6 +40,12 @@ caption is bait; the content decides. Every link is opened; nothing is skipped.
    frames where the screen changes). For a short reel, `bash $K/watchall.sh $J <video.mp4>`
    (one frame a second plus every scene cut) is cheaper than choosing; read every sheet.
 
+**A reader that hears** <!-- CEO-OK: astra-6-3-video-reader-medium-never-high-2026-12-14 -->: GPT-6.3 Astra, through Codex, takes a
+video's sound itself — voice, tone, music — and its picture as sampled frames (measured 2026-12-14 on an 18.6 s reel at
+`medium`: 156 s, 44K tokens, the speech right where the small local transcriber was wrong). It reads at `medium` or `low`,
+never `high`, and only where the sound carries what a transcript loses; Gemini stays the cheap lane, and Astra's
+allowance is kept for code (his order, 2026-12-14).
+
 Other links: Instagram image posts → `python3 $K/carousel.py <url> $J/carousel/<id>` and read every
 slide · GitHub → `gh api repos/O/R` and the README · X → `opencli twitter thread` · pages → the
 dxb-research `fetch.py`. A tool a video names is looked up for real; the creator's hype is not repeated.
