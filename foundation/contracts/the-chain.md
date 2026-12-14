@@ -1,7 +1,7 @@
 # The chain and its discipline
 
 How the holding's database gets its structure, and how we know it is what the files say. True of the tree at
-the commits of stage 1's piece 18 (2026-12-09): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies; `0012` and `0013`, who works, the menu and the register — `0012` the first file that changes a table holding rows. Where this text and the locked
+the commits of stage 1's piece 19 (2026-12-14): stage 0 after its audit's fixes, and stage 1's chain files — `0008`, principals; `0009`, his sign-in; `0010` and `0011`, the holding's shape, with the first three vocabularies; `0012` and `0013`, who works, the menu and the register — `0012` the first file that changes a table holding rows; `0014`, what stands fixed, the first file that hangs a trigger; `0015`, the events, the alerts and the fourth vocabulary — fifteen schema files, eight functions, four vocabularies. Where this text and the locked
 tests disagree, the tests bind and this text is corrected.
 
 ## 1. What the chain is
@@ -120,6 +120,23 @@ role reads the catalogue.
 - A function a file's policy rests on is made by that file in a first form that needs no other function — on a
   clean build no function of `db/functions/` stands while schema files run. `0009` makes `os.fn_is_ceo()` closed
   (`select false`); the functions pass of the same run gives the body.
+- **A guard's first form is its whole form.** A function a trigger rests on that judges rows — `os.fn_fixed()`,
+  `os.fn_keep()` — is made by its schema file with the text its function file has, byte for byte from the word
+  `function` to the closing tag, and a locked case holds the two equal: a first form that refused everything would
+  refuse, on a clean build, the rows a later schema file writes into a guarded table, while an upgrade would take
+  them. A guard changed later is a schema file that says it again and its function file, in one commit.
+- **A trigger** is made by a schema file, named in small letters — a name that sorts before `RI_` answers before
+  the keys do — and switched `enable always` in the same file: a restore's session (the replication role set
+  aside) is held too. `create or replace trigger` brings a trigger back `enabled O`: a file that says a trigger
+  again says `enable always` again. A trigger and its `enabled` letter are lines of the snapshot.
+- **The two guards.** `os.fn_keep()`, hung `before update or delete or truncate … for each statement`, refuses the
+  statement for everyone, the owner included — the one mechanism every log takes; a door never relies on an
+  `insert … on conflict do update` into a kept table, whose update half is refused even when unused.
+  `os.fn_fixed('<column>', …, 'end=<column>')`, hung `after insert or update … for each row`, holds the named
+  columns as written and an end written once, never ahead of the server's clock. The prefix `end=` is the guard's
+  own: no guarded table has a column whose name begins with it, and the column after it is a `timestamptz`.
+- **A key onto a table that carries `os.fn_fixed` is ON DELETE RESTRICT** — under NO ACTION a row something names
+  can be removed and written again under its key, with other values, in one statement.
 
 **A function file — the rule for every door of `os`, whole.**
 - It stands in `db/functions/` alone. Its name matches `^[a-z][a-z0-9_]{0,62}\.sql$` and is the function's.
@@ -167,8 +184,10 @@ refuses a table that is no ordinary table of `os`, is not marked, or has a refer
 adds the rows that are not there, changes those that read differently (as text, byte by byte), removes those
 whose key the file does not hold (`[]` empties the table) and proves the table equal to its file before it
 commits. Columns the file does not name are the table's own. *His policy:* seeded once by a schema file; it has
-no file here, and the pass touches no table that has none. `db/reference/` holds three vocabularies since piece
-17 — `relationship_kinds`, `platforms`, `channel_kinds` — beside its `.gitkeep`, which stays. On a clean build a
+no file here, and the pass touches no table that has none. `db/reference/` holds four vocabularies — since piece
+17 `relationship_kinds`, `platforms`, `channel_kinds`; since piece 19 `event_types`, whose file is `[]` until a door
+brings its word — beside its `.gitkeep`, which stays. **A word a kept row names cannot leave**: an event's key onto
+its word refuses the removal, the pass fails loudly (`CHAIN_RED reference-failed`) and the table keeps its rows. On a clean build a
 vocabulary is empty while schema files run — the pass comes after them; on an upgrade it holds what an earlier
 run gave — so **no schema file relies on a row the reference pass gives, and none seeds a row that names one**. A row the schema itself names (`client`; `mail` and `web`, in a check) is not the file's to drop: taken out
 while no row uses it, it leaves silently, and a locked case holds it present. `os.liveness` is not one — the snapshot prints a vocabulary's rows whole, and
@@ -299,7 +318,7 @@ says a secret is never written), the extensions with their versions and schemas,
 3. **Upgraded equals clean, with its rows.** The chain as the anchor holds it is built on a new instance;
    `foundation/tests/upgrade/real/rows.sql` is given; `chain up` delivers today's chain; the same three committed
    texts are equal and the rows are kept. The anchor holds seven schema files; the delivery applies the files after
-   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, `0011`, `0012`, which adds a column to the table `0008` filled, and `0013` (`applied=6`). That the rows after it are *exactly* the expected ones — none
+   them — today `0008`, which seeds five rows, `0009`, `0010`, which seeds one, `0011`, `0012`, which adds a column to the table `0008` filled, `0013`, `0014` and `0015` (`applied=8`); the rows' texts print the position of the events' sequence. That the rows after it are *exactly* the expected ones — none
    missing, none extra, no earlier value changed — is judged by locked cases against hand-written texts
    (`foundation/tests/principals/`, lock `piece-15`), not by this proof, which holds that earlier rows are kept. The proof's parts, and its ways to
    go red, are locked on two revisions of a fixture chain.
@@ -325,7 +344,7 @@ says a secret is never written), the extensions with their versions and schemas,
    `parts`, `parts_view`, `notes`, `ticket_seq`, the type `mood`, `next_ticket`, `parts_touch`, the domain `code`, the
    collation `bytes`, the function `count_parts`. With a relation, a function or a type: the
    auditor's lists (`foundation/tests/auditor/fixtures/the-lists.ts`) — and, with an ordinary table, a planted row
-   in `auditor/fixtures/the-rows.ts`, which holds every table at one row or more after the plant; with rows, the rows' texts of
+   in `auditor/fixtures/the-rows.ts`, which holds every table at one row or more after the plant (a sequence is a relation kind of those lists; a planted row of a kept table is committed and taken out by its key in one transaction of the owner's that switches the keeper's trigger off and says `enable always` again — the test's own instance only, never a door); with rows, the rows' texts of
    `upgrade/expected/`. **A column added to a table that holds rows** moves every exact shape of a row a case spells
    and every rows' text that prints the table (`0012`: the principals' five rows in three directories), and a fixture
    used on a root of the chain at an earlier file is told which chain stands (`THE_FIVE_BEFORE_0012`). A case that
@@ -334,7 +353,7 @@ says a secret is never written), the extensions with their versions and schemas,
    `foundation/tests/principals/` (lock `piece-15`, made again): the count its upgrade case spells
    (`applied=<files after the anchor's seven> standing=<all>`), and — when the file seeds or changes rows — the
    three texts of `principals/expected/`: the rows after a clean build, the rows after the upgrade, and their
-   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`) — unless a schema file's own object rests on it (a policy on `os.fn_is_ceo()`: the drop is refused, `2BP01`, and left alone the door is an orphan of the fixture chain); such a door, and every door it calls, is carried by the fixture chains instead, read from `db/functions` as the real schema files are (`REAL_FUNCTION_FILES`: today `fn_actor.sql`, `fn_is_ceo.sql`), and the fixture texts hold its lines. With anything
+   difference, which is always counted from the anchor's chain, not from the file before. With a door: the fixture chains drop it first (`dropTheRealChainsDoors`) — unless a schema file's own object rests on it (a policy on `os.fn_is_ceo()`: the drop is refused, `2BP01`, and left alone the door is an orphan of the fixture chain); such a door, and every door it calls, is carried by the fixture chains instead, read from `db/functions` as the real schema files are (`REAL_FUNCTION_FILES`: today `fn_actor.sql`, `fn_is_ceo.sql`, and the two guards `fn_fixed.sql` and `fn_keep.sql`, on which triggers rest), and the fixture texts hold its lines; `dropTheRealChainsDoors` drops the others — today `os.broadcast`, `os.liveness_beat`, `os.fn_look` and `os.fn_event`. With anything
    outside the covered schemas: `real.outside.txt` and the fixtures' outside texts, and for each accepted line a
    case that reads that thing's final state. With a grant, an owner or a dependency across the line:
    `real.separation.txt`.
