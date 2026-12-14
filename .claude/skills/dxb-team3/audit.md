@@ -9,7 +9,7 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 
 - **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
   into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
-  records or security: both auditors, with the suite run at that piece before them. **Any other piece** — the
+  the approval gate or security, a record only when it carries one of them <!-- CEO-OK: heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14 -->: both auditors, with the suite run at that piece before them. **Any other piece** — the
   auditor alone, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
 - **Launch:** `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] [--model astra] "<brief>"` — the effort is the lead's
   choice per audit: `high` by default; `xhigh` usually for money, a database, security, approval, governance or the

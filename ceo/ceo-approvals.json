@@ -4658,12 +4658,12 @@
     "where": ".claude/skills/dxb-team3/SKILL.md §2 (Code), §3"
   },
   "important-pieces-audited-by-astra-too-2026-12-09": {
-      "date": "2026-12-09",
-      "what": "In the foundation's build, for this lead and every successor: the GPT auditor goes on being Sol, and important pieces are audited by Astra too — the GPT side's quota resets and is to be used. He asked why Fable audited beside Sol and not Astra; he left the judgement to the lead and gave this as the way from now on.",
-      "verbatim": "Yani bundan sonra değil, yani halefler de böyle yürüsün. Soul'la tamam devam yapın ama önemli işleri Astra'ya da yapın ki bizim bak reset olayı da var yani hani tamam, teşekkürler, devam edin işinize siz.",
-      "conditions": "For the foundation's build (B85) and its successors; not written into the construction door.",
-      "session": "Fable 5.2 session 9fe313a9 (the foundation's lead) — written by him in the conversation, 2026-12-09 about 01:05.",
-      "where": "work/jobs/20261117-temel/stage-1/BUILD.md §3, choice 11"
+    "date": "2026-12-09",
+    "what": "In the foundation's build, for this lead and every successor: the GPT auditor goes on being Sol, and important pieces are audited by Astra too — the GPT side's quota resets and is to be used. He asked why Fable audited beside Sol and not Astra; he left the judgement to the lead and gave this as the way from now on.",
+    "verbatim": "Yani bundan sonra değil, yani halefler de böyle yürüsün. Soul'la tamam devam yapın ama önemli işleri Astra'ya da yapın ki bizim bak reset olayı da var yani hani tamam, teşekkürler, devam edin işinize siz.",
+    "conditions": "For the foundation's build (B85) and its successors; not written into the construction door.",
+    "session": "Fable 5.2 session 9fe313a9 (the foundation's lead) — written by him in the conversation, 2026-12-09 about 01:05.",
+    "where": "work/jobs/20261117-temel/stage-1/BUILD.md §3, choice 11"
   },
   "earning-work-fits-the-foundation-lead-decides-scope-at-xhigh-2026-12-09": {
     "date": "2026-12-09",
@@ -4732,5 +4732,12 @@
     "conditions": "Two messages of the same talk, joined with '|'. Before the first he was told, from the lead's knowledge and not looked up that day: unsolicited advertising e-mail to a business needs prior consent in Germany, and similarly in Italy and the Netherlands; the consequence is a lawyer's cease-and-desist letter with costs of a few hundred to about two thousand euro, not a criminal matter; paper letters and the job platforms carry no such risk. Before the second he was told once that the description holds best with a real Dubai address under the letter and the site; which address is written is open and is brought to him before the first sending. A collecting account exists, by his word.",
     "session": "Fable 5.2 session a9a148e9, 2026-12-10 about 17:15–17:25.",
     "where": "work/jobs/20261210-web-studio-sistemi/PLAN.md · board/rows/B84.md (not yet written into the row)"
+  },
+  "heavy-piece-is-money-gate-or-security-not-every-record-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "In the construction door, a piece of a build is heavy — audited by both auditors — when it carries money, the approval gate or security; a record is heavy only when it carries one of them. A plain record table is audited by the one auditor. The lead proposed this reading of the word 'records' in the rule of 2026-12-09 and he said to do it.",
+    "verbatim": "Bu denetim ağırlığı yani senin önerdiğin gibi yapılsın zaten. O çok önemli.",
+    "conditions": "Said in the talk on the founding architecture's evaluation, after he asked why a simple record table would pass three auditors.",
+    "where": ".claude/skills/dxb-team3/audit.md §4"
   }
 }
