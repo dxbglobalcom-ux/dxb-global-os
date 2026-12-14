@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdingin kayıt defteri · DxB Global</title>
+<style>
+:root{color-scheme:dark;--gold:#e7cc96;--mint:#89e4cb;--ink:#f3f4f6;--soft:#b1bdcb;--line:#303944;--rose:#ffab99}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#15202b,transparent 58%),#090d13;color:var(--ink);font:16px/1.45 system-ui,sans-serif;min-height:100vh}
+main{width:min(1160px,92%);margin:auto;padding:clamp(20px,4vh,58px) 0}
+h1,h2,p,ol{margin:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.brand,.bar,.actions,.notice,.attempt,.signal,.today{display:flex;align-items:center;gap:14px}
+header,.bar{justify-content:space-between}
+.brand,.label,small{font-size:12px;letter-spacing:.13em;font-weight:650;color:var(--gold)}
+.brand svg{width:29px;height:29px}
+h1{font-size:clamp(30px,4.35vw,58px);letter-spacing:-.05em;line-height:1.12;font-weight:550;margin:16px 0 10px}
+p{color:var(--soft)}
+header{margin-bottom:clamp(20px,4vh,40px)}
+.today{border-left:1px solid #48505a;padding:6px 0 6px 3.2%;max-width:345px;gap:20px}
+.zero{font:500 66px/1 system-ui;color:var(--gold);text-align:center}
+.zero span{display:block;font:500 16px system-ui}
+.today p{font-size:14px;margin-top:6px}
+article{background:#101720;border:1px solid #394451;border-radius:18px;box-shadow:0 24px 70px #0004;overflow:hidden}
+.bar,.controls{padding:16px 26px;background:#151e29}
+.bar{border-bottom:1px solid var(--line)}
+h2{font-size:18px;font-weight:600;letter-spacing:-.02em}
+button{color:var(--ink);background:#1b2633;border:1px solid #49586a;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:550 14px/1.35 system-ui;cursor:pointer;min-height:44px;padding:10px 16px}
+button:hover{background:#253343;border-color:var(--gold)}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button svg{width:17px;height:17px;color:var(--gold)}
+.scene{display:grid;grid-template-columns:58% 42%}
+ol{list-style:none;padding:0 26px;display:grid;grid-template-rows:repeat(4,1fr)}
+li{display:flex;gap:16px;align-items:center;min-height:85px;position:relative;padding:13px 0}
+li+li{border-top:1px solid var(--line)}
+li>*{visibility:hidden}
+.written>*{visibility:visible}
+li svg{color:var(--gold);height:26px;width:26px}
+small{display:block;color:var(--soft);font-size:11px;margin-bottom:4px;letter-spacing:.08em}
+strong{font-weight:550;font-size:clamp(16px,1.45vw,20px)}
+li b{visibility:hidden;display:block;color:var(--rose);font-size:14px;font-weight:500}
+li.showFailure b{visibility:visible}
+li.focus:before{content:"";position:absolute;inset:10px auto 10px -26px;width:3px;background:var(--mint)}
+li.blocked:before{background:var(--rose)}
+li.blocked strong{color:var(--rose)}
+aside{background:#0d131b;border-left:1px solid var(--line);padding:24px 7%;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.signal{gap:0;justify-content:center}
+.source{color:var(--gold);width:38px;height:38px}
+.wire{height:2px;flex:1;background:#374556;position:relative;margin:0 10px}
+#pulse{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);background:var(--mint);color:#08261f;font-weight:750;font-size:14px;border-radius:5px;padding:4px 10px;box-shadow:0 0 24px #70e7c950}
+[hidden]{display:none!important}
+.monitor{position:relative;display:grid;place-items:center;width:34%;min-width:94px;height:74px;border:2px solid #475664;border-radius:8px;background:#101924;color:var(--soft);margin-bottom:14px}
+.monitor:after{content:"";position:absolute;top:100%;width:42%;height:12px;border-bottom:3px solid #566779;background:linear-gradient(90deg,transparent 44%,#566779 44% 56%,transparent 56%)}
+.monitor svg{width:36px;height:36px}
+.lit{color:var(--mint);border-color:var(--mint);box-shadow:0 0 34px #67e9cc26,inset 0 0 28px #67e9cc22;background:#10342f}
+.failed #pulse{left:54%;background:var(--rose);color:#341612}
+.failed .wire{background:linear-gradient(90deg,var(--rose) 48%,transparent 48% 64%,#374556 64%)}
+#signalText{display:block;color:var(--mint);margin-bottom:5px;font-size:18px}
+.failed #signalText{color:var(--rose)}
+aside p,.notice{font-size:14px}
+.notice{border-top:1px solid var(--line);padding-top:16px;color:var(--soft);min-height:65px}
+.notice.active{color:var(--gold)}
+.notice b{display:block;font-size:16px;font-weight:600}
+.controls{border-top:1px solid var(--line)}
+.attempt{margin-top:14px;color:var(--soft);font-size:15px;min-height:26px}
+.denied{color:var(--rose)}
+footer{margin:22px 0 0;display:grid;grid-template-columns:1.6fr 1fr;gap:5%;font-size:15px}
+footer b{display:block;margin-bottom:5px;font-weight:600;color:var(--ink)}
+@media(max-width:850px){
+header{align-items:flex-start;flex-direction:column}
+.today{border:0;border-top:1px solid var(--line);padding:14px 0 0;max-width:none;width:100%;gap:14px}
+.zero{white-space:nowrap;font-size:32px}.zero span{display:inline}
+.today p{margin:0}.scene{display:flex;flex-direction:column}
+aside{order:-1;border:0;border-bottom:1px solid var(--line);padding:15px 20px;gap:12px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.notice{grid-column:1/-1;padding-top:10px;min-height:40px}.notice b{display:inline;margin-right:8px}
+li{min-height:72px}.actions button{flex:1}
+}
+@media(max-width:570px){
+main{width:94%;padding-top:16px}header{gap:10px;margin-bottom:16px}h1{margin:10px 0 6px}header>div>p{font-size:14px}
+.brand,.label{font-size:11px}.brand svg{width:22px;height:22px}
+.bar,.controls,aside{padding:12px 14px}.bar{gap:6px}h2{font-size:16px}
+button{padding:9px;font-size:13px}.actions{display:grid;gap:9px}
+aside{grid-template-columns:1fr;gap:9px}.signal{padding:0 5%}
+.monitor{height:48px;min-width:70px;width:28%}.monitor svg{width:25px;height:25px}
+.source{width:30px;height:30px}#signalText{font-size:16px;margin:0}
+aside p,.notice{font-size:13px}ol{padding:0 14px}li{gap:10px;padding:10px 0;min-height:65px}
+li.focus:before{left:-14px}li svg{width:21px}small{font-size:10px}
+footer{grid-template-columns:1fr;gap:16px}.attempt{align-items:flex-start;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+.written>*{animation:enter .48s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+.moving #pulse{animation:travel 1.15s ease-in-out both}
+@keyframes travel{from{left:0}to{left:var(--end,100%)}}
+.blocked{animation:reject .85s ease-out}
+@keyframes reject{from{background:#ff94712b}}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
+<symbol id="seal" viewBox="0 0 24 24"><path d="M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6"/></symbol>
+</defs>
+</svg>
+<main>
+<header>
+<div>
+<div class="brand"><svg aria-hidden="true"><use href="#book"/></svg>DxB GLOBAL</div>
+<h1>Holdingin kayıt defteri</h1>
+<p>Bu bir temsildir. Aşağıdaki satırlar holdingin çalışmalarından örneklerdir.</p>
+</div>
+<div class="today">
+<div class="zero">0 <span>satır</span></div>
+<div><div class="label">BUGÜN · GERÇEK DEFTER</div>
+<p>Defter hazır ve mühürlü. Henüz hiçbir iş buraya yazılmıyor. İlk kayıtlar iş açıldığında ve aşamaları ilerledikçe gelecek.</p></div>
+</div>
+</header>
+<article>
+<div class="bar"><h2>Yazılan satır kalır.</h2><button id="play">Duraklat</button></div>
+<div class="scene">
+<ol aria-label="Örnek kayıtlar" aria-live="polite">
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3zM6 4h7l2 2h4"/></svg><div><small>ÖRNEK · WEB STÜDYOSU</small><strong>Yeni bir site için iş açıldı.</strong></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10L22 3l-7 19-4-8zM11 14L22 3"/></svg><div><small>ÖRNEK · WEB STÜDYOSU</small><strong>Müşteriye ön izleme gönderildi.</strong></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10h5l11-6v15L8 14H3zM8 14l2 6H6l-2-6m17-5v5"/></svg><div><small>ÖRNEK · PAZARLAMA</small><strong>Reklam bütçesi onayınızı bekliyor.</strong></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><div><small>ÖRNEK · FİNANS</small><strong>Ödeme alındı.</strong><b>“Bak” gönderilemedi. Ödeme kayıtta kaldı.</b></div></li>
+</ol>
+<aside id="receiver">
+<div class="signal" aria-hidden="true">
+<svg class="source"><use href="#book"/></svg>
+<div class="wire"><span id="pulse" hidden>Bak</span></div>
+<div class="monitor" id="screen"><svg viewBox="0 0 24 24"><path id="mark" d="M6 12h12"/></svg></div>
+</div>
+<div><strong id="signalText" role="status">Ekranınız</strong>
+<p>“Bak” işareti ekrana yalnızca bir şeyin değiştiğini bildirir. Kayıt içeriğini taşımaz.</p></div>
+<div class="notice" id="notice" role="status">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0q0 5 2 7H3q2-2 2-7M10 20q2 3 4 0"/></svg>
+<span id="alertText">Henüz dikkatinizi isteyen bir kayıt yok.</span>
+</div>
+</aside>
+</div>
+<div class="controls">
+<div class="actions">
+<button id="edit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></svg>Eski bir satırı değiştirmeyi dene</button>
+<button id="erase"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>Bir satırı silmeyi dene</button>
+</div>
+<div class="attempt" role="status"><svg aria-hidden="true"><use href="#seal"/></svg><span id="result">Çalışanlar da sistemin sahibi de yazılmış bir satırı değiştiremez veya silemez.</span></div>
+</div>
+</article>
+<footer>
+<p><b>Sonradan ne değiştirilemez?</b>Müşterinin hangi şirkete bağlı olduğu, işte hangi kılavuzun hangi sürümünün kullanıldığı ve işi hangi yapay zekânın yaptığı.</p>
+<p><b>Bir ilişki sona erdiğinde</b>Bitiş zamanı yalnızca bir kez yazılır. Gelecekte bir tarih verilemez.</p>
+</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const rows = [...document.querySelectorAll('li')];
+const receiver = byId('receiver'), screenBox = byId('screen'), pulse = byId('pulse');
+const play = byId('play'), result = byId('result'), alertText = byId('alertText');
+const initialResult = result.textContent, initialAlert = alertText.textContent;
+let manualUntil = 0;
+
+function writeRow(index) {
+  rows.forEach(row => row.classList.remove('focus'));
+  rows[index].classList.add('written','focus');
+  receiver.className = '';
+  screenBox.classList.remove('lit');
+  byId('mark').setAttribute('d','M6 12h12');
+  byId('signalText').textContent = 'Yeni satır yazıldı.';
+  pulse.hidden = true;
+  pulse.textContent = 'Bak';
+  pulse.style.setProperty('--end', index === 3 ? '54%' : '100%');
+  if (index === 2) {
+    byId('notice').classList.add('active');
+    alertText.innerHTML = '<b>Onayınız gerekiyor</b>Reklam bütçesi bekliyor.';
+  }
+}
+
+function send() {
+  pulse.hidden = false;
+  receiver.className = 'moving';
+  byId('signalText').textContent = '“Bak” işareti yola çıktı.';
+}
+
+function arrive() {
+  receiver.className = '';
+  pulse.hidden = true;
+  screenBox.classList.add('lit');
+  byId('mark').setAttribute('d','M4 12l5 5L20 6');
+  byId('signalText').textContent = 'Ekranınız işareti aldı.';
+}
+
+function fail() {
+  rows[3].classList.add('showFailure');
+  receiver.className = 'failed';
+  pulse.textContent = '×';
+  byId('signalText').textContent = 'İşaret gönderilemedi.';
+}
+
+function refuse(erase, actor) {
+  if (actor && performance.now() < manualUntil) return;
+  if (!actor) manualUntil = performance.now() + 5000;
+  const row = rows[0];
+  row.classList.remove('blocked');
+  void row.offsetWidth;
+  row.classList.add('blocked');
+  result.parentElement.classList.add('denied');
+  const action = erase ? 'silme' : 'değiştirme';
+  const request = actor ? 'isteği' : 'isteğiniz';
+  result.textContent = (actor || 'Sizin') + ' ilk satırı ' + action + ' ' + request +
+    ' reddedildi çünkü yazılan satır korunur.';
+}
+byId('edit').onclick = () => refuse(false);
+byId('erase').onclick = () => refuse(true);
+
+const sequence = [];
+function example(index) {
+  sequence.push([650, () => writeRow(index)], [1200, send], [2400, index === 3 ? fail : arrive]);
+}
+example(0);
+example(1);
+sequence.push([3400, () => refuse(false,'Bir çalışanın')]);
+example(2);
+sequence.push([3400, () => refuse(true,'Sistem sahibinin')]);
+example(3);
+
+let step = 0, timer, due, remaining, paused = false, finished = false;
+function schedule(delay) {
+  due = performance.now() + delay;
+  timer = setTimeout(advance, delay);
+}
+function advance() {
+  if (step === sequence.length) {
+    finished = true;
+    play.textContent = 'Yeniden oynat';
+    return;
+  }
+  const [delay, action] = sequence[step++];
+  action();
+  schedule(delay);
+}
+function restart() {
+  rows.forEach(row => row.className = '');
+  byId('notice').classList.remove('active');
+  alertText.textContent = initialAlert;
+  result.textContent = initialResult;
+  result.parentElement.classList.remove('denied');
+  finished = false;
+  manualUntil = step = 0;
+  play.textContent = 'Duraklat';
+  advance();
+}
+play.onclick = () => {
+  if (finished) return restart();
+  paused = !paused;
+  if (paused) {
+    clearTimeout(timer);
+    remaining = Math.max(0, due - performance.now());
+  } else schedule(remaining);
+  pulse.style.animationPlayState = paused ? 'paused' : 'running';
+  play.textContent = paused ? 'Devam et' : 'Duraklat';
+};
+advance();
+</script>
+</body>
+</html>

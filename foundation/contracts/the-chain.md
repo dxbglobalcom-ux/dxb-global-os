@@ -132,7 +132,8 @@ role reads the catalogue.
 - **The two guards.** `os.fn_keep()`, hung `before update or delete or truncate … for each statement`, refuses the
   statement for everyone, the owner included — the one mechanism every log takes; a door never relies on an
   `insert … on conflict do update` into a kept table, whose update half is refused even when unused.
-  `os.fn_fixed('<column>', …, 'end=<column>')`, hung `after insert or update … for each row`, holds the named
+  `os.fn_fixed('<column>', …, 'end=<column>')`, hung `after update … for each row` — `after insert or update` where
+  it names an end — holds the named
   columns as written and an end written once, never ahead of the server's clock. The prefix `end=` is the guard's
   own: no guarded table has a column whose name begins with it, and the column after it is a `timestamptz`.
 - **A key onto a table that carries `os.fn_fixed` is ON DELETE RESTRICT** — under NO ACTION a row something names
