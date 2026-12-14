@@ -19,6 +19,8 @@ the writing of the shape's first tables decided that this plan had left open (`s
 A sentence marked **[1e]** entered with the contract of stage 1's piece 18 on 2026-12-09, under the same order: what
 the writing of who works, the menu and the register decided that this plan had left open
 (`stage-1/piece-18/SPEC.md`; listed in §10, item v).
+A sentence marked **[1f]** entered on 2026-12-14 on his word <!-- CEO-OK: holding-checker-from-a-different-maker-2026-12-14 -->: a piece's
+checker comes from a different model maker than its author (§4, rule 3).
 
 ## 0. What this is, in one paragraph
 
@@ -1154,7 +1156,9 @@ here in this plan's words, because the files that numbered them are gone:
    approved, difference by difference; new client web and app work is tried in a browser and walked by the four
    first users. No visual draft goes to a client: the first delivery is a real built sample, and the rest follows
    the client's approval of it. A failed check returns the part to its owner with its notes. The author of a piece
-   never approves it.
+   never approves it. **[1f]** And the seat that checks a piece runs on a model of a different maker than the
+   seat that made it — the register names each model's maker (§2 G); where only one maker is connected, the check
+   still runs and the record says so.
 4. **Every seat, Hamza included, starts small and works from the desk** (§3).
 5. **Value decides the plan and the checking.** A known type runs its registered pattern and plans only its
    difference; a normal job gets a plan; valuable work — a deal of 1,000 $ or more, his word, or risk (the first of

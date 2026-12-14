@@ -4767,5 +4767,12 @@
     "verbatim": "Ama bak benim zevkim değişebilir yani… Benim ömür boyu bu zevkim olmayacak. Ya bunu koca harflerle büyük harflerle yazın orada… bu benim zevkim bulduğun yerin nereden okuduysam bunu oraya yaz. Ve sorulsun yani bu şey hala geçerli mi? Farklı bir şey düşünüyor musunuz? Bak bu çok önemli ya.",
     "conditions": "Said after the comparison screens were briefed from his notes of 2026-11-28. The same message: the models are compared on the holding's real work as it is done, not by separate test jobs; the tests are run again when a new model arrives (he named Opus 5.6).",
     "where": "board/rows/B32.md, leg 2026-11-28"
+  },
+  "holding-checker-from-a-different-maker-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "In the holding itself, not only in its construction: the worker that checks a piece of work runs on a model of a different maker than the worker that made it — for instance a site made by the web office's master is checked by another maker's model. Written into the foundation's plan as [1f].",
+    "verbatim": "Tamam, önerini kabul ediyorum.",
+    "conditions": "His yes to the lead's proposal of the same talk. In the same message he recalled his standing design input: what he or a client says about one job stays with that job (B85's row file, leg 2026-11-29) — unchanged.",
+    "where": "work/jobs/20261117-temel/PLAN.md §4 rule 3, [1f]"
   }
 }
