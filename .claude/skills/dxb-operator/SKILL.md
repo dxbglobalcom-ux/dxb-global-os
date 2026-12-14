@@ -1,6 +1,7 @@
 ---
 name: dxb-operator
 description: Points to the global `operator` skill. Any job that needs the screen, the mouse or the keyboard is done with the globally installed `operator` command.
+disable-model-invocation: true
 ---
 
 # The screen, the mouse and the keyboard → `operator`

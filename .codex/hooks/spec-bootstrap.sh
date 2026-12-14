@@ -53,9 +53,14 @@ clip() {
     return 0
   fi
   head=$(printf '%s' "$text" | head -c "$budget")
-  # back off to the last sentence boundary inside the budget (". " or " · "); keep the period
-  if [[ "$head" == *". "* || "$head" == *" · "* ]]; then
-    local a="${head%. *}" b="${head% · *}"
+  # back off to the last sentence boundary inside the budget (". ", a period at a line's end, or " · "); keep the period
+  if [[ "$head" == *". "* || "$head" == *$'.\n'* || "$head" == *" · "* ]]; then
+    # a boundary that is absent must not win: "${head%pat}" returns the whole text when pat does not match
+    local a="" b="" c=""
+    [[ "$head" == *". "* ]] && a="${head%. *}"
+    [[ "$head" == *" · "* ]] && b="${head% · *}"
+    [[ "$head" == *$'.\n'* ]] && c="${head%.$'\n'*}"
+    [ "${#c}" -gt "${#a}" ] && a="$c"
     if [ "${#a}" -ge "${#b}" ]; then head="$a."; else head="$b."; fi
   fi
   # a bullet cut down to its bare dash is no sentence: drop trailing lines that hold nothing but "-" or blanks

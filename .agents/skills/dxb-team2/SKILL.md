@@ -1,6 +1,7 @@
 ---
 name: dxb-team2
 description: The previous construction door, kept for comparison. Opens only when named (dxb-team2); the default construction door is dxb-team3.
+disable-model-invocation: true
 ---
 
 # The team — one lead, the hands it chooses, two blind auditors

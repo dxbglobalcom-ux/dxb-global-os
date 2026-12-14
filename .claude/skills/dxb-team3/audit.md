@@ -1,0 +1,65 @@
+# dxb-team3 — the audit and the tests
+
+Holds §4 and §5 of the door (`SKILL.md`).
+
+## 4. The audit — the auditor, Fable beside it on an important job
+
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. The auditor audits every job <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->; an important job gets one Fable pass beside it, at the same time <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->; a change to the records
+alone (STATE, the board) is checked by the rulers on commit instead.
+
+- **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
+  into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
+  records or security: both auditors, with the suite run at that piece before them. **Any other piece** — the
+  auditor alone, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
+- **Launch:** `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] [--model astra] "<brief>"` — the effort is the lead's
+  choice per audit: `high` by default; `xhigh` usually for money, a database, security, approval, governance or the
+  agents; `medium` for a text-only change. On an important job, Fable at the same moment: `tools/scripts/governance/fable-audit.sh <job> <brief-file>
+  high` — the same brief; its findings take the same form and
+  the same A/B/C. An audit can run long: launch each as the background command itself (a small
+  script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
+  a line in a file.
+- **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
+  mission and vision); his words verbatim; the plan's decisions as facts ("this door
+  is closed on purpose"); the range; where the raw test output lies. Never the lead's reasoning, a
+  summary, "tests are green", or another auditor's verdict. Its first question: *does this do what he
+  asked?*
+- **Its hand:** the auditor's sandbox has no network, so the lead runs the database-writing tests and hands their output
+  over whole.
+- **Its findings**, per claim: Claim · Verdict (REFUTED | STANDS AFTER ATTEMPTED REFUTATION |
+  UNVERIFIED) · Finding (`file:line`, scenario, impact) · Evidence · Correction required.
+  **A** blocks · **B** is fixed in this pass · **C** is older than this work and stays in the job's
+  report — never the board; a row opens only on his word.
+- **Fix:** a fork or a `helper-writer` fixes each A and B; the lead verifies the finding's own case.
+  There is no second audit round <!-- CEO-OK: sol-single-pass-fixes-by-helper-2026-10-03 -->. A ruler the
+  audit shows wrong is corrected by the builder in its own `records(ruler): …` commit, never inside the
+  build commit it measures <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->.
+- **Dispute:** a hand runs the evidence the auditor gave — it fails → real, fixed; it holds → the finding drops
+  and the report says why. A question no test can settle is the lead's, with its reason in the report.
+- **The auditor unavailable** (quota, error, timeout): the same brief runs again on the other GPT-6.2 model, and the
+  report names it. Both unavailable: on an ordinary job the
+  `refuter` subagent (Opus 5.5 · `high`) audits once, and the report says *"audited by Opus instead of
+  the auditor — read-only by word, not by tool — because …"*; on money, a database or security the lead waits
+  for the auditor's window and works on
+  something else. No job closes unaudited; the auditor is never swapped silently
+  <!-- CEO-OK: fallback-auditor-named-and-refuter-second-round-gone-2026-10-04 -->.
+
+## 5. Tests
+
+- New behaviour is proven by a test written first — red before the code, green after. A test that can
+  never go red — one that recomputes its expected value the way the code does — is a defect.
+- After each piece, its own tests — run by the hand that wrote it; trials and filtered runs are a hand's. After
+  the auditor's fixes, the touched tests again.
+- **Code changed → `pnpm foundation:typecheck`, then the suite, before the auditor** — the auditor reads its output instead of
+  marking it unverified
+  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code. A heavy
+  piece gets it at the piece, the others once at the end of their group (§4).
+  The suite: `pnpm foundation:test`, `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which
+  re-proves every locked piece against its lock. It is the lead's: the background command itself, from a script
+  that sets its own `oom_score_adj` to 100 and names its revision — its exit wakes the lead, who reads its verdict;
+  the cause of a red one is found by a hand. It answers the one question no single test can: did this break
+  anything else.
+- **Text only** → no suite. A door, the core or a record: the commit hook's rulers read those on
+  every commit.
+- The commit hook runs by itself on every commit: the secret scan (gitleaks); the records ruler when
+  STATE, the board or the ledger change; the opening ruler when the core, a skill or the opening hook
+  change; the research ruler and `tools/tests/research` when the research engine changes.

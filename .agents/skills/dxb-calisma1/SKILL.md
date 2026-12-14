@@ -1,6 +1,7 @@
 ---
 name: dxb-calisma1
 description: Use when the CEO says a job is done "çalışma1 ile" (or "Çalışma 1'e göre") — two equal chief engineers, Opus 5.5 and Fable 5.2, side by side in two sessions, one plan written in halves and cross-checked, then built through dxb-team3.
+disable-model-invocation: true
 ---
 
 # Çalışma 1 — two chief engineers, one table

@@ -1,0 +1,35 @@
+# dxb-team3 — effort
+
+Holds §2 of the door (`SKILL.md`), all but its "Code." bullet, which is in `hands.md`.
+
+The session sets its own level by the course of the talk and the work; he does not switch it and is never asked to
+<!-- CEO-OK: session-sets-its-own-effort-2026-11-10 -->. One scale for talk and work
+<!-- CEO-OK: effort-scale-low-medium-high-for-talk-and-work-2026-11-17 -->:
+
+- `low` — a very simple thing: a one-line answer, a simple record, very simple code.
+- `medium` — the session's saved default <!-- CEO-OK: effort-default-medium-high-for-design-and-decisions-2026-11-17 -->: normal talk and
+  normal work — a question, an exchange of ideas, a fact, a reading, ordinary code.
+- `high` — a plan, a design, an architecture; an important decision; a question of how something is done or what the
+  session recommends; an evaluation that carries weight (an easy one is the session's call by what an error costs);
+  managing — the lead opens a hand, writes a brief or verifies a piece that came back
+  <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->, the holding's build included; weighty code (Code, below).
+- `xhigh` — only for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
+  architecture of a truly complex, important job — said to him in one line with its reason. Thinking is paid like
+  writing: the session and every Fable 5.2 writer write nothing at `xhigh`, and a turn that only manages, reads or
+  verifies does not open it.
+- `max` — not used by the session <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; only an Opus 5.5 hand runs at it
+  (§1, Code).
+
+His word on the level overrides: "bunu high'da düşün" is done.
+
+- **How.** Four small skills carry the level — `dxb-effort-low`, `dxb-effort-medium`, `dxb-effort-high`,
+  `dxb-effort-xhigh`. Opening one sets the level of the turn it is opened in — nothing is typed into his prompt
+  box — and the level ends with the turn; the next turn starts again at his saved default (any session's `/effort`
+  rewrites that default for the model).
+- **Before the thinking** <!-- CEO-OK: plan-warning-before-the-thinking-2026-10-12 -->. On each of his messages, and when
+  a hand's or a background command's report opens a turn, the hook `dxb-effort-warn.py` says the session's own level
+  and where the level goes down or up. In a session below `high`, or whose level is not known, opening the skill of
+  the level the reply needs is the lead's first action, before it thinks about the substance — verifying a report
+  is managing; a design decision of a truly complex, important job opens `dxb-effort-xhigh` first.
+- **He sees it.** In the reply where the level changes from the reply before, the lead opens with a few words
+  naming it and why ("high: plan"; for `xhigh` one line with the reason); otherwise it says nothing about effort.

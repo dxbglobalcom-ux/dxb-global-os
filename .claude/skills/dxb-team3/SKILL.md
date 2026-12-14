@@ -60,36 +60,7 @@ catalogue `archify-tr.json` beside this door as `meta.translations`) opened in h
 <!-- CEO-OK: every-plan-comes-with-an-archify-map-2026-11-09 -->; not who writes, which the lead chooses after his yes (§3)
 <!-- CEO-OK: plan-names-no-arrangement-2026-10-08 -->. No file changes before his yes.
 
-**The plan's writer** — every plan, design or architecture of a board row, before it goes to
-him; not a small job. The lead writes it: the stronger side plans, and a second planner is not a standing
-step <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->. **No plan, design, architecture or piece's contract
-goes to an auditor before it is built** <!-- CEO-OK: plans-and-architecture-are-not-audited-before-the-build-2026-12-10 -->: what is built is tested, and the
-independent auditors read it then (§4). **One exception** <!-- CEO-OK: plan-audit-kept-only-for-money-security-gate-and-halal-2026-12-10 -->: a plan, design,
-architecture or contract that touches money, security, the approval gate or the halal boundary gets one blind pass by
-the auditor before it goes to him — the brief and the plan, no model or effort named, go into `<job>/blind/`; the
-auditor runs through `tools/scripts/governance/refuter.sh` with the lead's scratchpad, the transcripts and its memory
-denied (`--deny-read`); it first writes, from the brief alone, the conditions and risks the job carries, then the
-plan's errors and what it lacks. The lead fixes what it found and signs; no second round.
-1. The lead writes the brief once. It opens with the holding reminder — the per-turn line's THE HOLDING text
-   <!-- CEO-OK: holding-reminder-every-turn-and-brief-2026-11-09 --> — and, when the
-   job belongs to a business line, that line's mission and vision; then his words verbatim, the scope, the facts measured.
-   Every brief, a hand's and an auditor's alike, carries the boundary in one line: the system is built from zero, and
-   nothing of the earlier build is opened, read, compared with or drawn on (the core, §2)
-   <!-- CEO-OK: built-from-zero-nothing-of-the-earlier-build-2026-11-30 -->.
-2. The lead writes its plan in its scratchpad.
-3. The lead checks each unmeasured claim at its source, and signs.
-4. **What he says yes to is what is recorded.** A change to the scope, the money or the architecture goes
-   back to him first, marked as the writer's, with its reason; nothing is written into the row or the ledger
-   as his decision after his yes. An improvement found inside the scope during the work is the lead's: it is
-   made, and named in the report.
-5. **The measure:** the job folder keeps the audits that ran; one line per job goes into
-   `work/jobs/20261019-degerli-is-danisma/MEASURE.md` — where Fable audited and what it found that Sol
-   did not, the minutes, the quota. After three or four jobs the lead tells him the table.
-
-**When Fable 5.2's quota runs short**, Opus 5.5 writes the plan in the lead's place — at `high` or `max`,
-the lead choosing by the job's importance <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->:
-the lead opens it as a hand — the `Plan` agent with `model: opus` and `effort: high` or `max` — and gives it
-the same brief. The lead checks its plan like its own.
+Before you write a plan, design or architecture: read `plan.md` beside this door — the brief, the one exception that sends a plan to an auditor first, what is recorded after his yes, the stand-in planner.
 
 **A side study or a side task inside the talk** <!-- CEO-OK: side-study-offered-to-the-team-2026-10-14 -->:
 when the plan rests on something still to be learned — a tool he sent, a measurement, the holding's own
@@ -101,64 +72,23 @@ another, while he waits.
 
 ## 2. Effort — the session sets its own level
 
-The session sets its own level by the course of the talk and the work; he does not switch it and is never asked to
-<!-- CEO-OK: session-sets-its-own-effort-2026-11-10 -->. One scale for talk and work
-<!-- CEO-OK: effort-scale-low-medium-high-for-talk-and-work-2026-11-17 -->:
-
-- `low` — a very simple thing: a one-line answer, a simple record, very simple code.
-- `medium` — the session's saved default <!-- CEO-OK: effort-default-medium-high-for-design-and-decisions-2026-11-17 -->: normal talk and
-  normal work — a question, an exchange of ideas, a fact, a reading, ordinary code.
-- `high` — a plan, a design, an architecture; an important decision; a question of how something is done or what the
-  session recommends; an evaluation that carries weight (an easy one is the session's call by what an error costs);
-  managing — the lead opens a hand, writes a brief or verifies a piece that came back
-  <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->, the holding's build included; weighty code (Code, below).
-- `xhigh` — only for a design decision <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: the plan, design or
-  architecture of a truly complex, important job — said to him in one line with its reason. Thinking is paid like
-  writing: the session and every Fable 5.2 writer write nothing at `xhigh`, and a turn that only manages, reads or
-  verifies does not open it.
-- `max` — not used by the session <!-- CEO-OK: effort-high-xhigh-no-max-2026-11-10 -->; only an Opus 5.5 hand runs at it
-  (§1, Code).
-
-His word on the level overrides: "bunu high'da düşün" is done.
-
-- **How.** Four small skills carry the level — `dxb-effort-low`, `dxb-effort-medium`, `dxb-effort-high`,
-  `dxb-effort-xhigh`. Opening one sets the level of the turn it is opened in — nothing is typed into his prompt
-  box — and the level ends with the turn; the next turn starts again at his saved default (any session's `/effort`
-  rewrites that default for the model).
-- **Before the thinking** <!-- CEO-OK: plan-warning-before-the-thinking-2026-10-12 -->. On each of his messages, and when
-  a hand's or a background command's report opens a turn, the hook `dxb-effort-warn.py` says the session's own level
-  and where the level goes down or up. In a session below `high`, or whose level is not known, opening the skill of
-  the level the reply needs is the lead's first action, before it thinks about the substance — verifying a report
-  is managing; a design decision of a truly complex, important job opens `dxb-effort-xhigh` first.
-- **He sees it.** In the reply where the level changes from the reply before, the lead opens with a few words
-  naming it and why ("high: plan"; for `xhigh` one line with the reason); otherwise it says nothing about effort.
-- **Code.** The measure is what an error costs, not the line count: very simple code — a line or two that cannot
-  hurt, tried at once — may be written at `low`, ordinary code at `medium`; code that deletes or moves data, touches
-  money or the approval gate, security or permissions, runs in parallel or changes many places at once is written
-  at `high`.
-  **Who writes follows the piece's weight** <!-- CEO-OK: who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08 -->: Fable 5.2 manages and audits, and its
-  weekly quota is kept for that and for what most needs it. A very important piece is written by Fable 5.2 at
-  `high` — the lead, its fork, or a `helper-writer` opened at `high`; another important piece by Fable 5.2 at
-  `medium` or by Opus 5.5 at `max`; the rest of the code by Opus 5.5 at `max`, `xhigh` or `high`, the lead
-  choosing. The level given when a hand is opened (the Agent tool's `effort`) overrides the seat's own.
+The per-turn hook `dxb-effort-warn.py` says the scale and the session's level on every turn, and that is what the session works by. The full text — the scale, how the four `dxb-effort-*` skills carry it, what he sees — is in `effort.md`; who writes which code, by the piece's weight, is in `hands.md`.
 
 ## 3. The seats and the arrangement
 
-| Seat | Who | Does | Never |
-|---|---|---|---|
-| **Lead** | the session, at the level the turn needs (§2) | holds the whole — his intent, the plan, how the pieces fit — and manages: decides who does what, writes the brief, verifies every piece and every fix, puts the pieces together, launches the suite and reads its verdict, commits, tells him; writes what it keeps — as a rule the job's spine, the part the rest hangs on | approves its own work; commits a piece it has not verified; asks him a technical question |
-| **Fork** | the lead's own copy (`subagent_type: "fork"`), its whole context | writes a piece that needs this conversation <!-- CEO-OK: fork-seat-no-size-2026-10-08 --> | commits |
-| **Writing helper** | `helper-writer` (Fable 5.2 · `medium` for an important piece; opened at `high` for a very important one — §2) | writes and tests a piece the lead specified; fixes an the auditor finding | commits; widens the piece <!-- CEO-OK: helpers-write-code-under-lead-verification-2026-10-03 --> |
-| **Opus writer** | a `claude` hand opened with `model: opus` at `max`, `xhigh` or `high` — the general writer of code and tests (§2) <!-- CEO-OK: who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08 --> | writes and tests the piece the lead specified | commits; widens the piece |
-| **Easy writer** | `easy-writer` (Opus 5.5 · `medium`) | writes and tests an easy piece of code the lead specified — narrow glue, a setting, a merge | commits; widens the piece; is given a piece §2 would write at `high` |
-| **Helper** | `helper` (Opus 5.5, read-only) — opened at `high`, or as Opus at `max`, in the build of the holding's foundation; at its own `medium`, or a Sonnet 5.5 at `high`, only for simple reading that brings the lead something <!-- CEO-OK: foundation-helpers-opus-high-or-max-medium-only-simple-reading-2026-12-08 --> | middle-to-hard work: reads code or documents at the source, measures, researches — from a freer brief | changes a file in the repository or under `~/.claude` (a temporary file for a measurement goes into a temporary folder) |
-| **Gatherer** | `gatherer` (Sonnet 5.5 · `medium`, read-only) | simple-to-middle work: gathers, extracts, lists — from a tight, templated brief | writes; judges; is given a question the template does not settle |
-| **Reader** | a one-shot `scout` or `Explore` | a wide search whose text would swell the lead's context | writes; is resumed (its cache dies at 5 min) |
-| **Stand-in planner** | Opus 5.5 · `high` or `max` by the job's importance — the `Plan` agent, opened with that model and level <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 --> | writes the plan when Fable 5.2's quota runs short (§1) | is a standing step; audits; writes code |
-| **Auditor** | GPT-6.2 Sol by default; GPT-6.2 Astra on a very critical job, the lead's call (`--model astra`) <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->, through `tools/scripts/governance/refuter.sh` — the default's model is named here and in one line of `tools/scripts/governance/codex-refuter.config.toml`: a switch is that line, `refuter.sh --install-profile` and this row | one blind pass over the job's commits (§4); the one blind pass over a plan that §1's exception names | writes; audits the same thing twice; sees the lead's reasoning or verdict |
-| **Second auditor** | Fable 5.2 — `high` — through `tools/scripts/governance/fable-audit.sh` <!-- CEO-OK: fable-audits-opus-second-writer-effort-by-weight-2026-11-09 --> | on an important job, audits what the auditor audits, from the same brief, at the same time, blind (§4) | writes a plan or code; audits twice; sees the auditor's findings or the lead's verdict |
+- **Lead** — the session — the level the turn needs (§2)
+- **Fork** — `subagent_type: "fork"` — the lead's own copy
+- **Writing helper** — `helper-writer` — Fable 5.2 · `medium`; `high` for a very important piece
+- **Opus writer** — a `claude` hand with `model: opus` — Opus 5.5 · `max`, `xhigh` or `high`
+- **Easy writer** — `easy-writer` — Opus 5.5 · `medium`
+- **Helper** — `helper` — Opus 5.5 · `high` or `max` in the foundation's build; its own `medium`, or Sonnet 5.5 · `high`, for simple reading
+- **Gatherer** — `gatherer` — Sonnet 5.5 · `medium`
+- **Reader** — a one-shot `scout` or `Explore`
+- **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `max`
+- **Auditor** — `tools/scripts/governance/refuter.sh` — GPT-6.2 Sol; GPT-6.2 Astra with `--model astra`
+- **Second auditor** — `tools/scripts/governance/fable-audit.sh` — Fable 5.2 · `high`
 
-`design-eye` is not a seat of this door.
+Before you open the first hand of a job or write a brief: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, a failing piece's step up, the four prompts.
 
 **The lead is a manager, in a job and in talk alike** <!-- CEO-OK: lead-manages-hands-by-difficulty-2026-11-10 -->:
 it is the orchestrator, and it chooses what it does itself and what it hands over by its own context, the quota
@@ -179,11 +109,6 @@ the rest follows — and waits for the reset when it does not (a film, a tightly
 line. The quota never lowers the model or the level: an important piece stays Fable 5.2's at `high`, and a
 lighter hand takes a piece only because the piece is light (§2).
 
-**The same hand or a fresh one.** A next piece that follows from the one a hand just finished goes to that
-hand while it is still small — its brief is ready before the hand returns, because a hand idle over 4 minutes
-is not resumed (§7). A hand that has grown large is not continued; a fresh one is opened: every step rereads
-the hand's whole context. How large is too large the lead judges.
-
 **The arrangement — four, all equal**
 <!-- CEO-OK: orchestration-three-arrangements-lead-chooses-2026-10-03 --> <!-- CEO-OK: four-equal-arrangements-lead-chooses-2026-10-08 -->:
 
@@ -198,116 +123,17 @@ After the plan is talked through and he says yes, the lead looks at the job and 
 one of the four by its own judgement, and tells him in one line which and why. Writing itself is one of the
 four, not the default.
 
-- Parallel writers never touch the same file.
-- **A thing that does not work is worked on, not passed over**
-  <!-- CEO-OK: a-failing-thing-is-tried-not-passed-over-2026-11-30 -->. A hand of any model and level that meets a tool,
-  a source or a step that fails finds out why and tries to make it work, once or twice more, before it
-  turns to a lesser road. What still fails comes back in its report by name: what failed, what was tried, the cause
-  found, whether another try is worth it. A report that silently took the shallow road is a defect; a tool whose paid
-  credit has truly run out is reported at once. Every hand's
-  seat says so; the lead reopens the piece at a higher level when the hand's level was the reason.
-- A step with exactly one right answer — a mechanical merge, a sort, a count, a comparison against fixed
-  criteria — is done by code, never handed to a model or a hand <!-- CEO-OK: team3-one-answer-steps-are-code-handover-done-apart-from-said-2026-11-17 -->; what needs reading or
-  judgement goes to the seat the table gives it.
-- Each writer gets a spec it can work from alone: the files, the
-  behaviour, the measured facts it must not re-litigate, the test it writes first, what it reports.
-- Whoever writes — lead, fork, `helper-writer`, an Opus writer, `easy-writer` — writes by the principles in
-  `library/engineering-craft/codebase-design.md` and, before hand-over, checks only its own lines once
-  against its 12 smells: fixed there, or named with a reason. No extra agent, no extra round; the lead
-  never sends work back on a smell <!-- CEO-OK: ye18-pocock-skills-trimmed-for-both-2026-10-19 -->.
-- The lead verifies each piece before it is committed — it reads the diff and the hand's report of its tests — and
-  commits only what it verified. Nobody else commits.
-- A piece that fails goes one step up: an Opus writer's to Opus 5.5 at `max` or to Fable 5.2 at `medium`, then
-  to Fable 5.2 at `high` — the lead, its fork or a `helper-writer`. The lead opens each writer at the level its
-  piece wants; no Fable 5.2 writer runs at `xhigh` or `max` <!-- CEO-OK: who-writes-by-weight-fable-manages-and-audits-opus-writes-2026-12-08 -->.
-
 ## 4. The audit — the auditor, Fable beside it on an important job
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane (§1) excepted. The auditor audits every job <!-- CEO-OK: auditor-sol-6-2-default-astra-on-very-critical-2026-11-23 -->; an important job gets one Fable pass beside it, at the same time <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->; a change to the records
-alone (STATE, the board) is checked by the rulers on commit instead.
-
-- **The pieces of a build, by weight** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->: in a build cut
-  into pieces the piece's weight decides, and the lead says it at the piece's contract. **Heavy** — it carries money,
-  records or security: both auditors, with the suite run at that piece before them. **Any other piece** — the
-  auditor alone, handed the piece's own tests and typecheck; the suite once, at the end of its group of such pieces.
-- **Launch:** `tools/scripts/governance/refuter.sh [--effort medium|high|xhigh] [--model astra] "<brief>"` — the effort is the lead's
-  choice per audit: `high` by default; `xhigh` usually for money, a database, security, approval, governance or the
-  agents; `medium` for a text-only change. On an important job, Fable at the same moment: `tools/scripts/governance/fable-audit.sh <job> <brief-file>
-  high` — the same brief; its findings take the same form and
-  the same A/B/C. An audit can run long: launch each as the background command itself (a small
-  script, its output to the job folder), so that its own exit wakes the lead — never a loop that waits for
-  a line in a file.
-- **The brief — blind, not in the dark:** it opens like the plan's brief (the holding reminder, the line's
-  mission and vision); his words verbatim; the plan's decisions as facts ("this door
-  is closed on purpose"); the range; where the raw test output lies. Never the lead's reasoning, a
-  summary, "tests are green", or another auditor's verdict. Its first question: *does this do what he
-  asked?*
-- **Its hand:** the auditor's sandbox has no network, so the lead runs the database-writing tests and hands their output
-  over whole.
-- **Its findings**, per claim: Claim · Verdict (REFUTED | STANDS AFTER ATTEMPTED REFUTATION |
-  UNVERIFIED) · Finding (`file:line`, scenario, impact) · Evidence · Correction required.
-  **A** blocks · **B** is fixed in this pass · **C** is older than this work and stays in the job's
-  report — never the board; a row opens only on his word.
-- **Fix:** a fork or a `helper-writer` fixes each A and B; the lead verifies the finding's own case.
-  There is no second audit round <!-- CEO-OK: sol-single-pass-fixes-by-helper-2026-10-03 -->. A ruler the
-  audit shows wrong is corrected by the builder in its own `records(ruler): …` commit, never inside the
-  build commit it measures <!-- CEO-OK: audit-law-checker-only-checks-2026-09-15 -->.
-- **Dispute:** a hand runs the evidence the auditor gave — it fails → real, fixed; it holds → the finding drops
-  and the report says why. A question no test can settle is the lead's, with its reason in the report.
-- **The auditor unavailable** (quota, error, timeout): the same brief runs again on the other GPT-6.2 model, and the
-  report names it. Both unavailable: on an ordinary job the
-  `refuter` subagent (Opus 5.5 · `high`) audits once, and the report says *"audited by Opus instead of
-  the auditor — read-only by word, not by tool — because …"*; on money, a database or security the lead waits
-  for the auditor's window and works on
-  something else. No job closes unaudited; the auditor is never swapped silently
-  <!-- CEO-OK: fallback-auditor-named-and-refuter-second-round-gone-2026-10-04 -->.
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane excepted. Before TEST and before you launch an audit: read `audit.md`.
 
 ## 5. Tests
 
-- New behaviour is proven by a test written first — red before the code, green after. A test that can
-  never go red — one that recomputes its expected value the way the code does — is a defect.
-- After each piece, its own tests — run by the hand that wrote it; trials and filtered runs are a hand's. After
-  the auditor's fixes, the touched tests again.
-- **Code changed → `pnpm foundation:typecheck`, then the suite, before the auditor** — the auditor reads its output instead of
-  marking it unverified
-  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code. A heavy
-  piece gets it at the piece, the others once at the end of their group (§4).
-  The suite: `pnpm foundation:test`, `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which
-  re-proves every locked piece against its lock. It is the lead's: the background command itself, from a script
-  that sets its own `oom_score_adj` to 100 and names its revision — its exit wakes the lead, who reads its verdict;
-  the cause of a red one is found by a hand. It answers the one question no single test can: did this break
-  anything else.
-- **Text only** → no suite. A door, the core or a record: the commit hook's rulers read those on
-  every commit.
-- The commit hook runs by itself on every commit: the secret scan (gitleaks); the records ruler when
-  STATE, the board or the ledger change; the opening ruler when the core, a skill or the opening hook
-  change; the research ruler and `tools/tests/research` when the research engine changes.
+Read `audit.md` — §5 is there.
 
 ## 6. Commit, tell, record
 
-- **Commit:** one per job, or one per independent piece; the message says what changed and why.
-- **The row:** a job that advances a board row rewrites that row in the same commit — what finished becomes
-  one dated note, `node tools/scripts/board/note-done.mjs <ID> "<what finished>"`, never a story; what remains open
-  stays; the row closes only when all of it is finished (`dxb-close-row`)
-  <!-- CEO-OK: rows-keep-up-note-not-story-2026-10-09 -->. The commit's subject names the row in its scope —
-  `type(B51 …): …` — and the records ruler's R6 stops the STATE commit while a row is behind work so named. A row left behind by
-  another job's commit gets its note from that commit and its folder — measured, never guessed.
-- **Tell him** in his language, in a few lines, under three headings — *Sizi bekleyen · Değişen ·
-  Bulunan* <!-- CEO-OK: job-report-three-headings-2026-10-03 -->: what waits on him; what changed;
-  what was found outside the job, each with a recommendation. An empty heading is not written; a
-  defect fixed inside the job is not listed; the proof stays in the work until he asks.
-- **His words** are written once, in `ceo/ceo-approvals.json`, and only where a record
-  must rest on his order or approval (LAW B) — never copied into commits, doors or STATE.
-- **STATE** is written once, when the job is told and nothing is left in hand (a session's end cannot
-  be seen coming): the three headings, a few lines each — what
-  finished and waits for his eye, what is next, what waits on him. No conversation, no quotes, no
-  hashes or counts beyond the one that names a job.
-- **The job folder** (`work/jobs/<date>-<slug>/`) holds the auditor's report and the raw evidence — only
-  for a job that went to the auditor. The auditor's raw dump (`*.raw`) and its brief (`*brief*.txt`, his words verbatim)
-  stay on the disk and out of git (`.gitignore`), and leave the disk after 90 days
-  (`tools/scripts/governance/sol-dump-sweep.sh`, run after every commit)
-  <!-- CEO-OK: sol-dumps-swept-after-90-days-2026-10-06 -->; `SOL.md`, the verdict, is committed
-  <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->.
+Before the commit and before you tell him: read `close.md` — the commit, the row's note, the three headings of the report, STATE, the job folder.
 
 ## 7. Long commands, context and handover
 
@@ -336,27 +162,4 @@ alone (STATE, the board) is checked by the rulers on commit instead.
 
 ## 8. The prompts for Fable 5.2 — the video's, in Anthropic's own wording
 
-The system works by the four prompts of the video he sent on 2026-11-10
-<!-- CEO-OK: video-prompts-in-the-door-2026-11-10 -->, each word for word from Anthropic's guide for this model.
-The first two stand whole in the Fable writing seat's own file (`~/.claude/agents/helper-writer.md`), so a brief
-does not repeat them; the lead and its fork work by all four.
-
-1. **Prove it.**
-
-   > Before you say it's done, run the tests and show me the output. If something is missing or broken,
-   > tell me instead of working around it.
-
-2. **Finish the whole task** — the full wording is the seat file's. Work he asked for is not left owed, and no offer
-   to wait stands in its place; an ordinary obstacle is diagnosed and worked through; a deliberate blocker is left
-   alone and said plainly; a risky or destructive action still waits for its confirmation.
-
-3. **Whose code it is** — for the lead and its fork; the lead reads the diff, not the summary.
-
-   > This codebase is yours: what it's for and how it's built are your call, and you'll keep building on
-   > it.
-
-4. **Keep him informed.** The closing recap is the job report of §6.
-
-   > Before you start, say in a line what you're about to do; brief updates while you work help the user
-   > follow along. Close with a short recap that stands on its own (what you found, what you did, and
-   > what's next), so a reader who only sees the last message has the full picture.
+The four prompts, word for word, are in `hands.md`.
