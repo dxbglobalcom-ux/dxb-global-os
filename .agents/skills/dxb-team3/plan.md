@@ -28,6 +28,13 @@ plan's errors and what it lacks. The lead fixes what it found and signs; no seco
    `work/jobs/20261019-degerli-is-danisma/MEASURE.md` — where Fable audited and what it found that Sol
    did not, the minutes, the quota. After three or four jobs the lead tells him the table.
 
+**Ready before ours** <!-- CEO-OK: ready-tool-tried-on-a-bench-before-we-write-ours-2026-12-14 -->: before a plan or a
+piece's contract has the holding write a mechanism of its own, the lead asks whether a ready one carries it —
+`library/STACK.md` first, then outside. A real candidate is tried by a hand on a bench, against the demands the plan
+puts on that mechanism, before the contract is written; it is taken or refused on what the trial showed, and the
+reason is written where the plan says which. Taking one changes the plan and goes to him (step 4). No candidate: one
+line in the contract saying where it was looked for. First run: `work/jobs/20261214-pgboss-tezgah/REPORT.md`.
+
 **When Fable 5.2's quota runs short**, Opus 5.5 writes the plan in the lead's place — at `high` or `max`,
 the lead choosing by the job's importance <!-- CEO-OK: dxb-team3-orchestrator-six-points-2026-11-11 -->:
 the lead opens it as a hand — the `Plan` agent with `model: opus` and `effort: high` or `max` — and gives it

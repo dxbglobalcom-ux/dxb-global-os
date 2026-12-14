@@ -4774,5 +4774,12 @@
     "verbatim": "Tamam, önerini kabul ediyorum.",
     "conditions": "His yes to the lead's proposal of the same talk. In the same message he recalled his standing design input: what he or a client says about one job stays with that job (B85's row file, leg 2026-11-29) — unchanged.",
     "where": "work/jobs/20261117-temel/PLAN.md §4 rule 3, [1f]"
+  },
+  "ready-tool-tried-on-a-bench-before-we-write-ours-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "Whether it becomes a standing rule that a ready tool is looked for and tried on a bench before the holding writes a mechanism of its own: he left the decision to the lead engineer, who decided yes and wrote it into the construction door (plan.md, 'Ready before ours').",
+    "verbatim": "Kalıcı kural olmasını sen düşün yani. Sen karar ver. Mühendis sensin.",
+    "conditions": "The decision is the lead's, on his delegation — not his own approval of the rule's wording. Said after the bench trial of pg-boss of the same day. Taking a ready tool into the plan still goes to him.",
+    "where": ".claude/skills/dxb-team3/plan.md, 'Ready before ours'; work/jobs/20261214-pgboss-tezgah/REPORT.md"
   }
 }
