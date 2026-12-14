@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Task hints and activity markers for the project's two interactive terminals."""
+from contextlib import ExitStack
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -17,28 +19,30 @@ from dxb_recall import suggestions
 RUNTIME = Path(f"/run/user/{os.getuid()}/dxb-astra")
 
 
-def handover_hint(sid):
-    """Read only this session's fresh footer. A hint never interrupts a command."""
+def handover_hint(sid, stack):
+    """Reserve this session's reminder only for the duration of output."""
     try:
         path = RUNTIME / (sid + ".json")
         if not -5 <= time.time() - path.stat().st_mtime < 45:
-            return ""
+            return "", None
         state = json.loads(path.read_text())
         pct = state.get("used_pct") if isinstance(state, dict) else None
         if type(pct) not in (int, float) or not 45 <= pct <= 100:
-            return ""
+            return "", None
         level = 50 if pct >= 50 else 45
         marker = RUNTIME / f"{sid}.handover-{level}"
-        if level == 45 and (RUNTIME / f"{sid}.handover-50").exists():
-            return ""
-        marker.touch(mode=0o600, exist_ok=False)
+        # The footer can be replaced while hooks overlap. Lock a stable file per session.
+        lock = stack.enter_context((RUNTIME / f"{sid}.handover.lock").open("a"))
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if marker.exists() or (level == 45 and (RUNTIME / f"{sid}.handover-50").exists()):
+            return "", None
     except (OSError, ValueError):
-        return ""
+        return "", None
     return (f"Astra context {pct}% (threshold {level}%). Read dxb-team3 §7 and handover.md. "
             "Run ~/.local/bin/dxb-astra-handoff prepare from the project root now. "
             "Finish the current phase including its hands. At the first clean break, "
             "verify and hand over to a fresh Astra before starting another phase. "
-            "Keep the exact transcript and verify the receiver. Do not interrupt ongoing work.")
+            "Keep the exact transcript and verify the receiver. Do not interrupt ongoing work."), marker
 
 
 EVENTS = {"Bash": "command", "exec_command": "command", "Edit": "edit", "Write": "edit",
@@ -72,23 +76,24 @@ def test_counts(data):
 
 
 def handle(client, data, registry):
+    """Prepare context and the session eligible for a reminder, if any."""
     if (not isinstance(data, dict) or data.get("agent_id") or data.get("agent_type")
             or not data.get("cwd") or not Path(data["cwd"]).resolve().is_relative_to(registry.root)):
-        return ""
+        return
     # Auditors and other models must never inherit the interactive seat's switch.
     if client == "astra" and data.get("model") != "gpt-6.3-astra":
-        return ""
+        return
     sid = data.get("session_id")
     if not isinstance(sid, str):
-        return ""
+        return
     owner = identity(client, sid)
     event = data.get("hook_event_name")
     if event == "UserPromptSubmit":
         prompt = data.get("prompt")
         if not isinstance(prompt, str) or not prompt or len(prompt) > 32768:
-            return ""
+            return
         if client == "fable":
-            return registry.related(prompt)
+            return registry.related(prompt), None
         unavailable = False
         try:
             active = [k for k, v in registry.snapshot(owner=owner).items()
@@ -99,29 +104,27 @@ def handle(client, data, registry):
         applied = apply_turn(sid, data.get("turn_id"), level)
         context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
                    "No runtime change confirmed. Use a matching writing or reasoning hand for substantial work.")]
-        if hint := handover_hint(sid):
+        if prompt.lstrip().startswith("WARM_PING"):
+            return context[0], None
+        if level == "xhigh":
+            context.append("Keep management separate from writing. Use high for substantial writers.")
+        if not unavailable:
+            try:
+                if related := registry.related(prompt):
+                    context.append(related)
+            except (Conflict, ValueError, OSError, sqlite3.Error):
+                unavailable = True
+        if unavailable:
+            context.append("Local handoff status unavailable. Verify ownership before writing.")
+        if hint := suggestions(prompt, registry.root):
             context.append(hint)
-        if not prompt.lstrip().startswith("WARM_PING"):
-            if level == "xhigh":
-                context.append("Keep management separate from writing. Use high for substantial writers.")
-            if not unavailable:
-                try:
-                    if related := registry.related(prompt):
-                        context.append(related)
-                except (Conflict, ValueError, OSError, sqlite3.Error):
-                    unavailable = True
-            if unavailable:
-                context.append("Local handoff status unavailable. Verify ownership before writing.")
-            if hint := suggestions(prompt, registry.root):
-                context.append(hint)
-        return "\n".join(context)
+        return "\n".join(context), sid
     if event == "Stop":
         registry.observe(owner, "stop")
     elif event == "PostToolUse":
         registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data))
         if client == "astra":
-            return handover_hint(sid)
-    return ""
+            return "", sid
 
 
 def main():
@@ -133,10 +136,18 @@ def main():
         if len(raw) > 2_000_000:
             return
         data = json.loads(raw)
-        text = handle(sys.argv[1], data, Registry(ROOT))
-        if text:
-            print(json.dumps({"hookSpecificOutput": {"hookEventName": data["hook_event_name"],
-                                                     "additionalContext": text}}))
+        result = handle(sys.argv[1], data, Registry(ROOT))
+        if not result:
+            return
+        text, sid = result
+        with ExitStack() as stack:
+            hint, marker = handover_hint(sid, stack) if sid else ("", None)
+            if text or hint:
+                context = "\n".join(filter(None, (text, hint)))
+                print(json.dumps({"hookSpecificOutput": {"hookEventName": data["hook_event_name"],
+                                                         "additionalContext": context}}), flush=True)
+                if marker:
+                    marker.touch(mode=0o600, exist_ok=False)
     except (Conflict, KeyError, TypeError, ValueError, OSError, sqlite3.Error, subprocess.SubprocessError):
         print("DxB session hints unavailable. Verify local job status before any transfer.", file=sys.stderr)
 

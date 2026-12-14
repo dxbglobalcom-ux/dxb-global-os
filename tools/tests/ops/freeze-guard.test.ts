@@ -545,7 +545,7 @@ describe("freeze-guard — the claude-mem worker's own index is not stuck by age
   });
 });
 
-it("keeps owned Codex services while sweeping an abandoned server and lookalikes", () => {
+function codexSweep(daemon: string | null, updater: string | null, age = 60, replaceAfterRead = false) {
   const dir = mkdtempSync(join(tmpdir(), "dxb-services-"));
   try {
     const endpoint = `unix:///run/user/${process.getuid!()}/dxb-astra/interactive.sock`;
@@ -557,24 +557,81 @@ it("keeps owned Codex services while sweeping an abandoned server and lookalikes
       ["codex", "app-server", "--listen", "unix://", "--managed-daemon"],
       ["bash", "-c", "codex app-server --managed-daemon"],
       ["codex", "app-server"],
+      ["codex", "app-server", "--config", "text --managed-daemon inside"],
     ];
     const rows = cases.map((args, i) => {
       const pid = String(9000000 + i);
       mkdirSync(join(dir, pid));
       writeFileSync(join(dir, pid, "comm"), args[0] + "\n");
       writeFileSync(join(dir, pid, "cmdline"), args.join("\0") + "\0");
+      writeFileSync(join(dir, pid, "stat"), `${pid} (${args[0]}) S 1 ${pid} ${pid} ${"0 ".repeat(15)}1234\n`);
       writeFileSync(join(dir, pid, "cgroup"), i === 2 ? "0::/app.slice/dxb-astra-interactive.service\n" : "0::/other.scope\n");
-      return `${pid} 1 ${pid} 60 Sl ${args.join(" ")}`;
+      return `${pid} 1 ${pid} ${age} Sl ${args.join(" ")}`;
     });
-    writeFileSync(join(dir, "daemon.pid"), '{"pid":9000000}');
-    writeFileSync(join(dir, "daemon-updater.pid"), '{"pid":9000001}');
+    if (daemon !== null) writeFileSync(join(dir, "daemon.pid"), daemon);
+    if (updater !== null) writeFileSync(join(dir, "daemon-updater.pid"), updater);
     writeFileSync(join(dir, "rows"), rows.join("\n") + "\n");
-    runGuard({ FREEZE_GUARD_PROCS: join(dir, "rows"), FREEZE_GUARD_CODEX_FIXTURE: dir,
-      FREEZE_GUARD_LOG: join(dir, "log") });
-    expect(readFileSync(join(dir, "log"), "utf8").match(/900000\d/g)).toEqual([
-      "9000003", "9000004", "9000005", "9000006",
-    ]);
+    if (replaceAfterRead) {
+      // The first read finds two stale PIDs. Before the guard can signal,
+      // the daemon publishes its new PID and a different process takes the updater PID.
+      writeFileSync(join(dir, "python3"), `#!/bin/bash
+set -eu
+PATH="\${PATH#*:}"
+snapshot=$(python3 "$@")
+cd "$FREEZE_GUARD_CODEX_FIXTURE"
+if [[ -f snapshots ]]; then sed -i 's/1234$/5678/' 9000001/stat; fi
+echo read >> snapshots
+echo '{"pid":9000000}' > daemon.pid
+echo "$snapshot"
+`, { mode: 0o700 });
+    }
+    runGuard({
+      FREEZE_GUARD_PROCS: join(dir, "rows"),
+      FREEZE_GUARD_CODEX_FIXTURE: dir,
+      FREEZE_GUARD_WORKER_PIDFILE: join(dir, "no-worker"),
+      FREEZE_GUARD_LOG: join(dir, "log"),
+      PATH: `${dir}:${process.env.PATH}`,
+    });
+    if (replaceAfterRead) {
+      expect(readFileSync(join(dir, "snapshots"), "utf8")).toBe("read\nread\n");
+    }
+    return readFileSync(join(dir, "log"), "utf8").match(/900000\d/g);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+}
+
+describe("freeze-guard — Codex ownership", () => {
+  const orphans = ["9000003", "9000004", "9000005", "9000006", "9000007"];
+
+  it("keeps owned services while sweeping an abandoned server and lookalikes", () => {
+    expect(codexSweep('{"pid":9000000}', '{"pid":9000001}')).toEqual(orphans);
+  });
+
+  it("reads only the top-level PID in either key order for both manager records", () => {
+    expect(codexSweep(
+      '{"previous":{"pid":9000004}, "pid":9000000}',
+      '{\n "generation":42,\n "pid" : 9000001\n}',
+    )).toEqual(orphans);
+  });
+
+  it.each([
+    ['{"pid":9000000,', '{"pid":9000001} trailing junk'],
+    ['{"pid":1,"pid":9000000}', '{"pid":9000001,"generation":NaN}'],
+    ['{"pid":"9000000"}', '{"pid":9000001.0}'],
+    ['{"nested":{"pid":9000000}}', '[{"pid":9000001}]'],
+    [null, null],
+  ])("rejects invalid or absent ownership after startup (%s, %s)", (daemon, updater) => {
+    expect(codexSweep(daemon, updater)).toEqual(["9000000", "9000001", ...orphans]);
+  });
+
+  it("defers only managed candidates while startup PID records are in flight", () => {
+    const unmanaged = ["9000003", "9000005", "9000006", "9000007"];
+    expect(codexSweep(null, '{"pid":', 1)).toEqual(unmanaged);
+    expect(codexSweep('{"pid":42}', '{"pid":43}', 1)).toEqual(unmanaged);
+  });
+
+  it("rechecks manager records and process identity once per batch before signalling", () => {
+    expect(codexSweep('{"pid":42}', '{"pid":43}', 60, true)).toEqual(orphans);
+  });
 });

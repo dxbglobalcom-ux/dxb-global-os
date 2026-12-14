@@ -24,16 +24,30 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
    Keep the original instructions at their indexed source. No credentials or raw transcript copies.
 3. At the clean break verify commits, commands, helpers, bench and report. Run `prepare` again,
    review the refreshed note and run `~/.local/bin/dxb-astra-handoff seal --checked`.
-   A new user message, changed note or changed HEAD requires review and another seal.
+   Keep the idle clock off for the transfer. Seal, launch and verify the receipt in
+   one uninterrupted turn. If another message, a note edit or a concurrent commit
+   changes the references, pause the offer, refresh, review and seal again. Give the
+   same recipient the new digest and repeat the review before proceeding.
 4. The engineer opens a fresh VS Code terminal as below, using the Astra launcher with one
    prompt naming the exact source UUID and seal. Ask the successor to open dxb-team3, run
    `~/.local/bin/dxb-astra-handoff read SOURCE_UUID`, check the cited original lines, assignment,
    records and evidence, report what it inherits and wait for ownership. After review it runs
    `~/.local/bin/dxb-astra-handoff receipt SOURCE_UUID --sha256 HASH --checked`. The sender
    verifies `~/.local/bin/dxb-astra-handoff status` against that exact recipient and its reply.
-   For a registered job use the ready, offer and accept sequence in continuity.md with the
-   actual lane. A receipt proves review was recorded. It grants no ownership. On interruption
-   use the recovery checks in continuity.md. Do not revive the old lead in parallel.
+   A receipt records review only. For a transfer of work, use the ready, offer and accept
+   sequence in continuity.md with the actual lane. If the job has no registration, the
+   sender claims its resources first and records the last result and next step. The sender
+   stops writing before the offer. Only the exact recipient proceeds after acceptance.
+5. For a past handoff after HEAD has changed, use `read SOURCE_UUID --historical` and
+   `status SOURCE_UUID --historical` with the handoff tool. Supply `--sha256 HASH` to
+   select an archived attempt. Historical verification grants no authority. For a live
+   transfer always use the current references and check the original requests.
+6. If a recipient disappears after review and before acceptance, verify it stopped and
+   reconcile its effects first. A live sender cancels any outstanding ready or offer
+   registration, then runs `retry --previous LOST_UUID --recipient NEW_UUID --checked`
+   with the handoff tool. Verify the new seal and repeat review and registration with
+   the replacement. If the sender is gone, use the recovery checks in continuity.md.
+   Never revive the old lead in parallel.
 
 ## Claude to Claude
 

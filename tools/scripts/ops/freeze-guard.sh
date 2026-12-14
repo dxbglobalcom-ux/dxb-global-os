@@ -119,35 +119,8 @@ DRY_KILL="${FREEZE_GUARD_DRY_KILL:-0}"
 MEMINFO="${FREEZE_GUARD_MEMINFO:-/proc/meminfo}"
 WORKER_PIDFILE="${FREEZE_GUARD_WORKER_PIDFILE:-$HOME/.claude-mem/worker.pid}"
 
-# A managed server can be reparented on a restart. Confirm ownership using
-# its actual arguments plus the manager's PID record or the exact user unit.
-codex_service() {
-  local pid="$1" proc=/proc manager="$HOME/.codex/app-server-daemon" comm group record info
-  local -a argv=()
-  if [[ "$DRY_KILL" == 1 && -n "${FREEZE_GUARD_PROCS:-}" && -n "${FREEZE_GUARD_CODEX_FIXTURE:-}" ]]; then
-    proc="$FREEZE_GUARD_CODEX_FIXTURE"
-    manager="$proc"
-  fi
-  read -r comm 2>/dev/null < "$proc/$pid/comm" || return 1
-  [[ "$comm" == codex ]] || return 1
-  mapfile -d '' -t argv 2>/dev/null < "$proc/$pid/cmdline" || return 1
-  [[ "${argv[1]:-}" == app-server ]] || return 1
-  if [[ "${argv[2]:-}" == --listen && "${argv[3]:-}" == "unix:///run/user/$UID/dxb-astra/interactive.sock" ]]; then
-    while IFS= read -r group; do
-      [[ "$group" == */dxb-astra-interactive.service ]] && return 0
-    done 2>/dev/null < "$proc/$pid/cgroup"
-    return 1
-  elif [[ "${argv[2]:-}" == daemon && "${argv[3]:-}" == pid-update-loop ]]; then
-    record=daemon-updater.pid
-  elif [[ " ${argv[*]} " == *" --managed-daemon "* ]]; then
-    record=daemon.pid
-  else
-    return 1
-  fi
-  [[ -r "$manager/$record" ]] || return 1
-  info=$(< "$manager/$record") || return 1
-  [[ "$info" =~ ^[[:space:]]*\{[[:space:]]*\"pid\"[[:space:]]*:[[:space:]]*$pid([,\}]|[[:space:]]) ]]
-}
+# shellcheck source=freeze-guard-codex.sh
+source "$GUARD_ROOT/tools/scripts/ops/freeze-guard-codex.sh" || exit 1
 
 process_table() { # pid ppid sid etimes stat args, one line per process
   if [[ -n "${FREEZE_GUARD_PROCS:-}" ]]; then cat -- "$FREEZE_GUARD_PROCS"
@@ -174,16 +147,24 @@ SHIELD_BROWSER_TAB=700  # one browser tab: costs a click on Reload
 last_shield_log=0
 
 kill_pids() { # $1 = reason, $2 = signal (default TERM), stdin = pids
-  local pids signal="${2:-TERM}"
-  pids=$(tr '\n' ' ' | sed 's/ $//')
-  [[ -z "$pids" ]] && return 0
+  local pid identity stamp signal="${2:-TERM}"
+  local -a pids=()
+  local -A codex_owners=()
+  while read -r pid; do
+    if [[ -n "${app_identities[$pid]:-}" ]]; then
+      codex_service "$pid" && continue
+      codex_identity "$pid" && [[ "$identity" == "${app_identities[$pid]}" ]] || continue
+    fi
+    pids+=("$pid")
+  done
+  [[ "${#pids[@]}" -eq 0 ]] && return 0
+  printf -v stamp '%(%F %T)T' -1
   if [[ "$DRY_KILL" == "1" ]]; then
-    echo "[$(date '+%F %T')] $1: DRY RUN, would kill $pids" >> "$LOG"
+    echo "[$stamp] $1: DRY RUN, would kill ${pids[*]}" >> "$LOG"
     return 0
   fi
-  echo "[$(date '+%F %T')] $1: killing $pids" >> "$LOG"
-  # shellcheck disable=SC2086
-  kill "-$signal" $pids 2>/dev/null || true
+  echo "[$stamp] $1: killing ${pids[*]}" >> "$LOG"
+  kill "-$signal" "${pids[@]}" 2>/dev/null || true
 }
 
 run_once() {
@@ -229,17 +210,26 @@ run_once() {
   # ── ONE process table read per pass ───────────────────────────────────────
   # Four `ps` calls plus a subshell per candidate cost 4% of a core at a 3s
   # cadence (measured 2026-07-29). A guard against resource exhaustion may not
-  # itself be a resource problem: one read, no forks inside the loop.
+  # itself be a resource problem: one read, no per-process forks. Only a
+  # managed Codex candidate needs the shared PID snapshot.
   local pid ppid sid etimes state args tier cur now
   local stuck_chroma="" old_chroma="" old_headless="" ghost_hosts="" lost_sessions=""
   local raised_scaffolding=0 raised_tab=0
-  local -A parent_of=()
+  local identity
+  local -A parent_of=() app_identities=() codex_owners=()
   while read -r pid ppid sid etimes state args; do
     [[ -z "${args:-}" ]] && continue
     parent_of[$pid]=$ppid
     # The editor is never a candidate for anything this script does.
     case "$args" in *"/usr/share/code/code"*) continue ;; esac
     case "$args" in *"freeze-guard.sh"*) continue ;; esac
+    # Check before other patterns can enqueue the same server under another
+    # name (for instance, a configuration argument containing "chroma-mcp").
+    if [[ "$args" == *app-server* ]]; then
+      codex_identity "$pid" && [[ "$identity" == "$ppid:$sid:"* ]] || continue
+      codex_service "$pid" "$etimes" && continue
+      app_identities[$pid]=$identity
+    fi
 
     tier=0
     case "$args" in
@@ -268,7 +258,6 @@ run_once() {
         # parent; it hosts live sessions. It is never a widow.
         *"/.bun/bin/bun"*) : ;;
         *"kilo serve"* | *app-server* | *mcp*)
-          if [[ "$args" == *app-server* ]] && codex_service "$pid"; then continue; fi
           # Two kinds of evidence, kept apart in the log so a human reading it
           # can tell WHICH one convicted the process (B24).
           if is_reaper "$ppid"; then ghost_hosts+="$pid"$'\n'
