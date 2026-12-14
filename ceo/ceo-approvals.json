@@ -4802,5 +4802,12 @@
     "verbatim": "Evet, önerin evet. İki kodu testleri ve kodu astıra iki ayrı oturumda yazsın. Denetimi Fable yapsın. Tamam.",
     "conditions": "Said on the lead's proposal of 2026-12-14, after his words of that day on Opus as a test writer. In the same message he asked what 'two separate sessions' means, and for a representation of piece 19 by Astra at medium.",
     "where": ".claude/skills/dxb-team3/hands.md, the arrangement of 2026-12-14"
+  },
+  "build-weight-cut-where-quality-is-kept-2026-12-15": {
+    "date": "2026-12-15",
+    "what": "The three cuts to the build's weight, in the form the lead recommends and only where quality is kept: (1) in a round where code changed too, the whole check runs once — the locks' run on a clean copy, the typecheck and the tools' tests; the working-tree battery beside it, which repeats the same test files, runs at the stage's milestones and after a change to the runner or the lock tool; (2) of the long hand-written expected texts only the mechanical part — counts, ledger positions, renamed and repeated lines — is generated, from a description written apart from the database's own output; what says who may do what, a constraint, an owner or a seeded row stays written by hand; (3) ordinary pieces are grouped, a piece that carries money, the approval gate or security stays alone.",
+    "verbatim": "Bunu sormuş. Bundaki önerin neyse onu yapalım. Kaliteden ödün verilmeyecekse tamam mı? Yani bunu bir düşün. X ayda istersen düşün. Ve bana cevap ver.",
+    "conditions": "Quality is not given up. Said on the open decision the predecessor lead left him on 2026-12-14; the lead's answer to him, with the measurement behind (1) — 135 of 135 test files stand under a lock — is in the same conversation.",
+    "where": ".claude/skills/dxb-team3/audit.md §5; work/jobs/20261117-temel/stage-1/BUILD.md §3 choice 12"
   }
 }

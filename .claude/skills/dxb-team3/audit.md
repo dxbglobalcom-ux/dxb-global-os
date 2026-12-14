@@ -53,8 +53,11 @@ alone (STATE, the board) is checked by the rulers on commit instead.
   marking it unverified
   <!-- CEO-OK: dxb-team2-overall-look-fixes-2026-10-06 -->; again after the fixes when a fix changed code. A heavy
   piece gets it at the piece, the others once at the end of their group (§4).
-  The suite: `pnpm foundation:test`, `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which
-  re-proves every locked piece against its lock. It is the lead's: the background command itself, from a script
+  The suite: `pnpm tools:test` and `pnpm foundation:verify --all --rev HEAD`, which re-proves every locked piece
+  against its lock on a clean copy — once a round, in a round where code changed too
+  <!-- CEO-OK: build-weight-cut-where-quality-is-kept-2026-12-15 -->. The working-tree battery, `pnpm
+  foundation:test`, repeats the same test files (every one stands under a lock) and runs at a stage's milestones
+  and after a change to the runner or the lock tool. It is the lead's: the background command itself, from a script
   that sets its own `oom_score_adj` to 100 and names its revision — its exit wakes the lead, who reads its verdict;
   the cause of a red one is found by a hand. It answers the one question no single test can: did this break
   anything else.

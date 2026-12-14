@@ -123,8 +123,10 @@ piece of this cut fits a session — measured on pieces 15 and 16, and the cut i
     every successor of it:* the GPT auditor goes on being Sol, and an important piece is audited by Astra too — the
     GPT side's own quota resets and is there to be used. Piece 16 was the first: Sol, Fable and Astra. <!-- CEO-OK: important-pieces-audited-by-astra-too-2026-12-09 -->
 12. **When the whole bench command runs.** After pieces 31, 43 and 45, and after every piece that changes the
-    bench or its command (16, 31, 42). A piece's own verdict is its lock, `verify --all --rev HEAD`, the typecheck
-    and the battery; a chain file is tried with `--only proof` before its commit.
+    bench or its command (16, 31, 42). A piece's own verdict is its lock, `verify --all --rev HEAD` and the
+    typecheck; the working-tree battery beside them runs with the whole bench command, at 31, 43 and 45, and after
+    a change to the runner or the lock tool (2026-12-15) <!-- CEO-OK: build-weight-cut-where-quality-is-kept-2026-12-15 -->;
+    a chain file is tried with `--only proof` before its commit.
 
 ## 4. How a piece is built
 
