@@ -119,7 +119,7 @@
     "foundation/tests/tells/fixtures/the-rows.ts": "d2baba1b7c5663934470524868976d561d912909",
     "foundation/tests/tells/fixtures/the-writer.ts": "61071bb916af1f05b9df5aba4c15bf05b3553f7d",
     "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts": "ca4eb061d76d3257ec813b20f6d356c8243b26c0",
-    "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "b6b500387f5964a47c08017fca2ccc48ca9adda3",
+    "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "f8745698a327a4c73535849fe20b99298423a396",
     "foundation/tests/tells/without-the-bench.test.ts": "a5abb4b68d0133cf294382ad0c56b580423f069e",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "c3720955a15501878c59aaaefd2d4bea6bcbcbc6",

@@ -75,7 +75,8 @@ describe("piece 19 — what the system tells, on a fresh instance where words of
   });
 
   step("the bench says the instance's API address and keys, kept in this process's memory alone", COMMAND_MS, async () => {
-    await theInstanceIsRead();
+    // The reading refuses by itself — a stack on another address, a key not named — so the step holds that it did not.
+    await expect(theInstanceIsRead()).resolves.toBeUndefined();
   });
 
   step(`words of the test's own committed into the catalogue, and said as that — ${THE_WORD}, which the cases' events name, and ${THE_UNNAMED_WORD}, which none will: the file db/reference/event_types.json holds no word, so this instance now holds what no file holds, and every later chain up of it is red at the word an event names (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed`, LOOK_MS, async () => {
