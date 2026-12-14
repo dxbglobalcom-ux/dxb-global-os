@@ -72,23 +72,23 @@ another, while he waits.
 
 ## 2. Effort — the session sets its own level
 
-The per-turn hook `dxb-effort-warn.py` says the scale and the session's level on every turn, and that is what the session works by. The full text — the scale, how the four `dxb-effort-*` skills carry it, what he sees — is in `effort.md`; who writes which code, by the piece's weight, is in `hands.md`.
+Before the first turn of a job whose level you choose: read `effort.md` — the scale, his word on the level, how the four `dxb-effort-*` skills carry it, what he sees. The hook `dxb-effort-warn.py` reminds; it does not decide. Who writes which code, by the piece's weight, is in `hands.md`.
 
 ## 3. The seats and the arrangement
 
 - **Lead** — the session — the level the turn needs (§2)
 - **Fork** — `subagent_type: "fork"` — the lead's own copy
-- **Writing helper** — `helper-writer` — Fable 5.2 · `medium`; `high` for a very important piece
+- **Writing helper** — `helper-writer` — Fable 5.2 · `medium` for an important piece; `high` for a very important one
 - **Opus writer** — a `claude` hand with `model: opus` — Opus 5.5 · `max`, `xhigh` or `high`
 - **Easy writer** — `easy-writer` — Opus 5.5 · `medium`
 - **Helper** — `helper` — Opus 5.5 · `high` or `max` in the foundation's build; its own `medium`, or Sonnet 5.5 · `high`, for simple reading
 - **Gatherer** — `gatherer` — Sonnet 5.5 · `medium`
 - **Reader** — a one-shot `scout` or `Explore`
 - **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `max`
-- **Auditor** — `tools/scripts/governance/refuter.sh` — GPT-6.2 Sol; GPT-6.2 Astra with `--model astra`
+- **Auditor** — `tools/scripts/governance/refuter.sh` — the default auditor; `--model astra` on a very critical job, the lead's call
 - **Second auditor** — `tools/scripts/governance/fable-audit.sh` — Fable 5.2 · `high`
 
-Before you open the first hand of a job or write a brief: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, a failing piece's step up, the four prompts.
+Before you open the first hand of a job, write a brief, or write the first line of code yourself: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, the principles a writer writes by, a failing piece's step up, the four prompts. Every brief, a hand's and an auditor's alike — in a job with no plan too — is written by step 1 of `plan.md`: read it before the first brief.
 
 **The lead is a manager, in a job and in talk alike** <!-- CEO-OK: lead-manages-hands-by-difficulty-2026-11-10 -->:
 it is the orchestrator, and it chooses what it does itself and what it hands over by its own context, the quota
@@ -125,11 +125,11 @@ four, not the default.
 
 ## 4. The audit — the auditor, Fable beside it on an important job
 
-Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane excepted. Before TEST and before you launch an audit: read `audit.md`.
+Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane excepted. Before TEST and before you launch an audit: read `audit.md`. In a build cut into pieces, read it before you write a piece's contract — the piece's weight is said there — and `plan.md` with it: a contract that touches money, security, the approval gate or the halal boundary has its one pass before the build, plan or no plan.
 
 ## 5. Tests
 
-Read `audit.md` — §5 is there.
+Before the first code change of a job: read §5 in `audit.md` — the test comes first.
 
 ## 6. Commit, tell, record
 
@@ -162,4 +162,4 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
 
 ## 8. The prompts for Fable 5.2 — the video's, in Anthropic's own wording
 
-The four prompts, word for word, are in `hands.md`.
+The four prompts, word for word, are in `hands.md` — read them before you start a job.

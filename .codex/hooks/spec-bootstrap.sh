@@ -54,7 +54,10 @@ clip() {
   fi
   head=$(printf '%s' "$text" | head -c "$budget")
   # back off to the last sentence boundary inside the budget (". ", a period at a line's end, or " · "); keep the period
-  if [[ "$head" == *". "* || "$head" == *$'.\n'* || "$head" == *" · "* ]]; then
+  # a cut that fell right after a period is already on a boundary ($(…) drops the newline that followed it)
+  if [[ "$head" == *. ]]; then
+    :
+  elif [[ "$head" == *". "* || "$head" == *$'.\n'* || "$head" == *" · "* ]]; then
     # a boundary that is absent must not win: "${head%pat}" returns the whole text when pat does not match
     local a="" b="" c=""
     [[ "$head" == *". "* ]] && a="${head%. *}"

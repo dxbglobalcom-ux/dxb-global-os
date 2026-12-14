@@ -1,6 +1,6 @@
 # dxb-team3 — effort
 
-Holds §2 of the door (`SKILL.md`), all but its "Code." bullet, which is in `hands.md`.
+Holds §2 of the door (`SKILL.md`), all but its "Code." bullet, which is in `hands.md` — where this text says "Code, below" or "§1, Code", that bullet is meant.
 
 The session sets its own level by the course of the talk and the work; he does not switch it and is never asked to
 <!-- CEO-OK: session-sets-its-own-effort-2026-11-10 -->. One scale for talk and work
