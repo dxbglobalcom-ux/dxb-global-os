@@ -61,7 +61,15 @@ enabled = false
 [mcp_servers.openaiDeveloperDocs]
 enabled = false
 
-[mcp_servers.context7]
+# context7 left the base config on 2026-12-14; a stanza that only says `enabled = false` for a server the base
+# does not define has no transport and makes the whole profile invalid ("invalid transport", Codex CLI 0.177.4),
+# so it is not named here. Should the base define it again, the launch inventory refuses until it is.
+
+# The status provider joined the base config on 2026-12-14; it carries its own command so the profile stays valid
+# wherever that entry is absent.
+[mcp_servers.dxb-astra-status]
+command = "/usr/bin/python3"
+args = ["-I", "-B", "-u", "/home/dxb/tools/astra-statusline/statusline.py"]
 enabled = false
 
 [mcp_servers.playwright]
