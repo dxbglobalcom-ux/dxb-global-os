@@ -1,0 +1,293 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 548ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-qPnjVH/candidate/foundation/tests
+
+ ✓ shape/without-the-bench.test.ts (5 tests) 4ms
+ ❯ shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts (16 tests | 6 failed) 31411ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > fresh makes an instance: INSTANCE_UP, listed  28439ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  605ms
+   × piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > the real chain is fifteen schema files, eight function files and four vocabularies' files (piece 19's 0014 and 0015 with their four functions and their vocabulary, after piece 18's 0012 and 0013, after piece 17's 0010 and 0011 and its three vocabularies, after piece 16's ninth): the set-up's chain up said CHAIN_GREEN applied=15 standing=15 functions=8 reference=4 4ms
+     → expected 'CHAIN_GREEN applied=13 standing=13 fu…' to be 'CHAIN_GREEN applied=15 standing=15 fu…' // Object.is equality
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.9 the reading, from the catalogue and the ledger with no table named — a table's pg_depend row on its schema, written in the transaction that made it and left as it was by a grant or a column added, against the transactions of the ledger rows of the schema files numbered after 0009 and not after 0011, by xid's own equality: on this fresh instance it finds exactly the twelve tables of SPEC §1, and the others it reads are exactly the other ordinary tables of os — the older tables, which the same reading bounded at 0009 finds, among them; an older table given a column and a grant in a transaction rolled back — its pg_class row rewritten by that transaction — is still read older, and the twelve still made; and in a transaction rolled back, a table made in the transaction of a ledger row of a file numbered 0012 is not read as made by 0010 or 0011, where the reading without its upper bound reads it so — the bound keeps a later piece's tables out 45ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.9 no DIRECT privilege on the twelve for anyone but os_owner: each is owned by os_owner, and no ACL entry on it or on a column of it names another role or PUBLIC; and nothing effective, by membership included, for the four chain logins, PUBLIC and the platform's four roles (anon, authenticated, service_role, authenticator): no privilege on a table, none on a column 11ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.9 of every role of the cluster that can log in, and os_owner, asked has_table_privilege(role, table, 'select') of each of the twelve — membership, pg_read_all_data and superuser counted as the server counts them: the roles that answer yes are exactly the roles the committed separation text says read everything (each `power <role> reads-all by …` line of foundation/tests/separation/expected/real.separation.txt, read when the case runs), the superusers the catalogue marks, and os_owner — each of them of all twelve, and no other role of any: a new reader of everything is red here 7ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.9 in a real session of each of the four logins, a read of each of the twelve tables is refused, 42501: at the table for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on os and is refused before a table is asked — the twelve being exactly the tables the catalogue reading finds 48ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.9 red, apart: the owner grants SELECT on the first table of the reading to os_engine — the reading still finds the twelve; the direct reading names exactly that grant (os.<table> os_engine holds select); what the nine hold is exactly os_engine's SELECT on that table and its columns; the logins that may SELECT gain exactly os_engine on that table; and os_engine's own session reads it. The owner takes it back — the reading is as before, and os_engine is refused at the table again 62ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 each vocabulary holds exactly the rows of its file, read from db/reference — os.relationship_kinds, os.platforms, os.channel_kinds, each row whole; and client, mail and web are there by name: the three rows the schema itself names 31ms
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 each slug's form: a slug of small letters, digits and single hyphens accepted in each vocabulary and read back; a capital, a space, an underscore, two hyphens in a row, a hyphen at either end, or no slug at all refused (23514 <vocabulary>_slug_check); a slug its table holds, written again, refused (23505 <vocabulary>_pkey) — the owner's acts, rolled back 16ms
+   × piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind taken out of a copy of its file leaves at the next run: a copy of the root whose channel_kinds.json lacks calendar — chain up --root <copy> → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, and os.channel_kinds is the copy's file, calendar gone; the root's own run, in a finally → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, and the table is db/reference's file again, calendar back 348ms
+     → CHAIN_GREEN applied=0 standing=13 functions=4 reference=3
+[chain] disk: 13 files
+[chain] ledger: 13 files
+[chain] pending: 0 files
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 3 files
+: expected 'CHAIN_GREEN applied=0 standing=13 fun…' to be 'CHAIN_GREEN applied=0 standing=15 fun…' // Object.is equality
+   × piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind a row still names cannot be removed, asked of the server directly: a supplier relationship standing, the owner's delete from os.relationship_kinds where slug = 'supplier' is refused (23503 relationships_kind_fkey) — the SQLSTATE and the constraint under the text the chain's command says in the case after this one; supplier and the relationship read back — the owner's acts, rolled back 0ms
+     → not run: the root's run after the copy without calendar did not put the vocabularies back — it said "CHAIN_GREEN applied=0 standing=13 functions=4 reference=3", exit 0
+   × piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind a row still names fails the pass, and the table keeps its rows: a relationship of kind supplier committed under keys of its own; a copy of the root whose relationship_kinds.json lacks supplier — chain up --root <copy> → FAILED reference/relationship_kinds.json update or delete on table "relationship_kinds" violates foreign key constraint "relationships_kind_fkey" on table "relationships", then CHAIN_RED reference-failed applied=0, exit 1; os.relationship_kinds is still db/reference's file and the relationship stands; then, in a finally, its rows are removed by key — the three it wrote — and the root's own run puts the vocabularies back 0ms
+     → not run: the root's run after the copy without calendar did not put the vocabularies back — it said "CHAIN_GREEN applied=0 standing=13 functions=4 reference=3", exit 0
+   × piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a failed pass leaves nothing of itself — the pass (foundation/chain/src/reference-pass.ts) writes the tables by name, each after any it references: channel_kinds, platforms, relationship_kinds; it adds to them all before it removes, and removes in the opposite order — so in a copy whose channel_kinds.json gains t1-10-7-new and whose relationship_kinds.json lacks supplier, the new channel kind is inserted before the removal of supplier is refused. The addition alone, from a copy of its own, is taken (CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, t1-10-7-new there) and the root's run takes it out; then, a supplier relationship standing, the copy with both changes → the refusal at reference/relationship_kinds.json, CHAIN_RED reference-failed applied=0, exit 1 — and both tables, read after it, are db/reference's files: t1-10-7-new absent, supplier there 0ms
+     → not run: the root's run after the copy without calendar did not put the vocabularies back — it said "CHAIN_GREEN applied=0 standing=13 functions=4 reference=3", exit 0
+   × piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 why client is held: with client taken out of a copy of relationship_kinds.json — chain up --root <copy> → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, client gone — a client relationship can no longer be written (23503 relationships_kind_fkey); the root's own run, in a finally, puts client back, and the same client relationship, with its clients row, is accepted and read back 0ms
+     → not run: the root's run after the copy without calendar did not put the vocabularies back — it said "CHAIN_GREEN applied=0 standing=13 functions=4 reference=3", exit 0
+   ✓ piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > down → INSTANCE_DOWN  1570ms
+ ❯ shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts (37 tests | 4 failed) 31449ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > fresh makes an instance: INSTANCE_UP, listed  28540ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  591ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.5 why the client's table carries a key onto os.companies (id) of its own — MATCH SIMPLE skips the two-column key when the client is empty: on a table of the case's own with the key onto os.clients (company_id, id) alone, a company that no row holds, with an empty client, is accepted and read back; the table does not stand after 15ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.5 a company and a client under one key onto os.clients (company_id, id), and the company under its own key onto os.companies (id), on a table of the case's own: it takes a client of that company, and an empty client — the company's own — with a company that stands; it refuses an empty client with a company no row holds (23503 t1_5_by_client_company_fkey: the two-column key alone would skip it, MATCH SIMPLE — the case before this one), and the client paired with another company and a partner relationship's key as a client (23503 t1_5_by_client_fkey); the table does not stand after 19ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.5 a company and a use under one key onto os.channel_uses (company_id, id), and the company under its own key onto os.companies (id), on a table of the case's own: it takes the use with its own company, and refuses the use paired with another company and a use no row holds (23503 t1_5_by_use_fkey); the table does not stand after 17ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.5 an authority and a client under one key onto os.contact_authorities (id, relationship_id), and the client under its own key onto os.clients (id), on a table of the case's own: the authority the store's contact holds for its partner relationship with the brand is refused paired with the store's client relationship with the legal company (23503 t1_5_by_authority_fkey) and paired with its own partner relationship, which is no client (23503 t1_5_by_authority_client_fkey); the authority held for that client relationship itself is taken; the table does not stand after 20ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.5 two companies with two clients each, made by the case for itself: two brands, four parties, four client relationships each with its clients row — accepted, every constraint asked, each of the four read back; on a table of the case's own under the key onto os.clients (company_id, id), each client is taken with its own company and refused with the other — all four cross pairs (23503 t1_5_of_two_fkey); one of the four parties made a client of the other brand too is two clients rows under two keys, one per company — its new key taken with the other brand and refused with the first, its first key still refused with the other brand; the table does not stand after 26ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.6 the e-mail's forms: a capital of A to Z in its name or in its domain, no @, a second @, nothing before or after the @, a space, a tab, a line end at its end, or none at all — each refused (23514 contacts_email_check); an address in small letters, and one with a letter outside A to Z kept as written, accepted and read back 13ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.6 a contact's name and the erased shapes: a name with an address, a name with none, and an erasure with neither, accepted and read back; no erasure and no name — with or without an address — and an erasure that keeps the name or the address refused (23514 contacts_erased_check); a name empty, opening with a space or ending with a line end refused (23514 contacts_name_check) 10ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.6 one e-mail under two parties accepted, and twice under one refused (23505 contacts_party_email_key); two contacts of one party with no e-mail accepted — each read back 8ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.6 who may speak: an authority for a relationship of the contact's own party accepted; a contact of another party refused whichever party the row claims (23503 contact_authorities_contact_fkey, 23503 contact_authorities_relationship_fkey); a second open authority refused (23505 contact_authorities_one_open) and accepted once the first has ended; an end at its start or before it (23514 contact_authorities_ends_check); an end of infinity or a start of -infinity (23514 contact_authorities_finite_check) — each accepted row read back 14ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.7 one account is one row: one account twice refused — under another key, and held by a party (23505 channels_account_key); a second account on the same platform accepted; an account held by a party accepted; no holder and two holders refused (23514 channels_holder_check) — each accepted row read back 10ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.7 an account's name is one within its platform, not across platforms: shape-t1-7.example on mail and on web, held by one brand — two accounts, both accepted and read back, the one key being the platform and the name together 9ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.7 the account's own name: a mailbox's address and a site's host with a capital refused (23514 channels_ref_case_check); a name that is empty, or holds a space at its start, inside or at its end, a tab, or a line end at either end, refused (23514 channels_ref_check); an address and a host in small letters accepted and read back 11ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.7 the vocabularies and the country: a platform outside its vocabulary, instagram, refused (23503 channels_platform_fkey) and a kind outside its, shop (23503 channels_kind_fkey); a country de or DEU refused (23514 channels_country_check); a country DE and no country accepted and read back 9ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.8 one payment account held by a party and used by two brands is one row of channels and two of channel_uses; a use for a client of another company refused (23503 channel_uses_client_fkey); serving a client and naming none, and the company's own naming one, refused (23514 channel_uses_client_check); a role outside the four, admin (23514 channel_uses_role_check), and a serves outside the two, partner (23514 channel_uses_serves_check), refused 15ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.8 the company's own is one use at a time — the case that holds nulls not distinct: a second open use of the company's own refused, whatever its role (23505 channel_uses_one_open), and accepted once the first has ended — both read back 9ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.8 several uses of one account in force at once: two clients of one company, each with a use of the same site, and the company's own beside them, accepted; a second open use for one of the clients refused (23505 channel_uses_one_open); every constraint asked and accepted — the three read back 13ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.8 an end and a start: an end after its start accepted and read back; an end at its start or before it refused (23514 channel_uses_ends_check) 10ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.8 an infinite instant refused (23514 channel_uses_finite_check), and no spelling of it — infinity, +infinity, INFINITY, ' infinity ', a start of -infinity or of infinity — turns uses of one identity into uses in force for ever: none of them stands; beside one open use, one more ending at infinity is refused, and the open one alone stands 20ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.4, T1.6 to T1.8 a parent no row holds, refused at each single-column key that has no other case: a relationship of a company, and with a party, no row holds (23503 relationships_company_id_fkey, relationships_party_id_fkey); a contact of a party no row holds (23503 contacts_party_id_fkey); an account held by a company, and by a party, no row holds (23503 channels_holder_company_id_fkey, channels_holder_party_id_fkey); a use of an account, and by a company, no row holds (23503 channel_uses_channel_id_fkey, channel_uses_company_id_fkey) — none of them standing after 12ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.1, T1.3, T1.4, T1.6 to T1.8 one key twice: a second row under the key of a company, a party, a relationship, a contact, an authority, an account and a use — each differing from the first wherever another key or index would meet it — refused (23505 companies_pkey, parties_pkey, relationships_pkey, contacts_pkey, contact_authorities_pkey, channels_pkey, channel_uses_pkey); each first row read back alone under its key 15ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.1 to T1.4 and T1.6 a null refused in each NOT NULL column of 0010's tables, a default's column and a key's among them — companies id, slug, name, kind; company_legal_homes company_id, company_kind, starts_on, legal_kind; parties id, kind; relationship_kinds slug; relationships id, company_id, party_id, kind, starts_at; clients id, company_id, party_id, kind; contacts id, party_id; contact_authorities id, contact_id, relationship_id, party_id, starts_at — each 23502 at its column; nothing of them standing after 19ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.7 and T1.8 a null refused in each NOT NULL column of 0011's tables, a default's column and a key's among them — platforms slug; channel_kinds slug; channels id, platform, platform_ref, kind; channel_uses id, channel_id, company_id, serves, role, starts_at — each 23502 at its column; nothing of them standing after 12ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.4, T1.6 and T1.8 a row written without its start takes the default, now(): a relationship, an authority and a use, each written with no starts_at, are accepted, and each reads back open, with a finite start equal to its transaction's now() and within a minute of the server's clock 12ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 OPEN until stage 2's ending door (§2 decision 8): two closed uses of one identity that overlap are accepted — the brand's own use of its site from January to March and again from February to April both stand, read back 8ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 OPEN until stage 2's ending door (§2 decision 8): a closed use and an open use of one identity that overlap — the brand's own use of its site from January to March, and an open one from February — both accepted, read back; in the middle of February both are in force 9ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held as it is, by §7's reading — nothing ends an authority when its relationship ends, and nothing is to close: what is in force is read with both rows. A partner relationship ended in March; the authority its contact holds for it still reads open; asked in February, the in-force question starts_at <= t and (ends_at is null or t < ends_at) answers yes of each row and of both; asked in April, after the end, yes of the authority's own row and no of the relationship's — so no of both: the authority is in force for no one 9ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 OPEN until stage 2's company door (§2 decision 4): a company no home names is turned from brand to legal — a brand carrying a currency and a jurisdiction, no home naming it, read back legal 7ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 OPEN until stage 2's company door, on his word (§2 decision 2, §7): the holding's row takes a currency, and a jurisdiction — read back so; rolled back, so the seeded row stays as it was seeded 12ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 OPEN until stage 2's company door (§2 decision 2: the holding is one row, and stays itself): the holding's row turned brand and a new holding written beside it — both accepted, the new one then the only holding, read back; in a transaction of its own the holding's row deleted — accepted, nothing under its key; each rolled back, and a fresh session reads the seeded row untouched, the one holding 21ms
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 OPEN until stage 2's client door (§2 decision 7: a client keeps one key, ever): a client's pair with nothing hanging on it, deleted in one transaction — its clients row, then its relationship — and written again under a new key for the same company and party: each act accepted, every constraint asked and accepted; the party is then the company's client under the new key alone, read back 10ms
+   × piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (a use's client never changes, §2 decision 12): a use's client changed after it is written — a legal company with two clients and a site; the use for the first client, and a record on a table of the case's own that stored the use's company and key under the key onto os.channel_uses (company_id, id); the use's client_id changed to the second client: refused, 23001, os.fn_fixed naming client_id of os.channel_uses; every constraint asked and accepted — the use it names still reads the first client; the table does not stand after 18ms
+     → expected [ …(13) ] to deeply equal [ …(13) ]
+   × piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (an authority's contact — the one who speaks — never changes): an authority's contact changed after it is written — the store's two contacts; the first one's authority for the store's client relationship; its contact_id changed to the second contact: refused, 23001, os.fn_fixed naming contact_id of os.contact_authorities; every constraint asked and accepted — read back with the first 12ms
+     → expected [ 'set-up: a brand: accepted', …(10) ] to deeply equal [ 'set-up: a brand: accepted', …(10) ]
+   × piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (an end is written once, when it takes effect — never ahead, §2 decision 8), and what stays stage 2's ending door's (one identity's rows do not overlap): the brand's own use of its site from January given an end a year after now: refused, 23001, os.fn_fixed naming the end ends_at of os.channel_uses, never ahead — the use stays open, and a second open use of the same identity beside it is refused at channel_uses_one_open (23505): two uses of one identity in force now can no longer be written; stage 2's half, held as it is: the first use's end written as now reads — accepted — and the second, from February, then accepted: two rows of one identity whose times overlap from February until now, read back 10ms
+     → expected [ 'set-up: a brand: accepted', …(6) ] to deeply equal [ 'set-up: a brand: accepted', …(6) ]
+   × piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (an end is set once): a written end changed, and cleared — the brand's own use of its site from January to March, its end moved to April: refused, 23001, os.fn_fixed naming the end ends_at of os.channel_uses, written once; then cleared: refused the same; an authority ended in March, its end cleared: refused, 23001, the end ends_at of os.contact_authorities written once — the use and the authority each read back ended in March 12ms
+     → expected [ 'set-up: a brand: accepted', …(12) ] to deeply equal [ 'set-up: a brand: accepted', …(12) ]
+   ✓ piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > down → INSTANCE_DOWN  1651ms
+ ✓ shape/the-holding-and-whom-it-deals-with-on-a-fresh-instance.test.ts (21 tests) 31375ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > fresh makes an instance: INSTANCE_UP, listed  28656ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  600ms
+   ✓ piece 17 — the holding and whom it deals with, on a fresh instance: the companies, the legal home, the parties, the relationships and the client > down → INSTANCE_DOWN  1564ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts > piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (a use's client never changes, §2 decision 12): a use's client changed after it is written — a legal company with two clients and a site; the use for the first client, and a record on a table of the case's own that stored the use's company and key under the key onto os.channel_uses (company_id, id); the use's client_id changed to the second client: refused, 23001, os.fn_fixed naming client_id of os.channel_uses; every constraint asked and accepted — the use it names still reads the first client; the table does not stand after
+AssertionError: expected [ …(13) ] to deeply equal [ …(13) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -8,8 +8,8 @@[39m
+[2m    "set-up: its clients row: accepted",[22m
+[2m    "set-up: the company's site: accepted",[22m
+[2m    "set-up: the use of the site for the first client: accepted",[22m
+[2m    "set-up: the table os.t1_11_by_use: accepted",[22m
+[2m    "set-up: a record of the use, by its company and key: accepted",[22m
+[32m-   "the use's client changed to the second client: 23001 os.fn_fixed: client_id of os.channel_uses is fixed once written",[39m
+[31m+   "the use's client changed to the second client: accepted",[39m
+[2m    "every constraint asked: accepted",[22m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ shape/cases/what-stays-open-until-piece-19.ts:42:5
+ ❯ shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts > piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (an authority's contact — the one who speaks — never changes): an authority's contact changed after it is written — the store's two contacts; the first one's authority for the store's client relationship; its contact_id changed to the second contact: refused, 23001, os.fn_fixed naming contact_id of os.contact_authorities; every constraint asked and accepted — read back with the first
+AssertionError: expected [ 'set-up: a brand: accepted', …(10) ] to deeply equal [ 'set-up: a brand: accepted', …(10) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -6,8 +6,8 @@[39m
+[2m    "set-up: the store, a client of the legal company: accepted",[22m
+[2m    "set-up: the clients row of that client relationship: accepted",[22m
+[2m    "set-up: the store's first contact: accepted",[22m
+[2m    "set-up: its second contact: accepted",[22m
+[2m    "set-up: the first contact's authority for the client relationship: accepted",[22m
+[32m-   "the authority's contact changed to the second: 23001 os.fn_fixed: contact_id of os.contact_authorities is fixed once written",[39m
+[31m+   "the authority's contact changed to the second: accepted",[39m
+[2m    "every constraint asked: accepted",[22m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ shape/cases/what-stays-open-until-piece-19.ts:62:5
+ ❯ shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts > piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (an end is written once, when it takes effect — never ahead, §2 decision 8), and what stays stage 2's ending door's (one identity's rows do not overlap): the brand's own use of its site from January given an end a year after now: refused, 23001, os.fn_fixed naming the end ends_at of os.channel_uses, never ahead — the use stays open, and a second open use of the same identity beside it is refused at channel_uses_one_open (23505): two uses of one identity in force now can no longer be written; stage 2's half, held as it is: the first use's end written as now reads — accepted — and the second, from February, then accepted: two rows of one identity whose times overlap from February until now, read back
+AssertionError: expected [ 'set-up: a brand: accepted', …(6) ] to deeply equal [ 'set-up: a brand: accepted', …(6) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: a brand: accepted",[22m
+[2m    "set-up: its site: accepted",[22m
+[2m    "the brand's own use of its site, from January: accepted",[22m
+[32m-   "its end written a year after now: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead",[39m
+[32m-   "a second open use of the same identity, from February, beside the first still open: 23505 channel_uses_one_open",[39m
+[31m+   "its end written a year after now: accepted",[39m
+[31m+   "a second open use of the same identity, from February, beside the first still open: accepted",[39m
+[2m    "stage 2's: the first use's end written as now reads: accepted",[22m
+[32m-   "stage 2's: the second use, from February, opened after it: accepted",[39m
+[31m+   "stage 2's: the second use, from February, opened after it: 23505 channel_uses_pkey",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ shape/cases/what-stays-open-until-piece-19.ts:80:5
+ ❯ shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts > piece 17 — the contacts and the accounts, on a fresh instance: what later tables will point at, who may speak for a party, the channels, their uses, and what stays open > T1.11 held since piece 19 (an end is set once): a written end changed, and cleared — the brand's own use of its site from January to March, its end moved to April: refused, 23001, os.fn_fixed naming the end ends_at of os.channel_uses, written once; then cleared: refused the same; an authority ended in March, its end cleared: refused, 23001, the end ends_at of os.contact_authorities written once — the use and the authority each read back ended in March
+AssertionError: expected [ 'set-up: a brand: accepted', …(12) ] to deeply equal [ 'set-up: a brand: accepted', …(12) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -6,10 +6,10 @@[39m
+[2m    "set-up: the store, a client of the legal company: accepted",[22m
+[2m    "set-up: the clients row of that client relationship: accepted",[22m
+[2m    "set-up: the store's contact: accepted",[22m
+[2m    "set-up: the brand's site: accepted",[22m
+[2m    "the brand's own use of its site, January to March: accepted",[22m
+[32m-   "its end moved to April: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once",[39m
+[32m-   "its end cleared: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once",[39m
+[31m+   "its end moved to April: accepted",[39m
+[31m+   "its end cleared: accepted",[39m
+[2m    "the contact's authority for the client relationship, January to March: accepted",[22m
+[32m-   "its end cleared: 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written once",[39m
+[31m+   "its end cleared: accepted",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ shape/cases/what-stays-open-until-piece-19.ts:105:5
+ ❯ shape/the-contacts-and-the-accounts-on-a-fresh-instance.test.ts:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts > piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > the real chain is fifteen schema files, eight function files and four vocabularies' files (piece 19's 0014 and 0015 with their four functions and their vocabulary, after piece 18's 0012 and 0013, after piece 17's 0010 and 0011 and its three vocabularies, after piece 16's ninth): the set-up's chain up said CHAIN_GREEN applied=15 standing=15 functions=8 reference=4
+AssertionError: expected 'CHAIN_GREEN applied=13 standing=13 fu…' to be 'CHAIN_GREEN applied=15 standing=15 fu…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=1[7m5[27m standing=1[7m5[27m functions=[7m8[27m reference=[7m4[27m"[39m
+Received: [31m"CHAIN_GREEN applied=1[7m3[27m standing=1[7m3[27m functions=[7m4[27m reference=[7m3[27m"[39m
+
+ ❯ shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts:65:33
+
+ ❯ shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts > piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind taken out of a copy of its file leaves at the next run: a copy of the root whose channel_kinds.json lacks calendar — chain up --root <copy> → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, and os.channel_kinds is the copy's file, calendar gone; the root's own run, in a finally → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, and the table is db/reference's file again, calendar back
+AssertionError: CHAIN_GREEN applied=0 standing=13 functions=4 reference=3
+[chain] disk: 13 files
+[chain] ledger: 13 files
+[chain] pending: 0 files
+[chain] functions …
+[chain] functions: 4 files
+[chain] reference …
+[chain] reference: 3 files
+: expected 'CHAIN_GREEN applied=0 standing=13 fun…' to be 'CHAIN_GREEN applied=0 standing=15 fun…' // Object.is equality
+
+Expected: [32m"CHAIN_GREEN applied=0 standing=1[7m5[27m functions=[7m8[27m reference=[7m4[27m"[39m
+Received: [31m"CHAIN_GREEN applied=0 standing=1[7m3[27m functions=[7m4[27m reference=[7m3[27m"[39m
+
+ ❯ expectTheChainSaid principals/fixtures/the-runs.ts:17:87
+     15| /** The chain's answer is this verdict exactly, exit 0 — with what it …
+     16| export function expectTheChainSaid(said: Said, verdict: string): void {
+     17|   expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.s…
+       |                                                                                       ^
+     18|   expect(said.code).toBe(0);
+     19| }
+ ❯ shape/cases/the-vocabularies.ts:164:7
+ ❯ thenTheRootAgain shape/cases/the-vocabularies.ts:91:5
+ ❯ shape/cases/the-vocabularies.ts:163:5
+ ❯ shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts:33:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts > piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind a row still names cannot be removed, asked of the server directly: a supplier relationship standing, the owner's delete from os.relationship_kinds where slug = 'supplier' is refused (23503 relationships_kind_fkey) — the SQLSTATE and the constraint under the text the chain's command says in the case after this one; supplier and the relationship read back — the owner's acts, rolled back
+ FAIL  shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts > piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a kind a row still names fails the pass, and the table keeps its rows: a relationship of kind supplier committed under keys of its own; a copy of the root whose relationship_kinds.json lacks supplier — chain up --root <copy> → FAILED reference/relationship_kinds.json update or delete on table "relationship_kinds" violates foreign key constraint "relationships_kind_fkey" on table "relationships", then CHAIN_RED reference-failed applied=0, exit 1; os.relationship_kinds is still db/reference's file and the relationship stands; then, in a finally, its rows are removed by key — the three it wrote — and the root's own run puts the vocabularies back
+ FAIL  shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts > piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 a failed pass leaves nothing of itself — the pass (foundation/chain/src/reference-pass.ts) writes the tables by name, each after any it references: channel_kinds, platforms, relationship_kinds; it adds to them all before it removes, and removes in the opposite order — so in a copy whose channel_kinds.json gains t1-10-7-new and whose relationship_kinds.json lacks supplier, the new channel kind is inserted before the removal of supplier is refused. The addition alone, from a copy of its own, is taken (CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, t1-10-7-new there) and the root's run takes it out; then, a supplier relationship standing, the copy with both changes → the refusal at reference/relationship_kinds.json, CHAIN_RED reference-failed applied=0, exit 1 — and both tables, read after it, are db/reference's files: t1-10-7-new absent, supplier there
+ FAIL  shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts > piece 17 — the owner alone and the vocabularies, on a fresh instance: no login reaches the twelve tables, and the three vocabularies are their files > T1.10 why client is held: with client taken out of a copy of relationship_kinds.json — chain up --root <copy> → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, client gone — a client relationship can no longer be written (23503 relationships_kind_fkey); the root's own run, in a finally, puts client back, and the same client relationship, with its clients row, is accepted and read back
+Error: not run: the root's run after the copy without calendar did not put the vocabularies back — it said "CHAIN_GREEN applied=0 standing=13 functions=4 reference=3", exit 0
+ ❯ shape/the-owner-alone-and-the-vocabularies-on-a-fresh-instance.test.ts:32:41
+     30|     if (!theSetUpStood) throw new Error("not run: the set-up did not s…
+     31|     const notPutBack = aVocabularyNotPutBack();
+     32|     if (notPutBack !== undefined) throw new Error(`not run: ${notPutBa…
+       |                                         ^
+     33|     await body();
+     34|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  10 failed | 69 passed (79)
+   Start at  17:44:34
+   Duration  95.10s (transform 286ms, setup 0ms, collect 446ms, tests 94.24s, environment 0ms, prepare 121ms)
+

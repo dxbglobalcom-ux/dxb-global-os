@@ -1,0 +1,10 @@
+18:35:55 the test staged exit=0
+18:35:59 lock piece-19 exit=0 LOCK_WRITTEN piece=piece-19 cases=72 protected=141
+18:36:00 tests' commit exit=0 49bace27 test(temel stage 1, piece 19): the step that reads the instan
+18:36:00 the revision judged: 49bace27e3d72dd9561e078cccbe01336c648c2b
+18:36:03 typecheck exit=0
+19:19:10 verify --all --rev 49bace27 exit=0 LOCKS_GREEN pieces=17
+20:01:22 battery exit=0       Tests  3750 passed (3750)
+20:01:22 HEAD at tools:test: 167c95b4c1771f14ae1fb5f873a2e6843df35519
+20:09:21 tools:test exit=0       Tests  990 passed (990)
+20:09:21 END

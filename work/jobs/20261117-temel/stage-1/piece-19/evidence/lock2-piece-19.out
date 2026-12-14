@@ -1,0 +1,30 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 562ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-eCmVtJ/candidate/foundation/tests
+
+ ↓ tells/without-the-bench.test.ts (4 tests | 4 skipped)
+ ↓ tells/what-the-system-tells-on-a-fresh-instance.test.ts (22 tests | 22 skipped)
+ ↓ fixed/without-the-bench.test.ts (2 tests | 2 skipped)
+ ↓ fixed/what-stands-fixed-on-a-fresh-instance.test.ts (23 tests | 23 skipped)
+ ↓ tells/what-is-kept-on-a-fresh-instance.test.ts (21 tests | 21 skipped)
+
+ Test Files  5 skipped (5)
+      Tests  72 skipped (72)
+   Start at  18:35:57
+   Duration  1.03s (transform 304ms, setup 0ms, collect 514ms, tests 0ms, environment 1ms, prepare 156ms)
+
+PROTECTED changed foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts
+LOCK_WRITTEN piece=piece-19 cases=72 protected=141

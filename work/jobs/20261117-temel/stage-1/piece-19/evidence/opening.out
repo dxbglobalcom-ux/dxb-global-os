@@ -1,0 +1,17 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS
+
+ ✓ tools/tests/hooks/session-start-fits.test.ts (4 tests) 476ms
+   ✓ the hook as it stands > delivers the position whole: every rule passes  473ms
+ ✓ tools/tests/hooks/opening-budget.test.ts (8 tests) 2478ms
+   ✓ the opening ruler bites on a copy > rings on the total, not only on the piece, when the opening as a whole is too big  464ms
+   ✓ the opening ruler bites on a copy > rings when the position block fails its own ruler, and carries that ruler's reason  469ms
+   ✓ the opening ruler bites on a copy > rings on a cupboard page that is no longer one page  464ms
+   ✓ the opening ruler bites on a copy > names a cupboard page that does not exist instead of hiding it  462ms
+   ✓ the repository as it stands > keeps the opening inside every budget, and reports the global skills without judging them  459ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:41:52
+   Duration  2.70s (transform 68ms, setup 0ms, collect 80ms, tests 2.95s, environment 0ms, prepare 95ms)
+

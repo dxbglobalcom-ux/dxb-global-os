@@ -1,0 +1,28 @@
+17:41:54 tests staged exit=0
+17:42:00 lock piece-1 exit=0 LOCK_WRITTEN piece=piece-1 cases=316 protected=89
+17:42:04 lock piece-2 exit=0 LOCK_WRITTEN piece=piece-2 cases=300 protected=45
+17:42:07 lock piece-3 exit=0 LOCK_WRITTEN piece=piece-3 cases=138 protected=61
+17:42:09 lock piece-4 exit=0 LOCK_WRITTEN piece=piece-4 cases=251 protected=81
+17:42:12 lock piece-5 exit=0 LOCK_WRITTEN piece=piece-5 cases=55 protected=74
+17:42:16 lock piece-6 exit=0 LOCK_WRITTEN piece=piece-6 cases=464 protected=131
+17:42:19 lock piece-7 exit=0 LOCK_WRITTEN piece=piece-7 cases=179 protected=118
+17:42:21 lock piece-8 exit=0 LOCK_WRITTEN piece=piece-8 cases=32 protected=92
+17:42:24 lock piece-9 exit=0 LOCK_WRITTEN piece=piece-9 cases=78 protected=105
+17:42:26 lock piece-10 exit=0 LOCK_WRITTEN piece=piece-10 cases=32 protected=82
+17:42:30 lock piece-11 exit=0 LOCK_WRITTEN piece=piece-11 cases=242 protected=43
+17:42:37 lock piece-13 exit=0 LOCK_WRITTEN piece=piece-13 cases=1302 protected=156
+17:42:39 lock piece-15 exit=0 LOCK_WRITTEN piece=piece-15 cases=29 protected=104
+17:42:42 lock piece-16 exit=0 LOCK_WRITTEN piece=piece-16 cases=67 protected=103
+17:42:45 lock piece-17 exit=0 LOCK_WRITTEN piece=piece-17 cases=79 protected=108
+17:42:48 lock piece-18 exit=0 LOCK_WRITTEN piece=piece-18 cases=114 protected=134
+17:42:51 lock piece-19 exit=0 LOCK_WRITTEN piece=piece-19 cases=72 protected=141
+17:42:53 tests' commit exit=0 0d373254 test(temel stage 1, piece 19): what stands fixed and what the
+17:44:32 red check piece-19 at 0d373254 exit=1 LOCK_RED piece=piece-19 lock=0d373254239c591c381a85362cf6fd790628274a candidate=c0b07171b9
+17:46:10 red check piece-17 at 0d373254 exit=1 LOCK_RED piece=piece-17 lock=0d373254239c591c381a85362cf6fd790628274a candidate=c0b07171b9
+17:49:39 red check piece-6 at 0d373254 exit=1 LOCK_RED piece=piece-6 lock=0d373254239c591c381a85362cf6fd790628274a candidate=c0b07171b99
+17:50:52 proof exit=0 BENCH_PROOF_GREEN rev=0d373254239c591c381a85362cf6fd790628274a tree=differs steps=24 seconds=72
+17:50:53 code's commit exit=0 7d91e253 feat(temel stage 1, piece 19): what stands fixed, the events,
+17:50:53 the revision judged: 7d91e253043b5649a2085b8531352f8df9b68c1a
+17:50:57 typecheck exit=0
+18:34:22 verify --all --rev 7d91e253 exit=1 LOCKS_RED pieces=17 red=1 owed=0
+18:34:22 STOP: verify --all

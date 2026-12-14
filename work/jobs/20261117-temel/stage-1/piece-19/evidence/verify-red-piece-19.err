@@ -1,0 +1,1684 @@
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 6d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +232
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 232, reused 232, downloaded 0, added 232, done
+
+devDependencies:
++ @types/node 22.20.0
++ typescript 6.0.3
++ vitest 3.2.6
+
+Done in 544ms using pnpm v11.10.0
+
+ RUN  v3.2.6 /home/dxb/.cache/dxb/foundation-verify/run-zEhfEm/candidate/foundation/tests
+
+ ❯ tells/without-the-bench.test.ts (4 tests | 4 failed) 11ms
+   × piece 19 — what the system tells, read from its files, without the bench > T4.10 one sender: no file of db/functions names os.broadcast( outside its comments but fn_look.sql — which calls it once — and broadcast.sql, which makes it. The instrument: the matcher finds the sender in a text that calls it, a comment's mention of it is no naming, and a literal's is 5ms
+     → expected [ 'functions/broadcast.sql' ] to deeply equal [ 'functions/broadcast.sql', …(1) ]
+   × piece 19 — what the system tells, read from its files, without the bench > T4.10 one writer: no file of db/functions writes into os.events or os.alerts but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: each way of writing — insert into, update, delete from, merge into, truncate (also in a list), copy … from — is found in a text that holds it, and a trigger naming truncate on a table is no truncate 1ms
+     → expected [] to deeply equal [ 'functions/fn_event.sql' ]
+   × piece 19 — what the system tells, read from its files, without the bench > T4.10 the first form is the whole form (decision 9): 0015-what-the-system-tells.sql is the first schema file that makes os.fn_keep(), and the keeper's text in the last that makes it equals db/functions/fn_keep.sql's, byte for byte, from the word function to the closing tag of its body — each read whole, from `function os.fn_keep()` to `$guard$`. The instrument: the same reading of fn_keep.sql with one character of its body changed is not equal, and a text that makes no keeper reads as nothing 2ms
+     → expected undefined to be '0015-what-the-system-tells.sql' // Object.is equality
+   × piece 19 — what the system tells, read from its files, without the bench > T4.9 at the source: no file of db/schema or db/functions grants anything on os.fn_keep, os.fn_look or os.fn_event outside its comments — the functions pass then leaves each to its owner alone (the-chain.md §3) — and each door's file, with 0015 for the keeper it makes, takes PUBLIC's EXECUTE: `revoke all on function os.<door>(<its types>) from public;`. The instrument: the matcher finds a grant in a text that holds one 1ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-zEhfEm/candidate/db/functions/fn_keep.sql'
+ ❯ tells/what-the-system-tells-on-a-fresh-instance.test.ts (22 tests | 20 failed) 34550ms
+   ✓ piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > fresh makes an instance: INSTANCE_UP, listed  29011ms
+   ✓ piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4; ceo → CEO_BOUND, exit 0, its output holding nothing of his credential (piece 16's SPEC §4: on a new instance up, chain up, logins, ceo)  3556ms
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > the bench says the instance's API address and keys, kept in this process's memory alone 300ms
+     → expected any number of assertion, but got none
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > words of the test's own committed into the catalogue, and said as that — t4.happened, which the cases' events name, and t4.never_named, which none will: the file db/reference/event_types.json holds no word, so this instance now holds what no file holds, and every later chain up of it is red at the word an event names (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed 14ms
+     → expected [ …(4) ] to deeply equal [ …(4) ]
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json holds no word — → FAILED reference/event_types.json update or delete on table "event_types" violates foreign key constraint "events_type_fkey" on table "events", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 the writer, the plain road — a brand's event, its alert asked: the writer answers the event's number; the event's row as written — that number, the word, the actor, the brand, no client, the payload, look_failed empty, and its time between two readings of the server's clock around the call, after the transaction's start; the alert's row, a key of its own and the event's number, nothing else; the look, one row of realtime.messages read by the installer on os:company:<the brand's key> — the event look, private, extension broadcast, its payload the message's id and nothing else — and none on os:shared 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 the topic is the writer's to form, from the event's own company: an event that names no company — no alert asked — is told on os:shared, its row with no company and no client, and no alert names it; an event for the legal company's client is told on the company's topic, os:company:<the legal company's key> — not the client's — its row with both; each look one private row, its payload the message's id alone, and nothing on the other topic 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 each empty argument refused by name, 22023, before anything is sent — no type, no actor, no payload, no word whether an alert is raised; an event refused by its own rules after its look was sent takes the send back with it — a type that is no word (23503 events_type_fkey), an actor that is no principal (23503 events_actor_id_fkey), a company no row holds (23503 events_company_id_fkey), a payload that is a list (23514 events_payload_check), a client with no company (23514 events_client_check), a client of another company (23503 events_client_fkey); no look stands on any topic they would have used. The instrument: the same event told plainly — its one look is read there 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 os.fn_look called alone, as the owner's door of a look that is no event will call it: on os:t4-5-alone it answers nothing, and one private look is written there — its payload the message's id alone; a topic that is no topic of os raised, 22023 in its own words — none, x, os: with nothing after it, OS:x, an empty text — and nothing written for them 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 said as limits, each with its case (SPEC §7): an event's time is the server's clock at its row's writing, not its transaction's start — two events a twentieth of a second apart in one transaction are at least that far apart, and the first after the transaction's start; a door that is undone leaves a gap in the numbers, never a removal — an event written in a savepoint rolled back keeps its number from the next, which is greater, and none stands under it 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a send that fails — the send's two policies dropped, in a transaction rolled back: after the door's earlier work the writer answers its event's number, the event written with look_failed 42501, no look on the brand's topic, and the brand standing 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a send that fails — the day's partition detached by the installer, in a transaction rolled back (the instrument: a row of today the installer writes is refused, 23514 no partition found): after the door's earlier work the writer answers, the event written with look_failed 23514, no look on the brand's topic, and the brand standing 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a send that fails — realtime.messages locked by another session: with the session's own lock_timeout set to three seconds, the writer is back within the bound — a quarter second at least, two seconds at most — the event written with look_failed 55P03, and the session's lock_timeout reads 3s after it; said as a limit (SPEC §7), a caller whose own bound is 100ms waits the quarter second all the same, 55P03, its bound reading 100ms after; on the plain road, the table let go, the session's 3s reads 3s after the call and the event's look is written; the brand stands, and the one look on its topic is the plain road's 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 what is not caught — a statement's time of 100ms with realtime.messages locked by another session: the writer's call is cancelled, 57014; the transaction is doomed — its next statement 25P02, its commit answered ROLLBACK — and the door's work is undone with it: neither the brand nor an event of it nor a look on its topic stands 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 the event's own row is not bounded — the actor's row held FOR UPDATE by another session for a second, the caller's lock_timeout three seconds: the writer waits it out — back after nine tenths of a second at least — and the event is written, look_failed empty, the brand standing 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a session with row security switched off: the writer's look lands — look_failed empty, one private look on the brand's topic — and the session's own setting still reads off after it; the instrument: os.broadcast said in that same session is refused it, 42501, the query would be affected by row security 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 sessions at the two far time zones, Pacific/Kiritimati (UTC+14) and Etc/GMT+12 (UTC-12): in each the writer's look lands, look_failed empty, in the day the platform keeps — the day's partition, where a row the installer writes in UTC goes — at the true time: its inserted_at is the transaction's start as UTC reads it, where the session's own reading of that start is not; the session's zone still reads as set after the call 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.7 a burst: 300 events in one transaction, each through the writer, for one brand — 300 numbers, each its own; 300 looks on the brand's topic, each a private row whose payload is its id alone; every event's look_failed empty; and the lock the sending transaction holds, read from pg_locks by its own process before anything of the table is read — from inside it and from a session of its own: realtime.messages RowExclusiveLock and the day's partition RowExclusiveLock, each granted 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.8 delivery on a company's topic: a subscriber signed in as him on os:company:<a brand's key>, ready, receives the look of the brand's event once its transaction commits — the event look, the payload the row's id and nothing of the event; an anonymous client on the same private topic is refused it — CHANNEL_ERROR, for the reason that it may not read the topic — and, watched once the look has arrived at him, holds nothing: neither the look nor any mark 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.8 delivery on os:shared: a subscriber signed in as him on os:shared, ready, receives the look of an event that names no company once its transaction commits — the event look, the payload the row's id alone 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.8 after a burst a later look still arrives: a subscriber signed in as him on a brand's topic, ready; three hundred events of the brand committed in one transaction; then one more, committed on its own — its look arrives at him, the event look, the payload the row's id alone 0ms
+     → not run: the set-up did not stand
+   × piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > down → INSTANCE_DOWN 0ms
+     → not run: the step "words of the test's own committed into the catalogue, and said as that — t4.happened, which the cases' events name, and t4.never_named, which none will: the file db/reference/event_types.json holds no word, so this instance now holds what no file holds, and every later chain up of it is red at the word an event names (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed" failed before it
+ ❯ fixed/without-the-bench.test.ts (2 tests | 2 failed) 6ms
+   × piece 19 — the guard's files, without the bench > T1.8 the first form is the whole form: 0014-what-stands-fixed.sql is the first schema file that makes os.fn_fixed(), and the guard's text in the last that makes it equals db/functions/fn_fixed.sql's, byte for byte, from the word function to the closing tag of its body — each read whole, from `function os.fn_fixed()` to `$guard$`. The instrument: the same reading of fn_fixed.sql with one character of its body changed is not equal, and a text that makes no guard reads as nothing 4ms
+     → expected undefined to be '0014-what-stands-fixed.sql' // Object.is equality
+   × piece 19 — the guard's files, without the bench > T1.10 at the source: no file of db/schema or db/functions grants anything on os.fn_fixed, outside its comments — the functions pass then leaves it to its owner alone (the-chain.md §3) — and fn_fixed.sql and 0014 each take PUBLIC's EXECUTE: `revoke all on function os.fn_fixed() from public;`. The instrument: the matcher finds a grant in a text that holds one 1ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-zEhfEm/candidate/db/functions/fn_fixed.sql'
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts (23 tests | 18 failed) 30940ms
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > fresh makes an instance: INSTANCE_UP, listed  28286ms
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  596ms
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.relationships — decision 6's list, each changed alone to a value the table's rules accept: id (another key), company_id (another brand), party_id (another party), kind (supplier, a word of the vocabulary), starts_at (February) — each refused 23001 by os.fn_fixed, naming that column of os.relationships; beside them, every column written again with its value, every column written as itself, and its start as the same instant at +03:00 — accepted, read back whole; the partnership read back as written, nothing under the key it was not given 19ms
+     → expected [ 'set-up: a brand: accepted', …(12) ] to deeply equal [ 'set-up: a brand: accepted', …(12) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.contact_authorities — decision 6's list, each changed alone to a value the table's rules accept: id (another key), contact_id (the store's other contact), relationship_id (the store's other relationship with the brand), starts_at (February) — each refused 23001 by os.fn_fixed, naming that column of os.contact_authorities; its party_id, which both its keys bind, changed alone with the replication role set aside — no key speaking first — refused 23001 naming party_id; beside them, every column written again with its value, every column written as itself, its start as the same instant at +03:00 — accepted, read back whole; the authority read back as written, on both roads 16ms
+     → expected [ 'set-up: a brand: accepted', …(14) ] to deeply equal [ 'set-up: a brand: accepted', …(14) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.channel_uses — decision 6's list, each changed alone to a value the table's rules accept: id (another key), channel_id (another site of the legal company), company_id (a brand, for the legal company's own use), client_id (the legal company's other client, for its use for a client), role (staff), starts_at (February) — each refused 23001 by os.fn_fixed, naming that column of os.channel_uses; its serves, which a check binds to its client, changed together with it — the use for a client turned the company's own, its client emptied — refused 23001 naming serves, on the owner's road and again with the replication role set aside; beside them, every column written again with its value, every column written as itself, a start as the same instant at +03:00 — accepted, read back whole; the two uses read back as written, on both roads 18ms
+     → expected [ …(23) ] to deeply equal [ …(23) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.principals — decision 6's list: id (another key) and login (another login), changed alone on a service's row, agent_id (another agent) on an agent's row — each refused 23001 by os.fn_fixed, naming that column of os.principals; its kind, which the stands-for rule binds, changed together with its agent — an agent's row turned a human's, its agent emptied — refused 23001 naming kind, on the owner's road and again with the replication role set aside; beside them, every column written again with its value and written as itself, accepted; what stays free, accepted and read back — a human's sign-in changed, and an agent's status turned suspended (os.agents carries no guard); the rows read back, on both roads 14ms
+     → expected [ …(16) ] to deeply equal [ …(16) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.tools — decision 6's list, each changed alone: id (another key), slug (another slug) — each refused 23001 by os.fn_fixed, naming that column of os.tools; beside them, every column written again with its value and written as itself, accepted; a tool's reach, which stays free, turned machine where no grant and no need names the tool — accepted, read back; nothing under the key it was not given 10ms
+     → expected [ …(6) ] to deeply equal [ …(6) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.books — decision 6's list, a signed version fixed whole, each changed alone to a value the table's rules accept: id (another key), job_type_id (another job type), version (2), path (another path), hash (another hash) — each refused 23001 by os.fn_fixed, naming that column of os.books; beside them, every column written again with its value and written as itself, accepted; the version read back as written, nothing under the key it was not given 11ms
+     → expected [ …(11) ] to deeply equal [ …(11) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.model_makers — decision 6's list (the lead's), each changed alone: id (another key), slug (another slug) — each refused 23001 by os.fn_fixed, naming that column of os.model_makers; beside them, every column written again with its value and written as itself, accepted; the maker read back as written, nothing under the key it was not given 9ms
+     → expected [ 'set-up: a maker: accepted', …(4) ] to deeply equal [ 'set-up: a maker: accepted', …(4) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.models — decision 6's list, each changed alone to a value the table's rules accept: id (another key), maker_id (another maker), maker_ref (another name) — each refused 23001 by os.fn_fixed, naming that column of os.models; beside them, every column written again with its value and written as itself, accepted; a model's tier and status, which stay free, changed — tier 10, then retired — each accepted and read back; nothing under the key it was not given 13ms
+     → expected [ 'set-up: a maker: accepted', …(9) ] to deeply equal [ 'set-up: a maker: accepted', …(9) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.3 an end, on os.relationships — written once, never ahead (decision 8): a row born with its end a year ahead, refused 23001 (never ahead); a row born with its end past, January to March, accepted — its end then changed to April, refused, and cleared, refused (23001, written once) — and written again as it stands and as the same instant at +02:00, accepted; an open row's end written a second ahead of the server's clock and a year ahead, refused (never ahead), then as the server's clock reads, accepted; another's as now(), accepted; a third's in the past, February, accepted — stage 2's ending door's to judge; every row read back, the two clock ends read by the server against its own clock 15ms
+     → expected [ 'set-up: a brand: accepted', …(15) ] to deeply equal [ 'set-up: a brand: accepted', …(15) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.3 an end, on os.contact_authorities — written once, never ahead (decision 8): a row born with its end a year ahead, refused 23001 (never ahead); a row born with its end past, January to March, accepted — its end then changed to April, refused, and cleared, refused (23001, written once) — and written again as it stands and as the same instant at +02:00, accepted; an open row's end written a second ahead of the server's clock and a year ahead, refused (never ahead), then as the server's clock reads, accepted; another's as now(), accepted; a third's in the past, February, accepted — stage 2's ending door's to judge; every row read back, the two clock ends read by the server against its own clock 18ms
+     → expected [ 'set-up: a brand: accepted', …(20) ] to deeply equal [ 'set-up: a brand: accepted', …(20) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.3 an end, on os.channel_uses — written once, never ahead (decision 8): a row born with its end a year ahead, refused 23001 (never ahead); a row born with its end past, January to March, accepted — its end then changed to April, refused, and cleared, refused (23001, written once) — and written again as it stands and as the same instant at +02:00, accepted; an open row's end written a second ahead of the server's clock and a year ahead, refused (never ahead), then as the server's clock reads, accepted; another's as now(), accepted; a third's in the past, February, accepted — stage 2's ending door's to judge; every row read back, the two clock ends read by the server against its own clock 14ms
+     → expected [ 'set-up: a brand: accepted', …(18) ] to deeply equal [ 'set-up: a brand: accepted', …(18) ]
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.4 decision 7's limit, said as that: on each of the eight guarded tables a row nothing names — a supplier relationship, an authority, a use, a service's principal, a tool, a version of a book, a maker no model names, a model — removed and written again under its key, with other values, in one statement: accepted, read back with the values it was written again with; then removed: accepted, touching its one row — nothing rests on such a row, and nothing stands under its key after 24ms
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.4 a row something names, for each of the six keys of decision 7 — the client relationship its clients row names, the partnership an authority names, the tool a grant names, the version a need names, the tool a need names, the maker a model names: removed and written again under its key in one statement, with other values — refused at that key at once, 23503 (clients_relationship_fkey, contact_authorities_relationship_fkey, seat_role_tools_tool_fkey, book_tools_book_id_fkey, book_tools_tool_id_fkey, models_maker_id_fkey); its key moved aside and another row written under it, the writing reading the moving so that the move runs first — refused 23001 by os.fn_fixed, naming id of its table (the client relationship moved aside turned a partnership, its client emptied, so that no rule of the table speaks first); and the writing that does not read the moving runs first and is refused by the table's own primary key (23505 tools_pkey); every row read back as written, nothing under a key it was moved to 25ms
+     → expected [ …(31) ] to deeply equal [ …(31) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.4 the six keys read from the catalogue against a list spelled from 0014, each whole — its table, its name, its delete action RESTRICT (r) and its definition ending ON DELETE RESTRICT; and decision 7's rule for every later piece, read over every foreign key of the database onto a table a trigger of os.fn_fixed() stands on, none named: each reads RESTRICT, the six among them. The instrument: in a transaction rolled back, models_maker_id_fkey said again with no delete action — both readings see it, NO ACTION (a), at that key alone 8ms
+     → function "os.fn_fixed()" does not exist
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.5 the constraint speaks first — a fixed column changed to a value a check, a unique key or a foreign key refuses is refused at that constraint, by its name, never at the guard, on each of the eight tables: relationships (its kind no word of the vocabulary, 23503 relationships_kind_fkey; a client relationship turned partner, 23514 relationships_client_id_check, and its client emptied too, 23503 clients_relationship_fkey; its start after its end, 23514 relationships_ends_check), contact_authorities (its party alone, 23503 contact_authorities_contact_fkey), channel_uses (its serves alone, 23514 channel_uses_client_check; its role none of the four, 23514 channel_uses_role_check; its company none, 23503 channel_uses_company_id_fkey), principals (an agent's row turned human alone, and a human given an agent, 23514 principals_stands_for_check; a login another service holds, 23505 principals_login_key; an agent none, 23503 principals_agent_id_fkey), tools (a slug out of form, 23514 tools_slug_check; another tool's slug, 23505 tools_slug_key), books (a pinned version moved to another type, 23503 t1_5_jobs_fkey, the job table of the case's own as piece 20's will hold it; version 0, 23514 books_version_check; another version's number, 23505 books_job_type_version_key; a hash out of form, 23514 books_hash_check), model_makers (another maker's slug, 23505 model_makers_slug_key), models (a maker none, 23503 models_maker_id_fkey; an empty name, 23514 models_ref_check) — the four standing cases' answers among them, which is why those cases stand as they are; every row read back as written; the job table does not stand after 41ms
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.6 the guard hung wrongly, on a table of the case's own (os.t1_6_hung, made and rolled back): each trigger taken by create trigger; a row touched under it — for a column the table does not have, refused 42703 in the guard's words naming the column, the table and the trigger; with no column named, BEFORE, for each statement, and on DELETE, each refused 39P01 in the guard's words naming the trigger and the table; a direct call of os.fn_fixed() refused by the server, 0A000; the instrument — hung rightly, for both its columns, the table is held: its slug changed, refused 23001 naming slug of os.t1_6_hung; the row read back as written, and the table does not stand after 13ms
+     → expected [ …(21) ] to deeply equal [ …(21) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.7 each of the eight triggers, read from the catalogue whole — every trigger not the server's own on the eight tables decision 6 names — against the list spelled from 0014: books_fixed, channel_uses_fixed, contact_authorities_fixed, model_makers_fixed, models_fixed, principals_fixed, relationships_fixed, tools_fixed, each AFTER, FOR EACH ROW, on INSERT OR UPDATE where the table has an end and on UPDATE where it has none, os.fn_fixed with decision 6's columns in order, no when clause, enabled A. The instrument: in a transaction rolled back, tools_fixed said again with a when clause — the reading shows the clause and the letter O at that line alone 7ms
+     → expected [] to deeply equal [ …(8) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.7 with the session's replication role set aside — a restore's setting: the owner may not say it (42501), the installer says it and then acts as the owner — no key is checked: an agent naming a seat role and a department no row holds is taken and read back; and still each of the eight guarded tables refuses its fixed column: the id of a row of each, changed, refused 23001 by os.fn_fixed naming id of that table; every row read back as written 24ms
+     → expected [ 'set-up: a brand: accepted', …(24) ] to deeply equal [ 'set-up: a brand: accepted', …(24) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.9 a row that stood before its guard — in a transaction rolled back: channel_uses_fixed switched off; a brand's own use of its site written with its end a year ahead, taken; the trigger switched on, always; the use read back as it was written, its end a year ahead; its role written as itself and its end written again as it stands, each taken — the guard judges a change, never the end that stood before it; its end given another value, a month nearer, refused 23001 (written once), and cleared, refused 23001; read back as written; after the rollback the trigger reads enabled A again 11ms
+     → expected [ 'set-up: a brand: accepted', …(8) ] to deeply equal [ 'set-up: a brand: accepted', …(8) ]
+   × piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.10 nobody but the owner — os.fn_fixed() is granted to no one: owned by os_owner, its ACL holds the owner's own EXECUTE alone (os_owner EXECUTE by os_owner, no grant option), nothing for PUBLIC; of every role of the cluster that can log in, and os_owner, the server says exactly the superusers the catalogue marks and os_owner may call it; PUBLIC may not; in a real session of each of the four logins a call is refused, 42501 — at the function for os_engine, os_executor and os_intake, at the schema for os_reader. The instrument: os_engine granted EXECUTE in a transaction rolled back — the ACL shows it, and the server says os_engine may call it 6ms
+     → function "os.fn_fixed()" does not exist
+   ✓ piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > down → INSTANCE_DOWN  1511ms
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts (21 tests | 18 failed) 30985ms
+   ✓ piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > fresh makes an instance: INSTANCE_UP, listed  28419ms
+   ✓ piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4  589ms
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.3 the catalogue is a vocabulary by its comment: os.event_types' comment begins with the word vocabulary, as the reference pass asks; it is an ordinary table (r); it holds one column, slug — its primary key — and the one key onto it, events_type_fkey of os.events, writes nothing: NO ACTION on update and on delete (a). The instrument: in a transaction rolled back, the comment said again without the word — the reading sees it no longer begins so 10ms
+     → relation "os.event_types" does not exist
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.3 a word's form — family.what, small letters, digits and single underscores, one dot or more: job.started, run.part_done, job.step2, job2.done_3, a.b, delivery.look.sent, each taken and read back; "job" (no dot), "Job.started" (a capital), "job.part-done" (a hyphen), "job.part__done" (two underscores in a row), "job._done" (a part opening with an underscore), "job.done_" (a part ending with one), "job..done" (two dots in a row), "job." (a dot at its end), ".job" (a dot at its start), "2job.done" (a family opening with a digit), "job.2done" (a what opening with a digit), "job.part done" (a space), "job.donë" (a letter outside a to z), "" (no word at all), each refused 23514 event_types_slug_check; a word the catalogue holds, written again, refused 23505 event_types_pkey; none, refused 23502 — the owner's acts, rolled back 16ms
+     → expected [ …(22) ] to deeply equal [ …(22) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.3 after a clean build the catalogue is empty, and equal to its file: db/reference/event_types.json holds no word ([]) and os.event_types, read whole, holds none — nothing commits a word on this instance (decision 11: a word arrives with the door that writes it). The instrument: in a transaction rolled back, a word written — the same reading finds it 1ms
+     → ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-zEhfEm/candidate/db/reference/event_types.json'
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.2 the triggers, read from the catalogue whole — every trigger not the server's own on os.event_types, os.events and os.alerts — against the list spelled from 0015: alerts_fixed AFTER UPDATE FOR EACH ROW os.fn_fixed('id', 'event_id'); alerts_kept BEFORE DELETE OR TRUNCATE FOR EACH STATEMENT os.fn_keep(); events_kept BEFORE DELETE OR UPDATE OR TRUNCATE FOR EACH STATEMENT os.fn_keep(); no when clause, each enabled A, and none on the catalogue. The instrument: in a transaction rolled back, events_kept said again with create or replace and a when clause — the reading shows the clause, and the letter O, at that line alone 7ms
+     → relation "os.event_types" does not exist
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.2 kept under a replication role set aside — the owner may not set it aside (42501); the installer sets it and then acts as the owner — no key is checked: an event naming a word and an actor no row holds is taken, and an alert for it; and still its UPDATE and its DELETE refused 23001 by os.fn_keep, truncate os.events cascade refused, the alert's DELETE and its TRUNCATE refused, and its id changed refused 23001 by os.fn_fixed; the event and the alert read back as written. The instrument: events_kept said again with create or replace comes back enabled O, and under it, in the same session, the event's UPDATE is taken 17ms
+     → expected [ …(8) ] to deeply equal [ …(8) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together, with cascade and without; and truncate … cascade of each table whose cascade reaches the log — agents, clients, companies, departments, event_types, parties, principals, relationship_kinds, relationships, seat_roles — each refused 23001 by os.fn_keep, os.events keeps what is written, naming the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table "alerts" references "events"; the event and its alert, and every row it rests on, read back as they were 15ms
+     → expected [ …(10) ] to deeply equal [ …(10) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.1 an alert never leaves and what it names is fixed, as the owner — two events the writer wrote, the first with its alert: the alert removed, and a DELETE of the alerts where no row matches, refused 23001 by os.fn_keep, os.alerts keeps what is written: DELETE; truncate os.alerts, with cascade and without, refused: TRUNCATE; its id changed, refused 23001 by os.fn_fixed naming id of os.alerts; the event it names changed to the second, which has none, refused naming event_id; beside them, every column written as itself — an UPDATE is not refused as such (decision 15): accepted, touching its one row; the alert read back as it was written, and none names the second event 9ms
+     → expected [ …(2) ] to deeply equal [ …(2) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.1 os.fn_keep hung wrongly, on a table of the case's own (os.t4_1_hung, made and rolled back): each trigger taken by create trigger, and a row touched under it refused 39P01 in the guard's words naming the trigger and the table — AFTER the statement, BEFORE each row, BEFORE the statement on INSERT; a direct call of os.fn_keep() refused by the server, 0A000; the instrument — hung rightly, BEFORE the statement on UPDATE, DELETE and TRUNCATE, the table is kept: an UPDATE, a DELETE and a TRUNCATE each refused 23001 naming os.t4_1_hung; its row read back as written, and the table does not stand after 13ms
+     → expected [ …(16) ] to deeply equal [ …(16) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 an event's rules, by direct writes as the owner — who, what, where and when: a plain event taken; no type (23502) and a type that is no word (23503 events_type_fkey); no actor (23502) and an actor that is no principal (23503 events_actor_id_fkey); a company no row holds (23503 events_company_id_fkey); the brand's event, and the legal company's for its client, taken; a client with no company (23514 events_client_check) and a client of another company — the brand's event for the legal company's client (23503 events_client_fkey); a time that is not finite, infinity and -infinity (23514 events_happened_at_check); look_failed's form — 42501 and 55P03 taken; four characters, six, a small letter, a space, none at all refused (23514 events_look_failed_check); a number given (428C9: the key is generated always); the taken events read back, by their actor 19ms
+     → expected [ …(27) ] to deeply equal [ …(27) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 the payload's forms, by direct writes as the owner — taken: the empty object; texts, numbers, true, false and null; a uuid, a hash, a slug and an instant; a text of sixty-four characters; one of sixty-four with a line break inside; one of sixty-four two-byte letters; 1,024 bytes as the server prints it; refused 23514 events_payload_check, never as a path's error: an object inside; an empty object inside; a list inside; an empty list inside; a text of sixty-five characters; one of sixty-five with a line break inside; one of sixty-five two-byte letters; 1,025 bytes as the server prints it; 592 characters that are 1,104 bytes; a list; an empty list; a number; a text; true; JSON's null; none at all refused 23502; the taken payloads read back, by the case's actor, in order. The instrument: the server's own count of each sized payload — 1,024 and 1,025 bytes, and 1,104 bytes that are 592 characters 15ms
+     → expected [ …(25) ] to deeply equal [ …(25) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 an alert's rules, and what an event names cannot be removed, by direct writes as the owner: an alert for the brand's event taken; a second alert for it (23505 alerts_event_id_key); an alert that names no event (23503 alerts_event_id_fkey), that names none and that has no key (23502); the actor an event names removed and written again under its key in one statement, refused at once at its key (23503 events_actor_id_fkey, RESTRICT), and removed (the same); the brand an event names removed (23503 events_company_id_fkey); the client an event names, its clients row removed (23503 events_client_fkey); the word removed (23503 events_type_fkey) — and a word no event names, removed: taken; the actor, the brand, the clients row, the word and the alert read back as written 16ms
+     → expected [ …(21) ] to deeply equal [ …(21) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 said as a limit, with its case (SPEC §7, decision 10): the owner's direct write is taken — an event under the number 1,000,000 of its choosing, by overriding system value, with a time (January) and a look_failed (ZZZZZ) of its choosing — and read back whole: the database does not refuse it; the owner's doors are the only code that runs as the owner, each a file, and T4.10 reads them 9ms
+     → expected [ …(3) ] to deeply equal [ …(3) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.9 nobody but the owner, over every login: the log's sequence is os.events_id_seq; of every role of the cluster that can log in, and os_owner, each privilege on os.alerts, os.event_types and os.events and on each of their columns, on the sequence (usage, select, update) and EXECUTE on os.fn_event, os.fn_keep and os.fn_look — effective as the server counts it — is held exactly by: os_owner and the superusers, every one; the readers of the committed separation text, select; its writers, insert, update and delete; and by no other role, of any privilege, on any 7ms
+     → relation "os.events" does not exist
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.9 in a real session of each of the four logins: a read of os.event_types, os.events and os.alerts, a write into os.events, the writer called, the look called and the guard called — each refused 42501: at the table or the function for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on it 8ms
+     → os_engine: expected [ …(7) ] to deeply equal [ …(7) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.9 red, apart: in a transaction rolled back the owner grants os_engine SELECT on os.events and EXECUTE on the writer — inside it the sweep holds os_engine's select on the table and on each of its columns and its execute on os.fn_event, beside what may be held and nothing else; rolled back, the sweep answers what may be held, as before 7ms
+     → relation "os.alerts" does not exist
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4 §7, said as its limit — switched off and on inside one transaction: events_kept switched off by the owner; an event's look_failed written over and another event removed, each taken; switched on again, always — an UPDATE refused 23001 again; the event read back as it was written over, the other gone, and the trigger enabled A again 7ms
+     → expected [ …(2) ] to deeply equal [ …(2) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4 §7, said as its limit — a table made to inherit from the log: the owner makes os.t4_heir inherit from os.events and writes a row into it, under a number of its own; the row reads as the log's — os.events holds it; a DELETE of it through os.events is refused 23001 by os.fn_keep, a trigger of the statement not handed down; through the heir it is free — written over and removed, each taken; the heir does not stand after 9ms
+     → expected [ …(4) ] to deeply equal [ …(4) ]
+   × piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4 §7, said as its limit — TRUNCATE … CASCADE is held by no RESTRICT key: a tool a seat role's grant names (seat_role_tools_tool_fkey, RESTRICT) — the owner's truncate os.tools cascade is taken and takes the grant along: neither reads back; while truncate os.principals cascade, whose cascade reaches the log, is refused 23001 by os.fn_keep 11ms
+     → expected [ …(5) ] to deeply equal [ …(5) ]
+   ✓ piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > down → INSTANCE_DOWN  1560ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 62 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.relationships — decision 6's list, each changed alone to a value the table's rules accept: id (another key), company_id (another brand), party_id (another party), kind (supplier, a word of the vocabulary), starts_at (February) — each refused 23001 by os.fn_fixed, naming that column of os.relationships; beside them, every column written again with its value, every column written as itself, and its start as the same instant at +03:00 — accepted, read back whole; the partnership read back as written, nothing under the key it was not given
+AssertionError: expected [ 'set-up: a brand: accepted', …(12) ] to deeply equal [ 'set-up: a brand: accepted', …(12) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -2,14 +2,14 @@[39m
+[2m    "set-up: a brand: accepted",[22m
+[2m    "set-up: another brand: accepted",[22m
+[2m    "set-up: a store: accepted",[22m
+[2m    "set-up: a person: accepted",[22m
+[2m    "set-up: the store, a partner of the brand: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.relationships is fixed once written",[39m
+[32m-   "its company_id changed: 23001 os.fn_fixed: company_id of os.relationships is fixed once written",[39m
+[32m-   "its party_id changed: 23001 os.fn_fixed: party_id of os.relationships is fixed once written",[39m
+[32m-   "its kind changed: 23001 os.fn_fixed: kind of os.relationships is fixed once written",[39m
+[32m-   "its starts_at changed: 23001 os.fn_fixed: starts_at of os.relationships is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[32m-   "its start, the same instant at +03:00: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its company_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its party_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its kind changed: accepted, but touched 0 rows",[39m
+[31m+   "its starts_at changed: accepted, but touched 0 rows",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back []",[39m
+[31m+   "its start, the same instant at +03:00: accepted, but read back []",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-the-shape.ts:54:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.contact_authorities — decision 6's list, each changed alone to a value the table's rules accept: id (another key), contact_id (the store's other contact), relationship_id (the store's other relationship with the brand), starts_at (February) — each refused 23001 by os.fn_fixed, naming that column of os.contact_authorities; its party_id, which both its keys bind, changed alone with the replication role set aside — no key speaking first — refused 23001 naming party_id; beside them, every column written again with its value, every column written as itself, its start as the same instant at +03:00 — accepted, read back whole; the authority read back as written, on both roads
+AssertionError: expected [ 'set-up: a brand: accepted', …(14) ] to deeply equal [ 'set-up: a brand: accepted', …(14) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -5,13 +5,13 @@[39m
+[2m    "set-up: the store, a partner of the brand: accepted",[22m
+[2m    "set-up: the store, a supplier of the brand: accepted",[22m
+[2m    "set-up: the store's contact: accepted",[22m
+[2m    "set-up: the store's other contact: accepted",[22m
+[2m    "set-up: the contact's authority for the partnership: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.contact_authorities is fixed once written",[39m
+[32m-   "its contact_id changed: 23001 os.fn_fixed: contact_id of os.contact_authorities is fixed once written",[39m
+[32m-   "its relationship_id changed: 23001 os.fn_fixed: relationship_id of os.contact_authorities is fixed once written",[39m
+[32m-   "its starts_at changed: 23001 os.fn_fixed: starts_at of os.contact_authorities is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[32m-   "its start, the same instant at +03:00: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its contact_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its relationship_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its starts_at changed: accepted, but touched 0 rows",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back []",[39m
+[31m+   "its start, the same instant at +03:00: accepted, but read back []",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-the-shape.ts:87:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.channel_uses — decision 6's list, each changed alone to a value the table's rules accept: id (another key), channel_id (another site of the legal company), company_id (a brand, for the legal company's own use), client_id (the legal company's other client, for its use for a client), role (staff), starts_at (February) — each refused 23001 by os.fn_fixed, naming that column of os.channel_uses; its serves, which a check binds to its client, changed together with it — the use for a client turned the company's own, its client emptied — refused 23001 naming serves, on the owner's road and again with the replication role set aside; beside them, every column written again with its value, every column written as itself, a start as the same instant at +03:00 — accepted, read back whole; the two uses read back as written, on both roads
+AssertionError: expected [ …(23) ] to deeply equal [ …(23) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -10,16 +10,16 @@[39m
+[2m    "set-up: the legal company's site: accepted",[22m
+[2m    "set-up: its second site: accepted",[22m
+[2m    "set-up: its third site: accepted",[22m
+[2m    "set-up: its own use of the first site: accepted",[22m
+[2m    "set-up: its use of the third site for the first client: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.channel_uses is fixed once written",[39m
+[32m-   "its channel_id changed: 23001 os.fn_fixed: channel_id of os.channel_uses is fixed once written",[39m
+[32m-   "its company_id changed: 23001 os.fn_fixed: company_id of os.channel_uses is fixed once written",[39m
+[32m-   "its client_id changed: 23001 os.fn_fixed: client_id of os.channel_uses is fixed once written",[39m
+[32m-   "its role changed: 23001 os.fn_fixed: role of os.channel_uses is fixed once written",[39m
+[32m-   "its starts_at changed: 23001 os.fn_fixed: starts_at of os.channel_uses is fixed once written",[39m
+[32m-   "its serves changed together with its client — the use for a client turned the company's own, its client emptied: 23001 os.fn_fixed: serves of os.channel_uses is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[32m-   "a start, the same instant at +03:00: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its channel_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its company_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its client_id changed: accepted",[39m
+[31m+   "its role changed: accepted, but touched 0 rows",[39m
+[31m+   "its starts_at changed: accepted, but touched 0 rows",[39m
+[31m+   "its serves changed together with its client — the use for a client turned the company's own, its client emptied: accepted",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back [{\"id\":\"00010003-0019-4000-8000-000000000011\",\"role\":\"manager\",\"serves\":\"own\",\"ends_at\":null,\"client_id\":null,\"starts_at\":\"2026-01-01T00:00:00+00:00\",\"channel_id\":\"00010003-0019-4000-8000-000000000009\",\"company_id\":\"00010003-0019-4000-8000-000000000001\"}]",[39m
+[31m+   "a start, the same instant at +03:00: accepted, but read back []",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-the-shape.ts:137:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.principals — decision 6's list: id (another key) and login (another login), changed alone on a service's row, agent_id (another agent) on an agent's row — each refused 23001 by os.fn_fixed, naming that column of os.principals; its kind, which the stands-for rule binds, changed together with its agent — an agent's row turned a human's, its agent emptied — refused 23001 naming kind, on the owner's road and again with the replication role set aside; beside them, every column written again with its value and written as itself, accepted; what stays free, accepted and read back — a human's sign-in changed, and an agent's status turned suspended (os.agents carries no guard); the rows read back, on both roads
+AssertionError: expected [ …(16) ] to deeply equal [ …(16) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -5,14 +5,14 @@[39m
+[2m    "set-up: another agent: accepted",[22m
+[2m    "set-up: a third agent: accepted",[22m
+[2m    "set-up: a service's principal: accepted",[22m
+[2m    "set-up: the first agent's principal: accepted",[22m
+[2m    "set-up: a human's principal, with a sign-in: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.principals is fixed once written",[39m
+[32m-   "its login changed: 23001 os.fn_fixed: login of os.principals is fixed once written",[39m
+[32m-   "its agent_id changed: 23001 os.fn_fixed: agent_id of os.principals is fixed once written",[39m
+[32m-   "its kind changed together with its agent — the agent's row turned a human's, its agent emptied: 23001 os.fn_fixed: kind of os.principals is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its login changed: accepted, but touched 0 rows",[39m
+[31m+   "its agent_id changed: accepted",[39m
+[31m+   "its kind changed together with its agent — the agent's row turned a human's, its agent emptied: accepted",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back [{\"id\":\"00010004-0019-4000-8000-000000000021\",\"kind\":\"human\",\"login\":null,\"is_ceo\":false,\"sign_in\":null,\"agent_id\":null}]",[39m
+[2m    "a human's sign-in changed: accepted",[22m
+[2m    "an agent's status turned suspended: accepted",[22m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-who-works.ts:68:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.tools — decision 6's list, each changed alone: id (another key), slug (another slug) — each refused 23001 by os.fn_fixed, naming that column of os.tools; beside them, every column written again with its value and written as itself, accepted; a tool's reach, which stays free, turned machine where no grant and no need names the tool — accepted, read back; nothing under the key it was not given
+AssertionError: expected [ …(6) ] to deeply equal [ …(6) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: a door's tool: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.tools is fixed once written",[39m
+[32m-   "its slug changed: 23001 os.fn_fixed: slug of os.tools is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[32m-   "its reach turned machine: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its slug changed: accepted, but touched 0 rows",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back []",[39m
+[31m+   "its reach turned machine: accepted, but read back []",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-who-works.ts:86:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.books — decision 6's list, a signed version fixed whole, each changed alone to a value the table's rules accept: id (another key), job_type_id (another job type), version (2), path (another path), hash (another hash) — each refused 23001 by os.fn_fixed, naming that column of os.books; beside them, every column written again with its value and written as itself, accepted; the version read back as written, nothing under the key it was not given
+AssertionError: expected [ …(11) ] to deeply equal [ …(11) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: a seat role: accepted",[22m
+[2m    "set-up: a job type it owns: accepted",[22m
+[2m    "set-up: another job type it owns: accepted",[22m
+[2m    "set-up: the first type's book, version 1: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.books is fixed once written",[39m
+[32m-   "its job_type_id changed: 23001 os.fn_fixed: job_type_id of os.books is fixed once written",[39m
+[32m-   "its version changed: 23001 os.fn_fixed: version of os.books is fixed once written",[39m
+[32m-   "its path changed: 23001 os.fn_fixed: path of os.books is fixed once written",[39m
+[32m-   "its hash changed: 23001 os.fn_fixed: hash of os.books is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its job_type_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its version changed: accepted, but touched 0 rows",[39m
+[31m+   "its path changed: accepted, but touched 0 rows",[39m
+[31m+   "its hash changed: accepted, but touched 0 rows",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back []",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-who-works.ts:110:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.model_makers — decision 6's list (the lead's), each changed alone: id (another key), slug (another slug) — each refused 23001 by os.fn_fixed, naming that column of os.model_makers; beside them, every column written again with its value and written as itself, accepted; the maker read back as written, nothing under the key it was not given
+AssertionError: expected [ 'set-up: a maker: accepted', …(4) ] to deeply equal [ 'set-up: a maker: accepted', …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: a maker: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.model_makers is fixed once written",[39m
+[32m-   "its slug changed: 23001 os.fn_fixed: slug of os.model_makers is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its slug changed: accepted, but touched 0 rows",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back []",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-who-works.ts:128:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.1 and T1.2 os.models — decision 6's list, each changed alone to a value the table's rules accept: id (another key), maker_id (another maker), maker_ref (another name) — each refused 23001 by os.fn_fixed, naming that column of os.models; beside them, every column written again with its value and written as itself, accepted; a model's tier and status, which stay free, changed — tier 10, then retired — each accepted and read back; nothing under the key it was not given
+AssertionError: expected [ 'set-up: a maker: accepted', …(9) ] to deeply equal [ 'set-up: a maker: accepted', …(9) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: a maker: accepted",[22m
+[2m    "set-up: another maker: accepted",[22m
+[2m    "set-up: an active model of the first maker, tier 20: accepted",[22m
+[32m-   "its id changed: 23001 os.fn_fixed: id of os.models is fixed once written",[39m
+[32m-   "its maker_id changed: 23001 os.fn_fixed: maker_id of os.models is fixed once written",[39m
+[32m-   "its maker_ref changed: 23001 os.fn_fixed: maker_ref of os.models is fixed once written",[39m
+[32m-   "every column written again with its value: accepted",[39m
+[32m-   "every column written as itself: accepted",[39m
+[32m-   "its tier changed to 10: accepted",[39m
+[32m-   "its status turned retired: accepted",[39m
+[31m+   "its id changed: accepted",[39m
+[31m+   "its maker_id changed: accepted, but touched 0 rows",[39m
+[31m+   "its maker_ref changed: accepted, but touched 0 rows",[39m
+[31m+   "every column written again with its value: accepted, but read back []",[39m
+[31m+   "every column written as itself: accepted, but read back []",[39m
+[31m+   "its tier changed to 10: accepted, but read back []",[39m
+[31m+   "its status turned retired: accepted, but read back []",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/each-fixed-column-of-who-works.ts:152:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.3 an end, on os.relationships — written once, never ahead (decision 8): a row born with its end a year ahead, refused 23001 (never ahead); a row born with its end past, January to March, accepted — its end then changed to April, refused, and cleared, refused (23001, written once) — and written again as it stands and as the same instant at +02:00, accepted; an open row's end written a second ahead of the server's clock and a year ahead, refused (never ahead), then as the server's clock reads, accepted; another's as now(), accepted; a third's in the past, February, accepted — stage 2's ending door's to judge; every row read back, the two clock ends read by the server against its own clock
+AssertionError: expected [ 'set-up: a brand: accepted', …(15) ] to deeply equal [ 'set-up: a brand: accepted', …(15) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -2,17 +2,17 @@[39m
+[2m    "set-up: a brand: accepted",[22m
+[2m    "set-up: a store: accepted",[22m
+[2m    "set-up: an open row from January: accepted",[22m
+[2m    "set-up: a second open row from January: accepted",[22m
+[2m    "set-up: a third open row from January: accepted",[22m
+[32m-   "a row born with its end a year ahead: 23001 os.fn_fixed: the end ends_at of os.relationships is written when it takes effect, never ahead",[39m
+[31m+   "a row born with its end a year ahead: accepted",[39m
+[2m    "a row born with its end past — January to March: accepted",[22m
+[32m-   "its end changed — to April: 23001 os.fn_fixed: the end ends_at of os.relationships is written once",[39m
+[32m-   "its end cleared: 23001 os.fn_fixed: the end ends_at of os.relationships is written once",[39m
+[31m+   "its end changed — to April: accepted",[39m
+[31m+   "its end cleared: accepted",[39m
+[2m    "its end written again as it stands: accepted",[22m
+[2m    "its end written again, the same instant at +02:00: accepted",[22m
+[32m-   "the first open row's end written a second ahead of the server's clock: 23001 os.fn_fixed: the end ends_at of os.relationships is written when it takes effect, never ahead",[39m
+[32m-   "its end written a year ahead: 23001 os.fn_fixed: the end ends_at of os.relationships is written when it takes effect, never ahead",[39m
+[31m+   "the first open row's end written a second ahead of the server's clock: accepted",[39m
+[31m+   "its end written a year ahead: accepted",[39m
+[2m    "its end written as the server's clock reads: accepted",[22m
+[2m    "the second open row's end written as now(): accepted",[22m
+[2m    "the third open row's end written in the past — February, after its start: stage 2's ending door's to judge: accepted",[22m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/an-end.ts:83:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.3 an end, on os.contact_authorities — written once, never ahead (decision 8): a row born with its end a year ahead, refused 23001 (never ahead); a row born with its end past, January to March, accepted — its end then changed to April, refused, and cleared, refused (23001, written once) — and written again as it stands and as the same instant at +02:00, accepted; an open row's end written a second ahead of the server's clock and a year ahead, refused (never ahead), then as the server's clock reads, accepted; another's as now(), accepted; a third's in the past, February, accepted — stage 2's ending door's to judge; every row read back, the two clock ends read by the server against its own clock
+AssertionError: expected [ 'set-up: a brand: accepted', …(20) ] to deeply equal [ 'set-up: a brand: accepted', …(20) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -7,17 +7,17 @@[39m
+[2m    "set-up: its third contact: accepted",[22m
+[2m    "set-up: its fourth contact: accepted",[22m
+[2m    "set-up: an open row from January: accepted",[22m
+[2m    "set-up: a second open row from January: accepted",[22m
+[2m    "set-up: a third open row from January: accepted",[22m
+[32m-   "a row born with its end a year ahead: 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written when it takes effect, never ahead",[39m
+[31m+   "a row born with its end a year ahead: accepted",[39m
+[2m    "a row born with its end past — January to March: accepted",[22m
+[32m-   "its end changed — to April: 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written once",[39m
+[32m-   "its end cleared: 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written once",[39m
+[31m+   "its end changed — to April: accepted",[39m
+[31m+   "its end cleared: accepted",[39m
+[2m    "its end written again as it stands: accepted",[22m
+[2m    "its end written again, the same instant at +02:00: accepted",[22m
+[32m-   "the first open row's end written a second ahead of the server's clock: 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written when it takes effect, never ahead",[39m
+[32m-   "its end written a year ahead: 23001 os.fn_fixed: the end ends_at of os.contact_authorities is written when it takes effect, never ahead",[39m
+[31m+   "the first open row's end written a second ahead of the server's clock: accepted",[39m
+[31m+   "its end written a year ahead: accepted",[39m
+[2m    "its end written as the server's clock reads: accepted",[22m
+[2m    "the second open row's end written as now(): accepted",[22m
+[2m    "the third open row's end written in the past — February, after its start: stage 2's ending door's to judge: accepted",[22m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/an-end.ts:83:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.3 an end, on os.channel_uses — written once, never ahead (decision 8): a row born with its end a year ahead, refused 23001 (never ahead); a row born with its end past, January to March, accepted — its end then changed to April, refused, and cleared, refused (23001, written once) — and written again as it stands and as the same instant at +02:00, accepted; an open row's end written a second ahead of the server's clock and a year ahead, refused (never ahead), then as the server's clock reads, accepted; another's as now(), accepted; a third's in the past, February, accepted — stage 2's ending door's to judge; every row read back, the two clock ends read by the server against its own clock
+AssertionError: expected [ 'set-up: a brand: accepted', …(18) ] to deeply equal [ 'set-up: a brand: accepted', …(18) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -5,17 +5,17 @@[39m
+[2m    "set-up: its third site: accepted",[22m
+[2m    "set-up: its fourth site: accepted",[22m
+[2m    "set-up: an open row from January: accepted",[22m
+[2m    "set-up: a second open row from January: accepted",[22m
+[2m    "set-up: a third open row from January: accepted",[22m
+[32m-   "a row born with its end a year ahead: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead",[39m
+[31m+   "a row born with its end a year ahead: accepted",[39m
+[2m    "a row born with its end past — January to March: accepted",[22m
+[32m-   "its end changed — to April: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once",[39m
+[32m-   "its end cleared: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once",[39m
+[31m+   "its end changed — to April: accepted",[39m
+[31m+   "its end cleared: accepted",[39m
+[2m    "its end written again as it stands: accepted",[22m
+[2m    "its end written again, the same instant at +02:00: accepted",[22m
+[32m-   "the first open row's end written a second ahead of the server's clock: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead",[39m
+[32m-   "its end written a year ahead: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written when it takes effect, never ahead",[39m
+[31m+   "the first open row's end written a second ahead of the server's clock: accepted",[39m
+[31m+   "its end written a year ahead: accepted",[39m
+[2m    "its end written as the server's clock reads: accepted",[22m
+[2m    "the second open row's end written as now(): accepted",[22m
+[2m    "the third open row's end written in the past — February, after its start: stage 2's ending door's to judge: accepted",[22m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/an-end.ts:83:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.4 a row something names, for each of the six keys of decision 7 — the client relationship its clients row names, the partnership an authority names, the tool a grant names, the version a need names, the tool a need names, the maker a model names: removed and written again under its key in one statement, with other values — refused at that key at once, 23503 (clients_relationship_fkey, contact_authorities_relationship_fkey, seat_role_tools_tool_fkey, book_tools_book_id_fkey, book_tools_tool_id_fkey, models_maker_id_fkey); its key moved aside and another row written under it, the writing reading the moving so that the move runs first — refused 23001 by os.fn_fixed, naming id of its table (the client relationship moved aside turned a partnership, its client emptied, so that no rule of the table speaks first); and the writing that does not read the moving runs first and is refused by the table's own primary key (23505 tools_pkey); every row read back as written, nothing under a key it was moved to
+AssertionError: expected [ …(31) ] to deeply equal [ …(31) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,20 +14,20 @@[39m
+[2m    "set-up: a job type the seat role owns: accepted",[22m
+[2m    "set-up: the type's book, version 1: accepted",[22m
+[2m    "set-up: the version names the other tool as a need: accepted",[22m
+[2m    "set-up: a maker: accepted",[22m
+[2m    "set-up: a model of it: accepted",[22m
+[32m-   "the client relationship removed and written again, another start: 23503 clients_relationship_fkey",[39m
+[32m-   "the partnership removed and written again, a supplier: 23503 contact_authorities_relationship_fkey",[39m
+[32m-   "the granted tool removed and written again, another slug: 23503 seat_role_tools_tool_fkey",[39m
+[32m-   "the version removed and written again, another path: 23503 book_tools_book_id_fkey",[39m
+[32m-   "the needed tool removed and written again, another slug: 23503 book_tools_tool_id_fkey",[39m
+[32m-   "the maker removed and written again, another slug: 23503 models_maker_id_fkey",[39m
+[32m-   "the client relationship's key moved aside — turned a partnership, its client emptied — and a client relationship written under it: 23001 os.fn_fixed: id of os.relationships is fixed once written",[39m
+[32m-   "the partnership's key moved aside and a supplier written under it: 23001 os.fn_fixed: id of os.relationships is fixed once written",[39m
+[32m-   "the granted tool's key moved aside and a tool written under it: 23001 os.fn_fixed: id of os.tools is fixed once written",[39m
+[32m-   "the version's key moved aside and a version 2 written under it: 23001 os.fn_fixed: id of os.books is fixed once written",[39m
+[32m-   "the needed tool's key moved aside and a tool written under it: 23001 os.fn_fixed: id of os.tools is fixed once written",[39m
+[32m-   "the maker's key moved aside and a maker written under it: 23001 os.fn_fixed: id of os.model_makers is fixed once written",[39m
+[31m+   "the client relationship removed and written again, another start: accepted",[39m
+[31m+   "the partnership removed and written again, a supplier: accepted",[39m
+[31m+   "the granted tool removed and written again, another slug: accepted",[39m
+[31m+   "the version removed and written again, another path: accepted",[39m
+[31m+   "the needed tool removed and written again, another slug: accepted",[39m
+[31m+   "the maker removed and written again, another slug: accepted",[39m
+[31m+   "the client relationship's key moved aside — turned a partnership, its client emptied — and a client relationship written under it: accepted",[39m
+[31m+   "the partnership's key moved aside and a supplier written under it: 23505 relationships_one_open",[39m
+[31m+   "the granted tool's key moved aside and a tool written under it: 23505 tools_slug_key",[39m
+[31m+   "the version's key moved aside and a version 2 written under it: accepted",[39m
+[31m+   "the needed tool's key moved aside and a tool written under it: 23505 tools_slug_key",[39m
+[31m+   "the maker's key moved aside and a maker written under it: 23505 model_makers_slug_key",[39m
+[2m    "the granted tool's key moved aside, the writing not reading the moving: the writing runs first: 23505 tools_pkey",[22m
+[2m    "every constraint asked: accepted",[22m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/a-removal.ts:150:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.4 the six keys read from the catalogue against a list spelled from 0014, each whole — its table, its name, its delete action RESTRICT (r) and its definition ending ON DELETE RESTRICT; and decision 7's rule for every later piece, read over every foreign key of the database onto a table a trigger of os.fn_fixed() stands on, none named: each reads RESTRICT, the six among them. The instrument: in a transaction rolled back, models_maker_id_fkey said again with no delete action — both readings see it, NO ACTION (a), at that key alone
+error: function "os.fn_fixed()" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ columnOf chain/fixtures/looking.ts:16:18
+     14| /** One column: the first of every row, as text, in the order the serv…
+     15| export async function columnOf(client: Client, sql: string, values: un…
+     16|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+     17|   return (answer.rows as unknown[][]).map(([first]) => String(first));
+     18| }
+ ❯ qualifiedLinesOf fixed/fixtures/reading-the-catalogue.ts:12:21
+ ❯ theKeysRead fixed/cases/a-removal.ts:59:77
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ fixed/cases/a-removal.ts:159:18
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.6 the guard hung wrongly, on a table of the case's own (os.t1_6_hung, made and rolled back): each trigger taken by create trigger; a row touched under it — for a column the table does not have, refused 42703 in the guard's words naming the column, the table and the trigger; with no column named, BEFORE, for each statement, and on DELETE, each refused 39P01 in the guard's words naming the trigger and the table; a direct call of os.fn_fixed() refused by the server, 0A000; the instrument — hung rightly, for both its columns, the table is held: its slug changed, refused 23001 naming slug of os.t1_6_hung; the row read back as written, and the table does not stand after
+AssertionError: expected [ …(21) ] to deeply equal [ …(21) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: the table os.t1_6_hung: accepted",[22m
+[2m    "set-up: its row: accepted",[22m
+[32m-   "the guard hung: t1_6_no_such_column: accepted",[39m
+[32m-   "a row touched under t1_6_no_such_column: 42703 os.fn_fixed: os.t1_6_hung has no column name for the trigger t1_6_no_such_column to hold",[39m
+[32m-   "t1_6_no_such_column dropped: accepted",[39m
+[32m-   "the guard hung: t1_6_no_column_named: accepted",[39m
+[32m-   "a row touched under t1_6_no_column_named: 39P01 os.fn_fixed: the trigger t1_6_no_column_named on os.t1_6_hung is no AFTER trigger of each row on INSERT or UPDATE that names its columns",[39m
+[32m-   "t1_6_no_column_named dropped: accepted",[39m
+[32m-   "the guard hung: t1_6_before: accepted",[39m
+[32m-   "a row touched under t1_6_before: 39P01 os.fn_fixed: the trigger t1_6_before on os.t1_6_hung is no AFTER trigger of each row on INSERT or UPDATE that names its columns",[39m
+[32m-   "t1_6_before dropped: accepted",[39m
+[32m-   "the guard hung: t1_6_for_the_statement: accepted",[39m
+[32m-   "a row touched under t1_6_for_the_statement: 39P01 os.fn_fixed: the trigger t1_6_for_the_statement on os.t1_6_hung is no AFTER trigger of each row on INSERT or UPDATE that names its columns",[39m
+[32m-   "t1_6_for_the_statement dropped: accepted",[39m
+[32m-   "the guard hung: t1_6_on_delete: accepted",[39m
+[32m-   "a row touched under t1_6_on_delete: 39P01 os.fn_fixed: the trigger t1_6_on_delete on os.t1_6_hung is no AFTER trigger of each row on INSERT or UPDATE that names its columns",[39m
+[32m-   "t1_6_on_delete dropped: accepted",[39m
+[32m-   "a direct call of the guard: 0A000 trigger functions can only be called as triggers",[39m
+[32m-   "the guard hung: t1_6_rightly: accepted",[39m
+[32m-   "a row touched under t1_6_rightly: 23001 os.fn_fixed: slug of os.t1_6_hung is fixed once written",[39m
+[32m-   "t1_6_rightly dropped: accepted",[39m
+[31m+   "the guard hung: t1_6_no_such_column: 42883 function os.fn_fixed() does not exist",[39m
+[31m+   "a row touched under t1_6_no_such_column: accepted",[39m
+[31m+   "t1_6_no_such_column dropped: 42704 trigger \"t1_6_no_such_column\" for table \"t1_6_hung\" does not exist",[39m
+[31m+   "the guard hung: t1_6_no_column_named: 42883 function os.fn_fixed() does not exist",[39m
+[31m+   "a row touched under t1_6_no_column_named: accepted",[39m
+[31m+   "t1_6_no_column_named dropped: 42704 trigger \"t1_6_no_column_named\" for table \"t1_6_hung\" does not exist",[39m
+[31m+   "the guard hung: t1_6_before: 42883 function os.fn_fixed() does not exist",[39m
+[31m+   "a row touched under t1_6_before: accepted",[39m
+[31m+   "t1_6_before dropped: 42704 trigger \"t1_6_before\" for table \"t1_6_hung\" does not exist",[39m
+[31m+   "the guard hung: t1_6_for_the_statement: 42883 function os.fn_fixed() does not exist",[39m
+[31m+   "a row touched under t1_6_for_the_statement: accepted",[39m
+[31m+   "t1_6_for_the_statement dropped: 42704 trigger \"t1_6_for_the_statement\" for table \"t1_6_hung\" does not exist",[39m
+[31m+   "the guard hung: t1_6_on_delete: 42883 function os.fn_fixed() does not exist",[39m
+[31m+   "a row touched under t1_6_on_delete: accepted",[39m
+[31m+   "t1_6_on_delete dropped: 42704 trigger \"t1_6_on_delete\" for table \"t1_6_hung\" does not exist",[39m
+[31m+   "a direct call of the guard: 42883 function os.fn_fixed() does not exist",[39m
+[31m+   "the guard hung: t1_6_rightly: 42883 function os.fn_fixed() does not exist",[39m
+[31m+   "a row touched under t1_6_rightly: accepted, but touched 0 rows",[39m
+[31m+   "t1_6_rightly dropped: 42704 trigger \"t1_6_rightly\" for table \"t1_6_hung\" does not exist",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/the-guard-hung-wrongly.ts:43:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.7 each of the eight triggers, read from the catalogue whole — every trigger not the server's own on the eight tables decision 6 names — against the list spelled from 0014: books_fixed, channel_uses_fixed, contact_authorities_fixed, model_makers_fixed, models_fixed, principals_fixed, relationships_fixed, tools_fixed, each AFTER, FOR EACH ROW, on INSERT OR UPDATE where the table has an end and on UPDATE where it has none, os.fn_fixed with decision 6's columns in order, no when clause, enabled A. The instrument: in a transaction rolled back, tools_fixed said again with a when clause — the reading shows the clause and the letter O at that line alone
+AssertionError: expected [] to deeply equal [ …(8) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "CREATE TRIGGER books_fixed AFTER UPDATE ON os.books FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'job_type_id', 'version', 'path', 'hash') enabled A",[39m
+[32m-   "CREATE TRIGGER channel_uses_fixed AFTER INSERT OR UPDATE ON os.channel_uses FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'channel_id', 'company_id', 'serves', 'client_id', 'role', 'starts_at', 'end=ends_at') enabled A",[39m
+[32m-   "CREATE TRIGGER contact_authorities_fixed AFTER INSERT OR UPDATE ON os.contact_authorities FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'contact_id', 'relationship_id', 'party_id', 'starts_at', 'end=ends_at') enabled A",[39m
+[32m-   "CREATE TRIGGER model_makers_fixed AFTER UPDATE ON os.model_makers FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug') enabled A",[39m
+[32m-   "CREATE TRIGGER models_fixed AFTER UPDATE ON os.models FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'maker_id', 'maker_ref') enabled A",[39m
+[32m-   "CREATE TRIGGER principals_fixed AFTER UPDATE ON os.principals FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'kind', 'login', 'agent_id') enabled A",[39m
+[32m-   "CREATE TRIGGER relationships_fixed AFTER INSERT OR UPDATE ON os.relationships FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'party_id', 'kind', 'starts_at', 'end=ends_at') enabled A",[39m
+[32m-   "CREATE TRIGGER tools_fixed AFTER UPDATE ON os.tools FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug') enabled A",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ fixed/cases/always.ts:40:45
+
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.7 with the session's replication role set aside — a restore's setting: the owner may not say it (42501), the installer says it and then acts as the owner — no key is checked: an agent naming a seat role and a department no row holds is taken and read back; and still each of the eight guarded tables refuses its fixed column: the id of a row of each, changed, refused 23001 by os.fn_fixed naming id of that table; every row read back as written
+AssertionError: expected [ 'set-up: a brand: accepted', …(24) ] to deeply equal [ 'set-up: a brand: accepted', …(24) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -14,14 +14,14 @@[39m
+[2m    "set-up: the type's book, version 1: accepted",[22m
+[2m    "set-up: a maker no model names: accepted",[22m
+[2m    "set-up: another maker: accepted",[22m
+[2m    "set-up: a model of the other maker: accepted",[22m
+[2m    "an agent naming a seat role and a department no row holds — no key is checked: accepted",[22m
+[32m-   "os.relationships: a row's id changed: 23001 os.fn_fixed: id of os.relationships is fixed once written",[39m
+[32m-   "os.contact_authorities: a row's id changed: 23001 os.fn_fixed: id of os.contact_authorities is fixed once written",[39m
+[32m-   "os.channel_uses: a row's id changed: 23001 os.fn_fixed: id of os.channel_uses is fixed once written",[39m
+[32m-   "os.principals: a row's id changed: 23001 os.fn_fixed: id of os.principals is fixed once written",[39m
+[32m-   "os.tools: a row's id changed: 23001 os.fn_fixed: id of os.tools is fixed once written",[39m
+[32m-   "os.books: a row's id changed: 23001 os.fn_fixed: id of os.books is fixed once written",[39m
+[32m-   "os.model_makers: a row's id changed: 23001 os.fn_fixed: id of os.model_makers is fixed once written",[39m
+[32m-   "os.models: a row's id changed: 23001 os.fn_fixed: id of os.models is fixed once written",[39m
+[31m+   "os.relationships: a row's id changed: accepted",[39m
+[31m+   "os.contact_authorities: a row's id changed: accepted",[39m
+[31m+   "os.channel_uses: a row's id changed: accepted",[39m
+[31m+   "os.principals: a row's id changed: accepted",[39m
+[31m+   "os.tools: a row's id changed: accepted",[39m
+[31m+   "os.books: a row's id changed: accepted",[39m
+[31m+   "os.model_makers: a row's id changed: accepted",[39m
+[31m+   "os.models: a row's id changed: accepted",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:145:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/always.ts:61:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.9 a row that stood before its guard — in a transaction rolled back: channel_uses_fixed switched off; a brand's own use of its site written with its end a year ahead, taken; the trigger switched on, always; the use read back as it was written, its end a year ahead; its role written as itself and its end written again as it stands, each taken — the guard judges a change, never the end that stood before it; its end given another value, a month nearer, refused 23001 (written once), and cleared, refused 23001; read back as written; after the rollback the trigger reads enabled A again
+AssertionError: expected [ 'set-up: a brand: accepted', …(8) ] to deeply equal [ 'set-up: a brand: accepted', …(8) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: a brand: accepted",[22m
+[2m    "set-up: its site: accepted",[22m
+[32m-   "the trigger switched off: accepted",[39m
+[31m+   "the trigger switched off: 42704 trigger \"channel_uses_fixed\" for table \"channel_uses\" does not exist",[39m
+[2m    "the brand's own use of its site written with its end a year ahead: accepted",[22m
+[32m-   "the trigger switched on again, always: accepted",[39m
+[31m+   "the trigger switched on again, always: 42704 trigger \"channel_uses_fixed\" for table \"channel_uses\" does not exist",[39m
+[2m    "its role written as itself: accepted",[22m
+[2m    "its end written again as it stands: accepted",[22m
+[32m-   "its end given another value, a month nearer: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once",[39m
+[32m-   "its end cleared: 23001 os.fn_fixed: the end ends_at of os.channel_uses is written once",[39m
+[31m+   "its end given another value, a month nearer: accepted",[39m
+[31m+   "its end cleared: accepted",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ fixed/cases/a-row-that-stood-before-its-guard.ts:39:5
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/62]⎯
+
+ FAIL  fixed/what-stands-fixed-on-a-fresh-instance.test.ts > piece 19 — what stands fixed, on a fresh instance: the guard os.fn_fixed() on the eight tables, a row's end, a row's removal and the six keys, the constraint before the guard, the guard hung wrongly, always, a row that stood before its guard, and nobody but the owner > T1.10 nobody but the owner — os.fn_fixed() is granted to no one: owned by os_owner, its ACL holds the owner's own EXECUTE alone (os_owner EXECUTE by os_owner, no grant option), nothing for PUBLIC; of every role of the cluster that can log in, and os_owner, the server says exactly the superusers the catalogue marks and os_owner may call it; PUBLIC may not; in a real session of each of the four logins a call is refused, 42501 — at the function for os_engine, os_executor and os_intake, at the schema for os_reader. The instrument: os_engine granted EXECUTE in a transaction rolled back — the ACL shows it, and the server says os_engine may call it
+error: function "os.fn_fixed()" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ columnOf chain/fixtures/looking.ts:16:18
+     14| /** One column: the first of every row, as text, in the order the serv…
+     15| export async function columnOf(client: Client, sql: string, values: un…
+     16|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+     17|   return (answer.rows as unknown[][]).map(([first]) => String(first));
+     18| }
+ ❯ readingOn fixed/cases/nobody-but-the-owner.ts:39:19
+ ❯ fixed/cases/nobody-but-the-owner.ts:47:13
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ fixed/cases/nobody-but-the-owner.ts:46:34
+ ❯ fixed/what-stands-fixed-on-a-fresh-instance.test.ts:36:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/62]⎯
+
+ FAIL  fixed/without-the-bench.test.ts > piece 19 — the guard's files, without the bench > T1.8 the first form is the whole form: 0014-what-stands-fixed.sql is the first schema file that makes os.fn_fixed(), and the guard's text in the last that makes it equals db/functions/fn_fixed.sql's, byte for byte, from the word function to the closing tag of its body — each read whole, from `function os.fn_fixed()` to `$guard$`. The instrument: the same reading of fn_fixed.sql with one character of its body changed is not equal, and a text that makes no guard reads as nothing
+AssertionError: expected undefined to be '0014-what-stands-fixed.sql' // Object.is equality
+
+[32m- Expected:[39m 
+"0014-what-stands-fixed.sql"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ fixed/without-the-bench.test.ts:48:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/62]⎯
+
+ FAIL  fixed/without-the-bench.test.ts > piece 19 — the guard's files, without the bench > T1.10 at the source: no file of db/schema or db/functions grants anything on os.fn_fixed, outside its comments — the functions pass then leaves it to its owner alone (the-chain.md §3) — and fn_fixed.sql and 0014 each take PUBLIC's EXECUTE: `revoke all on function os.fn_fixed() from public;`. The instrument: the matcher finds a grant in a text that holds one
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-zEhfEm/candidate/db/functions/fn_fixed.sql'
+ ❯ textOf fixed/without-the-bench.test.ts:12:47
+     10| // `function` to the closing tag of its body, in the last schema file …
+     11| 
+     12| const textOf = (...path: string[]): string => readFileSync(join(THE_RO…
+       |                                               ^
+     13| 
+     14| /** A text with every `--` comment taken off: what the server runs. */
+ ❯ fixed/without-the-bench.test.ts:72:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.3 the catalogue is a vocabulary by its comment: os.event_types' comment begins with the word vocabulary, as the reference pass asks; it is an ordinary table (r); it holds one column, slug — its primary key — and the one key onto it, events_type_fkey of os.events, writes nothing: NO ACTION on update and on delete (a). The instrument: in a transaction rolled back, the comment said again without the word — the reading sees it no longer begins so
+error: relation "os.event_types" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ valueOf chain/fixtures/looking.ts:7:18
+      5| /** One value: the first column of the first row. */
+      6| export async function valueOf(client: Client, sql: string, values: unk…
+      7|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+      8|   return (answer.rows[0] as unknown[] | undefined)?.[0];
+      9| }
+ ❯ theTableOn tells/cases/the-catalogue.ts:28:14
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/cases/the-catalogue.ts:61:37
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.3 a word's form — family.what, small letters, digits and single underscores, one dot or more: job.started, run.part_done, job.step2, job2.done_3, a.b, delivery.look.sent, each taken and read back; "job" (no dot), "Job.started" (a capital), "job.part-done" (a hyphen), "job.part__done" (two underscores in a row), "job._done" (a part opening with an underscore), "job.done_" (a part ending with one), "job..done" (two dots in a row), "job." (a dot at its end), ".job" (a dot at its start), "2job.done" (a family opening with a digit), "job.2done" (a what opening with a digit), "job.part done" (a space), "job.donë" (a letter outside a to z), "" (no word at all), each refused 23514 event_types_slug_check; a word the catalogue holds, written again, refused 23505 event_types_pkey; none, refused 23502 — the owner's acts, rolled back
+AssertionError: expected [ …(22) ] to deeply equal [ …(22) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "job.started: taken: accepted",[39m
+[32m-   "run.part_done: taken: accepted",[39m
+[32m-   "job.step2: taken: accepted",[39m
+[32m-   "job2.done_3: taken: accepted",[39m
+[32m-   "a.b: taken: accepted",[39m
+[32m-   "delivery.look.sent: taken: accepted",[39m
+[32m-   "\"job\": no dot: 23514 event_types_slug_check",[39m
+[32m-   "\"Job.started\": a capital: 23514 event_types_slug_check",[39m
+[32m-   "\"job.part-done\": a hyphen: 23514 event_types_slug_check",[39m
+[32m-   "\"job.part__done\": two underscores in a row: 23514 event_types_slug_check",[39m
+[32m-   "\"job._done\": a part opening with an underscore: 23514 event_types_slug_check",[39m
+[32m-   "\"job.done_\": a part ending with one: 23514 event_types_slug_check",[39m
+[32m-   "\"job..done\": two dots in a row: 23514 event_types_slug_check",[39m
+[32m-   "\"job.\": a dot at its end: 23514 event_types_slug_check",[39m
+[32m-   "\".job\": a dot at its start: 23514 event_types_slug_check",[39m
+[32m-   "\"2job.done\": a family opening with a digit: 23514 event_types_slug_check",[39m
+[32m-   "\"job.2done\": a what opening with a digit: 23514 event_types_slug_check",[39m
+[32m-   "\"job.part done\": a space: 23514 event_types_slug_check",[39m
+[32m-   "\"job.donë\": a letter outside a to z: 23514 event_types_slug_check",[39m
+[32m-   "\"\": no word at all: 23514 event_types_slug_check",[39m
+[32m-   "job.started again: 23505 event_types_pkey",[39m
+[32m-   "none: 23502 null value in column \"slug\" of relation \"event_types\" violates not-null constraint",[39m
+[31m+   "job.started: taken: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "run.part_done: taken: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "job.step2: taken: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "job2.done_3: taken: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "a.b: taken: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "delivery.look.sent: taken: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job\": no dot: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"Job.started\": a capital: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job.part-done\": a hyphen: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job.part__done\": two underscores in a row: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job._done\": a part opening with an underscore: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job.done_\": a part ending with one: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job..done\": two dots in a row: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job.\": a dot at its end: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\".job\": a dot at its start: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"2job.done\": a family opening with a digit: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job.2done\": a what opening with a digit: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job.part done\": a space: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"job.donë\": a letter outside a to z: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "\"\": no word at all: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "job.started again: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "none: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ tells/cases/the-catalogue.ts:78:5
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.3 after a clean build the catalogue is empty, and equal to its file: db/reference/event_types.json holds no word ([]) and os.event_types, read whole, holds none — nothing commits a word on this instance (decision 11: a word arrives with the door that writes it). The instrument: in a transaction rolled back, a word written — the same reading finds it
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-zEhfEm/candidate/db/reference/event_types.json'
+ ❯ tells/cases/the-catalogue.ts:86:32
+
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.2 the triggers, read from the catalogue whole — every trigger not the server's own on os.event_types, os.events and os.alerts — against the list spelled from 0015: alerts_fixed AFTER UPDATE FOR EACH ROW os.fn_fixed('id', 'event_id'); alerts_kept BEFORE DELETE OR TRUNCATE FOR EACH STATEMENT os.fn_keep(); events_kept BEFORE DELETE OR UPDATE OR TRUNCATE FOR EACH STATEMENT os.fn_keep(); no when clause, each enabled A, and none on the catalogue. The instrument: in a transaction rolled back, events_kept said again with create or replace and a when clause — the reading shows the clause, and the letter O, at that line alone
+error: relation "os.event_types" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ columnOf chain/fixtures/looking.ts:16:18
+     14| /** One column: the first of every row, as text, in the order the serv…
+     15| export async function columnOf(client: Client, sql: string, values: un…
+     16|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+     17|   return (answer.rows as unknown[][]).map(([first]) => String(first));
+     18| }
+ ❯ qualifiedLinesOf fixed/fixtures/reading-the-catalogue.ts:12:21
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/cases/the-triggers.ts:38:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.2 kept under a replication role set aside — the owner may not set it aside (42501); the installer sets it and then acts as the owner — no key is checked: an event naming a word and an actor no row holds is taken, and an alert for it; and still its UPDATE and its DELETE refused 23001 by os.fn_keep, truncate os.events cascade refused, the alert's DELETE and its TRUNCATE refused, and its id changed refused 23001 by os.fn_fixed; the event and the alert read back as written. The instrument: events_kept said again with create or replace comes back enabled O, and under it, in the same session, the event's UPDATE is taken
+AssertionError: expected [ …(8) ] to deeply equal [ …(8) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "an event naming a word and an actor no row holds — no key is checked: accepted",[39m
+[32m-   "an alert for it: accepted",[39m
+[32m-   "the event's UPDATE: 23001 os.fn_keep: os.events keeps what is written: UPDATE is refused",[39m
+[32m-   "the event's DELETE: 23001 os.fn_keep: os.events keeps what is written: DELETE is refused",[39m
+[32m-   "truncate os.events cascade: 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused",[39m
+[32m-   "the alert's DELETE: 23001 os.fn_keep: os.alerts keeps what is written: DELETE is refused",[39m
+[32m-   "truncate os.alerts: 23001 os.fn_keep: os.alerts keeps what is written: TRUNCATE is refused",[39m
+[32m-   "the alert's id changed: 23001 os.fn_fixed: id of os.alerts is fixed once written",[39m
+[31m+   "an event naming a word and an actor no row holds — no key is checked: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "an alert for it: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "the event's UPDATE: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "the event's DELETE: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "truncate os.events cascade: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "the alert's DELETE: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "truncate os.alerts: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "the alert's id changed: 42P01 relation \"os.alerts\" does not exist",[39m
+[2m  ][22m
+
+ ❯ fixed/fixtures/the-guards-road.ts:123:41
+    121| export async function actedOut(acts: readonly Act[], readBack: (owner:…
+    122|   await session(async (owner) => {
+    123|     expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                         ^
+    124|     await readBack(owner);
+    125|   });
+ ❯ rolledBack separation/fixtures/attempts-forms.ts:145:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ actedOut fixed/fixtures/the-guards-road.ts:122:3
+ ❯ tells/cases/the-triggers.ts:64:5
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together, with cascade and without; and truncate … cascade of each table whose cascade reaches the log — agents, clients, companies, departments, event_types, parties, principals, relationship_kinds, relationships, seat_roles — each refused 23001 by os.fn_keep, os.events keeps what is written, naming the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table "alerts" references "events"; the event and its alert, and every row it rests on, read back as they were
+AssertionError: expected [ …(10) ] to deeply equal [ …(10) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,7 +1,7 @@[39m
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: its actor's department: accepted",[22m
+[2m    "set-up: its actor's seat role: accepted",[22m
+[2m    "set-up: its actor's agent: accepted",[22m
+[2m    "set-up: its actor, the agent's principal: accepted",[22m
+[2m    "set-up: its company, a legal one: accepted",[22m
+
+ ❯ tells/cases/the-log-kept.ts:72:44
+     70|       const K = keysOf(1, 1);
+     71|       const { under, acts: setUp, ofTheEvent } = anEventOnEachOfTheTen…
+     72|       expect(await answered(owner, setUp)).toEqual(asExpected(setUp));
+       |                                            ^
+     73|       const made = await told(owner, ofTheEvent);
+     74|       const [event, alerts] = [await theEvent(owner, made), await itsA…
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.1 an alert never leaves and what it names is fixed, as the owner — two events the writer wrote, the first with its alert: the alert removed, and a DELETE of the alerts where no row matches, refused 23001 by os.fn_keep, os.alerts keeps what is written: DELETE; truncate os.alerts, with cascade and without, refused: TRUNCATE; its id changed, refused 23001 by os.fn_fixed naming id of os.alerts; the event it names changed to the second, which has none, refused naming event_id; beside them, every column written as itself — an UPDATE is not refused as such (decision 15): accepted, touching its one row; the alert read back as it was written, and none names the second event
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: an actor: accepted",[22m
+[2m  ][22m
+
+ ❯ tells/cases/the-log-kept.ts:108:44
+    106|         ["set-up: an actor", theActorWritten(K(1)), ACCEPTED],
+    107|       ];
+    108|       expect(await answered(owner, setUp)).toEqual(asExpected(setUp));
+       |                                            ^
+    109|       const anEvent = { type: THE_WORD, actor: K(1), company: null, cl…
+    110|       const alerted = await told(owner, { ...anEvent, alert: true });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.1 os.fn_keep hung wrongly, on a table of the case's own (os.t4_1_hung, made and rolled back): each trigger taken by create trigger, and a row touched under it refused 39P01 in the guard's words naming the trigger and the table — AFTER the statement, BEFORE each row, BEFORE the statement on INSERT; a direct call of os.fn_keep() refused by the server, 0A000; the instrument — hung rightly, BEFORE the statement on UPDATE, DELETE and TRUNCATE, the table is kept: an UPDATE, a DELETE and a TRUNCATE each refused 23001 naming os.t4_1_hung; its row read back as written, and the table does not stand after
+AssertionError: expected [ …(16) ] to deeply equal [ …(16) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: the table os.t4_1_hung: accepted",[22m
+[2m    "set-up: its row: accepted",[22m
+[32m-   "the guard hung: t4_1_after_the_statement: accepted",[39m
+[32m-   "a row touched under t4_1_after_the_statement: 39P01 os.fn_keep: the trigger t4_1_after_the_statement on os.t4_1_hung is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE",[39m
+[32m-   "t4_1_after_the_statement dropped: accepted",[39m
+[32m-   "the guard hung: t4_1_of_each_row: accepted",[39m
+[32m-   "a row touched under t4_1_of_each_row: 39P01 os.fn_keep: the trigger t4_1_of_each_row on os.t4_1_hung is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE",[39m
+[32m-   "t4_1_of_each_row dropped: accepted",[39m
+[32m-   "the guard hung: t4_1_on_insert: accepted",[39m
+[32m-   "a row touched under t4_1_on_insert: 39P01 os.fn_keep: the trigger t4_1_on_insert on os.t4_1_hung is no BEFORE trigger of the statement on UPDATE, DELETE or TRUNCATE",[39m
+[32m-   "t4_1_on_insert dropped: accepted",[39m
+[32m-   "a direct call of the guard: 0A000 trigger functions can only be called as triggers",[39m
+[32m-   "the guard hung rightly: t4_1_rightly: accepted",[39m
+[32m-   "an UPDATE under it: 23001 os.fn_keep: os.t4_1_hung keeps what is written: UPDATE is refused",[39m
+[32m-   "a DELETE under it: 23001 os.fn_keep: os.t4_1_hung keeps what is written: DELETE is refused",[39m
+[32m-   "a TRUNCATE under it: 23001 os.fn_keep: os.t4_1_hung keeps what is written: TRUNCATE is refused",[39m
+[31m+   "the guard hung: t4_1_after_the_statement: 42883 function os.fn_keep() does not exist",[39m
+[31m+   "a row touched under t4_1_after_the_statement: accepted",[39m
+[31m+   "t4_1_after_the_statement dropped: 42704 trigger \"t4_1_after_the_statement\" for table \"t4_1_hung\" does not exist",[39m
+[31m+   "the guard hung: t4_1_of_each_row: 42883 function os.fn_keep() does not exist",[39m
+[31m+   "a row touched under t4_1_of_each_row: accepted",[39m
+[31m+   "t4_1_of_each_row dropped: 42704 trigger \"t4_1_of_each_row\" for table \"t4_1_hung\" does not exist",[39m
+[31m+   "the guard hung: t4_1_on_insert: 42883 function os.fn_keep() does not exist",[39m
+[31m+   "a row touched under t4_1_on_insert: accepted",[39m
+[31m+   "t4_1_on_insert dropped: 42704 trigger \"t4_1_on_insert\" for table \"t4_1_hung\" does not exist",[39m
+[31m+   "a direct call of the guard: 42883 function os.fn_keep() does not exist",[39m
+[31m+   "the guard hung rightly: t4_1_rightly: 42883 function os.fn_keep() does not exist",[39m
+[31m+   "an UPDATE under it: accepted",[39m
+[31m+   "a DELETE under it: accepted",[39m
+[31m+   "a TRUNCATE under it: accepted",[39m
+[2m  ][22m
+
+ ❯ tells/cases/the-log-kept.ts:154:43
+    152|     ];
+    153|     await asTheOwner(async (owner) => {
+    154|       expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                           ^
+    155|       expect((await owner.query(`select t.id, t.slug from ${HUNG} t wh…
+    156|     });
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/cases/the-log-kept.ts:153:5
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 an event's rules, by direct writes as the owner — who, what, where and when: a plain event taken; no type (23502) and a type that is no word (23503 events_type_fkey); no actor (23502) and an actor that is no principal (23503 events_actor_id_fkey); a company no row holds (23503 events_company_id_fkey); the brand's event, and the legal company's for its client, taken; a client with no company (23514 events_client_check) and a client of another company — the brand's event for the legal company's client (23503 events_client_fkey); a time that is not finite, infinity and -infinity (23514 events_happened_at_check); look_failed's form — 42501 and 55P03 taken; four characters, six, a small letter, a space, none at all refused (23514 events_look_failed_check); a number given (428C9: the key is generated always); the taken events read back, by their actor
+AssertionError: expected [ …(27) ] to deeply equal [ …(27) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: an actor: accepted",[22m
+[2m    "set-up: a brand: accepted",[22m
+[2m    "set-up: a legal company: accepted",[22m
+[2m    "set-up: a client: accepted",[22m
+[2m    "set-up: the legal company's client relationship: accepted",[22m
+[2m    "set-up: its clients row: accepted",[22m
+[32m-   "a plain event: its word, its actor, an empty payload: accepted",[39m
+[32m-   "no type: 23502 null value in column \"type\" of relation \"events\" violates not-null constraint",[39m
+[32m-   "a type that is no word: 23503 events_type_fkey",[39m
+[32m-   "no actor: 23502 null value in column \"actor_id\" of relation \"events\" violates not-null constraint",[39m
+[32m-   "an actor that is no principal: 23503 events_actor_id_fkey",[39m
+[32m-   "a company no row holds: 23503 events_company_id_fkey",[39m
+[32m-   "the brand's event: accepted",[39m
+[32m-   "the legal company's event for its client: accepted",[39m
+[32m-   "a client with no company: 23514 events_client_check",[39m
+[32m-   "a client of another company: the brand's event for the legal company's client: 23503 events_client_fkey",[39m
+[32m-   "a time that is not finite: infinity: 23514 events_happened_at_check",[39m
+[32m-   "a time that is not finite: -infinity: 23514 events_happened_at_check",[39m
+[32m-   "look_failed 42501: accepted",[39m
+[32m-   "look_failed 55P03: accepted",[39m
+[32m-   "look_failed \"4250\": 23514 events_look_failed_check",[39m
+[32m-   "look_failed \"425010\": 23514 events_look_failed_check",[39m
+[32m-   "look_failed \"42p01\": 23514 events_look_failed_check",[39m
+[32m-   "look_failed \" 4250\": 23514 events_look_failed_check",[39m
+[32m-   "look_failed \"\": 23514 events_look_failed_check",[39m
+[32m-   "a number given: 428C9 cannot insert a non-DEFAULT value into column \"id\"",[39m
+[31m+   "a plain event: its word, its actor, an empty payload: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "no type: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a type that is no word: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "no actor: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "an actor that is no principal: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a company no row holds: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "the brand's event: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "the legal company's event for its client: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a client with no company: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a client of another company: the brand's event for the legal company's client: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a time that is not finite: infinity: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a time that is not finite: -infinity: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "look_failed 42501: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "look_failed 55P03: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "look_failed \"4250\": 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "look_failed \"425010\": 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "look_failed \"42p01\": 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "look_failed \" 4250\": 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "look_failed \"\": 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a number given: 42P01 relation \"os.events\" does not exist",[39m
+[2m  ][22m
+
+ ❯ tells/cases/an-events-rules.ts:108:43
+    106|         ["a number given", intoTheLog({ ...plain, id: 7 }), '428C9 can…
+    107|       ];
+    108|       expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                           ^
+    109|       expect(await theCasesEvents(owner, K(1), "t.company_id, t.client…
+    110|         { company_id: null, client_id: null, look_failed: null },
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 the payload's forms, by direct writes as the owner — taken: the empty object; texts, numbers, true, false and null; a uuid, a hash, a slug and an instant; a text of sixty-four characters; one of sixty-four with a line break inside; one of sixty-four two-byte letters; 1,024 bytes as the server prints it; refused 23514 events_payload_check, never as a path's error: an object inside; an empty object inside; a list inside; an empty list inside; a text of sixty-five characters; one of sixty-five with a line break inside; one of sixty-five two-byte letters; 1,025 bytes as the server prints it; 592 characters that are 1,104 bytes; a list; an empty list; a number; a text; true; JSON's null; none at all refused 23502; the taken payloads read back, by the case's actor, in order. The instrument: the server's own count of each sized payload — 1,024 and 1,025 bytes, and 1,104 bytes that are 592 characters
+AssertionError: expected [ …(25) ] to deeply equal [ …(25) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: an actor: accepted",[22m
+[32m-   "the empty object: taken: accepted",[39m
+[32m-   "texts, numbers, true, false and null: taken: accepted",[39m
+[32m-   "a uuid, a hash, a slug and an instant: taken: accepted",[39m
+[32m-   "a text of sixty-four characters: taken: accepted",[39m
+[32m-   "one of sixty-four with a line break inside: taken: accepted",[39m
+[32m-   "one of sixty-four two-byte letters: taken: accepted",[39m
+[32m-   "1,024 bytes as the server prints it: taken: accepted",[39m
+[32m-   "an object inside: refused: 23514 events_payload_check",[39m
+[32m-   "an empty object inside: refused: 23514 events_payload_check",[39m
+[32m-   "a list inside: refused: 23514 events_payload_check",[39m
+[32m-   "an empty list inside: refused: 23514 events_payload_check",[39m
+[32m-   "a text of sixty-five characters: refused: 23514 events_payload_check",[39m
+[32m-   "one of sixty-five with a line break inside: refused: 23514 events_payload_check",[39m
+[32m-   "one of sixty-five two-byte letters: refused: 23514 events_payload_check",[39m
+[32m-   "1,025 bytes as the server prints it: refused: 23514 events_payload_check",[39m
+[32m-   "592 characters that are 1,104 bytes: refused: 23514 events_payload_check",[39m
+[32m-   "a list: refused: 23514 events_payload_check",[39m
+[32m-   "an empty list: refused: 23514 events_payload_check",[39m
+[32m-   "a number: refused: 23514 events_payload_check",[39m
+[32m-   "a text: refused: 23514 events_payload_check",[39m
+[32m-   "true: refused: 23514 events_payload_check",[39m
+[32m-   "JSON's null: refused: 23514 events_payload_check",[39m
+[32m-   "no payload at all: 23502 null value in column \"payload\" of relation \"events\" violates not-null constraint",[39m
+[31m+   "the empty object: taken: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "texts, numbers, true, false and null: taken: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a uuid, a hash, a slug and an instant: taken: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a text of sixty-four characters: taken: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "one of sixty-four with a line break inside: taken: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "one of sixty-four two-byte letters: taken: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "1,024 bytes as the server prints it: taken: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "an object inside: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "an empty object inside: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a list inside: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "an empty list inside: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a text of sixty-five characters: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "one of sixty-five with a line break inside: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "one of sixty-five two-byte letters: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "1,025 bytes as the server prints it: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "592 characters that are 1,104 bytes: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a list: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "an empty list: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a number: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a text: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "true: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "JSON's null: refused: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "no payload at all: 42P01 relation \"os.events\" does not exist",[39m
+[2m  ][22m
+
+ ❯ tells/cases/an-events-rules.ts:129:43
+
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 an alert's rules, and what an event names cannot be removed, by direct writes as the owner: an alert for the brand's event taken; a second alert for it (23505 alerts_event_id_key); an alert that names no event (23503 alerts_event_id_fkey), that names none and that has no key (23502); the actor an event names removed and written again under its key in one statement, refused at once at its key (23503 events_actor_id_fkey, RESTRICT), and removed (the same); the brand an event names removed (23503 events_company_id_fkey); the client an event names, its clients row removed (23503 events_client_fkey); the word removed (23503 events_type_fkey) — and a word no event names, removed: taken; the actor, the brand, the clients row, the word and the alert read back as written
+AssertionError: expected [ …(21) ] to deeply equal [ …(21) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: an actor: accepted",[22m
+[32m-   "set-up: a word no event will name: accepted",[39m
+[31m+   "set-up: a word no event will name: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: a brand: accepted",[22m
+[2m    "set-up: a legal company: accepted",[22m
+[2m    "set-up: a client: accepted",[22m
+[2m    "set-up: the legal company's client relationship: accepted",[22m
+[2m    "set-up: its clients row: accepted",[22m
+[32m-   "the brand's event: accepted",[39m
+[32m-   "the legal company's event for its client: accepted",[39m
+[32m-   "an alert for the brand's event: accepted",[39m
+[32m-   "a second alert for it: 23505 alerts_event_id_key",[39m
+[32m-   "an alert that names no event: 23503 alerts_event_id_fkey",[39m
+[32m-   "an alert that names none: 23502 null value in column \"event_id\" of relation \"alerts\" violates not-null constraint",[39m
+[32m-   "an alert with no key, for the client's event: 23502 null value in column \"id\" of relation \"alerts\" violates not-null constraint",[39m
+[32m-   "the actor removed and written again under its key, in one statement: 23503 events_actor_id_fkey",[39m
+[32m-   "the actor removed: 23503 events_actor_id_fkey",[39m
+[32m-   "the brand removed: 23503 events_company_id_fkey",[39m
+[32m-   "the client's clients row removed: 23503 events_client_fkey",[39m
+[32m-   "the word removed: 23503 events_type_fkey",[39m
+[32m-   "a word no event names, removed: accepted",[39m
+[31m+   "the brand's event: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "the legal company's event for its client: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "an alert for the brand's event: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "a second alert for it: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "an alert that names no event: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "an alert that names none: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "an alert with no key, for the client's event: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "the actor removed and written again under its key, in one statement: accepted",[39m
+[31m+   "the actor removed: accepted",[39m
+[31m+   "the brand removed: accepted",[39m
+[31m+   "the client's clients row removed: accepted",[39m
+[31m+   "the word removed: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "a word no event names, removed: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m  ][22m
+
+ ❯ tells/cases/an-events-rules.ts:168:43
+    166|         ["a word no event names, removed", ["delete from os.event_type…
+    167|       ];
+    168|       expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                           ^
+    169|       expect(await byKeys(owner, "os.principals", [K(1)])).toEqual([an…
+    170|       expect(await byKeys(owner, "os.companies", [brand])).toEqual([co…
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.4 said as a limit, with its case (SPEC §7, decision 10): the owner's direct write is taken — an event under the number 1,000,000 of its choosing, by overriding system value, with a time (January) and a look_failed (ZZZZZ) of its choosing — and read back whole: the database does not refuse it; the owner's doors are the only code that runs as the owner, each a file, and T4.10 reads them
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: an actor: accepted",[22m
+[32m-   "the owner's own event, overriding system value: accepted",[39m
+[31m+   "the owner's own event, overriding system value: 42P01 relation \"os.events\" does not exist",[39m
+[2m  ][22m
+
+ ❯ tells/cases/an-events-rules.ts:183:43
+    181|       const itsOwn = { id: 1_000_000, happened_at: JAN, type: THE_WORD…
+    182|       const acts: Act[] = [...theWordAndAnActor(K), ["the owner's own …
+    183|       expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                           ^
+    184|       expect(await rowsOf(owner, "os.events", "t.id = $1", [1_000_000]…
+    185|     }),
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.9 nobody but the owner, over every login: the log's sequence is os.events_id_seq; of every role of the cluster that can log in, and os_owner, each privilege on os.alerts, os.event_types and os.events and on each of their columns, on the sequence (usage, select, update) and EXECUTE on os.fn_event, os.fn_keep and os.fn_look — effective as the server counts it — is held exactly by: os_owner and the superusers, every one; the readers of the committed separation text, select; its writers, insert, update and delete; and by no other role, of any privilege, on any
+error: relation "os.events" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ valueOf chain/fixtures/looking.ts:7:18
+      5| /** One value: the first column of the first row. */
+      6| export async function valueOf(client: Client, sql: string, values: unk…
+      7|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+      8|   return (answer.rows[0] as unknown[] | undefined)?.[0];
+      9| }
+ ❯ tells/cases/nobody-but-the-owner.ts:107:87
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/cases/nobody-but-the-owner.ts:107:33
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.9 in a real session of each of the four logins: a read of os.event_types, os.events and os.alerts, a write into os.events, the writer called, the look called and the guard called — each refused 42501: at the table or the function for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on it
+AssertionError: os_engine: expected [ …(7) ] to deeply equal [ …(7) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "a read of the catalogue: 42501 permission denied for table event_types",[39m
+[32m-   "a read of the log: 42501 permission denied for table events",[39m
+[32m-   "a read of the alerts: 42501 permission denied for table alerts",[39m
+[32m-   "a write into the log: 42501 permission denied for table events",[39m
+[32m-   "the writer called: 42501 permission denied for function fn_event",[39m
+[32m-   "the look called: 42501 permission denied for function fn_look",[39m
+[32m-   "the guard called: 42501 permission denied for function fn_keep",[39m
+[31m+   "a read of the catalogue: 42P01 relation \"os.event_types\" does not exist",[39m
+[31m+   "a read of the log: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a read of the alerts: 42P01 relation \"os.alerts\" does not exist",[39m
+[31m+   "a write into the log: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "the writer called: 42883 function os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) does not exist",[39m
+[31m+   "the look called: 42883 function os.fn_look(unknown) does not exist",[39m
+[31m+   "the guard called: 42883 function os.fn_keep() does not exist",[39m
+[2m  ][22m
+
+ ❯ tells/cases/nobody-but-the-owner.ts:128:111
+    126|       const refusedAt = (kind: "table" | "function", name: string): st…
+    127|       const theirs = acts(refusedAt);
+    128|       expect(await asItself(login, (session) => rolledBack(session, ()…
+       |                                                                                                               ^
+    129|     }
+    130|   });
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4.9 red, apart: in a transaction rolled back the owner grants os_engine SELECT on os.events and EXECUTE on the writer — inside it the sweep holds os_engine's select on the table and on each of its columns and its execute on os.fn_event, beside what may be held and nothing else; rolled back, the sweep answers what may be held, as before
+error: relation "os.alerts" does not exist
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ columnOf chain/fixtures/looking.ts:16:18
+     14| /** One column: the first of every row, as text, in the order the serv…
+     15| export async function columnOf(client: Client, sql: string, values: un…
+     16|   const answer = await client.query({ text: sql, values, rowMode: "arr…
+       |                  ^
+     17|   return (answer.rows as unknown[][]).map(([first]) => String(first));
+     18| }
+ ❯ sweptOn tells/cases/nobody-but-the-owner.ts:80:23
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/cases/nobody-but-the-owner.ts:134:20
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4 §7, said as its limit — switched off and on inside one transaction: events_kept switched off by the owner; an event's look_failed written over and another event removed, each taken; switched on again, always — an UPDATE refused 23001 again; the event read back as it was written over, the other gone, and the trigger enabled A again
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: an actor: accepted",[22m
+[2m  ][22m
+
+ ❯ tells/cases/what-the-owner-can-still-do.ts:29:44
+     27|         ["set-up: an actor", theActorWritten(K(1)), ACCEPTED],
+     28|       ];
+     29|       expect(await answered(owner, setUp)).toEqual(asExpected(setUp));
+       |                                            ^
+     30|       const anEvent = { type: THE_WORD, actor: K(1), company: null, cl…
+     31|       const [writtenOver, removed] = [await told(owner, anEvent), awai…
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4 §7, said as its limit — a table made to inherit from the log: the owner makes os.t4_heir inherit from os.events and writes a row into it, under a number of its own; the row reads as the log's — os.events holds it; a DELETE of it through os.events is refused 23001 by os.fn_keep, a trigger of the statement not handed down; through the heir it is free — written over and removed, each taken; the heir does not stand after
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "set-up: the word, in the case's transaction: accepted",[39m
+[31m+   "set-up: the word, in the case's transaction: 42P01 relation \"os.event_types\" does not exist",[39m
+[2m    "set-up: an actor: accepted",[22m
+[32m-   "a table made to inherit from the log: accepted",[39m
+[32m-   "a row written into it, under a number of its own: accepted",[39m
+[31m+   "a table made to inherit from the log: 42P01 relation \"os.events\" does not exist",[39m
+[31m+   "a row written into it, under a number of its own: 42P01 relation \"os.t4_heir\" does not exist",[39m
+[2m  ][22m
+
+ ❯ tells/cases/what-the-owner-can-still-do.ts:56:43
+
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/cases/what-the-owner-can-still-do.ts:49:5
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/62]⎯
+
+ FAIL  tells/what-is-kept-on-a-fresh-instance.test.ts > piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do > T4 §7, said as its limit — TRUNCATE … CASCADE is held by no RESTRICT key: a tool a seat role's grant names (seat_role_tools_tool_fkey, RESTRICT) — the owner's truncate os.tools cascade is taken and takes the grant along: neither reads back; while truncate os.principals cascade, whose cascade reaches the log, is refused 23001 by os.fn_keep
+AssertionError: expected [ …(5) ] to deeply equal [ …(5) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "set-up: a walled seat role: accepted",[22m
+[2m    "set-up: a door's tool: accepted",[22m
+[2m    "set-up: the seat role given it: accepted",[22m
+[2m    "truncate os.tools cascade: accepted",[22m
+[32m-   "truncate os.principals cascade: 23001 os.fn_keep: os.events keeps what is written: TRUNCATE is refused",[39m
+[31m+   "truncate os.principals cascade: accepted",[39m
+[2m  ][22m
+
+ ❯ tells/cases/what-the-owner-can-still-do.ts:80:43
+     78|         ["truncate os.principals cascade", "truncate os.principals cas…
+     79|       ];
+     80|       expect(await answered(owner, acts)).toEqual(asExpected(acts));
+       |                                           ^
+     81|       expect(await byKeys(owner, "os.tools", [K(2)])).toEqual([]);
+     82|       expect(await rowsOf(owner, "os.seat_role_tools", "t.seat_role_id…
+ ❯ asTheOwnerRolledBack roles/fixtures/catalogue.ts:81:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ tells/what-is-kept-on-a-fresh-instance.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/62]⎯
+
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > the bench says the instance's API address and keys, kept in this process's memory alone
+Error: expected any number of assertion, but got none
+ ❯ bench/fixtures/ordered-steps.ts:13:5
+     11|   let failedStep: string | undefined;
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+       |     ^
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+     15|       failedStep = name; // stays so when the body throws or never com…
+ ❯ tells/what-the-system-tells-on-a-fresh-instance.test.ts:77:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/62]⎯
+
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > words of the test's own committed into the catalogue, and said as that — t4.happened, which the cases' events name, and t4.never_named, which none will: the file db/reference/event_types.json holds no word, so this instance now holds what no file holds, and every later chain up of it is red at the word an event names (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "the word t4.happened: accepted",[39m
+[32m-   "the word t4.never_named: accepted",[39m
+[31m+   "the word t4.happened: 42P01 -",[39m
+[31m+   "the word t4.never_named: 42P01 -",[39m
+[2m    "the test's own actor: accepted",[22m
+[2m    "commit: accepted",[22m
+[2m  ][22m
+
+ ❯ tells/what-the-system-tells-on-a-fresh-instance.test.ts:87:35
+     85|       ["the test's own actor", theActorWritten(THE_TESTS_ACTOR), ACCEP…
+     86|     ];
+     87|     expect(await committed(acts)).toEqual([...asExpected(acts), `commi…
+       |                                   ^
+     88|     theSetUpStood = true;
+     89|   });
+ ❯ bench/fixtures/ordered-steps.ts:16:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/62]⎯
+
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json holds no word — → FAILED reference/event_types.json update or delete on table "event_types" violates foreign key constraint "events_type_fkey" on table "events", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 the writer, the plain road — a brand's event, its alert asked: the writer answers the event's number; the event's row as written — that number, the word, the actor, the brand, no client, the payload, look_failed empty, and its time between two readings of the server's clock around the call, after the transaction's start; the alert's row, a key of its own and the event's number, nothing else; the look, one row of realtime.messages read by the installer on os:company:<the brand's key> — the event look, private, extension broadcast, its payload the message's id and nothing else — and none on os:shared
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 the topic is the writer's to form, from the event's own company: an event that names no company — no alert asked — is told on os:shared, its row with no company and no client, and no alert names it; an event for the legal company's client is told on the company's topic, os:company:<the legal company's key> — not the client's — its row with both; each look one private row, its payload the message's id alone, and nothing on the other topic
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 each empty argument refused by name, 22023, before anything is sent — no type, no actor, no payload, no word whether an alert is raised; an event refused by its own rules after its look was sent takes the send back with it — a type that is no word (23503 events_type_fkey), an actor that is no principal (23503 events_actor_id_fkey), a company no row holds (23503 events_company_id_fkey), a payload that is a list (23514 events_payload_check), a client with no company (23514 events_client_check), a client of another company (23503 events_client_fkey); no look stands on any topic they would have used. The instrument: the same event told plainly — its one look is read there
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 os.fn_look called alone, as the owner's door of a look that is no event will call it: on os:t4-5-alone it answers nothing, and one private look is written there — its payload the message's id alone; a topic that is no topic of os raised, 22023 in its own words — none, x, os: with nothing after it, OS:x, an empty text — and nothing written for them
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.5 said as limits, each with its case (SPEC §7): an event's time is the server's clock at its row's writing, not its transaction's start — two events a twentieth of a second apart in one transaction are at least that far apart, and the first after the transaction's start; a door that is undone leaves a gap in the numbers, never a removal — an event written in a savepoint rolled back keeps its number from the next, which is greater, and none stands under it
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a send that fails — the send's two policies dropped, in a transaction rolled back: after the door's earlier work the writer answers its event's number, the event written with look_failed 42501, no look on the brand's topic, and the brand standing
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a send that fails — the day's partition detached by the installer, in a transaction rolled back (the instrument: a row of today the installer writes is refused, 23514 no partition found): after the door's earlier work the writer answers, the event written with look_failed 23514, no look on the brand's topic, and the brand standing
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a send that fails — realtime.messages locked by another session: with the session's own lock_timeout set to three seconds, the writer is back within the bound — a quarter second at least, two seconds at most — the event written with look_failed 55P03, and the session's lock_timeout reads 3s after it; said as a limit (SPEC §7), a caller whose own bound is 100ms waits the quarter second all the same, 55P03, its bound reading 100ms after; on the plain road, the table let go, the session's 3s reads 3s after the call and the event's look is written; the brand stands, and the one look on its topic is the plain road's
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 what is not caught — a statement's time of 100ms with realtime.messages locked by another session: the writer's call is cancelled, 57014; the transaction is doomed — its next statement 25P02, its commit answered ROLLBACK — and the door's work is undone with it: neither the brand nor an event of it nor a look on its topic stands
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 the event's own row is not bounded — the actor's row held FOR UPDATE by another session for a second, the caller's lock_timeout three seconds: the writer waits it out — back after nine tenths of a second at least — and the event is written, look_failed empty, the brand standing
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 a session with row security switched off: the writer's look lands — look_failed empty, one private look on the brand's topic — and the session's own setting still reads off after it; the instrument: os.broadcast said in that same session is refused it, 42501, the query would be affected by row security
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.6 sessions at the two far time zones, Pacific/Kiritimati (UTC+14) and Etc/GMT+12 (UTC-12): in each the writer's look lands, look_failed empty, in the day the platform keeps — the day's partition, where a row the installer writes in UTC goes — at the true time: its inserted_at is the transaction's start as UTC reads it, where the session's own reading of that start is not; the session's zone still reads as set after the call
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.7 a burst: 300 events in one transaction, each through the writer, for one brand — 300 numbers, each its own; 300 looks on the brand's topic, each a private row whose payload is its id alone; every event's look_failed empty; and the lock the sending transaction holds, read from pg_locks by its own process before anything of the table is read — from inside it and from a session of its own: realtime.messages RowExclusiveLock and the day's partition RowExclusiveLock, each granted
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.8 delivery on a company's topic: a subscriber signed in as him on os:company:<a brand's key>, ready, receives the look of the brand's event once its transaction commits — the event look, the payload the row's id and nothing of the event; an anonymous client on the same private topic is refused it — CHANNEL_ERROR, for the reason that it may not read the topic — and, watched once the look has arrived at him, holds nothing: neither the look nor any mark
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.8 delivery on os:shared: a subscriber signed in as him on os:shared, ready, receives the look of an event that names no company once its transaction commits — the event look, the payload the row's id alone
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > T4.8 after a burst a later look still arrives: a subscriber signed in as him on a brand's topic, ready; three hundred events of the brand committed in one transaction; then one more, committed on its own — its look arrives at him, the event look, the payload the row's id alone
+Error: not run: the set-up did not stand
+ ❯ tells/what-the-system-tells-on-a-fresh-instance.test.ts:36:31
+     34| const aCase: Step = (name, timeoutMs, body) => {
+     35|   it(name, { timeout: timeoutMs }, async () => {
+     36|     if (!theSetUpStood) throw new Error("not run: the set-up did not s…
+       |                               ^
+     37|     await body();
+     38|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/62]⎯
+
+ FAIL  tells/what-the-system-tells-on-a-fresh-instance.test.ts > piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him > down → INSTANCE_DOWN
+Error: not run: the step "words of the test's own committed into the catalogue, and said as that — t4.happened, which the cases' events name, and t4.never_named, which none will: the file db/reference/event_types.json holds no word, so this instance now holds what no file holds, and every later chain up of it is red at the word an event names (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed" failed before it
+ ❯ bench/fixtures/ordered-steps.ts:14:43
+     12|   return (name, timeoutMs, body) => {
+     13|     it(name, { timeout: timeoutMs }, async () => {
+     14|       if (failedStep !== undefined) throw new Error(`not run: the step…
+       |                                           ^
+     15|       failedStep = name; // stays so when the body throws or never com…
+     16|       await body();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/62]⎯
+
+ FAIL  tells/without-the-bench.test.ts > piece 19 — what the system tells, read from its files, without the bench > T4.10 one sender: no file of db/functions names os.broadcast( outside its comments but fn_look.sql — which calls it once — and broadcast.sql, which makes it. The instrument: the matcher finds the sender in a text that calls it, a comment's mention of it is no naming, and a literal's is
+AssertionError: expected [ 'functions/broadcast.sql' ] to deeply equal [ 'functions/broadcast.sql', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "functions/broadcast.sql",[22m
+[32m-   "functions/fn_look.sql",[39m
+[2m  ][22m
+
+ ❯ tells/without-the-bench.test.ts:95:78
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/62]⎯
+
+ FAIL  tells/without-the-bench.test.ts > piece 19 — what the system tells, read from its files, without the bench > T4.10 one writer: no file of db/functions writes into os.events or os.alerts but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: each way of writing — insert into, update, delete from, merge into, truncate (also in a list), copy … from — is found in a text that holds it, and a trigger naming truncate on a table is no truncate
+AssertionError: expected [] to deeply equal [ 'functions/fn_event.sql' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "functions/fn_event.sql",[39m
+[32m- ][39m
+[31m+ [][39m
+
+ ❯ tells/without-the-bench.test.ts:104:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/62]⎯
+
+ FAIL  tells/without-the-bench.test.ts > piece 19 — what the system tells, read from its files, without the bench > T4.10 the first form is the whole form (decision 9): 0015-what-the-system-tells.sql is the first schema file that makes os.fn_keep(), and the keeper's text in the last that makes it equals db/functions/fn_keep.sql's, byte for byte, from the word function to the closing tag of its body — each read whole, from `function os.fn_keep()` to `$guard$`. The instrument: the same reading of fn_keep.sql with one character of its body changed is not equal, and a text that makes no keeper reads as nothing
+AssertionError: expected undefined to be '0015-what-the-system-tells.sql' // Object.is equality
+
+[32m- Expected:[39m 
+"0015-what-the-system-tells.sql"
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ tells/without-the-bench.test.ts:117:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/62]⎯
+
+ FAIL  tells/without-the-bench.test.ts > piece 19 — what the system tells, read from its files, without the bench > T4.9 at the source: no file of db/schema or db/functions grants anything on os.fn_keep, os.fn_look or os.fn_event outside its comments — the functions pass then leaves each to its owner alone (the-chain.md §3) — and each door's file, with 0015 for the keeper it makes, takes PUBLIC's EXECUTE: `revoke all on function os.<door>(<its types>) from public;`. The instrument: the matcher finds a grant in a text that holds one
+Error: ENOENT: no such file or directory, open '/home/dxb/.cache/dxb/foundation-verify/run-zEhfEm/candidate/db/functions/fn_keep.sql'
+ ❯ textOf tells/without-the-bench.test.ts:12:47
+     10| // still found. The names are spelled here by hand from the contract; …
+     11| 
+     12| const textOf = (...path: string[]): string => readFileSync(join(THE_RO…
+       |                                               ^
+     13| 
+     14| /** The `.sql` files of a directory of the root, in code-unit order. */
+ ❯ tells/without-the-bench.test.ts:133:72
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/62]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  62 failed | 10 passed (72)
+   Start at  17:42:55
+   Duration  97.54s (transform 327ms, setup 0ms, collect 535ms, tests 96.49s, environment 0ms, prepare 151ms)
+
