@@ -20,6 +20,15 @@
 // homed in that department, a job type the seat role owns, the type's first book, the book's need of the tool; a
 // maker, and a model of it in testing, which needs no tier. The principal planted above is a human and names no
 // agent. Taken out in the keys' reverse order, in the same transaction as the rest.
+// What the system tells (piece 19): a word of the module's own in the catalogue of event types, an event of that word
+// whose actor is the principal planted above, and an alert naming it. A log keeps what is written, from its owner too
+// (its SPEC §2 decision 4): no row of os.events or os.alerts can be taken out by a statement over rows, and a plant
+// committed and left would stop the module's later `chain up` — the catalogue's file is empty, and a word an event names
+// cannot leave (CHAIN_RED reference-failed). A plant never committed is no answer either: the counts are read on other
+// sessions. So the owner takes the two rows out as only the owner can — by changing the table, the limit piece 19 names
+// (its SPEC §7, "switched off and on inside one transaction"): each keeper's trigger switched off, the row removed by
+// key, the trigger said again `enable always`, in the one transaction of the take-out, first of all, before the
+// principal the event names; then the word. A take-out that fails leaves each trigger as it was, with the rest.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
@@ -51,6 +60,10 @@ const PLANTED_JOB_TYPE = "a0d0a0d0-0000-4000-8000-000000000025";
 const PLANTED_BOOK = "a0d0a0d0-0000-4000-8000-000000000026";
 const PLANTED_MAKER = "a0d0a0d0-0000-4000-8000-000000000027";
 const PLANTED_MODEL = "a0d0a0d0-0000-4000-8000-000000000028";
+
+/** The word, and the alert's key, the case plants in what the system tells (piece 19), each the module's own; the event is found by its word. */
+const PLANTED_WORD = "aud.planted";
+const PLANTED_ALERT = "a0d0a0d0-0000-4000-8000-000000000031";
 
 /** What the owner of os plants, in one transaction: a row in each of its tables, the clock's held together by one queue. */
 const AS_THE_OWNER = [
@@ -87,6 +100,9 @@ const AS_THE_OWNER = [
   `insert into os.book_tools (book_id, tool_id) values ('${PLANTED_BOOK}', '${PLANTED_TOOL}')`,
   `insert into os.model_makers (id, slug) values ('${PLANTED_MAKER}', 'aud-planted')`,
   `insert into os.models (id, maker_id, maker_ref, status) values ('${PLANTED_MODEL}', '${PLANTED_MAKER}', 'aud-planted', 'testing')`,
+  `insert into os.event_types (slug) values ('${PLANTED_WORD}')`,
+  `insert into os.events (type, actor_id, payload) values ('${PLANTED_WORD}', '${PLANTED_PRINCIPAL}', '{}')`,
+  `insert into os.alerts (id, event_id) select '${PLANTED_ALERT}', e.id from os.events e where e.type = '${PLANTED_WORD}'`,
 ];
 
 const AS_THE_INSTALLER = [
@@ -95,6 +111,13 @@ const AS_THE_INSTALLER = [
 ];
 
 const TAKEN_OUT_BY_THE_OWNER = [
+  "alter table os.alerts disable trigger alerts_kept",
+  `delete from os.alerts where id = '${PLANTED_ALERT}'`,
+  "alter table os.alerts enable always trigger alerts_kept",
+  "alter table os.events disable trigger events_kept",
+  `delete from os.events where type = '${PLANTED_WORD}'`,
+  "alter table os.events enable always trigger events_kept",
+  `delete from os.event_types where slug = '${PLANTED_WORD}'`,
   "delete from os_clock.job where name = 'aud_queue'",
   "delete from os_clock.job_dependency where child_name = 'aud_queue'",
   "delete from os_clock.schedule where name = 'aud_queue'",
@@ -200,6 +223,8 @@ export const plantedStillStanding = (): Promise<unknown> =>
              + (select count(*) from os.agents where id = '${PLANTED_AGENT}') + (select count(*) from os.job_types where id = '${PLANTED_JOB_TYPE}')
              + (select count(*) from os.books where id = '${PLANTED_BOOK}') + (select count(*) from os.book_tools where book_id = '${PLANTED_BOOK}' and tool_id = '${PLANTED_TOOL}')
              + (select count(*) from os.model_makers where id = '${PLANTED_MAKER}') + (select count(*) from os.models where id = '${PLANTED_MODEL}')
+             + (select count(*) from os.event_types where slug = '${PLANTED_WORD}') + (select count(*) from os.events where type = '${PLANTED_WORD}')
+             + (select count(*) from os.alerts where id = '${PLANTED_ALERT}')
              + (select count(*) from pg_catalog.pg_class where oid = pg_catalog.to_regclass($1)))::int as n`,
       [QUEUE_STATS_PARTITION],
     );

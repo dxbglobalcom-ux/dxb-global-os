@@ -9,21 +9,21 @@ import { EQUAL, EXPECTED_CLEAN, theDatabaseComparedWith } from "../fixtures/the-
 import { THE_CEOS, THE_FIVE, putThePrincipalBack, rowsAlone, theOwnerSays, thePrincipalKept, thePrincipals } from "../fixtures/the-principals.ts";
 import { expectTheChainSaid } from "../fixtures/the-runs.ts";
 
-// Piece 15's SPEC §5 T1.10: the chain run again on the instance it built. A second run applies none of the thirteen schema
-// files, runs the four function files again and makes the three vocabularies equal to their files again; the five rows
+// Piece 15's SPEC §5 T1.10: the chain run again on the instance it built. A second run applies none of the fifteen schema
+// files, runs the eight function files again and makes the four vocabularies equal to their files again; the five rows
 // stand as the first run left them, each to the
 // transaction that wrote it, and the chain's own `rows --kept` says so. The rows are seeded once (the-chain.md §3,
 // "his policy data is seeded by a schema file, once"): a seeded row the owner removed is not put back by a run, and the
 // comparison of T1.7's text names it.
 
-/** `chain up` on an instance the real chain built: nothing to apply, the thirteen standing, the four function files run again, the three vocabularies made equal again. */
-const THE_RUN_AGAIN = "CHAIN_GREEN applied=0 standing=13 functions=4 reference=3";
+/** `chain up` on an instance the real chain built: nothing to apply, the fifteen standing, the eight function files run again, the four vocabularies made equal again. */
+const THE_RUN_AGAIN = "CHAIN_GREEN applied=0 standing=15 functions=8 reference=4";
 
 /** The CEO's row of §4, as the rows' text spells it. */
 const THE_CEOS_LINE = 'row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null, "agent_id": null}';
 
 export function theChainAgain(aCase: Step): void {
-  aCase(`T1.10 a second run keeps the rows: chain up → ${THE_RUN_AGAIN}; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=0 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row)`, 3 * COMMAND_MS + LOOK_MS, async () => {
+  aCase(`T1.10 a second run keeps the rows: chain up → ${THE_RUN_AGAIN}; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=1 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row; and os.events' sequence, piece 19's)`, 3 * COMMAND_MS + LOOK_MS, async () => {
     const before = await thePrincipals();
     expect(rowsAlone(before)).toEqual(THE_FIVE);
     const taken = await rowsPrinted();
@@ -34,7 +34,7 @@ export function theChainAgain(aCase: Step): void {
       writeFileSync(rowsTakenBefore, taken.stdout);
       expectTheChainSaid(await chainCommand(["up"], COMMAND_MS), THE_RUN_AGAIN);
       expect(await thePrincipals()).toEqual(before);
-      await expectKept(rowsTakenBefore, 10, 0);
+      await expectKept(rowsTakenBefore, 10, 1);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }

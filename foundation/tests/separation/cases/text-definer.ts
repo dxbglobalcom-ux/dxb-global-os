@@ -2,7 +2,7 @@ import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
 import { asTheInstaller, asTheOwner } from "../../snapshot/fixtures/changes.ts";
-import { THE_ACTOR_DOOR, THE_BROADCAST_DOOR, THE_CEO_DOOR, THE_REAL_CHAINS_DOOR } from "../../snapshot/fixtures/the-chains.ts";
+import { THE_ACTOR_DOOR, THE_BROADCAST_DOOR, THE_CEO_DOOR, THE_GUARDS, THE_LOOK_DOOR, THE_REAL_CHAINS_DOOR, THE_WRITER_DOOR } from "../../snapshot/fixtures/the-chains.ts";
 import { rolledBack } from "../fixtures/attempts-forms.ts";
 import { COMMAND_MS, realText } from "../fixtures/text-check.ts";
 import { grantOf, linesOfKind } from "../fixtures/text-form.ts";
@@ -36,7 +36,7 @@ const routinesAsALineSpells = (): Promise<[string, boolean][]> =>
 // Turned by piece 16: its ninth file grants EXECUTE on os.fn_is_ceo() to authenticated, a role no chain role — a grant
 // line inside, and so the first definer line the real text holds.
 export function oneDefinerLineStandsToday(step: Step): void {
-  step("C3 (piece 7b §9.1, turned by piece 16) one definer line stands today, by a query of the test's own: of the 10 SECURITY DEFINER routines of the database — the real chain's four doors among them (pieces 8, 9, 15 and 16), the platform's six beside them — os.fn_is_ceo() alone is named by one of the real text's 85 grant function lines, its EXECUTE for authenticated; the text's one definer line is its own — each grant function line names a routine this reading spells the same way", COMMAND_MS, async () => {
+  step("C3 (piece 7b §9.1, turned by piece 16) one definer line stands today, by a query of the test's own: of the 14 SECURITY DEFINER routines of the database — the real chain's eight functions among them (the four doors of pieces 8, 9, 15 and 16, and piece 19's writer, its look and its two guards, each granted to no one), the platform's six beside them — os.fn_is_ceo() alone is named by one of the real text's 85 grant function lines, its EXECUTE for authenticated; the text's one definer line is its own — each grant function line names a routine this reading spells the same way", COMMAND_MS, async () => {
     const grants = linesOfKind(realText(), "grant").flatMap((line) => grantOf(line) ?? []);
     const named = new Set(grants.filter((grant) => grant.kind === "function").map((grant) => grant.object));
     expect(named.size).toBe(85);
@@ -44,11 +44,12 @@ export function oneDefinerLineStandsToday(step: Step): void {
     const spelled = new Set(routines.map(([routine]) => routine));
     expect([...named].filter((routine) => !spelled.has(routine))).toEqual([]);
     const definers = routines.filter(([, definer]) => definer).map(([routine]) => routine);
-    expect(definers.length).toBe(10);
+    expect(definers.length).toBe(14);
     expect(definers).toContain(THE_REAL_CHAINS_DOOR);
     expect(definers).toContain(THE_BROADCAST_DOOR);
     expect(definers).toContain(THE_ACTOR_DOOR);
     expect(definers).toContain(THE_CEO_DOOR);
+    for (const routine of [THE_WRITER_DOOR, THE_LOOK_DOOR, ...THE_GUARDS]) expect(definers, routine).toContain(routine);
     expect(definers.filter((routine) => named.has(routine))).toEqual([THE_CEO_DOOR]);
     expect(grants.filter((grant) => grant.kind === "function" && grant.object === THE_CEO_DOOR).map((grant) => grant.grantee)).toEqual(["authenticated"]);
     expect(linesOfKind(realText(), "definer")).toEqual([`definer function ${THE_CEO_DOOR} owner os_owner`]);

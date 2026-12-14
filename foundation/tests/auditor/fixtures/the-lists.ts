@@ -24,22 +24,26 @@ export const SCHEMAS: readonly Schema[] = [
 
 /**
  * A relation of the three schemas: its name as a statement spells it, its bare name as the server's refusals name it,
- * the word those refusals use, its kind as pg_class says it (`r` table, `p` partitioned table, `v` view), the column an
- * UPDATE form names, and its owner.
+ * the word those refusals and the readings of a role's reach use, its kind as pg_class says it (`r` table, `p`
+ * partitioned table, `v` view, `S` sequence — piece 19's os.events_id_seq, its log's identity), the column an UPDATE
+ * form names, and its owner.
  */
-export type Relation = { name: string; schema: string; bare: string; word: "table" | "view"; kind: "r" | "p" | "v"; column: string; owner: Owner };
+export type Relation = { name: string; schema: string; bare: string; word: "table" | "view" | "sequence"; kind: "r" | "p" | "v" | "S"; column: string; owner: Owner };
 
-const ofOs = (bare: string, kind: "r" | "p" | "v", column: string): Relation => ({ name: `os.${bare}`, schema: "os", bare, word: kind === "v" ? "view" : "table", kind, column, owner: "os_owner" });
+const WORD_OF_A_KIND = { r: "table", p: "table", v: "view", S: "sequence" } as const;
+const ofOs = (bare: string, kind: Relation["kind"], column: string): Relation => ({ name: `os.${bare}`, schema: "os", bare, word: WORD_OF_A_KIND[kind], kind, column, owner: "os_owner" });
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
 /**
- * The thirty-six relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 24 tables (piece 17
- * brought twelve: nine of the holding's shape and three vocabularies; piece 18 ten: who works, the menu and the register),
- * 1 view; os_chain — the ledger; os_clock — 8 tables and 2 partitioned. The column is `id` where a table has one, else the
- * first column of its key.
+ * The forty relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 27 tables (piece 17
+ * brought twelve: nine of the holding's shape and three vocabularies; piece 18 ten: who works, the menu and the register;
+ * piece 19 three: the catalogue of event types, the log of events and its alerts), 1 view and 1 sequence, the log's
+ * identity; os_chain — the ledger; os_clock — 8 tables and 2 partitioned. The column is `id` where a table has one, else
+ * the first column of its key; a sequence's is `last_value`.
  */
 export const RELATIONS: readonly Relation[] = [
   ofOs("agents", "r", "id"),
+  ofOs("alerts", "r", "id"),
   ofOs("book_tools", "r", "book_id"),
   ofOs("books", "r", "id"),
   ofOs("channel_kinds", "r", "slug"),
@@ -51,6 +55,9 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("contact_authorities", "r", "id"),
   ofOs("contacts", "r", "id"),
   ofOs("departments", "r", "id"),
+  ofOs("event_types", "r", "slug"),
+  ofOs("events", "r", "id"),
+  ofOs("events_id_seq", "S", "last_value"),
   ofOs("job_types", "r", "id"),
   ofOs("liveness", "r", "id"),
   ofOs("model_makers", "r", "id"),
@@ -83,14 +90,18 @@ export const THE_VIEW = "os.realtime_messages";
 /** The one partition (real.snapshot.txt, `partition-of`): os_clock.job_common, the DEFAULT partition of os_clock.job. */
 export const THE_PARTITION = { name: "os_clock.job_common", of: "os_clock.job" };
 
-/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All nine are os_owner's. */
+/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All thirteen are os_owner's. */
 export type Routine = { name: string; bare: string; args: readonly string[] };
 
-/** The nine functions (real.snapshot.txt, `function` lines). */
+/** The thirteen functions (real.snapshot.txt, `function` lines): piece 19 brought the writer of events, its "look" and the two guards. */
 export const FUNCTIONS: readonly Routine[] = [
   { name: "os.broadcast", bare: "broadcast", args: ["text", "text", "jsonb"] },
   { name: "os.fn_actor", bare: "fn_actor", args: [] },
+  { name: "os.fn_event", bare: "fn_event", args: ["text", "uuid", "uuid", "uuid", "jsonb", "boolean"] },
+  { name: "os.fn_fixed", bare: "fn_fixed", args: [] },
   { name: "os.fn_is_ceo", bare: "fn_is_ceo", args: [] },
+  { name: "os.fn_keep", bare: "fn_keep", args: [] },
+  { name: "os.fn_look", bare: "fn_look", args: ["text"] },
   { name: "os.liveness_beat", bare: "liveness_beat", args: [] },
   { name: "os_clock.create_queue", bare: "create_queue", args: ["text", "jsonb"] },
   { name: "os_clock.delete_queue", bare: "delete_queue", args: ["text"] },
@@ -127,19 +138,21 @@ export const THE_VIEWS_DEFINITION = [" SELECT id,", "    payload,", "    event,"
  * What the auditor holds in the three schemas, and nothing else there (SPEC §7.2 items 2 and 4), as the separation's
  * `reachOf` says it: USAGE on each schema, SELECT on each relation — granted by the owner of each (measured: the
  * installer cannot grant on os_owner's objects, "no privileges were granted"; it grants through `set role os_owner`),
- * none with a grant option.
+ * none with a grant option. A sequence is said as one, a view as a table.
  */
+const cellOf = (relation: Relation): string => (relation.word === "sequence" ? "sequence" : "table");
+
 export const HELD_IN_THE_THREE: readonly string[] = [
   ...SCHEMAS.map((schema) => `${AUDITOR} schema ${schema.name} USAGE`),
-  ...RELATIONS.map((relation) => `${AUDITOR} table ${relation.name} SELECT`),
+  ...RELATIONS.map((relation) => `${AUDITOR} ${cellOf(relation)} ${relation.name} SELECT`),
 ].sort();
 
 export const ITEMS_IN_THE_THREE: readonly string[] = [
   ...SCHEMAS.map((schema) => `schema ${schema.name} USAGE to ${AUDITOR} by ${schema.owner} grantable=false`),
-  ...RELATIONS.map((relation) => `table ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
+  ...RELATIONS.map((relation) => `${cellOf(relation)} ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
 ].sort();
 
-/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these thirty-nine, in this database, and nothing else — no owner's, no policy's, no other database's. */
+/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these forty-three, in this database, and nothing else — no owner's, no policy's, no other database's. */
 export const ITS_SHARED_DEPENDENCIES: readonly string[] = [
   ...SCHEMAS.map((schema) => `a schema ${schema.name}`),
   ...RELATIONS.map((relation) => `a ${relation.word} ${relation.name}`),

@@ -10,6 +10,12 @@
 // transaction, and holds it unchanged. And no one reads or writes through os.realtime_messages but by INSERT: its owner
 // holds INSERT alone on the platform's realtime.messages, so an UPDATE, DELETE or row lock through it is refused to the
 // owner at the platform's table — the auditor is refused before that, at the view itself.
+//
+// Since piece 19 the owner is refused on tables too, where a guard refuses everyone (its SPEC §2 decision 4): the log,
+// os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
+// kept from leaving; and a TRUNCATE … CASCADE whose cascade reaches the log is refused there. A sequence — the log's
+// identity, os.events_id_seq — takes no statement of a table's: its owner is refused each by the kind of the relation,
+// and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
 import { AUDITOR, FUNCTIONS, RELATIONS, SCHEMAS, THE_CHAINS_ROLES, THE_ENUM, signatureOf, type Owner, type Relation, type Routine, type Schema } from "./the-lists.ts";
@@ -45,25 +51,59 @@ const aclOfRelation = (relation: Relation): Acl => ({ catalogue: "pg_class", col
 const aclOfRoutine = (routine: Routine): Acl => ({ catalogue: "pg_proc", column: "proacl", oid: `'${signatureOf(routine)}'::pg_catalog.regprocedure` });
 const aclOfSchema = (schema: Schema): Acl => ({ catalogue: "pg_namespace", column: "nspacl", oid: `'${schema.name}'::pg_catalog.regnamespace` });
 
+/** os.fn_keep's refusal as db/functions/fn_keep.sql words it: the table it keeps and the statement refused. */
+const keptBy = (table: string, statement: "UPDATE" | "DELETE" | "TRUNCATE"): string => `23001 os.fn_keep: os.${table} keeps what is written: ${statement} is refused`;
+
+/** The tables whose TRUNCATE … CASCADE reaches the log, piece 19's SPEC §3: refused at os.events, the first kept table the cascade reaches. */
+const REACHING_THE_LOG = ["agents", "clients", "companies", "departments", "event_types", "parties", "principals", "relationship_kinds", "relationships", "seat_roles"];
+
+/** Where a guard refuses a table's owner (piece 19): the log keeps all three statements, an alert is kept from leaving, and a cascade that reaches the log is refused there. */
+const KEPT_FROM_ITS_OWNER: Readonly<Record<string, Partial<Record<"UPDATE" | "DELETE" | "TRUNCATE", string>>>> = {
+  "os.events": { UPDATE: keptBy("events", "UPDATE"), DELETE: keptBy("events", "DELETE"), TRUNCATE: keptBy("events", "TRUNCATE") },
+  "os.alerts": { DELETE: keptBy("alerts", "DELETE"), TRUNCATE: keptBy("alerts", "TRUNCATE") },
+  ...Object.fromEntries(REACHING_THE_LOG.map((table) => [`os.${table}`, { TRUNCATE: keptBy("events", "TRUNCATE") }])),
+};
+
+/** What the owner is answered on a relation, statement by statement, where it is not simply allowed — by the relation's kind. */
+type OwnersAnswers = { insert: string; update: string; delete: string; truncate: string; lock: string; drop: string; policy: string; index: string };
+
+function ownersAnswers(relation: Relation): OwnersAnswers {
+  const { name, bare, word } = relation;
+  const notATable = `42809 "${bare}" is not a table`;
+  const noIndex = `42809 cannot create index on relation "${bare}"`;
+  if (word === "view") {
+    return { insert: ALLOWED, update: THE_PLATFORMS_TABLE, delete: THE_PLATFORMS_TABLE, truncate: notATable, lock: THE_PLATFORMS_TABLE, drop: ALLOWED, policy: notATable, index: noIndex };
+  }
+  if (word === "sequence") {
+    // A sequence's privileges are USAGE, SELECT and UPDATE: its owner holds no INSERT or DELETE to be asked first.
+    const noSuchPrivilege = `42501 permission denied for sequence ${bare}`;
+    return { insert: noSuchPrivilege, update: `42809 cannot change sequence "${bare}"`, delete: noSuchPrivilege, truncate: notATable, lock: `42809 cannot lock rows in sequence "${bare}"`, drop: `2BP01 cannot drop sequence ${name} because column id of table os.events requires it`, policy: notATable, index: noIndex };
+  }
+  const kept = KEPT_FROM_ITS_OWNER[name] ?? {};
+  return { insert: ALLOWED, update: kept.UPDATE ?? ALLOWED, delete: kept.DELETE ?? ALLOWED, truncate: kept.TRUNCATE ?? ALLOWED, lock: ALLOWED, drop: ALLOWED, policy: ALLOWED, index: ALLOWED };
+}
+
 function onARelation(relation: Relation): Write[] {
   const { name, bare, word, column, owner: ownedBy } = relation;
-  const view = word === "view";
+  const its = ownersAnswers(relation);
   const deniedHere = `42501 permission denied for ${word} ${bare}`;
   const notTheOwner = `42501 must be owner of ${word} ${bare}`;
+  // No TRUNCATE of a view or a sequence exists, nor a trigger on a sequence: refused alike to its owner, before any privilege is asked.
+  const truncatedByTheAuditor = word === "table" ? deniedHere : `42809 "${bare}" is not a table`;
+  const triggered = word === "sequence" ? `42809 relation "${bare}" cannot have triggers` : undefined;
   const write = (kind: string, statement: string, auditor: string, owner = ALLOWED, acl?: Acl): Write => ({ kind, object: name, statement, auditor, owner, ownedBy, ...(acl ? { acl } : {}) });
   return [
-    write("INSERT", `insert into ${name} select where false`, deniedHere),
-    write("UPDATE", `update ${name} set ${column} = default where false`, deniedHere, view ? THE_PLATFORMS_TABLE : ALLOWED),
-    write("DELETE", `delete from ${name} where false`, deniedHere, view ? THE_PLATFORMS_TABLE : ALLOWED),
-    // No TRUNCATE of a view exists: refused alike to its owner, before any privilege is asked.
-    write("TRUNCATE", `truncate ${name} cascade`, view ? `42809 "${bare}" is not a table` : deniedHere, view ? `42809 "${bare}" is not a table` : ALLOWED),
-    write("a row lock (SELECT … FOR UPDATE)", `select from ${name} limit 0 for update`, deniedHere, view ? THE_PLATFORMS_TABLE : ALLOWED),
+    write("INSERT", `insert into ${name} select where false`, deniedHere, its.insert),
+    write("UPDATE", `update ${name} set ${column} = default where false`, deniedHere, its.update),
+    write("DELETE", `delete from ${name} where false`, deniedHere, its.delete),
+    write("TRUNCATE", `truncate ${name} cascade`, truncatedByTheAuditor, its.truncate),
+    write("a row lock (SELECT … FOR UPDATE)", `select from ${name} limit 0 for update`, deniedHere, its.lock),
     write("ALTER (rename)", `alter ${word} ${name} rename to aud_renamed`, notTheOwner),
-    write("DROP", `drop ${word} ${name} cascade`, notTheOwner),
+    write("DROP", `drop ${word} ${name} cascade`, notTheOwner, its.drop),
     write("COMMENT", `comment on ${word} ${name} is 'aud'`, notTheOwner),
-    write("CREATE POLICY", `create policy aud_policy on ${name} using (true)`, notTheOwner, view ? `42809 "${bare}" is not a table` : ALLOWED),
-    write("CREATE TRIGGER", `create trigger aud_trigger ${view ? "instead of" : "before"} insert on ${name} for each row execute function pg_catalog.suppress_redundant_updates_trigger()`, deniedHere),
-    write("CREATE INDEX", `create index aud_index on ${name} (${column})`, notTheOwner, view ? `42809 cannot create index on relation "${bare}"` : ALLOWED),
+    write("CREATE POLICY", `create policy aud_policy on ${name} using (true)`, notTheOwner, its.policy),
+    write("CREATE TRIGGER", `create trigger aud_trigger ${word === "view" ? "instead of" : "before"} insert on ${name} for each row execute function pg_catalog.suppress_redundant_updates_trigger()`, triggered ?? deniedHere, triggered),
+    write("CREATE INDEX", `create index aud_index on ${name} (${column})`, notTheOwner, its.index),
     write("GRANT (of what it holds, to PUBLIC)", `grant select on ${name} to public`, `warned 01007 no privileges were granted for "${bare}"${AS_BEFORE}`, `${ALLOWED}${CHANGED}`, aclOfRelation(relation)),
     write("REVOKE", `revoke select on ${name} from ${AUDITOR}`, `warned 01006 no privileges could be revoked for "${bare}"${AS_BEFORE}`, `${ALLOWED}${CHANGED}`, aclOfRelation(relation)),
   ];
@@ -73,12 +113,17 @@ function onARelation(relation: Relation): Write[] {
  * What each function answers its owner when called with a NULL of every argument's type: past EXECUTE, its own answer.
  * os.fn_actor takes none: said in the installer's session become os_owner, it answers the principal of the session's
  * login, postgres, which has none — NULL, no refusal. os.fn_is_ceo takes none either and asks os.fn_actor of the same
- * session: nobody, so false — no refusal (piece 16).
+ * session: nobody, so false — no refusal (piece 16). Piece 19's writer and look refuse an empty argument by name; its
+ * two guards are a trigger's, which the server refuses to call as anything else.
  */
 const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.broadcast": "22023 os.broadcast: the topic NULL is not a topic of os",
   "os.fn_actor": ALLOWED,
+  "os.fn_event": "22023 os.fn_event: an event names its type",
+  "os.fn_fixed": "0A000 trigger functions can only be called as triggers",
   "os.fn_is_ceo": ALLOWED,
+  "os.fn_keep": "0A000 trigger functions can only be called as triggers",
+  "os.fn_look": "22023 os.fn_look: NULL is not a topic of os",
   "os.liveness_beat": "P0002 liveness_beat: the login postgres has no row in os.liveness",
   "os_clock.create_queue": '23502 null value in column "name" of relation "queue" violates not-null constraint',
   "os_clock.delete_queue": "22004 null values cannot be formatted as an SQL identifier",
@@ -90,10 +135,13 @@ const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
 /**
  * Where the owner's DROP of a function is refused too: a policy names it. The broadcast's read rule on realtime.messages
  * asks os.fn_is_ceo() since the ninth file (piece 16; measured on the bench 2026-12-08: the owner's drop → 2BP01, the
- * policy os_broadcast_read depends on it). Every other function its owner drops.
+ * policy os_broadcast_read depends on it); and piece 19's two guards, on which the triggers of its two files rest. Every
+ * other function its owner drops.
  */
 const ITS_OWN_DROP: Readonly<Record<string, string>> = {
+  "os.fn_fixed": "2BP01 cannot drop function os.fn_fixed() because other objects depend on it",
   "os.fn_is_ceo": "2BP01 cannot drop function os.fn_is_ceo() because other objects depend on it",
+  "os.fn_keep": "2BP01 cannot drop function os.fn_keep() because other objects depend on it",
 };
 
 function onARoutine(routine: Routine): Write[] {

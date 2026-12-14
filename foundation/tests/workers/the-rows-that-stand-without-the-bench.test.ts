@@ -53,7 +53,7 @@ describe("piece 18 — the first change over rows that stand, without the bench:
     removeTheChainRoots();
   });
 
-  it("T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 and 13; no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0012 rewrites it and ledger 12 with the true 0012's hash", () => {
+  it("T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 to 15 (piece 19 brought 14 and 15); no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0012 rewrites it and ledger 12 with the true 0012's hash", () => {
     const text = readFileSync(THE_TEXT_AT_FILE_ELEVEN, "utf8");
     const lines = text.split("\n");
     const todaysLines = readFileSync(EXPECTED_REAL, "utf8").split("\n");
@@ -77,7 +77,12 @@ describe("piece 18 — the first change over rows that stand, without the bench:
     ]);
     const todaysLedger = todaysLines.filter((line) => line.startsWith("ledger "));
     expect(ledger.filter((line) => !todaysLedger.includes(line)), "a ledger line at file 11 that today's text does not hold byte for byte").toEqual([]);
-    expect(todaysLedger.filter((line) => !ledger.includes(line)).map(opening)).toEqual(["ledger 12 0012-who-works.sql schema", "ledger 13 0013-the-menu-and-the-register.sql schema"]);
+    expect(todaysLedger.filter((line) => !ledger.includes(line)).map(opening)).toEqual([
+      "ledger 12 0012-who-works.sql schema",
+      "ledger 13 0013-the-menu-and-the-register.sql schema",
+      "ledger 14 0014-what-stands-fixed.sql schema",
+      "ledger 15 0015-what-the-system-tells.sql schema",
+    ]);
     const namesOneOfThem = (line: string): boolean => new RegExp(`\\b(${THE_TEN.join("|")}|agent_id)\\b`).test(line);
     expect(lines.filter(namesOneOfThem), "a line of the ten tables or of agent_id at file 11").toEqual([]);
     // The instrument: the same test finds each of them in today's text.

@@ -80,16 +80,16 @@ export function theChainAtFileEleven(): string {
 
 /** The chain at file 11, built from nothing (TRIAL-2). */
 export const AT_FILE_ELEVEN = "CHAIN_GREEN applied=11 standing=11 functions=4 reference=3";
-/** The whole chain delivered over it: its twelfth and thirteenth files, the four doors and the three vocabularies again. */
-export const DELIVERED = "CHAIN_GREEN applied=2 standing=13 functions=4 reference=3";
+/** The whole chain delivered over it: its twelfth to fifteenth files, its eight function files and its four vocabularies (piece 19 brought the fourteenth and fifteenth, four functions and the fourth vocabulary). */
+export const DELIVERED = "CHAIN_GREEN applied=4 standing=15 functions=8 reference=4";
 /** Every row the chain at file 11 holds once the second human is written — eleven — kept, and no sequence. */
 export const KEPT = "ROWS_KEPT rows=11 sequences=0";
 
 /** The chain's form at file 11: the real snapshot's committed text as this system's last commit before piece 18 holds it (`git show HEAD:foundation/tests/snapshot/expected/real.snapshot.txt`, 1018 lines). */
 export const THE_TEXT_AT_FILE_ELEVEN = fileURLToPath(new URL("../expected/the-chain-at-file-11.snapshot.txt", import.meta.url));
 export const EQUAL_AT_FILE_ELEVEN = "SNAPSHOT_EQUAL lines=1018";
-/** Today's committed text, the thirteen files' (foundation/tests/snapshot/expected/real.snapshot.txt). */
-export const EQUAL_TODAY = "SNAPSHOT_EQUAL lines=1242";
+/** Today's committed text, the fifteen files' (foundation/tests/snapshot/expected/real.snapshot.txt). */
+export const EQUAL_TODAY = "SNAPSHOT_EQUAL lines=1443";
 
 /** The ten tables of SPEC §1, by name. */
 export const THE_TEN = ["departments", "tools", "seat_roles", "seat_role_tools", "agents", "job_types", "books", "book_tools", "model_makers", "models"] as const;

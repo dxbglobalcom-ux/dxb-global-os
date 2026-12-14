@@ -66,11 +66,19 @@ select d.door || ': ' || coalesce(o.offence, 'in the house form') as verdict
  */
 export const doorsJudged = (client: Client): Promise<string[]> => columnOf(client, THE_JUDGEMENT);
 
-/** The real chain's four doors, each in the form: what the judgement says of an instance the real chain built. */
+/**
+ * The real chain's eight functions, each in the form: what the judgement says of an instance the real chain built — its
+ * four doors of pieces 8, 9, 15 and 16, and piece 19's writer of events, its "look" and its two guards, which the rule
+ * for every door of os binds as well (a trigger's function is a function of os).
+ */
 const THE_REAL_CHAINS_DOORS = [
   "os.broadcast(text,text,jsonb): in the house form",
   "os.fn_actor(): in the house form",
+  "os.fn_event(text,uuid,uuid,uuid,jsonb,boolean): in the house form",
+  "os.fn_fixed(): in the house form",
   "os.fn_is_ceo(): in the house form",
+  "os.fn_keep(): in the house form",
+  "os.fn_look(text): in the house form",
   "os.liveness_beat(): in the house form",
 ];
 
@@ -108,11 +116,15 @@ const PLANTED = [
   `create function os.planted_born_open() ${VOID} ${HOUSE}`,
 ];
 
-/** What the judgement says once PLANTED stands beside the real chain's doors, written out. */
+/** What the judgement says once PLANTED stands beside the real chain's functions, written out. */
 const THE_VERDICTS_WITH_THE_PLANTED = [
   "os.broadcast(text,text,jsonb): in the house form",
   "os.fn_actor(): in the house form",
+  "os.fn_event(text,uuid,uuid,uuid,jsonb,boolean): in the house form",
+  "os.fn_fixed(): in the house form",
   "os.fn_is_ceo(): in the house form",
+  "os.fn_keep(): in the house form",
+  "os.fn_look(text): in the house form",
   "os.liveness_beat(): in the house form",
   "os.planted_any(anyelement): a login may call it, and argument 1 is anyelement",
   "os.planted_born_open(): PUBLIC may execute it",
@@ -145,11 +157,11 @@ const judgedWithThePlanted = (): Promise<string[]> =>
   });
 
 export function everyDoorInTheHouseForm(aCase: Step): void {
-  aCase("piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's four doors, each in the form", LOOK_MS, async () => {
+  aCase("piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's eight functions — its six doors and two guards — each in the form", LOOK_MS, async () => {
     expect(await onTheInstance(doorsJudged)).toEqual(THE_REAL_CHAINS_DOORS);
   });
 
-  aCase("piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's four alone", LOOK_MS, async () => {
+  aCase("piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's eight alone", LOOK_MS, async () => {
     expect(await judgedWithThePlanted()).toEqual(THE_VERDICTS_WITH_THE_PLANTED);
     expect(await onTheInstance(doorsJudged)).toEqual(THE_REAL_CHAINS_DOORS);
   });

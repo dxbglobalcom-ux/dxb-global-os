@@ -24,8 +24,8 @@
     "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
     "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/auditor/cases/before-the-call.ts": "4d001abb7798b62f7541dff085f45fdc9133eec7",
-    "foundation/tests/auditor/cases/it-reads.ts": "36e9770f9e09e28d6be91dc55a0793d98c2cecff",
+    "foundation/tests/auditor/cases/before-the-call.ts": "53855242152d31bc1ad8ea9ef4b09d6de2d35957",
+    "foundation/tests/auditor/cases/it-reads.ts": "5ca3bd45ac0c90e92aa9ad084f2b899afad14f45",
     "foundation/tests/auditor/cases/it-writes-nothing.ts": "2fc833c6bd84b49ed6d259121e54782b31636739",
     "foundation/tests/auditor/cases/outside.ts": "6ad8569fc6e09a091047bd0d66c4d57a211db8c2",
     "foundation/tests/auditor/cases/the-call.ts": "b99feaf2221dbf7f1427a739cf046630a44eadfc",
@@ -33,20 +33,20 @@
     "foundation/tests/auditor/cases/the-chains-proof.ts": "64a862d100983c3421ff0f4893c7d5de247f8708",
     "foundation/tests/auditor/cases/the-file-it-keeps.ts": "50faf846b96e8d974d1e98cab1e80ef4aeb1bf02",
     "foundation/tests/auditor/cases/the-read-back.ts": "624aaa6f096974f18e5867f297c1af394327c28c",
-    "foundation/tests/auditor/cases/who-it-is.ts": "879d2bdc2d5c08653d046aa51e7e30d9bc967809",
+    "foundation/tests/auditor/cases/who-it-is.ts": "22168ffbfc70344e628addb0418e6c5a2e060239",
     "foundation/tests/auditor/fixtures/the-auditor.ts": "9d58eb324e698e0312074a11ce9330a5e64900b5",
     "foundation/tests/auditor/fixtures/the-call.ts": "c359710cfd17dde33cbffaae3ea3f92b1ac57fd6",
     "foundation/tests/auditor/fixtures/the-catalogue.ts": "72213362c95c60554e2b04eeaaa9df743504138e",
-    "foundation/tests/auditor/fixtures/the-growth.ts": "c5ca5ae203a0bcdc9898ff1901c155b79e5a0d3c",
-    "foundation/tests/auditor/fixtures/the-lists.ts": "f2a2b67dc3b0e42a7c032acb2d9fea650a353f45",
+    "foundation/tests/auditor/fixtures/the-growth.ts": "812ee6261170c77ca1bcd09e8407716912a5f659",
+    "foundation/tests/auditor/fixtures/the-lists.ts": "51f607b013d5a657eecc37fd972367438a65b06c",
     "foundation/tests/auditor/fixtures/the-module.ts": "2cc0e58dc4952c4189fc3518b0622533f5d552e1",
     "foundation/tests/auditor/fixtures/the-outside.ts": "fb5385b683d3f8034bc594e84779a2de0a6ce22d",
-    "foundation/tests/auditor/fixtures/the-rows.ts": "4ab51ad7ca6e0c08d6b45254e29fa71061d00f27",
+    "foundation/tests/auditor/fixtures/the-rows.ts": "0c2ad731a6f4a957646e4707c805b3ad4ad058d0",
     "foundation/tests/auditor/fixtures/the-superuser.ts": "5f57696c0535490164da6abf544845ab2206fb2b",
-    "foundation/tests/auditor/fixtures/the-writes.ts": "f37ccc8389e89254d81ffb1481da5ea5a00a440a",
+    "foundation/tests/auditor/fixtures/the-writes.ts": "1dfece86d9a7668cc664e4644fd05f0ee96fc9a8",
     "foundation/tests/auditor/fixtures/throwaway-logins.ts": "d07a18df7b24828b5ceb35163d6f60f01f648335",
     "foundation/tests/auditor/on-a-fresh-instance.test.ts": "a288eaa5bf3ca17f1f03e7d7e0a1c77730adc7ce",
-    "foundation/tests/auditor/without-the-bench.test.ts": "e0957a25b4d34da6ede3ab139cdb83d73874b0c0",
+    "foundation/tests/auditor/without-the-bench.test.ts": "dd1ac3a543b3bc3c4310e87eb28160870d6d6d0d",
     "foundation/tests/bench-command/a-failed-proof-on-a-real-instance.test.ts": "e2a0807c803a9422d10087166cfe88ec353ab6a2",
     "foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts": "51ace1c609c3d4f3120616476a1adfb92157dd05",
     "foundation/tests/bench-command/every-step-red.test.ts": "c5ff397931b7675cc5957a2888f880ead082b5f5",
@@ -145,17 +145,17 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "1988af2d01b7b2c33a2956d7fa28ca0568866f9e",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "e0268fe7376d6c881ad859b7dc9a5579a0265c2f",
-    "foundation/tests/snapshot/fixtures/changes.ts": "f81f3233166dc720114c9f4500fbce8a5cde9326",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "4a0787f8be75dd6de235341ea09eb72550559517",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "fe17d3cdc303d52ca4bf108f06dd85b773b2b766",
+    "foundation/tests/snapshot/fixtures/changes.ts": "0b1c0a175e18ff53d85a4f2b66613f1f6f6766ee",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "91e55e28c2e455956f540d9249ea11ca5adea387",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "3a54661dc58832afbcdf5ad2ba2483778e33c13e",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "0f74dfd71cb80fb4b164cc4139bfa78434a4f418",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "d4f8616ed53c85f057e73899cadab102ebffb45a",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -413,7 +413,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the thirty-six relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the nine functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it",
+      "name": "§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the forty relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the nine functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it",
       "count": 1
     },
     {
@@ -421,7 +421,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 2 nothing else (§7.2 item 4): the cluster depends on the auditor for an entry of an ACL on the three schemas and the thirty-six relations, in this database, and for nothing else — no ownership, no policy, no initial privilege, nothing in another database; no default privilege of its own or given it",
+      "name": "§7.4 item 2 nothing else (§7.2 item 4): the cluster depends on the auditor for an entry of an ACL on the three schemas and the forty relations, in this database, and for nothing else — no ownership, no policy, no initial privilege, nothing in another database; no default privilege of its own or given it",
       "count": 1
     },
     {
@@ -445,7 +445,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: nine definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation",
+      "name": "§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: thirteen definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation",
       "count": 1
     },
     {
@@ -486,6 +486,14 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.agents → 42501 must be owner of table agents",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.alerts → 42501 must be owner of table alerts",
       "count": 1
     },
     {
@@ -589,6 +597,30 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.event_types → 42501 must be owner of table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.events → 42501 must be owner of table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.events_id_seq → 42501 must be owner of sequence events_id_seq",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_actor() → 42501 must be owner of function fn_actor",
       "count": 1
     },
@@ -597,7 +629,39 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function fn_event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_fixed() → 42501 must be owner of function fn_fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_is_ceo() → 42501 must be owner of function fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_keep() → 42501 must be owner of function fn_keep",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_look(text) → 42501 must be owner of function fn_look",
       "count": 1
     },
     {
@@ -877,6 +941,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.alerts → 42501 must be owner of table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — COMMENT on os.book_tools → 42501 must be owner of table book_tools",
       "count": 1
     },
@@ -973,6 +1045,30 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.event_types → 42501 must be owner of table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.events → 42501 must be owner of table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.events_id_seq → 42501 must be owner of sequence events_id_seq",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_actor() → 42501 must be owner of function os.fn_actor",
       "count": 1
     },
@@ -981,7 +1077,39 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function os.fn_event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_fixed() → 42501 must be owner of function os.fn_fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_is_ceo() → 42501 must be owner of function os.fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_keep() → 42501 must be owner of function os.fn_keep",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_look(text) → 42501 must be owner of function os.fn_look",
       "count": 1
     },
     {
@@ -1301,6 +1429,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.alerts → 42501 must be owner of table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.book_tools → 42501 must be owner of table book_tools",
       "count": 1
     },
@@ -1382,6 +1518,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.departments → 42501 must be owner of table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.event_types → 42501 must be owner of table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.events → 42501 must be owner of table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.events_id_seq → 42501 must be owner of sequence events_id_seq",
       "count": 1
     },
     {
@@ -1589,6 +1749,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.alerts → 42501 must be owner of table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.book_tools → 42501 must be owner of table book_tools",
       "count": 1
     },
@@ -1670,6 +1838,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.departments → 42501 must be owner of table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.event_types → 42501 must be owner of table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.events → 42501 must be owner of table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.events_id_seq → 42501 must be owner of sequence events_id_seq",
       "count": 1
     },
     {
@@ -1917,6 +2109,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.alerts → 42501 permission denied for table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.book_tools → 42501 permission denied for table book_tools",
       "count": 1
     },
@@ -1998,6 +2198,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.departments → 42501 permission denied for table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.event_types → 42501 permission denied for table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.events → 42501 permission denied for table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.events_id_seq → 42809 relation \"events_id_seq\" cannot have triggers",
       "count": 1
     },
     {
@@ -2253,6 +2477,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DELETE on os.alerts → 42501 permission denied for table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DELETE on os.book_tools → 42501 permission denied for table book_tools",
       "count": 1
     },
@@ -2334,6 +2566,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — DELETE on os.departments → 42501 permission denied for table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DELETE on os.event_types → 42501 permission denied for table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DELETE on os.events → 42501 permission denied for table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DELETE on os.events_id_seq → 42501 permission denied for sequence events_id_seq",
       "count": 1
     },
     {
@@ -2565,6 +2821,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.alerts → 42501 must be owner of table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DROP on os.book_tools → 42501 must be owner of table book_tools",
       "count": 1
     },
@@ -2661,6 +2925,30 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.event_types → 42501 must be owner of table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.events → 42501 must be owner of table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.events_id_seq → 42501 must be owner of sequence events_id_seq",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DROP on os.fn_actor() → 42501 must be owner of function os.fn_actor",
       "count": 1
     },
@@ -2669,7 +2957,39 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function os.fn_event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_fixed() → 42501 must be owner of function os.fn_fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DROP on os.fn_is_ceo() → 42501 must be owner of function os.fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_keep() → 42501 must be owner of function os.fn_keep",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_look(text) → 42501 must be owner of function os.fn_look",
       "count": 1
     },
     {
@@ -2941,7 +3261,39 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_fixed() → 42501 permission denied for function fn_fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_is_ceo() → 42501 permission denied for function fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_keep() → 42501 permission denied for function fn_keep",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_look(text) → 42501 permission denied for function fn_look",
       "count": 1
     },
     {
@@ -2998,6 +3350,14 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.agents → warned 01007 no privileges were granted for \"agents\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.alerts → warned 01007 no privileges were granted for \"alerts\"; the ACL as before",
       "count": 1
     },
     {
@@ -3086,6 +3446,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.departments → warned 01007 no privileges were granted for \"departments\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.event_types → warned 01007 no privileges were granted for \"event_types\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.events → warned 01007 no privileges were granted for \"events\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.events_id_seq → warned 01007 no privileges were granted for \"events_id_seq\"; the ACL as before",
       "count": 1
     },
     {
@@ -3325,7 +3709,39 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_fixed() → 42501 permission denied for function fn_fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_is_ceo() → 42501 permission denied for function fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_keep() → 42501 permission denied for function fn_keep",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_look(text) → 42501 permission denied for function fn_look",
       "count": 1
     },
     {
@@ -3390,6 +3806,14 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — INSERT on os.agents → 42501 permission denied for table agents",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — INSERT on os.alerts → 42501 permission denied for table alerts",
       "count": 1
     },
     {
@@ -3478,6 +3902,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — INSERT on os.departments → 42501 permission denied for table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — INSERT on os.event_types → 42501 permission denied for table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — INSERT on os.events → 42501 permission denied for table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — INSERT on os.events_id_seq → 42501 permission denied for sequence events_id_seq",
       "count": 1
     },
     {
@@ -3685,6 +4133,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.alerts → warned 01006 no privileges could be revoked for \"alerts\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — REVOKE on os.book_tools → warned 01006 no privileges could be revoked for \"book_tools\"; the ACL as before",
       "count": 1
     },
@@ -3781,6 +4237,30 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.event_types → warned 01006 no privileges could be revoked for \"event_types\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.events → warned 01006 no privileges could be revoked for \"events\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.events_id_seq → warned 01006 no privileges could be revoked for \"events_id_seq\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_actor() → 42501 permission denied for function fn_actor",
       "count": 1
     },
@@ -3789,7 +4269,39 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_fixed() → 42501 permission denied for function fn_fixed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_is_ceo() → 42501 permission denied for function fn_is_ceo",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_keep() → 42501 permission denied for function fn_keep",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_look(text) → 42501 permission denied for function fn_look",
       "count": 1
     },
     {
@@ -4157,6 +4669,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.alerts → 42501 permission denied for table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.book_tools → 42501 permission denied for table book_tools",
       "count": 1
     },
@@ -4238,6 +4758,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.departments → 42501 permission denied for table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.event_types → 42501 permission denied for table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.events → 42501 permission denied for table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.events_id_seq → 42809 \"events_id_seq\" is not a table",
       "count": 1
     },
     {
@@ -4445,6 +4989,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — UPDATE on os.alerts → 42501 permission denied for table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — UPDATE on os.book_tools → 42501 permission denied for table book_tools",
       "count": 1
     },
@@ -4526,6 +5078,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — UPDATE on os.departments → 42501 permission denied for table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — UPDATE on os.event_types → 42501 permission denied for table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — UPDATE on os.events → 42501 permission denied for table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — UPDATE on os.events_id_seq → 42501 permission denied for sequence events_id_seq",
       "count": 1
     },
     {
@@ -4733,6 +5309,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.alerts → 42501 permission denied for table alerts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.book_tools → 42501 permission denied for table book_tools",
       "count": 1
     },
@@ -4814,6 +5398,30 @@
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
       "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.departments → 42501 permission denied for table departments",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.event_types → 42501 permission denied for table event_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.events → 42501 permission denied for table events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.events_id_seq → 42501 permission denied for sequence events_id_seq",
       "count": 1
     },
     {
@@ -5085,7 +5693,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 the written-out list is the catalogue's: in os, os_clock and os_chain stand exactly the three schemas with their owners, the thirty-six relations with their kinds and owners, the nine functions and the one enum — a relation, function or type the chain adds turns this red until it is named in fixtures/the-lists.ts",
+      "name": "§7.4 the written-out list is the catalogue's: in os, os_clock and os_chain stand exactly the three schemas with their owners, the forty relations with their kinds and owners, the thirteen functions and the one enum — a relation, function or type the chain adds turns this red until it is named in fixtures/the-lists.ts",
       "count": 1
     },
     {
@@ -5341,7 +5949,7 @@
       "suite": [
         "§7.4 the written-out lists are the chain's committed expected text's (real.snapshot.txt)"
       ],
-      "name": "the nine functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines",
+      "name": "the forty relations, their kinds and owners, are the text's relation lines; the one partition its partition-of line",
       "count": 1
     },
     {
@@ -5357,7 +5965,7 @@
       "suite": [
         "§7.4 the written-out lists are the chain's committed expected text's (real.snapshot.txt)"
       ],
-      "name": "the thirty-six relations, their kinds and owners, are the text's relation lines; the one partition its partition-of line",
+      "name": "the thirteen functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines",
       "count": 1
     },
     {

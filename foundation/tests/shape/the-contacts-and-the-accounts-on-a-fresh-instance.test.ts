@@ -13,14 +13,14 @@ import { theUses } from "./cases/the-uses.ts";
 import { twoCompaniesWithTwoClientsEach } from "./cases/two-companies-with-two-clients-each.ts";
 import { whatLaterTablesWillPointAt } from "./cases/what-later-tables-will-point-at.ts";
 import { whatStaysOpen } from "./cases/what-stays-open.ts";
-import { whatStaysOpenUntilPiece19 } from "./cases/what-stays-open-until-piece-19.ts";
+import { heldSincePiece19 } from "./cases/what-stays-open-until-piece-19.ts";
 import { CHAIN_UP } from "./fixtures/the-root.ts";
 
 // Piece 17's SPEC §5 T1.5 to T1.8 and T1.11 — the keys later tables will use, with two companies of two clients each,
 // the contacts and who may speak, and the second half of the shape, db/schema/0011-accounts.sql: the channels and
 // their uses; then, over both files, each key and each NOT NULL column no other case tries, and a start's default;
-// and what stays open, held as it is. One module on an instance made for it: it begins with `fresh` and ends with
-// `down`. The set-up — the instance, the real chain, the logins — is ordered steps: once one has failed, the later
+// what stays open, held as it is; and what stayed open until piece 19, held since by its guard. One module on an
+// instance made for it: it begins with `fresh` and ends with `down`. The set-up — the instance, the real chain, the logins — is ordered steps: once one has failed, the later
 // ones fail at once and do nothing. Each case runs once the set-up stood and acts as the owner in transactions it
 // rolls back, so it leaves nothing; a case that fails stops no other, and without the piece's files each case is red
 // by itself and says why.
@@ -67,7 +67,7 @@ describe("piece 17 — the contacts and the accounts, on a fresh instance: what 
   theMissingParentsAndTheDoubles(aCase);
   theEmptyColumnsAndTheDefaults(aCase);
   whatStaysOpen(aCase);
-  whatStaysOpenUntilPiece19(aCase);
+  heldSincePiece19(aCase);
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);

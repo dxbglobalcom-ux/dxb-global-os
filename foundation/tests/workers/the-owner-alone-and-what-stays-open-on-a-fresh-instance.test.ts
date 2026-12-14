@@ -7,12 +7,13 @@ import { guarded, logins, tailOf } from "../roles/fixtures/bench-command.ts";
 import { COMMAND_MS, DESTROY_MS, LOOK_MS, MAKE_MS, type Step } from "../roles/fixtures/the-run.ts";
 import { nobodyButTheOwnerOverEveryLogin } from "./cases/nobody-but-the-owner-over-every-login.ts";
 import { nobodyButTheOwner } from "./cases/nobody-but-the-owner.ts";
-import { whatStaysOpenOnceWritten } from "./cases/what-stays-open-once-written.ts";
+import { heldOnceWritten } from "./cases/what-stays-open-once-written.ts";
 import { whatStaysOpen } from "./cases/what-stays-open.ts";
 import { CHAIN_UP } from "./fixtures/the-root.ts";
 
 // Piece 18's SPEC §5 T1.12 and T1.14 — nobody but the owner, over every login too, and what stays open, held as it is,
-// once written too — with the count of the real chain after the piece. One module on an instance made for it: it begins
+// and what stayed open once written until piece 19, held since by its guard — with the count of the real chain as it
+// stands. One module on an instance made for it: it begins
 // with `fresh` and ends with `down`. The set-up — the instance, the real chain, the logins — is ordered steps: once one
 // has failed, the later ones fail at once and do nothing. The cases are in order but are not steps of one another: each
 // runs once the set-up stood, and puts back what it changed — a grant it planted, inside a `finally` — or acts in
@@ -57,14 +58,14 @@ describe("piece 18 — the owner alone and what stays open, on a fresh instance:
   });
 
   // Not one of §5's items: SPEC §3's count of the real chain after the piece, said by the run that applied it.
-  aCase("the real chain is thirteen schema files, four function files and three vocabularies' files (piece 18's 0012 and 0013 after piece 17's eleven, no door and no vocabulary of its own): the set-up's chain up said CHAIN_GREEN applied=13 standing=13 functions=4 reference=3", LOOK_MS, async () => {
-    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=13 standing=13 functions=4 reference=3");
+  aCase("the real chain is fifteen schema files, eight function files and four vocabularies' files (piece 19's 0014 and 0015, its four doors and its vocabulary after piece 18's 0012 and 0013, which brought no door and no vocabulary of their own): the set-up's chain up said CHAIN_GREEN applied=15 standing=15 functions=8 reference=4", LOOK_MS, async () => {
+    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=15 standing=15 functions=8 reference=4");
   });
 
   nobodyButTheOwner(aCase);
   nobodyButTheOwnerOverEveryLogin(aCase);
   whatStaysOpen(aCase);
-  whatStaysOpenOnceWritten(aCase);
+  heldOnceWritten(aCase);
 
   step("down → INSTANCE_DOWN", DESTROY_MS, async () => {
     const down = await command("down", DESTROY_MS - 5_000);

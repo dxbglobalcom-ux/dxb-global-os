@@ -1,20 +1,23 @@
 import { expect } from "vitest";
+import { ACCEPTED, THE_GUARD, actedOut, type Act } from "../../fixed/fixtures/the-guards-road.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { ACCEPTED, actedOut, byKeys, rowsOf, type Act } from "../../shape/fixtures/the-owners-acts.ts";
+import { byKeys, rowsOf } from "../../shape/fixtures/the-owners-acts.ts";
 import { ANOTHER_HASH, agent, book, changed, grant, inserted, jobType, keysOf, maker, model, need, principal, seatRole, slugsOf, theSeats, tool } from "../fixtures/the-workers.ts";
 
 // Piece 18's SPEC §5 T1.14 and §7: what the database still takes after a row is written, held as it is — each case
 // named OPEN, with what closes it: stage 2's lifecycle door (an agent's seat role where nothing names the agent, an
 // agent's status in any direction), stage 2's policy doors (a model's tier and status), stage 3's library (a version
-// withdrawn), piece 24's contract (who keeps a signed version's needs, named before its needs check reads them), piece
-// 19's one mechanism — fixed columns, enforced for everyone, the owner included — for what a record's meaning hangs on
-// (a book's row whole, since a job pins the version; a principal's kind and agent, since every actor column names the
-// principal; cases/what-stays-open-once-written.ts holds the rest it is given), and — decision 12's limit — the runner
-// of pieces 32 and 39 for a tool's reach, which here is what its row declares. Each is the owner's act in a transaction
-// rolled back: nothing of it stays. A case named OPEN is turned by the piece that closes it — into a refusal where the
-// change must not be made, or into that door's own act where the change is a rightful one (an agent suspended, archived
-// or brought back by the lifecycle, decision 7; a model's tier and status set by his policy) — so not every OPEN case
-// becomes a refusal.
+// withdrawn), piece 24's contract (who keeps a signed version's needs, named before its needs check reads them), and —
+// decision 12's limit — the runner of pieces 32 and 39 for a tool's reach, which here is what its row declares. Each is
+// the owner's act in a transaction rolled back: nothing of it stays. A case named OPEN is turned by the piece that
+// closes it — into a refusal where the change must not be made, or into that door's own act where the change is a
+// rightful one (an agent suspended, archived or brought back by the lifecycle, decision 7; a model's tier and status
+// set by his policy) — so not every OPEN case becomes a refusal. Two were turned by piece 19 (its SPEC §5, "The turned
+// cases"): os.fn_fixed(), hung by db/schema/0014-what-stands-fixed.sql, holds what a record's meaning hangs on fixed
+// once written, for everyone, the owner included — a book's row whole, since a job pins the version; a principal's kind
+// and agent, since every actor column names the principal (cases/what-stays-open-once-written.ts holds the rest it was
+// given). Each is now refused with its SQLSTATE and the guard's own words — the guard, the column, the table (piece 19
+// §2 decision 22) — through the guards' road (fixed/fixtures).
 
 /** A case's own seat role, a job type it owns and the type's book, version 1 — under its keys 1, 2 and 3. */
 const aTypeWithABook = (item: number, nth: number) => {
@@ -58,17 +61,16 @@ export function whatStaysOpen(aCase: Step): void {
     });
   });
 
-  aCase("T1.14 OPEN until piece 19's one mechanism, which holds a book's row whole — its job type, version, path and hash — fixed once written: a signed version's path and its hash changed after the row is written — accepted, read back with the new path and the new hash", LOOK_MS, async () => {
+  aCase("T1.14 held since piece 19, which holds a book's row whole — its job type, version, path and hash — fixed once written: a signed version's path and its hash changed after the row is written — the path refused, 23001, os.fn_fixed naming path of os.books; the hash refused, 23001, os.fn_fixed naming hash of os.books; read back with the path and the hash it was signed with", LOOK_MS, async () => {
     const T = aTypeWithABook(14, 3);
-    const moved = { ...T.signed, path: "offices/t14-3/books/site/v1-moved.md", hash: ANOTHER_HASH };
     const acts: Act[] = [
       ...T.acts,
-      ["its path changed", ["update os.books set path = $2 where id = $1", [T.K(3), moved.path]], ACCEPTED],
-      ["its hash changed", ["update os.books set hash = $2 where id = $1", [T.K(3), ANOTHER_HASH]], ACCEPTED],
+      ["its path changed", ["update os.books set path = $2 where id = $1", [T.K(3), "offices/t14-3/books/site/v1-moved.md"]], THE_GUARD.fixed("books", "path")],
+      ["its hash changed", ["update os.books set hash = $2 where id = $1", [T.K(3), ANOTHER_HASH]], THE_GUARD.fixed("books", "hash")],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.books", [T.K(3)])).toEqual([moved]);
+      expect(await byKeys(owner, "os.books", [T.K(3)])).toEqual([T.signed]);
     });
   });
 
@@ -129,7 +131,7 @@ export function whatStaysOpen(aCase: Step): void {
     });
   });
 
-  aCase("T1.14 OPEN until piece 19's one mechanism (a principal's kind and agent, fixed once written — every actor column names the principal, §7): a principal's agent is re-pointed to another agent — accepted, read back naming the other; and an agent's principal is turned into a human's, its agent emptied — accepted, read back a human with no login, no sign-in and no agent", LOOK_MS, async () => {
+  aCase("T1.14 held since piece 19 (a principal's kind and agent, fixed once written — every actor column names the principal, §7): a principal's agent re-pointed to another agent — refused, 23001, os.fn_fixed naming agent_id of os.principals; and an agent's principal turned into a human's, its agent emptied — a change the table's own rule accepts — refused, 23001, os.fn_fixed naming kind of os.principals, the first fixed column it changes; each read back as it was written, an agent's principal naming its agent", LOOK_MS, async () => {
     const S = theSeats(14, 7);
     const first = principal(S.K(20), "agent", S.K(10));
     const turned = principal(S.K(21), "agent", S.K(12));
@@ -140,15 +142,12 @@ export function whatStaysOpen(aCase: Step): void {
       ["set-up: a third agent", inserted("agents", agent(S.K(12), S.slug("a12"), S.id.walled, S.id.home, "active")), ACCEPTED],
       ["set-up: the first agent's principal", inserted("principals", first), ACCEPTED],
       ["set-up: the third agent's principal", inserted("principals", turned), ACCEPTED],
-      ["the first principal re-pointed to the other agent", ["update os.principals set agent_id = $2 where id = $1", [S.K(20), S.K(11)]], ACCEPTED],
-      ["the third agent's principal turned into a human's, its agent emptied", ["update os.principals set kind = 'human', agent_id = null where id = $1", [S.K(21)]], ACCEPTED],
+      ["the first principal re-pointed to the other agent", ["update os.principals set agent_id = $2 where id = $1", [S.K(20), S.K(11)]], THE_GUARD.fixed("principals", "agent_id")],
+      ["the third agent's principal turned into a human's, its agent emptied", ["update os.principals set kind = 'human', agent_id = null where id = $1", [S.K(21)]], THE_GUARD.fixed("principals", "kind")],
       ["every constraint asked", "set constraints all immediate", ACCEPTED],
     ];
     await actedOut(acts, async (owner) => {
-      expect(await byKeys(owner, "os.principals", [S.K(20), S.K(21)])).toEqual([
-        { ...first, agent_id: S.K(11) },
-        { ...turned, kind: "human", agent_id: null },
-      ]);
+      expect(await byKeys(owner, "os.principals", [S.K(20), S.K(21)])).toEqual([first, turned]);
     });
   });
 

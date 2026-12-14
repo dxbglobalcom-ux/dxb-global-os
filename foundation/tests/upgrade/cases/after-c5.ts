@@ -41,7 +41,8 @@ const MADE_BY_THE_SUPERUSER = [
  * table as `regclass` spells it, its key `a"b` escaped by JSON and its backslash doubled by the text. Beside them, what
  * C.5 left: the holding's row of os.companies the real chain's 0010 seeds (piece 17), the three rows of os.liveness as
  * they were given (piece 8), B's seeded row, os.parts without P-3 and with P-2's grade 4, the five rows of os.principals
- * the real chain's 0008 seeds (piece 15), the clock's version row (piece 10), os.ticket_seq at its start. jsonb orders
+ * the real chain's 0008 seeds (piece 15), the clock's version row (piece 10), os.ticket_seq at its start, and the
+ * sequence of os.events' identity the real chain's 0015 makes (piece 19), never drawn. jsonb orders
  * a row's keys shorter first.
  */
 const C6_TEXT = [
@@ -69,6 +70,7 @@ const C6_TEXT = [
   'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null}',
   'row os.scratch {"id": 7}',
   'row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}',
+  "sequence-position os.events_id_seq 1 called f ascending t",
   "sequence-position os.parts_id_seq 50 called t ascending t",
   "sequence-position os.ticket_seq 100 called f ascending t",
   "",
@@ -124,7 +126,7 @@ export function afterC5(step: Step, cLostAndBack: readonly string[]): void {
     const before = join(aTemporaryDirectory("dxb-foundation-upgrade-c6-"), "c6.rows.txt");
     writeFileSync(before, C6_TEXT);
     const kept = await rowsPrinted(["--kept", before]);
-    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=23 sequences=2\n");
+    expect(kept.stdout, kept.stderr.slice(-1_500)).toBe("ROWS_KEPT rows=23 sequences=3\n");
     expect(kept.code).toBe(0);
     const red = await rowsPrinted(["--kept", EXPECTED_B_ROWS]);
     expect(red.stdout, red.stderr.slice(-1_500)).toBe(`${cLostAndBack.join("\n")}\n`);
