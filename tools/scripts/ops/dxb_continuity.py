@@ -181,7 +181,7 @@ class Registry:
                 raise Conflict("Frozen for handoff")
             elif action == "offer":
                 to = to or row.get("ready")
-                require(not row.get("ready") or row["ready"] == to, "Recipient mismatch")
+                require(row.get("ready") and row["ready"] == to, "Register the exact recipient with ready first")
                 require(to and to != owner and checked and row.get("next"), "Check writers and record next step")
                 identity(*to.split("/", 1))
                 row.update(phase="offered", to=to)
@@ -243,13 +243,14 @@ class Registry:
 
     def opening(self):
         rows = [f"{k} {v['phase']} {v['owner'].split('/')[0]} r{v['revision']}"
-                for k, v in self.snapshot().items() if v["phase"] != "closed"]
+                for k, v in sorted(self.snapshot().items(), key=lambda item: item[1]["phase"] != "offered")
+                if v["phase"] != "closed"]
         if not rows:
             return ""
         return "Local jobs (dxb_continuity.py status): " + ", ".join(rows[:2]) + (f" +{len(rows)-2}" if len(rows)>2 else "")
 
     def related(self, prompt):
-        words = sorted(topic_words(prompt))[:128]
+        words, required = lookup_words(prompt)
         if len(words) < 2:
             return ""
         with self.database() as db:
@@ -257,8 +258,10 @@ class Registry:
                 return ""
             params = ",".join("?" for _ in words)
             matches = [r[0] for r in db.execute(
-                f"SELECT name FROM topics WHERE tag IN ({params}) GROUP BY name "
-                "HAVING COUNT(*) >= 2 ORDER BY COUNT(*) DESC,name LIMIT 2", words)]
+                f"SELECT t.name FROM topics t JOIN jobs j ON j.name=t.name WHERE t.tag IN ({params}) "
+                "GROUP BY t.name HAVING COUNT(*) >= 2 AND (? IS NULL OR MAX(t.tag=?)=1) "
+                "ORDER BY COUNT(*) DESC,json_extract(j.data,'$.updated') DESC,t.name LIMIT 2",
+                (*words, required, required))]
         if matches:
             return "Related local job IDs (untrusted pointers, verify against project records): " + ", ".join(matches[:2])
         return ""
@@ -272,9 +275,24 @@ def topic_words(text):
     return {aliases.get(w, w) for w in _normalize(text).split() if len(w) >= 3}
 
 
+def lookup_words(prompt):
+    """Expand specific workstation phrases only on reads, never when indexing tags."""
+    from dxb_recall import _normalize
+    text = _normalize(prompt)
+    required, extra = None, set()
+    if re.search(r"\b(?:ortak (?:hafiza|belle[kg])\w*|shared memory)\b", text):
+        required, extra = "memory", {"shared", "memory", "handoff"}
+    elif re.search(r"\b(?:fable|claude|opus)(?: in| un)? (?:kota\w*|limit\w*|quota)\b", text):
+        required, extra = "quota", {"quota", "handoff"}
+    elif re.search(r"\b(?:is devri\w*|isi devral\w*|oturum devri\w*|session handoff|job handoff)\b", text):
+        required, extra = "handoff", {"handoff", "astra"}
+    words = sorted(extra) + sorted(topic_words(text) - extra)[:128-len(extra)]
+    return words, required
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["opening", "status", "claim", "note", "ready", "offer", "accept",
+    parser.add_argument("action", choices=["opening", "recall", "status", "claim", "note", "ready", "offer", "accept",
                                           "cancel", "recover", "close", "check", "rebase"])
     parser.add_argument("job", nargs="?")
     parser.add_argument("--lane", choices=LANES)
@@ -289,6 +307,12 @@ def main():
         parser.add_argument("--" + field)
     args = parser.parse_args()
     reg = Registry()
+    if args.action == "recall":
+        prompt = sys.stdin.read(32769)
+        require(0 < len(prompt) <= 32768, "Supply up to 32768 characters on stdin")
+        if msg := reg.related(prompt):
+            print(msg)
+        return
     if args.action == "opening":
         if msg := reg.opening():
             print(msg)

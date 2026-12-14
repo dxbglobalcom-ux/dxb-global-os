@@ -15,13 +15,17 @@ _QUOTED = re.compile(r'''```.*?```|`[^`]*`|"[^"]*"|“[^”]*”|‘[^’]*’|(
 _LEVEL = r"\b(low|medium|high|xhigh)\b"
 _REQUEST = re.compile(
     _LEVEL + r"(?: (?:da|de|ta|te|a|e|ile|effort|modunda|seviyesinde|duzeyinde|seviyesine))?"
-    r" (?:dusun|calis|yaz|kullan|gec|devam et|yanitla|cevap ver|ilerle|yap|ayarla)\b"
-    r"|(?:^(?:please )?(?:use|switch to|work at|think at)|\bset (?:reasoning )?effort to|"
+    r" (?:dusun|calis|yaz|kullan|gec|devam et|yanitla|cevap ver|ilerle|yap|ayarla|"
+    r"dusunur musun|yanitlar misin|cevap verir misin|devam eder misin)\b"
+    r"|(?:^(?:(?:can|could|would) you )?(?:please )?(?:use|switch to|work at|think at)|"
+    r"\bset (?:reasoning )?effort to|"
     r"\b(?:dusunme |efor )?(?:seviyesini|duzeyini|eforu)) " + _LEVEL
     + r"(?=$| (?:reasoning )?effort\b| (?:yap|ayarla)\b)"
 )
 _LEAD = re.compile(
-    r"\b(?:devral|devralin|devre al ve yonet|sen yonet|yonetimi al|take over|take the lead|"
+    r"\b(?:devral|devralin|devralir misin|devre al ve yonet|sen yonet|"
+    r"(?:devri|yonetimi) (?:sen )?al|(?:isi|gorevi|sorumlulugu) (?:sen )?ustlen|"
+    r"take over|take the lead|take the reins|"
     r"(?:ekibi|isi|sureci|projeyi|ajanlari|calismayi) (?:yonet|koordine et)|"
     r"(?:ekibe|ajanlara|yardimcilara|ekip arasinda) (?:dagit|paylastir|bol|devret)|"
     r"(?:isleri|isi|gorevleri) (?:dagit|paylastir)|gorev dagilimi yap|"
@@ -34,6 +38,14 @@ _HYPOTHETICAL = re.compile(
 )
 
 
+def _affirmative(match):
+    if not match:
+        return False
+    before, after = match.string[:match.start()], match.string[match.end():]
+    return not (re.search(r"\bsakin\b|\b(?:(?:don t|not)(?: want you to)?|never(?: ever)?) $", before)
+                or re.match(r" (?:demedim|demiyorum|demek istemedim)\b", after))
+
+
 def choose(prompt: str, *, leading: bool = False) -> str:
     """Classify a task, ignoring quoted examples and incidental names of levels."""
     if re.match(r"^\s*warm_ping\b", prompt, re.I):
@@ -41,17 +53,20 @@ def choose(prompt: str, *, leading: bool = False) -> str:
     plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
     sentences = []
     manage = False
-    for part in re.split(r"[.?!;\n]+", plain):
+    parts = re.split(r"[.?!;\n]+", plain.strip(" .!;\n"))
+    for part in parts:
         phrase = re.sub(r"[^a-z0-9]+", " ", part).strip()
-        phrase = re.sub(r"\b(?:x|extra) high\b", "xhigh", phrase)
+        # Turkish voice input also transcribes X-High as "x hayli" or "X-Hide'e".
+        phrase = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hide(?= e dusun))\b", "xhigh", phrase)
         if not phrase or _HYPOTHETICAL.search(phrase):
             continue
+        if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
+            return bare[1]
         sentences.append(phrase)
         request = _REQUEST.search(phrase)
-        if request and not re.search(r"\b(?:do not|don t|never|not) $", phrase[:request.start()]):
+        if _affirmative(request):
             return request[1] or request[2]
-        lead = _LEAD.search(phrase)
-        if lead and not re.search(r"\b(?:do not|don t|never|not) $", phrase[:lead.start()]):
+        if _affirmative(_LEAD.search(phrase)):
             manage = True
     if manage:
         return "xhigh"

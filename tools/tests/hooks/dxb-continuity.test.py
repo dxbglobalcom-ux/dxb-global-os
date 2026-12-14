@@ -140,6 +140,7 @@ class Jobs(unittest.TestCase):
         self.assertNotIn("verify", self.reg.opening())
         self.assertEqual(self.reg.file.stat().st_mode & 0o777, 0o600)
         self.run_job("note", self.b, notes={"done": "fixture 25/25", "unsure": "last check pending"})
+        self.run_job("ready", self.a)
         offer = self.run_job("offer", self.b, to=self.a, checked=True)
         options = dict(previous=self.b, checked=True, revision=offer["revision"])
         self.assertRaises(Conflict, self.run_job, "note", self.b, notes={"done": "wrong"})
@@ -152,6 +153,7 @@ class Jobs(unittest.TestCase):
         self.assertRaises(Conflict, self.run_job, "accept", self.a, **options)
         self.assertRaises(Conflict, self.reg.check, "job", self.b, ["@bench"])
         self.reg.check("job", self.a, ["@bench"])
+        self.run_job("ready", self.b)
         offer = self.run_job("offer", self.a, to=self.b, checked=True)
         back = self.run_job("accept", self.b, previous=self.a, revision=offer["revision"],
                             lane="regular", checked=True)
@@ -183,8 +185,12 @@ class Jobs(unittest.TestCase):
 
     def test_cancel_stale_offer(self):
         self.start()
+        self.assertRaises(Conflict, self.run_job, "offer", self.b, to=self.a, checked=True)
+        self.run_job("ready", self.a)
         offer = self.run_job("offer", self.b, to=self.a, checked=True)
         self.run_job("cancel", self.b)
+        self.assertRaises(Conflict, self.run_job, "offer", self.b, to=self.a, checked=True)
+        self.run_job("ready", self.a)
         self.run_job("offer", self.b, to=self.a, checked=True)
         self.assertRaises(Conflict, self.run_job, "accept", self.a, revision=offer["revision"],
                           previous=self.b, checked=True)
@@ -210,11 +216,40 @@ class Jobs(unittest.TestCase):
     def test_done_keeps_the_evidence_revision(self):
         self.start()
         record = self.run_job("note", self.b, notes={"done": "25/25"})
+        self.run_job("ready", self.a)
         with patch.object(self.reg, "head", return_value="later"):
             offer = self.run_job("offer", self.b, to=self.a, checked=True)
         self.assertEqual(record["head"], offer["done_head"])
         self.assertEqual(offer["head"], "later")
         self.assertEqual(offer["done_by"], self.b)
+
+    @patch("dxb_session.apply_turn", return_value=False)
+    def test_shared_memory_on_both_clients(self, _change):
+        self.reg.update("claim", "transfer", self.a, paths=["tools"], tags=["memory", "handoff", "quota", "astra"],
+                        notes={"done": "private evidence"})
+        self.reg.update("close", "transfer", self.a, checked=True)
+        self.reg.update("claim", "customer", self.b, paths=["board"], tags=["memory", "client"])
+        for prompt in ("Bir sistem kuruyorduk biz, ortak hafıza vesaire, operating sistemi için.",
+                       "Ortak hafızamız ne oldu?", "Shared memory", "Fable’ın kotası bitti", "iş devri"):
+            for owner in (self.a, self.b):
+                result = self.event(owner, "UserPromptSubmit", prompt=prompt)
+                self.assertIn("transfer", result, prompt)
+                self.assertNotIn("customer", result)
+                self.assertNotIn("private evidence", result)
+        for prompt in ("hafıza", "memory", "ortak şirket", "RAM bellek", "Fable", "kota"):
+            self.assertEqual(self.reg.related(prompt), "", prompt)
+
+    def test_offer_visible_before_two_active_jobs(self):
+        for name in ("alpha", "beta", "zulu"):
+            self.reg.update("claim", name, self.b, paths=[name], notes={"next": "private text"})
+        self.reg.update("ready", "zulu", self.a)
+        self.reg.update("offer", "zulu", self.b, checked=True)
+        self.assertIn("zulu offered", self.reg.opening())
+        self.assertNotIn("private text", self.reg.opening())
+
+    def test_shared_memory_ignores_unrelated_handoffs(self):
+        self.reg.update("claim", "files", self.a, paths=["files"], tags=["shared", "handoff"])
+        self.assertEqual(self.reg.related("shared memory"), "")
 
     def test_indexed_topics_and_closed_jobs(self):
         self.start()

@@ -67,6 +67,26 @@ class Routing(unittest.TestCase):
                      "Create a plan", "Önemli bir karar", "Important task"):
             self.assertEqual("high", effort.choose(task), task)
 
+    def test_spoken_effort_and_handoff_requests(self):
+        examples = {
+            "xhigh": ("Extra high", "Bunu x hayli düşün.", "X high seviyesinde düşünür müsün?",
+                      "Could you use extra high effort?", "Fable'ın kotası bitti, devri sen al.",
+                      "İşi üstlen.", "İşi devralır mısın?", "Take the reins.",
+                      "Bunu bir X-Hide'e düşünür müsün? X-High seviyesinde."),
+            "high": ("High ile devam et.", "Lütfen high'a geç.", "Can you switch to high?"),
+            "low": ("Low, please.", "Bunu low seviyesinde yanıtlar mısın?"),
+            "medium": ("Neden eforu seçemiyorum?", "High ne demek?", "Extra high?",
+                       "Sakın devral!", "Sakın işi devral!", "Devri al demedim.", "X high kullan demiyorum.",
+                       "I don't want you to take over.", "Never ever take the lead.",
+                       "Please don't take over.", "Don’t switch to high.", "Do not use extra high effort.",
+                       "‘Bunu x hayli düşün’ sözünü tekrarla.", "`extra high`", "Could you use high quality paper?",
+                       "Ultra", "Persistent", "Max", "List the options. Low. Medium. High."),
+        }
+        for expected, cases in examples.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual(expected, effort.choose(prompt))
+
 
 class Protocol(unittest.TestCase):
     def setUp(self):
@@ -105,7 +125,8 @@ class Protocol(unittest.TestCase):
         for bad in (None, 42, "not-a-uuid", THREAD + "\n", TURN.replace("-", ""), "{" + TURN + "}"):
             self.assertFalse(effort.apply_turn(bad, TURN, "high"))
             self.assertFalse(effort.apply_turn(THREAD, bad, "high"))
-        self.assertFalse(effort.apply_turn(THREAD, TURN, "auto"))
+        for level in ("auto", "max", "ultra", "persistent"):
+            self.assertFalse(effort.apply_turn(THREAD, TURN, level))
         self.connect.assert_not_called()
 
     def test_failure_is_silent(self):
