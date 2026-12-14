@@ -32,8 +32,8 @@ ordinary jobs. Every session knows the record is there; the lead that runs such 
 into the chosen screen.
 **Astra is also a session of its own in the same tree** (the same word of his, the newest): he gives it jobs
 himself, beside the lead's; it works in the repository's own files and commits its own job by explicit paths. The lead
-and that session speak through `codex queue --thread <its id> --message "…"` (its id: the last line of
-`~/.codex/session_index.jsonl`; its answers: its rollout file) and each says which files it holds. As the writer of
+and that session speak through `codex queue --thread <its id> --message "…"` using the exact session
+confirmed for this job in `continuity.md`. A recent unrelated thread can belong to a different job. As the writer of
 a lead's piece Astra works in the tree or in a copy apart, the lead's choice, and there the lead verifies and commits.
 
 **The same hand or a fresh one.** A next piece that follows from the one a hand just finished goes to that

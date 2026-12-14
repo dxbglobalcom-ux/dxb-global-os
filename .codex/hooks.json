@@ -9,6 +9,40 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B '/home/dxb/DxB Global OS/tools/scripts/ops/dxb_session.py' astra",
+            "timeout": 4
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|exec_command|apply_patch|spawn_agent)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B '/home/dxb/DxB Global OS/tools/scripts/ops/dxb_session.py' astra",
+            "timeout": 4
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B '/home/dxb/DxB Global OS/tools/scripts/ops/dxb_session.py' astra",
+            "timeout": 4
+          }
+        ]
+      }
     ]
   }
 }

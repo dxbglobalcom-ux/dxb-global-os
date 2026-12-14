@@ -1,0 +1,103 @@
+"""Synthetic turn selection and RPC tests. No connection to a running app server."""
+
+import json
+from pathlib import Path
+import sys
+import threading
+import time
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/ops"))
+import dxb_effort as effort
+
+
+THREAD = "12345678-1234-1234-1234-123456789abc"
+TURN = "abcdefab-1234-1234-1234-123456789abc"
+
+
+class Routing(unittest.TestCase):
+    def test_examples(self):
+        examples = {
+            "low": ["Selam, Astra!", "HELLO.", "GÜNAYDIN", "Low seviyesinde düşün, kod yaz."],
+            "medium": ["", "Raporu özetle", "devralma", "Devralırsan ne olur?",
+                       "If I say take over, what happens?", "Astra 'devral' dersem?",
+                       "“X-High seviyesinde düşün” ne demek?", "X-High yönetir, Medium'da yazarsın istersen.",
+                       "The medium/high distinction", "Do not take over.", "Do not use high effort.",
+                       " " * 20000 + "“devral”", "Medium'da yaz bu kodu."],
+            "high": ["MİMARİYİ incele.", "System design", "Kodu düzelt", "write code", "Implement this",
+                     "Use high effort", "High'a geç!", "HIGH seviyesinde çalış."],
+            "xhigh": ["X-High seviyesinde düşün", "XHIGH düşün!", "Switch to extra-high",
+                      "Karmaşık karar ver", "Kritik mimariyi değerlendir", "critical strategic decision",
+                      "Astra, şimdi devral!", "Take over.", "Sen yönet."],
+        }
+        for expected, cases in examples.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual(expected, effort.choose(prompt))
+
+    def test_active_lead(self):
+        self.assertEqual("xhigh", effort.choose("Kodu düzenle", leading=True))
+        self.assertEqual("medium", effort.choose("Medium'da çalış", leading=True))
+        self.assertEqual("low", effort.choose("WARM_PING (1/5). Only acknowledge with a dot.", leading=True))
+
+
+class Protocol(unittest.TestCase):
+    def setUp(self):
+        mocked = patch("websockets.sync.client.unix_connect")
+        self.addCleanup(mocked.stop)
+        self.connect = mocked.start()
+        self.ws = self.connect.return_value.__enter__.return_value
+
+    def test_applied(self):
+        self.ws.recv.side_effect = [
+            '{"method":"notice"}', '{"id":1,"result":{}}', '{"id":8,"result":{}}',
+            '{"id":2,"result":{"status":"applied"}}',
+        ]
+        self.assertTrue(effort.apply_turn(THREAD, TURN, "high"))
+        self.assertEqual((str(Path.home() / ".codex/app-server-control/app-server-control.sock"),),
+                         self.connect.call_args.args)
+        self.assertIsNone(self.connect.call_args.kwargs["proxy"])
+        self.assertLessEqual(self.connect.call_args.kwargs["open_timeout"], 1)
+        for call in self.ws.recv.call_args_list:
+            self.assertLessEqual(call.kwargs["timeout"], 1)
+        sent = [json.loads(c.args[0]) for c in self.ws.send.call_args_list]
+        self.assertEqual(["initialize", "initialized", "turn/settings/update"], [m["method"] for m in sent])
+        self.assertIs(sent[0]["params"]["capabilities"]["experimentalApi"], True)
+        self.assertNotIn("id", sent[1])
+        self.assertEqual({"threadId": THREAD, "turnId": TURN, "effort": "high"}, sent[2]["params"])
+
+    def test_invalid_args_never_connect(self):
+        for bad in (None, 42, "not-a-uuid", THREAD + "\n", TURN.replace("-", ""), "{" + TURN + "}"):
+            self.assertFalse(effort.apply_turn(bad, TURN, "high"))
+            self.assertFalse(effort.apply_turn(THREAD, bad, "high"))
+        self.assertFalse(effort.apply_turn(THREAD, TURN, "auto"))
+        self.connect.assert_not_called()
+
+    def test_failure_is_silent(self):
+        for reply in ('{"id":2,"result":{"status":"targetUnavailable"}}', '{"id":2,"error":{}}',
+                      '{"id":2,"result":{"applied":true}}', 'invalid', TimeoutError()):
+            self.ws.recv.side_effect = ['{"id":1,"result":{}}', reply]
+            self.assertFalse(effort.apply_turn(THREAD, TURN, "low"))
+        self.connect.side_effect = FileNotFoundError()
+        self.assertFalse(effort.apply_turn(THREAD, TURN, "low"))
+
+    def test_initialize_failure_stops_before_update(self):
+        self.ws.recv.return_value = '{"id":1,"error":{}}'
+        self.assertFalse(effort.apply_turn(THREAD, TURN, "xhigh"))
+        self.ws.send.assert_called_once()
+
+    def test_deadline_even_if_io_stalls(self):
+        release = threading.Event()
+        try:
+            self.ws.recv.side_effect = lambda **_: release.wait(5)
+            start = time.monotonic()
+            self.assertFalse(effort.apply_turn(THREAD, TURN, "medium"))
+            self.assertLess(time.monotonic() - start, 1.25)
+            self.ws.send.assert_called_once()
+        finally:
+            release.set()
+
+
+if __name__ == "__main__":
+    unittest.main()

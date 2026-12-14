@@ -22,6 +22,13 @@ The session sets its own level by the course of the talk and the work; he does n
 
 His word on the level overrides: "bunu high'da düşün" is done.
 
+**Codex.** The workstation's project hook requests a level for the active turn only. It can affect
+subsequent model steps, not the first request already submitted. A skill file alone does not set it.
+Use judgement before substantial work. If the hook is missing or the task changes, choose a separate
+hand at the required level and verify the result. The takeover roles are in `continuity.md`.
+
+**Claude Code**
+
 - **How.** Four small skills carry the level — `dxb-effort-low`, `dxb-effort-medium`, `dxb-effort-high`,
   `dxb-effort-xhigh`. Opening one sets the level of the turn it is opened in — nothing is typed into his prompt
   box — and the level ends with the turn; the next turn starts again at his saved default (any session's `/effort`

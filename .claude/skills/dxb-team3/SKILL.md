@@ -109,10 +109,9 @@ the rest follows — and waits for the reset when it does not (a film, a tightly
 line. The quota never lowers the model or the level: an important piece stays Fable 5.2's at `high`, and a
 lighter hand takes a piece only because the piece is light (§2).
 
-**Weekly limit handover.** If Fable 5.2 reaches its weekly limit, the CEO can ask the interactive Astra
-session to take over as sole lead for the current job. Astra checks the handover (§7) and the working tree,
-confirms who owns active tasks, files and the test environment, then resumes from the last verified step.
-The plan, team roles, tests, independent audits and approval gates stay in place.
+**Shared work.** For a job that may change hands, open `continuity.md` before writing. It covers the
+local job record, file and bench ownership, the CEO's choice of lead, both quota cases and the return.
+The lead can still give a separate job to an independent session. Read only the section the task needs.
 
 **The arrangement — four, all equal**
 <!-- CEO-OK: orchestration-three-arrangements-lead-chooses-2026-10-03 --> <!-- CEO-OK: four-equal-arrangements-lead-chooses-2026-10-08 -->:

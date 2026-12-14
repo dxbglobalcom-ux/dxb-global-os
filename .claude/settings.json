@@ -34,6 +34,29 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|Edit|Write|Agent)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR/tools/scripts/ops/dxb_session.py\" fable",
+            "timeout": 4
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR/tools/scripts/ops/dxb_session.py\" fable",
+            "timeout": 4
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
@@ -48,6 +71,11 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/dxb-away-quiet.py\""
+          },
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR/tools/scripts/ops/dxb_session.py\" fable",
+            "timeout": 4
           }
         ]
       }

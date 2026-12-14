@@ -108,11 +108,21 @@ fi
 notices="${stale_line}"
 if [[ -n "$notices" ]]; then next_budget=$(( next_budget - ${#notices} - 120 )); (( next_budget < 800 )) && next_budget=800; fi
 
+live=""
+if [[ -f "$ROOT/tools/scripts/ops/dxb_continuity.py" ]]; then
+  live=$(timeout 2 python3 -B "$ROOT/tools/scripts/ops/dxb_continuity.py" opening 2>/dev/null) ||
+    live="Local job status unavailable. Check ownership before resuming."
+  if [[ -n "$live" ]]; then
+    next_budget=$((next_budget - 240))
+  fi
+fi
+
 cat <<EOF
 === DXB — WHERE THE WORK STANDS ===
 Always-on core: .claude/CLAUDE.md (authority order, the boundaries, the doors).
 Open work: board/00-BOARD-OPEN-WORK.md — the single register.
-Asked to learn the holding? dxb-start. A job: dxb-team3.
+Holding orientation guide: dxb-start. A job: dxb-team3.
+${live:+$live}
 ${stale_line:+$stale_line
 }
 YOUR FIRST REPLY TELLS HIM WHERE THE WORK STANDS, THEN ANSWERS HIM (core §0).

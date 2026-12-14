@@ -1,6 +1,6 @@
 ---
 name: dxb-start
-description: Use when the CEO asks you to learn the holding — "holdingi tanı", "dolapları ve çekmeceleri bil", "ne nerede" — or before you orient in a part of it you do not know. The smallest read that lets you act, what NOT to read, and where things are. A job itself runs through dxb-team3.
+description: Holding orientation guide (holdingi taramaya yarayan rehber). Use for "holdingi tanı", "ne nerede" or an unfamiliar area. SessionStart supplies the position. Jobs use dxb-team3.
 ---
 
 # Learning the holding — the smallest read

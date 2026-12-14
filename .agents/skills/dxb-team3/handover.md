@@ -2,6 +2,9 @@
 
 Read at the clean break (`dxb-team3` §7), not before. The text below stood in the door until 2026-12-09, word for word.
 
+For a transfer between Fable and Astra or a sudden quota stop, use `continuity.md`. The same-model
+terminal and clipboard steps below apply only to an ordinary Claude-to-Claude successor.
+
 - **The handover** is done by the engineer, never the CEO
   <!-- CEO-OK: handover-at-50-without-asking-2026-10-01 -->. A note in the scratchpad, in the author's
   own voice, whose first line tells the successor to open this door — `Skill("dxb-team3")` — before
