@@ -11,13 +11,13 @@ import time
 _UUID = re.compile(r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 _LEVELS = ("low", "medium", "high", "xhigh")
 _TIMEOUT = 1.0
-_QUOTED = re.compile(r'''```.*?```|`[^`]*`|"[^"]*"|“[^”]*”|‘[^’]*’|(?<!\w)'[^'\n]+'(?!\w)''', re.S)
+_QUOTED = re.compile(r'''```.*?```|`[^`]*`|"[^"]*"|“[^”]*”|‘[^’]*’|«[^»]*»|(?<!\w)'[^'\n]+'(?!\w)''', re.S)
 _LEVEL = r"\b(low|medium|high|xhigh)\b"
 _REQUEST = re.compile(
     _LEVEL + r"(?: (?:da|de|ta|te|a|e|ile|effort|modunda|seviyesinde|duzeyinde|seviyesine))?"
     r" (?:dusun|calis|yaz|kullan|gec|devam et|yanitla|cevap ver|ilerle|yap|ayarla|"
     r"dusunur musun|yanitlar misin|cevap verir misin|devam eder misin)\b"
-    r"|(?:^(?:(?:can|could|would) you )?(?:please )?(?:use|switch to|work at|think at)|"
+    r"|(?:(?:^|\bactually )(?:(?:can|could|would) you )?(?:please )?(?:use|switch to|work at|think at)|"
     r"\bset (?:reasoning )?effort to|"
     r"\b(?:dusunme |efor )?(?:seviyesini|duzeyini|eforu)) " + _LEVEL
     + r"(?=$| (?:reasoning )?effort\b| (?:yap|ayarla)\b)"
@@ -39,11 +39,14 @@ _HYPOTHETICAL = re.compile(
 
 
 def _affirmative(match):
-    if not match:
-        return False
-    before, after = match.string[:match.start()], match.string[match.end():]
-    return not (re.search(r"\bsakin\b|\b(?:(?:don t|not)(?: want you to)?|never(?: ever)?) $", before)
-                or re.match(r" (?:demedim|demiyorum|demek istemedim)\b", after))
+    # Inspect the immediate clause so a denial cannot mask a later correction.
+    before = match.string[max(0, match.start() - 96):match.start()]
+    after = match.string[match.end():match.end() + 96]
+    return not (re.search(r"\bsakin(?: (?:sen|hemen|simdi|bu|o|isi|gorevi|yonetimi|projeyi|sorumlulugu)){0,4} $"
+                          r"|\b(?:don t|didn t|not|never(?: ever)?) "
+                          r"(?:(?:ask(?:ed)?|tell|told|want(?:ed)?) you to |say |said )?$", before)
+                or re.match(r" (?:diye (?:bir sey )?)?(?:demedim|demiyorum|demek istemedim|"
+                            r"soylemedim|soylemiyorum|istemedim|istemiyorum)\b", after))
 
 
 def choose(prompt: str, *, leading: bool = False) -> str:
@@ -53,6 +56,7 @@ def choose(prompt: str, *, leading: bool = False) -> str:
     plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
     sentences = []
     manage = False
+    requested = None
     parts = re.split(r"[.?!;\n]+", plain.strip(" .!;\n"))
     for part in parts:
         phrase = re.sub(r"[^a-z0-9]+", " ", part).strip()
@@ -63,11 +67,13 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
             return bare[1]
         sentences.append(phrase)
-        request = _REQUEST.search(phrase)
-        if _affirmative(request):
-            return request[1] or request[2]
-        if _affirmative(_LEAD.search(phrase)):
+        for request in _REQUEST.finditer(phrase):
+            if _affirmative(request):
+                requested = request[1] or request[2]
+        if any(_affirmative(match) for match in _LEAD.finditer(phrase)):
             manage = True
+    if requested:
+        return requested
     if manage:
         return "xhigh"
     text = " ".join(sentences)

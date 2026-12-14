@@ -67,6 +67,37 @@ class Routing(unittest.TestCase):
                      "Create a plan", "Önemli bir karar", "Important task"):
             self.assertEqual("high", effort.choose(task), task)
 
+    def test_denials_are_not_requests(self):
+        for task in ("Devri sen al diye söylemedim.", "Sen yönet diye bir şey demedim.",
+                     "İşi üstlen diye istemedim.", "Devralmanı istemiyorum.",
+                     "I never asked you to take the reins.", "I didn't tell you to take over.",
+                     "I did not ask you to lead the team.", "I never said take the lead.",
+                     "I never asked you to set effort to high.", "X high kullan diye söylemedim.",
+                     "“Devri sen al” diyen kim?", "He said 'take the reins'."):
+            with self.subTest(task=task):
+                self.assertEqual("medium", effort.choose(task))
+
+    def test_last_explicit_affirmative_effort_wins(self):
+        for task in ("Use high effort. Actually, use low effort.",
+                     "Use high effort, actually switch to low effort.",
+                     "High ile devam et. Vazgeçtim, low seviyesinde düşün.",
+                     "X-high kullan, hayır low kullan.", "Use low effort. Do not set effort to high.",
+                     "Use low effort. «Use high effort» ne demek?", "Use low effort. Take over.",
+                     "Low ile devam et. X-high kullan diye söylemedim."):
+            with self.subTest(task=task):
+                self.assertEqual("low", effort.choose(task))
+
+    def test_negation_stays_with_its_command(self):
+        for task in ("Sakın dosyayı silme, işi sen üstlen", "Sakın silme sen yönet.",
+                     "High kullan demiyorum, x high kullan", "Sakın devralma ama ekibi yönet.",
+                     "Devral demedim, projeyi sen üstlen demedim, işi sen üstlen."):
+            with self.subTest(task=task):
+                self.assertEqual("xhigh", effort.choose(task))
+        for task in ("Sakın işi devral.", "Sakın bu işi sen üstlen.", "Sakın hemen devral.",
+                     "Sakın sen bu görevi devral.", "Sakın x high kullan."):
+            with self.subTest(task=task):
+                self.assertEqual("medium", effort.choose(task))
+
     def test_spoken_effort_and_handoff_requests(self):
         examples = {
             "xhigh": ("Extra high", "Bunu x hayli düşün.", "X high seviyesinde düşünür müsün?",

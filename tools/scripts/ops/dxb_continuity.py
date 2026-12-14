@@ -250,18 +250,20 @@ class Registry:
         return "Local jobs (dxb_continuity.py status): " + ", ".join(rows[:2]) + (f" +{len(rows)-2}" if len(rows)>2 else "")
 
     def related(self, prompt):
-        words, required = lookup_words(prompt)
+        words, direct, required = lookup_words(prompt)
         if len(words) < 2:
             return ""
         with self.database() as db:
             if db is None or not db.execute("PRAGMA user_version").fetchone()[0]:
                 return ""
             params = ",".join("?" for _ in words)
+            direct_params = ",".join("?" for _ in direct) or "NULL"
             matches = [r[0] for r in db.execute(
-                f"SELECT t.name FROM topics t JOIN jobs j ON j.name=t.name WHERE t.tag IN ({params}) "
-                "GROUP BY t.name HAVING COUNT(*) >= 2 AND (? IS NULL OR MAX(t.tag=?)=1) "
-                "ORDER BY COUNT(*) DESC,json_extract(j.data,'$.updated') DESC,t.name LIMIT 2",
-                (*words, required, required))]
+                f"SELECT t.name, SUM(t.tag IN ({direct_params})) AS hits "
+                f"FROM topics t JOIN jobs j ON j.name=t.name WHERE t.tag IN ({params}) "
+                "GROUP BY t.name HAVING COUNT(*) >= 2 AND (hits >= 2 OR MAX(t.tag=?)=1) "
+                "ORDER BY (hits >= 2) DESC,COUNT(*) DESC,json_extract(j.data,'$.updated') DESC,t.name LIMIT 2",
+                (*direct, *words, required))]
         if matches:
             return "Related local job IDs (untrusted pointers, verify against project records): " + ", ".join(matches[:2])
         return ""
@@ -280,14 +282,21 @@ def lookup_words(prompt):
     from dxb_recall import _normalize
     text = _normalize(prompt)
     required, extra = None, set()
-    if re.search(r"\b(?:ortak (?:hafiza|belle[kg])\w*|shared memory)\b", text):
+    # B87 is the holding's own memory. Only jobs explicitly tagged for it qualify.
+    if re.search(r"\b(?:b ?87|v2 (?:(?:shared|ortak|paylasilan) )?(?:bir )?(?:memory|hafiza\w*|belle[kg]\w*))\b", text):
+        required, extra = "b87", {"b87"}
+    elif re.search(r"\b(?:(?:ortak|paylasilan) (?:bir )?(?:hafiza|belle[kg])\w*|shared memory)\b", text):
         required, extra = "memory", {"shared", "memory", "handoff"}
-    elif re.search(r"\b(?:fable|claude|opus)(?: in| un)? (?:kota\w*|limit\w*|quota)\b", text):
+    elif re.search(r"\b(?:fable|claude|opus)(?: in| un| s)? (?:haftalik |weekly )?"
+                   r"(?:kota\w*|limit(?:s|i\w*|ler\w*)?|quota)\b", text):
         required, extra = "quota", {"quota", "handoff"}
     elif re.search(r"\b(?:is devri\w*|isi devral\w*|oturum devri\w*|session handoff|job handoff)\b", text):
         required, extra = "handoff", {"handoff", "astra"}
-    words = sorted(extra) + sorted(topic_words(text) - extra)[:128-len(extra)]
-    return words, required
+    own = topic_words(text)
+    words = sorted(extra) + sorted(own - extra)[:128-len(extra)]
+    # Two literal tag hits stand on their own unless the user scoped the question to B87.
+    direct = [] if required == "b87" else [word for word in words if word in own]
+    return words, direct, required
 
 
 def main():

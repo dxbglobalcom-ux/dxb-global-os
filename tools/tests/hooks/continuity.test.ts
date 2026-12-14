@@ -1,5 +1,8 @@
-import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, it } from "vitest";
 
 for (const part of ["continuity", "recall", "effort"]) {
@@ -8,6 +11,31 @@ for (const part of ["continuity", "recall", "effort"]) {
     expect(() => execFileSync("python3", ["-B", script], { stdio: "pipe" })).not.toThrow();
   }, 15_000);
 }
+
+it("looks up jobs through stdin without forwarding prompts or notes", () => {
+  const home = mkdtempSync(join(tmpdir(), "dxb-recall-"));
+  const options = { env: { HOME: home, PATH: process.env.PATH, CODEX_THREAD_ID: randomUUID() },
+    encoding: "utf8" as const, timeout: 5000 };
+  const base = ["-B", "tools/scripts/ops/dxb_continuity.py"];
+  try {
+    execFileSync("python3", [...base, "claim", "transfer", "--path", "tools", "--tag", "memory",
+      "--tag", "handoff", "--next", "private note"], options);
+    const recall = (input: string) => spawnSync("python3", [...base, "recall"], { ...options, input });
+    const hit = recall("Ortak hafıza nasıl çalışıyor?");
+    expect(hit.status).toBe(0);
+    expect(hit.stdout).toContain("transfer");
+    expect(hit.stdout).not.toMatch(/private note|Ortak hafıza/);
+    expect(recall("unrelated").stdout).toBe("");
+    for (const input of ["", "x".repeat(32769)]) {
+      const bad = recall(input);
+      expect(bad.status).toBe(1);
+      expect(bad.stdout).toBe("");
+      expect(bad.stderr).toContain("stdin");
+    }
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+});
 
 it("keeps the common handoff status in both openings", () => {
   const opening = (client: string) => execFileSync("bash",

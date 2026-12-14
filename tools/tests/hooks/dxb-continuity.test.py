@@ -225,18 +225,25 @@ class Jobs(unittest.TestCase):
 
     @patch("dxb_session.apply_turn", return_value=False)
     def test_shared_memory_on_both_clients(self, _change):
-        self.reg.update("claim", "transfer", self.a, paths=["tools"], tags=["memory", "handoff", "quota", "astra"],
-                        notes={"done": "private evidence"})
-        self.reg.update("close", "transfer", self.a, checked=True)
+        self.start()
+        self.reg.update("claim", "past", self.a, paths=["tools"], tags="memory handoff quota astra".split(),
+                        notes={"done": "private"})
+        self.reg.update("close", "past", self.a, checked=True)
+        self.reg.update("claim", "recent", self.b, paths=["tools"],
+                        tags="astra effort fable handoff memory shared".split())
         self.reg.update("claim", "customer", self.b, paths=["board"], tags=["memory", "client"])
         for prompt in ("Bir sistem kuruyorduk biz, ortak hafıza vesaire, operating sistemi için.",
-                       "Ortak hafızamız ne oldu?", "Shared memory", "Fable’ın kotası bitti", "iş devri"):
+                       "Ortak hafızamız ne oldu?", "Shared memory", "Paylaşılan hafıza işi ne oldu?",
+                       "Fable’ın kotası bitti", "Fable’ın haftalık kotası bitti", "iş devri", "ortak bir hafıza"):
             for owner in (self.a, self.b):
                 result = self.event(owner, "UserPromptSubmit", prompt=prompt)
-                self.assertIn("transfer", result, prompt)
+                self.assertIn("past", result, prompt)
+                self.assertEqual("recent" in result, "kotası" not in prompt)
                 self.assertNotIn("customer", result)
-                self.assertNotIn("private evidence", result)
-        for prompt in ("hafıza", "memory", "ortak şirket", "RAM bellek", "Fable", "kota"):
+                self.assertNotIn("private", result)
+        self.assertIn(": job", self.reg.related("İş devri bitti, Türkçe dikte ne oldu?"))
+        for prompt in ("hafıza", "memory", "ortak şirket", "RAM bellek", "Fable", "kota", "Claude limitations",
+                       "B87 için ortak hafıza ne oldu?", "b87 shared memory", "V2 ortak hafıza"):
             self.assertEqual(self.reg.related(prompt), "", prompt)
 
     def test_offer_visible_before_two_active_jobs(self):
