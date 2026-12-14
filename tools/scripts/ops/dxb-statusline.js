@@ -238,6 +238,90 @@ function cacheTag(transcriptPath, now = Date.now()) {
   return ` \x1b[${colour}m· önbellek ${minutes} dk\x1b[0m`;
 }
 
+// 2026-12-14 (CEO: "Astra'nın da kotasını görmek istiyorum … Haftalık ve gündelik. İkisini de … VS
+// Code'un o satırında. Altta."): both makers' quota on the bar. Claude's comes in this bar's own payload
+// (data.rate_limits). Codex hands its quota to nobody; it writes it into every turn of its own session
+// records (~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl, "rate_limits": primary and secondary, each with
+// used_percent, window_minutes, resets_at) -- the command line's runs and the VS Code panel's alike. The
+// newest record that carries one is read, so the figure is as old as Codex's last turn. Which windows
+// exist is the plan's: measured 2026-12-14 the account has the weekly one alone (secondary null); the
+// 5-hour one is drawn whenever Codex gives it. A window whose reset has passed is drawn as 0 %.
+const CODEX_TAIL_BYTES = 128 * 1024;
+const CODEX_FILES_TRIED = 6;
+
+function newestCodexRollouts() {
+  const root = path.join(process.env.CODEX_HOME || path.join(require('os').homedir(), '.codex'), 'sessions');
+  const desc = d => fs.readdirSync(d).filter(n => /^\d+$/.test(n)).sort().reverse();
+  const files = [];
+  for (const y of desc(root)) {
+    for (const m of desc(path.join(root, y))) {
+      for (const d of desc(path.join(root, y, m))) {
+        const dir = path.join(root, y, m, d);
+        for (const n of fs.readdirSync(dir)) {
+          if (n.endsWith('.jsonl')) files.push({ f: path.join(dir, n), t: fs.statSync(path.join(dir, n)).mtimeMs });
+        }
+        // a session may be written to on a later day than its folder's: two days are looked at
+        if (files.length >= CODEX_FILES_TRIED) return files.sort((a, b) => b.t - a.t).slice(0, CODEX_FILES_TRIED);
+      }
+    }
+  }
+  return files.sort((a, b) => b.t - a.t).slice(0, CODEX_FILES_TRIED);
+}
+
+function codexRateLimits() {
+  try {
+    for (const { f } of newestCodexRollouts()) {
+      let fd;
+      try {
+        fd = fs.openSync(f, 'r');
+        const size = fs.fstatSync(fd).size;
+        const length = Math.min(size, CODEX_TAIL_BYTES);
+        const tail = Buffer.alloc(length);
+        fs.readSync(fd, tail, 0, length, size - length);
+        const rows = tail.toString('utf8').split('\n');
+        for (let i = rows.length - 1; i >= 0; i--) {
+          if (!rows[i].includes('"rate_limits"')) continue;
+          let row;
+          try { row = JSON.parse(rows[i]); } catch { continue; }
+          const rl = row?.payload?.rate_limits ?? row?.payload?.info?.rate_limits ?? row?.rate_limits;
+          if (rl && typeof rl === 'object' && (rl.primary || rl.secondary)) return rl;
+        }
+      } catch { /* the next file */ } finally {
+        if (fd !== undefined) try { fs.closeSync(fd); } catch { /* nothing to close */ }
+      }
+    }
+  } catch { /* no Codex on this machine, or nothing readable: nothing is said */ }
+  return null;
+}
+
+const quotaColour = used => (used < 50 ? '2' : used < 80 ? '33' : '31');
+const windowName = minutes => (minutes === 10080 ? 'hafta' : minutes === 300 ? '5sa' : minutes === 1440 ? 'gün'
+  : minutes % 1440 === 0 ? `${minutes / 1440}g` : `${Math.round(minutes / 60)}sa`);
+
+function quotaPart(label, windows, nowS = Date.now() / 1000) {
+  const parts = [];
+  for (const w of windows) {
+    if (!w || typeof w.used !== 'number' || !Number.isFinite(w.used)) continue;
+    const used = typeof w.resets_at === 'number' && w.resets_at <= nowS ? 0 : Math.round(w.used);
+    parts.push(`\x1b[${quotaColour(used)}m${w.name} ${used}%\x1b[0m`);
+  }
+  return parts.length ? ` \x1b[2m· ${label}\x1b[0m ${parts.join(' ')}` : '';
+}
+
+function quotaTag(data) {
+  const c = data.rate_limits && typeof data.rate_limits === 'object' ? data.rate_limits : {};
+  const claude = quotaPart('Claude', [
+    { name: '5sa', used: c.five_hour?.used_percentage, resets_at: c.five_hour?.resets_at },
+    { name: 'hafta', used: c.seven_day?.used_percentage, resets_at: c.seven_day?.resets_at },
+  ]);
+  const x = codexRateLimits();
+  const astra = x ? quotaPart('Astra', [x.primary, x.secondary]
+    .filter(w => w && typeof w === 'object')
+    .sort((a, b) => (a.window_minutes ?? 0) - (b.window_minutes ?? 0))
+    .map(w => ({ name: windowName(w.window_minutes), used: w.used_percent, resets_at: w.resets_at }))) : '';
+  return claude + astra;
+}
+
 let input = '';
 process.stdin.setEncoding('utf8');
 process.stdin.on('data', c => { input += c; });
@@ -262,5 +346,5 @@ process.stdin.on('end', () => {
   const effortColor = { low: '2', medium: '36', high: '32', xhigh: '33', max: '35;1' }[effortLevel];
   const effortTag = effortColor ? ` \x1b[${effortColor}m· ${effortLevel}\x1b[0m` : '';
 
-  process.stdout.write(`\x1b[2m${model}\x1b[0m${effortTag}${contextMeter(data.context_window)} \x1b[2m${name}\x1b[0m${branch(dir)}${cacheTag(data.transcript_path)}`);
+  process.stdout.write(`\x1b[2m${model}\x1b[0m${effortTag}${contextMeter(data.context_window)} \x1b[2m${name}\x1b[0m${branch(dir)}${quotaTag(data)}${cacheTag(data.transcript_path)}`);
 });
