@@ -4788,5 +4788,12 @@
     "verbatim": "Bak o oyun karşılaştırması çok önemli. Süreç devam edene kadar onu doldurmalısınız, tamam mı? Bunu her session iyi bilmeli. Unutulmasın. … Burada çok önemli bir test yapıyoruz.",
     "conditions": "Dictated; \"oyun\" is as the dictation wrote it. The record is work/jobs/20261214-astra-karsilastirma/ekran/veri.json and his screen ~/Desktop/DxB Astra Sınaması.html.",
     "where": ".claude/skills/dxb-team3/hands.md, the arrangement of 2026-12-14; memory astra-comparison-filled-by-every-session-2026-12-14"
+  },
+  "comparison-is-selective-and-astra-is-a-session-in-the-tree-2026-12-14": {
+    "date": "2026-12-14",
+    "what": "Two corrections of the same afternoon to the arrangement with GPT-6.3 Astra. The month's comparison takes only chosen performance trials — the same brief to both makers — not every session's work. And Astra also works as a session of its own in the same repository: he gives it jobs himself, and it and the lead speak to each other while they work. This replaces 'every session fills it' and 'in a copy apart, never committing'.",
+    "verbatim": "Yani her şey de değil yani. Böyle test amaçlı bazı şeyler girebilir… Sadece bizim bazı testler yapıyoruz. Performans testi… Bütün işleri değil. Seçici… DxB tree'ye bunu yazabilirsin. … Astra da işin içerisine girdiği için aynı dosyada çalışabiliyor. Ben belki bazı işleri ona, başka işlerle ilgili ona veririm yani. Beraber sen mesela çalışırken seninle konuşur, iletişim kurar. Yani bir önceki şeyi değiştiriyoruz… bu en güncel olan şu an aldığımız karar.",
+    "conditions": "In the same message: Fable 5.2 at high or medium, not much xhigh, never max; a Fable audit at high is enough — the door already says so (effort.md, audit.md), nothing changed there.",
+    "where": ".claude/skills/dxb-team3/hands.md, the arrangement of 2026-12-14"
   }
 }

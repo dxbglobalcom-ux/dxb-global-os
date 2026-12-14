@@ -19,17 +19,22 @@ Holds from §3 of the door (`SKILL.md`) the seats table, "The same hand or a fre
 `design-eye` is not a seat of this door.
 
 **The arrangement of 2026-12-14, to 2027-01-13** <!-- CEO-OK: astra-6-3-writes-heavy-code-different-maker-audits-2026-12-14 -->.
-GPT-6.3 Astra at `high`, through Codex, is the writer of heavy and important code in Opus 5.5's place — in a copy of the
-repository apart, never committing. Opus 5.5 writes the tests that judge that code, before it is written, and does the
+GPT-6.3 Astra at `high`, through Codex, is the writer of heavy and important code in Opus 5.5's place — its place of work said below. Opus 5.5 writes the tests that judge that code, before it is written, and does the
 research, the documents and the creative work. The lead writes the most critical piece itself when it judges so, and
 reads every line Astra wrote. **Writer and auditor come from different makers:** what Astra wrote is audited by Fable
 5.2, Sol beside it as a second eye; what an Anthropic model wrote is audited by Sol or Astra. A seat is a role, not a
 model: the model in it changes when a better one is measured. The month's comparison — five areas, one after another,
 on real work, the same brief to both — is kept in `work/jobs/20261214-astra-karsilastirma/`.
-**Every session fills it while the month runs** <!-- CEO-OK: the-comparison-is-filled-by-every-session-2026-12-14 -->:
-a lead whose job gives both makers the same brief, or closes a round, writes the measured result — minutes, spend,
-faults, the engineer's note, his verdict in his words — into `ekran/veri.json` there and embeds it again into the
-chosen screen, before the job's report.
+**It is a chosen test, not a log of the work** <!-- CEO-OK: comparison-is-selective-and-astra-is-a-session-in-the-tree-2026-12-14 -->:
+only a performance trial goes in — work the lead chose to give both makers under the same brief — never a session's
+ordinary jobs. Every session knows the record is there; the lead that runs such a trial writes its measured result
+(minutes, spend, faults, the engineer's note, his verdict in his words) into `ekran/veri.json` and embeds it again
+into the chosen screen.
+**Astra is also a session of its own in the same tree** (the same word of his, the newest): he gives it jobs
+himself, beside the lead's; it works in the repository's own files and commits its own job by explicit paths. The lead
+and that session speak through `codex queue --thread <its id> --message "…"` (its id: the last line of
+`~/.codex/session_index.jsonl`; its answers: its rollout file) and each says which files it holds. As the writer of
+a lead's piece Astra works in the tree or in a copy apart, the lead's choice, and there the lead verifies and commits.
 
 **The same hand or a fresh one.** A next piece that follows from the one a hand just finished goes to that
 hand while it is still small — its brief is ready before the hand returns, because a hand idle over 4 minutes
