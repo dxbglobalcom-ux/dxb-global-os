@@ -1,0 +1,164 @@
+JUDGE extracted lock=1b987b23e4dd91cfdc9222e732285d4e00a27a1a
+OFFENCE case-not-passed foundation/tests/runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+OFFENCE case-not-passed foundation/tests/runs/five-workers.test.ts > piece 21 — five workers > C Measure one failure across five hundred parts
+OFFENCE case-not-passed foundation/tests/runs/five-workers.test.ts > piece 21 — five workers > C Three unlucky runs stop delivery until the owner returns the part
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A new engine against engine_start, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A new engine against engine_start, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A new engine against engine_sweep, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A new engine against engine_sweep, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A new engine beside an old-life run_claim that acted first
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A new engine beside an old-life run_end that acted first
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A new engine beside an old-life run_renew that acted first
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A timeout on the part is an error, never again
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A waiting attempt_start reads the new engine life after the run lock
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A waiting renewal sees cancellation committed behind its run lock
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A waiting run_end reads the new engine life after the run lock
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C A waiting run_renew reads the new engine life after the run lock
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C After a stale first choice the taken job is held and the untried job is free
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Cancellation wins the job before the claim, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Cancellation wins the job before the claim, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Claim wins the job before cancellation, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Claim wins the job before cancellation, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C First job held, second loses its only eligible part, again without a row wait
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Fourth sweep before attempt_start, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Fourth sweep before attempt_start, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Fourth sweep before run_end, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Fourth sweep before run_end, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Fourth sweep before run_renew, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Fourth sweep before run_renew, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Held first job does not delay a claim on the second
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Renewal never waits for the job
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Renewal waits for renewal and reads the new look, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Renewal waits for renewal and reads the new look, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Sweep reads again after a renewal during its lock acquisition
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Sweep skips the first held os.jobs row and leaves another job claimable
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Sweep skips the first held os.runs row and leaves another job claimable
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C The act that read a live job can commit beside cancellation
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C The one-second wait gives again and restores the caller's lock_timeout
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C The only job starts waiting after the read, claim answers again without a write
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two acts on one run each renew without a lock upgrade
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two attempt ends, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two attempt ends, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two call ends, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two call ends, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two claims on one part, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two claims on one part, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two claims on two parts of one job, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C Two claims on two parts of one job, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C attempt_start before fourth sweep, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C attempt_start before fourth sweep, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C run_end before fourth sweep, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C run_end before fourth sweep, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C run_renew before fourth sweep, first commit
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > C run_renew before fourth sweep, first rollback
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E A day costs one look, a beat resets four looks and sends nothing
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E A day without looks does not end a silent run until its fourth look
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E A missing agent principal stops acts and causes withdrawal
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E A vetoed part move rolls back the claim or the whole end
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Empty model and tool ids precede run.not_current
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E End table broken
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E End table done
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E End table failed
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E End table job_ended
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E End table lost
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E End table outage
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E End table withdrawn
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive one start
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive successor
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive swept
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive two starts
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive worker ended
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Four looks old but unswept can finish
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Four looks old but unswept can renew
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Job end precedes suspension, earlier life precedes both for the worker
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Look threshold 29, 30, many calls and a clock ahead
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Missing and empty ids, invalid worker ends, shape before current life
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Oldest beat breaks a tie within job_ended
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Oldest beat breaks a tie within outage
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Oldest beat breaks a tie within withdrawn
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Rolled back start leaves all acts, claim and sweep available
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Sweep orders job end, outage, withdrawal, loss and oldest beat, one per call
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E The private act check returns the run's job, part and acting principal
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Three silent losses stop the part and alert once
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Three times outage costs no loss
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Three times withdrawn costs no loss
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Unfinished dependency sends broken to waiting
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Unfinished dependency sends lost to waiting
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Unfinished dependency sends outage to waiting
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Unfinished dependency sends withdrawn to waiting
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E job_ended before four looks, broken
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E job_ended before four looks, done
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E job_ended before four looks, failed
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E job_ended before four looks, sweep
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E run.not_current precedes a missing model row
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E run.not_current precedes a missing replaces row
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E run.not_current precedes a missing tool row
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E run_end records job_ended even when the agent is suspended
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E withdrawn before four looks, broken
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E withdrawn before four looks, done
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E withdrawn before four looks, failed
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E withdrawn before four looks, sweep
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K A ready part in a cancelled or failed job is skipped
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K A single unmet dependency among completed ones excludes the first job
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Before first start, shape precedes engine.not_started
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Job order ignores an earlier ready part with an unfinished dependency
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Job order ignores an earlier ready part with no worker
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Lane and life shapes, stale and future life, empty queue
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Lane, readiness, dependencies, job status and time windows
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Lower worker id wins a tie even when inserted last
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Named worker on machine requires active status and a principal
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Named worker on seat requires active status and a principal
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Named worker on studio requires active status and a principal
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Only ready parts enter the lane, including after a worker leaves
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Order by earlier due
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Order by earliest eligible event, then part event against both ids
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Order by job id on an owner-planted event tie
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Order by priority
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Order by undated last
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Seat assignment counts open machine and studio runs across jobs
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Unnamed studio and machine runs have no agent and answer as the service
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Unnamed worker by open load then id, or no eligible seat
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > K Whole run, next number, service events and one routing move
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > P All nine engine doors work with PUBLIC denied advisory locks and pg_notify
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > P Empty ids precede isolation and actor, missing rows follow both
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > P Four real logins denied at the schema or the named table and private doors
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > P Fourteen sole signatures, owners, direct and effective privileges
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > P His signed-in HTTP session receives 403 42501 at each of fourteen doors and four tables
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > P Nine doors require READ COMMITTED and an actor, with shape before isolation and isolation before actor
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Attempts and calls — fixed columns, every field written at the end and removal
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Attempts — replacing another run’s, a missing one or itself
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Attempts — zero counts, unknown spend, positive finite cost with currency
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Columns, defaults, always-enabled guards and both partial indexes
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Engines — keys, life, looks and finite times
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Every reference is immediate and RESTRICT, primary and unique pairs
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Owner writes an ended run — fixed columns, end, beat and removal
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Owner writes runs — one open, number per part, identity, scope and references
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Owner writes runs — seven ends, life, number, look and reversed times
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R Parts — cap and both bounds on counted losses
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R run_attempts — words, paired end, failure, time, identity and references
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > R tool_calls — words, paired end, failure, time, identity and references
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > S End shapes, finite positive spend, each counter and the failure code
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > S Four model statuses, only this seat's tool, model before replacement
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > S Machine and studio reject a mismatched agent and use the part's role without one
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > S Overlap, replacement, failed spend and unknown spend, one look per act
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > S Owner writes another service's run, no act, spend or sweep crosses services
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W A later event commits first, both parts are claimed
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W A worker can finish while the job waits, its failure blocks without an alert
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Count survives until blocked returns to waiting
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Count survives until done returns to waiting
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Count survives until failed returns to waiting
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Entry needs this part's open run, after pair and routing, before readiness
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W False wake changes nothing, missed wake costs no part
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Missing run at the writer and both moves, real run may act across jobs
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W No alert on any job move or non-cap part move
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Only the asked block alerts, the entire cascade carries its run
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Open run bars all five exits even without the run argument
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Owner writes an open run, omission or substitution still refuses entry
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Three readies wake once at commit, never on rollback, route and resume wake, claim does not
+OFFENCE case-not-passed foundation/tests/runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > W Unasked ready and waiting retain the count and carry the acting run
+OFFENCE case-not-passed foundation/tests/runs/without-the-bench.test.ts > piece 21 — runs without the bench > L Real schema and function files have all and only the permitted direct writers
+OFFENCE file-failed foundation/tests/runs/five-workers.test.ts
+OFFENCE file-failed foundation/tests/runs/on-a-fresh-instance.test.ts
+OFFENCE file-failed foundation/tests/runs/without-the-bench.test.ts
+OFFENCE exit-nonzero 1
+LOCK_RED piece=piece-21 lock=1b987b23e4dd91cfdc9222e732285d4e00a27a1a candidate=2f248d7327a89b77b57af0928fbfd209f8696dfa offences=162
