@@ -64,22 +64,22 @@
     "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
     "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
     "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
-    "foundation/tests/law/cases/at-once.ts": "c93b832939858367d3a69f4f1c35024ae85cea68",
-    "foundation/tests/law/cases/dependencies.ts": "15a30393c1cfc2061e6b925ca98ad54ad33f73e8",
-    "foundation/tests/law/cases/fixed.ts": "42294692c2baaa9d8cbb0568029d95bed23c6c02",
-    "foundation/tests/law/cases/guard.ts": "68738dd414477579b56630054de85946abfd0e16",
+    "foundation/tests/law/cases/at-once.ts": "0d7a0134614b5a49a5c5a96bc42320e634cc5578",
+    "foundation/tests/law/cases/dependencies.ts": "bc459d79a0956f393a543a1c3a57e23a8c435dd6",
+    "foundation/tests/law/cases/fixed.ts": "6f0aa5d5e2da5ffb5cdde018d2ab26b9b6298498",
+    "foundation/tests/law/cases/guard.ts": "625593ab0e6d41d4117926be64fdb156d17f0c44",
     "foundation/tests/law/cases/owner.ts": "8014d75214297f21bc27f6cfa187fe08e46c8129",
     "foundation/tests/law/cases/pairs.ts": "fe55fb57757361473ef168821570d40412e132f5",
-    "foundation/tests/law/cases/questions.ts": "13f3f75f354cf86a7e5893f06e1b002c94d7d201",
-    "foundation/tests/law/cases/rows.ts": "9627693d1f9492bd4700af3b822ad45690b3d602",
+    "foundation/tests/law/cases/questions.ts": "bf2bfb42df62940b1774cb4cdd99c74f07129c60",
+    "foundation/tests/law/cases/rows.ts": "565125f4e55b9f0b94644bb021db8c2040da8a14",
     "foundation/tests/law/cases/story.ts": "9d46ce43df4bdd9dce4d8627af2480251fa12317",
-    "foundation/tests/law/cases/writer.ts": "ae7637c14529305ff4ab1b4066cbffc7958f0946",
-    "foundation/tests/law/fixtures/evidence.ts": "af38cef71fc00a63823bd4e36a31a0231d06c86d",
-    "foundation/tests/law/fixtures/moves.ts": "f4809ea82effc61039d5f41a13af5625ccae70a0",
-    "foundation/tests/law/fixtures/source.ts": "f2c8f7c76096bf02d4f6ee8dacd54895c290e503",
+    "foundation/tests/law/cases/writer.ts": "314c4fb2e27cb2b1ab6f323a16643e12e140230f",
+    "foundation/tests/law/fixtures/evidence.ts": "ec04adb62b4441de4d33fa5464fc2b43c8284e99",
+    "foundation/tests/law/fixtures/moves.ts": "7b347cb9f47abec4e51185d3a6fd29796962904c",
+    "foundation/tests/law/fixtures/source.ts": "a69c344c18ab452f79fdfa824428031bfd33593c",
     "foundation/tests/law/fixtures/work.ts": "cd03d7ea6ad1453188d9f1f8a120848c2f44d1ec",
     "foundation/tests/law/on-a-fresh-instance.test.ts": "ae7160b89a28ec1350777775611b4bd1e107ec34",
-    "foundation/tests/law/without-the-bench.test.ts": "63f8076e106eb1f91f9f43e238662a5903ca6161",
+    "foundation/tests/law/without-the-bench.test.ts": "558bf41c71d3a3abdcd34fbc3350cbdd35e0660f",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
@@ -392,7 +392,15 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
-      "name": "L6 Job row before a decision about its status",
+      "name": "L6 Job same target refused for a missing row and a present row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Job shape before a refused pair",
       "count": 1
     },
     {
@@ -424,7 +432,23 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
+      "name": "L6 Pair before type on a cancelled unclear job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
       "name": "L6 Unclear jobs cannot route but can fail or be cancelled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 A second failure leaves the blocked chain and its events intact",
       "count": 1
     },
     {
@@ -457,6 +481,14 @@
         "piece 20 — jobs, parts and the law"
       ],
       "name": "L7 Ended job before pair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Failure after return leaves a failed dependent and its event intact",
       "count": 1
     },
     {
@@ -504,7 +536,15 @@
       "suite": [
         "piece 20 — jobs, parts and the law"
       ],
-      "name": "L7 Part row before a decision about its status",
+      "name": "L7 Part same target refused for a missing row and a present row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Part shape before a refused pair",
       "count": 1
     },
     {
@@ -640,6 +680,14 @@
       "suite": [
         "piece 20 — the law without the bench"
       ],
+      "name": "L6 L7 Refusals hide stored words while allowing the rule and caller's words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
       "name": "L9 All thirteen words stay with their own door",
       "count": 1
     },
@@ -649,6 +697,14 @@
         "piece 20 — the law without the bench"
       ],
       "name": "L9 Missing files turn the reading red",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 Only its own door may build a word from a family literal",
       "count": 1
     },
     {
