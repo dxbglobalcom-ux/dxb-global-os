@@ -24,6 +24,9 @@ bad as (
          and before_move.id<h.id order by before_move.id desc limit 1) is distinct from 'part.done'
 )
 select array(select id::text || ' ' || why from bad) faults,
+ (select count(*)::int from parts where status='ready') ready,
+ array(select case type when 'part.ready' then 1 else -1 end from history
+         where type in ('part.ready','part.working') order by id) changes,
  (select count(*)::int from parts) total,
  (select count(*)::int from parts where status='done') done,
  (select count(*)::int from parts where status='blocked') blocked,
@@ -78,23 +81,49 @@ function draws(ids: string[]) {
   return new Map(ids.map((id) => [id, [draw(), draw(), "done"]]));
 }
 
+function observer(w: Stage, parent: string) {
+  let tail = Promise.resolve();
+  return (label: string) => {
+    const reading = tail.then(() => named("observer after " + label, async () => {
+      const row = await one(w.reader, observe, [parent]);
+      expect(row.faults, label).toEqual([]);
+      expect(row.total).toBe(40);
+      expect(row.blocked, label).toBe(0);
+      return row;
+    }));
+    tail = reading.then(() => undefined, () => undefined);
+    return reading;
+  };
+}
+
+type Queue = { ready: number; changes: number[] };
+
+// All parts here share one eligible seat. Only a claim removes ready work,
+// and the job lock serializes its events with returns and newly ready parts.
+function checkNothing(before: Queue, after: Queue) {
+  let ready = before.ready;
+  let least = ready;
+  for (const change of after.changes.slice(before.changes.length)) {
+    ready += change;
+    least = Math.min(least, ready);
+  }
+  expect(ready).toBe(after.ready);
+  // A read leaves no event, so concurrent commits can hide its exact snapshot. Require a possible empty queue.
+  expect(least, "nothing despite ready work throughout the claim interval").toBe(0);
+}
+
 async function trial(w: Stage, sessions: Client[]) {
   const { parent, ids } = await network(w);
   const choices = draws(ids);
-  const check = (label: string) => named("observer after " + label, async () => {
-    const row = await one(w.reader, observe, [parent]);
-    expect(row.faults, label).toEqual([]);
-    expect(row.total).toBe(40);
-    expect(row.blocked, label).toBe(0);
-    return row;
-  });
+  const check = observer(w, parent);
   const expected = new Map<string, string>();
   let count = 0;
-  async function worker(c: Client, n: number) {
+  async function worker(c: Client, n: number, before: Queue) {
     const result = await named("worker " + n + " run_claim", () => claim(w, c));
-    await check("run_claim");
+    const after = await check("worker " + n + " run_claim");
     if (result.answer !== "taken") {
       expect(result).toEqual({ answer: expect.toBeOneOf(["nothing", "again"]), run: null, job: null, part: null, agent: null });
+      if (result.answer === "nothing") checkNothing(before, after);
       return;
     }
     count++;
@@ -122,15 +151,19 @@ async function trial(w: Stage, sessions: Client[]) {
   // One look per round. All live workers finish before the next look.
   for (let round = 0; round < 1000; round++) {
     await named("owner updates looked_at", () => tick(w));
-    await check("looked_at");
-    await together([...sessions.map(worker), inspect()]);
+    const before = await check("looked_at");
+    await together([...sessions.map((c, n) => worker(c, n, before)), inspect()]);
     const row = await check("round " + round);
     if (row.done === 40) break;
     if (round === 999) throw new Error("no delivery after 1000 rounds: " + JSON.stringify(row));
   }
   const seconds = (performance.now() - start) / 1000;
   console.log(`RUNS_TRIAL minutes=${(seconds / 60).toFixed(4)} claims_per_second=${(count / seconds).toFixed(2)}`);
-  expect((await check("completion")).once).toBe(40);
+  const complete = await check("completion");
+  expect(complete.once).toBe(40);
+  expect(complete.ready).toBe(0);
+  expect(await claim(w, sessions[0])).toEqual({ answer: "nothing", run: null, job: null, part: null, agent: null });
+  checkNothing(complete, await check("empty queue claim"));
   const runs = await w.reader.query("select id,outcome from os.runs where job_id=$1", [parent]);
   expect(runs.rows).toHaveLength(count);
   for (const row of runs.rows) expect(row.outcome, row.id).toBe(expected.get(row.id));

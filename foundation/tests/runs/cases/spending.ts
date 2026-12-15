@@ -2,9 +2,10 @@ import { expect } from "vitest";
 import { aPrivateBroadcast } from "../../broadcast/fixtures/the-door.ts";
 import { newPart } from "../../law/fixtures/work.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { grant, principal, tool } from "../../workers/fixtures/the-workers.ts";
+import { grant, tool } from "../../workers/fixtures/the-workers.ts";
 import { claim, deny, insert, move, one, ready, refused, scalar, snapshot, stage, sweep, take, tick, type Stage } from "../fixtures/stage.ts";
-import { nothing } from "./claims.ts";
+import { barrier } from "./barrier.ts";
+import { anotherServicesRun, nothing } from "./claims.ts";
 import { beat, none, working } from "./ends.ts";
 
 export const unknownSpend = [null, null, null, null, null, null];
@@ -154,19 +155,35 @@ export function spending(test: Step) {
     await deny(w, "call_end", [call, null, null], "22023");
   }));
 
+  for (const door of ["attempt_end", "call_end"]) {
+    test("S " + door + " keeps its record when realtime.messages is locked", LOOK_MS, () => stage(async (w) => {
+      const { run, job } = await working(w);
+      const { attempt, call, a, c } = await opened(w, job, run);
+      const { table, id, args, expected } = door === "attempt_end" ? {
+        table: "run_attempts", id: attempt, args: ["failed", "busy", ...paid],
+        expected: { ...a, ...amounts, ended_at: expect.any(String), outcome: "failed", failure: "busy" },
+      } : {
+        table: "tool_calls", id: call, args: ["refused", "policy"],
+        expected: { ...c, ended_at: expect.any(String), outcome: "refused", failure: "policy" },
+      };
+      const before = await snapshot(w);
+      // As in tells/cases/a-send-that-fails.ts, the installer holds the table.
+      // Observe the blocked send and keep the lock until the door returns.
+      await w.owner.query("begin");
+      await w.owner.query("set local role none");
+      await w.owner.query("set local lock_timeout = '5s'");
+      await w.owner.query("lock table realtime.messages in access exclusive mode");
+      await barrier(w, w.owner, w.engine, "rollback", "timeout", () => scalar(w.engine, door, id, ...args));
+      const after = await snapshot(w);
+      expect(after).toEqual({ ...before, [table]: after[table] });
+      expect(await read(w, table, id)).toEqual(expected);
+    }));
+  }
+
   test("S Owner writes another service's run, no act, spend or sweep crosses services", LOOK_MS, () => stage(async (w) => {
-    const row = await ready(w);
-    const service = w.id();
-    const run = w.id();
+    const { run, job } = await anotherServicesRun(w, "other_engine");
     const attempt = w.id();
     const call = w.id();
-    await w.owner.query(...insert("principals", principal(service, "service", null, "other_engine")));
-    await w.owner.query("insert into os.engines(principal_id,life,looks,started_at,looked_at) values ($1,$2,0,now(),now())", [service, w.life]);
-    await w.owner.query(`insert into os.runs(id,job_id,part_id,number,agent_id,opened_by,life,claimed_at,renewed_at,
-      renewed_look,ended_at,outcome) values($1,$2,$3,1,$4,$5,$6,now(),now(),0,null,null)`,
-    [run, row.job, row.part, w.agent, service, w.life]);
-    await move(w, "job", row.job, "working", run);
-    await move(w, "part", row.part, "working", run);
     await w.owner.query("insert into os.run_attempts(id,run_id,model_id,started_at) values($1,$2,$3,now())", [attempt, run, w.model]);
     await w.owner.query("insert into os.tool_calls(id,run_id,tool_id,started_at) values($1,$2,$3,now())", [call, run, w.tool]);
     async function barred() {
@@ -179,7 +196,7 @@ export function spending(test: Step) {
       await deny(w, "call_end", [call, "done", null], "run.not_yours");
     }
     await barred();
-    await move(w, "job", row.job, "cancelled");
+    await move(w, "job", job, "cancelled");
     await barred();
     await tick(w);
     expect(await sweep(w)).toEqual(none);

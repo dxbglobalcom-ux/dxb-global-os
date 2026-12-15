@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { claim, deny, job, move, needs, one, part, ready, scalar, snapshot, stage, take, type Stage } from "../fixtures/stage.ts";
-import { nothing } from "./claims.ts";
+import { nothing, ownerRun } from "./claims.ts";
 
 async function wakes(w: Stage, expected: number, act: () => Promise<unknown>) {
   await w.reader.query("select 1");
@@ -44,14 +44,24 @@ export function law(test: Step) {
   test("W Owner writes an open run, omission or substitution still refuses entry", LOOK_MS, () => stage(async (w) => {
     const other = await take(w, (await ready(w)).part);
     const row = await ready(w);
-    const id = w.id();
-    await w.owner.query(`insert into os.runs(id,job_id,part_id,number,agent_id,opened_by,life,claimed_at,renewed_at,
-      renewed_look,ended_at,outcome) select $1,$2,$3,1,$4,principal_id,life,now(),now(),looks,null,null
-      from os.engines where principal_id=$5`, [id, row.job, row.part, w.agent, w.service]);
+    const id = await ownerRun(w, row);
     for (const run of [null, other]) {
       await deny(w, "part_transition", [row.part, "working", w.actor, run], "part.no_open_run", w.owner);
     }
     await move(w, "part", row.part, "working", id);
+    await status(w, row.part, "working", 0);
+  }));
+
+  test("W Owner writes the ready part's own open run, entry still needs its dependency done", LOOK_MS, () => stage(async (w) => {
+    const row = await ready(w);
+    const dependency = await ready(w, row.job, { lane: "machine" });
+    const work = await take(w, dependency.part, "machine");
+    // Plant the edge after readiness so the transition must check it again.
+    await needs(w, row.job, row.part, dependency.part);
+    const run = await ownerRun(w, row);
+    await deny(w, "part_transition", [row.part, "working", w.actor, run], "part.dependency_not_done", w.owner);
+    expect(await scalar(w.engine, "run_end", work, "done")).toBe("done");
+    await move(w, "part", row.part, "working", run);
     await status(w, row.part, "working", 0);
   }));
 

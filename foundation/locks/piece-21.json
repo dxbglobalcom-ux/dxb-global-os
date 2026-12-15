@@ -78,23 +78,27 @@
     "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
     "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
     "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
-    "foundation/tests/runs/cases/at-once.ts": "f837f8470caa8f872c01c1ed61e30ace1d3e34a4",
-    "foundation/tests/runs/cases/barrier.ts": "48a2f91c5ea4b9fbbc49a1ee65c3cf3460fd7306",
-    "foundation/tests/runs/cases/claim-races.ts": "36d2c33f41f28834bf7bf9275da12ffb7de55352",
-    "foundation/tests/runs/cases/claims.ts": "9a3cc63318e7ba678c9b0b5f7960ec602df868ba",
-    "foundation/tests/runs/cases/ends.ts": "58eaa3259c9d55bdf72d2e7c6b5a49201f66f548",
+    "foundation/tests/runs/cases/at-once.ts": "75ecf26caba784f600ceb9878db2305e3b34ce45",
+    "foundation/tests/runs/cases/barrier.ts": "05e90438e81dc7b2a04d2bf78b75ecc98959e2ba",
+    "foundation/tests/runs/cases/caps.ts": "34e6da7c7e74569d3408c0c70640299fe02d0d3b",
+    "foundation/tests/runs/cases/claim-races.ts": "e8b30e931b5411f2ee6891918db42569674bd7cf",
+    "foundation/tests/runs/cases/claims.ts": "1b833d040bc93ead74de810b72cf0eb62fb3f45d",
+    "foundation/tests/runs/cases/concurrent-ends.ts": "85772f85b30a52a057496599677ea9f42d2efdcd",
+    "foundation/tests/runs/cases/ends.ts": "c93a5573b4691daf9bd9a367513ca82a19217f83",
     "foundation/tests/runs/cases/fences.ts": "c6ae1fc3cc660022d8627476c5ea3934aa6994a0",
-    "foundation/tests/runs/cases/law.ts": "8149fed0766b5292d5037bb97e8c486aaff678b9",
-    "foundation/tests/runs/cases/permissions.ts": "b5eadecfcd17bff887c693952881bcea984207f6",
+    "foundation/tests/runs/cases/law.ts": "6966ded091573a3006203e6c4b42ea039f7688cb",
+    "foundation/tests/runs/cases/permissions.ts": "06522e7a74aa4554d0a3f24d7ba976d0bc4c3ee9",
+    "foundation/tests/runs/cases/private-ends.ts": "777692f8927ea03e88098441f8112e7f7db2d5e5",
     "foundation/tests/runs/cases/rows.ts": "8e151ea070bd23f625c391e4cdc23f4298ed93e1",
-    "foundation/tests/runs/cases/spending.ts": "29983e0910f74399d75c571ab23d3bb6bc55c4aa",
+    "foundation/tests/runs/cases/spending.ts": "984151525b8cdb7e33acda655ab1c065c55d6926",
     "foundation/tests/runs/cases/structure.ts": "3f69673ae563f35f8599d4275031ce8e463231ad",
-    "foundation/tests/runs/five-workers.test.ts": "b231a6b5ad1790e3daf938a7f4b29e7fe5a50e6b",
+    "foundation/tests/runs/five-workers.test.ts": "117941e0599291f7df3ccb63363503a2004abac5",
+    "foundation/tests/runs/fixtures/explanation.ts": "3f5c84f0688ca36684da6bb501514cc2e5477da7",
     "foundation/tests/runs/fixtures/instance.ts": "155ad88cb0d6cf02dac06962f8161fbea48690d5",
     "foundation/tests/runs/fixtures/source.ts": "d833ebfa1da8b2a61debde5a05c9e5c3abc404f5",
-    "foundation/tests/runs/fixtures/stage.ts": "bcc043967c1c82bc88b3df6440109b964b94f17c",
-    "foundation/tests/runs/on-a-fresh-instance.test.ts": "f99fba34191c5d7a503ae207d9aaae63d01f2a0c",
-    "foundation/tests/runs/without-the-bench.test.ts": "cd78fb9424570015af3093d1e0b8a492b986aa9f",
+    "foundation/tests/runs/fixtures/stage.ts": "c4de2f4012d9d81cd04fc9c1a8e7832b4f6e01ae",
+    "foundation/tests/runs/on-a-fresh-instance.test.ts": "5edc4aac1956cb186ffc3e68c14584c3c92a5bdc",
+    "foundation/tests/runs/without-the-bench.test.ts": "25c46dbdcfbfcfca75c4df7815ebc12b107bc90e",
     "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
     "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
     "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
@@ -110,15 +114,15 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/fixtures/changes.ts": "3e659b24864e9fc963046163d5f6dd32e251c6d5",
+    "foundation/tests/snapshot/fixtures/changes.ts": "702bed031bcbfcd0d54e872e4ff09b618c9e8338",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "d376d916da80ed689f50a6b600267a304096531c",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "44351e65e2fc66d165ae52100e9a652f4e549d34",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "ceb38194b74e160817c03e1635c95534eaf91410",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "800b3eab212b2c2ff532b2805ba2e85990f11e5e",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
@@ -302,6 +306,14 @@
         "piece 21 — runs, attempts and the claim"
       ],
       "name": "C Cancellation wins the job before the claim, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Claim waiting on its only job sees engine.life_over after restart",
       "count": 1
     },
     {
@@ -533,6 +545,70 @@
       "suite": [
         "piece 21 — runs, attempts and the claim"
       ],
+      "name": "C Two first starts with no engine row, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Two first starts with no engine row, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Two held jobs give again after one bounded wait on the first",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Two run_end calls, broken then done, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Two run_end calls, broken then done, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Two run_end calls, done then broken, first commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Two run_end calls, done then broken, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C Two sweeps count one due fourth look and each end one silent run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
       "name": "C attempt_start before fourth sweep, first commit",
       "count": 1
     },
@@ -558,6 +634,14 @@
         "piece 21 — runs, attempts and the claim"
       ],
       "name": "C run_end before fourth sweep, first rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "C run_end waiting on cancellation commits job_ended without counting broken",
       "count": 1
     },
     {
@@ -597,6 +681,14 @@
       "suite": [
         "piece 21 — runs, attempts and the claim"
       ],
+      "name": "E A held grandchild leaves the third loss untouched until release",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
       "name": "E A missing agent principal stops acts and causes withdrawal",
       "count": 1
     },
@@ -606,6 +698,54 @@
         "piece 21 — runs, attempts and the claim"
       ],
       "name": "E A vetoed part move rolls back the claim or the whole end",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E Broken immediately after lowering the cap to 1 blocks without another look",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E Broken immediately after lowering the cap to 2 blocks without another look",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E Cap lowered to 1 under a run — broken blocks once, next sweep ends the later run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E Cap lowered to 1 under a run — lost blocks once, next sweep ends the later run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E Cap lowered to 2 under a run — broken blocks once, next sweep ends the later run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E Cap lowered to 2 under a run — lost blocks once, next sweep ends the later run",
       "count": 1
     },
     {
@@ -781,6 +921,14 @@
       "suite": [
         "piece 21 — runs, attempts and the claim"
       ],
+      "name": "E One sweep blocks a silent part and two levels behind it on its third loss",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
       "name": "E Rolled back start leaves all acts, claim and sweep available",
       "count": 1
     },
@@ -854,6 +1002,110 @@
         "piece 21 — runs, attempts and the claim"
       ],
       "name": "E Unfinished dependency sends withdrawn to waiting",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over holds the job while waiting for the run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over lost waits or refuses while the part alone is held",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over overrides broken on a cancelled job",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over refuses run.not_current after the holder commits an end",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over rejects job_ended on a live job without writing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over returns one row and records broken",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over returns one row and records done",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over returns one row and records failed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over returns one row and records job_ended",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over returns one row and records lost",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over returns one row and records outage",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over returns one row and records withdrawn",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "E fn_run_over waits for the job with the run still free",
       "count": 1
     },
     {
@@ -1117,6 +1369,14 @@
       "suite": [
         "piece 21 — runs, attempts and the claim"
       ],
+      "name": "K Seat load counts an open run the owner wrote for another service",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
       "name": "K Unnamed studio and machine runs have no agent and answer as the service",
       "count": 1
     },
@@ -1333,6 +1593,22 @@
       "suite": [
         "piece 21 — runs, attempts and the claim"
       ],
+      "name": "S attempt_end keeps its record when realtime.messages is locked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
+      "name": "S call_end keeps its record when realtime.messages is locked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
       "name": "W A later event commits first, both parts are claimed",
       "count": 1
     },
@@ -1429,6 +1705,14 @@
       "suite": [
         "piece 21 — runs, attempts and the claim"
       ],
+      "name": "W Owner writes the ready part's own open run, entry still needs its dependency done",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 21 — runs, attempts and the claim"
+      ],
       "name": "W Three readies wake once at commit, never on rollback, route and resume wake, claim does not",
       "count": 1
     },
@@ -1438,6 +1722,14 @@
         "piece 21 — runs, attempts and the claim"
       ],
       "name": "W Unasked ready and waiting retain the count and carry the acting run",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/runs/without-the-bench.test.ts",
+      "suite": [
+        "piece 21 — runs without the bench"
+      ],
+      "name": "E Refusal explanations exclude unsupplied outcomes even beside a rule naming one",
       "count": 1
     },
     {

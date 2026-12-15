@@ -51,16 +51,16 @@
     "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
     "foundation/tests/liveness/cases/a-process-beats.ts": "ea9f58c6fd639407c01755216567ab0d038212ef",
     "foundation/tests/liveness/cases/at-first.ts": "45b5c994ba5447d9f4566973cc74cc8740eaf9ca",
-    "foundation/tests/liveness/cases/every-door-in-the-house-form.ts": "5484f1e9269cabba5aaa9cec95fe2666d9092c6c",
+    "foundation/tests/liveness/cases/every-door-in-the-house-form.ts": "e4cc9de7e67f3b2d134d65d43b0ca95976209a6d",
     "foundation/tests/liveness/cases/names-nothing-borrows-no-one.ts": "1695317e24ec3534f7f18ea22c134d7cd0fb4996",
     "foundation/tests/liveness/cases/no-login-reaches-the-table.ts": "d6640f53275399138394d4a7b5e0235947a2f954",
-    "foundation/tests/liveness/cases/the-chain-again.ts": "c43633b43c9d4e0d6bd61be900d9cdb6e7c36926",
+    "foundation/tests/liveness/cases/the-chain-again.ts": "ec62f11777e7439a90ed5ab46f9d4b63e182dc0e",
     "foundation/tests/liveness/cases/the-tables-rules.ts": "a8a1b14e5c7ad1488b4d4fc27f0c232a606f8165",
     "foundation/tests/liveness/cases/who-may-call.ts": "f160d2bacacf79e1381f420e359a9bbef49c1517",
     "foundation/tests/liveness/cases/who-reads-without-a-grant.ts": "2494a63929ca1f4116f8356ab9e42390fd7593bf",
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
-    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "045be099b4be0acb475081e56c2acb4e4bd3b415",
+    "foundation/tests/liveness/on-a-fresh-instance.test.ts": "2d2c7ec3f3264446054632553aa6f18b7b3ed0bc",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
@@ -80,17 +80,17 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "6d3808c3a455bcd14bc5f91d15b18d5ba879a008",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "de242e6fb06fae2ae8bff35a0a39f43efbc1bcea",
-    "foundation/tests/snapshot/fixtures/changes.ts": "3e659b24864e9fc963046163d5f6dd32e251c6d5",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "d367e866154377622ad84f6524c469d3bd5f4be7",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "f564ea4d64cc4f089e0f14646fd6b160e90a4053",
+    "foundation/tests/snapshot/fixtures/changes.ts": "702bed031bcbfcd0d54e872e4ff09b618c9e8338",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "d376d916da80ed689f50a6b600267a304096531c",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "44351e65e2fc66d165ae52100e9a652f4e549d34",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "a7cd48dcf6c6cd90cd21415e38d833edaf300c20",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "cf8e88f9733153fed3505e5777db09439055f441",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "5f1f46e75db51c107391cbc5c5c67b4a1649edbf",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -204,7 +204,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=16 functions=11 reference=4, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row; and the position of os.events' sequence, piece 19's) → ROWS_KEPT rows=10 sequences=1",
+      "name": "T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=17 functions=22 reference=4, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row; and the position of os.events' sequence, piece 19's) → ROWS_KEPT rows=10 sequences=1",
       "count": 1
     },
     {
@@ -244,7 +244,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's eleven functions — its eight doors and three guards — each in the form",
+      "name": "piece 14 §6.3 item 3: every function of os, read from the catalogue and none by name, keeps the house form — a definer, search_path=pg_catalog, pg_temp fixed, no EXECUTE for PUBLIC, no grant option, and where a login may call it no pseudo-type, reg* or refcursor argument: the real chain's twenty-two functions — its nineteen doors and three guards — each in the form",
       "count": 1
     },
     {
@@ -252,7 +252,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's eleven alone",
+      "name": "piece 14 §6.3 item 3: the same judgement goes red for each clause, on functions the owner of os plants in a transaction rolled back — not a definer; no search path fixed, an empty one, one without pg_temp, one that is a single quoted name; PUBLIC by a grant and by an ACL never written; a grant option; an anyelement, a regclass, a regclass[], a domain over regclass and a refcursor argument where a login may call it — and holds its limits: a second setting beside the right path, a regclass argument nobody may call; afterwards the real chain's twenty-two alone",
       "count": 1
     },
     {
@@ -276,7 +276,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "the real chain is sixteen schema files, eleven function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=16 standing=16 functions=11 reference=4",
+      "name": "the real chain is seventeen schema files, twenty-two function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=17 standing=17 functions=22 reference=4",
       "count": 1
     },
     {
@@ -292,7 +292,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=16 functions=11 reference=4 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again",
+      "name": "§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=17 functions=22 reference=4 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again",
       "count": 1
     },
     {
@@ -308,7 +308,7 @@
       "suite": [
         "piece 8 — the liveness table and the first door on a fresh instance: a service login calls its door and cannot touch the table behind it"
       ],
-      "name": "§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=16 functions=11 reference=4, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone",
+      "name": "§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=17 functions=22 reference=4, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone",
       "count": 1
     },
     {

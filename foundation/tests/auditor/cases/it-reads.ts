@@ -23,10 +23,10 @@ async function countsAsTheSuperuser(): Promise<string[]> {
 }
 
 // In the separate sessions the kept tables must be empty. Inside the owner's uncommitted plant they must
-// have one job, two parts, one dependency, one event and one alert. The last six counts pin their keys and
-// the catalogue word. The final reading is after rollback, with both the identity and the rows restored.
-const EMPTY_WHILE_APART = ["os.alerts 0", "os.events 0", "os.jobs 0", "os.part_dependencies 0", "os.parts 0"];
-const WITH_THE_PLANT = "1|2|1|1|1|1|2|1|1|1|1";
+// have one job, two parts, one dependency, one event, one alert, one engine, one run, one attempt and one call.
+// The last ten counts pin their keys and the catalogue word. Rollback restores both identity and rows.
+const EMPTY_WHILE_APART = ["os.alerts 0", "os.engines 0", "os.events 0", "os.jobs 0", "os.part_dependencies 0", "os.parts 0", "os.run_attempts 0", "os.runs 0", "os.tool_calls 0"];
+const WITH_THE_PLANT = "1|2|1|1|1|1|1|1|1|1|2|1|1|1|1|1|1|1|1";
 
 /** Keep the parents until the readings finish, and remove them even after a partial plant. */
 async function withThePlant(read: () => Promise<void>): Promise<void> {
@@ -37,7 +37,7 @@ async function withThePlant(read: () => Promise<void>): Promise<void> {
       rows: [
         `supabase_admin|supabase_admin|on|${WITH_THE_PLANT}`,
         `${AUDITOR}|${AUDITOR}|off|${WITH_THE_PLANT}`,
-        "supabase_admin|supabase_admin|on|0|0|0|0|0|0|0|0|0|0|0",
+        "supabase_admin|supabase_admin|on|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0",
       ],
     });
     await read();
@@ -80,7 +80,7 @@ export function itReads(aCase: Step): void {
     expect(await countAsTheSuperuser(THE_VIEW)).toBe(AT_THE_OWNERS_HALF);
   });
 
-  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: sixteen definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
+  aCase("§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: twenty-seven definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation", LOOK_MS, async () => {
     const signatures = FUNCTIONS.map(signatureOf);
     const reading = async (client: Parameters<typeof definitionsOn>[0]) => ({
       definitions: await definitionsOn(client, signatures),

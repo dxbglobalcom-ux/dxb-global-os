@@ -1,7 +1,7 @@
 import type { Client } from "pg";
 import { expect } from "vitest";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { claim, move, needs, one, part, ready, snapshot, take, type Stage } from "../fixtures/stage.ts";
+import { claim, move, needs, one, part, ready, scalar, snapshot, take, type Stage } from "../fixtures/stage.ts";
 import { barrier, endings, loser, pair } from "./barrier.ts";
 
 const again = { answer: "again", run: null, job: null, part: null, agent: null };
@@ -80,6 +80,44 @@ export function claimRaces(test: Step) {
         : { job: "cancelled", part: "ready", run: null }]);
     });
   }
+
+  pair(test, "Claim waiting on its only job sees engine.life_over after restart", async (w, other) => {
+    const target = await ready(w);
+    await w.owner.query("begin");
+    await one(w.owner, "select id from os.jobs where id=$1 for no key update", [target.job]);
+    // Keep the barrier's polling off the reader used by the refusal checks.
+    await barrier({ ...w, reader: w.engine }, w.owner, other, "rollback", "wait", () =>
+      loser(w, other, "run_claim: engine.life_over", () => claim(w, other), "start"), async () => {
+        const next = await scalar(w.engine, "engine_start");
+        expect(next).toBe(String(BigInt(w.life) + 1n));
+        expect(await one(w.reader, "select life from os.engines where principal_id=$1", [w.service]))
+          .toEqual({ life: next });
+      });
+    expect(await state(w, target.job)).toEqual([{ job: "routed", part: "ready", run: null }]);
+  });
+
+  pair(test, "Two held jobs give again after one bounded wait on the first", async (w, other) => {
+    const first = await ready(w);
+    const second = await ready(w);
+    const before = await snapshot(w);
+    await w.owner.query("begin");
+    await one(w.owner, "select id from os.jobs where id=$1 for no key update", [first.job]);
+    await w.reader.query("begin");
+    try {
+      await w.reader.query("set local role os_owner");
+      await one(w.reader, "select id from os.jobs where id=$1 for no key update", [second.job]);
+      await other.query("begin");
+      // The server cancels a second full wait even if the client is descheduled.
+      await other.query("set local statement_timeout = '1800ms'");
+      const started = performance.now();
+      expect(await barrier(w, w.owner, other, "rollback", "timeout", () => claim(w, other))).toEqual(again);
+      expect(performance.now() - started).toBeGreaterThanOrEqual(950);
+      await other.query("commit");
+    } finally {
+      await w.reader.query("rollback");
+    }
+    expect(await snapshot(w)).toEqual(before);
+  });
 
   pair(test, "Held first job does not delay a claim on the second", async (w, other) => {
     const first = await ready(w);

@@ -83,6 +83,7 @@ describe("piece 18 — the first change over rows that stand, without the bench:
       "ledger 14 0014-what-stands-fixed.sql schema",
       "ledger 15 0015-what-the-system-tells.sql schema",
       "ledger 16 0016-jobs-parts-and-the-law.sql schema",
+      "ledger 17 0017-runs-and-the-claim.sql schema",
     ]);
     const namesOneOfThem = (line: string): boolean => new RegExp(`\\b(${THE_TEN.join("|")}|agent_id)\\b`).test(line);
     expect(lines.filter(namesOneOfThem), "a line of the ten tables or of agent_id at file 11").toEqual([]);

@@ -3,7 +3,7 @@ const keptBy = (table: string, statement: "UPDATE" | "DELETE" | "TRUNCATE"): str
 
 // The first keeper reached at each depth of TRUNCATE CASCADE. Among siblings the earlier table wins:
 // events predates jobs. A cycle through status_event_id need not be followed past the first refusal.
-const REACHING_THE_LOG = {
+const REACHING_A_KEEPER = {
   agents: "parts",
   books: "jobs",
   clients: "events",
@@ -11,11 +11,14 @@ const REACHING_THE_LOG = {
   departments: "parts",
   event_types: "events",
   job_types: "jobs",
+  model_makers: "run_attempts",
+  models: "run_attempts",
   parties: "events",
   principals: "events",
   relationship_kinds: "events",
   relationships: "events",
   seat_roles: "parts",
+  tools: "tool_calls",
 };
 
 /** Statements the keeper refuses even where no row matches. */
@@ -23,9 +26,13 @@ const kept = (table: string) => ({ DELETE: keptBy(table, "DELETE"), TRUNCATE: ke
 
 export const KEPT_FROM_ITS_OWNER: Readonly<Record<string, Partial<Record<"UPDATE" | "DELETE" | "TRUNCATE", string>>>> = {
   "os.alerts": kept("alerts"),
+  "os.engines": kept("engines"),
   "os.events": { ...kept("events"), UPDATE: keptBy("events", "UPDATE") },
   "os.jobs": kept("jobs"),
   "os.part_dependencies": { ...kept("part_dependencies"), UPDATE: keptBy("part_dependencies", "UPDATE") },
   "os.parts": kept("parts"),
-  ...Object.fromEntries(Object.entries(REACHING_THE_LOG).map(([table, first]) => [`os.${table}`, { TRUNCATE: keptBy(first, "TRUNCATE") }])),
+  "os.run_attempts": kept("run_attempts"),
+  "os.runs": kept("runs"),
+  "os.tool_calls": kept("tool_calls"),
+  ...Object.fromEntries(Object.entries(REACHING_A_KEEPER).map(([table, first]) => [`os.${table}`, { TRUNCATE: keptBy(first, "TRUNCATE") }])),
 };

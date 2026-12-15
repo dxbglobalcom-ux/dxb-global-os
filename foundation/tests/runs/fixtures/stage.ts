@@ -1,5 +1,6 @@
 import { DatabaseError, type Client } from "pg";
 import { expect } from "vitest";
+import { checkExplanation } from "./explanation.ts";
 import { asItself } from "../../liveness/fixtures/the-callers.ts";
 import { withWork, job, part, insert } from "../../law/fixtures/work.ts";
 import { grant, maker, model, principal, tool, THE_LOGINS_ROWS } from "../../workers/fixtures/the-workers.ts";
@@ -93,22 +94,16 @@ export async function refused(w: Stage, c: Client, [sql, values]: Call, expected
   if (!(error instanceof DatabaseError)) throw error ?? new Error("accepted: " + sql);
   const { prefix, ...fields } = expected;
   expect(error, error.message).toMatchObject(fields);
-  if (prefix) expect(error.message.startsWith(prefix), error.message).toBe(true);
+  if (["OS001", "22023", "42501"].includes(expected.code)) {
+    checkExplanation(error.message, prefix ?? "", values);
+  } else if (prefix) expect(error.message.startsWith(prefix), error.message).toBe(true);
   return error;
 }
 
 export async function deny(w: Stage, name: string, args: unknown[], rule: string, c = w.engine) {
   const shape = rule === "22023";
   const prefix = "os." + name + ":" + (shape ? "" : " " + rule + ":");
-  const error = await refused(w, c, call(name, ...args), { code: shape ? rule : "OS001", prefix });
-  const explanation = error.message.slice(prefix.length);
-  expect(explanation.trim()).not.toBe("");
-  expect(explanation).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
-  for (const word of explanation.toLowerCase().match(/\w+/g) ?? []) {
-    if (!args.includes(word)) expect(["received", "routed", "working", "waiting", "delivered", "closed",
-      "cancelled", "failed", "ready", "done", "blocked", "need", "ruling", "choice", "approval", "release"], error.message)
-      .not.toContain(word);
-  }
+  await refused(w, c, call(name, ...args), { code: shape ? rule : "OS001", prefix });
 }
 
 // Committed fixtures must leave the global claim and sweep queues empty.

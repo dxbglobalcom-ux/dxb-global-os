@@ -29,8 +29,8 @@ let before = "";
 let beforeFile = "";
 let directory: string | undefined;
 
-/** What the upgrade's run must say: the nine schema files after the anchor's seven applied — the eighth to the sixteenth — the sixteen standing, the eleven function files run, the four vocabularies filled. */
-const THE_UPGRADE = "CHAIN_GREEN applied=9 standing=16 functions=11 reference=4";
+/** What the upgrade's run must say: the ten schema files after the anchor's seven applied — the eighth to the seventeenth — the seventeen standing, the twenty-two function files run, the four vocabularies filled. */
+const THE_UPGRADE = "CHAIN_GREEN applied=10 standing=17 functions=22 reference=4";
 
 describe("piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order", () => {
   afterAll(async () => {

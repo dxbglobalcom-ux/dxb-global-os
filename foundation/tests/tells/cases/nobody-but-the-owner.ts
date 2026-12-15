@@ -26,7 +26,7 @@ import { theWriterCalled } from "../fixtures/the-writer.ts";
 
 const THE_THREE = ["os.alerts", "os.event_types", "os.events"];
 const THE_SEQUENCE = "os.events_id_seq";
-const THE_THREE_DOORS = ["os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)", "os.fn_keep()", "os.fn_look(text)"];
+const THE_THREE_DOORS = ["os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)", "os.fn_keep()", "os.fn_look(text)"];
 const ON_A_TABLE = ["select", "insert", "update", "delete", "truncate", "references", "trigger", "maintain"];
 const ON_A_COLUMN = ["select", "insert", "update", "references"];
 const ON_A_SEQUENCE = ["usage", "select", "update"];
@@ -106,7 +106,7 @@ export function nobodyButTheOwner(aCase: Step): void {
     expect({ readers: readers.length > 0, writers: writers.length > 0 }, "the separation text names a reader and a writer").toEqual({ readers: true, writers: true });
     const { sequence, swept } = await onTheInstance(async (installer) => ({ sequence: await valueOf(installer, "select pg_catalog.pg_get_serial_sequence('os.events', 'id')"), swept: await sweptOn(installer) }));
     expect(sequence).toBe(THE_SEQUENCE);
-    expect(swept.columns, "the three tables' columns, as the case sweeps them").toEqual(expect.arrayContaining(["os.alerts.event_id", "os.event_types.slug", "os.events.payload", "os.events.job_id", "os.events.part_id", "os.events.own"]));
+    expect(swept.columns, "the three tables' columns, as the case sweeps them").toEqual(expect.arrayContaining(["os.alerts.event_id", "os.event_types.slug", "os.events.payload", "os.events.job_id", "os.events.part_id", "os.events.run_id", "os.events.own"]));
     expect(swept.held, saidOf(swept, readers, writers)).toEqual(whatMayBeHeld(swept, readers, writers));
     // The instrument is seen to say yes: os_owner holds every privilege asked, on every object.
     expect(swept.held.filter((line) => line.startsWith("os_owner ")).length).toBe(ON_A_TABLE.length * THE_THREE.length + ON_A_COLUMN.length * swept.columns.length + ON_A_SEQUENCE.length + THE_THREE_DOORS.length);
@@ -138,12 +138,12 @@ export function nobodyButTheOwner(aCase: Step): void {
       rolledBack(installer, async () => {
         await installer.query("set local role os_owner");
         await installer.query("grant select on table os.events to os_engine");
-        await installer.query("grant execute on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) to os_engine");
+        await installer.query("grant execute on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) to os_engine");
         await installer.query("reset role");
         return sweptOn(installer);
       }),
     );
-    const theGrants = ["os_engine select os.events", ...before.columns.filter((column) => column.startsWith("os.events.")).map((column) => `os_engine select ${column}`), "os_engine execute os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)"];
+    const theGrants = ["os_engine select os.events", ...before.columns.filter((column) => column.startsWith("os.events.")).map((column) => `os_engine select ${column}`), "os_engine execute os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)"];
     expect(granted.held).toEqual(byCodeUnit([...mayBeHeld, ...theGrants]));
     expect((await onTheInstance(sweptOn)).held).toEqual(mayBeHeld);
   });

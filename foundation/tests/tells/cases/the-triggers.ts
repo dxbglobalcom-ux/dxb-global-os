@@ -65,7 +65,7 @@ export function theTriggers(aCase: Step): void {
       acts,
       async (owner) => {
         const events = await rowsOf(owner, "os.events", "t.actor_id = $1", [nobody]);
-        expect(events).toEqual([{ id: expect.any(Number), happened_at: expect.any(String), type: "t4.no_such_word", actor_id: nobody, company_id: null, client_id: null, payload: {}, look_failed: null, job_id: null, part_id: null, own: true }]);
+        expect(events).toEqual([{ id: expect.any(Number), happened_at: expect.any(String), type: "t4.no_such_word", actor_id: nobody, company_id: null, client_id: null, payload: {}, look_failed: null, job_id: null, part_id: null, run_id: null, own: true }]);
         expect(await rowsOf(owner, "os.alerts", "t.id = any($1::pg_catalog.uuid[])", [[theAlert, anotherKey]])).toEqual([{ id: theAlert, event_id: events[0]?.id }]);
         // The instrument: what `enable always` holds is seen to go with it.
         await owner.query(SAID_AGAIN_WITH_A_WHEN.replace(" when (false)", ""));

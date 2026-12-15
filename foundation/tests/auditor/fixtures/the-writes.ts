@@ -13,7 +13,7 @@
 //
 // Since piece 19 the owner is refused on tables too, where a guard refuses everyone (its SPEC §2 decision 4): the log,
 // os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
-// kept from leaving; piece 20 adds jobs, parts and dependencies as keepers. A sequence — the log's
+// kept from leaving; pieces 20 and 21 keep jobs, parts, dependencies, engines, runs, attempts and calls. A sequence — the log's
 // identity, os.events_id_seq — takes no statement of a table's: its owner is refused each by the kind of the relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";
@@ -105,7 +105,13 @@ function onARelation(relation: Relation): Write[] {
  * two guards and piece 20's third can be called only as triggers.
  */
 const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
+  "os.attempt_end": "22023 os.attempt_end: name an attempt and a valid outcome",
+  "os.attempt_start": "22023 os.attempt_start: name a run and a model",
   "os.broadcast": "22023 os.broadcast: the topic NULL is not a topic of os",
+  "os.call_end": "22023 os.call_end: name a call and a valid outcome",
+  "os.call_start": "22023 os.call_start: name a run and a tool",
+  "os.engine_start": "42501 os.engine_start: the session has no principal",
+  "os.engine_sweep": "22023 os.engine_sweep: name an engine life",
   "os.fn_actor": ALLOWED,
   "os.fn_event": "22023 os.fn_event: an event names its type",
   "os.fn_fixed": "0A000 trigger functions can only be called as triggers",
@@ -113,9 +119,14 @@ const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.fn_keep": "0A000 trigger functions can only be called as triggers",
   "os.fn_look": "22023 os.fn_look: NULL is not a topic of os",
   "os.fn_moved": "0A000 trigger functions can only be called as triggers",
+  "os.fn_run_may_act": "22023 os.fn_run_may_act: name a run",
+  "os.fn_run_over": "22023 os.fn_run_over: name a run and a valid outcome",
   "os.job_transition": "22023 os.job_transition: name a job, a valid status and an actor",
   "os.liveness_beat": "P0002 liveness_beat: the login postgres has no row in os.liveness",
   "os.part_transition": "22023 os.part_transition: name a part, a valid status and an actor",
+  "os.run_claim": "22023 os.run_claim: name a valid lane and an engine life",
+  "os.run_end": "22023 os.run_end: name a run and a valid worker outcome",
+  "os.run_renew": "22023 os.run_renew: name a run",
   "os_clock.create_queue": '23502 null value in column "name" of relation "queue" violates not-null constraint',
   "os_clock.delete_queue": "22004 null values cannot be formatted as an SQL identifier",
   "os_clock.job_table_format": ALLOWED,

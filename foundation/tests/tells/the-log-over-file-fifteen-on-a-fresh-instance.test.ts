@@ -36,7 +36,7 @@ const SCHEMA = [
 ];
 const VOCABULARIES = ["channel_kinds.json", "platforms.json", "relationship_kinds.json"];
 const AT_FIFTEEN = "CHAIN_GREEN applied=15 standing=15 reference=4";
-const DELIVERED = "CHAIN_GREEN applied=1 standing=16 functions=11 reference=4";
+const DELIVERED = "CHAIN_GREEN applied=2 standing=17 functions=22 reference=4";
 
 function rootAtFifteen(): string {
   const files = (directory: string, names: string[]) => Object.fromEntries(names.map((name) => [name, readFileSync(join(THE_ROOT, directory, name))]));
@@ -96,7 +96,7 @@ const readBack = () => asTheOwner(async (owner) => ({
 
 const step = orderedSteps();
 
-describe("piece 20 — file 16 over committed events and alerts at file 15", () => {
+describe("piece 20 — files 16 and 17 over committed events and alerts at file 15", () => {
   afterAll(async () => {
     try {
       removeTheChainRoots();
@@ -118,14 +118,14 @@ describe("piece 20 — file 16 over committed events and alerts at file 15", () 
     await expectCatalogue([], root);
   });
 
-  step(`M upgrade over rows — two committed events, one with a client, and both alerts survive ${DELIVERED}, job and part absent, own derived, one new signature`, COMMAND_MS + 2 * LOOK_MS, async () => {
+  step(`M upgrade over rows — two committed events, one with a client, and both alerts survive ${DELIVERED}, job, part and run absent, own derived, one new signature`, COMMAND_MS + 2 * LOOK_MS, async () => {
     await commitTheRows();
     expect(await readBack()).toEqual({ events, alerts, writers: ["os.fn_event(text,uuid,uuid,uuid,jsonb,boolean)"] });
     await up(CHAIN_UP, DELIVERED);
     expect(await readBack()).toEqual({
-      events: events.map((row) => ({ ...row, job_id: null, part_id: null, own: row.client_id === null })),
+      events: events.map((row) => ({ ...row, job_id: null, part_id: null, run_id: null, own: row.client_id === null })),
       alerts,
-      writers: ["os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)"],
+      writers: ["os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)"],
     });
     await expectCatalogue(THE_WORDS);
   });

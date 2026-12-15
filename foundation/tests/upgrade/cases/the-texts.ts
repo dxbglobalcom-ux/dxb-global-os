@@ -34,7 +34,7 @@ const B_ONLY = [
   ...["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"].map((privilege) => `grant relation os.notes to os_owner ${privilege} option f by os_owner stored`),
   "grant relation os.notes to os_reader SELECT option f by os_owner stored",
   "index os.widgets valid t replident f clustered f def CREATE INDEX widgets_code_idx ON os.widgets USING btree (code)",
-  "ledger 19 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1",
+  "ledger 20 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1",
   'reference os.kinds {"name": "bolt", "label": "Bolt, steel", "weight": 0.1}',
   'reference os.kinds {"name": "pin", "label": "Pin", "weight": 2.5}',
   "relation os.notes kind r owner os_owner persistence p rowsecurity f force f replident d options -",
@@ -92,13 +92,13 @@ export function theTextsCases(): void {
       expect(differenceOf(readFileSync(EXPECTED_FIXTURE, "utf8"), readFileSync(EXPECTED_B, "utf8"))).toEqual({ expectedOnly: A_ONLY, actualOnly: B_ONLY });
     });
 
-    it("its ledger carries each schema file's SHA-256, as the runner writes it: the real sixteen, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 to ledger 19 stand before ledger 2", () => {
+    it("its ledger carries each schema file's SHA-256, as the runner writes it: the real seventeen, the fixture's two, then B's 9005 — in the text's order of bytes, where ledger 10 to ledger 20 stand before ledger 2", () => {
       const ledger = readFileSync(EXPECTED_B, "utf8").split("\n").filter((line) => line.startsWith("ledger ") && !line.startsWith("ledger 0 "));
       const a = [...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES].map((name, at) => `ledger ${at + 1} ${name} schema ${sha256(schemaFileOfTheFixture(name))} runner 1`);
-      expect(ledger).toEqual(sortedByBytes([...a, `ledger 19 ${B_SCHEMA_FILE} schema ${sha256(bFile("schema", B_SCHEMA_FILE))} runner 1`]));
+      expect(ledger).toEqual(sortedByBytes([...a, `ledger 20 ${B_SCHEMA_FILE} schema ${sha256(bFile("schema", B_SCHEMA_FILE))} runner 1`]));
     });
 
-    it("B's root and C's, assembled, read with no offence: nineteen and twenty schema files, A's eight function files (its own three and the five it carries) with B's two replacements, B's reference file beside the real chain's four A carries, three since piece 17 and the fourth since piece 19", () => {
+    it("B's root and C's, assembled, read with no offence: twenty and twenty-one schema files, A's eight function files (its own three and the five it carries) with B's two replacements, B's reference file beside the real chain's four A carries, three since piece 17 and the fourth since piece 19", () => {
       const bFiles = [...REAL_SCHEMA_FILES, ...FIXTURE_SCHEMA_FILES, B_SCHEMA_FILE];
       for (const [root, names] of [
         [rootB(), bFiles],

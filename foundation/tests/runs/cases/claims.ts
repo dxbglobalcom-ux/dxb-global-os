@@ -29,6 +29,28 @@ async function alternate(w: Stage, represented: boolean, id = w.id()) {
   return id;
 }
 
+// For cases that need the intermediate row before the part moves, or a
+// service that has no login on this instance. The owner writes the run.
+export async function ownerRun(w: Stage, row: { job: string; part: string }, service = w.service) {
+  const id = w.id();
+  const wrote = await w.owner.query(`insert into os.runs(id,job_id,part_id,number,agent_id,opened_by,life,claimed_at,renewed_at,
+    renewed_look,ended_at,outcome) select $1,$2,$3,1,$4,principal_id,life,now(),now(),looks,null,null
+    from os.engines where principal_id=$5`, [id, row.job, row.part, w.agent, service]);
+  expect(wrote.rowCount).toBe(1);
+  return id;
+}
+
+export async function anotherServicesRun(w: Stage, login: string) {
+  const row = await ready(w);
+  const service = w.id();
+  await w.owner.query(...insert("principals", principal(service, "service", null, login)));
+  await w.owner.query("insert into os.engines(principal_id,life,looks,started_at,looked_at) values ($1,$2,0,now(),now())", [service, w.life]);
+  const run = await ownerRun(w, row, service);
+  await move(w, "job", row.job, "working", run);
+  await move(w, "part", row.part, "working", run);
+  return { ...row, run, service };
+}
+
 // Two genuine ready events cannot have the same number. On the disposable
 // instance tie just the pointers, leaving both statuses as the law made them.
 // The trigger is back before the engine sees anything. Restore the loser too.
@@ -44,18 +66,26 @@ async function pointer(w: Stage, child: string, event: string) {
   }
 }
 
-export function claims(test: Step) {
+export function beforeFirstStart(test: Step) {
   test("K Before first start, shape precedes engine.not_started", LOOK_MS, () => stage(async (w) => {
     expect((await w.reader.query("select * from os.engines")).rows).toEqual([]);
     await deny(w, "run_claim", ["bad", 1], "22023");
     await deny(w, "engine_sweep", [null], "22023");
     await deny(w, "run_claim", ["seat", 1], "engine.not_started");
     await deny(w, "engine_sweep", [1], "engine.not_started");
-    expect(await scalar(w.engine, "engine_start")).toBe("1");
-    expect(await one(w.reader, "select principal_id,life,looks from os.engines"))
-      .toEqual({ principal_id: w.service, life: "1", looks: "0" });
+    // The same session can start after those refusals. Leave the first
+    // committed row and its separate-reader check to the first-start race.
+    await w.engine.query("begin");
+    try {
+      expect(await scalar(w.engine, "engine_start")).toBe("1");
+    } finally {
+      await w.engine.query("rollback");
+    }
+    expect((await w.reader.query("select * from os.engines")).rows).toEqual([]);
   }, false));
+}
 
+export function claims(test: Step) {
   test("K Lane and life shapes, stale and future life, empty queue", LOOK_MS, () => stage(async (w) => {
     await empty(w);
     for (const lane of [null, "", "Seat", "other"]) await deny(w, "run_claim", [lane, w.life], "22023");
@@ -242,6 +272,22 @@ export function claims(test: Step) {
       const seat = await ready(w);
       const free = await assigned(w, seat.job, seat.part, other);
       for (const run of [busy, free]) expect(await scalar(w.engine, "run_end", run, "done")).toBe("done");
+    }
+  }));
+
+  test("K Seat load counts an open run the owner wrote for another service", LOOK_MS, () => stage(async (w) => {
+    const other = await alternate(w, true);
+    const busy = await anotherServicesRun(w, "load_engine");
+    try {
+      expect(await one(w.reader, "select agent_id,opened_by,ended_at from os.runs where id=$1", [busy.run]))
+        .toEqual({ agent_id: w.agent, opened_by: busy.service, ended_at: null });
+      // Without that run the lower id (w.agent) would win the tie.
+      expect(w.agent < other).toBe(true);
+      const seat = await ready(w);
+      await assigned(w, seat.job, seat.part, other);
+    } finally {
+      await move(w, "job", busy.job, "cancelled");
+      await w.owner.query("update os.runs set outcome='job_ended',ended_at=now() where id=$1", [busy.run]);
     }
   }));
 

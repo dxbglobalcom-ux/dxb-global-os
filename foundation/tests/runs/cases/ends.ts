@@ -36,7 +36,22 @@ export async function suspend(w: Stage, state = "suspended") {
   expect((await w.owner.query("update os.agents set status=$2 where id=$1", [w.agent, state])).rowCount).toBe(1);
 }
 
-const outcomes = [
+// Hold the job while the owner advances the clock in separate transactions.
+export async function unswept(w: Stage, job: string) {
+  await w.reader.query("begin");
+  try {
+    await w.reader.query("set local role os_owner");
+    await one(w.reader, "select id from os.jobs where id=$1 for no key update", [job]);
+    for (const answer of [none, none, none, again]) {
+      await tick(w);
+      expect(await sweep(w)).toEqual(answer);
+    }
+  } finally {
+    await w.reader.query("rollback");
+  }
+}
+
+export const outcomes = [
   ["done", "done", 0, "worker"],
   ["failed", "failed", 0, "worker"],
   ["broken", "ready", 1, "service"],
@@ -226,17 +241,7 @@ export function endings(test: Step) {
   for (const action of ["renew", "finish"]) {
     test("E Four looks old but unswept can " + action, LOOK_MS, () => stage(async (w) => {
       const { run, job } = await working(w);
-      await w.reader.query("begin");
-      try {
-        await w.reader.query("set local role os_owner");
-        await one(w.reader, "select id from os.jobs where id=$1 for no key update", [job]);
-        for (const answer of [none, none, none, again]) {
-          await tick(w);
-          expect(await sweep(w)).toEqual(answer);
-        }
-      } finally {
-        await w.reader.query("rollback");
-      }
+      await unswept(w, job);
       if (action === "renew") {
         await scalar(w.engine, "run_renew", run);
         expect((await beat(w, run)).renewed_look).toBe((await clock(w)).looks);

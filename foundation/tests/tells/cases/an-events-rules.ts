@@ -193,7 +193,7 @@ export function anEventsRules(aCase: Step): void {
       const itsOwn = { id: 1_000_000, happened_at: JAN, type: THE_WORD, actor_id: K(1), payload: "{}", look_failed: "ZZZZZ" };
       const acts: Act[] = [...theWordAndAnActor(K), ["the owner's own event, overriding system value", intoTheLog(itsOwn, true), ACCEPTED, 1]];
       expect(await answered(owner, acts)).toEqual(asExpected(acts));
-      expect(await rowsOf(owner, "os.events", "t.id = $1", [1_000_000])).toEqual([{ ...itsOwn, payload: {}, company_id: null, client_id: null, job_id: null, part_id: null, own: true }]);
+      expect(await rowsOf(owner, "os.events", "t.id = $1", [1_000_000])).toEqual([{ ...itsOwn, payload: {}, company_id: null, client_id: null, job_id: null, part_id: null, run_id: null, own: true }]);
     }),
   );
 }

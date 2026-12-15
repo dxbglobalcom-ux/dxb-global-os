@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { REAL_ROOT } from "../roles/fixtures/the-run.ts";
 import { inspect, migration, required, review } from "./fixtures/source.ts";
+import { checkExplanation } from "./fixtures/explanation.ts";
 
 const other = "functions/another.sql";
 const claim = "functions/run_claim.sql";
@@ -37,6 +38,17 @@ function control(field: string, sql: string, permitted: string[], forbidden: str
 }
 
 describe("piece 21 — runs without the bench", () => {
+  it("E Refusal explanations exclude unsupplied outcomes even beside a rule naming one", () => {
+    for (const prefix of ["os.run_renew: run.job_ended:", "os.run_end:"]) {
+      checkExplanation(prefix + " no further action", prefix, []);
+      for (const word of ["broken", "lost", "outage", "withdrawn", "job_ended", "answered", "refused"]) {
+        const message = prefix + " result (" + word.toUpperCase() + ")";
+        expect(() => checkExplanation(message, prefix, ["done"])).toThrow();
+        checkExplanation(message, prefix, [word]);
+      }
+    }
+  });
+
   it("L Empty scans, missing files and absent writes fail the reading", () => {
     expect(review(new Map()).missing).toEqual(required);
     const files = new Map(required.map((path) => [path, "-- present"]));

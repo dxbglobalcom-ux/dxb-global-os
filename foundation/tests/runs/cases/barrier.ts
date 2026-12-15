@@ -3,6 +3,7 @@ import { type Client, DatabaseError } from "pg";
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { engine, one, snapshot, stage, type Stage } from "../fixtures/stage.ts";
+import { checkExplanation } from "../fixtures/explanation.ts";
 
 export const endings = ["commit", "rollback"] as const;
 type End = typeof endings[number];
@@ -73,6 +74,7 @@ export async function barrier<T>(w: Stage, holder: Client, second: Client, end: 
 // source, and account separately for the winner's one permitted look.
 const changes = {
   start: ["engines"],
+  run_end: ["runs", "parts", "events", "messages", "wakes"],
   sweep: ["engines", "runs", "parts", "events", "messages", "wakes"],
   cancellation: ["jobs", "events", "messages"],
   attempt: ["run_attempts", "messages"],
@@ -80,7 +82,8 @@ const changes = {
   none: [],
 };
 
-export async function loser(w: Stage, c: Client, prefix: string, act: () => Promise<unknown>, winner: keyof typeof changes) {
+export async function loser(w: Stage, c: Client, prefix: string, act: () => Promise<unknown>,
+  winner: keyof typeof changes, supplied: unknown[] = []) {
   const before = await snapshot(w);
   const counts = () => one(w.reader, `select
     (select count(*)::int from realtime.messages where topic like 'os:%') as messages,
@@ -97,7 +100,7 @@ export async function loser(w: Stage, c: Client, prefix: string, act: () => Prom
       if (prefix === "55P03") expect(error.code, error.message).toBe(prefix);
       else {
         expect(error.code, error.message).toBe("OS001");
-        expect(error.message.startsWith("os." + prefix + ":"), error.message).toBe(true);
+        checkExplanation(error.message, "os." + prefix + ":", supplied);
       }
     }
     // Check before our cleanup could itself cause the abort.

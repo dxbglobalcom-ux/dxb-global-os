@@ -68,8 +68,8 @@ describe("piece 15 — the principals on a fresh instance: who acts, the door th
   });
 
   // Not one of §5's ten: SPEC §4's count of the real chain after the piece, said by the run that applied it.
-  aCase("the real chain is sixteen schema files, eleven function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=16 standing=16 functions=11 reference=4", LOOK_MS, async () => {
-    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=16 standing=16 functions=11 reference=4");
+  aCase("the real chain is seventeen schema files, twenty-two function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=17 standing=17 functions=22 reference=4", LOOK_MS, async () => {
+    expect(theChainSaidAtFirst).toBe("CHAIN_GREEN applied=17 standing=17 functions=22 reference=4");
   });
 
   atFirst(aCase);

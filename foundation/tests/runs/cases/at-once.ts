@@ -84,7 +84,8 @@ function againstSweep(test: Step) {
         expect(await snapshot(w)).toEqual(before);
         const action = () => act(w, other, run, door);
         if (end === "commit") {
-          await barrier(w, w.engine, other, end, "wait", () => loser(w, other, door + ": run.not_current", action, "sweep"));
+          await barrier(w, w.engine, other, end, "wait", () =>
+            loser(w, other, door + ": run.not_current", action, "sweep", door === "run_end" ? ["done"] : []));
           expect(await state(w, run)).toEqual(lost);
         } else {
           const result = await barrier(w, w.engine, other, end, "wait", action);
@@ -210,7 +211,8 @@ function actsAtOnce(test: Step) {
         const last = () => scalar(other, door, id, model ? "answered" : "done", null,
           ...model ? [8, 6, 1, 0, "0.02", "USD"] : []);
         if (end === "commit") {
-          await barrier(w, w.engine, other, end, "wait", () => loser(w, other, door + ": run." + kind + "_over", last, kind));
+          await barrier(w, w.engine, other, end, "wait", () =>
+            loser(w, other, door + ": run." + kind + "_over", last, kind, [model ? "answered" : "done"]));
         } else await barrier(w, w.engine, other, end, "wait", last);
         const row = await one(w.reader, `select outcome, failure, ended_at is not null as ended
           ${model ? ", trim_scale(cost) as cost, currency, input_tokens" : ""}
@@ -275,7 +277,7 @@ function restarts(test: Step) {
       await w.owner.query("begin");
       await one(w.owner, "select id from os.runs where id=$1 for no key update", [run]);
       await barrier(w, w.owner, other, "rollback", "wait", () =>
-        loser(w, other, door + ": run.not_current", () => act(w, other, run, door), "start"),
+        loser(w, other, door + ": run.not_current", () => act(w, other, run, door), "start", door === "run_end" ? ["done"] : []),
         async () => { w.life = await scalar(w.engine, "engine_start"); });
       expect(await state(w, run)).toEqual(working);
       expect(await sweep(w)).toEqual(returned(run));

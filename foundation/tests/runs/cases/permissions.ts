@@ -28,21 +28,20 @@ const declarations = [
   "call_start(run uuid,tool uuid) uuid",
   "call_end(call uuid,outcome text,failure text) void",
   "fn_run_may_act(run uuid) job uuid,part uuid,actor uuid",
-  "fn_run_over(run uuid,outcome text)",
+  "fn_run_over(run uuid,outcome text) ended_as text,became text",
   "fn_event(type text,actor uuid,company uuid,client uuid,job uuid,part uuid,run uuid,payload jsonb,alert boolean) bigint",
   "job_transition(job uuid,status text,actor uuid,waits_on text,run uuid) bigint",
   "part_transition(part uuid,status text,actor uuid,run uuid) bigint",
 ];
 
 // Only output fields and their order are fixed for a row. Accept TABLE,
-// named OUT fields or a composite. No result was specified for fn_run_over.
+// named OUT fields or a composite.
 // proargtypes is an oidvector (index 0), proargnames an array (index 1).
 const signatures = `
 select p.proname || '(' || coalesce((
   select string_agg(coalesce(p.proargnames[i+1], '?') || ' ' || p.proargtypes[i]::regtype::text, ',' order by i)
   from generate_series(0,p.pronargs-1) i
 ), '') || ')' || case
-  when p.proname='fn_run_over' then ''
   when p.prorettype='record'::regtype then ' ' || (
     select string_agg(p.proargnames[i] || ' ' || p.proallargtypes[i]::regtype::text, ',' order by i)
     from generate_subscripts(p.proallargtypes,1) i where p.proargmodes[i] in ('o','t','b'))
@@ -133,8 +132,7 @@ async function logins(w: Stage) {
     }
     for (const name of login === "os_engine" ? internal : allDoors) {
       const values = Object.values(args[name]);
-      const request = name === "fn_run_over" ? ["select os.fn_run_over($1,$2)", values] as const : call(name, ...values);
-      const error = await refused(w, c, request, { code: "42501" });
+      const error = await refused(w, c, call(name, ...values), { code: "42501" });
       expect(error.message, login).toBe(reason("function " + name));
     }
   });

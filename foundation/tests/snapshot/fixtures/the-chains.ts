@@ -1,6 +1,6 @@
 // Where the snapshot's tests find what they judge with, and the fixture chain as a run is given it (SPEC §6).
 //
-// The fixture chain is the real chain's sixteen schema files byte for byte, then the fixture's own. The sixteen are
+// The fixture chain is the real chain's seventeen schema files byte for byte, then the fixture's own. The seventeen are
 // READ FROM db/schema AT RUN TIME, not copied here: one copy of them stands in the repository, and an edit to any
 // reaches the fixture's run as it reaches the real one — its expected text carries their ledger hashes, so both
 // texts go red together. Every root a run is given is assembled in a temporary directory outside the repository
@@ -14,7 +14,7 @@
 // fixture texts too.
 //
 // Its functions/ is the fixture's own files and, since piece 16, the real chain's doors a schema file's own object
-// rests on, read from db/functions at run time the same way (REAL_FUNCTION_FILES). The triggers in files 14–16 use three guards.
+// rests on, read from db/functions at run time the same way (REAL_FUNCTION_FILES). The triggers in files 14–17 use three guards.
 // The real chain's ninth file makes os.fn_is_ceo() in its first form and names it in the broadcast's read
 // rule on realtime.messages (the-chain.md §3: "the function has its file in db/functions/ from the same commit"). Measured on a bench instance, 2026-12-08: the fixture chain from nothing with
 // its own three function files alone → OFFENCE orphan fn_is_ceo(), CHAIN_RED manifest offences=1 applied=11; the
@@ -35,7 +35,7 @@ export const EXPECTED_FIXTURE = fileURLToPath(new URL("../expected/fixture.snaps
 /** The fixture's own files: schema/9003…, schema/9004…, functions/, reference/. */
 export const FIXTURE_FILES = fileURLToPath(new URL("./chain/", import.meta.url));
 
-/** The real chain's sixteen schema files that open the fixture chain, by name. */
+/** The real chain's seventeen schema files that open the fixture chain, by name. */
 export const REAL_SCHEMA_FILES = [
   "0001-roles.sql",
   "0002-os.sql",
@@ -53,6 +53,7 @@ export const REAL_SCHEMA_FILES = [
   "0014-what-stands-fixed.sql",
   "0015-what-the-system-tells.sql",
   "0016-jobs-parts-and-the-law.sql",
+  "0017-runs-and-the-claim.sql",
 ] as const;
 
 /**
@@ -105,8 +106,8 @@ export const THE_CEO_DOOR = "os.fn_is_ceo()";
  * both first (fixtures/changes.ts), as the first two above — as their regprocedures under an empty search_path spell
  * them, and as pg_identify_object does, every argument's type qualified.
  */
-export const THE_WRITER_DOOR = "os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)";
-export const THE_WRITER_DOOR_IDENTIFIED = "os.fn_event(pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.jsonb,boolean)";
+export const THE_WRITER_DOOR = "os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean)";
+export const THE_WRITER_DOOR_IDENTIFIED = "os.fn_event(pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.jsonb,boolean)";
 export const THE_LOOK_DOOR = "os.fn_look(text)";
 export const THE_LOOK_DOOR_IDENTIFIED = "os.fn_look(pg_catalog.text)";
 
@@ -114,10 +115,38 @@ export const THE_LOOK_DOOR_IDENTIFIED = "os.fn_look(pg_catalog.text)";
 export const THE_GUARDS = ["os.fn_fixed()", "os.fn_keep()", "os.fn_moved()"] as const;
 
 /** The two transition doors belong to the real chain alone, in the same two spellings as the writer. */
-export const THE_TRANSITIONS = ["os.job_transition(uuid,text,uuid,text)", "os.part_transition(uuid,text,uuid)"] as const;
+export const THE_TRANSITIONS = ["os.job_transition(uuid,text,uuid,text,uuid)", "os.part_transition(uuid,text,uuid,uuid)"] as const;
 export const THE_TRANSITIONS_IDENTIFIED = [
-  "os.job_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text)",
-  "os.part_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid)",
+  "os.job_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid)",
+  "os.part_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid)",
+] as const;
+
+/** The run doors belong to the real chain alone. Their comments use the second spelling. */
+export const THE_RUN_DOORS = [
+  "os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text)",
+  "os.attempt_start(uuid,uuid,uuid)",
+  "os.call_end(uuid,text,text)",
+  "os.call_start(uuid,uuid)",
+  "os.engine_start()",
+  "os.engine_sweep(bigint)",
+  "os.fn_run_may_act(uuid)",
+  "os.fn_run_over(uuid,text)",
+  "os.run_claim(text,bigint)",
+  "os.run_end(uuid,text)",
+  "os.run_renew(uuid)",
+] as const;
+export const THE_RUN_DOORS_IDENTIFIED = [
+  "os.attempt_end(pg_catalog.uuid,pg_catalog.text,pg_catalog.text,bigint,bigint,bigint,bigint,numeric,pg_catalog.text)",
+  "os.attempt_start(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid)",
+  "os.call_end(pg_catalog.uuid,pg_catalog.text,pg_catalog.text)",
+  "os.call_start(pg_catalog.uuid,pg_catalog.uuid)",
+  "os.engine_start()",
+  "os.engine_sweep(bigint)",
+  "os.fn_run_may_act(pg_catalog.uuid)",
+  "os.fn_run_over(pg_catalog.uuid,pg_catalog.text)",
+  "os.run_claim(pg_catalog.text,bigint)",
+  "os.run_end(pg_catalog.uuid,pg_catalog.text)",
+  "os.run_renew(pg_catalog.uuid)",
 ] as const;
 
 /** The fixture's own schema files, in the chain's order; the last is the one SPEC §6 C.1 leaves out. */
@@ -158,7 +187,7 @@ const filesOfThePass = (pass: "functions" | "reference"): string[] => [
 ];
 
 /**
- * A root holding the fixture chain, but what `leftOut` names: schema/ with the real sixteen files and the fixture's,
+ * A root holding the fixture chain, but what `leftOut` names: schema/ with the real seventeen files and the fixture's,
  * functions/ with the fixture's files and the real chain's five (REAL_FUNCTION_FILES), reference/ with the fixture's
  * file and the real chain's four (REAL_REFERENCE_FILES). A directory whose every file is left out still stands, empty.
  */

@@ -59,10 +59,16 @@ column os.contacts 5 erased_at type timestamp with time zone not-null f identity
 column os.departments 1 id type uuid not-null t identity - generated - collation - default -
 column os.departments 2 slug type text not-null t identity - generated - collation - default -
 column os.departments 3 name type text not-null t identity - generated - collation - default -
+column os.engines 1 principal_id type uuid not-null t identity - generated - collation - default -
+column os.engines 2 life type bigint not-null t identity - generated - collation - default -
+column os.engines 3 looks type bigint not-null t identity - generated - collation - default -
+column os.engines 4 started_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.engines 5 looked_at type timestamp with time zone not-null t identity - generated - collation - default -
 column os.event_types 1 slug type text not-null t identity - generated - collation - default -
 column os.events 1 id type bigint not-null t identity a generated - collation - default -
 column os.events 10 part_id type uuid not-null f identity - generated - collation - default -
 column os.events 11 own type boolean not-null f identity - generated s collation - default (client_id IS NULL)
+column os.events 12 run_id type uuid not-null f identity - generated - collation - default -
 column os.events 2 happened_at type timestamp with time zone not-null t identity - generated - collation - default clock_timestamp()
 column os.events 3 type type text not-null t identity - generated - collation - default -
 column os.events 4 actor_id type uuid not-null t identity - generated - collation - default -
@@ -124,6 +130,8 @@ column os.parts 12 wake_at type timestamp with time zone not-null f identity - g
 column os.parts 13 not_after type timestamp with time zone not-null f identity - generated - collation - default -
 column os.parts 14 status type text not-null t identity - generated - collation - default -
 column os.parts 15 status_event_id type bigint not-null f identity - generated - collation - default -
+column os.parts 16 attempts type integer not-null t identity - generated - collation - default -
+column os.parts 17 cap type integer not-null t identity - generated - collation - default -
 column os.parts 2 job_id type uuid not-null t identity - generated - collation - default -
 column os.parts 3 company_id type uuid not-null t identity - generated - collation - default -
 column os.parts 4 kind type text not-null t identity - generated - collation - default -
@@ -153,6 +161,32 @@ column os.relationships 4 kind type text not-null t identity - generated - colla
 column os.relationships 5 client_id type uuid not-null f identity - generated - collation - default -
 column os.relationships 6 starts_at type timestamp with time zone not-null t identity - generated - collation - default now()
 column os.relationships 7 ends_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.run_attempts 1 id type uuid not-null t identity - generated - collation - default -
+column os.run_attempts 10 output_tokens type bigint not-null f identity - generated - collation - default -
+column os.run_attempts 11 cache_read_tokens type bigint not-null f identity - generated - collation - default -
+column os.run_attempts 12 cache_write_tokens type bigint not-null f identity - generated - collation - default -
+column os.run_attempts 13 cost type numeric not-null f identity - generated - collation - default -
+column os.run_attempts 14 currency type text not-null f identity - generated - collation - default -
+column os.run_attempts 2 run_id type uuid not-null t identity - generated - collation - default -
+column os.run_attempts 3 model_id type uuid not-null t identity - generated - collation - default -
+column os.run_attempts 4 replaces_id type uuid not-null f identity - generated - collation - default -
+column os.run_attempts 5 started_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.run_attempts 6 ended_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.run_attempts 7 outcome type text not-null f identity - generated - collation - default -
+column os.run_attempts 8 failure type text not-null f identity - generated - collation - default -
+column os.run_attempts 9 input_tokens type bigint not-null f identity - generated - collation - default -
+column os.runs 1 id type uuid not-null t identity - generated - collation - default -
+column os.runs 10 renewed_look type bigint not-null t identity - generated - collation - default -
+column os.runs 11 ended_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.runs 12 outcome type text not-null f identity - generated - collation - default -
+column os.runs 2 job_id type uuid not-null t identity - generated - collation - default -
+column os.runs 3 part_id type uuid not-null t identity - generated - collation - default -
+column os.runs 4 number type integer not-null t identity - generated - collation - default -
+column os.runs 5 agent_id type uuid not-null f identity - generated - collation - default -
+column os.runs 6 opened_by type uuid not-null t identity - generated - collation - default -
+column os.runs 7 life type bigint not-null t identity - generated - collation - default -
+column os.runs 8 claimed_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.runs 9 renewed_at type timestamp with time zone not-null t identity - generated - collation - default -
 column os.seat_role_tools 1 seat_role_id type uuid not-null t identity - generated - collation - default -
 column os.seat_role_tools 2 seat_role_wall type text not-null t identity - generated - collation - default -
 column os.seat_role_tools 3 tool_id type uuid not-null t identity - generated - collation - default -
@@ -162,6 +196,13 @@ column os.seat_roles 2 slug type text not-null t identity - generated - collatio
 column os.seat_roles 3 name type text not-null t identity - generated - collation - default -
 column os.seat_roles 4 does type text not-null t identity - generated - collation - default -
 column os.seat_roles 5 wall type text not-null t identity - generated - collation - default -
+column os.tool_calls 1 id type uuid not-null t identity - generated - collation - default -
+column os.tool_calls 2 run_id type uuid not-null t identity - generated - collation - default -
+column os.tool_calls 3 tool_id type uuid not-null t identity - generated - collation - default -
+column os.tool_calls 4 started_at type timestamp with time zone not-null t identity - generated - collation - default -
+column os.tool_calls 5 ended_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.tool_calls 6 outcome type text not-null f identity - generated - collation - default -
+column os.tool_calls 7 failure type text not-null f identity - generated - collation - default -
 column os.tools 1 id type uuid not-null t identity - generated - collation - default -
 column os.tools 2 slug type text not-null t identity - generated - collation - default -
 column os.tools 3 reach type text not-null t identity - generated - collation - default -
@@ -310,17 +351,28 @@ column os_clock.warning 2 type type text not-null t identity - generated - colla
 column os_clock.warning 3 message type text not-null t identity - generated - collation - default -
 column os_clock.warning 4 data type jsonb not-null f identity - generated - collation - default -
 column os_clock.warning 5 created_on type timestamp with time zone not-null t identity - generated - collation - default now()
+comment function os.attempt_end(pg_catalog.uuid,pg_catalog.text,pg_catalog.text,bigint,bigint,bigint,bigint,numeric,pg_catalog.text) 00001|door: record the answer and spend of a model call, even after its run ends
+comment function os.attempt_start(pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid) 00001|door: begin a model call and return its id
 comment function os.broadcast(pg_catalog.text,pg_catalog.text,pg_catalog.jsonb) 00001|door of doors: one private broadcast on an os: topic
+comment function os.call_end(pg_catalog.uuid,pg_catalog.text,pg_catalog.text) 00001|door: record the end of a tool call even after its run ends
+comment function os.call_start(pg_catalog.uuid,pg_catalog.uuid) 00001|door: begin a tool call and return its id
+comment function os.engine_start() 00001|door: begin a new life of the engine and return its number
+comment function os.engine_sweep(bigint) 00001|door: count a look when due and end at most one run of this service
 comment function os.fn_actor() 00001|door: the principal of the calling session, or nobody
-comment function os.fn_event(pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.jsonb,boolean) 00001|door of doors: the one writer of an event — it says "look", writes the row and, asked to, raises the alert
+comment function os.fn_event(pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.uuid,pg_catalog.jsonb,boolean) 00001|door of doors: the one writer of an event — it says "look", writes the row and, asked to, raises the alert
 comment function os.fn_fixed() 00001|guard: the columns a trigger names are fixed once written, and an end is written once, never ahead
 comment function os.fn_is_ceo() 00001|door: whether the calling session is the CEO's — true or false, never nothing
 comment function os.fn_keep() 00001|guard: the statement its trigger names — UPDATE, DELETE, TRUNCATE — is refused for everyone
 comment function os.fn_look(pg_catalog.text) 00001|door of doors: says "look" on a topic of os and never undoes its caller's work — it answers the code of a send that failed
 comment function os.fn_moved() 00001|guard: a job or part changes status only with the event of that move in this transaction
-comment function os.job_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text) 00001|door of doors: judge a job move and return the number of its event
+comment function os.fn_run_may_act(pg_catalog.uuid) 00001|door of doors: hold a current run and answer which job, part and principal it serves
+comment function os.fn_run_over(pg_catalog.uuid,pg_catalog.text) 00001|door of doors: close the held run, move its part through the law and count only a worker loss
+comment function os.job_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid) 00001|door of doors: judge a job move and return the number of its event
 comment function os.liveness_beat() 00001|door: a resident process marks its own row observed, answering
-comment function os.part_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid) 00001|door of doors: move a part and its dependents and return the event number of the requested move
+comment function os.part_transition(pg_catalog.uuid,pg_catalog.text,pg_catalog.uuid,pg_catalog.uuid) 00001|door of doors: move a part and its dependents and return the event number of the requested move
+comment function os.run_claim(pg_catalog.text,bigint) 00001|door: take one eligible part, distinguish a lost race from an empty lane
+comment function os.run_end(pg_catalog.uuid,pg_catalog.text) 00001|door: end a worker’s run and say what became of its part or why the answer was set aside
+comment function os.run_renew(pg_catalog.uuid) 00001|door: record the beat of a worker that may still act
 comment table os.agents 00001|the workers: an agent in one seat, with its seat role, its home department and its status — no persona
 comment table os.alerts 00001|what his eye is asked for: an alert names the one event it was raised for, and never leaves
 comment table os.book_tools 00001|the tools a version of a book names as what it needs
@@ -334,6 +386,7 @@ comment table os.company_legal_homes 00001|which legal company contracts, invoic
 comment table os.contact_authorities 00001|which contact may speak for its party, in which one relationship, from when to when
 comment table os.contacts 00001|a party's people
 comment table os.departments 00001|the holding's cupboards of staff and of what they know: no head, no budget, nothing on a job's path
+comment table os.engines 00001|the life of each service that claims and how often it has looked for silent workers
 comment table os.event_types 00001|vocabulary: the closed catalogue of what an event can say has happened
 comment table os.events 00001|what happened: one row for one happening a door records, kept whole for everyone — a gap in its numbers is no removal and names no door
 comment table os.job_types 00001|the job-type menu: a row per kind of job the holding takes, named in both locales, with the seat role that owns its jobs
@@ -348,8 +401,11 @@ comment table os.platforms 00001|vocabulary: where an account can stand
 comment table os.principals 00001|who acts: a row for each human, service, agent and outsider, saying what it stands for
 comment table os.relationship_kinds 00001|vocabulary: what a company of the holding can have with a party
 comment table os.relationships 00001|what a company has with a party: dated rows by kind, one open at a time for a kind, several kinds side by side
+comment table os.run_attempts 00001|one model call in a run, the call it replaces if any, and what it spent where known
+comment table os.runs 00001|one claim of one part, the worker’s last beat and how the work ended
 comment table os.seat_role_tools 00001|the tools a seat role is given: a row is the grant, and no row pairs a seat role declared unwalled with a tool whose declared reach is the machine
 comment table os.seat_roles 00001|the kinds of seat: what a seat of this role does, and whether it is declared walled — no row gives a seat role declared unwalled a tool whose declared reach is the machine
+comment table os.tool_calls 00001|one use of a tool by a run and what became of it
 comment table os.tools 00001|one row per tool, whoever is given it and whatever names it as a need, with its reach: a door's handler, or the machine itself — a shell or a file tool
 comment view os.realtime_messages 00001|the platform's realtime.messages under a name of os: the owner inserts through it and reads nothing
 constraint os.agents agents_home_department_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (home_department_id) REFERENCES os.departments(id)
@@ -432,6 +488,11 @@ constraint os.departments departments_name_check type c deferrable f deferred f 
 constraint os.departments departments_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.departments departments_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.departments departments_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.engines engines_life_check type c deferrable f deferred f validated t def CHECK ((life > 0))
+constraint os.engines engines_looks_check type c deferrable f deferred f validated t def CHECK ((looks >= 0))
+constraint os.engines engines_pkey type p deferrable f deferred f validated t def PRIMARY KEY (principal_id)
+constraint os.engines engines_principal_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (principal_id) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.engines engines_times_check type c deferrable f deferred f validated t def CHECK ((isfinite(started_at) AND isfinite(looked_at)))
 constraint os.event_types event_types_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
 constraint os.event_types event_types_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*([.][a-z][a-z0-9]*(_[a-z0-9]+)*)+$'::text))
 constraint os.events events_actor_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (actor_id) REFERENCES os.principals(id) ON DELETE RESTRICT
@@ -448,6 +509,7 @@ constraint os.events events_part_check type c deferrable f deferred f validated 
 constraint os.events events_part_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id) REFERENCES os.parts(job_id, id) ON DELETE RESTRICT
 constraint os.events events_payload_check type c deferrable f deferred f validated t def CHECK (\nCASE\n    WHEN (jsonb_typeof(payload) = 'object'::text) THEN ((NOT jsonb_path_exists(payload, 'strict $.*?(@.type() == "object" || @.type() == "array")'::jsonpath)) AND (NOT jsonb_path_exists(payload, 'strict $.*?(@.type() == "string" && @ like_regex ".{65}" flag "s")'::jsonpath)) AND (octet_length((payload)::text) <= 1024))\n    ELSE false\nEND)
 constraint os.events events_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.events events_run_fkey type f deferrable f deferred f validated t def FOREIGN KEY (run_id) REFERENCES os.runs(id) ON DELETE RESTRICT
 constraint os.events events_type_fkey type f deferrable f deferred f validated t def FOREIGN KEY (type) REFERENCES os.event_types(slug)
 constraint os.job_types job_types_name_en_check type c deferrable f deferred f validated t def CHECK (((name_en <> ''::text) AND (name_en !~ '^[[:space:]]|[[:space:]]$'::text)))
 constraint os.job_types job_types_name_tr_check type c deferrable f deferred f validated t def CHECK (((name_tr <> ''::text) AND (name_tr !~ '^[[:space:]]|[[:space:]]$'::text)))
@@ -503,6 +565,7 @@ constraint os.parties parties_kind_check type c deferrable f deferred f validate
 constraint os.parties parties_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
 constraint os.parties parties_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.parts parts_agent_fkey type f deferrable f deferred f validated t def FOREIGN KEY (agent_id, seat_role_id) REFERENCES os.agents(id, seat_role_id) ON DELETE RESTRICT
+constraint os.parts parts_attempts_check type c deferrable f deferred f validated t def CHECK (((cap > 0) AND ((attempts >= 0) AND (attempts <= cap))))
 constraint os.parts parts_called_has_a_reason_check type c deferrable f deferred f validated t def CHECK (((origin <> 'called'::text) OR ((reason IS NOT NULL) AND (reason ~ '[^[:space:]]'::text) AND (length(reason) <= 500) AND (rule IS NULL))))
 constraint os.parts parts_called_is_work_check type c deferrable f deferred f validated t def CHECK (((origin <> 'called'::text) OR (kind = 'work'::text)))
 constraint os.parts parts_check_is_mandatory_check type c deferrable f deferred f validated t def CHECK (((kind <> 'check'::text) OR mandatory))
@@ -543,6 +606,28 @@ constraint os.relationships relationships_id_party_key type u deferrable f defer
 constraint os.relationships relationships_kind_fkey type f deferrable f deferred f validated t def FOREIGN KEY (kind) REFERENCES os.relationship_kinds(slug)
 constraint os.relationships relationships_party_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (party_id) REFERENCES os.parties(id)
 constraint os.relationships relationships_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.run_attempts run_attempts_cost_check type c deferrable f deferred f validated t def CHECK ((((cost IS NULL) = (currency IS NULL)) AND (cost > (0)::numeric) AND (cost < 'Infinity'::numeric) AND ((currency COLLATE "C") ~ '^[A-Z]{3}$'::text)))
+constraint os.run_attempts run_attempts_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (outcome IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND ((failure COLLATE "C") ~ '^[a-z][a-z0-9_]*$'::text) AND (length(failure) <= 64)))
+constraint os.run_attempts run_attempts_model_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (model_id) REFERENCES os.models(id) ON DELETE RESTRICT
+constraint os.run_attempts run_attempts_other_check type c deferrable f deferred f validated t def CHECK ((replaces_id <> id))
+constraint os.run_attempts run_attempts_outcome_check type c deferrable f deferred f validated t def CHECK ((((ended_at IS NULL) = (outcome IS NULL)) AND (outcome = ANY (ARRAY['answered'::text, 'failed'::text]))))
+constraint os.run_attempts run_attempts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.run_attempts run_attempts_replaces_fkey type f deferrable f deferred f validated t def FOREIGN KEY (run_id, replaces_id) REFERENCES os.run_attempts(run_id, id) ON DELETE RESTRICT
+constraint os.run_attempts run_attempts_run_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (run_id) REFERENCES os.runs(id) ON DELETE RESTRICT
+constraint os.run_attempts run_attempts_run_id_key type u deferrable f deferred f validated t def UNIQUE (run_id, id)
+constraint os.run_attempts run_attempts_spend_check type c deferrable f deferred f validated t def CHECK (((ended_at IS NOT NULL) OR ((input_tokens IS NULL) AND (output_tokens IS NULL) AND (cache_read_tokens IS NULL) AND (cache_write_tokens IS NULL) AND (cost IS NULL) AND (currency IS NULL))))
+constraint os.run_attempts run_attempts_times_check type c deferrable f deferred f validated t def CHECK ((isfinite(started_at) AND ((ended_at IS NULL) OR isfinite(ended_at))))
+constraint os.run_attempts run_attempts_tokens_check type c deferrable f deferred f validated t def CHECK (((input_tokens >= 0) AND (output_tokens >= 0) AND (cache_read_tokens >= 0) AND (cache_write_tokens >= 0)))
+constraint os.runs runs_agent_fkey type f deferrable f deferred f validated t def FOREIGN KEY (agent_id) REFERENCES os.agents(id) ON DELETE RESTRICT
+constraint os.runs runs_life_check type c deferrable f deferred f validated t def CHECK ((life > 0))
+constraint os.runs runs_look_check type c deferrable f deferred f validated t def CHECK ((renewed_look >= 0))
+constraint os.runs runs_number_check type c deferrable f deferred f validated t def CHECK ((number > 0))
+constraint os.runs runs_opened_by_fkey type f deferrable f deferred f validated t def FOREIGN KEY (opened_by) REFERENCES os.engines(principal_id) ON DELETE RESTRICT
+constraint os.runs runs_outcome_check type c deferrable f deferred f validated t def CHECK ((((ended_at IS NULL) = (outcome IS NULL)) AND (outcome = ANY (ARRAY['done'::text, 'failed'::text, 'broken'::text, 'lost'::text, 'outage'::text, 'withdrawn'::text, 'job_ended'::text]))))
+constraint os.runs runs_part_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id) REFERENCES os.parts(job_id, id) ON DELETE RESTRICT
+constraint os.runs runs_part_number_key type u deferrable f deferred f validated t def UNIQUE (part_id, number)
+constraint os.runs runs_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.runs runs_times_check type c deferrable f deferred f validated t def CHECK ((isfinite(claimed_at) AND isfinite(renewed_at) AND ((ended_at IS NULL) OR isfinite(ended_at))))
 constraint os.seat_role_tools seat_role_tools_pkey type p deferrable f deferred f validated t def PRIMARY KEY (seat_role_id, tool_id)
 constraint os.seat_role_tools seat_role_tools_seat_role_fkey type f deferrable f deferred f validated t def FOREIGN KEY (seat_role_id, seat_role_wall) REFERENCES os.seat_roles(id, wall)
 constraint os.seat_role_tools seat_role_tools_tool_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id, tool_reach) REFERENCES os.tools(id, reach) ON DELETE RESTRICT
@@ -554,6 +639,12 @@ constraint os.seat_roles seat_roles_pkey type p deferrable f deferred f validate
 constraint os.seat_roles seat_roles_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.seat_roles seat_roles_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
 constraint os.seat_roles seat_roles_wall_check type c deferrable f deferred f validated t def CHECK ((wall = ANY (ARRAY['walled'::text, 'unwalled'::text])))
+constraint os.tool_calls tool_calls_failure_check type c deferrable f deferred f validated t def CHECK (((((outcome IS NOT NULL) AND (outcome <> 'done'::text)) = (failure IS NOT NULL)) AND ((failure COLLATE "C") ~ '^[a-z][a-z0-9_]*$'::text) AND (length(failure) <= 64)))
+constraint os.tool_calls tool_calls_outcome_check type c deferrable f deferred f validated t def CHECK ((((ended_at IS NULL) = (outcome IS NULL)) AND (outcome = ANY (ARRAY['done'::text, 'refused'::text, 'failed'::text]))))
+constraint os.tool_calls tool_calls_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.tool_calls tool_calls_run_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (run_id) REFERENCES os.runs(id) ON DELETE RESTRICT
+constraint os.tool_calls tool_calls_times_check type c deferrable f deferred f validated t def CHECK ((isfinite(started_at) AND ((ended_at IS NULL) OR isfinite(ended_at))))
+constraint os.tool_calls tool_calls_tool_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (tool_id) REFERENCES os.tools(id) ON DELETE RESTRICT
 constraint os.tools tools_id_reach_key type u deferrable f deferred f validated t def UNIQUE (id, reach)
 constraint os.tools tools_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.tools tools_reach_check type c deferrable f deferred f validated t def CHECK ((reach = ANY (ARRAY['door'::text, 'machine'::text])))
@@ -592,32 +683,153 @@ enum-label os_clock.job_state 3 'active'
 enum-label os_clock.job_state 4 'completed'
 enum-label os_clock.job_state 5 'cancelled'
 enum-label os_clock.job_state 6 'failed'
+function os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.attempt_start(uuid,uuid,uuid) kind f owner os_owner language plpgsql returns uuid definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.broadcast(text,text,jsonb) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.call_end(uuid,text,text) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.call_start(uuid,uuid) kind f owner os_owner language plpgsql returns uuid definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.engine_start() kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.engine_sweep(bigint) kind f owner os_owner language plpgsql returns TABLE(answer text, run uuid, became text) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
 function os.fn_actor() kind f owner os_owner language sql returns uuid definer t volatility s strict f parallel u leakproof f cost 100 rows 0
-function os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_fixed() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_is_ceo() kind f owner os_owner language sql returns boolean definer t volatility s strict f parallel u leakproof f cost 100 rows 0
 function os.fn_keep() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_look(text) kind f owner os_owner language plpgsql returns text definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_moved() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
-function os.job_transition(uuid,text,uuid,text) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.fn_run_may_act(uuid) kind f owner os_owner language plpgsql returns TABLE(job uuid, part uuid, actor uuid) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
+function os.fn_run_over(uuid,text) kind f owner os_owner language plpgsql returns TABLE(ended_as text, became text) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
+function os.job_transition(uuid,text,uuid,text,uuid) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.liveness_beat() kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
-function os.part_transition(uuid,text,uuid) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.part_transition(uuid,text,uuid,uuid) kind f owner os_owner language plpgsql returns bigint definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.run_claim(text,bigint) kind f owner os_owner language plpgsql returns TABLE(answer text, run uuid, job uuid, part uuid, agent uuid) definer t volatility v strict f parallel u leakproof f cost 100 rows 1000
+function os.run_end(uuid,text) kind f owner os_owner language plpgsql returns text definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.run_renew(uuid) kind f owner os_owner language plpgsql returns void definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os_clock.create_queue(text,jsonb) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os_clock.delete_queue(text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os_clock.job_table_format(text,text) kind f owner os_owner language sql returns text definer f volatility i strict f parallel u leakproof f cost 100 rows 0
 function os_clock.job_table_run(text,text,text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os_clock.job_table_run_async(text,integer,text,text,text) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
+function-arguments os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) attempt uuid, outcome text, failure text, input_tokens bigint, output_tokens bigint, cache_read_tokens bigint, cache_write_tokens bigint, cost numeric, currency text
+function-arguments os.attempt_start(uuid,uuid,uuid) run uuid, model uuid, replaces uuid
 function-arguments os.broadcast(text,text,jsonb) topic text, event text, payload jsonb
-function-arguments os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) type text, actor uuid, company uuid, client uuid, job uuid, part uuid, payload jsonb, alert boolean
+function-arguments os.call_end(uuid,text,text) call uuid, outcome text, failure text
+function-arguments os.call_start(uuid,uuid) run uuid, tool uuid
+function-arguments os.engine_sweep(bigint) life bigint
+function-arguments os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) type text, actor uuid, company uuid, client uuid, job uuid, part uuid, run uuid, payload jsonb, alert boolean
 function-arguments os.fn_look(text) topic text
-function-arguments os.job_transition(uuid,text,uuid,text) job uuid, status text, actor uuid, waits_on text
-function-arguments os.part_transition(uuid,text,uuid) part uuid, status text, actor uuid
+function-arguments os.fn_run_may_act(uuid) run uuid
+function-arguments os.fn_run_over(uuid,text) run uuid, outcome text
+function-arguments os.job_transition(uuid,text,uuid,text,uuid) job uuid, status text, actor uuid, waits_on text, run uuid
+function-arguments os.part_transition(uuid,text,uuid,uuid) part uuid, status text, actor uuid, run uuid
+function-arguments os.run_claim(text,bigint) lane text, life bigint
+function-arguments os.run_end(uuid,text) run uuid, outcome text
+function-arguments os.run_renew(uuid) run uuid
 function-arguments os_clock.create_queue(text,jsonb) queue_name text, options jsonb
 function-arguments os_clock.delete_queue(text) queue_name text
 function-arguments os_clock.job_table_format(text,text) command text, table_name text
 function-arguments os_clock.job_table_run(text,text,text) command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text
 function-arguments os_clock.job_table_run_async(text,integer,text,text,text) command_name text, version integer, command text, tbl_name text DEFAULT NULL::text, queue_name text DEFAULT NULL::text
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00001|
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00002|declare
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00003|  service pg_catalog.uuid;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00004|  holder  pg_catalog.uuid;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00005|  parent  pg_catalog.uuid;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00006|  over_already pg_catalog.bool;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00007|begin
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00008|  if attempt is null or attempt_end.outcome is null or attempt_end.outcome not in ('answered', 'failed') then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00009|    raise exception 'os.attempt_end: name an attempt and a valid outcome' using errcode = 'invalid_parameter_value';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00010|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00011|  if (attempt_end.outcome = 'failed') <> (attempt_end.failure is not null) or
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00012|     attempt_end.failure collate pg_catalog."C" !~ '^[a-z][a-z0-9_]*$' or pg_catalog.length(attempt_end.failure) > 64 then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00013|    raise exception 'os.attempt_end: give a failure code only and always for an unsuccessful call'
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00014|      using errcode = 'invalid_parameter_value';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00015|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00016|  if attempt_end.input_tokens < 0 or attempt_end.output_tokens < 0 or
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00017|     attempt_end.cache_read_tokens < 0 or attempt_end.cache_write_tokens < 0 then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00018|    raise exception 'os.attempt_end: a token count cannot be negative' using errcode = 'invalid_parameter_value';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00019|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00020|  if (attempt_end.cost is null) <> (attempt_end.currency is null) or
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00021|     attempt_end.cost <= 0 or attempt_end.cost >= 'Infinity'::pg_catalog.numeric or
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00022|     attempt_end.currency collate pg_catalog."C" !~ '^[A-Z]{3}$' then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00023|    raise exception 'os.attempt_end: give a positive finite cost with its three-letter currency or neither'
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00024|      using errcode = 'invalid_parameter_value';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00025|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00026|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00027|    raise exception 'os.attempt_end: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00028|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00029|  service := os.fn_actor();
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00030|  if service is null then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00031|    raise exception 'os.attempt_end: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00032|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00033|
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00034|  perform a.id from os.run_attempts a where a.id = attempt for no key update;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00035|  if not found then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00036|    raise exception 'os.attempt_end: the attempt has no row' using errcode = 'invalid_parameter_value';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00037|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00038|  select r.opened_by, r.job_id, a.ended_at is not null into holder, parent, over_already
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00039|    from os.run_attempts a join os.runs r on r.id = a.run_id where a.id = attempt;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00040|  if holder <> service then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00041|    raise exception 'os.attempt_end: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00042|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00043|  if over_already then
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00044|    raise exception 'os.attempt_end: run.attempt_over: this attempt has ended' using errcode = 'OS001';
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00045|  end if;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00046|
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00047|  update os.run_attempts a
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00048|     set ended_at = pg_catalog.clock_timestamp(), outcome = attempt_end.outcome, failure = attempt_end.failure,
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00049|         input_tokens = attempt_end.input_tokens, output_tokens = attempt_end.output_tokens,
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00050|         cache_read_tokens = attempt_end.cache_read_tokens, cache_write_tokens = attempt_end.cache_write_tokens,
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00051|         cost = attempt_end.cost, currency = attempt_end.currency
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00052|   where a.id = attempt;
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00053|  perform os.fn_look('os:job:' || parent::pg_catalog.text);
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00054|end
+function-body os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) 00055|
+function-body os.attempt_start(uuid,uuid,uuid) 00001|
+function-body os.attempt_start(uuid,uuid,uuid) 00002|declare
+function-body os.attempt_start(uuid,uuid,uuid) 00003|  service pg_catalog.uuid;
+function-body os.attempt_start(uuid,uuid,uuid) 00004|  parent  pg_catalog.uuid;
+function-body os.attempt_start(uuid,uuid,uuid) 00005|  active_model pg_catalog.bool;
+function-body os.attempt_start(uuid,uuid,uuid) 00006|  made    pg_catalog.uuid;
+function-body os.attempt_start(uuid,uuid,uuid) 00007|begin
+function-body os.attempt_start(uuid,uuid,uuid) 00008|  if run is null or model is null then
+function-body os.attempt_start(uuid,uuid,uuid) 00009|    raise exception 'os.attempt_start: name a run and a model' using errcode = 'invalid_parameter_value';
+function-body os.attempt_start(uuid,uuid,uuid) 00010|  end if;
+function-body os.attempt_start(uuid,uuid,uuid) 00011|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.attempt_start(uuid,uuid,uuid) 00012|    raise exception 'os.attempt_start: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.attempt_start(uuid,uuid,uuid) 00013|  end if;
+function-body os.attempt_start(uuid,uuid,uuid) 00014|  service := os.fn_actor();
+function-body os.attempt_start(uuid,uuid,uuid) 00015|  if service is null then
+function-body os.attempt_start(uuid,uuid,uuid) 00016|    raise exception 'os.attempt_start: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.attempt_start(uuid,uuid,uuid) 00017|  end if;
+function-body os.attempt_start(uuid,uuid,uuid) 00018|  -- Keep the rule and its explanation under the name the caller asked.
+function-body os.attempt_start(uuid,uuid,uuid) 00019|  begin
+function-body os.attempt_start(uuid,uuid,uuid) 00020|    select a.job into parent from os.fn_run_may_act(run) a;
+function-body os.attempt_start(uuid,uuid,uuid) 00021|  exception when sqlstate 'OS001' or invalid_parameter_value then
+function-body os.attempt_start(uuid,uuid,uuid) 00022|    raise exception using errcode = sqlstate,
+function-body os.attempt_start(uuid,uuid,uuid) 00023|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.attempt_start:');
+function-body os.attempt_start(uuid,uuid,uuid) 00024|  end;
+function-body os.attempt_start(uuid,uuid,uuid) 00025|
+function-body os.attempt_start(uuid,uuid,uuid) 00026|  select m.status = 'active' into active_model from os.models m where m.id = model;
+function-body os.attempt_start(uuid,uuid,uuid) 00027|  if not found then
+function-body os.attempt_start(uuid,uuid,uuid) 00028|    raise exception 'os.attempt_start: the model has no row' using errcode = 'invalid_parameter_value';
+function-body os.attempt_start(uuid,uuid,uuid) 00029|  end if;
+function-body os.attempt_start(uuid,uuid,uuid) 00030|  if not active_model then
+function-body os.attempt_start(uuid,uuid,uuid) 00031|    raise exception 'os.attempt_start: run.model_not_active: the model cannot be used' using errcode = 'OS001';
+function-body os.attempt_start(uuid,uuid,uuid) 00032|  end if;
+function-body os.attempt_start(uuid,uuid,uuid) 00033|  if replaces is not null and not exists (
+function-body os.attempt_start(uuid,uuid,uuid) 00034|    select 1 from os.run_attempts a where a.id = replaces and a.run_id = run and a.ended_at is not null
+function-body os.attempt_start(uuid,uuid,uuid) 00035|  ) then
+function-body os.attempt_start(uuid,uuid,uuid) 00036|    raise exception 'os.attempt_start: name an ended attempt of this run' using errcode = 'invalid_parameter_value';
+function-body os.attempt_start(uuid,uuid,uuid) 00037|  end if;
+function-body os.attempt_start(uuid,uuid,uuid) 00038|
+function-body os.attempt_start(uuid,uuid,uuid) 00039|  made := pg_catalog.gen_random_uuid();
+function-body os.attempt_start(uuid,uuid,uuid) 00040|  insert into os.run_attempts (id, run_id, model_id, replaces_id, started_at)
+function-body os.attempt_start(uuid,uuid,uuid) 00041|  values (made, run, model, replaces, pg_catalog.clock_timestamp());
+function-body os.attempt_start(uuid,uuid,uuid) 00042|  perform os.fn_look('os:job:' || parent::pg_catalog.text);
+function-body os.attempt_start(uuid,uuid,uuid) 00043|  return made;
+function-body os.attempt_start(uuid,uuid,uuid) 00044|end
+function-body os.attempt_start(uuid,uuid,uuid) 00045|
 function-body os.broadcast(text,text,jsonb) 00001|
 function-body os.broadcast(text,text,jsonb) 00002|declare
 function-body os.broadcast(text,text,jsonb) 00003|  made_id pg_catalog.uuid := pg_catalog.gen_random_uuid();
@@ -636,6 +848,241 @@ function-body os.broadcast(text,text,jsonb) 00015|  insert into os.realtime_mess
 function-body os.broadcast(text,text,jsonb) 00016|  values (made_id, payload || pg_catalog.jsonb_build_object('id', made_id), event, topic, true, 'broadcast');
 function-body os.broadcast(text,text,jsonb) 00017|end
 function-body os.broadcast(text,text,jsonb) 00018|
+function-body os.call_end(uuid,text,text) 00001|
+function-body os.call_end(uuid,text,text) 00002|declare
+function-body os.call_end(uuid,text,text) 00003|  service pg_catalog.uuid;
+function-body os.call_end(uuid,text,text) 00004|  holder  pg_catalog.uuid;
+function-body os.call_end(uuid,text,text) 00005|  parent  pg_catalog.uuid;
+function-body os.call_end(uuid,text,text) 00006|  over_already pg_catalog.bool;
+function-body os.call_end(uuid,text,text) 00007|begin
+function-body os.call_end(uuid,text,text) 00008|  if call_end.call is null or call_end.outcome is null or call_end.outcome not in ('done', 'refused', 'failed') then
+function-body os.call_end(uuid,text,text) 00009|    raise exception 'os.call_end: name a call and a valid outcome' using errcode = 'invalid_parameter_value';
+function-body os.call_end(uuid,text,text) 00010|  end if;
+function-body os.call_end(uuid,text,text) 00011|  if (call_end.outcome <> 'done') <> (call_end.failure is not null) or
+function-body os.call_end(uuid,text,text) 00012|     call_end.failure collate pg_catalog."C" !~ '^[a-z][a-z0-9_]*$' or pg_catalog.length(call_end.failure) > 64 then
+function-body os.call_end(uuid,text,text) 00013|    raise exception 'os.call_end: give a failure code only and always for an unsuccessful call'
+function-body os.call_end(uuid,text,text) 00014|      using errcode = 'invalid_parameter_value';
+function-body os.call_end(uuid,text,text) 00015|  end if;
+function-body os.call_end(uuid,text,text) 00016|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.call_end(uuid,text,text) 00017|    raise exception 'os.call_end: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.call_end(uuid,text,text) 00018|  end if;
+function-body os.call_end(uuid,text,text) 00019|  service := os.fn_actor();
+function-body os.call_end(uuid,text,text) 00020|  if service is null then
+function-body os.call_end(uuid,text,text) 00021|    raise exception 'os.call_end: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.call_end(uuid,text,text) 00022|  end if;
+function-body os.call_end(uuid,text,text) 00023|
+function-body os.call_end(uuid,text,text) 00024|  perform c.id from os.tool_calls c where c.id = call_end.call for no key update;
+function-body os.call_end(uuid,text,text) 00025|  if not found then
+function-body os.call_end(uuid,text,text) 00026|    raise exception 'os.call_end: the call has no row' using errcode = 'invalid_parameter_value';
+function-body os.call_end(uuid,text,text) 00027|  end if;
+function-body os.call_end(uuid,text,text) 00028|  select r.opened_by, r.job_id, c.ended_at is not null into holder, parent, over_already
+function-body os.call_end(uuid,text,text) 00029|    from os.tool_calls c join os.runs r on r.id = c.run_id where c.id = call_end.call;
+function-body os.call_end(uuid,text,text) 00030|  if holder <> service then
+function-body os.call_end(uuid,text,text) 00031|    raise exception 'os.call_end: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.call_end(uuid,text,text) 00032|  end if;
+function-body os.call_end(uuid,text,text) 00033|  if over_already then
+function-body os.call_end(uuid,text,text) 00034|    raise exception 'os.call_end: run.call_over: this call has ended' using errcode = 'OS001';
+function-body os.call_end(uuid,text,text) 00035|  end if;
+function-body os.call_end(uuid,text,text) 00036|
+function-body os.call_end(uuid,text,text) 00037|  update os.tool_calls c
+function-body os.call_end(uuid,text,text) 00038|     set ended_at = pg_catalog.clock_timestamp(), outcome = call_end.outcome, failure = call_end.failure
+function-body os.call_end(uuid,text,text) 00039|   where c.id = call_end.call;
+function-body os.call_end(uuid,text,text) 00040|  perform os.fn_look('os:job:' || parent::pg_catalog.text);
+function-body os.call_end(uuid,text,text) 00041|end
+function-body os.call_end(uuid,text,text) 00042|
+function-body os.call_start(uuid,uuid) 00001|
+function-body os.call_start(uuid,uuid) 00002|declare
+function-body os.call_start(uuid,uuid) 00003|  service pg_catalog.uuid;
+function-body os.call_start(uuid,uuid) 00004|  parent  pg_catalog.uuid;
+function-body os.call_start(uuid,uuid) 00005|  child   pg_catalog.uuid;
+function-body os.call_start(uuid,uuid) 00006|  made    pg_catalog.uuid;
+function-body os.call_start(uuid,uuid) 00007|begin
+function-body os.call_start(uuid,uuid) 00008|  if run is null or tool is null then
+function-body os.call_start(uuid,uuid) 00009|    raise exception 'os.call_start: name a run and a tool' using errcode = 'invalid_parameter_value';
+function-body os.call_start(uuid,uuid) 00010|  end if;
+function-body os.call_start(uuid,uuid) 00011|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.call_start(uuid,uuid) 00012|    raise exception 'os.call_start: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.call_start(uuid,uuid) 00013|  end if;
+function-body os.call_start(uuid,uuid) 00014|  service := os.fn_actor();
+function-body os.call_start(uuid,uuid) 00015|  if service is null then
+function-body os.call_start(uuid,uuid) 00016|    raise exception 'os.call_start: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.call_start(uuid,uuid) 00017|  end if;
+function-body os.call_start(uuid,uuid) 00018|  -- Keep the rule and its explanation under the name the caller asked.
+function-body os.call_start(uuid,uuid) 00019|  begin
+function-body os.call_start(uuid,uuid) 00020|    select a.job, a.part into parent, child from os.fn_run_may_act(run) a;
+function-body os.call_start(uuid,uuid) 00021|  exception when sqlstate 'OS001' or invalid_parameter_value then
+function-body os.call_start(uuid,uuid) 00022|    raise exception using errcode = sqlstate,
+function-body os.call_start(uuid,uuid) 00023|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.call_start:');
+function-body os.call_start(uuid,uuid) 00024|  end;
+function-body os.call_start(uuid,uuid) 00025|
+function-body os.call_start(uuid,uuid) 00026|  if not exists (select 1 from os.tools t where t.id = tool) then
+function-body os.call_start(uuid,uuid) 00027|    raise exception 'os.call_start: the tool has no row' using errcode = 'invalid_parameter_value';
+function-body os.call_start(uuid,uuid) 00028|  end if;
+function-body os.call_start(uuid,uuid) 00029|  if not exists (
+function-body os.call_start(uuid,uuid) 00030|    select 1 from os.parts p join os.seat_role_tools g on g.seat_role_id = p.seat_role_id
+function-body os.call_start(uuid,uuid) 00031|     where p.id = child and g.tool_id = tool
+function-body os.call_start(uuid,uuid) 00032|  ) then
+function-body os.call_start(uuid,uuid) 00033|    raise exception 'os.call_start: run.tool_not_given: this role cannot use the tool' using errcode = 'OS001';
+function-body os.call_start(uuid,uuid) 00034|  end if;
+function-body os.call_start(uuid,uuid) 00035|
+function-body os.call_start(uuid,uuid) 00036|  made := pg_catalog.gen_random_uuid();
+function-body os.call_start(uuid,uuid) 00037|  insert into os.tool_calls (id, run_id, tool_id, started_at)
+function-body os.call_start(uuid,uuid) 00038|  values (made, run, tool, pg_catalog.clock_timestamp());
+function-body os.call_start(uuid,uuid) 00039|  perform os.fn_look('os:job:' || parent::pg_catalog.text);
+function-body os.call_start(uuid,uuid) 00040|  return made;
+function-body os.call_start(uuid,uuid) 00041|end
+function-body os.call_start(uuid,uuid) 00042|
+function-body os.engine_start() 00001|
+function-body os.engine_start() 00002|declare
+function-body os.engine_start() 00003|  service pg_catalog.uuid;
+function-body os.engine_start() 00004|  started pg_catalog.timestamptz;
+function-body os.engine_start() 00005|  current_life pg_catalog.int8;
+function-body os.engine_start() 00006|begin
+function-body os.engine_start() 00007|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.engine_start() 00008|    raise exception 'os.engine_start: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.engine_start() 00009|  end if;
+function-body os.engine_start() 00010|  service := os.fn_actor();
+function-body os.engine_start() 00011|  if service is null then
+function-body os.engine_start() 00012|    raise exception 'os.engine_start: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.engine_start() 00013|  end if;
+function-body os.engine_start() 00014|
+function-body os.engine_start() 00015|  started := pg_catalog.clock_timestamp();
+function-body os.engine_start() 00016|  insert into os.engines (principal_id, life, looks, started_at, looked_at)
+function-body os.engine_start() 00017|  values (service, 1, 0, started, started)
+function-body os.engine_start() 00018|  on conflict (principal_id) do nothing;
+function-body os.engine_start() 00019|  if found then
+function-body os.engine_start() 00020|    return 1;
+function-body os.engine_start() 00021|  end if;
+function-body os.engine_start() 00022|
+function-body os.engine_start() 00023|  -- Take the time after the last start or sweep lets go.
+function-body os.engine_start() 00024|  perform e.principal_id from os.engines e where e.principal_id = service for no key update;
+function-body os.engine_start() 00025|  started := pg_catalog.clock_timestamp();
+function-body os.engine_start() 00026|  update os.engines e set life = e.life + 1, started_at = started, looked_at = started
+function-body os.engine_start() 00027|   where e.principal_id = service
+function-body os.engine_start() 00028|   returning e.life into current_life;
+function-body os.engine_start() 00029|  return current_life;
+function-body os.engine_start() 00030|end
+function-body os.engine_start() 00031|
+function-body os.engine_sweep(bigint) 00001|
+function-body os.engine_sweep(bigint) 00002|declare
+function-body os.engine_sweep(bigint) 00003|  service      pg_catalog.uuid;
+function-body os.engine_sweep(bigint) 00004|  current_life pg_catalog.int8;
+function-body os.engine_sweep(bigint) 00005|  last_look    pg_catalog.timestamptz;
+function-body os.engine_sweep(bigint) 00006|  observed     pg_catalog.timestamptz;
+function-body os.engine_sweep(bigint) 00007|  look_count   pg_catalog.int8;
+function-body os.engine_sweep(bigint) 00008|  lost_through pg_catalog.int8;
+function-body os.engine_sweep(bigint) 00009|  parent       pg_catalog.uuid;
+function-body os.engine_sweep(bigint) 00010|  candidate    pg_catalog.uuid;
+function-body os.engine_sweep(bigint) 00011|  child        pg_catalog.uuid;
+function-body os.engine_sweep(bigint) 00012|  blocks_chain pg_catalog.bool;
+function-body os.engine_sweep(bigint) 00013|  reason       pg_catalog.text;
+function-body os.engine_sweep(bigint) 00014|begin
+function-body os.engine_sweep(bigint) 00015|  if engine_sweep.life is null then
+function-body os.engine_sweep(bigint) 00016|    raise exception 'os.engine_sweep: name an engine life' using errcode = 'invalid_parameter_value';
+function-body os.engine_sweep(bigint) 00017|  end if;
+function-body os.engine_sweep(bigint) 00018|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.engine_sweep(bigint) 00019|    raise exception 'os.engine_sweep: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.engine_sweep(bigint) 00020|  end if;
+function-body os.engine_sweep(bigint) 00021|  service := os.fn_actor();
+function-body os.engine_sweep(bigint) 00022|  if service is null then
+function-body os.engine_sweep(bigint) 00023|    raise exception 'os.engine_sweep: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.engine_sweep(bigint) 00024|  end if;
+function-body os.engine_sweep(bigint) 00025|
+function-body os.engine_sweep(bigint) 00026|  perform e.principal_id from os.engines e where e.principal_id = service for no key update;
+function-body os.engine_sweep(bigint) 00027|  if not found then
+function-body os.engine_sweep(bigint) 00028|    raise exception 'os.engine_sweep: engine.not_started: start the engine first' using errcode = 'OS001';
+function-body os.engine_sweep(bigint) 00029|  end if;
+function-body os.engine_sweep(bigint) 00030|  select e.life, e.looks, e.looked_at into current_life, look_count, last_look
+function-body os.engine_sweep(bigint) 00031|    from os.engines e where e.principal_id = service;
+function-body os.engine_sweep(bigint) 00032|  if current_life <> engine_sweep.life then
+function-body os.engine_sweep(bigint) 00033|    raise exception 'os.engine_sweep: engine.life_over: this engine life is not current' using errcode = 'OS001';
+function-body os.engine_sweep(bigint) 00034|  end if;
+function-body os.engine_sweep(bigint) 00035|  observed := pg_catalog.clock_timestamp();
+function-body os.engine_sweep(bigint) 00036|  if last_look > observed or observed - last_look >= '30 seconds'::pg_catalog.interval then
+function-body os.engine_sweep(bigint) 00037|    look_count := look_count + 1;
+function-body os.engine_sweep(bigint) 00038|    update os.engines e set looks = look_count, looked_at = observed where e.principal_id = service;
+function-body os.engine_sweep(bigint) 00039|  end if;
+function-body os.engine_sweep(bigint) 00040|  lost_through := look_count - 4;
+function-body os.engine_sweep(bigint) 00041|
+function-body os.engine_sweep(bigint) 00042|  -- The beat's timestamp orders ties. Its look count decides whether the run is lost.
+function-body os.engine_sweep(bigint) 00043|  answer := 'none';
+function-body os.engine_sweep(bigint) 00044|  for parent, candidate in
+function-body os.engine_sweep(bigint) 00045|    select q.job_id, q.id from (
+function-body os.engine_sweep(bigint) 00046|      select r.job_id, r.id, r.renewed_at,
+function-body os.engine_sweep(bigint) 00047|             case when j.status in ('delivered', 'closed', 'cancelled', 'failed') then 1
+function-body os.engine_sweep(bigint) 00048|                  when r.life < current_life then 2
+function-body os.engine_sweep(bigint) 00049|                  when r.agent_id is not null and s.id is null then 3
+function-body os.engine_sweep(bigint) 00050|                  when r.renewed_look <= lost_through then 4 end as urgency
+function-body os.engine_sweep(bigint) 00051|        from os.runs r join os.jobs j on j.id = r.job_id
+function-body os.engine_sweep(bigint) 00052|        left join os.agents a on a.id = r.agent_id and a.status = 'active'
+function-body os.engine_sweep(bigint) 00053|        left join os.principals s on s.agent_id = a.id
+function-body os.engine_sweep(bigint) 00054|       where r.opened_by = service and r.ended_at is null
+function-body os.engine_sweep(bigint) 00055|    ) q where q.urgency is not null order by q.urgency, q.renewed_at, q.id
+function-body os.engine_sweep(bigint) 00056|  loop
+function-body os.engine_sweep(bigint) 00057|    perform j.id from os.jobs j where j.id = parent for no key update skip locked;
+function-body os.engine_sweep(bigint) 00058|    if not found then
+function-body os.engine_sweep(bigint) 00059|      answer := 'again';
+function-body os.engine_sweep(bigint) 00060|      continue;
+function-body os.engine_sweep(bigint) 00061|    end if;
+function-body os.engine_sweep(bigint) 00062|    perform r.id from os.runs r where r.id = candidate for no key update skip locked;
+function-body os.engine_sweep(bigint) 00063|    if not found then
+function-body os.engine_sweep(bigint) 00064|      answer := 'again';
+function-body os.engine_sweep(bigint) 00065|      continue;
+function-body os.engine_sweep(bigint) 00066|    end if;
+function-body os.engine_sweep(bigint) 00067|
+function-body os.engine_sweep(bigint) 00068|    -- The worker may have renewed or finished, or the job may have ended, since that reading.
+function-body os.engine_sweep(bigint) 00069|    -- Keep the threshold in step with fn_run_over. We need it before that call to
+function-body os.engine_sweep(bigint) 00070|    -- lock dependents without waiting, and there is no shared door for the test.
+function-body os.engine_sweep(bigint) 00071|    select p.id, p.attempts >= p.cap - 1,
+function-body os.engine_sweep(bigint) 00072|           case when j.status in ('delivered', 'closed', 'cancelled', 'failed') then 'job_ended'
+function-body os.engine_sweep(bigint) 00073|                when r.life < current_life then 'outage'
+function-body os.engine_sweep(bigint) 00074|                when r.agent_id is not null and s.id is null then 'withdrawn'
+function-body os.engine_sweep(bigint) 00075|                when r.renewed_look <= lost_through then 'lost' end
+function-body os.engine_sweep(bigint) 00076|      into child, blocks_chain, reason
+function-body os.engine_sweep(bigint) 00077|      from os.runs r join os.jobs j on j.id = r.job_id
+function-body os.engine_sweep(bigint) 00078|      join os.parts p on p.id = r.part_id
+function-body os.engine_sweep(bigint) 00079|      left join os.agents a on a.id = r.agent_id and a.status = 'active'
+function-body os.engine_sweep(bigint) 00080|      left join os.principals s on s.agent_id = a.id
+function-body os.engine_sweep(bigint) 00081|     where r.id = candidate and r.opened_by = service and r.ended_at is null;
+function-body os.engine_sweep(bigint) 00082|    if reason is null then
+function-body os.engine_sweep(bigint) 00083|      continue;
+function-body os.engine_sweep(bigint) 00084|    end if;
+function-body os.engine_sweep(bigint) 00085|
+function-body os.engine_sweep(bigint) 00086|    -- Other doors cannot hold these parts without the job. Even a direct row lock by the
+function-body os.engine_sweep(bigint) 00087|    -- owner must not stall the sweep. Only a loss at the cap can reach a second part.
+function-body os.engine_sweep(bigint) 00088|    -- Take the whole set or release it before ending the run or sending anything.
+function-body os.engine_sweep(bigint) 00089|    if reason <> 'job_ended' then
+function-body os.engine_sweep(bigint) 00090|      begin
+function-body os.engine_sweep(bigint) 00091|        if reason = 'lost' and blocks_chain then
+function-body os.engine_sweep(bigint) 00092|          perform p.id from os.parts p
+function-body os.engine_sweep(bigint) 00093|           where p.job_id = parent and (p.id = child or p.status in ('waiting', 'ready'))
+function-body os.engine_sweep(bigint) 00094|             and p.id in (
+function-body os.engine_sweep(bigint) 00095|               with recursive reached(id) as (
+function-body os.engine_sweep(bigint) 00096|                 select child
+function-body os.engine_sweep(bigint) 00097|                 union
+function-body os.engine_sweep(bigint) 00098|                 select d.part_id from reached t join os.part_dependencies d on d.needs_id = t.id
+function-body os.engine_sweep(bigint) 00099|                  where d.job_id = parent
+function-body os.engine_sweep(bigint) 00100|               )
+function-body os.engine_sweep(bigint) 00101|               select t.id from reached t
+function-body os.engine_sweep(bigint) 00102|             )
+function-body os.engine_sweep(bigint) 00103|           order by p.id for no key update of p nowait;
+function-body os.engine_sweep(bigint) 00104|        else
+function-body os.engine_sweep(bigint) 00105|          perform p.id from os.parts p where p.id = child for no key update nowait;
+function-body os.engine_sweep(bigint) 00106|        end if;
+function-body os.engine_sweep(bigint) 00107|      exception when lock_not_available then
+function-body os.engine_sweep(bigint) 00108|        answer := 'again';
+function-body os.engine_sweep(bigint) 00109|        continue;
+function-body os.engine_sweep(bigint) 00110|      end;
+function-body os.engine_sweep(bigint) 00111|    end if;
+function-body os.engine_sweep(bigint) 00112|
+function-body os.engine_sweep(bigint) 00113|    select e.became into strict became from os.fn_run_over(candidate, reason) e;
+function-body os.engine_sweep(bigint) 00114|    run := candidate;
+function-body os.engine_sweep(bigint) 00115|    answer := 'ended';
+function-body os.engine_sweep(bigint) 00116|    exit;
+function-body os.engine_sweep(bigint) 00117|  end loop;
+function-body os.engine_sweep(bigint) 00118|  return next;
+function-body os.engine_sweep(bigint) 00119|end
+function-body os.engine_sweep(bigint) 00120|
 function-body os.fn_actor() 00001|
 function-body os.fn_actor() 00002|  select case
 function-body os.fn_actor() 00003|    when session_user in ('authenticator', 'supabase_admin') then (
@@ -657,52 +1104,59 @@ function-body os.fn_actor() 00018|                          end as claims) said)
 function-body os.fn_actor() 00019|    else (select p.id from os.principals p where p.login = session_user)
 function-body os.fn_actor() 00020|  end
 function-body os.fn_actor() 00021|
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00001|
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00002|declare
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00003|  failed pg_catalog.text;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00004|  made   pg_catalog.int8;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00005|begin
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00006|  if type is null then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00007|    raise exception 'os.fn_event: an event names its type' using errcode = 'invalid_parameter_value';
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00008|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00009|  if actor is null then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00010|    raise exception 'os.fn_event: an event names who acted' using errcode = 'invalid_parameter_value';
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00011|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00012|  if payload is null then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00013|    raise exception 'os.fn_event: the payload is an object, empty when there is nothing to say' using errcode = 'invalid_parameter_value';
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00014|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00015|  if alert is null then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00016|    raise exception 'os.fn_event: whether an alert is raised is said, yes or no' using errcode = 'invalid_parameter_value';
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00017|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00018|
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00019|  if (part is not null and job is not null) or
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00020|     ((part is not null or job is not null) and (company is not null or client is not null)) then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00021|    raise exception 'os.fn_event: name only the part or only the job' using errcode = 'invalid_parameter_value';
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00022|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00023|  if part is not null then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00024|    select p.job_id into job from os.parts p where p.id = part;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00025|    if not found then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00026|      raise exception 'os.fn_event: the part has no row' using errcode = 'invalid_parameter_value';
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00027|    end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00028|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00029|  if job is not null then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00030|    select j.company_id, j.client_id into company, client from os.jobs j where j.id = job;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00031|    if not found then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00032|      raise exception 'os.fn_event: the job has no row' using errcode = 'invalid_parameter_value';
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00033|    end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00034|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00035|  failed := os.fn_look(case when job is not null then 'os:job:' || job::pg_catalog.text
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00036|                            when company is not null then 'os:company:' || company::pg_catalog.text
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00037|                            else 'os:shared' end);
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00038|  insert into os.events (type, actor_id, company_id, client_id, job_id, part_id, payload, look_failed)
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00039|  values (type, actor, company, client, job, part, payload, failed)
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00040|  returning id into made;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00041|  if alert then
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00042|    insert into os.alerts (id, event_id) values (pg_catalog.gen_random_uuid(), made);
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00043|  end if;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00044|  return made;
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00045|end
-function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00046|
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00001|
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00002|declare
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00003|  failed pg_catalog.text;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00004|  made   pg_catalog.int8;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00005|begin
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00006|  if fn_event.type is null then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00007|    raise exception 'os.fn_event: an event names its type' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00008|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00009|  if actor is null then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00010|    raise exception 'os.fn_event: an event names who acted' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00011|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00012|  if fn_event.payload is null then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00013|    raise exception 'os.fn_event: the payload is an object, empty when there is nothing to say' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00014|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00015|  if alert is null then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00016|    raise exception 'os.fn_event: whether an alert is raised is said, yes or no' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00017|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00018|
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00019|  if (part is not null and job is not null) or
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00020|     ((part is not null or job is not null) and (company is not null or client is not null)) then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00021|    raise exception 'os.fn_event: name only the part or only the job' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00022|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00023|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00024|    raise exception 'os.fn_event: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00025|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00026|  -- The run names the cause. The part or job still decides the topic and scope.
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00027|  if run is not null and not exists (select 1 from os.runs r where r.id = run) then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00028|    raise exception 'os.fn_event: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00029|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00030|  if part is not null then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00031|    select p.job_id into job from os.parts p where p.id = part;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00032|    if not found then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00033|      raise exception 'os.fn_event: the part has no row' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00034|    end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00035|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00036|  if job is not null then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00037|    select j.company_id, j.client_id into company, client from os.jobs j where j.id = job;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00038|    if not found then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00039|      raise exception 'os.fn_event: the job has no row' using errcode = 'invalid_parameter_value';
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00040|    end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00041|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00042|  failed := os.fn_look(case when job is not null then 'os:job:' || job::pg_catalog.text
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00043|                            when company is not null then 'os:company:' || company::pg_catalog.text
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00044|                            else 'os:shared' end);
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00045|  insert into os.events as e (type, actor_id, company_id, client_id, job_id, part_id, run_id, payload, look_failed)
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00046|  values (fn_event.type, actor, company, client, job, part, run, fn_event.payload, failed)
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00047|  returning e.id into made;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00048|  if alert then
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00049|    insert into os.alerts (id, event_id) values (pg_catalog.gen_random_uuid(), made);
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00050|  end if;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00051|  return made;
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00052|end
+function-body os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) 00053|
 function-body os.fn_fixed() 00001|
 function-body os.fn_fixed() 00002|declare
 function-body os.fn_fixed() 00003|  is_now pg_catalog.jsonb;
@@ -843,64 +1297,214 @@ function-body os.fn_moved() 00060|  raise exception 'os.fn_moved: a change to %.
 function-body os.fn_moved() 00061|    using errcode = 'restrict_violation';
 function-body os.fn_moved() 00062|end
 function-body os.fn_moved() 00063|
-function-body os.job_transition(uuid,text,uuid,text) 00001|
-function-body os.job_transition(uuid,text,uuid,text) 00002|declare
-function-body os.job_transition(uuid,text,uuid,text) 00003|  previous pg_catalog.text;
-function-body os.job_transition(uuid,text,uuid,text) 00004|  job_type pg_catalog.uuid;
-function-body os.job_transition(uuid,text,uuid,text) 00005|  payload  pg_catalog.jsonb;
-function-body os.job_transition(uuid,text,uuid,text) 00006|  made     pg_catalog.int8;
-function-body os.job_transition(uuid,text,uuid,text) 00007|begin
-function-body os.job_transition(uuid,text,uuid,text) 00008|  if job is null or actor is null or status is null or
-function-body os.job_transition(uuid,text,uuid,text) 00009|     status not in ('received', 'routed', 'working', 'waiting', 'delivered', 'closed', 'cancelled', 'failed') then
-function-body os.job_transition(uuid,text,uuid,text) 00010|    raise exception 'os.job_transition: name a job, a valid status and an actor' using errcode = 'invalid_parameter_value';
-function-body os.job_transition(uuid,text,uuid,text) 00011|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00012|  if (status = 'waiting') <> (waits_on is not null) or
-function-body os.job_transition(uuid,text,uuid,text) 00013|     waits_on not in ('need', 'ruling', 'choice', 'approval', 'release') then
-function-body os.job_transition(uuid,text,uuid,text) 00014|    raise exception 'os.job_transition: name a valid wait exactly when asking to wait' using errcode = 'invalid_parameter_value';
-function-body os.job_transition(uuid,text,uuid,text) 00015|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00016|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
-function-body os.job_transition(uuid,text,uuid,text) 00017|    raise exception 'os.job_transition: law.read_committed: use a read committed transaction' using errcode = 'OS001';
-function-body os.job_transition(uuid,text,uuid,text) 00018|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00019|
-function-body os.job_transition(uuid,text,uuid,text) 00020|  perform j.id from os.jobs j where j.id = job for no key update;
-function-body os.job_transition(uuid,text,uuid,text) 00021|  if not found then
-function-body os.job_transition(uuid,text,uuid,text) 00022|    raise exception 'os.job_transition: the job has no row' using errcode = 'invalid_parameter_value';
-function-body os.job_transition(uuid,text,uuid,text) 00023|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00024|  select j.status, j.job_type_id into previous, job_type from os.jobs j where j.id = job;
-function-body os.job_transition(uuid,text,uuid,text) 00025|
-function-body os.job_transition(uuid,text,uuid,text) 00026|  if not (
-function-body os.job_transition(uuid,text,uuid,text) 00027|    (previous = 'received' and status = 'routed') or
-function-body os.job_transition(uuid,text,uuid,text) 00028|    (previous = 'routed' and status in ('working', 'waiting')) or
-function-body os.job_transition(uuid,text,uuid,text) 00029|    (previous = 'working' and status in ('waiting', 'delivered')) or
-function-body os.job_transition(uuid,text,uuid,text) 00030|    (previous = 'waiting' and status = 'working') or
-function-body os.job_transition(uuid,text,uuid,text) 00031|    (previous = 'delivered' and status = 'closed') or
-function-body os.job_transition(uuid,text,uuid,text) 00032|    (previous in ('received', 'routed', 'working', 'waiting') and status in ('cancelled', 'failed'))
-function-body os.job_transition(uuid,text,uuid,text) 00033|  ) then
-function-body os.job_transition(uuid,text,uuid,text) 00034|    raise exception 'os.job_transition: job.no_such_move: the law allows no such move' using errcode = 'OS001';
-function-body os.job_transition(uuid,text,uuid,text) 00035|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00036|  if status = 'routed' and job_type is null then
-function-body os.job_transition(uuid,text,uuid,text) 00037|    raise exception 'os.job_transition: job.type_unknown: routing requires a job type' using errcode = 'OS001';
-function-body os.job_transition(uuid,text,uuid,text) 00038|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00039|  if status = 'delivered' then
-function-body os.job_transition(uuid,text,uuid,text) 00040|    if exists (select 1 from os.parts p where p.job_id = job and p.mandatory and p.status <> 'done') then
-function-body os.job_transition(uuid,text,uuid,text) 00041|      raise exception 'os.job_transition: job.mandatory_part_not_done: every mandatory part must succeed' using errcode = 'OS001';
-function-body os.job_transition(uuid,text,uuid,text) 00042|    end if;
-function-body os.job_transition(uuid,text,uuid,text) 00043|    if exists (select 1 from os.parts p where p.job_id = job and p.status in ('waiting', 'ready', 'working', 'blocked')) then
-function-body os.job_transition(uuid,text,uuid,text) 00044|      raise exception 'os.job_transition: job.part_open: finish all open work before delivery' using errcode = 'OS001';
-function-body os.job_transition(uuid,text,uuid,text) 00045|    end if;
-function-body os.job_transition(uuid,text,uuid,text) 00046|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00047|
-function-body os.job_transition(uuid,text,uuid,text) 00048|  payload := pg_catalog.jsonb_build_object('from', previous);
-function-body os.job_transition(uuid,text,uuid,text) 00049|  if waits_on is not null then
-function-body os.job_transition(uuid,text,uuid,text) 00050|    payload := payload || pg_catalog.jsonb_build_object('on', waits_on);
-function-body os.job_transition(uuid,text,uuid,text) 00051|  end if;
-function-body os.job_transition(uuid,text,uuid,text) 00052|  made := os.fn_event('job.' || status, actor, null, null, job, null, payload, false);
-function-body os.job_transition(uuid,text,uuid,text) 00053|  update os.jobs j
-function-body os.job_transition(uuid,text,uuid,text) 00054|     set status = job_transition.status, waits_on = job_transition.waits_on, status_event_id = made
-function-body os.job_transition(uuid,text,uuid,text) 00055|   where j.id = job;
-function-body os.job_transition(uuid,text,uuid,text) 00056|  return made;
-function-body os.job_transition(uuid,text,uuid,text) 00057|end
-function-body os.job_transition(uuid,text,uuid,text) 00058|
+function-body os.fn_run_may_act(uuid) 00001|
+function-body os.fn_run_may_act(uuid) 00002|declare
+function-body os.fn_run_may_act(uuid) 00003|  service pg_catalog.uuid;
+function-body os.fn_run_may_act(uuid) 00004|  holder  pg_catalog.uuid;
+function-body os.fn_run_may_act(uuid) 00005|  current_run pg_catalog.bool;
+function-body os.fn_run_may_act(uuid) 00006|  job_over    pg_catalog.bool;
+function-body os.fn_run_may_act(uuid) 00007|begin
+function-body os.fn_run_may_act(uuid) 00008|  if run is null then
+function-body os.fn_run_may_act(uuid) 00009|    raise exception 'os.fn_run_may_act: name a run' using errcode = 'invalid_parameter_value';
+function-body os.fn_run_may_act(uuid) 00010|  end if;
+function-body os.fn_run_may_act(uuid) 00011|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.fn_run_may_act(uuid) 00012|    raise exception 'os.fn_run_may_act: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.fn_run_may_act(uuid) 00013|  end if;
+function-body os.fn_run_may_act(uuid) 00014|  service := os.fn_actor();
+function-body os.fn_run_may_act(uuid) 00015|  if service is null then
+function-body os.fn_run_may_act(uuid) 00016|    raise exception 'os.fn_run_may_act: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.fn_run_may_act(uuid) 00017|  end if;
+function-body os.fn_run_may_act(uuid) 00018|
+function-body os.fn_run_may_act(uuid) 00019|  perform r.id from os.runs r where r.id = run for no key update;
+function-body os.fn_run_may_act(uuid) 00020|  if not found then
+function-body os.fn_run_may_act(uuid) 00021|    raise exception 'os.fn_run_may_act: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.fn_run_may_act(uuid) 00022|  end if;
+function-body os.fn_run_may_act(uuid) 00023|  select r.job_id, r.part_id, case when r.agent_id is null then r.opened_by else p.id end,
+function-body os.fn_run_may_act(uuid) 00024|         r.opened_by, r.ended_at is null and r.life = e.life,
+function-body os.fn_run_may_act(uuid) 00025|         j.status in ('delivered', 'closed', 'cancelled', 'failed')
+function-body os.fn_run_may_act(uuid) 00026|    into job, part, actor, holder, current_run, job_over
+function-body os.fn_run_may_act(uuid) 00027|    from os.runs r
+function-body os.fn_run_may_act(uuid) 00028|    join os.engines e on e.principal_id = r.opened_by
+function-body os.fn_run_may_act(uuid) 00029|    join os.jobs j on j.id = r.job_id
+function-body os.fn_run_may_act(uuid) 00030|    left join os.agents a on a.id = r.agent_id and a.status = 'active'
+function-body os.fn_run_may_act(uuid) 00031|    left join os.principals p on p.agent_id = a.id
+function-body os.fn_run_may_act(uuid) 00032|   where r.id = run;
+function-body os.fn_run_may_act(uuid) 00033|  if holder <> service then
+function-body os.fn_run_may_act(uuid) 00034|    raise exception 'os.fn_run_may_act: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.fn_run_may_act(uuid) 00035|  end if;
+function-body os.fn_run_may_act(uuid) 00036|  if not current_run then
+function-body os.fn_run_may_act(uuid) 00037|    raise exception 'os.fn_run_may_act: run.not_current: the run or its engine has ended' using errcode = 'OS001';
+function-body os.fn_run_may_act(uuid) 00038|  end if;
+function-body os.fn_run_may_act(uuid) 00039|  if job_over then
+function-body os.fn_run_may_act(uuid) 00040|    raise exception 'os.fn_run_may_act: run.job_ended: the job has ended' using errcode = 'OS001';
+function-body os.fn_run_may_act(uuid) 00041|  end if;
+function-body os.fn_run_may_act(uuid) 00042|  if actor is null then
+function-body os.fn_run_may_act(uuid) 00043|    raise exception 'os.fn_run_may_act: run.agent_not_active: the agent cannot act' using errcode = 'OS001';
+function-body os.fn_run_may_act(uuid) 00044|  end if;
+function-body os.fn_run_may_act(uuid) 00045|  return next;
+function-body os.fn_run_may_act(uuid) 00046|end
+function-body os.fn_run_may_act(uuid) 00047|
+function-body os.fn_run_over(uuid,text) 00001|
+function-body os.fn_run_over(uuid,text) 00002|declare
+function-body os.fn_run_over(uuid,text) 00003|  service pg_catalog.uuid;
+function-body os.fn_run_over(uuid,text) 00004|  parent  pg_catalog.uuid;
+function-body os.fn_run_over(uuid,text) 00005|  child   pg_catalog.uuid;
+function-body os.fn_run_over(uuid,text) 00006|  holder  pg_catalog.uuid;
+function-body os.fn_run_over(uuid,text) 00007|  worker  pg_catalog.uuid;
+function-body os.fn_run_over(uuid,text) 00008|  acting  pg_catalog.uuid;
+function-body os.fn_run_over(uuid,text) 00009|  job_over pg_catalog.bool;
+function-body os.fn_run_over(uuid,text) 00010|  ended    pg_catalog.bool;
+function-body os.fn_run_over(uuid,text) 00011|  result   pg_catalog.text;
+function-body os.fn_run_over(uuid,text) 00012|  counted  pg_catalog.bool;
+function-body os.fn_run_over(uuid,text) 00013|  at_cap   pg_catalog.bool;
+function-body os.fn_run_over(uuid,text) 00014|begin
+function-body os.fn_run_over(uuid,text) 00015|  if run is null or fn_run_over.outcome is null or
+function-body os.fn_run_over(uuid,text) 00016|     fn_run_over.outcome not in ('done', 'failed', 'broken', 'lost', 'outage', 'withdrawn', 'job_ended') then
+function-body os.fn_run_over(uuid,text) 00017|    raise exception 'os.fn_run_over: name a run and a valid outcome' using errcode = 'invalid_parameter_value';
+function-body os.fn_run_over(uuid,text) 00018|  end if;
+function-body os.fn_run_over(uuid,text) 00019|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.fn_run_over(uuid,text) 00020|    raise exception 'os.fn_run_over: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.fn_run_over(uuid,text) 00021|  end if;
+function-body os.fn_run_over(uuid,text) 00022|  service := os.fn_actor();
+function-body os.fn_run_over(uuid,text) 00023|  if service is null then
+function-body os.fn_run_over(uuid,text) 00024|    raise exception 'os.fn_run_over: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.fn_run_over(uuid,text) 00025|  end if;
+function-body os.fn_run_over(uuid,text) 00026|
+function-body os.fn_run_over(uuid,text) 00027|  select r.job_id into parent from os.runs r where r.id = run;
+function-body os.fn_run_over(uuid,text) 00028|  if not found then
+function-body os.fn_run_over(uuid,text) 00029|    raise exception 'os.fn_run_over: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.fn_run_over(uuid,text) 00030|  end if;
+function-body os.fn_run_over(uuid,text) 00031|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.fn_run_over(uuid,text) 00032|  perform r.id from os.runs r where r.id = run for no key update;
+function-body os.fn_run_over(uuid,text) 00033|
+function-body os.fn_run_over(uuid,text) 00034|  select r.part_id, r.opened_by, r.ended_at is not null,
+function-body os.fn_run_over(uuid,text) 00035|         j.status in ('delivered', 'closed', 'cancelled', 'failed'),
+function-body os.fn_run_over(uuid,text) 00036|         case when r.agent_id is null then r.opened_by else s.id end
+function-body os.fn_run_over(uuid,text) 00037|    into strict child, holder, ended, job_over, worker
+function-body os.fn_run_over(uuid,text) 00038|    from os.runs r join os.jobs j on j.id = r.job_id
+function-body os.fn_run_over(uuid,text) 00039|    left join os.agents a on a.id = r.agent_id and a.status = 'active'
+function-body os.fn_run_over(uuid,text) 00040|    left join os.principals s on s.agent_id = a.id
+function-body os.fn_run_over(uuid,text) 00041|   where r.id = run;
+function-body os.fn_run_over(uuid,text) 00042|  if holder <> service then
+function-body os.fn_run_over(uuid,text) 00043|    raise exception 'os.fn_run_over: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.fn_run_over(uuid,text) 00044|  end if;
+function-body os.fn_run_over(uuid,text) 00045|  if ended then
+function-body os.fn_run_over(uuid,text) 00046|    raise exception 'os.fn_run_over: run.not_current: the run has ended' using errcode = 'OS001';
+function-body os.fn_run_over(uuid,text) 00047|  end if;
+function-body os.fn_run_over(uuid,text) 00048|
+function-body os.fn_run_over(uuid,text) 00049|  result := fn_run_over.outcome;
+function-body os.fn_run_over(uuid,text) 00050|  if job_over then
+function-body os.fn_run_over(uuid,text) 00051|    result := 'job_ended';
+function-body os.fn_run_over(uuid,text) 00052|  elsif result = 'job_ended' then
+function-body os.fn_run_over(uuid,text) 00053|    raise exception 'os.fn_run_over: the job has not ended' using errcode = 'invalid_parameter_value';
+function-body os.fn_run_over(uuid,text) 00054|  elsif worker is null and result in ('done', 'failed', 'broken') then
+function-body os.fn_run_over(uuid,text) 00055|    result := 'withdrawn';
+function-body os.fn_run_over(uuid,text) 00056|  end if;
+function-body os.fn_run_over(uuid,text) 00057|  update os.runs r set ended_at = pg_catalog.clock_timestamp(), outcome = result
+function-body os.fn_run_over(uuid,text) 00058|   where r.id = run returning r.outcome into strict ended_as;
+function-body os.fn_run_over(uuid,text) 00059|
+function-body os.fn_run_over(uuid,text) 00060|  if job_over then
+function-body os.fn_run_over(uuid,text) 00061|    perform os.fn_look('os:job:' || parent::pg_catalog.text);
+function-body os.fn_run_over(uuid,text) 00062|    select p.status into strict became from os.parts p where p.id = child;
+function-body os.fn_run_over(uuid,text) 00063|    return next;
+function-body os.fn_run_over(uuid,text) 00064|    return;
+function-body os.fn_run_over(uuid,text) 00065|  end if;
+function-body os.fn_run_over(uuid,text) 00066|
+function-body os.fn_run_over(uuid,text) 00067|  counted := result in ('broken', 'lost');
+function-body os.fn_run_over(uuid,text) 00068|  acting := service;
+function-body os.fn_run_over(uuid,text) 00069|  if result in ('done', 'failed') then
+function-body os.fn_run_over(uuid,text) 00070|    acting := worker;
+function-body os.fn_run_over(uuid,text) 00071|    became := result;
+function-body os.fn_run_over(uuid,text) 00072|  else
+function-body os.fn_run_over(uuid,text) 00073|    -- Keep this threshold in step with engine_sweep. It must lock dependents before
+function-body os.fn_run_over(uuid,text) 00074|    -- calling us, and there is no shared door for the test.
+function-body os.fn_run_over(uuid,text) 00075|    select counted and p.attempts >= p.cap - 1 into at_cap from os.parts p where p.id = child;
+function-body os.fn_run_over(uuid,text) 00076|    if at_cap then
+function-body os.fn_run_over(uuid,text) 00077|      became := 'blocked';
+function-body os.fn_run_over(uuid,text) 00078|    elsif exists (
+function-body os.fn_run_over(uuid,text) 00079|      select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
+function-body os.fn_run_over(uuid,text) 00080|       where d.part_id = child and n.status <> 'done'
+function-body os.fn_run_over(uuid,text) 00081|    ) then
+function-body os.fn_run_over(uuid,text) 00082|      became := 'waiting';
+function-body os.fn_run_over(uuid,text) 00083|    else
+function-body os.fn_run_over(uuid,text) 00084|      became := 'ready';
+function-body os.fn_run_over(uuid,text) 00085|    end if;
+function-body os.fn_run_over(uuid,text) 00086|  end if;
+function-body os.fn_run_over(uuid,text) 00087|
+function-body os.fn_run_over(uuid,text) 00088|  -- The job protects the count. Let the law lock all affected parts in id order before
+function-body os.fn_run_over(uuid,text) 00089|  -- writing it, since a part the cap blocks can have a dependent with a smaller id.
+function-body os.fn_run_over(uuid,text) 00090|  perform os.part_transition(child, became, acting, run);
+function-body os.fn_run_over(uuid,text) 00091|  if counted then
+function-body os.fn_run_over(uuid,text) 00092|    update os.parts p set attempts = p.attempts + 1 where p.id = child and p.attempts < p.cap;
+function-body os.fn_run_over(uuid,text) 00093|  end if;
+function-body os.fn_run_over(uuid,text) 00094|  return next;
+function-body os.fn_run_over(uuid,text) 00095|end
+function-body os.fn_run_over(uuid,text) 00096|
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00001|
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00002|declare
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00003|  previous pg_catalog.text;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00004|  job_type pg_catalog.uuid;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00005|  payload  pg_catalog.jsonb;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00006|  made     pg_catalog.int8;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00007|begin
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00008|  if job is null or actor is null or job_transition.status is null or
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00009|     job_transition.status not in ('received', 'routed', 'working', 'waiting', 'delivered', 'closed', 'cancelled', 'failed') then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00010|    raise exception 'os.job_transition: name a job, a valid status and an actor' using errcode = 'invalid_parameter_value';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00011|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00012|  if (job_transition.status = 'waiting') <> (job_transition.waits_on is not null) or
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00013|     job_transition.waits_on not in ('need', 'ruling', 'choice', 'approval', 'release') then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00014|    raise exception 'os.job_transition: name a valid wait exactly when asking to wait' using errcode = 'invalid_parameter_value';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00015|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00016|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00017|    raise exception 'os.job_transition: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00018|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00019|  if run is not null and not exists (select 1 from os.runs r where r.id = run) then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00020|    raise exception 'os.job_transition: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00021|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00022|
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00023|  perform j.id from os.jobs j where j.id = job for no key update;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00024|  if not found then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00025|    raise exception 'os.job_transition: the job has no row' using errcode = 'invalid_parameter_value';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00026|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00027|  select j.status, j.job_type_id into previous, job_type from os.jobs j where j.id = job;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00028|
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00029|  if not (
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00030|    (previous = 'received' and job_transition.status = 'routed') or
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00031|    (previous = 'routed' and job_transition.status in ('working', 'waiting')) or
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00032|    (previous = 'working' and job_transition.status in ('waiting', 'delivered')) or
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00033|    (previous = 'waiting' and job_transition.status = 'working') or
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00034|    (previous = 'delivered' and job_transition.status = 'closed') or
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00035|    (previous in ('received', 'routed', 'working', 'waiting') and job_transition.status in ('cancelled', 'failed'))
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00036|  ) then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00037|    raise exception 'os.job_transition: job.no_such_move: the law allows no such move' using errcode = 'OS001';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00038|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00039|  if job_transition.status = 'routed' and job_type is null then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00040|    raise exception 'os.job_transition: job.type_unknown: routing requires a job type' using errcode = 'OS001';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00041|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00042|  if job_transition.status = 'delivered' then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00043|    if exists (select 1 from os.parts p where p.job_id = job and p.mandatory and p.status <> 'done') then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00044|      raise exception 'os.job_transition: job.mandatory_part_not_done: every mandatory part must succeed' using errcode = 'OS001';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00045|    end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00046|    if exists (select 1 from os.parts p where p.job_id = job and p.status in ('waiting', 'ready', 'working', 'blocked')) then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00047|      raise exception 'os.job_transition: job.part_open: finish all open work before delivery' using errcode = 'OS001';
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00048|    end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00049|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00050|
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00051|  payload := pg_catalog.jsonb_build_object('from', previous);
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00052|  if job_transition.waits_on is not null then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00053|    payload := payload || pg_catalog.jsonb_build_object('on', job_transition.waits_on);
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00054|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00055|  made := os.fn_event('job.' || job_transition.status, actor, null, null, job, null, run, payload, false);
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00056|  update os.jobs j
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00057|     set status = job_transition.status, waits_on = job_transition.waits_on, status_event_id = made
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00058|   where j.id = job;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00059|  -- A part can have been ready all along. Routing or resuming lets the engine take it.
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00060|  if job_transition.status = 'routed' or (previous = 'waiting' and job_transition.status = 'working') then
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00061|    notify os_wake;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00062|  end if;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00063|  return made;
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00064|end
+function-body os.job_transition(uuid,text,uuid,text,uuid) 00065|
 function-body os.liveness_beat() 00001|
 function-body os.liveness_beat() 00002|begin
 function-body os.liveness_beat() 00003|  update os.liveness
@@ -912,118 +1516,341 @@ function-body os.liveness_beat() 00008|      using errcode = 'no_data_found';
 function-body os.liveness_beat() 00009|  end if;
 function-body os.liveness_beat() 00010|end
 function-body os.liveness_beat() 00011|
-function-body os.part_transition(uuid,text,uuid) 00001|
-function-body os.part_transition(uuid,text,uuid) 00002|declare
-function-body os.part_transition(uuid,text,uuid) 00003|  parent         pg_catalog.uuid;
-function-body os.part_transition(uuid,text,uuid) 00004|  job_status     pg_catalog.text;
-function-body os.part_transition(uuid,text,uuid) 00005|  previous       pg_catalog.text;
-function-body os.part_transition(uuid,text,uuid) 00006|  dependent_move pg_catalog.text;
-function-body os.part_transition(uuid,text,uuid) 00007|  affected       pg_catalog.uuid[];
-function-body os.part_transition(uuid,text,uuid) 00008|  moving         pg_catalog.uuid;
-function-body os.part_transition(uuid,text,uuid) 00009|  leaving        pg_catalog.text;
-function-body os.part_transition(uuid,text,uuid) 00010|  arriving       pg_catalog.text;
-function-body os.part_transition(uuid,text,uuid) 00011|  payload        pg_catalog.jsonb;
-function-body os.part_transition(uuid,text,uuid) 00012|  made           pg_catalog.int8;
-function-body os.part_transition(uuid,text,uuid) 00013|  asked_event    pg_catalog.int8;
-function-body os.part_transition(uuid,text,uuid) 00014|begin
-function-body os.part_transition(uuid,text,uuid) 00015|  if part is null or actor is null or status is null or
-function-body os.part_transition(uuid,text,uuid) 00016|     status not in ('waiting', 'ready', 'working', 'done', 'failed', 'blocked') then
-function-body os.part_transition(uuid,text,uuid) 00017|    raise exception 'os.part_transition: name a part, a valid status and an actor' using errcode = 'invalid_parameter_value';
-function-body os.part_transition(uuid,text,uuid) 00018|  end if;
-function-body os.part_transition(uuid,text,uuid) 00019|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
-function-body os.part_transition(uuid,text,uuid) 00020|    raise exception 'os.part_transition: law.read_committed: use a read committed transaction' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00021|  end if;
-function-body os.part_transition(uuid,text,uuid) 00022|
-function-body os.part_transition(uuid,text,uuid) 00023|  select p.job_id into parent from os.parts p where p.id = part;
-function-body os.part_transition(uuid,text,uuid) 00024|  perform j.id from os.jobs j where j.id = parent for no key update;
-function-body os.part_transition(uuid,text,uuid) 00025|  if not found then
-function-body os.part_transition(uuid,text,uuid) 00026|    raise exception 'os.part_transition: the part has no job to lock' using errcode = 'invalid_parameter_value';
-function-body os.part_transition(uuid,text,uuid) 00027|  end if;
-function-body os.part_transition(uuid,text,uuid) 00028|  select j.status, p.status into job_status, previous
-function-body os.part_transition(uuid,text,uuid) 00029|    from os.parts p join os.jobs j on j.id = p.job_id
-function-body os.part_transition(uuid,text,uuid) 00030|   where p.id = part and p.job_id = parent;
-function-body os.part_transition(uuid,text,uuid) 00031|  if not found then
-function-body os.part_transition(uuid,text,uuid) 00032|    raise exception 'os.part_transition: the job has no such part' using errcode = 'invalid_parameter_value';
-function-body os.part_transition(uuid,text,uuid) 00033|  end if;
-function-body os.part_transition(uuid,text,uuid) 00034|
-function-body os.part_transition(uuid,text,uuid) 00035|  if job_status in ('delivered', 'closed', 'cancelled', 'failed') then
-function-body os.part_transition(uuid,text,uuid) 00036|    raise exception 'os.part_transition: part.job_ended: no part may move after the job ends' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00037|  end if;
-function-body os.part_transition(uuid,text,uuid) 00038|  if not (
-function-body os.part_transition(uuid,text,uuid) 00039|    (previous = 'waiting' and status = 'ready') or
-function-body os.part_transition(uuid,text,uuid) 00040|    (previous = 'ready' and status = 'working') or
-function-body os.part_transition(uuid,text,uuid) 00041|    (previous = 'working' and status in ('ready', 'done', 'failed', 'waiting', 'blocked')) or
-function-body os.part_transition(uuid,text,uuid) 00042|    (previous in ('failed', 'done', 'blocked') and status = 'waiting')
-function-body os.part_transition(uuid,text,uuid) 00043|  ) then
-function-body os.part_transition(uuid,text,uuid) 00044|    raise exception 'os.part_transition: part.no_such_move: the law allows no such move' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00045|  end if;
-function-body os.part_transition(uuid,text,uuid) 00046|
-function-body os.part_transition(uuid,text,uuid) 00047|  if status = 'working' and job_status = 'received' then
-function-body os.part_transition(uuid,text,uuid) 00048|    raise exception 'os.part_transition: part.job_not_routed: route the job first' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00049|  end if;
-function-body os.part_transition(uuid,text,uuid) 00050|  if previous = 'done' and exists (
-function-body os.part_transition(uuid,text,uuid) 00051|    select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
-function-body os.part_transition(uuid,text,uuid) 00052|     where d.needs_id = part and p.status in ('working', 'done')
-function-body os.part_transition(uuid,text,uuid) 00053|  ) then
-function-body os.part_transition(uuid,text,uuid) 00054|    raise exception 'os.part_transition: part.result_in_use: another part uses this result' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00055|  end if;
-function-body os.part_transition(uuid,text,uuid) 00056|  if previous in ('failed', 'blocked') and exists (
-function-body os.part_transition(uuid,text,uuid) 00057|    select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
-function-body os.part_transition(uuid,text,uuid) 00058|     where d.part_id = part and p.status in ('failed', 'blocked')
-function-body os.part_transition(uuid,text,uuid) 00059|  ) then
-function-body os.part_transition(uuid,text,uuid) 00060|    raise exception 'os.part_transition: part.dependency_broken: repair the dependency first' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00061|  end if;
-function-body os.part_transition(uuid,text,uuid) 00062|
-function-body os.part_transition(uuid,text,uuid) 00063|  dependent_move := case when status in ('failed', 'blocked') then 'blocked'
-function-body os.part_transition(uuid,text,uuid) 00064|                         when status = 'done' then 'ready'
-function-body os.part_transition(uuid,text,uuid) 00065|                         when previous = 'done' then 'waiting' end;
-function-body os.part_transition(uuid,text,uuid) 00066|  -- UNION visits a part once even when several paths reach it. Only a failure follows a second edge.
-function-body os.part_transition(uuid,text,uuid) 00067|  affected := array(
-function-body os.part_transition(uuid,text,uuid) 00068|    with recursive reached(id) as (
-function-body os.part_transition(uuid,text,uuid) 00069|      select part
-function-body os.part_transition(uuid,text,uuid) 00070|      union
-function-body os.part_transition(uuid,text,uuid) 00071|      select d.part_id from reached r join os.part_dependencies d on d.needs_id = r.id
-function-body os.part_transition(uuid,text,uuid) 00072|       where d.job_id = parent and dependent_move is not null and (r.id = part or dependent_move = 'blocked')
-function-body os.part_transition(uuid,text,uuid) 00073|    )
-function-body os.part_transition(uuid,text,uuid) 00074|    select p.id from reached r join os.parts p on p.id = r.id
-function-body os.part_transition(uuid,text,uuid) 00075|     where p.job_id = parent and
-function-body os.part_transition(uuid,text,uuid) 00076|           (p.id = part or
-function-body os.part_transition(uuid,text,uuid) 00077|            (dependent_move = 'blocked' and p.status in ('waiting', 'ready')) or
-function-body os.part_transition(uuid,text,uuid) 00078|            (dependent_move = 'ready' and p.status = 'waiting') or
-function-body os.part_transition(uuid,text,uuid) 00079|            (dependent_move = 'waiting' and p.status = 'ready'))
-function-body os.part_transition(uuid,text,uuid) 00080|     order by p.id for no key update of p
-function-body os.part_transition(uuid,text,uuid) 00081|  );
-function-body os.part_transition(uuid,text,uuid) 00082|
-function-body os.part_transition(uuid,text,uuid) 00083|  for moving, leaving in
-function-body os.part_transition(uuid,text,uuid) 00084|    select p.id, p.status from os.parts p where p.id = any(affected)
-function-body os.part_transition(uuid,text,uuid) 00085|     order by (p.id = part) desc, p.id
-function-body os.part_transition(uuid,text,uuid) 00086|  loop
-function-body os.part_transition(uuid,text,uuid) 00087|    arriving := case when moving = part then status else dependent_move end;
-function-body os.part_transition(uuid,text,uuid) 00088|    if arriving in ('ready', 'working') then
-function-body os.part_transition(uuid,text,uuid) 00089|      if exists (
-function-body os.part_transition(uuid,text,uuid) 00090|        select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
-function-body os.part_transition(uuid,text,uuid) 00091|         where d.part_id = moving and p.status <> 'done'
-function-body os.part_transition(uuid,text,uuid) 00092|      ) then
-function-body os.part_transition(uuid,text,uuid) 00093|        if moving = part then
-function-body os.part_transition(uuid,text,uuid) 00094|          raise exception 'os.part_transition: part.dependency_not_done: every dependency must finish first' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00095|        end if;
-function-body os.part_transition(uuid,text,uuid) 00096|        continue;
-function-body os.part_transition(uuid,text,uuid) 00097|      end if;
-function-body os.part_transition(uuid,text,uuid) 00098|    end if;
-function-body os.part_transition(uuid,text,uuid) 00099|
-function-body os.part_transition(uuid,text,uuid) 00100|    payload := pg_catalog.jsonb_build_object('from', leaving);
-function-body os.part_transition(uuid,text,uuid) 00101|    if moving <> part then
-function-body os.part_transition(uuid,text,uuid) 00102|      payload := payload || pg_catalog.jsonb_build_object('after', part);
-function-body os.part_transition(uuid,text,uuid) 00103|    end if;
-function-body os.part_transition(uuid,text,uuid) 00104|    made := os.fn_event('part.' || arriving, actor, null, null, null, moving, payload, false);
-function-body os.part_transition(uuid,text,uuid) 00105|    update os.parts p set status = arriving, status_event_id = made where p.id = moving;
-function-body os.part_transition(uuid,text,uuid) 00106|    if moving = part then
-function-body os.part_transition(uuid,text,uuid) 00107|      asked_event := made;
-function-body os.part_transition(uuid,text,uuid) 00108|    end if;
-function-body os.part_transition(uuid,text,uuid) 00109|  end loop;
-function-body os.part_transition(uuid,text,uuid) 00110|  return asked_event;
-function-body os.part_transition(uuid,text,uuid) 00111|end
-function-body os.part_transition(uuid,text,uuid) 00112|
+function-body os.part_transition(uuid,text,uuid,uuid) 00001|
+function-body os.part_transition(uuid,text,uuid,uuid) 00002|declare
+function-body os.part_transition(uuid,text,uuid,uuid) 00003|  parent         pg_catalog.uuid;
+function-body os.part_transition(uuid,text,uuid,uuid) 00004|  job_status     pg_catalog.text;
+function-body os.part_transition(uuid,text,uuid,uuid) 00005|  previous       pg_catalog.text;
+function-body os.part_transition(uuid,text,uuid,uuid) 00006|  dependent_move pg_catalog.text;
+function-body os.part_transition(uuid,text,uuid,uuid) 00007|  affected       pg_catalog.uuid[];
+function-body os.part_transition(uuid,text,uuid,uuid) 00008|  moving         pg_catalog.uuid;
+function-body os.part_transition(uuid,text,uuid,uuid) 00009|  leaving        pg_catalog.text;
+function-body os.part_transition(uuid,text,uuid,uuid) 00010|  arriving       pg_catalog.text;
+function-body os.part_transition(uuid,text,uuid,uuid) 00011|  payload        pg_catalog.jsonb;
+function-body os.part_transition(uuid,text,uuid,uuid) 00012|  made           pg_catalog.int8;
+function-body os.part_transition(uuid,text,uuid,uuid) 00013|  asked_event    pg_catalog.int8;
+function-body os.part_transition(uuid,text,uuid,uuid) 00014|begin
+function-body os.part_transition(uuid,text,uuid,uuid) 00015|  if part is null or actor is null or part_transition.status is null or
+function-body os.part_transition(uuid,text,uuid,uuid) 00016|     part_transition.status not in ('waiting', 'ready', 'working', 'done', 'failed', 'blocked') then
+function-body os.part_transition(uuid,text,uuid,uuid) 00017|    raise exception 'os.part_transition: name a part, a valid status and an actor' using errcode = 'invalid_parameter_value';
+function-body os.part_transition(uuid,text,uuid,uuid) 00018|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00019|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.part_transition(uuid,text,uuid,uuid) 00020|    raise exception 'os.part_transition: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00021|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00022|  if run is not null and not exists (select 1 from os.runs r where r.id = run) then
+function-body os.part_transition(uuid,text,uuid,uuid) 00023|    raise exception 'os.part_transition: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.part_transition(uuid,text,uuid,uuid) 00024|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00025|
+function-body os.part_transition(uuid,text,uuid,uuid) 00026|  select p.job_id into parent from os.parts p where p.id = part;
+function-body os.part_transition(uuid,text,uuid,uuid) 00027|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.part_transition(uuid,text,uuid,uuid) 00028|  if not found then
+function-body os.part_transition(uuid,text,uuid,uuid) 00029|    raise exception 'os.part_transition: the part has no job to lock' using errcode = 'invalid_parameter_value';
+function-body os.part_transition(uuid,text,uuid,uuid) 00030|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00031|  select j.status, p.status into job_status, previous
+function-body os.part_transition(uuid,text,uuid,uuid) 00032|    from os.parts p join os.jobs j on j.id = p.job_id
+function-body os.part_transition(uuid,text,uuid,uuid) 00033|   where p.id = part and p.job_id = parent;
+function-body os.part_transition(uuid,text,uuid,uuid) 00034|  if not found then
+function-body os.part_transition(uuid,text,uuid,uuid) 00035|    raise exception 'os.part_transition: the job has no such part' using errcode = 'invalid_parameter_value';
+function-body os.part_transition(uuid,text,uuid,uuid) 00036|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00037|
+function-body os.part_transition(uuid,text,uuid,uuid) 00038|  if job_status in ('delivered', 'closed', 'cancelled', 'failed') then
+function-body os.part_transition(uuid,text,uuid,uuid) 00039|    raise exception 'os.part_transition: part.job_ended: no part may move after the job ends' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00040|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00041|  if not (
+function-body os.part_transition(uuid,text,uuid,uuid) 00042|    (previous = 'waiting' and part_transition.status = 'ready') or
+function-body os.part_transition(uuid,text,uuid,uuid) 00043|    (previous = 'ready' and part_transition.status = 'working') or
+function-body os.part_transition(uuid,text,uuid,uuid) 00044|    (previous = 'working' and part_transition.status in ('ready', 'done', 'failed', 'waiting', 'blocked')) or
+function-body os.part_transition(uuid,text,uuid,uuid) 00045|    (previous in ('failed', 'done', 'blocked') and part_transition.status = 'waiting')
+function-body os.part_transition(uuid,text,uuid,uuid) 00046|  ) then
+function-body os.part_transition(uuid,text,uuid,uuid) 00047|    raise exception 'os.part_transition: part.no_such_move: the law allows no such move' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00048|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00049|
+function-body os.part_transition(uuid,text,uuid,uuid) 00050|  if part_transition.status = 'working' and job_status = 'received' then
+function-body os.part_transition(uuid,text,uuid,uuid) 00051|    raise exception 'os.part_transition: part.job_not_routed: route the job first' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00052|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00053|  -- A claim writes its run first. An end closes it first, even when the part goes straight back.
+function-body os.part_transition(uuid,text,uuid,uuid) 00054|  if part_transition.status = 'working' and not exists (
+function-body os.part_transition(uuid,text,uuid,uuid) 00055|    select 1 from os.runs r where r.part_id = part and r.ended_at is null and r.id = run
+function-body os.part_transition(uuid,text,uuid,uuid) 00056|  ) then
+function-body os.part_transition(uuid,text,uuid,uuid) 00057|    raise exception 'os.part_transition: part.no_open_run: name the open run of this part' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00058|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00059|  if previous = 'working' and exists (
+function-body os.part_transition(uuid,text,uuid,uuid) 00060|    select 1 from os.runs r where r.part_id = part and r.ended_at is null
+function-body os.part_transition(uuid,text,uuid,uuid) 00061|  ) then
+function-body os.part_transition(uuid,text,uuid,uuid) 00062|    raise exception 'os.part_transition: part.run_open: end the run before moving the part' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00063|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00064|  if previous = 'done' and exists (
+function-body os.part_transition(uuid,text,uuid,uuid) 00065|    select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
+function-body os.part_transition(uuid,text,uuid,uuid) 00066|     where d.needs_id = part and p.status in ('working', 'done')
+function-body os.part_transition(uuid,text,uuid,uuid) 00067|  ) then
+function-body os.part_transition(uuid,text,uuid,uuid) 00068|    raise exception 'os.part_transition: part.result_in_use: another part uses this result' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00069|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00070|  if previous in ('failed', 'blocked') and exists (
+function-body os.part_transition(uuid,text,uuid,uuid) 00071|    select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
+function-body os.part_transition(uuid,text,uuid,uuid) 00072|     where d.part_id = part and p.status in ('failed', 'blocked')
+function-body os.part_transition(uuid,text,uuid,uuid) 00073|  ) then
+function-body os.part_transition(uuid,text,uuid,uuid) 00074|    raise exception 'os.part_transition: part.dependency_broken: repair the dependency first' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00075|  end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00076|
+function-body os.part_transition(uuid,text,uuid,uuid) 00077|  dependent_move := case when part_transition.status in ('failed', 'blocked') then 'blocked'
+function-body os.part_transition(uuid,text,uuid,uuid) 00078|                         when part_transition.status = 'done' then 'ready'
+function-body os.part_transition(uuid,text,uuid,uuid) 00079|                         when previous = 'done' then 'waiting' end;
+function-body os.part_transition(uuid,text,uuid,uuid) 00080|  -- UNION visits a part once even when several paths reach it. Both failure and blocking
+function-body os.part_transition(uuid,text,uuid,uuid) 00081|  -- propagate beyond direct dependents.
+function-body os.part_transition(uuid,text,uuid,uuid) 00082|  affected := array(
+function-body os.part_transition(uuid,text,uuid,uuid) 00083|    with recursive reached(id) as (
+function-body os.part_transition(uuid,text,uuid,uuid) 00084|      select part
+function-body os.part_transition(uuid,text,uuid,uuid) 00085|      union
+function-body os.part_transition(uuid,text,uuid,uuid) 00086|      select d.part_id from reached r join os.part_dependencies d on d.needs_id = r.id
+function-body os.part_transition(uuid,text,uuid,uuid) 00087|       where d.job_id = parent and dependent_move is not null and (r.id = part or dependent_move = 'blocked')
+function-body os.part_transition(uuid,text,uuid,uuid) 00088|    )
+function-body os.part_transition(uuid,text,uuid,uuid) 00089|    select p.id from reached r join os.parts p on p.id = r.id
+function-body os.part_transition(uuid,text,uuid,uuid) 00090|     where p.job_id = parent and
+function-body os.part_transition(uuid,text,uuid,uuid) 00091|           (p.id = part or
+function-body os.part_transition(uuid,text,uuid,uuid) 00092|            (dependent_move = 'blocked' and p.status in ('waiting', 'ready')) or
+function-body os.part_transition(uuid,text,uuid,uuid) 00093|            (dependent_move = 'ready' and p.status = 'waiting') or
+function-body os.part_transition(uuid,text,uuid,uuid) 00094|            (dependent_move = 'waiting' and p.status = 'ready'))
+function-body os.part_transition(uuid,text,uuid,uuid) 00095|     order by p.id for no key update of p
+function-body os.part_transition(uuid,text,uuid,uuid) 00096|  );
+function-body os.part_transition(uuid,text,uuid,uuid) 00097|
+function-body os.part_transition(uuid,text,uuid,uuid) 00098|  for moving, leaving in
+function-body os.part_transition(uuid,text,uuid,uuid) 00099|    select p.id, p.status from os.parts p where p.id = any(affected)
+function-body os.part_transition(uuid,text,uuid,uuid) 00100|     order by (p.id = part) desc, p.id
+function-body os.part_transition(uuid,text,uuid,uuid) 00101|  loop
+function-body os.part_transition(uuid,text,uuid,uuid) 00102|    arriving := case when moving = part then part_transition.status else dependent_move end;
+function-body os.part_transition(uuid,text,uuid,uuid) 00103|    if arriving in ('ready', 'working') then
+function-body os.part_transition(uuid,text,uuid,uuid) 00104|      if exists (
+function-body os.part_transition(uuid,text,uuid,uuid) 00105|        select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
+function-body os.part_transition(uuid,text,uuid,uuid) 00106|         where d.part_id = moving and p.status <> 'done'
+function-body os.part_transition(uuid,text,uuid,uuid) 00107|      ) then
+function-body os.part_transition(uuid,text,uuid,uuid) 00108|        if moving = part then
+function-body os.part_transition(uuid,text,uuid,uuid) 00109|          raise exception 'os.part_transition: part.dependency_not_done: every dependency must finish first' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid,uuid) 00110|        end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00111|        continue;
+function-body os.part_transition(uuid,text,uuid,uuid) 00112|      end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00113|    end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00114|
+function-body os.part_transition(uuid,text,uuid,uuid) 00115|    payload := pg_catalog.jsonb_build_object('from', leaving);
+function-body os.part_transition(uuid,text,uuid,uuid) 00116|    if moving <> part then
+function-body os.part_transition(uuid,text,uuid,uuid) 00117|      payload := payload || pg_catalog.jsonb_build_object('after', part);
+function-body os.part_transition(uuid,text,uuid,uuid) 00118|    end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00119|    -- Only the part that reached its cap asks for attention. Its dependents tell the cause.
+function-body os.part_transition(uuid,text,uuid,uuid) 00120|    made := os.fn_event('part.' || arriving, actor, null, null, null, moving, run, payload,
+function-body os.part_transition(uuid,text,uuid,uuid) 00121|                        moving = part and leaving = 'working' and arriving = 'blocked');
+function-body os.part_transition(uuid,text,uuid,uuid) 00122|    if leaving in ('failed', 'blocked', 'done') and arriving = 'waiting' then
+function-body os.part_transition(uuid,text,uuid,uuid) 00123|      update os.parts p set status = arriving, status_event_id = made, attempts = 0 where p.id = moving;
+function-body os.part_transition(uuid,text,uuid,uuid) 00124|    else
+function-body os.part_transition(uuid,text,uuid,uuid) 00125|      update os.parts p set status = arriving, status_event_id = made where p.id = moving;
+function-body os.part_transition(uuid,text,uuid,uuid) 00126|    end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00127|    if arriving = 'ready' then
+function-body os.part_transition(uuid,text,uuid,uuid) 00128|      notify os_wake;
+function-body os.part_transition(uuid,text,uuid,uuid) 00129|    end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00130|    if moving = part then
+function-body os.part_transition(uuid,text,uuid,uuid) 00131|      asked_event := made;
+function-body os.part_transition(uuid,text,uuid,uuid) 00132|    end if;
+function-body os.part_transition(uuid,text,uuid,uuid) 00133|  end loop;
+function-body os.part_transition(uuid,text,uuid,uuid) 00134|  return asked_event;
+function-body os.part_transition(uuid,text,uuid,uuid) 00135|end
+function-body os.part_transition(uuid,text,uuid,uuid) 00136|
+function-body os.run_claim(text,bigint) 00001|
+function-body os.run_claim(text,bigint) 00002|declare
+function-body os.run_claim(text,bigint) 00003|  service      pg_catalog.uuid;
+function-body os.run_claim(text,bigint) 00004|  current_life pg_catalog.int8;
+function-body os.run_claim(text,bigint) 00005|  candidates   pg_catalog.uuid[];
+function-body os.run_claim(text,bigint) 00006|  job_count    pg_catalog.int4;
+function-body os.run_claim(text,bigint) 00007|  held_any     pg_catalog.bool := false;
+function-body os.run_claim(text,bigint) 00008|  candidate    pg_catalog.uuid;
+function-body os.run_claim(text,bigint) 00009|  job_status   pg_catalog.text;
+function-body os.run_claim(text,bigint) 00010|  next_number  pg_catalog.int4;
+function-body os.run_claim(text,bigint) 00011|  claimed      pg_catalog.timestamptz;
+function-body os.run_claim(text,bigint) 00012|begin
+function-body os.run_claim(text,bigint) 00013|  if run_claim.lane is null or run_claim.lane not in ('seat', 'studio', 'machine') or run_claim.life is null then
+function-body os.run_claim(text,bigint) 00014|    raise exception 'os.run_claim: name a valid lane and an engine life' using errcode = 'invalid_parameter_value';
+function-body os.run_claim(text,bigint) 00015|  end if;
+function-body os.run_claim(text,bigint) 00016|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.run_claim(text,bigint) 00017|    raise exception 'os.run_claim: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.run_claim(text,bigint) 00018|  end if;
+function-body os.run_claim(text,bigint) 00019|  service := os.fn_actor();
+function-body os.run_claim(text,bigint) 00020|  if service is null then
+function-body os.run_claim(text,bigint) 00021|    raise exception 'os.run_claim: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.run_claim(text,bigint) 00022|  end if;
+function-body os.run_claim(text,bigint) 00023|
+function-body os.run_claim(text,bigint) 00024|  select e.life into current_life from os.engines e where e.principal_id = service;
+function-body os.run_claim(text,bigint) 00025|  if not found then
+function-body os.run_claim(text,bigint) 00026|    raise exception 'os.run_claim: engine.not_started: start the engine first' using errcode = 'OS001';
+function-body os.run_claim(text,bigint) 00027|  end if;
+function-body os.run_claim(text,bigint) 00028|  if current_life <> run_claim.life then
+function-body os.run_claim(text,bigint) 00029|    raise exception 'os.run_claim: engine.life_over: this engine life is not current' using errcode = 'OS001';
+function-body os.run_claim(text,bigint) 00030|  end if;
+function-body os.run_claim(text,bigint) 00031|
+function-body os.run_claim(text,bigint) 00032|  -- Which workers stand matters here. Their load matters only for the one part we take.
+function-body os.run_claim(text,bigint) 00033|  candidates := array(
+function-body os.run_claim(text,bigint) 00034|    with workers as (
+function-body os.run_claim(text,bigint) 00035|      select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
+function-body os.run_claim(text,bigint) 00036|       where a.status = 'active'
+function-body os.run_claim(text,bigint) 00037|    )
+function-body os.run_claim(text,bigint) 00038|    select j.id from os.jobs j join os.parts p on p.job_id = j.id
+function-body os.run_claim(text,bigint) 00039|     where j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
+function-body os.run_claim(text,bigint) 00040|       and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
+function-body os.run_claim(text,bigint) 00041|                else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
+function-body os.run_claim(text,bigint) 00042|       and not exists (
+function-body os.run_claim(text,bigint) 00043|         select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
+function-body os.run_claim(text,bigint) 00044|          where d.part_id = p.id and n.status <> 'done'
+function-body os.run_claim(text,bigint) 00045|       )
+function-body os.run_claim(text,bigint) 00046|     group by j.id, j.priority, j.due_at
+function-body os.run_claim(text,bigint) 00047|     order by j.priority desc, j.due_at nulls last, pg_catalog.min(p.status_event_id), j.id
+function-body os.run_claim(text,bigint) 00048|  );
+function-body os.run_claim(text,bigint) 00049|  job_count := pg_catalog.cardinality(candidates);
+function-body os.run_claim(text,bigint) 00050|  if job_count = 0 then
+function-body os.run_claim(text,bigint) 00051|    answer := 'nothing';
+function-body os.run_claim(text,bigint) 00052|    return next;
+function-body os.run_claim(text,bigint) 00053|    return;
+function-body os.run_claim(text,bigint) 00054|  end if;
+function-body os.run_claim(text,bigint) 00055|
+function-body os.run_claim(text,bigint) 00056|  -- Only if every job was held do we try the first once more, this time with a bounded wait.
+function-body os.run_claim(text,bigint) 00057|  -- Only a timeout on that job lock becomes 'again'. A timeout writing the run aborts the claim.
+function-body os.run_claim(text,bigint) 00058|  answer := 'again';
+function-body os.run_claim(text,bigint) 00059|  for i in 1 .. job_count + 1 loop
+function-body os.run_claim(text,bigint) 00060|    if i <= job_count then
+function-body os.run_claim(text,bigint) 00061|      candidate := candidates[i];
+function-body os.run_claim(text,bigint) 00062|      perform j.id from os.jobs j where j.id = candidate for no key update skip locked;
+function-body os.run_claim(text,bigint) 00063|      if not found then
+function-body os.run_claim(text,bigint) 00064|        continue;
+function-body os.run_claim(text,bigint) 00065|      end if;
+function-body os.run_claim(text,bigint) 00066|      held_any := true;
+function-body os.run_claim(text,bigint) 00067|    else
+function-body os.run_claim(text,bigint) 00068|      exit when held_any;
+function-body os.run_claim(text,bigint) 00069|      candidate := candidates[1];
+function-body os.run_claim(text,bigint) 00070|      begin
+function-body os.run_claim(text,bigint) 00071|        perform j.id from os.jobs j where j.id = candidate for no key update;
+function-body os.run_claim(text,bigint) 00072|      exception when lock_not_available then
+function-body os.run_claim(text,bigint) 00073|        exit;
+function-body os.run_claim(text,bigint) 00074|      end;
+function-body os.run_claim(text,bigint) 00075|      exit when not found;
+function-body os.run_claim(text,bigint) 00076|    end if;
+function-body os.run_claim(text,bigint) 00077|
+function-body os.run_claim(text,bigint) 00078|    -- The job is ours. Repeat the entire test on a fresh snapshot, including the job's status.
+function-body os.run_claim(text,bigint) 00079|    -- For an unnamed seat count open runs across all services and lanes just once.
+function-body os.run_claim(text,bigint) 00080|    with workers as (
+function-body os.run_claim(text,bigint) 00081|      select a.id, a.seat_role_id from os.agents a join os.principals s on s.agent_id = a.id
+function-body os.run_claim(text,bigint) 00082|       where a.status = 'active'
+function-body os.run_claim(text,bigint) 00083|    ), first_part as (
+function-body os.run_claim(text,bigint) 00084|      select p.id, p.agent_id, p.lane, p.seat_role_id, j.status
+function-body os.run_claim(text,bigint) 00085|        from os.jobs j join os.parts p on p.job_id = j.id
+function-body os.run_claim(text,bigint) 00086|       where j.id = candidate
+function-body os.run_claim(text,bigint) 00087|         and j.status in ('routed', 'working') and p.status = 'ready' and p.lane = run_claim.lane
+function-body os.run_claim(text,bigint) 00088|         and case when p.agent_id is not null then p.agent_id in (select w.id from workers w)
+function-body os.run_claim(text,bigint) 00089|                  else p.lane <> 'seat' or p.seat_role_id in (select w.seat_role_id from workers w) end
+function-body os.run_claim(text,bigint) 00090|         and not exists (
+function-body os.run_claim(text,bigint) 00091|           select 1 from os.part_dependencies d join os.parts n on n.id = d.needs_id
+function-body os.run_claim(text,bigint) 00092|            where d.part_id = p.id and n.status <> 'done'
+function-body os.run_claim(text,bigint) 00093|         )
+function-body os.run_claim(text,bigint) 00094|       order by p.status_event_id, p.id limit 1
+function-body os.run_claim(text,bigint) 00095|    )
+function-body os.run_claim(text,bigint) 00096|    select f.id, f.status,
+function-body os.run_claim(text,bigint) 00097|           case when f.agent_id is not null or f.lane <> 'seat' then f.agent_id else (
+function-body os.run_claim(text,bigint) 00098|             select w.id from workers w left join os.runs r on r.agent_id = w.id and r.ended_at is null
+function-body os.run_claim(text,bigint) 00099|              where w.seat_role_id = f.seat_role_id
+function-body os.run_claim(text,bigint) 00100|              group by w.id order by pg_catalog.count(r.id), w.id limit 1
+function-body os.run_claim(text,bigint) 00101|           ) end
+function-body os.run_claim(text,bigint) 00102|      into part, job_status, agent from first_part f;
+function-body os.run_claim(text,bigint) 00103|    if not found then
+function-body os.run_claim(text,bigint) 00104|      continue;
+function-body os.run_claim(text,bigint) 00105|    end if;
+function-body os.run_claim(text,bigint) 00106|
+function-body os.run_claim(text,bigint) 00107|    select coalesce(pg_catalog.max(r.number), 0) + 1 into next_number
+function-body os.run_claim(text,bigint) 00108|      from os.runs r where r.part_id = run_claim.part;
+function-body os.run_claim(text,bigint) 00109|    claimed := pg_catalog.clock_timestamp();
+function-body os.run_claim(text,bigint) 00110|    job := candidate;
+function-body os.run_claim(text,bigint) 00111|    run := pg_catalog.gen_random_uuid();
+function-body os.run_claim(text,bigint) 00112|    -- Do not hold the engine while looking for work. Read its life and looks together at the claim.
+function-body os.run_claim(text,bigint) 00113|    insert into os.runs (id, job_id, part_id, number, agent_id, opened_by, life, claimed_at, renewed_at, renewed_look)
+function-body os.run_claim(text,bigint) 00114|    select run_claim.run, run_claim.job, run_claim.part, next_number, run_claim.agent, service, e.life, claimed, claimed, e.looks
+function-body os.run_claim(text,bigint) 00115|      from os.engines e where e.principal_id = service and e.life = run_claim.life;
+function-body os.run_claim(text,bigint) 00116|    if not found then
+function-body os.run_claim(text,bigint) 00117|      raise exception 'os.run_claim: engine.life_over: this engine life is not current' using errcode = 'OS001';
+function-body os.run_claim(text,bigint) 00118|    end if;
+function-body os.run_claim(text,bigint) 00119|    if job_status = 'routed' then
+function-body os.run_claim(text,bigint) 00120|      perform os.job_transition(job, 'working', service, null, run);
+function-body os.run_claim(text,bigint) 00121|    end if;
+function-body os.run_claim(text,bigint) 00122|    perform os.part_transition(part, 'working', service, run);
+function-body os.run_claim(text,bigint) 00123|    answer := 'taken';
+function-body os.run_claim(text,bigint) 00124|    exit;
+function-body os.run_claim(text,bigint) 00125|  end loop;
+function-body os.run_claim(text,bigint) 00126|  return next;
+function-body os.run_claim(text,bigint) 00127|end
+function-body os.run_claim(text,bigint) 00128|
+function-body os.run_end(uuid,text) 00001|
+function-body os.run_end(uuid,text) 00002|declare
+function-body os.run_end(uuid,text) 00003|  service pg_catalog.uuid;
+function-body os.run_end(uuid,text) 00004|  parent  pg_catalog.uuid;
+function-body os.run_end(uuid,text) 00005|  holder  pg_catalog.uuid;
+function-body os.run_end(uuid,text) 00006|  current_run pg_catalog.bool;
+function-body os.run_end(uuid,text) 00007|  became  pg_catalog.text;
+function-body os.run_end(uuid,text) 00008|  recorded pg_catalog.text;
+function-body os.run_end(uuid,text) 00009|begin
+function-body os.run_end(uuid,text) 00010|  if run is null or run_end.outcome is null or run_end.outcome not in ('done', 'failed', 'broken') then
+function-body os.run_end(uuid,text) 00011|    raise exception 'os.run_end: name a run and a valid worker outcome' using errcode = 'invalid_parameter_value';
+function-body os.run_end(uuid,text) 00012|  end if;
+function-body os.run_end(uuid,text) 00013|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.run_end(uuid,text) 00014|    raise exception 'os.run_end: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.run_end(uuid,text) 00015|  end if;
+function-body os.run_end(uuid,text) 00016|  service := os.fn_actor();
+function-body os.run_end(uuid,text) 00017|  if service is null then
+function-body os.run_end(uuid,text) 00018|    raise exception 'os.run_end: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.run_end(uuid,text) 00019|  end if;
+function-body os.run_end(uuid,text) 00020|
+function-body os.run_end(uuid,text) 00021|  -- Read only the fixed job key before both locks. A renewal can hold the run
+function-body os.run_end(uuid,text) 00022|  -- while a new engine starts, so even the life must be read after the second wait.
+function-body os.run_end(uuid,text) 00023|  select r.job_id into parent from os.runs r where r.id = run;
+function-body os.run_end(uuid,text) 00024|  if not found then
+function-body os.run_end(uuid,text) 00025|    raise exception 'os.run_end: the run has no row' using errcode = 'invalid_parameter_value';
+function-body os.run_end(uuid,text) 00026|  end if;
+function-body os.run_end(uuid,text) 00027|  perform j.id from os.jobs j where j.id = parent for no key update;
+function-body os.run_end(uuid,text) 00028|  perform r.id from os.runs r where r.id = run for no key update;
+function-body os.run_end(uuid,text) 00029|
+function-body os.run_end(uuid,text) 00030|  select r.opened_by, r.ended_at is null and r.life = e.life into holder, current_run
+function-body os.run_end(uuid,text) 00031|    from os.runs r join os.engines e on e.principal_id = r.opened_by where r.id = run;
+function-body os.run_end(uuid,text) 00032|  if holder <> service then
+function-body os.run_end(uuid,text) 00033|    raise exception 'os.run_end: run.not_yours: another service opened this run' using errcode = 'OS001';
+function-body os.run_end(uuid,text) 00034|  end if;
+function-body os.run_end(uuid,text) 00035|  if not current_run then
+function-body os.run_end(uuid,text) 00036|    raise exception 'os.run_end: run.not_current: the run or its engine has ended' using errcode = 'OS001';
+function-body os.run_end(uuid,text) 00037|  end if;
+function-body os.run_end(uuid,text) 00038|
+function-body os.run_end(uuid,text) 00039|  select e.ended_as, e.became into strict recorded, became from os.fn_run_over(run, run_end.outcome) e;
+function-body os.run_end(uuid,text) 00040|  if recorded in ('job_ended', 'withdrawn') then
+function-body os.run_end(uuid,text) 00041|    return recorded;
+function-body os.run_end(uuid,text) 00042|  end if;
+function-body os.run_end(uuid,text) 00043|  return became;
+function-body os.run_end(uuid,text) 00044|end
+function-body os.run_end(uuid,text) 00045|
+function-body os.run_renew(uuid) 00001|
+function-body os.run_renew(uuid) 00002|declare
+function-body os.run_renew(uuid) 00003|  service pg_catalog.uuid;
+function-body os.run_renew(uuid) 00004|begin
+function-body os.run_renew(uuid) 00005|  if run is null then
+function-body os.run_renew(uuid) 00006|    raise exception 'os.run_renew: name a run' using errcode = 'invalid_parameter_value';
+function-body os.run_renew(uuid) 00007|  end if;
+function-body os.run_renew(uuid) 00008|  if pg_catalog.current_setting('transaction_isolation') <> 'read committed' then
+function-body os.run_renew(uuid) 00009|    raise exception 'os.run_renew: law.read_committed: use a read committed transaction' using errcode = 'OS001';
+function-body os.run_renew(uuid) 00010|  end if;
+function-body os.run_renew(uuid) 00011|  service := os.fn_actor();
+function-body os.run_renew(uuid) 00012|  if service is null then
+function-body os.run_renew(uuid) 00013|    raise exception 'os.run_renew: the session has no principal' using errcode = 'insufficient_privilege';
+function-body os.run_renew(uuid) 00014|  end if;
+function-body os.run_renew(uuid) 00015|  -- Keep the rule and its explanation under the name the caller asked.
+function-body os.run_renew(uuid) 00016|  begin
+function-body os.run_renew(uuid) 00017|    perform os.fn_run_may_act(run);
+function-body os.run_renew(uuid) 00018|  exception when sqlstate 'OS001' or invalid_parameter_value then
+function-body os.run_renew(uuid) 00019|    raise exception using errcode = sqlstate,
+function-body os.run_renew(uuid) 00020|      message = pg_catalog.replace(sqlerrm, 'os.fn_run_may_act:', 'os.run_renew:');
+function-body os.run_renew(uuid) 00021|  end;
+function-body os.run_renew(uuid) 00022|
+function-body os.run_renew(uuid) 00023|  update os.runs r set renewed_at = pg_catalog.clock_timestamp(), renewed_look = e.looks
+function-body os.run_renew(uuid) 00024|    from os.engines e where r.id = run and e.principal_id = service;
+function-body os.run_renew(uuid) 00025|end
+function-body os.run_renew(uuid) 00026|
 function-body os_clock.create_queue(text,jsonb) 00001|
 function-body os_clock.create_queue(text,jsonb) 00002|    DECLARE
 function-body os_clock.create_queue(text,jsonb) 00003|      tablename varchar := CASE WHEN options->>'partition' = 'true'
@@ -1194,9 +2021,15 @@ function-body os_clock.job_table_run_async(text,integer,text,text,text) 00036|  
 function-body os_clock.job_table_run_async(text,integer,text,text,text) 00037|      WHERE partition = true;
 function-body os_clock.job_table_run_async(text,integer,text,text,text) 00038|    END;
 function-body os_clock.job_table_run_async(text,integer,text,text,text) 00039|    
+function-setting os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) search_path=pg_catalog, pg_temp
+function-setting os.attempt_start(uuid,uuid,uuid) search_path=pg_catalog, pg_temp
 function-setting os.broadcast(text,text,jsonb) search_path=pg_catalog, pg_temp
+function-setting os.call_end(uuid,text,text) search_path=pg_catalog, pg_temp
+function-setting os.call_start(uuid,uuid) search_path=pg_catalog, pg_temp
+function-setting os.engine_start() search_path=pg_catalog, pg_temp
+function-setting os.engine_sweep(bigint) search_path=pg_catalog, pg_temp
 function-setting os.fn_actor() search_path=pg_catalog, pg_temp
-function-setting os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) search_path=pg_catalog, pg_temp
+function-setting os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) search_path=pg_catalog, pg_temp
 function-setting os.fn_fixed() search_path=pg_catalog, pg_temp
 function-setting os.fn_is_ceo() search_path=pg_catalog, pg_temp
 function-setting os.fn_keep() search_path=pg_catalog, pg_temp
@@ -1204,9 +2037,15 @@ function-setting os.fn_look(text) TimeZone=UTC
 function-setting os.fn_look(text) row_security=on
 function-setting os.fn_look(text) search_path=pg_catalog, pg_temp
 function-setting os.fn_moved() search_path=pg_catalog, pg_temp
-function-setting os.job_transition(uuid,text,uuid,text) search_path=pg_catalog, pg_temp
+function-setting os.fn_run_may_act(uuid) search_path=pg_catalog, pg_temp
+function-setting os.fn_run_over(uuid,text) search_path=pg_catalog, pg_temp
+function-setting os.job_transition(uuid,text,uuid,text,uuid) search_path=pg_catalog, pg_temp
 function-setting os.liveness_beat() search_path=pg_catalog, pg_temp
-function-setting os.part_transition(uuid,text,uuid) search_path=pg_catalog, pg_temp
+function-setting os.part_transition(uuid,text,uuid,uuid) search_path=pg_catalog, pg_temp
+function-setting os.run_claim(text,bigint) lock_timeout=1s
+function-setting os.run_claim(text,bigint) search_path=pg_catalog, pg_temp
+function-setting os.run_end(uuid,text) search_path=pg_catalog, pg_temp
+function-setting os.run_renew(uuid) search_path=pg_catalog, pg_temp
 grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
 grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
 grant database postgres to PUBLIC CONNECT option f by postgres stored
@@ -1219,24 +2058,44 @@ grant database postgres to postgres CREATE option f by postgres stored
 grant database postgres to postgres TEMPORARY option f by postgres stored
 grant database postgres to supabase_etl_admin CREATE option f by postgres stored
 grant database postgres to supabase_storage_admin CREATE option f by postgres stored
+grant function os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) to os_engine EXECUTE option f by os_owner stored
+grant function os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text) to os_owner EXECUTE option f by os_owner stored
+grant function os.attempt_start(uuid,uuid,uuid) to os_engine EXECUTE option f by os_owner stored
+grant function os.attempt_start(uuid,uuid,uuid) to os_owner EXECUTE option f by os_owner stored
 grant function os.broadcast(text,text,jsonb) to os_owner EXECUTE option f by os_owner stored
+grant function os.call_end(uuid,text,text) to os_engine EXECUTE option f by os_owner stored
+grant function os.call_end(uuid,text,text) to os_owner EXECUTE option f by os_owner stored
+grant function os.call_start(uuid,uuid) to os_engine EXECUTE option f by os_owner stored
+grant function os.call_start(uuid,uuid) to os_owner EXECUTE option f by os_owner stored
+grant function os.engine_start() to os_engine EXECUTE option f by os_owner stored
+grant function os.engine_start() to os_owner EXECUTE option f by os_owner stored
+grant function os.engine_sweep(bigint) to os_engine EXECUTE option f by os_owner stored
+grant function os.engine_sweep(bigint) to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_actor() to os_engine EXECUTE option f by os_owner stored
 grant function os.fn_actor() to os_executor EXECUTE option f by os_owner stored
 grant function os.fn_actor() to os_intake EXECUTE option f by os_owner stored
 grant function os.fn_actor() to os_owner EXECUTE option f by os_owner stored
-grant function os.fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_fixed() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_is_ceo() to authenticated EXECUTE option f by os_owner stored
 grant function os.fn_is_ceo() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_keep() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_look(text) to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_moved() to os_owner EXECUTE option f by os_owner stored
-grant function os.job_transition(uuid,text,uuid,text) to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_run_may_act(uuid) to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_run_over(uuid,text) to os_owner EXECUTE option f by os_owner stored
+grant function os.job_transition(uuid,text,uuid,text,uuid) to os_owner EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_engine EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_executor EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_intake EXECUTE option f by os_owner stored
 grant function os.liveness_beat() to os_owner EXECUTE option f by os_owner stored
-grant function os.part_transition(uuid,text,uuid) to os_owner EXECUTE option f by os_owner stored
+grant function os.part_transition(uuid,text,uuid,uuid) to os_owner EXECUTE option f by os_owner stored
+grant function os.run_claim(text,bigint) to os_engine EXECUTE option f by os_owner stored
+grant function os.run_claim(text,bigint) to os_owner EXECUTE option f by os_owner stored
+grant function os.run_end(uuid,text) to os_engine EXECUTE option f by os_owner stored
+grant function os.run_end(uuid,text) to os_owner EXECUTE option f by os_owner stored
+grant function os.run_renew(uuid) to os_engine EXECUTE option f by os_owner stored
+grant function os.run_renew(uuid) to os_owner EXECUTE option f by os_owner stored
 grant function os_clock.create_queue(text,jsonb) to os_engine EXECUTE option f by os_owner stored
 grant function os_clock.create_queue(text,jsonb) to os_owner EXECUTE option f by os_owner stored
 grant function os_clock.delete_queue(text) to os_owner EXECUTE option f by os_owner stored
@@ -1347,6 +2206,14 @@ grant relation os.departments to os_owner SELECT option f by os_owner default
 grant relation os.departments to os_owner TRIGGER option f by os_owner default
 grant relation os.departments to os_owner TRUNCATE option f by os_owner default
 grant relation os.departments to os_owner UPDATE option f by os_owner default
+grant relation os.engines to os_owner DELETE option f by os_owner default
+grant relation os.engines to os_owner INSERT option f by os_owner default
+grant relation os.engines to os_owner MAINTAIN option f by os_owner default
+grant relation os.engines to os_owner REFERENCES option f by os_owner default
+grant relation os.engines to os_owner SELECT option f by os_owner default
+grant relation os.engines to os_owner TRIGGER option f by os_owner default
+grant relation os.engines to os_owner TRUNCATE option f by os_owner default
+grant relation os.engines to os_owner UPDATE option f by os_owner default
 grant relation os.event_types to os_owner DELETE option f by os_owner default
 grant relation os.event_types to os_owner INSERT option f by os_owner default
 grant relation os.event_types to os_owner MAINTAIN option f by os_owner default
@@ -1470,6 +2337,22 @@ grant relation os.relationships to os_owner SELECT option f by os_owner default
 grant relation os.relationships to os_owner TRIGGER option f by os_owner default
 grant relation os.relationships to os_owner TRUNCATE option f by os_owner default
 grant relation os.relationships to os_owner UPDATE option f by os_owner default
+grant relation os.run_attempts to os_owner DELETE option f by os_owner default
+grant relation os.run_attempts to os_owner INSERT option f by os_owner default
+grant relation os.run_attempts to os_owner MAINTAIN option f by os_owner default
+grant relation os.run_attempts to os_owner REFERENCES option f by os_owner default
+grant relation os.run_attempts to os_owner SELECT option f by os_owner default
+grant relation os.run_attempts to os_owner TRIGGER option f by os_owner default
+grant relation os.run_attempts to os_owner TRUNCATE option f by os_owner default
+grant relation os.run_attempts to os_owner UPDATE option f by os_owner default
+grant relation os.runs to os_owner DELETE option f by os_owner default
+grant relation os.runs to os_owner INSERT option f by os_owner default
+grant relation os.runs to os_owner MAINTAIN option f by os_owner default
+grant relation os.runs to os_owner REFERENCES option f by os_owner default
+grant relation os.runs to os_owner SELECT option f by os_owner default
+grant relation os.runs to os_owner TRIGGER option f by os_owner default
+grant relation os.runs to os_owner TRUNCATE option f by os_owner default
+grant relation os.runs to os_owner UPDATE option f by os_owner default
 grant relation os.seat_role_tools to os_owner DELETE option f by os_owner default
 grant relation os.seat_role_tools to os_owner INSERT option f by os_owner default
 grant relation os.seat_role_tools to os_owner MAINTAIN option f by os_owner default
@@ -1486,6 +2369,14 @@ grant relation os.seat_roles to os_owner SELECT option f by os_owner default
 grant relation os.seat_roles to os_owner TRIGGER option f by os_owner default
 grant relation os.seat_roles to os_owner TRUNCATE option f by os_owner default
 grant relation os.seat_roles to os_owner UPDATE option f by os_owner default
+grant relation os.tool_calls to os_owner DELETE option f by os_owner default
+grant relation os.tool_calls to os_owner INSERT option f by os_owner default
+grant relation os.tool_calls to os_owner MAINTAIN option f by os_owner default
+grant relation os.tool_calls to os_owner REFERENCES option f by os_owner default
+grant relation os.tool_calls to os_owner SELECT option f by os_owner default
+grant relation os.tool_calls to os_owner TRIGGER option f by os_owner default
+grant relation os.tool_calls to os_owner TRUNCATE option f by os_owner default
+grant relation os.tool_calls to os_owner UPDATE option f by os_owner default
 grant relation os.tools to os_owner DELETE option f by os_owner default
 grant relation os.tools to os_owner INSERT option f by os_owner default
 grant relation os.tools to os_owner MAINTAIN option f by os_owner default
@@ -1640,6 +2531,7 @@ index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contac
 index os.contacts valid t replident f clustered f def CREATE UNIQUE INDEX contacts_pkey ON os.contacts USING btree (id)
 index os.departments valid t replident f clustered f def CREATE UNIQUE INDEX departments_pkey ON os.departments USING btree (id)
 index os.departments valid t replident f clustered f def CREATE UNIQUE INDEX departments_slug_key ON os.departments USING btree (slug)
+index os.engines valid t replident f clustered f def CREATE UNIQUE INDEX engines_pkey ON os.engines USING btree (principal_id)
 index os.event_types valid t replident f clustered f def CREATE UNIQUE INDEX event_types_pkey ON os.event_types USING btree (slug)
 index os.events valid t replident f clustered f def CREATE UNIQUE INDEX events_pkey ON os.events USING btree (id)
 index os.job_types valid t replident f clustered f def CREATE UNIQUE INDEX job_types_pkey ON os.job_types USING btree (id)
@@ -1657,6 +2549,7 @@ index os.models valid t replident f clustered f def CREATE UNIQUE INDEX models_p
 index os.part_dependencies valid t replident f clustered f def CREATE INDEX part_dependencies_needs_idx ON os.part_dependencies USING btree (needs_id, part_id)
 index os.part_dependencies valid t replident f clustered f def CREATE UNIQUE INDEX part_dependencies_pkey ON os.part_dependencies USING btree (part_id, needs_id)
 index os.parties valid t replident f clustered f def CREATE UNIQUE INDEX parties_pkey ON os.parties USING btree (id)
+index os.parts valid t replident f clustered f def CREATE INDEX parts_ready_idx ON os.parts USING btree (lane) WHERE (status = 'ready'::text)
 index os.parts valid t replident f clustered f def CREATE UNIQUE INDEX parts_job_id_key ON os.parts USING btree (job_id, id)
 index os.parts valid t replident f clustered f def CREATE UNIQUE INDEX parts_pkey ON os.parts USING btree (id)
 index os.platforms valid t replident f clustered f def CREATE UNIQUE INDEX platforms_pkey ON os.platforms USING btree (slug)
@@ -1670,10 +2563,16 @@ index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX r
 index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_id_party_key ON os.relationships USING btree (id, party_id)
 index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_one_open ON os.relationships USING btree (company_id, party_id, kind) WHERE (ends_at IS NULL)
 index os.relationships valid t replident f clustered f def CREATE UNIQUE INDEX relationships_pkey ON os.relationships USING btree (id)
+index os.run_attempts valid t replident f clustered f def CREATE UNIQUE INDEX run_attempts_pkey ON os.run_attempts USING btree (id)
+index os.run_attempts valid t replident f clustered f def CREATE UNIQUE INDEX run_attempts_run_id_key ON os.run_attempts USING btree (run_id, id)
+index os.runs valid t replident f clustered f def CREATE UNIQUE INDEX runs_one_open_idx ON os.runs USING btree (part_id) WHERE (ended_at IS NULL)
+index os.runs valid t replident f clustered f def CREATE UNIQUE INDEX runs_part_number_key ON os.runs USING btree (part_id, number)
+index os.runs valid t replident f clustered f def CREATE UNIQUE INDEX runs_pkey ON os.runs USING btree (id)
 index os.seat_role_tools valid t replident f clustered f def CREATE UNIQUE INDEX seat_role_tools_pkey ON os.seat_role_tools USING btree (seat_role_id, tool_id)
 index os.seat_roles valid t replident f clustered f def CREATE UNIQUE INDEX seat_roles_id_wall_key ON os.seat_roles USING btree (id, wall)
 index os.seat_roles valid t replident f clustered f def CREATE UNIQUE INDEX seat_roles_pkey ON os.seat_roles USING btree (id)
 index os.seat_roles valid t replident f clustered f def CREATE UNIQUE INDEX seat_roles_slug_key ON os.seat_roles USING btree (slug)
+index os.tool_calls valid t replident f clustered f def CREATE UNIQUE INDEX tool_calls_pkey ON os.tool_calls USING btree (id)
 index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_id_reach_key ON os.tools USING btree (id, reach)
 index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_pkey ON os.tools USING btree (id)
 index os.tools valid t replident f clustered f def CREATE UNIQUE INDEX tools_slug_key ON os.tools USING btree (slug)
@@ -1710,6 +2609,7 @@ ledger 13 0013-the-menu-and-the-register.sql schema 4ee0a9add32d3dc5d44db5dbf457
 ledger 14 0014-what-stands-fixed.sql schema a0051a02507babbfe0fd79a40e4e7bbd0f753cad60cad25313672cac266ea6c5 runner 1
 ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d14a53a8bdd1c80f93a2cee04d6f7467ad runner 1
 ledger 16 0016-jobs-parts-and-the-law.sql schema fd5d0f26ca17c6fc915e3d4ce4322bd01a05101e1dea9cf5110907ae84ab5d18 runner 1
+ledger 17 0017-runs-and-the-claim.sql schema ebf131795e379a05807ed24dfc2fafdfd232d3ad9ca40dbdafcaee46897a3d3d runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
@@ -1784,6 +2684,7 @@ relation os.company_legal_homes kind r owner os_owner persistence p rowsecurity 
 relation os.contact_authorities kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.contacts kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.departments kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.engines kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.event_types kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.events kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.events_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
@@ -1800,8 +2701,11 @@ relation os.principals kind r owner os_owner persistence p rowsecurity f force f
 relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.relationship_kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.relationships kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.run_attempts kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.runs kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.seat_role_tools kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.seat_roles kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.tool_calls kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.tools kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os_chain.ledger kind r owner postgres persistence p rowsecurity f force f replident d options -
 relation os_clock.bam kind r owner os_owner persistence p rowsecurity f force f replident d options -
@@ -1830,6 +2734,8 @@ trigger os.alerts alerts_kept enabled A def CREATE TRIGGER alerts_kept BEFORE DE
 trigger os.books books_fixed enabled A def CREATE TRIGGER books_fixed AFTER UPDATE ON os.books FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'job_type_id', 'version', 'path', 'hash')
 trigger os.channel_uses channel_uses_fixed enabled A def CREATE TRIGGER channel_uses_fixed AFTER INSERT OR UPDATE ON os.channel_uses FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'channel_id', 'company_id', 'serves', 'client_id', 'role', 'starts_at', 'end=ends_at')
 trigger os.contact_authorities contact_authorities_fixed enabled A def CREATE TRIGGER contact_authorities_fixed AFTER INSERT OR UPDATE ON os.contact_authorities FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'contact_id', 'relationship_id', 'party_id', 'starts_at', 'end=ends_at')
+trigger os.engines engines_fixed enabled A def CREATE TRIGGER engines_fixed AFTER UPDATE ON os.engines FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('principal_id')
+trigger os.engines engines_kept enabled A def CREATE TRIGGER engines_kept BEFORE DELETE OR TRUNCATE ON os.engines FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.events events_kept enabled A def CREATE TRIGGER events_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.events FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
 trigger os.jobs jobs_fixed enabled A def CREATE TRIGGER jobs_fixed AFTER UPDATE ON os.jobs FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'client_id', 'job_type_id', 'book_id', 'came_through', 'giver_id')
 trigger os.jobs jobs_kept enabled A def CREATE TRIGGER jobs_kept BEFORE DELETE OR TRUNCATE ON os.jobs FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
@@ -1842,6 +2748,15 @@ trigger os.parts parts_kept enabled A def CREATE TRIGGER parts_kept BEFORE DELET
 trigger os.parts parts_moved enabled A def CREATE TRIGGER parts_moved AFTER INSERT OR UPDATE ON os.parts FOR EACH ROW EXECUTE FUNCTION os.fn_moved('part', 'waiting')
 trigger os.principals principals_fixed enabled A def CREATE TRIGGER principals_fixed AFTER UPDATE ON os.principals FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'kind', 'login', 'agent_id')
 trigger os.relationships relationships_fixed enabled A def CREATE TRIGGER relationships_fixed AFTER INSERT OR UPDATE ON os.relationships FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'party_id', 'kind', 'starts_at', 'end=ends_at')
+trigger os.run_attempts run_attempts_fixed enabled A def CREATE TRIGGER run_attempts_fixed AFTER INSERT OR UPDATE ON os.run_attempts FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'run_id', 'model_id', 'replaces_id', 'started_at', 'end=ended_at')
+trigger os.run_attempts run_attempts_kept enabled A def CREATE TRIGGER run_attempts_kept BEFORE DELETE OR TRUNCATE ON os.run_attempts FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.run_attempts run_attempts_over_fixed enabled A def CREATE TRIGGER run_attempts_over_fixed AFTER UPDATE ON os.run_attempts FOR EACH ROW WHEN ((old.ended_at IS NOT NULL)) EXECUTE FUNCTION os.fn_fixed('outcome', 'failure', 'input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens', 'cost', 'currency')
+trigger os.runs runs_fixed enabled A def CREATE TRIGGER runs_fixed AFTER INSERT OR UPDATE ON os.runs FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'job_id', 'part_id', 'number', 'agent_id', 'opened_by', 'life', 'claimed_at', 'end=ended_at')
+trigger os.runs runs_kept enabled A def CREATE TRIGGER runs_kept BEFORE DELETE OR TRUNCATE ON os.runs FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.runs runs_over_fixed enabled A def CREATE TRIGGER runs_over_fixed AFTER UPDATE ON os.runs FOR EACH ROW WHEN ((old.ended_at IS NOT NULL)) EXECUTE FUNCTION os.fn_fixed('outcome', 'renewed_at', 'renewed_look')
+trigger os.tool_calls tool_calls_fixed enabled A def CREATE TRIGGER tool_calls_fixed AFTER INSERT OR UPDATE ON os.tool_calls FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'run_id', 'tool_id', 'started_at', 'end=ended_at')
+trigger os.tool_calls tool_calls_kept enabled A def CREATE TRIGGER tool_calls_kept BEFORE DELETE OR TRUNCATE ON os.tool_calls FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.tool_calls tool_calls_over_fixed enabled A def CREATE TRIGGER tool_calls_over_fixed AFTER UPDATE ON os.tool_calls FOR EACH ROW WHEN ((old.ended_at IS NOT NULL)) EXECUTE FUNCTION os.fn_fixed('outcome', 'failure')
 trigger os.tools tools_fixed enabled A def CREATE TRIGGER tools_fixed AFTER UPDATE ON os.tools FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')
 type os_clock.job_state kind e owner os_owner
 view os.realtime_messages 00001| SELECT id,

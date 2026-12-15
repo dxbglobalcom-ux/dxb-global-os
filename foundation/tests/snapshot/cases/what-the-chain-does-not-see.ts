@@ -17,6 +17,10 @@ const asTheReader = (...statements: string[]): Promise<void> =>
     for (const statement of statements) await client.query(statement);
   });
 
+const ATTEMPT_END = "os.attempt_end(uuid,text,text,bigint,bigint,bigint,bigint,numeric,text)";
+const ATTEMPT_START = "os.attempt_start(uuid,uuid,uuid)";
+const BROADCAST = "os.broadcast(text,text,jsonb)";
+
 export function whatTheChainDoesNotSee(step: Step): void {
   step("B.4 a login gives itself settings — core and dotted, for all databases and in this one: red by exactly those role-setting lines, a dotted value <hidden>; reset: equal", 4 * COMMAND_MS, async () => {
     // A dotted setting a login may give itself is one a loaded library defines as the user's (measured: a bare
@@ -43,24 +47,23 @@ export function whatTheChainDoesNotSee(step: Step): void {
     await expectEqual(EXPECTED_REAL, linesOf(EXPECTED_REAL));
   });
 
-  // Piece 8: the real chain holds a function file since its fourth file, two since its fifth (piece 9), three since
-  // its eighth (piece 15) and four since its ninth (piece 16). With os not
-  // os_owner's the runner does not become os_owner, and the installer may not replace a function os_owner owns — so the
-  // chain is red at the first door's file by name, broadcast.sql, by the server's words, and still names no owner. The schema's ACL is stored since 0004 granted on it: the
-  // new owner takes the old one's place in every item, as grantee and as grantor — authenticated's USAGE among them
-  // since the ninth file (piece 16), granted by the owner of os.
-  // A schema's new owner is not its functions' (measured by the check below: no function line differs), and the pass
-  // stops at its first refusal — so the second door's file is reached only when the first is the installer's to
-  // replace: os.broadcast alone given to the installer, the pass rolled back again, now at fn_actor.sql — the second in
-  // the pass's order of names since piece 15. Since
-  // piece 14 (its SPEC §6.3 item 2) the pass first takes back every grant on a door but its owner's: the installer, not
-  // os_owner and holding nothing on that door, may take back none of its three — the pass names each and stops there,
-  // before the file's text would have met "must be owner" (piece 14's evidence/14fix-N-measured.out, M6a).
-  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, broadcast.sql, which the installer may not replace; the check is red by the schema's owner and its grants, each now the new owner's; os.broadcast alone given to the installer as well: chain up fails at the second door's file, fn_actor.sql; put back: equal", 4 * COMMAND_MS, async () => {
+  // With os not os_owner's the runner does not become os_owner, and the installer may neither take back a grant on a
+  // door os_owner owns nor replace it. The pass goes by the files' names and stops at its first refusal. A door with a
+  // grant is refused at the grant (piece 14 SPEC §6.3 item 2): attempt_end.sql, the first by name since piece 21, whose
+  // grant to os_engine is not the installer's to take. A door with none is refused at the replacement, by the server's
+  // words: broadcast.sql, reached when the two before it are given to the installer. Given that one too, the pass stops
+  // at call_end.sql, the next. Each time it is rolled back whole and still names no owner. The schema's ACL is stored
+  // since 0004 granted on it: the new owner takes the old one's place in every item, as grantee and as grantor —
+  // authenticated's USAGE among them since the ninth file (piece 16), granted by the owner of os. A schema's new owner
+  // is not its functions' (measured by the check below: no function line differs).
+  step("B.5 os given to another owner by the bench's superuser: chain up names no owner — the gap, pinned — and fails at the first door's file, attempt_end.sql, whose grant the installer may not take back; the check is red by the schema's owner and its grants, each now the new owner's; the first two doors given to the installer as well: chain up fails at broadcast.sql, which it may not replace; that one too: at call_end.sql; put back: equal", 4 * COMMAND_MS, async () => {
     await asTheSuperuser("alter schema os owner to postgres");
     try {
       const said = await chainCommand(["up"], COMMAND_MS);
-      expect(said.lines, said.stderr.slice(-1_500)).toEqual(["FAILED functions/broadcast.sql must be owner of function broadcast", "CHAIN_RED functions-failed applied=0"]);
+      expect(said.lines, said.stderr.slice(-1_500)).toEqual([
+        `FAILED functions/attempt_end.sql the pass cannot revoke these grants on os.attempt_end: [${ATTEMPT_END} to os_engine by os_owner]`,
+        "CHAIN_RED functions-failed applied=0",
+      ]);
       expect(said.code).toBe(1);
       await expectRedBy(EXPECTED_REAL, {
         expectedOnly: [
@@ -82,15 +85,19 @@ export function whatTheChainDoesNotSee(step: Step): void {
           "grant schema os to postgres USAGE option f by postgres stored",
         ],
       });
-      await asTheSuperuser("alter function os.broadcast(text,text,jsonb) owner to postgres");
+      for (const door of [ATTEMPT_END, ATTEMPT_START]) await asTheSuperuser(`alter function ${door} owner to postgres`);
+      const replaced = await chainCommand(["up"], COMMAND_MS);
+      expect(replaced.lines, replaced.stderr.slice(-1_500)).toEqual(["FAILED functions/broadcast.sql must be owner of function broadcast", "CHAIN_RED functions-failed applied=0"]);
+      expect(replaced.code).toBe(1);
+      await asTheSuperuser(`alter function ${BROADCAST} owner to postgres`);
       const again = await chainCommand(["up"], COMMAND_MS);
       expect(again.lines, again.stderr.slice(-1_500)).toEqual([
-        "FAILED functions/fn_actor.sql the pass cannot revoke these grants on os.fn_actor: [os.fn_actor() to os_engine by os_owner, os.fn_actor() to os_executor by os_owner, os.fn_actor() to os_intake by os_owner]",
+        "FAILED functions/call_end.sql the pass cannot revoke these grants on os.call_end: [os.call_end(uuid,text,text) to os_engine by os_owner]",
         "CHAIN_RED functions-failed applied=0",
       ]);
       expect(again.code).toBe(1);
     } finally {
-      await asTheSuperuser("alter function os.broadcast(text,text,jsonb) owner to os_owner");
+      for (const door of [ATTEMPT_END, ATTEMPT_START, BROADCAST]) await asTheSuperuser(`alter function ${door} owner to os_owner`);
       await asTheSuperuser("alter schema os owner to os_owner");
     }
     await expectEqual(EXPECTED_REAL, linesOf(EXPECTED_REAL));

@@ -56,8 +56,8 @@ const THE_SENDER: Named = ["os", "broadcast"];
 const THE_VIEW: Named = ["os", "realtime_messages"];
 const THE_PLATFORMS_TABLE: Named = ["realtime", /^messages(_\w+)?$/];
 
-/** The eleven files of db/functions as piece 20 leaves them: a reading that did not read them read nothing. */
-const THE_ELEVEN = ["broadcast.sql", "fn_actor.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "fn_moved.sql", "job_transition.sql", "liveness_beat.sql", "part_transition.sql"];
+/** The twenty-two files of db/functions as piece 21 leaves them: a reading that did not read them read nothing. */
+const THE_TWENTY_TWO = ["attempt_end.sql", "attempt_start.sql", "broadcast.sql", "call_end.sql", "call_start.sql", "engine_start.sql", "engine_sweep.sql", "fn_actor.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "fn_moved.sql", "fn_run_may_act.sql", "fn_run_over.sql", "job_transition.sql", "liveness_beat.sql", "part_transition.sql", "run_claim.sql", "run_end.sql", "run_renew.sql"];
 
 /** A made-up function file in the house's form, one statement in its body: what a control hands the reading. */
 const aFileOf = (statement: string): string =>
@@ -170,13 +170,13 @@ const THE_REVOKES: readonly (readonly [directory: "schema" | "functions", file: 
   [
     "functions",
     "fn_event.sql",
-    "revoke all on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) from public;",
+    "revoke all on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) from public;",
   ],
 ];
 
 describe("piece 19 — what the system tells, read from its files, without the bench", () => {
   it("T4.10 one sender: no file of db/functions calls os.broadcast, in any spelling the server takes for it, but fn_look.sql — which calls it once — and broadcast.sql, which makes it; and none but broadcast.sql writes into a relation a message row is written through — it inserts into the view os.realtime_messages, and none names the platform's table realtime.messages or a day's partition of it. The instrument: the sender's call under twelve spellings of its name by three forms of the call, and a write of the view, of the table and of a partition under twelve spellings by seven statements, each found; a comment's mention, a nested comment's, pg_catalog's own broadcast and another schema's are no call, and a literal's is", () => {
-    expect(filesOf("functions")).toEqual(THE_ELEVEN);
+    expect(filesOf("functions")).toEqual(THE_TWENTY_TWO);
     expect(filesWhere("functions", (text) => callsOf(text, THE_SENDER) > 0)).toEqual(["functions/broadcast.sql", "functions/fn_look.sql"]);
     expect(callsOf(textOf("functions", "fn_look.sql"), THE_SENDER)).toBe(1);
     const writers = (relation: Named): string[] => filesWhere("functions", (text) => verbsWriting(text, relation).length > 0);
@@ -235,6 +235,6 @@ describe("piece 19 — what the system tells, read from its files, without the b
   it("T4.9 at the source: no file of db/schema or db/functions grants anything on os.fn_keep, os.fn_look or os.fn_event outside its comments — the functions pass then leaves each to its owner alone (the-chain.md §3) — and each door's file, with 0015 for the keeper it makes, takes PUBLIC's EXECUTE: `revoke all on function os.<door>(<its types>) from public;`. The instrument: the matcher finds a grant in a text that holds one", () => {
     expect([...filesWhereIn("schema", (code) => GRANTS_A_DOOR.test(code)), ...filesWhereIn("functions", (code) => GRANTS_A_DOOR.test(code))]).toEqual([]);
     for (const [directory, file, revoke] of THE_REVOKES) expect(codeOf(textOf(directory, file)), `${directory}/${file}`).toContain(revoke);
-    expect(GRANTS_A_DOOR.test("grant execute on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) to os_engine;")).toBe(true);
+    expect(GRANTS_A_DOOR.test("grant execute on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) to os_engine;")).toBe(true);
   });
 });
