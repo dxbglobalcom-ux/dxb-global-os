@@ -1,0 +1,687 @@
+{
+  "format": 1,
+  "piece": "piece-20",
+  "dirs": [
+    "foundation/tests/law"
+  ],
+  "config": "foundation/tests/vitest.config.ts",
+  "protected": {
+    "foundation/lock/package.json": "316e09cba247d64cb1cc67639817acace64873f2",
+    "foundation/lock/src/cli.ts": "af930d9805467a66ee2171ab13d54cea64670814",
+    "foundation/lock/src/git.ts": "b8978b350d30003160cd20cfe96e8da1444f6e3e",
+    "foundation/lock/src/imports.ts": "64e10b98c57d6be4ceb84ba51faca6ee3b040e47",
+    "foundation/lock/src/index.ts": "b5179372cae18290678308253f8ab6163fa2abbd",
+    "foundation/lock/src/judge.ts": "0d59a528b977f26e61cf6183b9c6e83563e8b5ab",
+    "foundation/lock/src/lock.ts": "621c84f16c963889d3b0848be23f7bbc55a731f5",
+    "foundation/lock/src/lockfile.ts": "d0357a107f00536601d3f516f8c0aa78230fc5b9",
+    "foundation/lock/src/making.ts": "80fd03acd1adb8b3469d97ee66cf0cfddda13b6b",
+    "foundation/lock/src/reporter.mjs": "8ae67b88bbeb6b1f5ebf14daaa5375c9b16c796b",
+    "foundation/lock/src/run.ts": "77798b19de637ba750b25eb4804c23834f9f2ee1",
+    "foundation/lock/src/runner.ts": "c5a77fa68d888c33a4eb16206dc93cb8bd301bf5",
+    "foundation/lock/src/shape.ts": "e27b19d1bb9342576b9e8f9293d06c25a07c2c04",
+    "foundation/lock/src/structure.ts": "2be52f774ae2801017563d4acc28363a1defab0b",
+    "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
+    "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
+    "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
+    "foundation/tests/bench/fixtures/a-change-under-the-host-lock.ts": "cf422d8b76084b6444b51dca93af8dfa03239eb4",
+    "foundation/tests/bench/fixtures/a-module-run-by-itself.ts": "d07c6731dc746a97862876e729ad690feea4f52d",
+    "foundation/tests/bench/fixtures/a-server-that-stops.ts": "d09f70083f633b3008ac847ba510a0344b84a81e",
+    "foundation/tests/bench/fixtures/a-session-nobody-guards.ts": "5375ad073ad38645d97720be968b50e8e7487747",
+    "foundation/tests/bench/fixtures/a-sibling-sign-in-service.ts": "6475e9bc115be01f3741b2c5a77d00286d3f7d7c",
+    "foundation/tests/bench/fixtures/hold-lock.ts": "a842cd19538ae5e8cad6008ccaf9eb66939315f2",
+    "foundation/tests/bench/fixtures/ordered-steps.ts": "07088bb49343ee18cdd1a061dc487cee35151b38",
+    "foundation/tests/bench/fixtures/package-sources.ts": "ec954b67914283b1e9cbe200a038e073124389c6",
+    "foundation/tests/bench/fixtures/real-bench.ts": "3bd80d0b56c7db62b587712c6b2a76ebb9d0998d",
+    "foundation/tests/bench/fixtures/refusal-of.ts": "09d4f6c05b970270559cad23d5d9d3d383a4b35d",
+    "foundation/tests/bench/fixtures/say-default-paths.ts": "2eda079d2b2ce464a5473c5b60fcd1fa223b4410",
+    "foundation/tests/bench/fixtures/the-callers-shell.ts": "64b2a41901304499a777a73f6e237a7f197907a8",
+    "foundation/tests/bench/fixtures/the-ceo-step-proved.ts": "11b86b70f75d9d5ef4be6cceb98335848323745b",
+    "foundation/tests/bench/fixtures/the-ceo-step.ts": "41fcae760204e35e404ef74e46efefbfe569c510",
+    "foundation/tests/bench/fixtures/the-names-the-server-sees.ts": "9f39f78af6e6e961ac5567987dd89bff43121190",
+    "foundation/tests/bench/fixtures/unchecked-removals.ts": "f8ae8015a0983528c85258a1f2b122bf1cefec60",
+    "foundation/tests/bench/fixtures/where-a-connect-stopped.ts": "3a457c08bcf6eba69a07a027bd7c48a5e0a864bd",
+    "foundation/tests/broadcast/fixtures/delivery-listeners.ts": "fdd34a53f61b385bea47a3d86eb38f9dd2998c14",
+    "foundation/tests/broadcast/fixtures/delivery-scene.ts": "b5e2e4be0d5cc08d394ffdb229988e8d542cd719",
+    "foundation/tests/broadcast/fixtures/delivery-senders.ts": "d1be3f3c7994ba6028185fd7023120739fc61373",
+    "foundation/tests/broadcast/fixtures/delivery-subscriber.ts": "a6cdc144faeb31c6691a53a64a08e7f12864b4f5",
+    "foundation/tests/broadcast/fixtures/delivery-watch.ts": "cf4275fe1b6368782f5483509ad49876c8b6f84f",
+    "foundation/tests/broadcast/fixtures/the-clients.ts": "61bef42b74265e09165a571a71a7107a9039b71e",
+    "foundation/tests/broadcast/fixtures/the-door.ts": "d27a2dbb959e7ce5b06ffeca13fc25dbf53052ce",
+    "foundation/tests/chain/fixtures/a-run-in-its-own-process.ts": "c7b305c6eb8551d997855aa2bb15c27ac5931749",
+    "foundation/tests/chain/fixtures/by-hand.ts": "27c839f7a9dfbf0d77fec4fcc3d11c40dba7c16b",
+    "foundation/tests/chain/fixtures/chain-files.ts": "df35f0ef85e4539c6e3b80d2994f3f2a773cb7aa",
+    "foundation/tests/chain/fixtures/chain-on-disk.ts": "63e37be2666bec3d664d68c7a2c017f2b5731d4e",
+    "foundation/tests/chain/fixtures/command.ts": "79d67190dcc6f8b53fb9b2529181d79bf0655a24",
+    "foundation/tests/chain/fixtures/looking.ts": "8ef727b11eec523c3a6108af72d349c052de2f4c",
+    "foundation/tests/chain/fixtures/refusal.ts": "5ebb6eaf5fe0c1d40837bd042f70388726f563b0",
+    "foundation/tests/chain/fixtures/running.ts": "d8228cb810af51a841060986bb949bb07d032dfd",
+    "foundation/tests/chain/fixtures/throwaway-database.ts": "dd042f8d21b5fb799bab51bf51521b90b24c520e",
+    "foundation/tests/fixed/fixtures/one-row-of-each.ts": "f56cc77b3c5e88e781b8f43829eaa117f3fbb01c",
+    "foundation/tests/fixed/fixtures/reading-the-catalogue.ts": "41252cc9b5fc98d68090ebeb7e191f031929e6c4",
+    "foundation/tests/fixed/fixtures/the-guards-road.ts": "2b1c942fe30b666d572db4c25358f91f8138cd8d",
+    "foundation/tests/fixed/fixtures/the-root.ts": "f4dfafb970a08ea62920a158c77d0f519490e5af",
+    "foundation/tests/identity/fixtures/the-baseline.ts": "d5ae08a02ba6c9977b161938f0cdfb677ad05222",
+    "foundation/tests/identity/fixtures/the-platform.ts": "6b707a4b0bf15ab627fcf8515abf6487a84be696",
+    "foundation/tests/identity/fixtures/the-start-up-list.ts": "58969a67d6437cd25384315678d2b1d77e972efd",
+    "foundation/tests/identity/fixtures/the-topic-clients.ts": "e12589ba9fbe70353021e15c11a832bd43a7760b",
+    "foundation/tests/law/cases/at-once.ts": "c93b832939858367d3a69f4f1c35024ae85cea68",
+    "foundation/tests/law/cases/dependencies.ts": "15a30393c1cfc2061e6b925ca98ad54ad33f73e8",
+    "foundation/tests/law/cases/fixed.ts": "42294692c2baaa9d8cbb0568029d95bed23c6c02",
+    "foundation/tests/law/cases/guard.ts": "68738dd414477579b56630054de85946abfd0e16",
+    "foundation/tests/law/cases/owner.ts": "8014d75214297f21bc27f6cfa187fe08e46c8129",
+    "foundation/tests/law/cases/pairs.ts": "fe55fb57757361473ef168821570d40412e132f5",
+    "foundation/tests/law/cases/questions.ts": "13f3f75f354cf86a7e5893f06e1b002c94d7d201",
+    "foundation/tests/law/cases/rows.ts": "9627693d1f9492bd4700af3b822ad45690b3d602",
+    "foundation/tests/law/cases/story.ts": "9d46ce43df4bdd9dce4d8627af2480251fa12317",
+    "foundation/tests/law/cases/writer.ts": "ae7637c14529305ff4ab1b4066cbffc7958f0946",
+    "foundation/tests/law/fixtures/evidence.ts": "af38cef71fc00a63823bd4e36a31a0231d06c86d",
+    "foundation/tests/law/fixtures/moves.ts": "f4809ea82effc61039d5f41a13af5625ccae70a0",
+    "foundation/tests/law/fixtures/source.ts": "f2c8f7c76096bf02d4f6ee8dacd54895c290e503",
+    "foundation/tests/law/fixtures/work.ts": "cd03d7ea6ad1453188d9f1f8a120848c2f44d1ec",
+    "foundation/tests/law/on-a-fresh-instance.test.ts": "ae7160b89a28ec1350777775611b4bd1e107ec34",
+    "foundation/tests/law/without-the-bench.test.ts": "63f8076e106eb1f91f9f43e238662a5903ca6161",
+    "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
+    "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
+    "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
+    "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
+    "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
+    "foundation/tests/roles/fixtures/tcp-logins.ts": "dc5f5391f93b3ba8b70619b1dae6ebfe0fb0ff7c",
+    "foundation/tests/roles/fixtures/the-logins-file.ts": "191455e7391e08f6aaf389d4b35e55321d024c3c",
+    "foundation/tests/roles/fixtures/the-run.ts": "365a3c6d83e4ac1b302d43ff520784a410e55132",
+    "foundation/tests/separation/fixtures/attempts-catalogue.ts": "c5101873e1d89412a228ea2fe90c15f6175e2682",
+    "foundation/tests/separation/fixtures/attempts-cells.ts": "8e0074a29139d69404fa66ae7ee81d65185a45b3",
+    "foundation/tests/separation/fixtures/attempts-classes.ts": "032db1d9ed00eaaeb739952c10c3af771ad04cbd",
+    "foundation/tests/separation/fixtures/attempts-fixtures.ts": "9bf97e9c27bc7277162a4ab6bce80d576142e611",
+    "foundation/tests/separation/fixtures/attempts-forms.ts": "496822fd61d132ae67ed7f7636ad6af37ff0d211",
+    "foundation/tests/separation/fixtures/attempts-other-databases.ts": "7cb91d5dc274b7b636559b1372ae8bb1127a3662",
+    "foundation/tests/separation/fixtures/attempts-outside.ts": "abc23a3f4935dd91edadd9e836397801d55dfdd5",
+    "foundation/tests/separation/fixtures/attempts-sweep.ts": "ea26c8fa7381d420702de7da4c01435d006b21bf",
+    "foundation/tests/separation/fixtures/text-check.ts": "4a43438041b7915becbc57531301ac25f407b473",
+    "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
+    "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
+    "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
+    "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
+    "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
+    "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
+    "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
+    "foundation/tests/tells/fixtures/the-keeper.ts": "b5e87da172c3b3797236275eb8539683f8550216",
+    "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
+    "foundation/tests/tells/fixtures/the-root.ts": "c7861d22615ca642e395e161330c9d4439c14993",
+    "foundation/tests/tells/fixtures/the-rows.ts": "d2baba1b7c5663934470524868976d561d912909",
+    "foundation/tests/tells/fixtures/the-writer.ts": "61071bb916af1f05b9df5aba4c15bf05b3553f7d",
+    "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
+    "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
+    "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "512314e503bd9e532d8370af8260242671a66d62",
+    "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
+    "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
+    "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
+    "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
+  },
+  "scripts": {
+    "foundation:additions": "node foundation/additions/src/cli.ts",
+    "foundation:bench": "node foundation/bench-command/src/cli.ts",
+    "foundation:chain": "node foundation/chain/src/cli.ts",
+    "foundation:instance": "node foundation/bench/src/cli.ts",
+    "foundation:lock": "node foundation/lock/src/cli.ts lock",
+    "foundation:seat-trial": "node foundation/seat/src/trial.ts",
+    "foundation:test": "vitest run --config foundation/tests/vitest.config.ts",
+    "foundation:typecheck": "tsc -p foundation/tsconfig.json",
+    "foundation:verify": "node foundation/lock/src/cli.ts verify"
+  },
+  "cases": [
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "Fresh instance",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "Instance down",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L1 Job scope, type, book, words, times and generated own",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L10 Direct event scope checks and composite references",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L10 Narrowest scope, one private look and the three earlier scopes",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L10 Redundant ancestors and missing rows send nothing",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L11 Four real logins denied at schema or object",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L11 His signed-in HTTP calls find both doors and receive 403 42501",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L12 Screening to close, a failed check and rework, then the cap road",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L2 Part origins, reasons, rules, mandatory checks, seats, scope and words",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L3 Dependencies stay inside one job and cannot be changed or removed",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L3 L4 Seven complete triggers and every foreign key of 0016",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L4 Jobs fixed by column, mutable fields and removal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L4 Parts fixed by column, mutable fields and removal",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 L10 L11 Sole signatures, owners and privileges",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 Misplaced guard refuses timing, level, operation and arity",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 Wait alone, wrong or missing on, and on outside waiting",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 job birth, direct status, number alone, unrelated update and replica",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 job current and smaller event numbers cannot be reused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 job earlier, concurrent and future-dated committed events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 job owner limit, same transaction including savepoint and nested block",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 job word, row, family and from each bind the event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 part birth, direct status, number alone, unrelated update and replica",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 part current and smaller event numbers cannot be reused",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 part earlier, concurrent and future-dated committed events",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 part owner limit, same transaction including savepoint and nested block",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L5 part word, row, family and from each bind the event",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 All 64 job pairs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Choice holds delivery, all five waits resume without a record until their owning pieces",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Delivery with mandatory and optional work, including no parts",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Job isolation before missing row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Job malformed calls, missing row and unknown actor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Job row before a decision about its status",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Job shape before isolation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Mandatory failure before open optional work",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Pair before delivery conditions",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L6 Unclear jobs cannot route but can fail or be cancelled",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 All 36 part pairs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 All targets freeze after delivery, close, cancellation and failure",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Broken dependency prevents return until repaired",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Ended job before pair",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Failure and cap block the chain and side branch in ID order",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Last dependency readies, return withdraws readiness",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Pair before readiness",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Part isolation before missing row",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Part malformed calls, missing row and unknown actor",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Part row before a decision about its status",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Part shape before isolation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Readiness on all three roads, including a late dependency",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L7 Return while a consumer works, is done, failed, waiting or blocked",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 An event naming a held job finishes before release",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 Delivery waits for completion commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 Delivery waits for completion rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 Job waits for routing commit",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 Job waits for routing rollback",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 Part waits without holding its row and sees cancellation",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 Second completion alone readies the shared dependent",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 job refuses REPEATABLE READ and other non-READ COMMITTED levels",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "L8 part refuses REPEATABLE READ and other non-READ COMMITTED levels",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — jobs, parts and the law"
+      ],
+      "name": "Real chain and four logins",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L5 A one-byte difference changes the first form",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L5 The first form in 0016 equals the function file",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L6 L7 Event comparison rejects planted changes to a cascade",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 All thirteen words stay with their own door",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 Missing files turn the reading red",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 Protected SET targets in functions and schema, including upsert and MERGE",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 Real files present, one door per family and static SQL",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 Static SQL, comments, other columns and other schemas",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/law/without-the-bench.test.ts",
+      "suite": [
+        "piece 20 — the law without the bench"
+      ],
+      "name": "L9 The catalogue has exactly the thirteen move words",
+      "count": 1
+    }
+  ]
+}

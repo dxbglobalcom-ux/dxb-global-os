@@ -1,0 +1,133 @@
+import { expect } from "vitest";
+import { checkFailure, constraint, jobTopic, looks, numberOf, read, refused, rejection, type RecordOfWork } from "./evidence.ts";
+import { needs, part, type Call, type Work } from "./work.ts";
+
+export type Family = "job" | "part";
+export type Move = { id: string; from: string; to: string; on?: string };
+export const move = (id: string, from: string, to: string, on?: string): Move => ({ id, from, to, on });
+
+export function ask(family: Family, id: string | null, to: string | null, actor: string | null, on: string | null = null): Call {
+  return family === "job"
+    ? ["select os.job_transition($1::uuid,$2::text,$3::uuid,$4::text) as made", [id, to, actor, on]]
+    : ["select os.part_transition($1::uuid,$2::text,$3::uuid) as made", [id, to, actor]];
+}
+
+export function failure(family: Family, rule: string) {
+  const door = `os.${family}_transition:`;
+  if (rule === "events_actor_id_fkey") return constraint("23503", rule);
+  return rule === "22023" ? { code: rule, prefix: door } : { code: "OS001", prefix: door + " " + rule + ":" };
+}
+
+export async function denied(w: Work, family: Family, call: Call, rule: string, isolation?: string) {
+  const expected = failure(family, rule);
+  if (!isolation) {
+    await refused(w, call, expected);
+    return;
+  }
+  const before = await read(w);
+  await w.owner.query("begin isolation level " + isolation);
+  try {
+    checkFailure(await rejection(w.owner, call), expected);
+  } finally {
+    await w.owner.query("rollback");
+  }
+  expect(await read(w)).toEqual(before);
+}
+
+export const jobDenied = (w: Work, id: string, to: string, rule: string, on?: string) =>
+  denied(w, "job", ask("job", id, to, w.actor, on), rule);
+export const partDenied = (w: Work, id: string, to: string, rule: string) =>
+  denied(w, "part", ask("part", id, to, w.actor), rule);
+
+export function invariant(record: RecordOfWork) {
+  const statuses = new Map(record.parts.map((p) => [p.id, p.status]));
+  for (const edge of record.edges) {
+    if (["working", "done", "ready"].includes(String(statuses.get(edge.part_id)))) {
+      expect(statuses.get(edge.needs_id), `${edge.part_id} needs ${edge.needs_id}`).toBe("done");
+    }
+  }
+}
+
+// The caller supplies the entire set of moves, including the status left by
+// each. The database supplies only the numbers and the instants.
+export function checkMove(before: RecordOfWork, after: RecordOfWork, actor: string, made: number,
+  family: Family, asked: Move, unasked: Move[] = []) {
+  const expected = structuredClone(before);
+  const added = after.events.filter((e) => !before.events.some((old) => old.id === e.id));
+  const order = [asked, ...unasked.slice().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)];
+  expect(added).toHaveLength(order.length);
+  expect(added[0].id).toBe(made);
+  for (const [i, change] of order.entries()) {
+    const { id, from, to, on } = change;
+    const isJob = family === "job" && i === 0;
+    const row = (isJob ? expected.jobs : expected.parts).find((r) => r.id === id);
+    if (!row) throw new Error("no source row " + id);
+    expect(row.status, id).toBe(from);
+    const parent = isJob ? row : expected.jobs.find((j) => j.id === row.job_id);
+    if (!parent) throw new Error("no job of " + id);
+    const event = added[i].id;
+    if (row.status_event_id !== null) expect(event).toBeGreaterThan(Number(row.status_event_id));
+    row.status = to;
+    row.status_event_id = event;
+    if (isJob) row.waits_on = on ?? null;
+    expected.events.push({
+      id: event, type: (isJob ? "job." : "part.") + to, actor_id: actor, happened_at: expect.any(String),
+      company_id: parent.company_id, client_id: parent.client_id, own: parent.client_id === null,
+      job_id: parent.id, part_id: isJob ? null : id, look_failed: null,
+      payload: { from, ...(on ? { on } : {}), ...(i ? { after: asked.id } : {}) },
+    });
+    if (i === 0) looks(before, after, jobTopic(String(parent.id)), order.length);
+  }
+  expected.looks = after.looks;
+  expect(after, `${family} ${asked.from} → ${asked.to}`).toStrictEqual(expected);
+  invariant(after);
+}
+
+export async function taken(w: Work, family: Family, asked: Move, others: Move[] = [], actor = w.actor) {
+  const before = await read(w);
+  const made = await numberOf(w.owner, ask(family, asked.id, asked.to, actor, asked.on));
+  checkMove(before, await read(w), actor, made, family, asked, others);
+}
+
+export const jobMove = (w: Work, id: string, from: string, to: string, on?: string) =>
+  taken(w, "job", move(id, from, to, on));
+export const partMove = (w: Work, id: string, from: string, to: string, ...others: Move[]) =>
+  taken(w, "part", move(id, from, to), others);
+
+// Routes to sources, independent of the two verdict tables.
+const JOB_ROADS: Record<string, string[]> = {
+  received: [], routed: ["routed"], working: ["routed", "working"], waiting: ["routed", "waiting"],
+  delivered: ["routed", "working", "delivered"], closed: ["routed", "working", "delivered", "closed"],
+  failed: ["failed"], cancelled: ["cancelled"],
+};
+
+export async function reachJob(w: Work, id: string, status: string) {
+  let from = "received";
+  for (const to of JOB_ROADS[status]) {
+    await jobMove(w, id, from, to, to === "waiting" ? "choice" : undefined);
+    from = to;
+  }
+}
+
+const PART_ROADS: Record<string, string[]> = {
+  waiting: [], ready: ["ready"], working: ["ready", "working"],
+  done: ["ready", "working", "done"], failed: ["ready", "working", "failed"],
+};
+
+export async function reachPart(w: Work, id: string, status: string) {
+  let from = "waiting";
+  for (const to of PART_ROADS[status]) {
+    await partMove(w, id, from, to);
+    from = to;
+  }
+}
+
+// Leave the cause failed. Where a blocked source may return, the case
+// repairs that cause through its own door before asking for the return.
+export async function block(w: Work, parent: string, id: string) {
+  const cause = await part(w, parent, { mandatory: false });
+  await needs(w, parent, id, cause);
+  await reachPart(w, cause, "working");
+  await partMove(w, cause, "working", "failed", move(id, "waiting", "blocked"));
+  return cause;
+}
