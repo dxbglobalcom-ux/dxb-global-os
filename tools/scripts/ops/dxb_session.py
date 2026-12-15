@@ -10,6 +10,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import threading
 import time
 
 from dxb_continuity import Conflict, Registry, ROOT, identity
@@ -19,17 +20,66 @@ from dxb_standby import fable_prompt, wake_standby
 
 
 RUNTIME = Path(f"/run/user/{os.getuid()}/dxb-astra")
+REGISTRY_ERRORS = (Conflict, KeyError, ValueError, OSError, sqlite3.Error)
+FROZEN = ("Offer unaccepted. The offered job is frozen. Verify receipt and acceptance by the "
+          "exact recipient or cancel the offer as sender after checking their status. Do not write that job.")
+UNAVAILABLE = "Local handoff status unavailable. Verify ownership before writing."
+
+
+def active_goal(sid):
+    """Bound even socket writes. Only the exact thread's active goal can extend a turn."""
+    deadline = time.monotonic() + 0.75
+    active = False
+
+    def probe():
+        nonlocal active
+        try:
+            from websockets.sync.client import unix_connect
+            path = Path.home() / ".codex/app-server-control/app-server-control.sock"
+            if os.environ.get("DXB_ASTRA_INTERACTIVE") == "1":
+                path = RUNTIME / "interactive.sock"
+            init = {"clientInfo": {"name": "dxb_session", "version": "1"},
+                    "capabilities": {"experimentalApi": True, "requestAttestation": False}}
+            with unix_connect(str(path), open_timeout=0.4, close_timeout=0.05, proxy=None) as ws:
+                for number, (method, params) in enumerate((
+                        ("initialize", init), ("thread/goal/get", {"threadId": sid})), 1):
+                    ws.send(json.dumps(dict(id=number, method=method, params=params)))
+                    while True:
+                        left = deadline - time.monotonic()
+                        if left <= 0:
+                            return
+                        reply = json.loads(ws.recv(timeout=left))
+                        if type(reply.get("id")) is int and reply["id"] == number and "method" not in reply:
+                            break
+                    if "error" in reply:
+                        return
+                    if number == 1:
+                        ws.send(json.dumps({"method": "initialized", "params": {}}))
+                goal = reply["result"]["goal"]
+                active = bool(goal and goal["threadId"] == sid and goal["status"] == "active")
+        except Exception:
+            # Missing client, disconnected server and malformed responses cannot grant a continuation.
+            return
+
+    try:
+        worker = threading.Thread(target=probe, daemon=True)
+        worker.start()
+        worker.join(max(0, deadline - time.monotonic()))
+        return not worker.is_alive() and active
+    except RuntimeError:
+        return False
 
 
 def check_break(band):
     if band >= 60:
-        timing = "No new phase. Continue only operations already underway to a safe stopping point."
+        timing = "No new phase. Finish the current phase to its clean break."
     elif band >= 55:
         timing = "Urgent. Hand over at the first clean break by 60%. Do not start another phase."
     else:
         timing = ("Prepare now with ~/.local/bin/dxb-astra-handoff prepare. "
                   "Use the first clean break from 50% to 60%. Prefer 55–60% only if no earlier break exists.")
-    return (f"Handover pending. {timing} Check ownership and dxb-team3 §7. At the first clean break "
+    return (f"Handover pending. For assigned work only, check ownership and dxb-team3 §7. {timing} "
+            "If assigned and unregistered, claim the job before handover. At the first clean break "
             "with unfinished work, follow handover.md on the phone-connected server. Verify receipt "
             "and acceptance by the exact successor. Never interrupt an operation or assume authority. "
             "Respect stops and approvals. If waiting, report the blocker and stop.")
@@ -55,7 +105,7 @@ def check_stop(data, registry, owner, sid):
     if data.get("stop_hook_active") is not False or not turn:
         return
     with ExitStack() as stack:
-        hint, marker = handover_hint(sid, stack, registry)
+        hint, marker = handover_hint(sid, stack)
         band = prior_band(sid)
         if not hint and not band:
             return
@@ -65,31 +115,45 @@ def check_stop(data, registry, owner, sid):
         last.seek(0)
         if last.read() == turn:
             return
-        if not any(j["phase"] == "active" for j in registry.snapshot(owner=owner).values()):
+        try:
+            phases = {j["phase"] for j in registry.snapshot(owner=owner).values()}
+        except REGISTRY_ERRORS:
+            phases = {"unknown"}
+        if "active" not in phases and ("offered" in phases or not active_goal(sid)):
             return
-        print(json.dumps({"decision": "block", "reason": hint or check_break(band)}), flush=True)
+        reason = hint or check_break(band)
+        if "offered" in phases:
+            reason = FROZEN + " For other active assignments: " + reason
+        if "unknown" in phases:
+            reason = UNAVAILABLE + " " + reason
+        print(json.dumps({"decision": "block", "reason": reason}), flush=True)
         last.truncate(0)
         last.write(turn)
         if marker:
             marker()
 
 
-def handover_hint(sid, stack, registry=None):
+def handover_hint(sid, stack):
     """Reserve this session's reminder only for the duration of output."""
     try:
         path = RUNTIME / (sid + ".json")
-        if not -5 <= time.time() - path.stat().st_mtime < 45:
-            return "", None
-        state = json.loads(path.read_text())
-        pct = state.get("used_pct") if isinstance(state, dict) else None
-        if type(pct) not in (int, float) or not 50 <= pct <= 100:
+        if not path.is_file():
             return "", None
         marker = RUNTIME / f"{sid}.handover-50"
         # The footer can be replaced while hooks overlap. Lock a stable file per session.
         lock = stack.enter_context((RUNTIME / f"{sid}.handover.lock").open("a"))
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        # Existing one-shot markers are empty. Track the highest five-point band
-        # reached by a long turn in the same file, under the same advisory lock.
+        # Keep the reading and its age together if the status line replaces the file.
+        with path.open() as stream:
+            if not -5 <= time.time() - os.fstat(stream.fileno()).st_mtime < 45:
+                return "", None
+            state = json.load(stream)
+        pct = state.get("used_pct") if isinstance(state, dict) else None
+        if type(pct) not in (int, float) or not 0 <= pct <= 100:
+            return "", None
+        if pct < 50:
+            marker.unlink(missing_ok=True)
+            return "", None
         band = int(pct // 5) * 5
 
         def delivered():
@@ -98,10 +162,7 @@ def handover_hint(sid, stack, registry=None):
                 out.write(str(band))
 
         if marker.exists():
-            if not registry or band <= prior_band(sid):
-                return "", None
-            jobs = registry.snapshot(owner=identity("astra", sid))
-            if not any(job["phase"] == "active" for job in jobs.values()):
+            if band == prior_band(sid):
                 return "", None
             return f"Context {pct}%. {check_break(band)}", delivered
     except (OSError, ValueError):
@@ -162,9 +223,11 @@ def handle(client, data, registry):
             return
         unavailable = False
         try:
-            active = [v for v in registry.snapshot(owner=owner).values() if v["phase"] == "active"]
-        except (Conflict, KeyError, ValueError, OSError, sqlite3.Error):
-            active, unavailable = [], True
+            jobs = registry.snapshot(owner=owner).values()
+            active = [v for v in jobs if v["phase"] == "active"]
+            offered = any(v["phase"] == "offered" for v in jobs)
+        except REGISTRY_ERRORS:
+            active, offered, unavailable = [], False, True
         level = choose(prompt, leading=any(v["lane"] != "regular" for v in active))
         applied = apply_turn(sid, data.get("turn_id"), level)
         context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
@@ -173,9 +236,12 @@ def handle(client, data, registry):
             if (turn := turn_key(data)) and RUNTIME.is_dir():
                 (RUNTIME / f"{sid}.handover-stop").write_text(turn)
             return context[0], None
-        context.append("For assigned work, open dxb-team3 and register the job for handoff per continuity.md. "
-                       "Lead your assignment, delegate and verify. "
-                       "Check context between phases and during long turns.")
+        if offered:
+            context.append(FROZEN)
+        if not offered or active:
+            context.append("For assigned work, open dxb-team3 and register the job for handoff per continuity.md. "
+                           "Lead your assignment, delegate and verify. "
+                           "Check context between phases and during long turns.")
         if level == "xhigh":
             context.append("Keep management separate from writing. Use high for substantial writers.")
         if not unavailable:
@@ -185,19 +251,28 @@ def handle(client, data, registry):
             except (Conflict, ValueError, OSError, sqlite3.Error):
                 unavailable = True
         if unavailable:
-            context.append("Local handoff status unavailable. Verify ownership before writing.")
+            context.append(UNAVAILABLE)
         if hint := suggestions(prompt, registry.root):
             context.append(hint)
         return "\n".join(context), sid
     if event == "StopFailure" and client == "fable" and data.get("error") == "rate_limit":
         wake_standby(registry, owner, data.get("prompt_id"))
     elif event == "Stop":
-        registry.observe(owner, "stop")
+        try:
+            registry.observe(owner, "stop")
+        except REGISTRY_ERRORS:
+            if client != "astra":
+                raise
         if client == "astra":
             check_stop(data, registry, owner, sid)
     elif event == "PostToolUse":
-        warning = registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data),
-                                   data.get("prompt_id"))
+        try:
+            warning = registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data),
+                                       data.get("prompt_id"))
+        except REGISTRY_ERRORS:
+            if client == "astra":
+                return UNAVAILABLE, sid
+            raise
         if warning:
             return warning, None
         if client == "astra":
@@ -219,11 +294,19 @@ def main():
             return
         text, sid = result
         with ExitStack() as stack:
-            hint, marker = handover_hint(sid, stack, registry) if sid else ("", None)
-            if sid and not hint and data["hook_event_name"] == "UserPromptSubmit" and (band := prior_band(sid)):
-                jobs = registry.snapshot(owner=identity("astra", sid))
-                if any(job["phase"] == "active" for job in jobs.values()):
+            hint, marker = handover_hint(sid, stack) if sid else ("", None)
+            if sid and data["hook_event_name"] == "UserPromptSubmit":
+                if FROZEN in text:
+                    hint, marker = "", None
+                elif not hint and (band := prior_band(sid)):
                     hint = check_break(band)
+            elif hint:
+                try:
+                    jobs = registry.snapshot(owner=identity("astra", sid))
+                    if any(job["phase"] == "offered" for job in jobs.values()):
+                        hint = FROZEN
+                except REGISTRY_ERRORS:
+                    text = UNAVAILABLE
             if text or hint:
                 context = "\n".join(filter(None, (text, hint)))
                 print(json.dumps({"hookSpecificOutput": {"hookEventName": data["hook_event_name"],

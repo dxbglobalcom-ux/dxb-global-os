@@ -16,7 +16,7 @@ terminal without `resume`. Use `resume UUID` only to reconnect to the same conte
 1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. On Astra the workstation handler
    starts preparation at 50% and asks for handover at the first clean break through 60%.
    Aim for 55–60% when scheduling work. Do not pass an earlier clean break to reach 55%.
-   At 60% start no new phase. Secure work in progress and hand over without waiting for 65%.
+   At 60% start no new phase. Finish the current phase to its first clean break and hand over. There is no 65% target.
    Hook reminders depend on trust and a fresh footer or an earlier threshold marker. Check
    `/hooks` after changes. Missing reminders do not replace the lead's own checks. A threshold marker or a draft is not a receipt.
    Check the source goal and its remaining scope at the break. Include pending work in the note.

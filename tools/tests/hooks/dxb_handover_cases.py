@@ -3,10 +3,12 @@ from concurrent.futures import ThreadPoolExecutor
 import io
 import json
 import os
+import sqlite3
 import sys
 from unittest.mock import patch
 import uuid
 
+import dxb_session
 from dxb_session import main
 
 
@@ -59,21 +61,21 @@ class HandoverCases:
             list(pool.map(lambda _: main(), range(16)))
         self.assertIn("threshold 50%", json.loads(output.getvalue())["hookSpecificOutput"]["additionalContext"])
 
-    def test_long_turn_rechecks_only_at_new_five_point_highs_for_active_owner(self):
+    def test_long_turn_rechecks_each_new_five_point_band_even_without_a_registration(self):
         def tool(pct):
             self.footer.write_text(json.dumps({"used_pct": pct}))
             return self.event(self.a, "PostToolUse")
         self.assertIn("threshold 50%", tool(51))
-        self.assertEqual("", tool(55))
+        self.assertIn("Urgent", tool(55))
         self.run_job("claim", self.a, paths=["tools"], notes={"done": "evidence"})
-        self.assertIn("Urgent", tool(56))
+        self.assertEqual("", tool(56))
         self.assertEqual("", tool(59))
         self.assertIn("No new phase", tool(60))
         self.assertEqual("", tool(61))
         self.assertIn("No new phase", tool(65))
         self.assertEqual("", tool(65))
         self.run_job("close", self.a, checked=True)
-        self.assertEqual("", tool(91))
+        self.assertIn("No new phase", tool(91))
 
     def test_astra_context_is_local_and_warns_once_per_threshold(self):
         import time
@@ -101,8 +103,9 @@ class HandoverCases:
             self.assertEqual(event(), "")
             self.assertEqual(self.event(self.a, "Stop"), "")
 
+    @patch("dxb_session.active_goal", return_value=False)
     @patch("dxb_session.apply_turn", return_value=True)
-    def test_pending_handover_survives_footer_loss_until_job_changes_hands(self, _change):
+    def test_pending_handover_survives_footer_loss_until_job_changes_hands(self, _change, _goal):
         self.run_job("claim", self.a, paths=["tools"], notes={"next": "verify"})
         self.footer.with_suffix(".handover-45").touch()
         self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
@@ -122,12 +125,18 @@ class HandoverCases:
         self.run_job("ready", self.c)
         offer = self.run_job("offer", self.a, to=self.c, checked=True)
         self.assertEqual("", stop(self.a))
+        frozen = self.event(self.a, "UserPromptSubmit", prompt="Continue")
+        self.assertIn("frozen", frozen)
+        self.assertIn("cancel", frozen)
+        self.assertNotIn("claim the job", frozen)
+        self.assertNotIn("register the job", frozen)
         self.run_job("accept", self.c, previous=self.a, revision=offer["revision"], checked=True)
         self.assertEqual("", stop(self.a))
         self.assertEqual("", stop(self.c))
-        self.assertNotIn("Handover pending", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
+        self.assertNotIn("frozen", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
 
-    def test_stop_crossing_threshold_is_one_check_per_turn_and_never_grants_ownership(self):
+    @patch("dxb_session.active_goal", return_value=False)
+    def test_stop_crossing_threshold_is_one_check_per_turn_and_never_grants_ownership(self, _goal):
         self.footer.write_text('{"used_pct":91}')
         self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
         self.run_job("claim", self.a, paths=["tools"], notes={"done": "test proof"})
@@ -145,3 +154,64 @@ class HandoverCases:
         self.assertIn("No new phase", self.event(self.a, "Stop", stop_hook_active=False))
         self.run_job("close", self.a, checked=True)
         self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_unregistered_reminders_and_only_active_goals_continue(self, _change):
+        for pct in (50, 55, 60):
+            self.footer.write_text(json.dumps({"used_pct": pct}))
+            hint = self.event(self.a, "PostToolUse")
+            self.assertIn("claim the job", hint)
+            if pct == 60:
+                self.assertIn("Finish the current phase to its clean break", hint)
+            self.footer.unlink()
+            self.assertIn("Handover pending", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
+            with patch("dxb_session.active_goal", return_value=False) as probe:
+                self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
+                probe.assert_called_once_with(self.footer.stem)
+            with patch("dxb_session.active_goal", return_value=True):
+                self.assertIn("clean break", self.event(self.a, "Stop", stop_hook_active=False))
+            self.assertEqual({}, self.reg.snapshot())
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_compaction_rearms_thresholds_and_clears_stop(self, _change):
+        self.run_job("claim", self.a, paths=["tools"])
+        self.footer.write_text('{"used_pct":61}')
+        self.assertIn("No new phase", self.event(self.a, "PostToolUse"))
+        self.footer.write_text('{"used_pct":52}')
+        self.assertNotIn("No new phase", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
+        self.footer.write_text('{"used_pct":24}')
+        self.assertEqual("", self.event(self.a, "Stop", stop_hook_active=False))
+        self.footer.unlink()
+        self.assertNotIn("Handover pending", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
+        self.footer.write_text('{"used_pct":50}')
+        self.assertIn("threshold 50%", self.event(self.a, "PostToolUse"))
+
+    @patch("dxb_session.apply_turn", return_value=True)
+    def test_registry_failures_keep_context_and_review(self, _change):
+        self.run_job("claim", self.a, paths=["tools"])
+        self.footer.write_text('{"used_pct":50}')
+        self.event(self.a, "PostToolUse")
+        with patch.object(self.reg, "snapshot", side_effect=sqlite3.Error):
+            hint = self.event(self.a, "UserPromptSubmit", prompt="Continue")
+            self.assertIn("unavailable", hint)
+            self.assertIn("Handover pending", hint)
+        with patch.object(self.reg, "observe", side_effect=sqlite3.Error):
+            self.footer.write_text('{"used_pct":55}')
+            self.assertIn("Urgent", self.event(self.a, "PostToolUse"))
+            self.assertIn("clean break", self.event(self.a, "Stop", stop_hook_active=False))
+
+    def test_probe_accepts_only_live_goal_for_queried_thread(self):
+        sid = self.footer.stem
+        with patch("websockets.sync.client.unix_connect") as connect:
+            ws = connect.return_value.__enter__.return_value
+            for thread, status, expected in [(sid, "active", True), (sid, "paused", False),
+                                              (sid, "blocked", False), (self.c.split("/")[1], "active", False)]:
+                ws.recv.side_effect = [json.dumps({"id": 1, "result": {}}),
+                                       json.dumps({"id": 2, "result": {"goal": {
+                                           "threadId": thread, "status": status}}})]
+                self.assertEqual(expected, dxb_session.active_goal(sid))
+                req = json.loads(ws.send.call_args.args[0])
+                self.assertEqual("thread/goal/get", req["method"])
+                self.assertEqual({"threadId": sid}, req["params"])
+            ws.recv.side_effect = TimeoutError
+            self.assertFalse(dxb_session.active_goal(sid))
