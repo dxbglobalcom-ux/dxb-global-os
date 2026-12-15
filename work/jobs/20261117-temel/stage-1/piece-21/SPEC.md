@@ -233,8 +233,8 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
        (`job_ended`); its life is an earlier one (`outage`); its agent is no longer active or no principal stands for
        him (`withdrawn`); four looks have passed since its beat (`lost`);
     3. it takes the job's row, then the run's, **passing over what others hold**, and reads again holding both; one
-       that no longer should end is passed over;
-    4. the answers: `ended`, with the run and the status its part stands in now — `working`, where its job had ended; `again` — some should end and all are held;
+       that no longer should end is passed over, and one whose parts somebody holds without the job too;
+    4. the answers: `ended`, with the run and the status its part stands in now — `working`, where its job had ended; `again` — some should have ended when it looked, and all are held;
        `none`. **It waits for nobody**, and the engine does not wait for it: on `again` it goes on with its claims and
        comes back at its next round (33).
     The engine calls it at its start and at least once a minute, until it answers anything but `ended`.
@@ -244,20 +244,25 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
     ended as `job_ended`, and one whose agent may no longer act as `withdrawn`**, whatever it asked: the late report is
     not taken, the caller is told, and no row is left open.
 16. **`os.fn_run_over(run uuid, outcome text)`** is the one place a run ends: `run_end` and `engine_sweep` call it and
-    nobody else writes an end. It holds the job's row, then the run's; writes the end; and gives the part its next
-    status through the law, with this run:
+    nobody else writes an end. **It takes the job's row, then the run's, itself** — a caller that holds them already
+    waits for nothing, and one of a later piece that does not cannot turn the order round — and reads everything after.
+    It returns one row: `ended_as`, the outcome written, and `became`, the status the part stands in then. It ends the
+    run or it refuses, never neither: a run already over is `run.not_current`, and `job_ended` said of a job that has
+    not ended is `22023`, for it would leave a part `working` with nobody. It gives the part its next status through the
+    law, with this run:
 
     | Outcome | The part |
     |---|---|
     | `done`, `failed` | the same word |
-    | `broken`, `lost` | one more in `attempts`; `blocked` when that reaches `cap`, otherwise as `outage` |
+    | `broken`, `lost` | one more in `attempts`, never past `cap`; `blocked` when that reaches `cap` — or stood there already, where his control lowered it under an open run —, otherwise as `outage` |
     | `outage`, `withdrawn` | `ready` — or `waiting`, where a dependency is no longer done |
     | `job_ended` | stays as it is: an ended job's parts are frozen (piece 20, decision 11); the job's topic is told "look" |
 
     Where the job has ended every outcome is written as `job_ended`.
 17. **One order of locks, for this piece and every later one**: the engine's row, the job's, the run's, the parts' in
     the order of their ids, then a run's attempts and calls. A door that needs only a later one takes only that; none
-    goes back, and none takes a row twice at two strengths. **Every call of a door is a transaction of its own** for
+    goes back, and none takes a row twice at two strengths (what a key's own check takes, `KEY SHARE`, disturbs none of
+    them). **Every call of a door is a transaction of its own** for
     the engine and the runner: no row is held across a model's call, a tool's or a process's start. Every door of this
     piece refuses a transaction that is not READ COMMITTED (`law.read_committed`).
 
@@ -319,6 +324,8 @@ answers stale parts and can leave a job locked (T-b); a function's `lock_timeout
 (T-c); the two guards on one table hold (T-d); a function that returns a table, and its ambiguous names (T-e); 89
 connections free (T-f); the engine's row under `for update` deadlocks with a claim (T-g); a frozen client's or
 server's locks stand for the whole sleep, and nothing on the server ends them (T-h).
+**At scale** (`evidence/scale.md`, 2026-12-16): with a hundred thousand finished runs a claim takes 2.3 ms and a sweep 0.6 —
+as with ten thousand; neither reads a finished run, and no further index earns its place.
 **Not measured:** how long a real seat is silent; what an attempt's tokens mean for each carrier (37).
 
 ## 4. The files
@@ -370,14 +377,19 @@ passed to a successor is refused at every door of the piece but the two that rec
 successor's run and part are as they were; the same after `engine_start` and before any sweep, after two starts, and
 taken again after a start that was rolled back. A job cancelled under a run, long before any fourth look: renewal,
 start and end each as its decision says; the sweep closes it at once, the part stays `working`, no loss is counted. An
-agent suspended under a run, the same. The sweep: one run at a call, its order, each answer.
+agent suspended under a run, the same. The sweep: one run at a call, its order, each answer; a loss that reaches the cap
+with parts behind it, and one of those parts held alone. **`fn_run_over` asked by itself**, through a door the case makes
+and removes: without the caller's locks, on a run that is over, `job_ended` on a job that lives. **A cap lowered under an
+open run:** the loss is written, the part blocked, and the runs behind it are swept.
 
 **C — at once**, sessions held at a barrier: two claims on one part; two on two parts of one job; a claim with the
 first job's row held — the second job's part is taken at once; with the only job held — `again` after the bound, the
 caller's `lock_timeout` as it was; a job whose last part was taken between the reading and the lock, with a wait and
 without one: `again` both times. Renewal against
 renewal, against the sweep, and the end against the sweep, each in both orders, the first committed and rolled back;
-two acts of one run that both renew in their transactions; an act against the job's cancelling and against the
+two acts of one run that both renew in their transactions; a claim that waits for its job while the engine starts anew:
+`engine.life_over`, no run; two ends of one run; an end that waits while its job is cancelled; two sweeps and two first
+starts; two jobs held — one wait, not two; an act against the job's cancelling and against the
 sweep; a claim against its job's cancelling, both orders. A start of the engine against a claim, a renewal, an end and
 a sweep of the old life, and against another start. **A sweep whose first run is held, by its job and by its row: it
 ends the next one, and a claim of another job goes on.** Two ends of one attempt.
@@ -425,6 +437,10 @@ with a part `working`: `0017` refused at that file, nothing changed.
 - **The database ends a run, not a process.** A worker that lost its run can no longer begin anything here; its seat is
   ended by the engine before a successor starts (33), and what it began outside is the outward path's (27, 41).
 - **A claim that committed and whose answer was lost** is a run nobody works: four looks later it is lost, and counts.
+- **The claim's second is one for each lock it queues for**: a second waiter on the same job stands behind the first
+  and then behind the holder, two seconds at the most. One loop claims (33).
+- **A table's own lock stops every door, the sweep too**: only a change of the schema takes one, and the engine is down
+  while a chain file is applied.
 - **A sleep between two looks of a machine that keeps falling asleep** can bring four looks close together in waking
   time; a living worker is then lost once, and that is one of three.
 - **Two engines under one login** fence each other: the second start makes the first one's runs an outage's. One unit,
@@ -443,17 +459,19 @@ BUILD.md's Done note with the side-by-side of the two codes; and §11's rows:
 
 | For | What this contract hands it |
 |---|---|
+| 22 | a desk entry that holds its run to its job by key needs a unique `(job_id, id)` on `os.runs` |
 | 22, 23, 26, 27, 39 | `fn_run_may_act` before every act, the job's row taken before it where the act needs the job; each door its own case of a run that is over |
+| 24, 40 | *what can be taken* stands twice in `run_claim`, before the lock and after it: a new condition goes into both |
 | 24 | the job's needs check is asked at `routed → working`, which the claim makes: its condition is a candidate's condition too, so that one job that lacks a tool never stops the claim of others; a part's `cap` and its 0 said at birth; an `own` part names its owner's agent and a `called` one another agent than its owner's, for the claim gives an unnamed part to any agent of its seat role |
 | 25 | the screening part has a run, so its job is routed before it is screened; nothing else of the job is opened until it is done |
-| 27 | the pause: an end word of its own that counts nothing, and what a part waits on |
-| 29 | a run that answers a turn (decision 2): both columns loosened, one check, its scope, topic and authority; the source message's key |
+| 27 | the pause: an end word of its own that counts nothing, and what a part waits on — changed together with its status, so `part_transition` and `fn_run_over` each take one more argument |
+| 29 | a run that answers a turn (decision 2): both columns loosened, one check, its scope, topic and authority; the source message's key; the sweep, `fn_run_may_act` and `fn_run_over` join the job and would pass such a run over in silence, the spend's and the call's "look" has no job's topic, and the one-open-run index holds nothing for an empty part |
 | 32, 39 | the runner renews every thirty seconds, says `broken` when its seat ends without an answer, and is bound in code to the one run it was started with — another run's id under the same login is its case; a call begins only after its row is committed; a tool refused to a seat is recorded by the outer door |
 | 33 | `engine_start` after the dead engine's seats are ended, its life carried to every claim and sweep; a seat started only after its claim is committed; the seat of a run the sweep ended is ended before the next claim; the sweep every thirty seconds, a minute at most, until it answers anything but `ended`; `again` never asked in a closed loop; the window's limit counted by the one loop that claims; a read of its own for what stands still — a ready part nobody can take, a due time, a `waiting` part that may be ready — with one standing alert; **a part the cap blocked (`attempts` at `cap`) is never returned by it, only one a dependency blocked**; when it wakes next, as a column of its row |
 | 34 | an open run is stranded where its job has ended, its life is an earlier one, or the liveness row of its `opened_by`'s login is overdue — asked in this order, so that a new engine's beat never shows a dead one's workers as working |
 | 35 | who works a part, since when and the last renewal from the open run; an attempt open under an ended run shown as not known |
-| 37 | the attempt's row committed before the provider is called, and an answer that was lost reconciled before it is asked again; what tokens mean for each carrier; the choice of a brain with its reason; `stub`; a subscription's quota; a provider that is down, told apart from a seat that broke, without a part taken again at once for ever |
-| 40 | the handover's end word, its run closed and the successor's a new one that counts nothing; the gate inside `run_end`'s `done`; a check never given to the agent that made what it checks — a condition of the claim's worker |
+| 37 | the attempt's row committed before the provider is called, and an answer that was lost reconciled before it is asked again; what tokens mean for each carrier; the choice of a brain with its reason — columns, the two guards said again, one argument more; `stub`; a subscription's quota; a provider that is down, told apart from a seat that broke, without a part taken again at once for ever |
+| 40 | the handover's end word, its run closed and the successor's a new one that counts nothing; the gate inside `run_end`'s `done`; a check never given to the agent that made what it checks — a condition of the claim's worker; an index of `tool_calls` by run, where the gate reads them |
 | stage 2 | his stop and the lane's capacity as the claim's first statements, by a fair lock; time under his stop an outage's; cancel reaching an open run; ageing in the order; the attempt's cost booked |
 
 ## 9. The contract's blind pass, and what was taken (2026-12-15)
@@ -478,3 +496,18 @@ a second; read against §5 by a hand of another maker (Opus 5.5, high) and by th
 right claim would have been red for holding a job it had passed over, and `nothing` in place of `again` was judged only
 where the claim had waited — and eleven smaller; seven were this contract's own unclear sentences, put right in decisions
 5, 6, 8, 10, 11, 14 and 21 and in §5 C. 177 cases after it.
+
+## 10. The two codes and their audit (2026-12-16)
+
+Two Astra sessions wrote the code apart from each other, at high and at max. **Both passed all 264 cases at their first
+run on the server.** Fable 5.2 (high), Opus 5.5 (max) and Sol (xhigh) read both at once, named A and B by lot
+(`build-audit/`). All three chose B, each for the same reason: its `fn_run_over` ends a run or refuses, where A's could
+end nothing without saying so and would have stranded a part on a false `job_ended`.
+**Taken into B:** `fn_run_over` takes its two locks itself and answers two columns (decision 16); a cap lowered under an
+open run no longer stops the sweep (16); one constraint's name after the house's; two untrue comments; the cases of §5 E
+and C that nobody had asked for, and the outcome words a message may not say.
+**Not taken, with the reason:** Sol's blocking finding, that the sweep waits where somebody holds a table's lock — true,
+and only a schema change takes one (§7); `again` said of a run renewed in that same instant — it costs one round; whose
+run it is asked before its lock — one service opens runs today, and a refusal frees the row at once; the key check's
+`KEY SHARE` as a second strength — it conflicts with none of ours.
+The cases the audit asked for: 36, by a session that saw no code — 213 in `foundation/tests/runs/`.

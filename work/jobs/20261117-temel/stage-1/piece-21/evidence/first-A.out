@@ -1,0 +1,86 @@
+ M db/functions/fn_event.sql
+ M db/functions/job_transition.sql
+ M db/functions/part_transition.sql
+?? db/functions/attempt_end.sql
+?? db/functions/attempt_start.sql
+?? db/functions/call_end.sql
+?? db/functions/call_start.sql
+?? db/functions/engine_start.sql
+?? db/functions/engine_sweep.sql
+?? db/functions/fn_run_may_act.sql
+?? db/functions/fn_run_over.sql
+?? db/functions/run_claim.sql
+?? db/functions/run_end.sql
+?? db/functions/run_renew.sql
+?? db/schema/0017-runs-and-the-claim.sql
+00bf45ffc61729e1414262af0b7498f46bbaf3233f3fdd3bf6ec35da1305b35a  -
+
+ RUN  v3.2.6 /home/dxb/dxb-p21-a/foundation/tests
+
+ ✓ law/without-the-bench.test.ts (13 tests) 268ms
+ ✓ runs/without-the-bench.test.ts (14 tests) 167ms
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+DXB_RUNS_SEED=2514629905
+
+(node:2767373) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+RUNS_TRIAL minutes=0.0200 claims_per_second=60.88
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Measure one failure across five hundred parts
+RUNS_FAILURE parts=500 result=failed blocked=499 milliseconds=122.0
+
+ ✓ runs/five-workers.test.ts (6 tests) 35301ms
+   ✓ piece 21 — five workers > Fresh instance  29237ms
+   ✓ piece 21 — five workers > Real chain and four logins  801ms
+   ✓ piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses  1460ms
+   ✓ piece 21 — five workers > C Measure one failure across five hundred parts  1871ms
+   ✓ piece 21 — five workers > Instance down  1588ms
+ ✓ law/on-a-fresh-instance.test.ts (74 tests) 42888ms
+   ✓ piece 20 — jobs, parts and the law > Fresh instance  28693ms
+   ✓ piece 20 — jobs, parts and the law > Real chain and four logins  786ms
+   ✓ piece 20 — jobs, parts and the law > L6 All 64 job pairs  954ms
+   ✓ piece 20 — jobs, parts and the law > L7 All 36 part pairs  1300ms
+   ✓ piece 20 — jobs, parts and the law > L6 Delivery with mandatory and optional work, including no parts  565ms
+   ✓ piece 20 — jobs, parts and the law > L7 Readiness on all three roads, including a late dependency  742ms
+   ✓ piece 20 — jobs, parts and the law > L7 All targets freeze after delivery, close, cancellation and failure  653ms
+   ✓ piece 20 — jobs, parts and the law > L11 His signed-in HTTP calls find both doors and receive 403 42501  3100ms
+   ✓ piece 20 — jobs, parts and the law > L12 Screening to close, a failed check and rework, then the cap road  353ms
+   ✓ piece 20 — jobs, parts and the law > Instance down  1554ms
+ ✓ runs/on-a-fresh-instance.test.ts (157 tests) 65151ms
+   ✓ piece 21 — runs, attempts and the claim > Fresh instance  28422ms
+   ✓ piece 21 — runs, attempts and the claim > Real chain and four logins  807ms
+   ✓ piece 21 — runs, attempts and the claim > E Missing and empty ids, invalid worker ends, shape before current life  408ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, done  315ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, failed  317ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, broken  321ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, sweep  325ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, done  330ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, failed  334ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, broken  342ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, sweep  339ms
+   ✓ piece 21 — runs, attempts and the claim > S Overlap, replacement, failed spend and unknown spend, one look per act  333ms
+   ✓ piece 21 — runs, attempts and the claim > S Four model statuses, only this seat's tool, model before replacement  307ms
+   ✓ piece 21 — runs, attempts and the claim > S End shapes, finite positive spend, each counter and the failure code  657ms
+   ✓ piece 21 — runs, attempts and the claim > S Owner writes another service's run, no act, spend or sweep crosses services  517ms
+   ✓ piece 21 — runs, attempts and the claim > C The one-second wait gives again and restores the caller's lock_timeout  1113ms
+   ✓ piece 21 — runs, attempts and the claim > C A timeout on the part is an error, never again  1119ms
+   ✓ piece 21 — runs, attempts and the claim > P Four real logins denied at the schema or the named table and private doors  1613ms
+   ✓ piece 21 — runs, attempts and the claim > P His signed-in HTTP session receives 403 42501 at each of fourteen doors and four tables  3404ms
+   ✓ piece 21 — runs, attempts and the claim > P Nine doors require READ COMMITTED and an actor, with shape before isolation and isolation before actor  1368ms
+   ✓ piece 21 — runs, attempts and the claim > P Empty ids precede isolation and actor, missing rows follow both  908ms
+   ✓ piece 21 — runs, attempts and the claim > R Engines — keys, life, looks and finite times  485ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — one open, number per part, identity, scope and references  496ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — seven ends, life, number, look and reversed times  455ms
+   ✓ piece 21 — runs, attempts and the claim > R run_attempts — words, paired end, failure, time, identity and references  791ms
+   ✓ piece 21 — runs, attempts and the claim > R tool_calls — words, paired end, failure, time, identity and references  1034ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts — zero counts, unknown spend, positive finite cost with currency  643ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes an ended run — fixed columns, end, beat and removal  499ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts and calls — fixed columns, every field written at the end and removal  909ms
+   ✓ piece 21 — runs, attempts and the claim > Instance down  1586ms
+
+ Test Files  5 passed (5)
+      Tests  264 passed (264)
+   Start at  23:30:09
+   Duration  144.77s (transform 279ms, setup 0ms, collect 476ms, tests 143.78s, environment 0ms, prepare 149ms)
+
