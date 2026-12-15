@@ -61,6 +61,8 @@ column os.departments 2 slug type text not-null t identity - generated - collati
 column os.departments 3 name type text not-null t identity - generated - collation - default -
 column os.event_types 1 slug type text not-null t identity - generated - collation - default -
 column os.events 1 id type bigint not-null t identity a generated - collation - default -
+column os.events 10 part_id type uuid not-null f identity - generated - collation - default -
+column os.events 11 own type boolean not-null f identity - generated s collation - default (client_id IS NULL)
 column os.events 2 happened_at type timestamp with time zone not-null t identity - generated - collation - default clock_timestamp()
 column os.events 3 type type text not-null t identity - generated - collation - default -
 column os.events 4 actor_id type uuid not-null t identity - generated - collation - default -
@@ -68,6 +70,7 @@ column os.events 5 company_id type uuid not-null f identity - generated - collat
 column os.events 6 client_id type uuid not-null f identity - generated - collation - default -
 column os.events 7 payload type jsonb not-null t identity - generated - collation - default -
 column os.events 8 look_failed type text not-null f identity - generated - collation - default -
+column os.events 9 job_id type uuid not-null f identity - generated - collation - default -
 column os.events_id_seq 1 last_value type bigint not-null t identity - generated - collation - default -
 column os.events_id_seq 2 log_cnt type bigint not-null t identity - generated - collation - default -
 column os.events_id_seq 3 is_called type boolean not-null t identity - generated - collation - default -
@@ -76,6 +79,23 @@ column os.job_types 2 slug type text not-null t identity - generated - collation
 column os.job_types 3 name_en type text not-null t identity - generated - collation - default -
 column os.job_types 4 name_tr type text not-null t identity - generated - collation - default -
 column os.job_types 5 owner_seat_role_id type uuid not-null t identity - generated - collation - default -
+column os.jobs 1 id type uuid not-null t identity - generated - collation - default -
+column os.jobs 10 value_tier type text not-null t identity - generated - collation - default -
+column os.jobs 11 priority type integer not-null t identity - generated - collation - default -
+column os.jobs 12 due_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.jobs 13 wake_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.jobs 14 not_after type timestamp with time zone not-null f identity - generated - collation - default -
+column os.jobs 15 status type text not-null t identity - generated - collation - default -
+column os.jobs 16 waits_on type text not-null f identity - generated - collation - default -
+column os.jobs 17 status_event_id type bigint not-null f identity - generated - collation - default -
+column os.jobs 2 company_id type uuid not-null t identity - generated - collation - default -
+column os.jobs 3 client_id type uuid not-null f identity - generated - collation - default -
+column os.jobs 4 own type boolean not-null f identity - generated s collation - default (client_id IS NULL)
+column os.jobs 5 job_type_id type uuid not-null f identity - generated - collation - default -
+column os.jobs 6 book_id type uuid not-null f identity - generated - collation - default -
+column os.jobs 7 came_through type text not-null t identity - generated - collation - default -
+column os.jobs 8 giver_id type uuid not-null t identity - generated - collation - default -
+column os.jobs 9 owner_id type uuid not-null t identity - generated - collation - default -
 column os.kinds 1 name type text not-null t identity - generated - collation - default -
 column os.kinds 2 label type text not-null t identity - generated - collation - default -
 column os.kinds 3 weight type double precision not-null t identity - generated - collation - default -
@@ -93,10 +113,28 @@ column os.models 2 maker_id type uuid not-null t identity - generated - collatio
 column os.models 3 maker_ref type text not-null t identity - generated - collation - default -
 column os.models 4 status type text not-null t identity - generated - collation - default -
 column os.models 5 tier type integer not-null f identity - generated - collation - default -
+column os.part_dependencies 1 part_id type uuid not-null t identity - generated - collation - default -
+column os.part_dependencies 2 needs_id type uuid not-null t identity - generated - collation - default -
+column os.part_dependencies 3 job_id type uuid not-null t identity - generated - collation - default -
 column os.parties 1 id type uuid not-null t identity - generated - collation - default -
 column os.parties 2 kind type text not-null t identity - generated - collation - default -
 column os.parties 3 name type text not-null f identity - generated - collation - default -
 column os.parties 4 erased_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.parts 1 id type uuid not-null t identity - generated - collation - default -
+column os.parts 10 seat_role_id type uuid not-null t identity - generated - collation - default -
+column os.parts 11 agent_id type uuid not-null f identity - generated - collation - default -
+column os.parts 12 wake_at type timestamp with time zone not-null f identity - generated - collation - default -
+column os.parts 13 not_after type timestamp with time zone not-null f identity - generated - collation - default -
+column os.parts 14 status type text not-null t identity - generated - collation - default -
+column os.parts 15 status_event_id type bigint not-null f identity - generated - collation - default -
+column os.parts 2 job_id type uuid not-null t identity - generated - collation - default -
+column os.parts 3 company_id type uuid not-null t identity - generated - collation - default -
+column os.parts 4 kind type text not-null t identity - generated - collation - default -
+column os.parts 5 origin type text not-null t identity - generated - collation - default -
+column os.parts 6 reason type text not-null f identity - generated - collation - default -
+column os.parts 7 rule type text not-null f identity - generated - collation - default -
+column os.parts 8 mandatory type boolean not-null t identity - generated - collation - default -
+column os.parts 9 lane type text not-null t identity - generated - collation - default -
 column os.platforms 1 slug type text not-null t identity - generated - collation - default -
 column os.principals 1 id type uuid not-null t identity - generated - collation - default -
 column os.principals 2 kind type text not-null t identity - generated - collation - default -
@@ -294,6 +332,7 @@ comment function os.fn_actor() 00001|door: the principal of the calling session,
 comment function os.fn_fixed() 00001|guard: the columns a trigger names are fixed once written, and an end is written once, never ahead
 comment function os.fn_is_ceo() 00001|door: whether the calling session is the CEO's — true or false, never nothing
 comment function os.fn_keep() 00001|guard: the statement its trigger names — UPDATE, DELETE, TRUNCATE — is refused for everyone
+comment function os.fn_moved() 00001|guard: a job or part changes status only with the event of that move in this transaction
 comment table os.agents 00001|the workers: an agent in one seat, with its seat role, its home department and its status — no persona
 comment table os.alerts 00001|what his eye is asked for: an alert names the one event it was raised for, and never leaves
 comment table os.book_tools 00001|the tools a version of a book names as what it needs
@@ -308,13 +347,16 @@ comment table os.contact_authorities 00001|which contact may speak for its party
 comment table os.contacts 00001|a party's people
 comment table os.departments 00001|the holding's cupboards of staff and of what they know: no head, no budget, nothing on a job's path
 comment table os.event_types 00001|vocabulary: the closed catalogue of what an event can say has happened
-comment table os.events 00001|what happened: one row for one happening a door records, kept whole for everyone — a gap in its numbers is a door that was undone, never a row removed
+comment table os.events 00001|what happened: one row for one happening a door records, kept whole for everyone — a gap in its numbers is no removal and names no door
 comment table os.job_types 00001|the job-type menu: a row per kind of job the holding takes, named in both locales, with the seat role that owns its jobs
+comment table os.jobs 00001|the work a company takes on, for a client or for itself, and the last move of that work
 comment table os.kinds 00001|vocabulary: kinds of parts
 comment table os.liveness 00001|life at rest: a row for each thing whose life is shown, written through its doors
 comment table os.model_makers 00001|the companies whose models the holding may run: a maker is a row
 comment table os.models 00001|the model register: a model under its maker, by the maker's own name for it, with its status and its tier
+comment table os.part_dependencies 00001|which other parts of the same job must finish before a part can start
 comment table os.parties 00001|everyone outside the holding that it deals with by name: one row per person or organisation, whichever of its companies meets it
+comment table os.parts 00001|the parts of a job, why each was opened and which must finish for delivery
 comment table os.platforms 00001|vocabulary: where an account can stand
 comment table os.principals 00001|who acts: a row for each human, service, agent and outsider, saying what it stands for
 comment table os.relationship_kinds 00001|vocabulary: what a company of the holding can have with a party
@@ -406,13 +448,19 @@ constraint os.departments departments_pkey type p deferrable f deferred f valida
 constraint os.departments departments_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.departments departments_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
 constraint os.event_types event_types_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
-constraint os.event_types event_types_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*(\\.[a-z][a-z0-9]*(_[a-z0-9]+)*)+$'::text))
+constraint os.event_types event_types_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*([.][a-z][a-z0-9]*(_[a-z0-9]+)*)+$'::text))
 constraint os.events events_actor_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (actor_id) REFERENCES os.principals(id) ON DELETE RESTRICT
 constraint os.events events_client_check type c deferrable f deferred f validated t def CHECK (((client_id IS NULL) OR (company_id IS NOT NULL)))
-constraint os.events events_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, client_id) REFERENCES os.clients(company_id, id)
-constraint os.events events_company_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id) REFERENCES os.companies(id)
+constraint os.events events_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, client_id) REFERENCES os.clients(company_id, id) ON DELETE RESTRICT
+constraint os.events events_company_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id) REFERENCES os.companies(id) ON DELETE RESTRICT
 constraint os.events events_happened_at_check type c deferrable f deferred f validated t def CHECK (isfinite(happened_at))
+constraint os.events events_job_check type c deferrable f deferred f validated t def CHECK (((job_id IS NULL) OR (company_id IS NOT NULL)))
+constraint os.events events_job_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, client_id) REFERENCES os.jobs(id, client_id) ON DELETE RESTRICT
+constraint os.events events_job_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, job_id) REFERENCES os.jobs(company_id, id) ON DELETE RESTRICT
+constraint os.events events_job_own_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, own) REFERENCES os.jobs(id, own) ON DELETE RESTRICT
 constraint os.events events_look_failed_check type c deferrable f deferred f validated t def CHECK ((look_failed ~ '^[0-9A-Z]{5}$'::text))
+constraint os.events events_part_check type c deferrable f deferred f validated t def CHECK (((part_id IS NULL) OR (job_id IS NOT NULL)))
+constraint os.events events_part_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id) REFERENCES os.parts(job_id, id) ON DELETE RESTRICT
 constraint os.events events_payload_check type c deferrable f deferred f validated t def CHECK (\nCASE\n    WHEN (jsonb_typeof(payload) = 'object'::text) THEN ((NOT jsonb_path_exists(payload, 'strict $.*?(@.type() == "object" || @.type() == "array")'::jsonpath)) AND (NOT jsonb_path_exists(payload, 'strict $.*?(@.type() == "string" && @ like_regex ".{65}" flag "s")'::jsonpath)) AND (octet_length((payload)::text) <= 1024))\n    ELSE false\nEND)
 constraint os.events events_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.events events_type_fkey type f deferrable f deferred f validated t def FOREIGN KEY (type) REFERENCES os.event_types(slug)
@@ -422,6 +470,26 @@ constraint os.job_types job_types_owner_seat_role_id_fkey type f deferrable f de
 constraint os.job_types job_types_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
 constraint os.job_types job_types_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.job_types job_types_slug_key type u deferrable f deferred f validated t def UNIQUE (slug)
+constraint os.jobs jobs_book_fkey type f deferrable f deferred f validated t def FOREIGN KEY (book_id, job_type_id) REFERENCES os.books(id, job_type_id) ON DELETE RESTRICT
+constraint os.jobs jobs_book_needs_a_type_check type c deferrable f deferred f validated t def CHECK (((book_id IS NULL) OR (job_type_id IS NOT NULL)))
+constraint os.jobs jobs_came_through_check type c deferrable f deferred f validated t def CHECK ((came_through = ANY (ARRAY['ceo'::text, 'client'::text, 'clock'::text, 'revenue'::text, 'owner'::text])))
+constraint os.jobs jobs_client_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, client_id) REFERENCES os.clients(company_id, id) ON DELETE RESTRICT
+constraint os.jobs jobs_company_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id) REFERENCES os.companies(id) ON DELETE RESTRICT
+constraint os.jobs jobs_company_id_key type u deferrable f deferred f validated t def UNIQUE (company_id, id)
+constraint os.jobs jobs_due_at_check type c deferrable f deferred f validated t def CHECK (isfinite(due_at))
+constraint os.jobs jobs_due_time_check type c deferrable f deferred f validated t def CHECK ((((wake_at IS NULL) OR isfinite(wake_at)) AND ((not_after IS NULL) OR ((wake_at IS NOT NULL) AND isfinite(not_after) AND (not_after >= wake_at)))))
+constraint os.jobs jobs_giver_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (giver_id) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.jobs jobs_id_client_key type u deferrable f deferred f validated t def UNIQUE (id, client_id)
+constraint os.jobs jobs_id_own_key type u deferrable f deferred f validated t def UNIQUE (id, own)
+constraint os.jobs jobs_inside_door_check type c deferrable f deferred f validated t def CHECK (((client_id IS NOT NULL) OR (came_through <> 'client'::text)))
+constraint os.jobs jobs_job_type_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_type_id) REFERENCES os.job_types(id) ON DELETE RESTRICT
+constraint os.jobs jobs_owner_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (owner_id) REFERENCES os.principals(id) ON DELETE RESTRICT
+constraint os.jobs jobs_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.jobs jobs_routed_has_a_type_check type c deferrable f deferred f validated t def CHECK (((status = ANY (ARRAY['received'::text, 'cancelled'::text, 'failed'::text])) OR (job_type_id IS NOT NULL)))
+constraint os.jobs jobs_status_check type c deferrable f deferred f validated t def CHECK ((status = ANY (ARRAY['received'::text, 'routed'::text, 'working'::text, 'waiting'::text, 'delivered'::text, 'closed'::text, 'cancelled'::text, 'failed'::text])))
+constraint os.jobs jobs_status_event_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (status_event_id) REFERENCES os.events(id) ON DELETE RESTRICT
+constraint os.jobs jobs_value_tier_check type c deferrable f deferred f validated t def CHECK ((value_tier = ANY (ARRAY['simple'::text, 'normal'::text, 'valuable'::text])))
+constraint os.jobs jobs_waits_on_check type c deferrable f deferred f validated t def CHECK ((((status = 'waiting'::text) = (waits_on IS NOT NULL)) AND ((waits_on IS NULL) OR (waits_on = ANY (ARRAY['need'::text, 'ruling'::text, 'choice'::text, 'approval'::text, 'release'::text])))))
 constraint os.kinds kinds_pkey type p deferrable f deferred f validated t def PRIMARY KEY (name)
 constraint os.liveness liveness_failure_check type c deferrable f deferred f validated t def CHECK ((((NOT (observed IS DISTINCT FROM 'failed'::text)) = (failure IS NOT NULL)) AND (failure <> ''::text)))
 constraint os.liveness liveness_id_check type c deferrable f deferred f validated t def CHECK ((id <> ''::text))
@@ -442,10 +510,31 @@ constraint os.models models_pkey type p deferrable f deferred f validated t def 
 constraint os.models models_ref_check type c deferrable f deferred f validated t def CHECK (((maker_ref <> ''::text) AND (maker_ref !~ '[[:space:]]'::text)))
 constraint os.models models_status_check type c deferrable f deferred f validated t def CHECK ((status = ANY (ARRAY['testing'::text, 'active'::text, 'banned'::text, 'retired'::text])))
 constraint os.models models_tier_check type c deferrable f deferred f validated t def CHECK ((tier > 0))
+constraint os.part_dependencies part_dependencies_needs_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, needs_id) REFERENCES os.parts(job_id, id) ON DELETE RESTRICT
+constraint os.part_dependencies part_dependencies_other_check type c deferrable f deferred f validated t def CHECK ((part_id <> needs_id))
+constraint os.part_dependencies part_dependencies_part_fkey type f deferrable f deferred f validated t def FOREIGN KEY (job_id, part_id) REFERENCES os.parts(job_id, id) ON DELETE RESTRICT
+constraint os.part_dependencies part_dependencies_pkey type p deferrable f deferred f validated t def PRIMARY KEY (part_id, needs_id)
 constraint os.parties parties_erased_check type c deferrable f deferred f validated t def CHECK (((name IS NULL) = (erased_at IS NOT NULL)))
 constraint os.parties parties_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['person'::text, 'organisation'::text])))
 constraint os.parties parties_name_check type c deferrable f deferred f validated t def CHECK (((name <> ''::text) AND (name !~ '^[[:space:]]|[[:space:]]$'::text)))
 constraint os.parties parties_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.parts parts_agent_fkey type f deferrable f deferred f validated t def FOREIGN KEY (agent_id, seat_role_id) REFERENCES os.agents(id, seat_role_id) ON DELETE RESTRICT
+constraint os.parts parts_called_has_a_reason_check type c deferrable f deferred f validated t def CHECK (((origin <> 'called'::text) OR ((reason IS NOT NULL) AND (reason ~ '[^[:space:]]'::text) AND (length(reason) <= 500) AND (rule IS NULL))))
+constraint os.parts parts_called_is_work_check type c deferrable f deferred f validated t def CHECK (((origin <> 'called'::text) OR (kind = 'work'::text)))
+constraint os.parts parts_check_is_mandatory_check type c deferrable f deferred f validated t def CHECK (((kind <> 'check'::text) OR mandatory))
+constraint os.parts parts_class_has_a_rule_check type c deferrable f deferred f validated t def CHECK (((origin <> 'class'::text) OR ((rule IS NOT NULL) AND (length(rule) <= 64) AND (rule ~ '^[a-z][a-z0-9]*(_[a-z0-9]+)*([.][a-z][a-z0-9]*(_[a-z0-9]+)*)*$'::text) AND (reason IS NULL))))
+constraint os.parts parts_class_is_mandatory_check type c deferrable f deferred f validated t def CHECK (((origin <> 'class'::text) OR mandatory))
+constraint os.parts parts_due_time_check type c deferrable f deferred f validated t def CHECK ((((wake_at IS NULL) OR isfinite(wake_at)) AND ((not_after IS NULL) OR ((wake_at IS NOT NULL) AND isfinite(not_after) AND (not_after >= wake_at)))))
+constraint os.parts parts_job_fkey type f deferrable f deferred f validated t def FOREIGN KEY (company_id, job_id) REFERENCES os.jobs(company_id, id) ON DELETE RESTRICT
+constraint os.parts parts_job_id_key type u deferrable f deferred f validated t def UNIQUE (job_id, id)
+constraint os.parts parts_kind_check type c deferrable f deferred f validated t def CHECK ((kind = ANY (ARRAY['plan'::text, 'work'::text, 'check'::text, 'walk'::text])))
+constraint os.parts parts_lane_check type c deferrable f deferred f validated t def CHECK ((lane = ANY (ARRAY['seat'::text, 'studio'::text, 'machine'::text])))
+constraint os.parts parts_origin_check type c deferrable f deferred f validated t def CHECK ((origin = ANY (ARRAY['own'::text, 'called'::text, 'class'::text])))
+constraint os.parts parts_own_has_neither_check type c deferrable f deferred f validated t def CHECK (((origin <> 'own'::text) OR ((reason IS NULL) AND (rule IS NULL))))
+constraint os.parts parts_pkey type p deferrable f deferred f validated t def PRIMARY KEY (id)
+constraint os.parts parts_seat_role_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (seat_role_id) REFERENCES os.seat_roles(id) ON DELETE RESTRICT
+constraint os.parts parts_status_check type c deferrable f deferred f validated t def CHECK ((status = ANY (ARRAY['waiting'::text, 'ready'::text, 'working'::text, 'done'::text, 'failed'::text, 'blocked'::text])))
+constraint os.parts parts_status_event_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (status_event_id) REFERENCES os.events(id) ON DELETE RESTRICT
 constraint os.platforms platforms_pkey type p deferrable f deferred f validated t def PRIMARY KEY (slug)
 constraint os.platforms platforms_slug_check type c deferrable f deferred f validated t def CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
 constraint os.principals principals_agent_id_fkey type f deferrable f deferred f validated t def FOREIGN KEY (agent_id) REFERENCES os.agents(id)
@@ -532,6 +621,7 @@ function os.fn_actor() kind f owner os_owner language sql returns uuid definer t
 function os.fn_fixed() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.fn_is_ceo() kind f owner os_owner language sql returns boolean definer t volatility s strict f parallel u leakproof f cost 100 rows 0
 function os.fn_keep() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
+function os.fn_moved() kind f owner os_owner language plpgsql returns trigger definer t volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.next_ticket(text,double precision) kind f owner os_owner language sql returns text definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os.widgets_touch() kind f owner os_owner language plpgsql returns trigger definer f volatility v strict f parallel u leakproof f cost 100 rows 0
 function os_clock.create_queue(text,jsonb) kind f owner os_owner language plpgsql returns void definer f volatility v strict f parallel u leakproof f cost 100 rows 0
@@ -625,6 +715,67 @@ function-body os.fn_keep() 00007|  raise exception 'os.fn_keep: %.% keeps what i
 function-body os.fn_keep() 00008|    using errcode = 'restrict_violation';
 function-body os.fn_keep() 00009|end
 function-body os.fn_keep() 00010|
+function-body os.fn_moved() 00001|
+function-body os.fn_moved() 00002|declare
+function-body os.fn_moved() 00003|  job_id_expected  pg_catalog.uuid;
+function-body os.fn_moved() 00004|  part_id_expected pg_catalog.uuid;
+function-body os.fn_moved() 00005|  wait_before      pg_catalog.text;
+function-body os.fn_moved() 00006|  wait_now         pg_catalog.text;
+function-body os.fn_moved() 00007|  inserted_by      pg_catalog.xid;
+function-body os.fn_moved() 00008|  top_id           pg_catalog.numeric;
+function-body os.fn_moved() 00009|  distance         pg_catalog.numeric;
+function-body os.fn_moved() 00010|begin
+function-body os.fn_moved() 00011|  if TG_WHEN <> 'AFTER' or TG_LEVEL <> 'ROW' or TG_OP not in ('INSERT', 'UPDATE') or TG_NARGS <> 2 then
+function-body os.fn_moved() 00012|    raise exception 'os.fn_moved: the trigger % on %.% must run after each insert or update and name the family and first status',
+function-body os.fn_moved() 00013|      TG_NAME, TG_TABLE_SCHEMA, TG_TABLE_NAME using errcode = 'trigger_protocol_violated';
+function-body os.fn_moved() 00014|  end if;
+function-body os.fn_moved() 00015|  if TG_OP = 'INSERT' then
+function-body os.fn_moved() 00016|    if new.status is distinct from TG_ARGV[1] or new.status_event_id is not null then
+function-body os.fn_moved() 00017|      raise exception 'os.fn_moved: a row of %.% starts in its first status with no move', TG_TABLE_SCHEMA, TG_TABLE_NAME
+function-body os.fn_moved() 00018|        using errcode = 'restrict_violation';
+function-body os.fn_moved() 00019|    end if;
+function-body os.fn_moved() 00020|    return null;
+function-body os.fn_moved() 00021|  end if;
+function-body os.fn_moved() 00022|
+function-body os.fn_moved() 00023|  if TG_ARGV[0] = 'job' then
+function-body os.fn_moved() 00024|    job_id_expected := new.id;
+function-body os.fn_moved() 00025|    wait_before := old.waits_on;
+function-body os.fn_moved() 00026|    wait_now := new.waits_on;
+function-body os.fn_moved() 00027|  else
+function-body os.fn_moved() 00028|    job_id_expected := new.job_id;
+function-body os.fn_moved() 00029|    part_id_expected := new.id;
+function-body os.fn_moved() 00030|  end if;
+function-body os.fn_moved() 00031|  if new.status = old.status and new.status_event_id is not distinct from old.status_event_id
+function-body os.fn_moved() 00032|     and wait_now is not distinct from wait_before then
+function-body os.fn_moved() 00033|    return null;
+function-body os.fn_moved() 00034|  end if;
+function-body os.fn_moved() 00035|
+function-body os.fn_moved() 00036|  if new.status <> old.status and new.status_event_id is not null
+function-body os.fn_moved() 00037|     and (old.status_event_id is null or new.status_event_id > old.status_event_id) then
+function-body os.fn_moved() 00038|    select e.xmin into inserted_by
+function-body os.fn_moved() 00039|      from os.events e
+function-body os.fn_moved() 00040|     where e.id = new.status_event_id and e.type = TG_ARGV[0] || '.' || new.status
+function-body os.fn_moved() 00041|       and e.job_id = job_id_expected and e.part_id is not distinct from part_id_expected
+function-body os.fn_moved() 00042|       and e.payload ->> 'from' = old.status
+function-body os.fn_moved() 00043|       and (TG_ARGV[0] <> 'job' or
+function-body os.fn_moved() 00044|            (wait_now is null and not (e.payload ? 'on')) or e.payload ->> 'on' = wait_now);
+function-body os.fn_moved() 00045|    if found then
+function-body os.fn_moved() 00046|      -- xmin has only the low 32 bits. Count forward from our full number to include children even
+function-body os.fn_moved() 00047|      -- across a wrap. The other half of the circle is older, never a child of this transaction.
+function-body os.fn_moved() 00048|      top_id := pg_catalog.pg_current_xact_id()::pg_catalog.text::pg_catalog.numeric;
+function-body os.fn_moved() 00049|      distance := pg_catalog.mod(inserted_by::pg_catalog.text::pg_catalog.numeric
+function-body os.fn_moved() 00050|                                 - pg_catalog.mod(top_id, 4294967296) + 4294967296, 4294967296);
+function-body os.fn_moved() 00051|      if distance < 2147483648 then
+function-body os.fn_moved() 00052|        if pg_catalog.pg_xact_status((top_id + distance)::pg_catalog.text::pg_catalog.xid8) = 'in progress' then
+function-body os.fn_moved() 00053|          return null;
+function-body os.fn_moved() 00054|        end if;
+function-body os.fn_moved() 00055|      end if;
+function-body os.fn_moved() 00056|    end if;
+function-body os.fn_moved() 00057|  end if;
+function-body os.fn_moved() 00058|  raise exception 'os.fn_moved: a change to %.% must name the event of this move in this transaction', TG_TABLE_SCHEMA, TG_TABLE_NAME
+function-body os.fn_moved() 00059|    using errcode = 'restrict_violation';
+function-body os.fn_moved() 00060|end
+function-body os.fn_moved() 00061|
 function-body os.next_ticket(text,double precision) 00001|select prefix || nextval('os.ticket_seq')::text || (scale * 1)::text
 function-body os.widgets_touch() 00001|
 function-body os.widgets_touch() 00002|begin
@@ -808,6 +959,7 @@ function-setting os.fn_actor() search_path=pg_catalog, pg_temp
 function-setting os.fn_fixed() search_path=pg_catalog, pg_temp
 function-setting os.fn_is_ceo() search_path=pg_catalog, pg_temp
 function-setting os.fn_keep() search_path=pg_catalog, pg_temp
+function-setting os.fn_moved() search_path=pg_catalog, pg_temp
 grant column os.widgets.qty to os_intake UPDATE option f by os_owner stored
 grant column os_clock.version.cron_on to os_engine UPDATE option f by os_owner stored
 grant column os_clock.version.flow_on to os_engine UPDATE option f by os_owner stored
@@ -831,6 +983,7 @@ grant function os.fn_fixed() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_is_ceo() to authenticated EXECUTE option f by os_owner stored
 grant function os.fn_is_ceo() to os_owner EXECUTE option f by os_owner stored
 grant function os.fn_keep() to os_owner EXECUTE option f by os_owner stored
+grant function os.fn_moved() to os_owner EXECUTE option f by os_owner stored
 grant function os.next_ticket(text,double precision) to os_owner EXECUTE option f by os_owner stored
 grant function os.widgets_touch() to os_owner EXECUTE option f by os_owner stored
 grant function os_clock.create_queue(text,jsonb) to os_engine EXECUTE option f by os_owner stored
@@ -970,6 +1123,14 @@ grant relation os.job_types to os_owner SELECT option f by os_owner default
 grant relation os.job_types to os_owner TRIGGER option f by os_owner default
 grant relation os.job_types to os_owner TRUNCATE option f by os_owner default
 grant relation os.job_types to os_owner UPDATE option f by os_owner default
+grant relation os.jobs to os_owner DELETE option f by os_owner default
+grant relation os.jobs to os_owner INSERT option f by os_owner default
+grant relation os.jobs to os_owner MAINTAIN option f by os_owner default
+grant relation os.jobs to os_owner REFERENCES option f by os_owner default
+grant relation os.jobs to os_owner SELECT option f by os_owner default
+grant relation os.jobs to os_owner TRIGGER option f by os_owner default
+grant relation os.jobs to os_owner TRUNCATE option f by os_owner default
+grant relation os.jobs to os_owner UPDATE option f by os_owner default
 grant relation os.kinds to os_owner DELETE option f by os_owner default
 grant relation os.kinds to os_owner INSERT option f by os_owner default
 grant relation os.kinds to os_owner MAINTAIN option f by os_owner default
@@ -1002,6 +1163,14 @@ grant relation os.models to os_owner SELECT option f by os_owner default
 grant relation os.models to os_owner TRIGGER option f by os_owner default
 grant relation os.models to os_owner TRUNCATE option f by os_owner default
 grant relation os.models to os_owner UPDATE option f by os_owner default
+grant relation os.part_dependencies to os_owner DELETE option f by os_owner default
+grant relation os.part_dependencies to os_owner INSERT option f by os_owner default
+grant relation os.part_dependencies to os_owner MAINTAIN option f by os_owner default
+grant relation os.part_dependencies to os_owner REFERENCES option f by os_owner default
+grant relation os.part_dependencies to os_owner SELECT option f by os_owner default
+grant relation os.part_dependencies to os_owner TRIGGER option f by os_owner default
+grant relation os.part_dependencies to os_owner TRUNCATE option f by os_owner default
+grant relation os.part_dependencies to os_owner UPDATE option f by os_owner default
 grant relation os.parties to os_owner DELETE option f by os_owner default
 grant relation os.parties to os_owner INSERT option f by os_owner default
 grant relation os.parties to os_owner MAINTAIN option f by os_owner default
@@ -1010,6 +1179,14 @@ grant relation os.parties to os_owner SELECT option f by os_owner default
 grant relation os.parties to os_owner TRIGGER option f by os_owner default
 grant relation os.parties to os_owner TRUNCATE option f by os_owner default
 grant relation os.parties to os_owner UPDATE option f by os_owner default
+grant relation os.parts to os_owner DELETE option f by os_owner default
+grant relation os.parts to os_owner INSERT option f by os_owner default
+grant relation os.parts to os_owner MAINTAIN option f by os_owner default
+grant relation os.parts to os_owner REFERENCES option f by os_owner default
+grant relation os.parts to os_owner SELECT option f by os_owner default
+grant relation os.parts to os_owner TRIGGER option f by os_owner default
+grant relation os.parts to os_owner TRUNCATE option f by os_owner default
+grant relation os.parts to os_owner UPDATE option f by os_owner default
 grant relation os.platforms to os_owner DELETE option f by os_owner default
 grant relation os.platforms to os_owner INSERT option f by os_owner default
 grant relation os.platforms to os_owner MAINTAIN option f by os_owner default
@@ -1264,6 +1441,10 @@ index os.event_types valid t replident f clustered f def CREATE UNIQUE INDEX eve
 index os.events valid t replident f clustered f def CREATE UNIQUE INDEX events_pkey ON os.events USING btree (id)
 index os.job_types valid t replident f clustered f def CREATE UNIQUE INDEX job_types_pkey ON os.job_types USING btree (id)
 index os.job_types valid t replident f clustered f def CREATE UNIQUE INDEX job_types_slug_key ON os.job_types USING btree (slug)
+index os.jobs valid t replident f clustered f def CREATE UNIQUE INDEX jobs_company_id_key ON os.jobs USING btree (company_id, id)
+index os.jobs valid t replident f clustered f def CREATE UNIQUE INDEX jobs_id_client_key ON os.jobs USING btree (id, client_id)
+index os.jobs valid t replident f clustered f def CREATE UNIQUE INDEX jobs_id_own_key ON os.jobs USING btree (id, own)
+index os.jobs valid t replident f clustered f def CREATE UNIQUE INDEX jobs_pkey ON os.jobs USING btree (id)
 index os.kinds valid t replident f clustered f def CREATE UNIQUE INDEX kinds_pkey ON os.kinds USING btree (name)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_login_key ON os.liveness USING btree (login)
 index os.liveness valid t replident f clustered f def CREATE UNIQUE INDEX liveness_pkey ON os.liveness USING btree (id)
@@ -1271,7 +1452,11 @@ index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX mo
 index os.model_makers valid t replident f clustered f def CREATE UNIQUE INDEX model_makers_slug_key ON os.model_makers USING btree (slug)
 index os.models valid t replident f clustered f def CREATE UNIQUE INDEX models_maker_ref_key ON os.models USING btree (maker_id, maker_ref)
 index os.models valid t replident f clustered f def CREATE UNIQUE INDEX models_pkey ON os.models USING btree (id)
+index os.part_dependencies valid t replident f clustered f def CREATE INDEX part_dependencies_needs_idx ON os.part_dependencies USING btree (needs_id, part_id)
+index os.part_dependencies valid t replident f clustered f def CREATE UNIQUE INDEX part_dependencies_pkey ON os.part_dependencies USING btree (part_id, needs_id)
 index os.parties valid t replident f clustered f def CREATE UNIQUE INDEX parties_pkey ON os.parties USING btree (id)
+index os.parts valid t replident f clustered f def CREATE UNIQUE INDEX parts_job_id_key ON os.parts USING btree (job_id, id)
+index os.parts valid t replident f clustered f def CREATE UNIQUE INDEX parts_pkey ON os.parts USING btree (id)
 index os.platforms valid t replident f clustered f def CREATE UNIQUE INDEX platforms_pkey ON os.platforms USING btree (slug)
 index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_agent_id_key ON os.principals USING btree (agent_id)
 index os.principals valid t replident f clustered f def CREATE UNIQUE INDEX principals_login_key ON os.principals USING btree (login)
@@ -1324,8 +1509,9 @@ ledger 12 0012-who-works.sql schema 56576b777dcbe5e9a89a2d9f497c7417bff26f8c198e
 ledger 13 0013-the-menu-and-the-register.sql schema 4ee0a9add32d3dc5d44db5dbf457bfc9494424efb7d94071c089593d0a02fe8e runner 1
 ledger 14 0014-what-stands-fixed.sql schema a0051a02507babbfe0fd79a40e4e7bbd0f753cad60cad25313672cac266ea6c5 runner 1
 ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d14a53a8bdd1c80f93a2cee04d6f7467ad runner 1
-ledger 16 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
-ledger 17 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
+ledger 16 0016-jobs-parts-and-the-law.sql schema 633a944e672b0dceb68d8f7de39cdae4c8d1e0c2f6dc6d02c86cfa78fb9137bd runner 1
+ledger 17 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
+ledger 18 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
@@ -1376,6 +1562,19 @@ reference os.channel_kinds {"slug": "publishing"}
 reference os.channel_kinds {"slug": "site"}
 reference os.channel_kinds {"slug": "social"}
 reference os.channel_kinds {"slug": "store"}
+reference os.event_types {"slug": "job.cancelled"}
+reference os.event_types {"slug": "job.closed"}
+reference os.event_types {"slug": "job.delivered"}
+reference os.event_types {"slug": "job.failed"}
+reference os.event_types {"slug": "job.routed"}
+reference os.event_types {"slug": "job.waiting"}
+reference os.event_types {"slug": "job.working"}
+reference os.event_types {"slug": "part.blocked"}
+reference os.event_types {"slug": "part.done"}
+reference os.event_types {"slug": "part.failed"}
+reference os.event_types {"slug": "part.ready"}
+reference os.event_types {"slug": "part.waiting"}
+reference os.event_types {"slug": "part.working"}
 reference os.kinds {"name": "bolt", "label": "Bolt", "weight": 0.1}
 reference os.kinds {"name": "nut", "label": "Nut", "weight": 0.0000001}
 reference os.kinds {"name": "washer", "label": "Washer", "weight": 0.30000000000000004}
@@ -1407,11 +1606,14 @@ relation os.event_types kind r owner os_owner persistence p rowsecurity f force 
 relation os.events kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.events_id_seq kind S owner os_owner persistence p rowsecurity f force f replident n options -
 relation os.job_types kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.jobs kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.kinds kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.liveness kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.model_makers kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.models kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.part_dependencies kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.parties kind r owner os_owner persistence p rowsecurity f force f replident d options -
+relation os.parts kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.platforms kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.principals kind r owner os_owner persistence p rowsecurity f force f replident d options -
 relation os.realtime_messages kind v owner os_owner persistence p rowsecurity f force f replident n options -
@@ -1454,8 +1656,15 @@ trigger os.books books_fixed enabled A def CREATE TRIGGER books_fixed AFTER UPDA
 trigger os.channel_uses channel_uses_fixed enabled A def CREATE TRIGGER channel_uses_fixed AFTER INSERT OR UPDATE ON os.channel_uses FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'channel_id', 'company_id', 'serves', 'client_id', 'role', 'starts_at', 'end=ends_at')
 trigger os.contact_authorities contact_authorities_fixed enabled A def CREATE TRIGGER contact_authorities_fixed AFTER INSERT OR UPDATE ON os.contact_authorities FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'contact_id', 'relationship_id', 'party_id', 'starts_at', 'end=ends_at')
 trigger os.events events_kept enabled A def CREATE TRIGGER events_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.events FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.jobs jobs_fixed enabled A def CREATE TRIGGER jobs_fixed AFTER UPDATE ON os.jobs FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'client_id', 'job_type_id', 'book_id', 'came_through', 'giver_id')
+trigger os.jobs jobs_kept enabled A def CREATE TRIGGER jobs_kept BEFORE DELETE OR TRUNCATE ON os.jobs FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.jobs jobs_moved enabled A def CREATE TRIGGER jobs_moved AFTER INSERT OR UPDATE ON os.jobs FOR EACH ROW EXECUTE FUNCTION os.fn_moved('job', 'received')
 trigger os.model_makers model_makers_fixed enabled A def CREATE TRIGGER model_makers_fixed AFTER UPDATE ON os.model_makers FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')
 trigger os.models models_fixed enabled A def CREATE TRIGGER models_fixed AFTER UPDATE ON os.models FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'maker_id', 'maker_ref')
+trigger os.part_dependencies part_dependencies_kept enabled A def CREATE TRIGGER part_dependencies_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.part_dependencies FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.parts parts_fixed enabled A def CREATE TRIGGER parts_fixed AFTER UPDATE ON os.parts FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'job_id', 'company_id', 'kind', 'origin', 'reason', 'rule', 'mandatory', 'lane', 'seat_role_id')
+trigger os.parts parts_kept enabled A def CREATE TRIGGER parts_kept BEFORE DELETE OR TRUNCATE ON os.parts FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()
+trigger os.parts parts_moved enabled A def CREATE TRIGGER parts_moved AFTER INSERT OR UPDATE ON os.parts FOR EACH ROW EXECUTE FUNCTION os.fn_moved('part', 'waiting')
 trigger os.principals principals_fixed enabled A def CREATE TRIGGER principals_fixed AFTER UPDATE ON os.principals FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'kind', 'login', 'agent_id')
 trigger os.relationships relationships_fixed enabled A def CREATE TRIGGER relationships_fixed AFTER INSERT OR UPDATE ON os.relationships FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'company_id', 'party_id', 'kind', 'starts_at', 'end=ends_at')
 trigger os.tools tools_fixed enabled A def CREATE TRIGGER tools_fixed AFTER UPDATE ON os.tools FOR EACH ROW EXECUTE FUNCTION os.fn_fixed('id', 'slug')

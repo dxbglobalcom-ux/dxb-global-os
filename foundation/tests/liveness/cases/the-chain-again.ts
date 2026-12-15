@@ -15,11 +15,8 @@ import { BEAT, CALLERS, asItself, beatBy, expectOwnRowAlone } from "../fixtures/
 import { theOwnerSays, theRows } from "../fixtures/the-table.ts";
 
 // Piece 8's SPEC §5 T1.8 (§4, "the rows are data"): the chain run again on a database whose rows have been observed.
-// The real chain is fifteen schema files, eight function files and four vocabularies (piece 9 added the fifth and the
-// second, piece 10 the sixth and the seventh, piece 15 the eighth and the third, piece 16 the ninth and the fourth,
-// piece 17 the tenth, the eleventh and the three vocabularies, piece 18 the twelfth and the thirteenth, piece 19 the
-// fourteenth, the fifteenth, the fifth to the eighth and the fourth vocabulary); a second run
-// applies none of the schema files, runs every function file again, and the rows the fourth file wrote stand as the beats left them — read whole by the owner, and by the chain's own `rows --kept`.
+// On a second run no schema file is applied. Every function file runs again. The owner and the chain's own
+// `rows --kept` must both find the fourth file's rows exactly as the beats left them.
 // §10.2.2 adds the beats after such a run, which makes the door again. §10.1 was the chain's named limit: a run
 // applies and does not judge what stands, so a grant the door's file does not take back, and one the ledgered schema
 // file does not give again, both outlived a green run. Piece 14 (its SPEC §6.3 item 2) turned the first half: the
@@ -27,10 +24,10 @@ import { theOwnerSays, theRows } from "../fixtures/the-table.ts";
 // door's grants what its file says. The schema's half stands as it was — a schema file runs once — and the snapshot's
 // check names it.
 
-/** `chain up` on an instance the chain already built: nothing to apply, the fifteen files standing, the eight function files run again and the four vocabularies made equal again — exit 0. */
+/** `chain up` on an instance the chain already built: nothing to apply, the sixteen files standing, the eleven function files run again and the four vocabularies made equal again — exit 0. */
 async function expectTheChainGreenAgain(): Promise<void> {
   const said = await chainCommand(["up"], COMMAND_MS);
-  expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=15 functions=8 reference=4");
+  expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=16 functions=11 reference=4");
   expect(said.code).toBe(0);
 }
 
@@ -50,7 +47,7 @@ const theReaderMayCallTheDoor = (): Promise<unknown> =>
   onTheInstance((installer) => valueOf(installer, "select pg_catalog.has_function_privilege('os_reader', 'os.liveness_beat()'::pg_catalog.regprocedure, 'EXECUTE')"));
 
 export function theChainAgain(aCase: Step): void {
-  aCase("T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row; and the position of os.events' sequence, piece 19's) → ROWS_KEPT rows=10 sequences=1", 4 * COMMAND_MS + LOOK_MS, async () => {
+  aCase("T1.8 a second run of the chain keeps what was observed: after beats, chain up → CHAIN_GREEN applied=0 standing=16 functions=11 reference=4, exit 0; every row read whole is as it stood, to the transaction that wrote it; rows --kept on the rows taken before (the holding's row of os.companies, the three of os.liveness, the five of os.principals and the clock's version row; and the position of os.events' sequence, piece 19's) → ROWS_KEPT rows=10 sequences=1", 4 * COMMAND_MS + LOOK_MS, async () => {
     await beatBy("os_engine");
     await beatBy("os_executor");
     const before = await theRows();
@@ -63,7 +60,7 @@ export function theChainAgain(aCase: Step): void {
       const rowsTakenBefore = join(directory, "rows.txt");
       writeFileSync(rowsTakenBefore, taken.stdout);
       const said = await chainCommand(["up"], COMMAND_MS);
-      expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=15 functions=8 reference=4");
+      expect(said.lines.at(-1), `${said.lines.join("\n")}\n${said.stderr.slice(-1_500)}`).toBe("CHAIN_GREEN applied=0 standing=16 functions=11 reference=4");
       expect(said.code).toBe(0);
       expect(await theRows()).toEqual(before);
       await expectKept(rowsTakenBefore, 10, 1);
@@ -72,7 +69,7 @@ export function theChainAgain(aCase: Step): void {
     }
   });
 
-  aCase("§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone", 2 * COMMAND_MS + LOOK_MS, async () => {
+  aCase("§10.2.2 a beat after the door is made again: chain up → CHAIN_GREEN applied=0 standing=16 functions=11 reference=4, and the door's row of the catalogue was written by that run; then each of the three beats its own row alone", 2 * COMMAND_MS + LOOK_MS, async () => {
     const before = await theDoorWrittenBy();
     expect(before).toEqual(expect.any(String));
     await expectTheChainGreenAgain();
@@ -83,7 +80,7 @@ export function theChainAgain(aCase: Step): void {
     for (const login of CALLERS) await expectOwnRowAlone(login, () => beatBy(login));
   });
 
-  aCase("§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=15 functions=8 reference=4 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again", 5 * COMMAND_MS + LOOK_MS, async () => {
+  aCase("§10.1, turned by piece 14's SPEC §6.3 item 2: the owner grants EXECUTE on the door to os_reader and takes USAGE on os from os_intake; chain up is CHAIN_GREEN applied=0 standing=16 functions=11 reference=4 and takes the door's grant back — os_reader may not execute the door; snapshot --check on the text taken before says the schema's line alone and SNAPSHOT_RED expected_only=1 database_only=0, exit 1; the intake's beat is 42501 at the schema; the owner gives USAGE back: SNAPSHOT_EQUAL, and the intake beats again", 5 * COMMAND_MS + LOOK_MS, async () => {
     const directory = mkdtempSync(join(tmpdir(), "dxb-foundation-liveness-"));
     try {
       const taken = await snapshotPrinted();

@@ -1,10 +1,11 @@
 // A superuser session's answer (SPEC §7.4 item 3: "its row count equals the count a superuser session sees"): the
 // bench's superuser, supabase_admin, reached as snapshot/fixtures/superuser.ts reaches it — `docker exec` into the one
 // container that is the bench's database container, first seen to be that by its name and its project label, so this
-// can never exec into another stack's — `psql` there, one statement, its answer read back. That fixture answers no
-// value; this one does. Everything here only reads.
+// can never exec into another stack's — `psql` there, its answer read back. The only write is the owner
+// planting the kept rows in a transaction rolled back before the connection closes.
 import { execFile } from "node:child_process";
 import { homedir } from "node:os";
+import { READ_THE_KEPT_ROWS } from "./the-kept-rows.ts";
 
 const DATABASE_CONTAINER = "supabase_db_DxB_Foundation";
 const PROJECT_LABEL = "label=com.supabase.cli.project=DxB_Foundation";
@@ -35,13 +36,18 @@ async function theDatabaseContainer(): Promise<string> {
 export type SuperusersAnswer = { rows: string[] } | { refused: string };
 
 /** One statement as the bench's superuser in the database `postgres`, in a read-only transaction. */
-export async function askTheSuperuser(sql: string): Promise<SuperusersAnswer> {
+export const askTheSuperuser = (sql: string): Promise<SuperusersAnswer> => readBack("set default_transaction_read_only = on", sql);
+
+/** The one transaction that must see the same uncommitted rows as owner, superuser and auditor. */
+export const readTheKeptRows = (): Promise<SuperusersAnswer> => readBack(...READ_THE_KEPT_ROWS);
+
+async function readBack(...statements: string[]): Promise<SuperusersAnswer> {
   const container = await theDatabaseContainer();
   const psql = ["psql", "-X", "-q", "-At", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=verbose", "-U", "supabase_admin", "-d", "postgres"];
-  const ran = await docker(["exec", container, ...psql, "-c", "set default_transaction_read_only = on", "-c", sql]);
+  const ran = await docker(["exec", container, ...psql, ...statements.flatMap((statement) => ["-c", statement])]);
   if (ran.code === 0) return { rows: ran.stdout.split("\n").filter((line) => line !== "") };
   const refused = /ERROR: +([0-9A-Z]{5}): (.*)$/m.exec(ran.stderr);
-  if (refused === null) throw new Error(`as the superuser, "${sql}" ended ${ran.code} without the server's refusal: ${ran.stderr.trim().slice(-400)}`);
+  if (refused === null) throw new Error(`as the superuser, "${statements.join("; ")}" ended ${ran.code} without the server's refusal: ${ran.stderr.trim().slice(-400)}`);
   return { refused: `${refused[1]} ${refused[2]}` };
 }
 

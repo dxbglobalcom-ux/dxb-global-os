@@ -35,11 +35,12 @@ const ofOs = (bare: string, kind: Relation["kind"], column: string): Relation =>
 const ofTheClock = (bare: string, kind: "r" | "p", column: string): Relation => ({ name: `os_clock.${bare}`, schema: "os_clock", bare, word: "table", kind, column, owner: "os_owner" });
 
 /**
- * The forty relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 27 tables (piece 17
+ * The forty-three relations (real.snapshot.txt, `relation` lines), in the text's order of bytes: os — 30 tables (piece 17
  * brought twelve: nine of the holding's shape and three vocabularies; piece 18 ten: who works, the menu and the register;
- * piece 19 three: the catalogue of event types, the log of events and its alerts), 1 view and 1 sequence, the log's
- * identity; os_chain — the ledger; os_clock — 8 tables and 2 partitioned. The column is `id` where a table has one, else
- * the first column of its key; a sequence's is `last_value`.
+ * piece 19 three: the catalogue of event types, the log of events and its alerts; piece 20 three: jobs, parts and
+ * dependencies), 1 view and 1 sequence, the log's identity. os_chain holds the ledger and os_clock has 8 tables
+ * and 2 partitioned. The column is `id` where a table has one, else the first column of its key. A sequence's
+ * column is `last_value`.
  */
 export const RELATIONS: readonly Relation[] = [
   ofOs("agents", "r", "id"),
@@ -59,10 +60,13 @@ export const RELATIONS: readonly Relation[] = [
   ofOs("events", "r", "id"),
   ofOs("events_id_seq", "S", "last_value"),
   ofOs("job_types", "r", "id"),
+  ofOs("jobs", "r", "id"),
   ofOs("liveness", "r", "id"),
   ofOs("model_makers", "r", "id"),
   ofOs("models", "r", "id"),
+  ofOs("part_dependencies", "r", "part_id"),
   ofOs("parties", "r", "id"),
+  ofOs("parts", "r", "id"),
   ofOs("platforms", "r", "slug"),
   ofOs("principals", "r", "id"),
   ofOs("realtime_messages", "v", "id"),
@@ -90,19 +94,22 @@ export const THE_VIEW = "os.realtime_messages";
 /** The one partition (real.snapshot.txt, `partition-of`): os_clock.job_common, the DEFAULT partition of os_clock.job. */
 export const THE_PARTITION = { name: "os_clock.job_common", of: "os_clock.job" };
 
-/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All thirteen are os_owner's. */
+/** A function of the three schemas: its name, its bare name as a refusal names it, its argument types. All sixteen are os_owner's. */
 export type Routine = { name: string; bare: string; args: readonly string[] };
 
-/** The thirteen functions (real.snapshot.txt, `function` lines): piece 19 brought the writer of events, its "look" and the two guards. */
+/** The sixteen functions (real.snapshot.txt, `function` lines): piece 20 adds two transitions and the guard that ties a move to its event. */
 export const FUNCTIONS: readonly Routine[] = [
   { name: "os.broadcast", bare: "broadcast", args: ["text", "text", "jsonb"] },
   { name: "os.fn_actor", bare: "fn_actor", args: [] },
-  { name: "os.fn_event", bare: "fn_event", args: ["text", "uuid", "uuid", "uuid", "jsonb", "boolean"] },
+  { name: "os.fn_event", bare: "fn_event", args: ["text", "uuid", "uuid", "uuid", "uuid", "uuid", "jsonb", "boolean"] },
   { name: "os.fn_fixed", bare: "fn_fixed", args: [] },
   { name: "os.fn_is_ceo", bare: "fn_is_ceo", args: [] },
   { name: "os.fn_keep", bare: "fn_keep", args: [] },
   { name: "os.fn_look", bare: "fn_look", args: ["text"] },
+  { name: "os.fn_moved", bare: "fn_moved", args: [] },
+  { name: "os.job_transition", bare: "job_transition", args: ["uuid", "text", "uuid", "text"] },
   { name: "os.liveness_beat", bare: "liveness_beat", args: [] },
+  { name: "os.part_transition", bare: "part_transition", args: ["uuid", "text", "uuid"] },
   { name: "os_clock.create_queue", bare: "create_queue", args: ["text", "jsonb"] },
   { name: "os_clock.delete_queue", bare: "delete_queue", args: ["text"] },
   { name: "os_clock.job_table_format", bare: "job_table_format", args: ["text", "text"] },
@@ -152,7 +159,7 @@ export const ITEMS_IN_THE_THREE: readonly string[] = [
   ...RELATIONS.map((relation) => `${cellOf(relation)} ${relation.name} SELECT to ${AUDITOR} by ${relation.owner} grantable=false`),
 ].sort();
 
-/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these forty-three, in this database, and nothing else — no owner's, no policy's, no other database's. */
+/** Every dependency of the cluster on the auditor (pg_shdepend): an ACL entry on each of these forty-six, in this database, and nothing else — no owner's, no policy's, no other database's. */
 export const ITS_SHARED_DEPENDENCIES: readonly string[] = [
   ...SCHEMAS.map((schema) => `a schema ${schema.name}`),
   ...RELATIONS.map((relation) => `a ${relation.word} ${relation.name}`),

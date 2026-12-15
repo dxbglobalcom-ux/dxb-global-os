@@ -19,10 +19,8 @@ import { expectTheChainSaid, giveTheRealRows, theAnchorsRoot } from "./fixtures/
 // the repository's db/ delivers the piece. The rows after it are the committed text, and what the upgrade added is
 // exactly the committed difference — the five rows the eighth file seeds and the holding's row the tenth seeds (piece
 // 17), and where the log's numbers stand: the sequence of os.events' identity, which the fifteenth makes (piece 19),
-// unused; the ninth (piece 16), the eleventh, the twelfth and thirteenth (piece 18) and the fourteenth and fifteenth
-// (piece 19) seed none — while nothing it found is gone; every row of os.principals carries agent_id, 0012's column,
-// empty. The
-// comparison is the test's own (fixtures/the-comparison.ts); it rests on no record the bench command keeps.
+// unused. No other schema file in the delivery seeds rows. Every row of os.principals carries 0012's agent_id,
+// empty. The comparison is the test's own (fixtures/the-comparison.ts). It rests on no record the bench command keeps.
 
 const step = orderedSteps();
 
@@ -31,8 +29,8 @@ let before = "";
 let beforeFile = "";
 let directory: string | undefined;
 
-/** What the upgrade's run must say: the eight schema files after the anchor's seven applied — the eighth to the fifteenth — the fifteen standing, the eight function files run, the four vocabularies filled. */
-const THE_UPGRADE = "CHAIN_GREEN applied=8 standing=15 functions=8 reference=4";
+/** What the upgrade's run must say: the nine schema files after the anchor's seven applied — the eighth to the sixteenth — the sixteen standing, the eleven function files run, the four vocabularies filled. */
+const THE_UPGRADE = "CHAIN_GREEN applied=9 standing=16 functions=11 reference=4";
 
 describe("piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order", () => {
   afterAll(async () => {

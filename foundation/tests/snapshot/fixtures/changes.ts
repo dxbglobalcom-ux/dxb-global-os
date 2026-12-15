@@ -6,7 +6,7 @@ import { expect } from "vitest";
 import { valueOf } from "../../chain/fixtures/looking.ts";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import type { Step } from "../../roles/fixtures/the-run.ts";
-import { EXPECTED_FIXTURE, THE_BROADCAST_DOOR, THE_LOOK_DOOR, THE_REAL_CHAINS_DOOR, THE_WRITER_DOOR } from "./the-chains.ts";
+import { EXPECTED_FIXTURE, THE_BROADCAST_DOOR, THE_LOOK_DOOR, THE_REAL_CHAINS_DOOR, THE_TRANSITIONS, THE_WRITER_DOOR } from "./the-chains.ts";
 import { COMMAND_MS, expectEqual, expectRedBy } from "./the-check.ts";
 
 /** These statements as the installer, in one transaction. */
@@ -26,15 +26,11 @@ export const asTheInstaller = (...statements: string[]): Promise<void> =>
 export const asTheOwner = (...statements: string[]): Promise<void> => asTheInstaller("set local role os_owner", ...statements);
 
 /**
- * The real chain's four doors the fixture chain holds no file of dropped by the owner — a drop is refused where its door
- * does not stand — and seen gone: done before the fixture chain runs on top of the real chain, whose functions pass
- * would find each an orphan (fixtures/the-chains.ts): the broadcast and the beat, and since piece 19 the writer of
- * events and its "look". The other four stand, the fixture chain carrying their files: os.fn_actor() and
- * os.fn_is_ceo() since piece 16 — the second cannot be dropped while the broadcast's read rule names it (2BP01) — and
- * since piece 19 the guards os.fn_fixed() and os.fn_keep(), which the real chain's triggers rest on.
+ * Drop the six real doors the fixture would report as orphans. A missing door fails the drop.
+ * The policy, the actor it asks and the triggers keep the other five functions on both chains.
  */
 export async function dropTheRealChainsDoors(): Promise<void> {
-  const doors = [THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR, THE_WRITER_DOOR, THE_LOOK_DOOR];
+  const doors = [...THE_TRANSITIONS, THE_WRITER_DOOR, THE_LOOK_DOOR, THE_BROADCAST_DOOR, THE_REAL_CHAINS_DOOR];
   await asTheOwner(...doors.map((door) => `drop function ${door}`));
   for (const door of doors) expect(await onTheInstance((installer) => valueOf(installer, "select pg_catalog.to_regprocedure($1) is null", [door])), door).toBe(true);
 }

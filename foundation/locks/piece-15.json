@@ -59,7 +59,7 @@
     "foundation/tests/principals/cases/no-service-row-shadows-him.ts": "c9d9aaef37df020853778b88994dbfdfcd201056",
     "foundation/tests/principals/cases/nothing-makes-it-someone-else.ts": "8251ef7930d442c81d5bed6d3affc2b1822750d1",
     "foundation/tests/principals/cases/the-broadcasts-own-login.ts": "59727c83991a8492eb976ce1ae3ccc72c79a8911",
-    "foundation/tests/principals/cases/the-chain-again.ts": "2dbd87dfe4adc4893e5392aaeb1cb28ab37994fb",
+    "foundation/tests/principals/cases/the-chain-again.ts": "8f29a303852a02c07c91865bdf5a9c211cfa6f62",
     "foundation/tests/principals/cases/the-comparison-goes-red.ts": "0ea469f4e1af697b8fc4e32cf11088afdb70cb79",
     "foundation/tests/principals/cases/the-door-answers-the-caller.ts": "d72d27944dee3614971b7cce5f056815d9050ea5",
     "foundation/tests/principals/cases/the-platforms-own-logins.ts": "75a8cffc2110d77e7b94073a6b629b254649b6f6",
@@ -72,8 +72,8 @@
     "foundation/tests/principals/fixtures/the-comparison.ts": "6ddb45db3a67ee96e6ab4098bf5b44df01315761",
     "foundation/tests/principals/fixtures/the-principals.ts": "862f7e9c47741b52f8d36f2d992a4d282a1d51d0",
     "foundation/tests/principals/fixtures/the-runs.ts": "aa1fd49de877e338d9a2946dacdf2845633152be",
-    "foundation/tests/principals/on-a-fresh-instance.test.ts": "bff933d6b0c2d661ce6ff7a89148632f8691a337",
-    "foundation/tests/principals/upgraded.test.ts": "9c8a619b87aa87f2dbdc279b2c8cc9ff40f66e03",
+    "foundation/tests/principals/on-a-fresh-instance.test.ts": "4682ea9b17a44c23c5f07904a9abc4290be4f054",
+    "foundation/tests/principals/upgraded.test.ts": "f852a18c8df353cc3d53d5322e194a8c7c8e8d67",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -92,15 +92,15 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/fixtures/changes.ts": "0b1c0a175e18ff53d85a4f2b66613f1f6f6766ee",
+    "foundation/tests/snapshot/fixtures/changes.ts": "3e659b24864e9fc963046163d5f6dd32e251c6d5",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b2fe9c7a3eaa2fcc95dbf856c5dbc3be26b8bb9b",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "d376d916da80ed689f50a6b600267a304096531c",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "a7cd48dcf6c6cd90cd21415e38d833edaf300c20",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "45675526c9cb4f69aca7ff9e693c1f8abcc69025",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "cf8e88f9733153fed3505e5777db09439055f441",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -136,7 +136,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=1 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row; and os.events' sequence, piece 19's)",
+      "name": "T1.10 a second run keeps the rows: chain up → CHAIN_GREEN applied=0 standing=16 functions=11 reference=4; the five rows are as they stood, key for key, to the transaction that wrote each; rows --kept on the rows taken before the run → ROWS_KEPT rows=10 sequences=1 (the holding's row of os.companies, three rows of os.liveness, five of os.principals, the clock's version row; and os.events' sequence, piece 19's)",
       "count": 1
     },
     {
@@ -144,7 +144,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=15 functions=8 reference=4 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again",
+      "name": "T1.10 seeded once: the owner removes the CEO's row; chain up → CHAIN_GREEN applied=0 standing=16 functions=11 reference=4 and does not put it back — four rows stand, and the comparison with T1.7's text is red by exactly the CEO's line, only expected; the owner puts the row back and the comparison is equal again",
       "count": 1
     },
     {
@@ -304,7 +304,7 @@
       "suite": [
         "piece 15 — the principals on a fresh instance: who acts, the door that names a session's principal, and the rows the chain seeds"
       ],
-      "name": "the real chain is fifteen schema files, eight function files and four vocabularies (piece 19's fourteenth and fifteenth with their four functions and their vocabulary, after piece 18's twelfth and thirteenth beside piece 17's tenth and eleventh and their vocabularies, piece 16's ninth and its door, and piece 15's): the set-up's chain up said CHAIN_GREEN applied=15 standing=15 functions=8 reference=4",
+      "name": "the real chain is sixteen schema files, eleven function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=16 standing=16 functions=11 reference=4",
       "count": 1
     },
     {
@@ -336,7 +336,7 @@
       "suite": [
         "piece 15 — the real upgrade, exact: built as the anchor holds the chain, given its rows, upgraded by the repository's db/ — on a second fresh instance, in order"
       ],
-      "name": "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=8 standing=15 functions=8 reference=4; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies, the five rows of os.principals and the position of os.events' sequence — and before holds no line that after lacks",
+      "name": "T1.8 the upgrade: chain up of the repository's db → CHAIN_GREEN applied=9 standing=16 functions=11 reference=4; rows --kept on before → ROWS_KEPT rows=4 sequences=0; rows — after — is expected/real.upgraded.rows.txt byte for byte; the lines of after that before does not hold are exactly the lines of expected/real.upgrade.difference.txt — the holding's row of os.companies, the five rows of os.principals and the position of os.events' sequence — and before holds no line that after lacks",
       "count": 1
     },
     {

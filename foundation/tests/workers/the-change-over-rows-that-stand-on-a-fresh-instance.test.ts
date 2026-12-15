@@ -69,7 +69,7 @@ describe("piece 18 — the first change over rows that stand, on a fresh instanc
 
   theRoadToFileEleven(step, road);
 
-  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to fifteenth files applied over the rows that stand`, COMMAND_MS, async () => {
+  step(`T3 the delivery: chain up (the repository's db/, no --root) → ${DELIVERED}, exit 0 — the twelfth to sixteenth files applied over the rows that stand`, COMMAND_MS, async () => {
     theChainSaid(await chainCommand([...CHAIN_UP], COMMAND_MS), [DELIVERED], 0);
     theDeliveryStood = true;
   });

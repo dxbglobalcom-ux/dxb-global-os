@@ -13,11 +13,12 @@
 //
 // Since piece 19 the owner is refused on tables too, where a guard refuses everyone (its SPEC §2 decision 4): the log,
 // os.events, keeps every UPDATE, DELETE and TRUNCATE from it, before a row is touched — `where false` too; an alert is
-// kept from leaving; and a TRUNCATE … CASCADE whose cascade reaches the log is refused there. A sequence — the log's
+// kept from leaving; piece 20 adds jobs, parts and dependencies as keepers. A sequence — the log's
 // identity, os.events_id_seq — takes no statement of a table's: its owner is refused each by the kind of the relation,
 // and the auditor before that, at its privilege, where the server asks the privilege first.
 import type { Client } from "pg";
 import { DatabaseError } from "pg";
+import { KEPT_FROM_ITS_OWNER } from "./the-keepers.ts";
 import { AUDITOR, FUNCTIONS, RELATIONS, SCHEMAS, THE_CHAINS_ROLES, THE_ENUM, signatureOf, type Owner, type Relation, type Routine, type Schema } from "./the-lists.ts";
 
 /** Where an object's ACL is read: a catalogue and the object's oid, as SQL spells it. */
@@ -50,19 +51,6 @@ const THE_PLATFORMS_TABLE = "42501 permission denied for table messages";
 const aclOfRelation = (relation: Relation): Acl => ({ catalogue: "pg_class", column: "relacl", oid: `'${relation.name}'::pg_catalog.regclass` });
 const aclOfRoutine = (routine: Routine): Acl => ({ catalogue: "pg_proc", column: "proacl", oid: `'${signatureOf(routine)}'::pg_catalog.regprocedure` });
 const aclOfSchema = (schema: Schema): Acl => ({ catalogue: "pg_namespace", column: "nspacl", oid: `'${schema.name}'::pg_catalog.regnamespace` });
-
-/** os.fn_keep's refusal as db/functions/fn_keep.sql words it: the table it keeps and the statement refused. */
-const keptBy = (table: string, statement: "UPDATE" | "DELETE" | "TRUNCATE"): string => `23001 os.fn_keep: os.${table} keeps what is written: ${statement} is refused`;
-
-/** The tables whose TRUNCATE … CASCADE reaches the log, piece 19's SPEC §3: refused at os.events, the first kept table the cascade reaches. */
-const REACHING_THE_LOG = ["agents", "clients", "companies", "departments", "event_types", "parties", "principals", "relationship_kinds", "relationships", "seat_roles"];
-
-/** Where a guard refuses a table's owner (piece 19): the log keeps all three statements, an alert is kept from leaving, and a cascade that reaches the log is refused there. */
-const KEPT_FROM_ITS_OWNER: Readonly<Record<string, Partial<Record<"UPDATE" | "DELETE" | "TRUNCATE", string>>>> = {
-  "os.events": { UPDATE: keptBy("events", "UPDATE"), DELETE: keptBy("events", "DELETE"), TRUNCATE: keptBy("events", "TRUNCATE") },
-  "os.alerts": { DELETE: keptBy("alerts", "DELETE"), TRUNCATE: keptBy("alerts", "TRUNCATE") },
-  ...Object.fromEntries(REACHING_THE_LOG.map((table) => [`os.${table}`, { TRUNCATE: keptBy("events", "TRUNCATE") }])),
-};
 
 /** What the owner is answered on a relation, statement by statement, where it is not simply allowed — by the relation's kind. */
 type OwnersAnswers = { insert: string; update: string; delete: string; truncate: string; lock: string; drop: string; policy: string; index: string };
@@ -114,7 +102,7 @@ function onARelation(relation: Relation): Write[] {
  * os.fn_actor takes none: said in the installer's session become os_owner, it answers the principal of the session's
  * login, postgres, which has none — NULL, no refusal. os.fn_is_ceo takes none either and asks os.fn_actor of the same
  * session: nobody, so false — no refusal (piece 16). Piece 19's writer and look refuse an empty argument by name; its
- * two guards are a trigger's, which the server refuses to call as anything else.
+ * two guards and piece 20's third can be called only as triggers.
  */
 const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.broadcast": "22023 os.broadcast: the topic NULL is not a topic of os",
@@ -124,7 +112,10 @@ const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
   "os.fn_is_ceo": ALLOWED,
   "os.fn_keep": "0A000 trigger functions can only be called as triggers",
   "os.fn_look": "22023 os.fn_look: NULL is not a topic of os",
+  "os.fn_moved": "0A000 trigger functions can only be called as triggers",
+  "os.job_transition": "22023 os.job_transition: name a job, a valid status and an actor",
   "os.liveness_beat": "P0002 liveness_beat: the login postgres has no row in os.liveness",
+  "os.part_transition": "22023 os.part_transition: name a part, a valid status and an actor",
   "os_clock.create_queue": '23502 null value in column "name" of relation "queue" violates not-null constraint',
   "os_clock.delete_queue": "22004 null values cannot be formatted as an SQL identifier",
   "os_clock.job_table_format": ALLOWED,
@@ -135,13 +126,14 @@ const ITS_OWN_ANSWER: Readonly<Record<string, string>> = {
 /**
  * Where the owner's DROP of a function is refused too: a policy names it. The broadcast's read rule on realtime.messages
  * asks os.fn_is_ceo() since the ninth file (piece 16; measured on the bench 2026-12-08: the owner's drop → 2BP01, the
- * policy os_broadcast_read depends on it); and piece 19's two guards, on which the triggers of its two files rest. Every
+ * policy os_broadcast_read depends on it); and all three guards, on which the triggers rest. Every
  * other function its owner drops.
  */
 const ITS_OWN_DROP: Readonly<Record<string, string>> = {
   "os.fn_fixed": "2BP01 cannot drop function os.fn_fixed() because other objects depend on it",
   "os.fn_is_ceo": "2BP01 cannot drop function os.fn_is_ceo() because other objects depend on it",
   "os.fn_keep": "2BP01 cannot drop function os.fn_keep() because other objects depend on it",
+  "os.fn_moved": "2BP01 cannot drop function os.fn_moved() because other objects depend on it",
 };
 
 function onARoutine(routine: Routine): Write[] {

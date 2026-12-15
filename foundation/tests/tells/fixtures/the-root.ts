@@ -1,5 +1,5 @@
 // Where piece 19's T4 takes the chain from (its SPEC §5 T4): the repository's own db/, found from this file's place
-// and never from the working directory. The two instances of this directory are built from it, the case of a word an
+// and never from the working directory. The clean builds and the delivery over file 15 use it, the case of a word an
 // event names runs it again, and the cases without the bench read its files from it. A red trial of the cases points
 // this one line at a copy of db/ — in a working tree, never in a commit; the committed tests run against db/ alone.
 import { REAL_ROOT } from "../../roles/fixtures/the-run.ts";

@@ -37,7 +37,7 @@ export const EDITED_STATEMENT = "comment on column os.widgets.code is 'edited in
  * hand from 6a §4.3: its ledger line — the SHA-256 of variants/9006-rows-decide.sql, read from os_chain.ledger after
  * the runner wrote it — which a clean build has too, and the index it makes only on rows, which a clean build has not.
  */
-export const C_LEDGER_LINE = "ledger 19 9006-rows-decide.sql schema 1e34c2fc0e89c6a5a10c56290030dc1bd5447e950e185dfc13b4eb8e36e26cec runner 1";
+export const C_LEDGER_LINE = "ledger 20 9006-rows-decide.sql schema 1e34c2fc0e89c6a5a10c56290030dc1bd5447e950e185dfc13b4eb8e36e26cec runner 1";
 export const C_INDEX_LINE = "index os.widgets valid t replident f clustered f def CREATE INDEX widgets_grade_idx ON os.widgets USING btree (grade)";
 
 /** The bytes of one of B's own files, by its pass and name. */

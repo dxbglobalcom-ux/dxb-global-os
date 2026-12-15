@@ -75,6 +75,13 @@
     "foundation/tests/liveness/fixtures/the-callers.ts": "b18344de094175395b180dc65d08c39b7b06b73e",
     "foundation/tests/liveness/fixtures/the-table.ts": "5b63cf2aebff1ea8bd79ce83ac5a204be8913724",
     "foundation/tests/package.json": "5f6d66b85e94aec59602c33a6aeabf73354330a1",
+    "foundation/tests/passes/fixtures/a-role-of-its-own.ts": "3673c52e2de5c87fe6d759db26b0b309abf0c843",
+    "foundation/tests/passes/fixtures/looking-at-os.ts": "f0b4d4a6fd1de625ffdf6a8235fb2a9d5605ff5a",
+    "foundation/tests/passes/fixtures/outcomes.ts": "05805276464a4be0d15a1db3a24c2bcd40e37602",
+    "foundation/tests/passes/fixtures/pass-files.ts": "14dd9351e612c696ccf11988bf21bd90a1a45fa7",
+    "foundation/tests/passes/fixtures/passes-on-disk.ts": "6f451c09d1ab18fbc07a8cf472bed43df58a8d94",
+    "foundation/tests/passes/fixtures/standing.ts": "1d3fae2df51f20763bccbed9a82e8ed8be99e392",
+    "foundation/tests/passes/fixtures/the-statements-of-a-file.ts": "29b62f49f9a0956623258b25cdae20426ea89714",
     "foundation/tests/roles/fixtures/bench-command.ts": "a523d09c16be78f71e517d0e9ca96520a338d070",
     "foundation/tests/roles/fixtures/catalogue.ts": "5b2c87fec72d2626101d4558a57e735e00d8339f",
     "foundation/tests/roles/fixtures/server-log.ts": "be9b3748ce1f2dd77500b1bb502413e146197a69",
@@ -97,33 +104,35 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/fixtures/changes.ts": "0b1c0a175e18ff53d85a4f2b66613f1f6f6766ee",
+    "foundation/tests/snapshot/fixtures/changes.ts": "3e659b24864e9fc963046163d5f6dd32e251c6d5",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b2fe9c7a3eaa2fcc95dbf856c5dbc3be26b8bb9b",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "d376d916da80ed689f50a6b600267a304096531c",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/tells/cases/a-burst.ts": "ada969be74ab6f6beafd0de6baa6e20e74b92721",
     "foundation/tests/tells/cases/a-failed-send-committed.ts": "0f1fda065c9a26642882d6f1fb51d0a4fe67cff8",
     "foundation/tests/tells/cases/a-send-that-fails.ts": "beb90970578a9d6b21e7187749448f14044d8897",
     "foundation/tests/tells/cases/a-stand-in-sender.ts": "65a39ba588a986acb771e59d995c83adb9a6ba84",
-    "foundation/tests/tells/cases/a-word-an-event-names.ts": "60f20bad3412de18dcd0140dabe2a3ae1efa603c",
-    "foundation/tests/tells/cases/an-events-rules.ts": "c7e010753dcebc13c71220323e71589e0ddb77b9",
+    "foundation/tests/tells/cases/a-word-an-event-names.ts": "e6194c8f424d5f7792e1cad19b1c4947f57879e9",
+    "foundation/tests/tells/cases/an-events-rules.ts": "c5252302c02e06089a77a70f10e61d3e4e1784e2",
     "foundation/tests/tells/cases/delivery.ts": "5c04999800f06d68d1bbee357f6c1e101d88efb0",
-    "foundation/tests/tells/cases/nobody-but-the-owner.ts": "643a72238c86f271659a18ea6ebbd019dbf63a78",
-    "foundation/tests/tells/cases/the-catalogue.ts": "754cbdf2d3359c3c5703c76a5387ca03f70feb96",
-    "foundation/tests/tells/cases/the-log-kept.ts": "1605c792cf9ac0cfd4d693c85753faab6cb41407",
-    "foundation/tests/tells/cases/the-triggers.ts": "b6d3ddc7f60dfb2ffcd85c13da8b61a319a285a8",
+    "foundation/tests/tells/cases/nobody-but-the-owner.ts": "7ad1c02980f2b248a01090220b0804b75a384ab2",
+    "foundation/tests/tells/cases/the-catalogue.ts": "141c1be76583c8d22e457a120c1a0e27a581d13c",
+    "foundation/tests/tells/cases/the-log-kept.ts": "d8806c96937e6ae4fa5832587b4c8bbb6fdb9b48",
+    "foundation/tests/tells/cases/the-triggers.ts": "a9bceb755389c0c6699f3e8ff66b367ed31b2ed5",
     "foundation/tests/tells/cases/the-writer.ts": "bdfd6032ac5b06f1f7e613afb0e5221934ca8c0e",
     "foundation/tests/tells/cases/what-the-owner-can-still-do.ts": "94e12683af2acea41bba7da429d4b1242030d67a",
     "foundation/tests/tells/fixtures/reading-a-function-file.ts": "3bb6ec6862459e4c7b02ac764af883b22eeccd46",
-    "foundation/tests/tells/fixtures/the-keeper.ts": "b5e87da172c3b3797236275eb8539683f8550216",
+    "foundation/tests/tells/fixtures/the-catalogue.ts": "373166c3cf68901e49428a745655a8054647a31e",
+    "foundation/tests/tells/fixtures/the-keeper.ts": "88a81c6b1a92d2f7a5b5412a078440fed38f5f60",
     "foundation/tests/tells/fixtures/the-looks.ts": "92766f5d124e553219798e7e2054af36229ed853",
-    "foundation/tests/tells/fixtures/the-root.ts": "c7861d22615ca642e395e161330c9d4439c14993",
-    "foundation/tests/tells/fixtures/the-rows.ts": "d2baba1b7c5663934470524868976d561d912909",
-    "foundation/tests/tells/fixtures/the-writer.ts": "61071bb916af1f05b9df5aba4c15bf05b3553f7d",
-    "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts": "ca4eb061d76d3257ec813b20f6d356c8243b26c0",
-    "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "1f70b658f89639cb08cecfa4e53adfd50daa0b8e",
-    "foundation/tests/tells/without-the-bench.test.ts": "aedd6a00ba45d2291df7693b25a46a028e6b1514",
+    "foundation/tests/tells/fixtures/the-root.ts": "bdce158fbe3d24d16f67a436f2a9fb63c13fd996",
+    "foundation/tests/tells/fixtures/the-rows.ts": "5d98e49cbd66f4d72d9961387fa7619b8b5cd6ac",
+    "foundation/tests/tells/fixtures/the-writer.ts": "d907e0de9db7ba898c76ae8720b1d1da44ec60fc",
+    "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts": "4bb97497bcb2fb6f61f8ec087b2855c2d3a8c4ef",
+    "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts": "c2611ac898549ab538c78d32a6efb2c26d0c65b1",
+    "foundation/tests/tells/what-the-system-tells-on-a-fresh-instance.test.ts": "c89c200c9887af00af01e8f1e6830337e57db42e",
+    "foundation/tests/tells/without-the-bench.test.ts": "37e62795c96022ec4230afb46c3c0730d934e985",
     "foundation/tests/vitest.config.ts": "1315231aa0e14b8f3d6709674663608960472187",
     "foundation/tests/workers/cases/no-session-is-answered-an-agents-row.ts": "c3720955a15501878c59aaaefd2d4bea6bcbcbc6",
     "foundation/tests/workers/cases/nobody-but-the-owner-over-every-login.ts": "5c8be67a21217fc96b3a210f2198a65b54043350",
@@ -146,7 +155,7 @@
     "foundation/tests/workers/cases/what-stays-open.ts": "8a2becec714b94a49558276174cd4933191944b8",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "512314e503bd9e532d8370af8260242671a66d62",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "e5edff0f08d8ac22e10a0fd6707a8e1770c56ee6",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
@@ -365,9 +374,41 @@
       "count": 1
     },
     {
+      "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — file 16 over committed events and alerts at file 15"
+      ],
+      "name": "M upgrade over rows — two committed events, one with a client, and both alerts survive CHAIN_GREEN applied=1 standing=16 functions=11 reference=4, job and part absent, own derived, one new signature",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — file 16 over committed events and alerts at file 15"
+      ],
+      "name": "T4.3 at file 15 the catalogue is empty and equal to its file — CHAIN_GREEN applied=15 standing=15 reference=4. A word written inside a transaction appears and rolls back",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — file 16 over committed events and alerts at file 15"
+      ],
+      "name": "down → INSTANCE_DOWN",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/tells/the-log-over-file-fifteen-on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 20 — file 16 over committed events and alerts at file 15"
+      ],
+      "name": "fresh makes an instance: INSTANCE_UP, listed",
+      "count": 1
+    },
+    {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4 §7, said as its limit — TRUNCATE … CASCADE is held by no RESTRICT key: a tool a seat role's grant names (seat_role_tools_tool_fkey, RESTRICT) — the owner's truncate os.tools cascade is taken and takes the grant along: neither reads back; while truncate os.principals cascade, whose cascade reaches the log, is refused 23001 by os.fn_keep",
       "count": 1
@@ -375,7 +416,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4 §7, said as its limit — a table made to inherit from the log: the owner makes os.t4_heir inherit from os.events and writes a row into it, under a number of its own; the row reads as the log's — os.events holds it; a DELETE of it through os.events is refused 23001 by os.fn_keep, a trigger of the statement not handed down; through the heir it is free — written over and removed, each taken; the heir does not stand after",
       "count": 1
@@ -383,7 +424,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4 §7, said as its limit — switched off and on inside one transaction: events_kept switched off by the owner; an event's look_failed written over and another event removed, each taken; switched on again, always — an UPDATE refused 23001 again; the event read back as it was written over, the other gone, and the trigger enabled A again",
       "count": 1
@@ -391,7 +432,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.1 an alert never leaves and what it names is fixed, as the owner — two events the writer wrote, the first with its alert: the alert removed, and a DELETE of the alerts where no row matches, refused 23001 by os.fn_keep, os.alerts keeps what is written: DELETE; truncate os.alerts, with cascade and without, refused: TRUNCATE; its id changed, refused 23001 by os.fn_fixed naming id of os.alerts; the event it names changed to the second, which has none, refused naming event_id; beside them, every column written as itself — an UPDATE is not refused as such (decision 15): accepted, touching its one row; the alert read back as it was written, and none names the second event",
       "count": 1
@@ -399,7 +440,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.1 os.fn_keep hung wrongly, on a table of the case's own (os.t4_1_hung, made and rolled back): each trigger taken by create trigger, and a row touched under it refused 39P01 in the guard's words naming the trigger and the table — AFTER the statement, BEFORE each row, BEFORE the statement on INSERT; a direct call of os.fn_keep() refused by the server, 0A000; the instrument — hung rightly, BEFORE the statement on UPDATE, DELETE and TRUNCATE, the table is kept: an UPDATE, a DELETE and a TRUNCATE each refused 23001 naming os.t4_1_hung; its row read back as written, and the table does not stand after",
       "count": 1
@@ -407,15 +448,15 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together, with cascade and without; and truncate … cascade of each table whose cascade reaches the log — agents, clients, companies, departments, event_types, parties, principals, relationship_kinds, relationships, seat_roles — each refused 23001 by os.fn_keep, os.events keeps what is written, naming the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table \"alerts\" references \"events\"; the event and its alert, and every row it rests on, read back as they were",
+      "name": "T4.1 the log is kept, as the owner — an event the writer wrote, with its alert, resting on a row of each of the ten tables SPEC §3 lists: an UPDATE of it and a DELETE of it, each also where no row matches; an INSERT that would turn into an UPDATE (its own number, on conflict do update); MERGE's update and MERGE's delete; truncate os.events cascade; os.events and os.alerts truncated together with cascade, and with every referencing table without cascade; and truncate … cascade of each table whose cascade reaches the log — agents → parts, books → jobs, clients → events, companies → events, departments → parts, event_types → events, job_types → jobs, jobs → jobs, parties → events, parts → parts, principals → events, relationship_kinds → events, relationships → events, seat_roles → parts — each refused 23001 by os.fn_keep naming the first kept table and the statement; and truncate os.events alone, without cascade, refused before the guard is asked, by the alerts' key: 0A000, Table \"alerts\" references \"events\"; the pair alone stopped by the key from jobs; the event and its alert, and every row it rests on, read back as they were",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.2 kept under a replication role set aside — the owner may not set it aside (42501); the installer sets it and then acts as the owner — no key is checked: an event naming a word and an actor no row holds is taken, and an alert for it; and still its UPDATE and its DELETE refused 23001 by os.fn_keep, truncate os.events cascade refused, the alert's DELETE and its TRUNCATE refused, and its id changed refused 23001 by os.fn_fixed; the event and the alert read back as written. The instrument: events_kept said again with create or replace comes back enabled O, and under it, in the same session, the event's UPDATE is taken",
       "count": 1
@@ -423,7 +464,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.2 the triggers, read from the catalogue whole — every trigger not the server's own on os.event_types, os.events and os.alerts — against the list spelled from 0015: alerts_fixed AFTER UPDATE FOR EACH ROW os.fn_fixed('id', 'event_id'); alerts_kept BEFORE DELETE OR TRUNCATE FOR EACH STATEMENT os.fn_keep(); events_kept BEFORE DELETE OR UPDATE OR TRUNCATE FOR EACH STATEMENT os.fn_keep(); no when clause, each enabled A, and none on the catalogue. The instrument: in a transaction rolled back, events_kept said again with create or replace and a when clause — the reading shows the clause, and the letter O, at that line alone",
       "count": 1
@@ -431,7 +472,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.3 a word's form — family.what, small letters, digits and single underscores, one dot or more: job.started, run.part_done, job.step2, job2.done_3, a.b, delivery.look.sent, each taken and read back; \"job\" (no dot), \"Job.started\" (a capital), \"job.part-done\" (a hyphen), \"job.part__done\" (two underscores in a row), \"job._done\" (a part opening with an underscore), \"job.done_\" (a part ending with one), \"job..done\" (two dots in a row), \"job.\" (a dot at its end), \".job\" (a dot at its start), \"2job.done\" (a family opening with a digit), \"job.2done\" (a what opening with a digit), \"job.part done\" (a space), \"job.donë\" (a letter outside a to z), \"\" (no word at all), each refused 23514 event_types_slug_check; a word the catalogue holds, written again, refused 23505 event_types_pkey; none, refused 23502 — the owner's acts, rolled back",
       "count": 1
@@ -439,15 +480,15 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4.3 after a clean build the catalogue is empty, and equal to its file: db/reference/event_types.json holds no word ([]) and os.event_types, read whole, holds none — nothing commits a word on this instance (decision 11: a word arrives with the door that writes it). The instrument: in a transaction rolled back, a word written — the same reading finds it",
+      "name": "T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.3 the catalogue is a vocabulary by its comment: os.event_types' comment begins with the word vocabulary, as the reference pass asks; it is an ordinary table (r); it holds one column, slug — its primary key — and the one key onto it, events_type_fkey of os.events, writes nothing: NO ACTION on update and on delete (a). The instrument: in a transaction rolled back, the comment said again without the word — the reading sees it no longer begins so",
       "count": 1
@@ -455,15 +496,15 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
-      "name": "T4.4 an alert's rules, and what an event names cannot be removed, by direct writes as the owner: an alert for the brand's event taken; a second alert for it (23505 alerts_event_id_key); an alert that names no event (23503 alerts_event_id_fkey), that names none and that has no key (23502); the actor an event names removed and written again under its key in one statement, refused at once at its key (23503 events_actor_id_fkey, RESTRICT), and removed (the same); the brand an event names removed (23503 events_company_id_fkey); the client an event names, its clients row removed (23503 events_client_fkey); the word removed (23503 events_type_fkey) — and a word no event names, removed: taken; the actor, the brand, the clients row, the word and the alert read back as written",
+      "name": "T4.4 an alert's rules, and what an event names cannot be removed, by direct writes as the owner: an alert for the brand's event taken; a second alert for it (23505 alerts_event_id_key); an alert that names no event (23503 alerts_event_id_fkey), that names none and that has no key (23502); the actor an event names removed and written again under its key in one statement, refused at once at its key (23503 events_actor_id_fkey, RESTRICT), and removed (the same); the brand an event names removed (23503 events_company_id_fkey); the client an event names, its clients row removed (23503 events_client_fkey); each also removed and written again in one statement, refused at the same key (RESTRICT); the word removed (23503 events_type_fkey) — and a word no event names, removed: taken; the actor, the brand, the clients row, the word and the alert read back as written",
       "count": 1
     },
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.4 an event's rules, by direct writes as the owner — who, what, where and when: a plain event taken; no type (23502) and a type that is no word (23503 events_type_fkey); no actor (23502) and an actor that is no principal (23503 events_actor_id_fkey); a company no row holds (23503 events_company_id_fkey); the brand's event, and the legal company's for its client, taken; a client with no company (23514 events_client_check) and a client of another company — the brand's event for the legal company's client (23503 events_client_fkey); a time that is not finite, infinity and -infinity (23514 events_happened_at_check); look_failed's form — 42501 and 55P03 taken; four characters, six, a small letter, a space, none at all refused (23514 events_look_failed_check); a number given (428C9: the key is generated always); the taken events read back, by their actor",
       "count": 1
@@ -471,7 +512,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.4 said as a limit, with its case (SPEC §7, decision 10): the owner's direct write is taken — an event under the number 1,000,000 of its choosing, by overriding system value, with a time (January) and a look_failed (ZZZZZ) of its choosing — and read back whole: the database does not refuse it; the owner's doors are the only code that runs as the owner, each a file, and T4.10 reads them",
       "count": 1
@@ -479,7 +520,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.4 the payload's forms, by direct writes as the owner — taken: the empty object; texts, numbers, true, false and null; a uuid, a hash, a slug and an instant; a text of sixty-four characters; one of sixty-four with a line break inside; one of sixty-four two-byte letters; 1,024 bytes as the server prints it; refused 23514 events_payload_check, never as a path's error: an object inside; an empty object inside; a list inside; an empty list inside; a text of sixty-five characters; one of sixty-five with a line break inside; one of sixty-five two-byte letters; 1,025 bytes as the server prints it; 592 characters that are 1,104 bytes; a list; an empty list; a number; a text; true; JSON's null; none at all refused 23502; the taken payloads read back, by the case's actor, in order — and the number of twenty digits as the server's own text of it, digit for digit, which a number read back into JavaScript does not hold. The instrument: the server's own count of each sized payload — 1,024 and 1,025 bytes, and 1,104 bytes that are 592 characters",
       "count": 1
@@ -487,7 +528,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.9 in a real session of each of the four logins: a read of os.event_types, os.events and os.alerts, a write into os.events, the writer called, the look called and the guard called — each refused 42501: at the table or the function for os_engine, os_executor and os_intake, which may use os; at the schema for os_reader, which holds no USAGE on it",
       "count": 1
@@ -495,7 +536,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.9 nobody but the owner, over every login: the log's sequence is os.events_id_seq; of every role of the cluster that can log in, and os_owner, each privilege on os.alerts, os.event_types and os.events and on each of their columns, on the sequence (usage, select, update) and EXECUTE on os.fn_event, os.fn_keep and os.fn_look — effective as the server counts it — is held exactly by: os_owner and the superusers, every one; the readers of the committed separation text, select; its writers, insert, update and delete; and by no other role, of any privilege, on any",
       "count": 1
@@ -503,7 +544,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "T4.9 red, apart: in a transaction rolled back the owner grants os_engine SELECT on os.events and EXECUTE on the writer — inside it the sweep holds os_engine's select on the table and on each of its columns and its execute on os.fn_event, beside what may be held and nothing else; rolled back, the sweep answers what may be held, as before",
       "count": 1
@@ -511,7 +552,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "chain up (the real chain, no --root) → CHAIN_GREEN, everything it applied standing; logins → LOGINS_SET logins=4",
       "count": 1
@@ -519,7 +560,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "down → INSTANCE_DOWN",
       "count": 1
@@ -527,7 +568,7 @@
     {
       "file": "foundation/tests/tells/what-is-kept-on-a-fresh-instance.test.ts",
       "suite": [
-        "piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do"
+        "piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do"
       ],
       "name": "fresh makes an instance: INSTANCE_UP, listed",
       "count": 1
@@ -537,7 +578,7 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json holds no word — → FAILED reference/event_types.json update or delete on table \"event_types\" violates foreign key constraint \"events_type_fkey\" on table \"events\", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written",
+      "name": "T4.3 a word an event names cannot leave: an event naming t4.happened committed by the writer; chain up of the real root — whose event_types.json omits both test words — → FAILED reference/event_types.json update or delete on table \"event_types\" violates foreign key constraint \"events_type_fkey\" on table \"events\", then CHAIN_RED reference-failed applied=0, exit 1; os.event_types, read whole, as it was — the thirteen file words, t4.happened and t4.never_named, which no event names and the failed pass did not take either; the event read back as it was written",
       "count": 1
     },
     {
@@ -745,7 +786,7 @@
       "suite": [
         "piece 19 — what the system tells, on a fresh instance where words of the test's own are committed: a word an event names cannot leave, the writer's plain road, a send that fails and what is not caught, a burst and its lock, and delivery to him"
       ],
-      "name": "words of the test's own committed into the catalogue, and said as that — t4.happened, which the cases' events name, and t4.never_named, which none will: the file db/reference/event_types.json holds no word, so this instance now holds what no file holds, and every later chain up of it is red at the word an event names (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed",
+      "name": "words of the test's own committed into the catalogue, and said as that — t4.happened, which the cases' events name, and t4.never_named, which none will: the file db/reference/event_types.json holds neither word, so this instance now holds what no file holds, and once an event names the word, chain up is red at that word (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed",
       "count": 1
     },
     {
@@ -769,7 +810,7 @@
       "suite": [
         "piece 19 — what the system tells, read from its files, without the bench"
       ],
-      "name": "T4.10 one writer: no file of db/functions writes into os.events or os.alerts, in any spelling the server takes for the name, but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: for each of the three tables a write under twelve spellings of its name — plain, in capitals, quoted whole and by halves, spaced, broken over lines, a comment, a nested comment and a line comment between, the database before it, left bare — by seven statements — insert into, update, update only (…), delete from only, merge into, truncate in a list, copy … from — each found by its verb; a statement held in a literal is found; a read, a copy out, another relation of the name in capitals or in another schema, a comment's mention and a trigger naming truncate on a table are no write",
+      "name": "T4.10 one writer: no file of db/functions writes into os.events or os.alerts, in any spelling the server takes for the name, but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the schema files seed no event, no alert and no word (decisions 10 and 11). The instrument: for each of the three tables a write under twelve spellings of its name — plain, in capitals, quoted whole and by halves, spaced, broken over lines, a comment, a nested comment and a line comment between, the database before it, left bare — by seven statements — insert into, update, update only (…), delete from only, merge into, truncate in a list, copy … from — each found by its verb; a statement held in a literal is found; a read, a copy out, another relation of the name in capitals or in another schema, a comment's mention and a trigger naming truncate on a table are no write",
       "count": 1
     },
     {

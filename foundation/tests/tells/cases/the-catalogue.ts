@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Client } from "pg";
 import { expect } from "vitest";
 import { columnOf, valueOf } from "../../chain/fixtures/looking.ts";
@@ -7,14 +5,14 @@ import { ACCEPTED, actedOut, type Act } from "../../fixed/fixtures/the-guards-ro
 import { qualifiedLinesOf } from "../../fixed/fixtures/reading-the-catalogue.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { asTheOwner, rowsOf } from "../../shape/fixtures/the-owners-acts.ts";
-import { THE_ROOT } from "../fixtures/the-root.ts";
+import { THE_WORDS, expectCatalogue } from "../fixtures/the-catalogue.ts";
 import { aWord } from "../fixtures/the-rows.ts";
 
-// Piece 19's SPEC §5 T4.3, its first half — on the instance where nothing is committed into the catalogue (§2 decision
+// Piece 19's SPEC §5 T4.3, its first half — on the instance where no case commits a word (§2 decision
 // 11; the-chain.md §3, Reference). os.event_types is a vocabulary the code owns: its comment begins with the word
 // `vocabulary`, it is an ordinary table of os, and the one key onto it writes nothing — what the reference pass asks of
 // a table before it makes it equal to its file. It holds one column, the word, its key, in the form `family.what`:
-// small letters, digits and single underscores, one dot or more. After a clean build it is empty, and equal to its file,
+// small letters, digits and single underscores, one dot or more. After a clean build the table is equal to its file,
 // db/reference/event_types.json. The second half — a word an event names cannot leave — is the other instance's
 // (cases/a-word-an-event-names.ts). Every write here is the owner's, in a transaction rolled back.
 
@@ -82,16 +80,8 @@ export function theCatalogue(aCase: Step): void {
     });
   });
 
-  aCase("T4.3 after a clean build the catalogue is empty, and equal to its file: db/reference/event_types.json holds no word ([]) and os.event_types, read whole, holds none — nothing commits a word on this instance (decision 11: a word arrives with the door that writes it). The instrument: in a transaction rolled back, a word written — the same reading finds it", LOOK_MS, async () => {
-    const theFile = JSON.parse(readFileSync(join(THE_ROOT, "reference", "event_types.json"), "utf8")) as unknown;
-    const theTable = (owner: Client) => rowsOf(owner, "os.event_types", 'true order by t.slug collate "C"');
-    expect(theFile, "the file").toEqual([]);
-    expect(await asTheOwner(theTable), "the table").toEqual(theFile);
-    expect(
-      await asTheOwner(async (owner) => {
-        await owner.query("insert into os.event_types (slug) values ('t4.read')");
-        return theTable(owner);
-      }),
-    ).toEqual([{ slug: "t4.read" }]);
+  aCase("T4.3 after a clean build the catalogue is equal to its file: db/reference/event_types.json has the thirteen words of the law, none taken by the form case, and os.event_types has exactly those rows in byte order. The instrument: in a transaction rolled back, a word written — the same reading finds it", LOOK_MS, async () => {
+    expect(THE_WORDS.filter(({ slug }) => TAKEN.includes(slug))).toEqual([]);
+    await expectCatalogue(THE_WORDS);
   });
 }

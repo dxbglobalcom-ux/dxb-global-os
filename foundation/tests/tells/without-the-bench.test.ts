@@ -56,8 +56,8 @@ const THE_SENDER: Named = ["os", "broadcast"];
 const THE_VIEW: Named = ["os", "realtime_messages"];
 const THE_PLATFORMS_TABLE: Named = ["realtime", /^messages(_\w+)?$/];
 
-/** The eight files of db/functions as piece 19 leaves them: a reading that did not read them read nothing. */
-const THE_EIGHT = ["broadcast.sql", "fn_actor.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "liveness_beat.sql"];
+/** The eleven files of db/functions as piece 20 leaves them: a reading that did not read them read nothing. */
+const THE_ELEVEN = ["broadcast.sql", "fn_actor.sql", "fn_event.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "fn_look.sql", "fn_moved.sql", "job_transition.sql", "liveness_beat.sql", "part_transition.sql"];
 
 /** A made-up function file in the house's form, one statement in its body: what a control hands the reading. */
 const aFileOf = (statement: string): string =>
@@ -170,13 +170,13 @@ const THE_REVOKES: readonly (readonly [directory: "schema" | "functions", file: 
   [
     "functions",
     "fn_event.sql",
-    "revoke all on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) from public;",
+    "revoke all on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) from public;",
   ],
 ];
 
 describe("piece 19 — what the system tells, read from its files, without the bench", () => {
   it("T4.10 one sender: no file of db/functions calls os.broadcast, in any spelling the server takes for it, but fn_look.sql — which calls it once — and broadcast.sql, which makes it; and none but broadcast.sql writes into a relation a message row is written through — it inserts into the view os.realtime_messages, and none names the platform's table realtime.messages or a day's partition of it. The instrument: the sender's call under twelve spellings of its name by three forms of the call, and a write of the view, of the table and of a partition under twelve spellings by seven statements, each found; a comment's mention, a nested comment's, pg_catalog's own broadcast and another schema's are no call, and a literal's is", () => {
-    expect(filesOf("functions")).toEqual(expect.arrayContaining(THE_EIGHT));
+    expect(filesOf("functions")).toEqual(THE_ELEVEN);
     expect(filesWhere("functions", (text) => callsOf(text, THE_SENDER) > 0)).toEqual(["functions/broadcast.sql", "functions/fn_look.sql"]);
     expect(callsOf(textOf("functions", "fn_look.sql"), THE_SENDER)).toBe(1);
     const writers = (relation: Named): string[] => filesWhere("functions", (text) => verbsWriting(text, relation).length > 0);
@@ -192,7 +192,7 @@ describe("piece 19 — what the system tells, read from its files, without the b
     expect(callsOf(aFileOf("execute 'select os.broadcast($1, $2, $3)' using topic, 'look', '{}'::pg_catalog.jsonb;"), THE_SENDER)).toBe(1);
   });
 
-  it("T4.10 one writer: no file of db/functions writes into os.events or os.alerts, in any spelling the server takes for the name, but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the chain seeds no event, no alert and no word (decisions 10 and 11). The instrument: for each of the three tables a write under twelve spellings of its name — plain, in capitals, quoted whole and by halves, spaced, broken over lines, a comment, a nested comment and a line comment between, the database before it, left bare — by seven statements — insert into, update, update only (…), delete from only, merge into, truncate in a list, copy … from — each found by its verb; a statement held in a literal is found; a read, a copy out, another relation of the name in capitals or in another schema, a comment's mention and a trigger naming truncate on a table are no write", () => {
+  it("T4.10 one writer: no file of db/functions writes into os.events or os.alerts, in any spelling the server takes for the name, but fn_event.sql — by an insert into each, and by nothing else — none writes into os.event_types, and no file of db/schema writes into any of the three: the schema files seed no event, no alert and no word (decisions 10 and 11). The instrument: for each of the three tables a write under twelve spellings of its name — plain, in capitals, quoted whole and by halves, spaced, broken over lines, a comment, a nested comment and a line comment between, the database before it, left bare — by seven statements — insert into, update, update only (…), delete from only, merge into, truncate in a list, copy … from — each found by its verb; a statement held in a literal is found; a read, a copy out, another relation of the name in capitals or in another schema, a comment's mention and a trigger naming truncate on a table are no write", () => {
     const writers = (directory: "schema" | "functions", table: Named): string[] => filesWhere(directory, (text) => verbsWriting(text, table).length > 0);
     expect(writers("functions", EVENTS)).toEqual(["functions/fn_event.sql"]);
     expect(writers("functions", ALERTS)).toEqual(["functions/fn_event.sql"]);
@@ -235,6 +235,6 @@ describe("piece 19 — what the system tells, read from its files, without the b
   it("T4.9 at the source: no file of db/schema or db/functions grants anything on os.fn_keep, os.fn_look or os.fn_event outside its comments — the functions pass then leaves each to its owner alone (the-chain.md §3) — and each door's file, with 0015 for the keeper it makes, takes PUBLIC's EXECUTE: `revoke all on function os.<door>(<its types>) from public;`. The instrument: the matcher finds a grant in a text that holds one", () => {
     expect([...filesWhereIn("schema", (code) => GRANTS_A_DOOR.test(code)), ...filesWhereIn("functions", (code) => GRANTS_A_DOOR.test(code))]).toEqual([]);
     for (const [directory, file, revoke] of THE_REVOKES) expect(codeOf(textOf(directory, file)), `${directory}/${file}`).toContain(revoke);
-    expect(GRANTS_A_DOOR.test("grant execute on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) to os_engine;")).toBe(true);
+    expect(GRANTS_A_DOOR.test("grant execute on function os.fn_event(pg_catalog.text, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.uuid, pg_catalog.jsonb, pg_catalog.bool) to os_engine;")).toBe(true);
   });
 });

@@ -89,17 +89,17 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "838c3b28731e0d056cb14a88aa563f39044992ee",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "fe17d3cdc303d52ca4bf108f06dd85b773b2b766",
-    "foundation/tests/snapshot/fixtures/changes.ts": "0b1c0a175e18ff53d85a4f2b66613f1f6f6766ee",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "0f409c1dacf3a1a48650d371cba245fb9b444cbf",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "781ae01fb3f8475b0b0e851558ce7723d447192b",
+    "foundation/tests/snapshot/fixtures/changes.ts": "3e659b24864e9fc963046163d5f6dd32e251c6d5",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b2fe9c7a3eaa2fcc95dbf856c5dbc3be26b8bb9b",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "d376d916da80ed689f50a6b600267a304096531c",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "a7cd48dcf6c6cd90cd21415e38d833edaf300c20",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "45675526c9cb4f69aca7ff9e693c1f8abcc69025",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "cf8e88f9733153fed3505e5777db09439055f441",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -128,13 +128,13 @@
     "foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt": "08de20c5b3ff07ffe51ec8e061f83abdd911906d",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "512314e503bd9e532d8370af8260242671a66d62",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "e5edff0f08d8ac22e10a0fd6707a8e1770c56ee6",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts": "dc802231a1804547563f67156f044d1d40fcd995",
-    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "48ba3cf6b4a3dd49d46806d657f63268d216ab59",
+    "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "01e7f13b270f283e0bfdfac4bcbb123ade7c1458",
     "foundation/tests/workers/the-menu-and-the-register-on-a-fresh-instance.test.ts": "2252a34b13a68a0c2fff682eb24827821b4f59f2",
-    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "b712cfb0ef7fd7969f1c26655c4564a3a562829e",
-    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "ee0dc18250b206d2990e85c324aa99d303127f82",
+    "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "0b1a42b2cb5f1c27e90ce91602127b391870efd2",
+    "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "e755f3b454b1101cc0da5350629e5263f685b739",
     "foundation/tests/workers/who-works-on-a-fresh-instance.test.ts": "6f7d259650b7a5e5462e1ae25d2b8330ec8be4f2",
     "foundation/tests/workers/without-the-bench.test.ts": "dd7bc8bf465a06e8dad0cd0d7f27e1b267395da9",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
@@ -158,7 +158,7 @@
       "suite": [
         "piece 18 — red twin two, on a fresh instance: a 0012 whose rewritten check is added not valid judges no row that stands — the chain is green over the rows, and the snapshot is red at that check's line"
       ],
-      "name": "T3 red twin two: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 90: the rewritten check is added not valid (  end) not valid;); chain up --root <the copy> → CHAIN_GREEN applied=4 standing=15 functions=8 reference=4, exit 0 — the chain alone does not see it",
+      "name": "T3 red twin two: a copy of the whole root — every file of db/, in a temporary directory — whose 0012 differs from the true file in ONE place, its line 90: the rewritten check is added not valid (  end) not valid;); chain up --root <the copy> → CHAIN_GREEN applied=5 standing=16 functions=11 reference=4, exit 0 — the chain alone does not see it",
       "count": 1
     },
     {
@@ -262,7 +262,7 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
-      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1443, exit 0, and nothing else",
+      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1848, exit 0, and nothing else",
       "count": 1
     },
     {
@@ -278,7 +278,7 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
-      "name": "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=4 standing=15 functions=8 reference=4, exit 0",
+      "name": "T3 red twin one, then the true files go up over it: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=5 standing=16 functions=11 reference=4, exit 0",
       "count": 1
     },
     {
@@ -422,7 +422,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=4 standing=15 functions=8 reference=4, exit 0 — the twelfth to fifteenth files applied over the rows that stand",
+      "name": "T3 the delivery: chain up (the repository's db/, no --root) → CHAIN_GREEN applied=5 standing=16 functions=11 reference=4, exit 0 — the twelfth to sixteenth files applied over the rows that stand",
       "count": 1
     },
     {
@@ -462,7 +462,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1443, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
+      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1848, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
       "count": 1
     },
     {
@@ -790,7 +790,7 @@
       "suite": [
         "piece 18 — the owner alone and what stays open, on a fresh instance: no login reaches the ten tables, os.principals holds what it held, and what the database still takes after a row is written"
       ],
-      "name": "the real chain is fifteen schema files, eight function files and four vocabularies' files (piece 19's 0014 and 0015, its four doors and its vocabulary after piece 18's 0012 and 0013, which brought no door and no vocabulary of their own): the set-up's chain up said CHAIN_GREEN applied=15 standing=15 functions=8 reference=4",
+      "name": "the real chain is sixteen schema files, eleven function files and four vocabularies: the set-up's chain up said CHAIN_GREEN applied=16 standing=16 functions=11 reference=4",
       "count": 1
     },
     {
@@ -822,7 +822,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, without the bench: the text of the chain's form at file 11, the hand-listed root and the bytes it reads, and the twins' copies"
       ],
-      "name": "T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 to 15 (piece 19 brought 14 and 15); no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0012 rewrites it and ledger 12 with the true 0012's hash",
+      "name": "T3 the text of the chain's form at file 11 — foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt — says what it is: its first line snapshot-format 1; 1018 lines, the text ending with its last; its ledger lines exactly positions 0 to 11 — its own row and the eleven schema files, by name and kind — each byte-equal to that line of today's committed text, which alone holds ledger 12 to 16; no line names one of the ten tables or agent_id, where today's names each; its rule's line principals_stands_for_check as 0008 wrote it, where today's holds the rule as 0012 rewrites it and ledger 12 with the true 0012's hash",
       "count": 1
     },
     {

@@ -1,7 +1,7 @@
 // os.fn_keep()'s words, as db/functions/fn_keep.sql says them (piece 19's SPEC §2 decision 22) — the statement it
 // refuses, 23001, naming the guard, the table and the statement, never a value of a row; and a trigger it does not
 // serve, 39P01, naming the trigger and the table — and a refusal said whole, for one that names no constraint and is
-// known by where it comes from: a TRUNCATE that the alerts' key stops before any guard is asked.
+// known by where it comes from: a TRUNCATE that a referencing key stops before any guard is asked.
 import { DatabaseError, type Client } from "pg";
 import { ACCEPTED } from "../../fixed/fixtures/the-guards-road.ts";
 

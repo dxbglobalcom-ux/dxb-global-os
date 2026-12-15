@@ -1,7 +1,8 @@
 // The one road to the writer for piece 19's T4 (its SPEC §2 decision 16, §5 T4: "every call of the writer goes through
 // one fixture function"). Every call a case of this directory makes of os.fn_event — the owner's, a login's, one in a
-// burst — is the statement `theWriterCalled` says: the one place the writer's name, its six arguments and their order
-// are spelled, so that the signature's change at piece 20 (the job) and again at 21 (the run) moves this file alone.
+// burst — is the statement `theWriterCalled` says: the one place these calls spell the arguments. These scopes name
+// neither job nor part. The privilege sweep and its grant live in cases/nobody-but-the-owner.ts and the revoke and
+// grant control in without-the-bench.test.ts. They spell the signature separately.
 // Beside it, what a case reads of what the writer wrote, by the number it answered: the event's row and the alerts that
 // name it, each whole as to_jsonb spells it, on the caller's own session — its own transaction's rows among them.
 import type { Client } from "pg";
@@ -16,8 +17,8 @@ export type Call = readonly [sql: string, values: readonly unknown[]];
 
 /** The writer called, as one statement whose every argument is a parameter of its declared type: it answers the event's number, as text. */
 export const theWriterCalled = ({ type, actor, company, client, payload, alert }: Told): Call => [
-  "select os.fn_event($1::pg_catalog.text, $2::pg_catalog.uuid, $3::pg_catalog.uuid, $4::pg_catalog.uuid, $5::pg_catalog.jsonb, $6::pg_catalog.bool)::pg_catalog.text as made",
-  [type, actor, company, client, payload, alert],
+  "select os.fn_event($1::pg_catalog.text, $2::pg_catalog.uuid, $3::pg_catalog.uuid, $4::pg_catalog.uuid, $5::pg_catalog.uuid, $6::pg_catalog.uuid, $7::pg_catalog.jsonb, $8::pg_catalog.bool)::pg_catalog.text as made",
+  [type, actor, company, client, null, null, payload, alert],
 ];
 
 /** The writer called on the session as it stands: the number of the event it wrote. A refusal is thrown as the server said it — and, outside a savepoint, ends the transaction. */
@@ -43,6 +44,9 @@ export const asWritten = (made: number, { type, actor, company, client, payload 
   actor_id: actor,
   company_id: company,
   client_id: client,
+  job_id: null,
+  part_id: null,
+  own: client === null,
   payload: payload === null ? null : JSON.parse(payload),
   look_failed: lookFailed,
 });

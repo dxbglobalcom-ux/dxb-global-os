@@ -1,7 +1,7 @@
 // The rows piece 19's T4 writes beside the writer's (its SPEC §5 T4), by hand from the contract: the keys a case writes
-// under, the words of the test's own, a principal to act, and the owner's transaction a case commits. The catalogue
-// starts empty (§2 decision 11), so a word is the test's to write: inside a case's transaction on the first instance,
-// where nothing is committed into the catalogue; committed once, first and said as that, on the second (T4's frame).
+// under, the words of the test's own, a principal to act, and the owner's transaction a case commits. The words
+// belong to the test alone and are written beside those in the file: inside a case's transaction on the first instance,
+// where cases commit no catalogue words; committed once, first and said as that, on the second (T4's frame).
 import type { Client } from "pg";
 import { expect } from "vitest";
 import { LOGIN as INSTALLER, onTheInstance } from "../../chain/fixtures/throwaway-database.ts";

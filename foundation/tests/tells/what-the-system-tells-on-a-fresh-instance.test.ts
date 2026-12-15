@@ -19,7 +19,7 @@ import { CHAIN_UP } from "./fixtures/the-root.ts";
 import { THE_TESTS_ACTOR, THE_UNNAMED_WORD, THE_WORD, aWord, theActorWritten } from "./fixtures/the-rows.ts";
 
 // Piece 19's SPEC §5 T4 on its second instance — the one where words of the test's own are committed first, and said
-// as that: the catalogue's file holds no word, so from then on every `chain up` of this instance is red by T4.3's
+// as that: the catalogue's file holds neither test word, so once an event names one, every `chain up` of this instance is red by T4.3's
 // second half, and the one run here is that case's. Here: T4.3's second half (a word an event names cannot leave), T4.5
 // the writer's plain road, T4.6 a send that fails — with a stand-in sender, which reads the send's bound exactly and
 // raises what no real send does, and once through a commit — T4.7 a burst, T4.8 delivery. One module on an instance made for it:
@@ -82,7 +82,7 @@ describe("piece 19 — what the system tells, on a fresh instance where words of
     await expect(theInstanceIsRead()).resolves.toBeUndefined();
   });
 
-  step(`words of the test's own committed into the catalogue, and said as that — ${THE_WORD}, which the cases' events name, and ${THE_UNNAMED_WORD}, which none will: the file db/reference/event_types.json holds no word, so this instance now holds what no file holds, and every later chain up of it is red at the word an event names (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed`, LOOK_MS, async () => {
+  step(`words of the test's own committed into the catalogue, and said as that — ${THE_WORD}, which the cases' events name, and ${THE_UNNAMED_WORD}, which none will: the file db/reference/event_types.json holds neither word, so this instance now holds what no file holds, and once an event names the word, chain up is red at that word (T4.3's second half) — none is run here but that case's; with them a principal of the test's own, the actor of every event the cases write — each read back, then committed`, LOOK_MS, async () => {
     const acts: Act[] = [
       [`the word ${THE_WORD}`, aWord(THE_WORD), ACCEPTED],
       [`the word ${THE_UNNAMED_WORD}`, aWord(THE_UNNAMED_WORD), ACCEPTED],

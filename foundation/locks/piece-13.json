@@ -24,8 +24,8 @@
     "foundation/lock/src/verify.ts": "186cd50c79244d6d955fadca656ad49d8ef29694",
     "foundation/lock/src/whole.ts": "d9a5946eeb3f6ef31b50b5fddcb75c3cb13fcc7c",
     "foundation/lock/src/work.ts": "7477aef03217178572bb1b6ef26b85409325f813",
-    "foundation/tests/auditor/cases/before-the-call.ts": "53855242152d31bc1ad8ea9ef4b09d6de2d35957",
-    "foundation/tests/auditor/cases/it-reads.ts": "39529dfc18da10d708b3aebe368db0fdf5478625",
+    "foundation/tests/auditor/cases/before-the-call.ts": "6ff13deae915c9c374fbd67efb55ab0b453b3469",
+    "foundation/tests/auditor/cases/it-reads.ts": "5e0fc121465f17db5b721b0232d24995907b0933",
     "foundation/tests/auditor/cases/it-writes-nothing.ts": "2fc833c6bd84b49ed6d259121e54782b31636739",
     "foundation/tests/auditor/cases/outside.ts": "6ad8569fc6e09a091047bd0d66c4d57a211db8c2",
     "foundation/tests/auditor/cases/the-call.ts": "b99feaf2221dbf7f1427a739cf046630a44eadfc",
@@ -33,20 +33,22 @@
     "foundation/tests/auditor/cases/the-chains-proof.ts": "64a862d100983c3421ff0f4893c7d5de247f8708",
     "foundation/tests/auditor/cases/the-file-it-keeps.ts": "50faf846b96e8d974d1e98cab1e80ef4aeb1bf02",
     "foundation/tests/auditor/cases/the-read-back.ts": "624aaa6f096974f18e5867f297c1af394327c28c",
-    "foundation/tests/auditor/cases/who-it-is.ts": "22168ffbfc70344e628addb0418e6c5a2e060239",
+    "foundation/tests/auditor/cases/who-it-is.ts": "81f405e754d5eeb351f8a0e3bc8f0a095fa7c14d",
     "foundation/tests/auditor/fixtures/the-auditor.ts": "9d58eb324e698e0312074a11ce9330a5e64900b5",
     "foundation/tests/auditor/fixtures/the-call.ts": "c359710cfd17dde33cbffaae3ea3f92b1ac57fd6",
     "foundation/tests/auditor/fixtures/the-catalogue.ts": "72213362c95c60554e2b04eeaaa9df743504138e",
     "foundation/tests/auditor/fixtures/the-growth.ts": "812ee6261170c77ca1bcd09e8407716912a5f659",
-    "foundation/tests/auditor/fixtures/the-lists.ts": "51f607b013d5a657eecc37fd972367438a65b06c",
+    "foundation/tests/auditor/fixtures/the-keepers.ts": "143e802ad250e28b27da802aad4c12ca934fe7f5",
+    "foundation/tests/auditor/fixtures/the-kept-rows.ts": "963f807977bb76ab560dae78479f82757a7021f9",
+    "foundation/tests/auditor/fixtures/the-lists.ts": "3820dbad4269039b5d41203d464f8b2699c3e09e",
     "foundation/tests/auditor/fixtures/the-module.ts": "2cc0e58dc4952c4189fc3518b0622533f5d552e1",
     "foundation/tests/auditor/fixtures/the-outside.ts": "fb5385b683d3f8034bc594e84779a2de0a6ce22d",
-    "foundation/tests/auditor/fixtures/the-rows.ts": "fe8e591b22453fc535d702af732ee192e9348bbf",
-    "foundation/tests/auditor/fixtures/the-superuser.ts": "5f57696c0535490164da6abf544845ab2206fb2b",
-    "foundation/tests/auditor/fixtures/the-writes.ts": "1dfece86d9a7668cc664e4644fd05f0ee96fc9a8",
+    "foundation/tests/auditor/fixtures/the-rows.ts": "d01038f3399bd27d7e09638131cf4d702a6cb249",
+    "foundation/tests/auditor/fixtures/the-superuser.ts": "cbe4ca1a1370bad9c055c1753b8bcfabbec9330f",
+    "foundation/tests/auditor/fixtures/the-writes.ts": "fee8fc9f040325e419d10c6d79623b5c608eb977",
     "foundation/tests/auditor/fixtures/throwaway-logins.ts": "d07a18df7b24828b5ceb35163d6f60f01f648335",
     "foundation/tests/auditor/on-a-fresh-instance.test.ts": "a288eaa5bf3ca17f1f03e7d7e0a1c77730adc7ce",
-    "foundation/tests/auditor/without-the-bench.test.ts": "dd1ac3a543b3bc3c4310e87eb28160870d6d6d0d",
+    "foundation/tests/auditor/without-the-bench.test.ts": "e114bc49a3a9105df0fc8aff57ca442a88a6c86a",
     "foundation/tests/bench-command/a-failed-proof-on-a-real-instance.test.ts": "e2a0807c803a9422d10087166cfe88ec353ab6a2",
     "foundation/tests/bench-command/a-stopped-proof-on-a-real-instance.test.ts": "51ace1c609c3d4f3120616476a1adfb92157dd05",
     "foundation/tests/bench-command/every-step-red.test.ts": "c5ff397931b7675cc5957a2888f880ead082b5f5",
@@ -145,17 +147,17 @@
     "foundation/tests/separation/fixtures/text-form.ts": "749d390e3560a92672791265360cc73ff6dfa826",
     "foundation/tests/separation/fixtures/text-measured.ts": "bbe0056b19e453e08e882c3c0aac761c3adbff55",
     "foundation/tests/separation/fixtures/the-first-files.ts": "fdca6bfa10e423ff2ae5a982bd3818b5b533eccd",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "838c3b28731e0d056cb14a88aa563f39044992ee",
-    "foundation/tests/snapshot/expected/real.snapshot.txt": "fe17d3cdc303d52ca4bf108f06dd85b773b2b766",
-    "foundation/tests/snapshot/fixtures/changes.ts": "0b1c0a175e18ff53d85a4f2b66613f1f6f6766ee",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "0f409c1dacf3a1a48650d371cba245fb9b444cbf",
+    "foundation/tests/snapshot/expected/real.snapshot.txt": "781ae01fb3f8475b0b0e851558ce7723d447192b",
+    "foundation/tests/snapshot/fixtures/changes.ts": "3e659b24864e9fc963046163d5f6dd32e251c6d5",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "b2fe9c7a3eaa2fcc95dbf856c5dbc3be26b8bb9b",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "d376d916da80ed689f50a6b600267a304096531c",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
     "foundation/tests/upgrade/fixtures/rows.sql": "a7cd48dcf6c6cd90cd21415e38d833edaf300c20",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "45675526c9cb4f69aca7ff9e693c1f8abcc69025",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "cf8e88f9733153fed3505e5777db09439055f441",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -413,7 +415,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the forty relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the nine functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it",
+      "name": "§7.4 item 2 its reach in the three schemas, by the catalogue (§7.2 items 2, 4): USAGE on os, os_clock, os_chain and SELECT on each of the forty-three relations, and nothing beside — no CREATE, no other privilege of a relation or a column, no EXECUTE on any of the sixteen functions, no USAGE on the enum; PUBLIC holds nothing there; each entry granted by the object's owner, none with a grant option; no policy names it",
       "count": 1
     },
     {
@@ -421,7 +423,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 2 nothing else (§7.2 item 4): the cluster depends on the auditor for an entry of an ACL on the three schemas and the forty relations, in this database, and for nothing else — no ownership, no policy, no initial privilege, nothing in another database; no default privilege of its own or given it",
+      "name": "§7.4 item 2 nothing else (§7.2 item 4): the cluster depends on the auditor for an entry of an ACL on the three schemas and the forty-three relations, in this database, and for nothing else — no ownership, no policy, no initial privilege, nothing in another database; no default privilege of its own or given it",
       "count": 1
     },
     {
@@ -445,7 +447,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: thirteen definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation",
+      "name": "§7.4 item 3 every function's definition, the enum's labels, the view's definition, every policy's text and every grant on the three schemas' objects — read by the auditor as the installer reads them: sixteen definitions, six labels, the view as its text says, the chain's three policies, an ACL of each schema and relation",
       "count": 1
     },
     {
@@ -453,7 +455,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 3 it reads every row: a row planted in every table of the list — os_clock.queue_stats given a partition of its own for the length of the case, the only way it takes one, the partition itself not granted — every relation's count as the auditor equals a superuser session's, every table's at least 1; the view refused alike to both at its owner's half; the planted rows taken out again in the finally of the try that plants them — the planted alert, the event it names and the planted word each removed by its key, one row each — the installer's own count of them, each thing planted once, all of them standing once planted and none after",
+      "name": "§7.4 item 3 every relation's count over the auditor's own connection equals a superuser's, the view refused alike. Every table holds a row during its reading, kept rows read under both identities before rollback, the case's own partition read only through its table",
       "count": 1
     },
     {
@@ -461,7 +463,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 3 the partition: a row planted through os_clock.job is read by the auditor in its partition os_clock.job_common and through its table alike; the planted rows taken out in the finally of the try that plants them — the alert, its event and the word one row each — none standing after",
+      "name": "§7.4 item 3 the partition: a row planted through os_clock.job is read by the auditor in its partition os_clock.job_common and through its table alike. The plant leaves no rows behind",
       "count": 1
     },
     {
@@ -629,7 +631,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function fn_event",
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_event(text, uuid, uuid, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function fn_event",
       "count": 1
     },
     {
@@ -669,7 +671,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.fn_moved() → 42501 must be owner of function fn_moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.job_transition(uuid, text, uuid, text) → 42501 must be owner of function job_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.job_types → 42501 must be owner of table job_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.jobs → 42501 must be owner of table jobs",
       "count": 1
     },
     {
@@ -709,7 +735,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.part_dependencies → 42501 must be owner of table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.part_transition(uuid, text, uuid) → 42501 must be owner of function part_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.parties → 42501 must be owner of table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — ALTER (rename) on os.parts → 42501 must be owner of table parts",
       "count": 1
     },
     {
@@ -1077,7 +1127,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function os.fn_event",
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_event(text, uuid, uuid, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function os.fn_event",
       "count": 1
     },
     {
@@ -1117,7 +1167,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.fn_moved() → 42501 must be owner of function os.fn_moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.job_transition(uuid, text, uuid, text) → 42501 must be owner of function os.job_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — COMMENT on os.job_types → 42501 must be owner of table job_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.jobs → 42501 must be owner of table jobs",
       "count": 1
     },
     {
@@ -1157,7 +1231,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.part_dependencies → 42501 must be owner of table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.part_transition(uuid, text, uuid) → 42501 must be owner of function os.part_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — COMMENT on os.parties → 42501 must be owner of table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — COMMENT on os.parts → 42501 must be owner of table parts",
       "count": 1
     },
     {
@@ -1557,6 +1655,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.jobs → 42501 must be owner of table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.liveness → 42501 must be owner of table liveness",
       "count": 1
     },
@@ -1581,7 +1687,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.part_dependencies → 42501 must be owner of table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.parties → 42501 must be owner of table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE INDEX on os.parts → 42501 must be owner of table parts",
       "count": 1
     },
     {
@@ -1877,6 +1999,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.jobs → 42501 must be owner of table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.liveness → 42501 must be owner of table liveness",
       "count": 1
     },
@@ -1901,7 +2031,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.part_dependencies → 42501 must be owner of table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.parties → 42501 must be owner of table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE POLICY on os.parts → 42501 must be owner of table parts",
       "count": 1
     },
     {
@@ -2237,6 +2383,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.jobs → 42501 permission denied for table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.liveness → 42501 permission denied for table liveness",
       "count": 1
     },
@@ -2261,7 +2415,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.part_dependencies → 42501 permission denied for table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.parties → 42501 permission denied for table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — CREATE TRIGGER on os.parts → 42501 permission denied for table parts",
       "count": 1
     },
     {
@@ -2605,6 +2775,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DELETE on os.jobs → 42501 permission denied for table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DELETE on os.liveness → 42501 permission denied for table liveness",
       "count": 1
     },
@@ -2629,7 +2807,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DELETE on os.part_dependencies → 42501 permission denied for table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DELETE on os.parties → 42501 permission denied for table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DELETE on os.parts → 42501 permission denied for table parts",
       "count": 1
     },
     {
@@ -2957,7 +3151,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function os.fn_event",
+      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_event(text, uuid, uuid, uuid, uuid, uuid, jsonb, boolean) → 42501 must be owner of function os.fn_event",
       "count": 1
     },
     {
@@ -2997,7 +3191,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.fn_moved() → 42501 must be owner of function os.fn_moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.job_transition(uuid, text, uuid, text) → 42501 must be owner of function os.job_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DROP on os.job_types → 42501 must be owner of table job_types",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.jobs → 42501 must be owner of table jobs",
       "count": 1
     },
     {
@@ -3037,7 +3255,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.part_dependencies → 42501 must be owner of table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.part_transition(uuid, text, uuid) → 42501 must be owner of function os.part_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — DROP on os.parties → 42501 must be owner of table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — DROP on os.parts → 42501 must be owner of table parts",
       "count": 1
     },
     {
@@ -3261,7 +3503,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_event(text, uuid, uuid, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
       "count": 1
     },
     {
@@ -3301,7 +3543,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.fn_moved() → 42501 permission denied for function fn_moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.job_transition(uuid, text, uuid, text) → 42501 permission denied for function job_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — EXECUTE on os.liveness_beat() → 42501 permission denied for function liveness_beat",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — EXECUTE on os.part_transition(uuid, text, uuid) → 42501 permission denied for function part_transition",
       "count": 1
     },
     {
@@ -3485,6 +3751,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.jobs → warned 01007 no privileges were granted for \"jobs\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.liveness → warned 01007 no privileges were granted for \"liveness\"; the ACL as before",
       "count": 1
     },
@@ -3509,7 +3783,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.part_dependencies → warned 01007 no privileges were granted for \"part_dependencies\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.parties → warned 01007 no privileges were granted for \"parties\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT (of what it holds, to PUBLIC) on os.parts → warned 01007 no privileges were granted for \"parts\"; the ACL as before",
       "count": 1
     },
     {
@@ -3709,7 +3999,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_event(text, uuid, uuid, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
       "count": 1
     },
     {
@@ -3749,7 +4039,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.fn_moved() → 42501 permission denied for function fn_moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.job_transition(uuid, text, uuid, text) → 42501 permission denied for function job_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — GRANT on os.liveness_beat() → 42501 permission denied for function liveness_beat",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — GRANT on os.part_transition(uuid, text, uuid) → 42501 permission denied for function part_transition",
       "count": 1
     },
     {
@@ -3941,6 +4255,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — INSERT on os.jobs → 42501 permission denied for table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — INSERT on os.liveness → 42501 permission denied for table liveness",
       "count": 1
     },
@@ -3965,7 +4287,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — INSERT on os.part_dependencies → 42501 permission denied for table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — INSERT on os.parties → 42501 permission denied for table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — INSERT on os.parts → 42501 permission denied for table parts",
       "count": 1
     },
     {
@@ -4269,7 +4607,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_event(text, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_event(text, uuid, uuid, uuid, uuid, uuid, jsonb, boolean) → 42501 permission denied for function fn_event",
       "count": 1
     },
     {
@@ -4309,7 +4647,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.fn_moved() → 42501 permission denied for function fn_moved",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.job_transition(uuid, text, uuid, text) → 42501 permission denied for function job_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — REVOKE on os.job_types → warned 01006 no privileges could be revoked for \"job_types\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.jobs → warned 01006 no privileges could be revoked for \"jobs\"; the ACL as before",
       "count": 1
     },
     {
@@ -4349,7 +4711,31 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.part_dependencies → warned 01006 no privileges could be revoked for \"part_dependencies\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.part_transition(uuid, text, uuid) → 42501 permission denied for function part_transition",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — REVOKE on os.parties → warned 01006 no privileges could be revoked for \"parties\"; the ACL as before",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — REVOKE on os.parts → warned 01006 no privileges could be revoked for \"parts\"; the ACL as before",
       "count": 1
     },
     {
@@ -4797,6 +5183,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.jobs → 42501 permission denied for table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.liveness → 42501 permission denied for table liveness",
       "count": 1
     },
@@ -4821,7 +5215,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.part_dependencies → 42501 permission denied for table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.parties → 42501 permission denied for table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — TRUNCATE on os.parts → 42501 permission denied for table parts",
       "count": 1
     },
     {
@@ -5117,6 +5527,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — UPDATE on os.jobs → 42501 permission denied for table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — UPDATE on os.liveness → 42501 permission denied for table liveness",
       "count": 1
     },
@@ -5141,7 +5559,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — UPDATE on os.part_dependencies → 42501 permission denied for table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — UPDATE on os.parties → 42501 permission denied for table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — UPDATE on os.parts → 42501 permission denied for table parts",
       "count": 1
     },
     {
@@ -5437,6 +5871,14 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.jobs → 42501 permission denied for table jobs",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.liveness → 42501 permission denied for table liveness",
       "count": 1
     },
@@ -5461,7 +5903,23 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
+      "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.part_dependencies → 42501 permission denied for table part_dependencies",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
       "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.parties → 42501 permission denied for table parties",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/auditor/on-a-fresh-instance.test.ts",
+      "suite": [
+        "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
+      ],
+      "name": "§7.4 item 4 it writes nothing — a row lock (SELECT … FOR UPDATE) on os.parts → 42501 permission denied for table parts",
       "count": 1
     },
     {
@@ -5693,7 +6151,7 @@
       "suite": [
         "piece 13c — the auditor's read login on a fresh instance: it reads os whole and writes nothing, proved so (SPEC §7.4)"
       ],
-      "name": "§7.4 the written-out list is the catalogue's: in os, os_clock and os_chain stand exactly the three schemas with their owners, the forty relations with their kinds and owners, the thirteen functions and the one enum — a relation, function or type the chain adds turns this red until it is named in fixtures/the-lists.ts",
+      "name": "§7.4 the written-out list is the catalogue's: in os, os_clock and os_chain stand exactly the three schemas with their owners, the forty-three relations with their kinds and owners, the sixteen functions and the one enum — a relation, function or type the chain adds turns this red until it is named in fixtures/the-lists.ts",
       "count": 1
     },
     {
@@ -5949,7 +6407,7 @@
       "suite": [
         "§7.4 the written-out lists are the chain's committed expected text's (real.snapshot.txt)"
       ],
-      "name": "the forty relations, their kinds and owners, are the text's relation lines; the one partition its partition-of line",
+      "name": "the forty-three relations, their kinds and owners, are the text's relation lines; the one partition its partition-of line",
       "count": 1
     },
     {
@@ -5965,7 +6423,7 @@
       "suite": [
         "§7.4 the written-out lists are the chain's committed expected text's (real.snapshot.txt)"
       ],
-      "name": "the thirteen functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines",
+      "name": "the sixteen functions are the text's function lines, each os_owner's; the three schemas and their owners its schema lines",
       "count": 1
     },
     {

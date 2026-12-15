@@ -139,7 +139,7 @@ export function anEventsRules(aCase: Step): void {
     }),
   );
 
-  aCase("T4.4 an alert's rules, and what an event names cannot be removed, by direct writes as the owner: an alert for the brand's event taken; a second alert for it (23505 alerts_event_id_key); an alert that names no event (23503 alerts_event_id_fkey), that names none and that has no key (23502); the actor an event names removed and written again under its key in one statement, refused at once at its key (23503 events_actor_id_fkey, RESTRICT), and removed (the same); the brand an event names removed (23503 events_company_id_fkey); the client an event names, its clients row removed (23503 events_client_fkey); the word removed (23503 events_type_fkey) — and a word no event names, removed: taken; the actor, the brand, the clients row, the word and the alert read back as written", LOOK_MS, () =>
+  aCase("T4.4 an alert's rules, and what an event names cannot be removed, by direct writes as the owner: an alert for the brand's event taken; a second alert for it (23505 alerts_event_id_key); an alert that names no event (23503 alerts_event_id_fkey), that names none and that has no key (23502); the actor an event names removed and written again under its key in one statement, refused at once at its key (23503 events_actor_id_fkey, RESTRICT), and removed (the same); the brand an event names removed (23503 events_company_id_fkey); the client an event names, its clients row removed (23503 events_client_fkey); each also removed and written again in one statement, refused at the same key (RESTRICT); the word removed (23503 events_type_fkey) — and a word no event names, removed: taken; the actor, the brand, the clients row, the word and the alert read back as written", LOOK_MS, () =>
     asTheOwner(async (owner) => {
       const K = keysOf(4, 3);
       const { brand, legal, theClientsParty, client, acts: setUp } = aBrandAndALegalCompanysClient(K);
@@ -162,6 +162,16 @@ export function anEventsRules(aCase: Step): void {
           "23503 events_actor_id_fkey",
         ],
         ["the actor removed", ["delete from os.principals where id = $1", [K(1)]], "23503 events_actor_id_fkey"],
+        [
+          "the brand removed and written again in one statement",
+          ["with gone as (delete from os.companies where id = $1 returning *) insert into os.companies select * from gone", [brand]],
+          "23503 events_company_id_fkey",
+        ],
+        [
+          "the client removed and written again in one statement",
+          ["with gone as (delete from os.clients where id = $1 returning *) insert into os.clients select * from gone", [client]],
+          "23503 events_client_fkey",
+        ],
         ["the brand removed", ["delete from os.companies where id = $1", [brand]], "23503 events_company_id_fkey"],
         ["the client's clients row removed", ["delete from os.clients where id = $1", [client]], "23503 events_client_fkey"],
         ["the word removed", ["delete from os.event_types where slug = $1", [THE_WORD]], "23503 events_type_fkey"],
@@ -183,7 +193,7 @@ export function anEventsRules(aCase: Step): void {
       const itsOwn = { id: 1_000_000, happened_at: JAN, type: THE_WORD, actor_id: K(1), payload: "{}", look_failed: "ZZZZZ" };
       const acts: Act[] = [...theWordAndAnActor(K), ["the owner's own event, overriding system value", intoTheLog(itsOwn, true), ACCEPTED, 1]];
       expect(await answered(owner, acts)).toEqual(asExpected(acts));
-      expect(await rowsOf(owner, "os.events", "t.id = $1", [1_000_000])).toEqual([{ ...itsOwn, payload: {}, company_id: null, client_id: null }]);
+      expect(await rowsOf(owner, "os.events", "t.id = $1", [1_000_000])).toEqual([{ ...itsOwn, payload: {}, company_id: null, client_id: null, job_id: null, part_id: null, own: true }]);
     }),
   );
 }

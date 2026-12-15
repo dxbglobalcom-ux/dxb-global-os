@@ -13,11 +13,11 @@ import { theTriggers } from "./cases/the-triggers.ts";
 import { whatTheOwnerCanStillDo } from "./cases/what-the-owner-can-still-do.ts";
 import { CHAIN_UP } from "./fixtures/the-root.ts";
 
-// Piece 19's SPEC §5 T4 on its first instance — the one where nothing is committed into the catalogue: T4.1 the log
-// kept, T4.2 the triggers, T4.3's first half (the catalogue: a vocabulary, the word's forms, empty after a clean build
-// and equal to its file), T4.4 an event's rules, T4.9 nobody but the owner, and §7's limits of the log, each with its
+// Piece 19's SPEC §5 T4 on its first instance — the one where cases commit no catalogue words: T4.1 the log
+// kept, T4.2 the triggers, T4.3's first half (the catalogue: a vocabulary, the word's forms, equal to its file after a clean
+// build), T4.4 an event's rules, T4.9 nobody but the owner, and §7's limits of the log, each with its
 // case. Every word a case needs it writes inside its own transaction, which it rolls back: os.event_types stands as the
-// chain left it, empty, from the first case to the last. One module on an instance made for it: it begins with `fresh`
+// chain left it, from the first case to the last. One module on an instance made for it: it begins with `fresh`
 // and ends with `down`. The set-up — the instance, the real chain, the logins — is ordered steps: once one has failed,
 // the later ones fail at once and do nothing. The cases are in order but are not steps of one another: each runs once
 // the set-up stood, acts as the owner — or as a login — on rows it writes itself, in transactions it rolls back, and
@@ -35,7 +35,7 @@ const aCase: Step = (name, timeoutMs, body) => {
   });
 };
 
-describe("piece 19 — what is kept, on a fresh instance where nothing is committed into the catalogue: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue empty and of its form, an event's rules, nobody but the owner, and what the owner can still do", () => {
+describe("piece 19 — what is kept, on a fresh instance where cases commit no catalogue words: the log and its alerts kept by os.fn_keep, the three triggers always, the catalogue equal to its file and of its form, an event's rules, nobody but the owner, and what the owner can still do", () => {
   afterAll(async () => {
     // Whatever happened above, the module leaves no instance standing.
     await removeTheInstanceAndProveItGone(DESTROY_MS);
