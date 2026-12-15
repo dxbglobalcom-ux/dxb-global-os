@@ -92,7 +92,8 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
    (`run_attempts_tokens_check`); `cost numeric`, above zero and finite, with `currency text`, three capital letters,
    both or neither (`run_attempts_cost_check`); and tokens and cost only on an ended attempt
    (`run_attempts_spend_check`). Fixed: all but the spend, `outcome` and `failure` plainly, `end=ended_at`; an ended
-   attempt changes no more (`run_attempts_over_fixed`, on everything that is written at the end). Kept.
+   attempt changes no more (`run_attempts_over_fixed`, on everything that is written at the end but `ended_at`, which
+   the first guard holds). Kept (`run_attempts_kept`); the first guard is `run_attempts_fixed`.
    - *Unknown is empty, never zero.* A cost of zero is refused: what costs no money is subscription work or our own
      card, and its cost is empty. A token count of zero is a real answer (nothing was read from the cache).
    - *No number of its own, nor a call's*: two calls of one run may start at the same moment, and a number would make
@@ -106,7 +107,7 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
    (id)`; `started_at timestamptz not null` and `ended_at`, finite (`tool_calls_times_check`); `outcome`,
    one of `done`, `refused`, `failed`, given exactly when `ended_at` is (`tool_calls_outcome_check`); `failure`, the
    same form, given exactly when the outcome is not `done` (`tool_calls_failure_check`). The call's duration is its two
-   times. Fixed, over-fixed and kept as decision 5. It hangs from the run and not from an attempt **[choice]**: a
+   times. Fixed, over-fixed and kept as decision 5 (`tool_calls_fixed`, `tool_calls_over_fixed`, `tool_calls_kept`). It hangs from the run and not from an attempt **[choice]**: a
    session calls tools across its own turns, and which provider call asked is not known at the tool's door.
    The artifact version a check names is a column 26 adds.
 7. **`os.parts` gains** `attempts integer not null` — the counted losses since the part was last given back by its
@@ -125,8 +126,8 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
 8. **`os.fn_event`, `os.job_transition` and `os.part_transition` take the run**: an argument `run uuid` after the
    last of their row arguments — `fn_event(type, actor, company, client, job, part, run, payload, alert)`,
    `job_transition(job, status, actor, waits_on, run)`, `part_transition(part, status, actor, run)` — empty where no
-   run acted. The old signatures are dropped by `0017`. The writer refuses a run no row holds (`22023`) before it
-   sends, as it does a part; every event a door writes, asked or unasked, carries the run it was given. A run's event
+   run acted. The old signatures are dropped by `0017`. Each of the three refuses a run no row holds (`22023`) in its
+   own name: the doors with their other shapes, the writer before it sends, as it does a part; every event a door writes, asked or unasked, carries the run it was given. A run's event
    may name another job than the run's own (a seat that opens one, 39).
    In `part_transition`:
    - **In a job that has not ended, a part is `working` exactly while it has an open run** — one sentence, two rules.
@@ -158,7 +159,7 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
 10. **`os.fn_run_may_act(run uuid)` returns one row: `job`, `part`, `actor`** — the one question every later door asks
     before a worker's act (22, 23, 26, 27, 39). It refuses, in this order: an empty run or one no row holds (`22023`);
     `run.not_yours`; `run.not_current` — the run is over, **or its engine's life is**; `run.job_ended`;
-    `run.agent_not_active`. It takes the run's row `for no key update` and reads everything else after it, so the run
+    `run.agent_not_active` — suspended, archived, or no principal stands for him. It takes the run's row `for no key update` and reads everything else after it, so the run
     stays open until the act is committed. *One strength of lock everywhere*: a shared one, raised later by a renewal in
     the same transaction, is a deadlock between two acts of one run.
     *What is read once is true at that instant:* an act that read its job alive and commits beside the job's
@@ -184,15 +185,18 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
     - **How it takes one, without ever waiting for a job while it holds anything** (piece 20, decision 13). It reads
       the jobs in that order and holds none. It tries them one by one, by their key, `for no key update skip locked`;
       the first it gets, it reads afresh — the first part of that job that can be taken now — and takes that. A job
-      that has none left is passed over. Where it got no job at all, it waits for the first one's row, one second at
+      that has none left is passed over, and may stay held until the call commits; one it never tried is free. Where it got no job at all, it waits for the first one's row, one second at
       most, and reads that one afresh. Where it got one and found nothing in it, or the second is gone: `again`.
+      **`nothing` has one road: its first reading found no job that can be taken.** Whatever it lost after that, waiting
+      or not, is `again`.
       *The lock is never taken by the statement that joins and orders*: measured, that statement can answer a part
       just taken by another and leave a second job locked (`evidence/T-report.md`, T-b).
       So one job held by a door that hangs stops no other job, and five workers on one job's five parts are given
       five parts. The second is bounded by the function's own `lock_timeout` clause, which gives the caller its own
       back (T-c); only the wait for the job is answered, any other is an error.
     - **The worker.** A part that names an agent is worked by that one, on every lane. On lane `seat` one that names
-      none: among the agents of its seat role the one with the fewest open runs, then by id. An agent is `active` and a
+      none: among the agents of its seat role the one with the fewest open runs — on every lane, whoever opened them —,
+      then by id. An agent is `active` and a
       principal stands for him; where a part needs one and none does, it cannot be taken.
     - **What it writes**, in this order: the run — the next number, the engine's life and looks; the job `routed →
       working`, where it was only routed — a job someone works on says so; the part `ready → working`. Through the
@@ -219,7 +223,8 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
     From its commit every run of an earlier life is over for its worker (`run.not_current`) and an outage's for the
     sweep; the engine that died, if it still breathes, can neither claim nor sweep.
 14. **`os.engine_sweep(life bigint)` returns one row: `answer`, `run`, `became`** — at most one run ended at each call,
-    so one transaction moves one job. Refused like the claim. In order:
+    so one transaction moves one job. Refused like the claim; its life is asked after the engine's row is held, so that a
+    start that committed meanwhile is seen. In order:
     1. it holds the engine's row (`for no key update`: anything stronger deadlocks with a claim that writes its run,
        T-g); where thirty seconds have passed since `looked_at`, or it lies ahead of the clock, it counts a look and
        writes `looked_at`;
@@ -229,7 +234,7 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
        him (`withdrawn`); four looks have passed since its beat (`lost`);
     3. it takes the job's row, then the run's, **passing over what others hold**, and reads again holding both; one
        that no longer should end is passed over;
-    4. the answers: `ended`, with the run and what its part became; `again` — some should end and all are held;
+    4. the answers: `ended`, with the run and the status its part stands in now — `working`, where its job had ended; `again` — some should end and all are held;
        `none`. **It waits for nobody**, and the engine does not wait for it: on `again` it goes on with its claims and
        comes back at its next round (33).
     The engine calls it at its start and at least once a minute, until it answers anything but `ended`.
@@ -279,7 +284,10 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
     own event and a "look".
 21. **Every refusal of a rule is `OS001`**, the message the door's name, the rule's, then plain words, as piece 20's
     decision 12; a shape is `22023`. The order in every door: the call's shape; the isolation; who calls; then the
-    order its decision gives. An id that is empty or that no row holds is a shape. Names of arguments and answers that
+    order its decision gives. An id that is empty or that no row holds is a shape (`22023`): an empty one is judged with the call's shape, first
+    of all; one no row holds where its decision reads that row — the run in `fn_run_may_act`, the model, the tool and
+    `replaces` after it, in that order. No message, a shape's included, says a status, an outcome or a wait the caller
+    did not give (piece 20, decision 12). Names of arguments and answers that
     are columns' names too are always said with the function's or the table's (T-e).
     The rules of this piece, twelve: `part.no_open_run`, `part.run_open`, `engine.not_started`,
     `engine.life_over`, `run.not_yours`, `run.not_current`, `run.job_ended`, `run.agent_not_active`,
@@ -366,7 +374,8 @@ agent suspended under a run, the same. The sweep: one run at a call, its order, 
 
 **C — at once**, sessions held at a barrier: two claims on one part; two on two parts of one job; a claim with the
 first job's row held — the second job's part is taken at once; with the only job held — `again` after the bound, the
-caller's `lock_timeout` as it was; a job whose last part was taken between the reading and the lock. Renewal against
+caller's `lock_timeout` as it was; a job whose last part was taken between the reading and the lock, with a wait and
+without one: `again` both times. Renewal against
 renewal, against the sweep, and the end against the sweep, each in both orders, the first committed and rolled back;
 two acts of one run that both renew in their transactions; an act against the job's cancelling and against the
 sweep; a claim against its job's cancelling, both orders. A start of the engine against a claim, a renewal, an end and
@@ -421,7 +430,7 @@ with a part `working`: `0017` refused at that file, nothing changed.
 - **Two engines under one login** fence each other: the second start makes the first one's runs an outage's. One unit,
   one engine is the machine's (33).
 - **A provider that is down burns a part's three losses** if its runner says `broken`. Telling that apart is 37's.
-- **A ready part nobody can take** — no active agent, `not_after` gone by — stays `ready` and raises nothing here (33).
+- **A ready part nobody can take** — no active agent with a principal — stays `ready` and raises nothing here (33).
 - **The owner's code can still write a run's row**; the index, the checks and the fixed columns hold its form.
 - **A part `working` in a standing database before `0017`** would have no run: the file refuses to be applied while one
   stands. The company's instance has none.
@@ -463,3 +472,9 @@ of two ends (B7); the turn's run described as it will be (B9); the cases (B10); 
 runner, the reads of what stands still (A8, B2, B8). **Not taken, with the reason:** a "look" at every beat — twice a
 minute from every worker is no news (B8); a check that an end is not before its start — a clock set back would refuse
 a true row (B6).
+
+**The cases' own reading, before any code (2026-12-15).** 165 cases by one Astra session at high, piece 20's 87 moved by
+a second; read against §5 by a hand of another maker (Opus 5.5, high) and by the lead: two findings that mattered — a
+right claim would have been red for holding a job it had passed over, and `nothing` in place of `again` was judged only
+where the claim had waited — and eleven smaller; seven were this contract's own unclear sentences, put right in decisions
+5, 6, 8, 10, 11, 14 and 21 and in §5 C. 177 cases after it.
