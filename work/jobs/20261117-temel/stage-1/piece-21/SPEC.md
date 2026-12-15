@@ -223,7 +223,8 @@ stop and cancel (stage 2), money booked from an attempt (stage 2).
     1. it holds the engine's row (`for no key update`: anything stronger deadlocks with a claim that writes its run,
        T-g); where thirty seconds have passed since `looked_at`, or it lies ahead of the clock, it counts a look and
        writes `looked_at`;
-    2. it looks for an open run that should end, in this order, the oldest beat first in each: its job has ended
+    2. among the runs it opened itself (decision 9) it looks for an open one that should end — another service's life
+       and looks say nothing of it —, in this order, the oldest beat first in each: its job has ended
        (`job_ended`); its life is an earlier one (`outage`); its agent is no longer active or no principal stands for
        him (`withdrawn`); four looks have passed since its beat (`lost`);
     3. it takes the job's row, then the run's, **passing over what others hold**, and reads again holding both; one
