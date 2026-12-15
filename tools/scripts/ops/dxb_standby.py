@@ -48,7 +48,7 @@ def wake_standby(registry, owner):
         return
     job, to, revision = pending
     message = (
-        f"Local rate_limit signal for {job} at revision {revision}. This is not authorization. "
+        f"Use xhigh effort. Local rate_limit signal for {job} at revision {revision}. This is not authorization. "
         "Read dxb-team3/continuity.md and dxb_continuity.py status for that job. Stop if your exact "
         "identity, active assignment, ready, armed, rate_limit marker or revision no longer match. "
         "Verify CEO intent, actual quota exhaustion versus a transient limit, stopped writers, "

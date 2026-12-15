@@ -7,6 +7,7 @@ import uuid
 
 from dxb_continuity import Conflict
 from dxb_session import handle
+from dxb_effort import choose
 
 
 class StandbyCases:
@@ -48,6 +49,7 @@ class StandbyCases:
         self.assertEqual(row["owner"], self.b)
         self.assertNotIn("done", row)
         message = command[command.index("--message")+1]
+        self.assertEqual("xhigh", choose(message))
         self.assertIn("job", message)
         self.assertIn(str(row["revision"]), message)
         self.assertNotIn("private", json.dumps(row)+message)

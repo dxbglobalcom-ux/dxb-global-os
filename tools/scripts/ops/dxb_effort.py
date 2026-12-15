@@ -22,11 +22,13 @@ _REQUEST = re.compile(
     r"\b(?:dusunme |efor )?(?:seviyesini|duzeyini|eforu)) " + _LEVEL
     + r"(?=$| (?:reasoning )?effort\b| (?:yap|ayarla)\b)"
 )
-_LEAD = re.compile(
+_TAKEOVER = re.compile(
     r"\b(?:devral|devralin|devralir misin|devre al ve yonet|sen yonet|"
     r"(?:devri|yonetimi) (?:sen )?al|(?:isi|gorevi|sorumlulugu) (?:sen )?ustlen|"
-    r"take over|take the lead|take the reins|"
-    r"(?:ekibi|isi|sureci|projeyi|ajanlari|calismayi) (?:yonet|koordine et)|"
+    r"take over|take the lead|take the reins)\b"
+)
+_MANAGE = re.compile(
+    r"\b(?:(?:ekibi|isi|sureci|projeyi|ajanlari|calismayi) (?:yonet|koordine et)|"
     r"(?:ekibe|ajanlara|yardimcilara|ekip arasinda) (?:dagit|paylastir|bol|devret)|"
     r"(?:isleri|isi|gorevleri) (?:dagit|paylastir)|gorev dagilimi yap|"
     r"(?:manage|coordinate|lead|supervise) (?:the )?(?:team|agents|project|work|workers)|"
@@ -82,7 +84,7 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         return "low"
     plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
     sentences = []
-    manage = False
+    takeover = manage = False
     requested = None
     parts = re.split(r"[.?!;\n]+", plain.strip(" .!;\n"))
     for part in parts:
@@ -100,11 +102,13 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         for request in _REQUEST.finditer(phrase):
             if _affirmative(request):
                 requested = request[1] or request[2]
-        if any(_affirmative(match) for match in _LEAD.finditer(phrase)):
+        if any(_affirmative(match) for match in _TAKEOVER.finditer(phrase)):
+            takeover = True
+        if any(_affirmative(match) for match in _MANAGE.finditer(phrase)):
             manage = True
     if requested:
         return requested
-    if manage:
+    if takeover:
         return "xhigh"
     text = " ".join(sentences)
     if len(text) < 80 and re.fullmatch(r"(?:(?:hi|hey|hello|merhaba|selam|gunaydin|iyi aksamlar|"
@@ -117,7 +121,7 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         return "xhigh"
     # A registered takeover raises management effort, including reviews of code.
     # A request to write code still follows the writer's scale.
-    if design or decision or _ADVICE.search(text) or _REVIEW.search(text):
+    if manage or design or decision or _ADVICE.search(text) or _REVIEW.search(text):
         return "xhigh" if leading else "high"
     if critical or re.search(
         r"\b(?:onemli (?:bir )?(?:is|gorev)|important (?:work|task)|migration|"

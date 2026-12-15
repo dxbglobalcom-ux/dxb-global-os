@@ -112,7 +112,12 @@ class Routing(unittest.TestCase):
 
     def test_management_and_planning(self):
         for task in ("İşi ekibe dağıt ve sonuçları denetle", "Ekibi yönet", "Görevleri paylaştır",
-                     "Coordinate the team", "Delegate the work and review the results"):
+                     "Coordinate the team", "Delegate the work and review the results",
+                     "Sakın devralma ama ekibi yönet.", "Projeyi koordine et"):
+            self.assertEqual("high", effort.choose(task), task)
+            self.assertEqual("xhigh", effort.choose(task, leading=True), task)
+        for task in ("Devri al ve ekibi yönet", "Take over and delegate the work",
+                     "Görevleri paylaştır ve kritik mimari kararı ver"):
             self.assertEqual("xhigh", effort.choose(task), task)
         for task in ("Servisi tasarla", "Uygulamayı planla", "Plan hazırla", "Design the API",
                      "Create a plan", "Önemli bir karar", "Important task"):
@@ -140,7 +145,7 @@ class Routing(unittest.TestCase):
 
     def test_negation_stays_with_its_command(self):
         for task in ("Sakın dosyayı silme, işi sen üstlen", "Sakın silme sen yönet.",
-                     "High kullan demiyorum, x high kullan", "Sakın devralma ama ekibi yönet.",
+                     "High kullan demiyorum, x high kullan",
                      "Devral demedim, projeyi sen üstlen demedim, işi sen üstlen."):
             with self.subTest(task=task):
                 self.assertEqual("xhigh", effort.choose(task))
