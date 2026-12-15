@@ -2,6 +2,7 @@
 """Task hints and activity markers for the project's two interactive terminals."""
 from contextlib import ExitStack
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -20,7 +21,60 @@ from dxb_standby import fable_prompt, wake_standby
 RUNTIME = Path(f"/run/user/{os.getuid()}/dxb-astra")
 
 
-def handover_hint(sid, stack):
+def check_break(band):
+    if band >= 60:
+        timing = "No new phase. Continue only operations already underway to a safe stopping point."
+    elif band >= 55:
+        timing = "Urgent. Hand over at the first clean break by 60%. Do not start another phase."
+    else:
+        timing = ("Prepare now with ~/.local/bin/dxb-astra-handoff prepare. "
+                  "Use the first clean break from 50% to 60%. Prefer 55–60% only if no earlier break exists.")
+    return (f"Handover pending. {timing} Check ownership and dxb-team3 §7. At the first clean break "
+            "with unfinished work, follow handover.md on the phone-connected server. Verify receipt "
+            "and acceptance by the exact successor. Never interrupt an operation or assume authority. "
+            "Respect stops and approvals. If waiting, report the blocker and stop.")
+
+
+def prior_band(sid):
+    try:
+        # Legacy empty 50% markers establish that preparation is due.
+        return int((RUNTIME / f"{sid}.handover-50").read_text() or "50")
+    except (OSError, ValueError):
+        return 0
+
+
+def turn_key(data):
+    turn = data.get("turn_id")
+    if isinstance(turn, str) and turn:
+        return hashlib.sha256(turn.encode()).hexdigest()
+
+
+def check_stop(data, registry, owner, sid):
+    """Request one review, never a transfer. Codex marks its own continuation."""
+    turn = turn_key(data)
+    if data.get("stop_hook_active") is not False or not turn:
+        return
+    with ExitStack() as stack:
+        hint, marker = handover_hint(sid, stack, registry)
+        band = prior_band(sid)
+        if not hint and not band:
+            return
+        # A duplicate Stop for the same turn must not enqueue another review.
+        last = stack.enter_context((RUNTIME / f"{sid}.handover-stop").open("a+"))
+        fcntl.flock(last, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        last.seek(0)
+        if last.read() == turn:
+            return
+        if not any(j["phase"] == "active" for j in registry.snapshot(owner=owner).values()):
+            return
+        print(json.dumps({"decision": "block", "reason": hint or check_break(band)}), flush=True)
+        last.truncate(0)
+        last.write(turn)
+        if marker:
+            marker()
+
+
+def handover_hint(sid, stack, registry=None):
     """Reserve this session's reminder only for the duration of output."""
     try:
         path = RUNTIME / (sid + ".json")
@@ -28,22 +82,31 @@ def handover_hint(sid, stack):
             return "", None
         state = json.loads(path.read_text())
         pct = state.get("used_pct") if isinstance(state, dict) else None
-        if type(pct) not in (int, float) or not 45 <= pct <= 100:
+        if type(pct) not in (int, float) or not 50 <= pct <= 100:
             return "", None
-        level = 50 if pct >= 50 else 45
-        marker = RUNTIME / f"{sid}.handover-{level}"
+        marker = RUNTIME / f"{sid}.handover-50"
         # The footer can be replaced while hooks overlap. Lock a stable file per session.
         lock = stack.enter_context((RUNTIME / f"{sid}.handover.lock").open("a"))
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if marker.exists() or (level == 45 and (RUNTIME / f"{sid}.handover-50").exists()):
-            return "", None
+        # Existing one-shot markers are empty. Track the highest five-point band
+        # reached by a long turn in the same file, under the same advisory lock.
+        band = int(pct // 5) * 5
+
+        def delivered():
+            fd = os.open(marker, os.O_CREAT | os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, "w") as out:
+                out.write(str(band))
+
+        if marker.exists():
+            if not registry or band <= prior_band(sid):
+                return "", None
+            jobs = registry.snapshot(owner=identity("astra", sid))
+            if not any(job["phase"] == "active" for job in jobs.values()):
+                return "", None
+            return f"Context {pct}%. {check_break(band)}", delivered
     except (OSError, ValueError):
         return "", None
-    return (f"Astra context {pct}% (threshold {level}%). Read dxb-team3 §7 and handover.md. "
-            "Run ~/.local/bin/dxb-astra-handoff prepare from the project root now. "
-            "Finish the current phase including its hands. At the first clean break, "
-            "verify and hand over to a fresh Astra before starting another phase. "
-            "Keep the exact transcript and verify the receiver. Do not interrupt ongoing work."), marker
+    return f"Astra context {pct}% (threshold 50%). {check_break(band)}", delivered
 
 
 EVENTS = {"Bash": "command", "exec_command": "command", "Edit": "edit", "Write": "edit",
@@ -99,16 +162,20 @@ def handle(client, data, registry):
             return
         unavailable = False
         try:
-            active = [k for k, v in registry.snapshot(owner=owner).items()
-                      if v["phase"] == "active" and v["lane"] != "regular"]
+            active = [v for v in registry.snapshot(owner=owner).values() if v["phase"] == "active"]
         except (Conflict, KeyError, ValueError, OSError, sqlite3.Error):
             active, unavailable = [], True
-        level = choose(prompt, leading=bool(active))
+        level = choose(prompt, leading=any(v["lane"] != "regular" for v in active))
         applied = apply_turn(sid, data.get("turn_id"), level)
         context = [f"Task effort {level}. " + ("Requested for subsequent model steps only." if applied else
                    "No runtime change confirmed. Use a matching writing or reasoning hand for substantial work.")]
         if prompt.lstrip().startswith("WARM_PING"):
+            if (turn := turn_key(data)) and RUNTIME.is_dir():
+                (RUNTIME / f"{sid}.handover-stop").write_text(turn)
             return context[0], None
+        context.append("For assigned work, open dxb-team3 and register the job for handoff per continuity.md. "
+                       "Lead your assignment, delegate and verify. "
+                       "Check context between phases and during long turns.")
         if level == "xhigh":
             context.append("Keep management separate from writing. Use high for substantial writers.")
         if not unavailable:
@@ -126,6 +193,8 @@ def handle(client, data, registry):
         wake_standby(registry, owner, data.get("prompt_id"))
     elif event == "Stop":
         registry.observe(owner, "stop")
+        if client == "astra":
+            check_stop(data, registry, owner, sid)
     elif event == "PostToolUse":
         warning = registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data),
                                    data.get("prompt_id"))
@@ -144,18 +213,23 @@ def main():
         if len(raw) > 2_000_000:
             return
         data = json.loads(raw)
-        result = handle(sys.argv[1], data, Registry(ROOT))
+        registry = Registry(ROOT)
+        result = handle(sys.argv[1], data, registry)
         if not result:
             return
         text, sid = result
         with ExitStack() as stack:
-            hint, marker = handover_hint(sid, stack) if sid else ("", None)
+            hint, marker = handover_hint(sid, stack, registry) if sid else ("", None)
+            if sid and not hint and data["hook_event_name"] == "UserPromptSubmit" and (band := prior_band(sid)):
+                jobs = registry.snapshot(owner=identity("astra", sid))
+                if any(job["phase"] == "active" for job in jobs.values()):
+                    hint = check_break(band)
             if text or hint:
                 context = "\n".join(filter(None, (text, hint)))
                 print(json.dumps({"hookSpecificOutput": {"hookEventName": data["hook_event_name"],
                                                          "additionalContext": context}}), flush=True)
                 if marker:
-                    marker.touch(mode=0o600, exist_ok=False)
+                    marker()
     except (Conflict, KeyError, TypeError, ValueError, OSError, sqlite3.Error, subprocess.SubprocessError):
         print("DxB session hints unavailable. Verify local job status before any transfer.", file=sys.stderr)
 

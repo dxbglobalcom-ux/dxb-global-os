@@ -9,13 +9,20 @@ terminal and clipboard steps below apply only to an ordinary Claude-to-Claude su
 
 The same clean breaks in §7 apply. In a fresh interactive Bash shell at the checkout root,
 bare `codex` opens the managed server shared with the phone. For an isolated conversation
-use `~/.local/bin/dxb-astra-cli`. The current terminal keeps its original connection.
+use `~/.local/bin/dxb-astra-cli --isolated` for a new local-only thread. The current terminal keeps its original connection.
 A shared server restart need not interrupt that separate server. A new context needs a new
 terminal without `resume`. Use `resume UUID` only to reconnect to the same context.
 
-1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. The project hooks
-   can remind the lead at the two §7 thresholds if trusted and the footer is fresh. Check
-   `/hooks` after changes. Missing reminders do not replace the lead's own checks.
+1. Check `~/.local/bin/dxb-astra ctx` between phases and during long turns. On Astra the workstation handler
+   starts preparation at 50% and asks for handover at the first clean break through 60%.
+   Aim for 55–60% when scheduling work. Do not pass an earlier clean break to reach 55%.
+   At 60% start no new phase. Secure work in progress and hand over without waiting for 65%.
+   Hook reminders depend on trust and a fresh footer or an earlier threshold marker. Check
+   `/hooks` after changes. Missing reminders do not replace the lead's own checks. A threshold marker or a draft is not a receipt.
+   Check the source goal and its remaining scope at the break. Include pending work in the note.
+   A new thread does not inherit a chat goal automatically. Keep the goal paused on the sender
+   during transfer and verify the intended goal and status with the new owner after acceptance.
+   Do not restart a blocked goal without resolving its blocker.
 2. Run `~/.local/bin/dxb-astra-handoff prepare` at the checkout root. The private file indexes
    the exact source transcript and message lines. Distinguish the CEO's messages from injected
    context. Read the relevant original lines, including corrections. Fill the four sections

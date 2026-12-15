@@ -147,7 +147,7 @@ Before the commit and before you tell him: read `close.md` — the commit, the r
   lead's; a subagent idle over 4 minutes is never resumed — its cache is the 5-minute one.
 - **A piece is not cut to fit a session; it has three clean breaks** <!-- CEO-OK: six-working-rules-in-the-door-lean-2026-12-09 -->:
   its contract written — audited where §1's exception holds — and committed · built, the suite green (a piece that is not heavy: its own tests and the
-  typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two). From 45 % of its context a session hands over at the first of them —
+  typecheck) · the audit's findings fixed and the records written (a job with no contract has the last two). Claude Code begins at 45 %. Astra uses the workstation thresholds in `handover.md`. The session hands over at the first clean break in its window —
   the tree committed, nothing running, the report sent — and never between two: a half-finished phase handed over
   is the worst source of defects. The handover is for a sound head — a full context thinks worse — and it never
   shortens the job, drops a part of it or ends it early <!-- CEO-OK: handover-is-for-long-jobs-2026-11-10 -->. The

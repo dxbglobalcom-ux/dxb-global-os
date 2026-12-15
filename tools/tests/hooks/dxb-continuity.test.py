@@ -3,7 +3,6 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import io
 import json
-import os
 import sqlite3
 from pathlib import Path
 import subprocess
@@ -16,10 +15,11 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/ops"))
 from dxb_continuity import Conflict, Registry, identity
 from dxb_session import main
+from dxb_handover_cases import HandoverCases
 from dxb_standby_cases import StandbyCases
 
 
-class Jobs(StandbyCases, unittest.TestCase):
+class Jobs(HandoverCases, StandbyCases, unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -62,77 +62,13 @@ class Jobs(StandbyCases, unittest.TestCase):
             main()
         if not stream.getvalue():
             return ""
-        result = json.loads(stream.getvalue())["hookSpecificOutput"]
+        response = json.loads(stream.getvalue())
+        if name == "Stop":
+            self.assertEqual(response["decision"], "block")
+            return response["reason"]
+        result = response["hookSpecificOutput"]
         self.assertEqual(result["hookEventName"], name)
         return result["additionalContext"]
-
-    @patch("dxb_session.apply_turn", return_value=True)
-    def test_warm_ping_leaves_the_reminder_for_a_real_prompt(self, _change):
-        self.footer.write_text('{"used_pct":45}')
-        warm = self.event(self.a, "UserPromptSubmit", prompt="  WARM_PING (1/5)")
-        self.assertIn("Task effort low", warm)
-        self.assertNotIn("Astra context", warm)
-        self.assertIn("threshold 45%", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
-        self.assertEqual("", self.event(self.a, "PostToolUse"))
-
-    @patch("dxb_session.apply_turn", return_value=True)
-    def test_failed_recall_does_not_consume_a_reminder(self, _change):
-        self.footer.write_text('{"used_pct":50}')
-        with patch("dxb_session.suggestions", side_effect=OSError):
-            self.assertEqual("", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
-        self.assertIn("threshold 50%", self.event(self.a, "PostToolUse"))
-        self.footer.write_text('{"used_pct":45}')
-        self.assertNotIn("Astra context", self.event(self.a, "UserPromptSubmit", prompt="Continue"))
-
-    @patch("dxb_session.apply_turn", return_value=True)
-    def test_only_flushed_reminders_count(self, _change):
-        for level, event in [(45, "UserPromptSubmit"), (50, "PostToolUse")]:
-            self.footer.write_text(json.dumps({"used_pct": level}))
-            for operation in ("write", "flush"):
-                with self.subTest(event=event, operation=operation):
-                    stream = io.StringIO()
-                    with patch.object(stream, operation, side_effect=BrokenPipeError) as fail:
-                        self.event(self.a, event, output=stream, prompt="Continue")
-                        fail.assert_called()
-                    self.assertFalse(self.footer.with_suffix(f".handover-{level}").exists())
-            self.assertIn(f"threshold {level}%", self.event(self.a, event, prompt="Continue"))
-            self.assertNotIn("Astra context", self.event(self.a, event, prompt="Continue"))
-
-    def test_concurrent_post_tool_events_send_one_reminder(self):
-        self.footer.write_text('{"used_pct":50}')
-        raw = json.dumps(dict(session_id=self.footer.stem, cwd=str(self.root),
-                              model="gpt-6.3-astra", hook_event_name="PostToolUse")).encode()
-        with (patch.object(sys, "argv", ["dxb_session.py", "astra"]),
-              patch.object(sys, "stdin") as stdin, patch.object(sys, "stdout", io.StringIO()) as output,
-              patch("dxb_session.Registry", return_value=self.reg), ThreadPoolExecutor(max_workers=8) as pool):
-            stdin.buffer.read.return_value = raw
-            list(pool.map(lambda _: main(), range(16)))
-        self.assertIn("threshold 50%", json.loads(output.getvalue())["hookSpecificOutput"]["additionalContext"])
-
-    def test_astra_context_is_local_and_warns_once_per_threshold(self):
-        import time
-        runtime = self.root / "runtime"
-        runtime.mkdir()
-        target = runtime / (self.a.split("/")[1]+".json")
-        def event():
-            return self.event(self.a, "PostToolUse", tool_name="Bash")
-        with patch("dxb_session.RUNTIME", runtime):
-            self.assertEqual(event(), "")
-            for pct in [True, -1, 44, 101, "50"]:
-                target.write_text(json.dumps({"used_pct": pct}))
-                self.assertEqual(event(), "")
-            target.write_text('{"used_pct":45}')
-            os.utime(target, (time.time()-50,)*2)
-            self.assertEqual(event(), "")
-            target.touch()
-            self.assertEqual(self.event(self.c, "PostToolUse", tool_name="Bash"), "")
-            self.assertIn("45%", event())
-            self.assertEqual(event(), "")
-            target.write_text('{"used_pct":52}')
-            self.assertEqual(self.event(self.a, "PostToolUse", agent_id="child"), "")
-            self.assertIn("clean break", event())
-            self.assertEqual(event(), "")
-            self.assertEqual(self.event(self.a, "Stop"), "")
 
     def test_round_trip(self):
         self.assertEqual(self.reg.opening(), "")
