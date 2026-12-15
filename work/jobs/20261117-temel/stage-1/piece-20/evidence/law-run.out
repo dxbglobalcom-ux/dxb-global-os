@@ -1,0 +1,21 @@
+
+ RUN  v3.2.6 /home/dxb/DxB Global OS/foundation/tests
+
+ ✓ law/without-the-bench.test.ts (11 tests) 215ms
+ ✓ law/on-a-fresh-instance.test.ts (65 tests) 41446ms
+   ✓ piece 20 — jobs, parts and the law > Fresh instance  28686ms
+   ✓ piece 20 — jobs, parts and the law > Real chain and four logins  694ms
+   ✓ piece 20 — jobs, parts and the law > L6 All 64 job pairs  935ms
+   ✓ piece 20 — jobs, parts and the law > L7 All 36 part pairs  1132ms
+   ✓ piece 20 — jobs, parts and the law > L6 Delivery with mandatory and optional work, including no parts  496ms
+   ✓ piece 20 — jobs, parts and the law > L7 Readiness on all three roads, including a late dependency  699ms
+   ✓ piece 20 — jobs, parts and the law > L7 All targets freeze after delivery, close, cancellation and failure  569ms
+   ✓ piece 20 — jobs, parts and the law > L11 His signed-in HTTP calls find both doors and receive 403 42501  2827ms
+   ✓ piece 20 — jobs, parts and the law > L12 Screening to close, a failed check and rework, then the cap road  303ms
+   ✓ piece 20 — jobs, parts and the law > Instance down  1579ms
+
+ Test Files  2 passed (2)
+      Tests  76 passed (76)
+   Start at  18:41:05
+   Duration  42.16s (transform 181ms, setup 0ms, collect 280ms, tests 41.66s, environment 0ms, prepare 62ms)
+
