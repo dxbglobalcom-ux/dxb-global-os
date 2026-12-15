@@ -1,0 +1,65 @@
+JUDGE extracted lock=57ae9995240866f23123357e7a9adb1656b927f8
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L1 Job scope, type, book, words, times and generated own
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L10 Direct event scope checks and composite references
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L10 Narrowest scope, one private look and the three earlier scopes
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L10 Redundant ancestors and missing rows send nothing
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L11 Four real logins denied at schema or object
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L11 His signed-in HTTP calls find both doors and receive 403 42501
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L12 Screening to close, a failed check and rework, then the cap road
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L2 Part origins, reasons, rules, mandatory checks, seats, scope and words
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L3 Dependencies stay inside one job and cannot be changed or removed
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L3 L4 Seven complete triggers and every foreign key of 0016
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L4 Jobs fixed by column, mutable fields and removal
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L4 Parts fixed by column, mutable fields and removal
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 L10 L11 Sole signatures, owners and privileges
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 Misplaced guard refuses timing, level, operation and arity
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 Wait alone, wrong or missing on, and on outside waiting
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 job birth, direct status, number alone, unrelated update and replica
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 job current and smaller event numbers cannot be reused
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 job earlier, concurrent and future-dated committed events
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 job owner limit, same transaction including savepoint and nested block
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 job word, row, family and from each bind the event
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 part birth, direct status, number alone, unrelated update and replica
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 part current and smaller event numbers cannot be reused
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 part earlier, concurrent and future-dated committed events
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 part owner limit, same transaction including savepoint and nested block
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L5 part word, row, family and from each bind the event
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 All 64 job pairs
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Choice holds delivery, all five waits resume without a record until their owning pieces
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Delivery with mandatory and optional work, including no parts
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Job isolation before missing row
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Job malformed calls, missing row and unknown actor
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Job row before a decision about its status
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Job shape before isolation
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Mandatory failure before open optional work
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Pair before delivery conditions
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L6 Unclear jobs cannot route but can fail or be cancelled
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 All 36 part pairs
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 All targets freeze after delivery, close, cancellation and failure
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Broken dependency prevents return until repaired
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Ended job before pair
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Failure and cap block the chain and side branch in ID order
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Last dependency readies, return withdraws readiness
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Pair before readiness
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Part isolation before missing row
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Part malformed calls, missing row and unknown actor
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Part row before a decision about its status
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Part shape before isolation
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Readiness on all three roads, including a late dependency
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L7 Return while a consumer works, is done, failed, waiting or blocked
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 An event naming a held job finishes before release
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 Delivery waits for completion commit
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 Delivery waits for completion rollback
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 Job waits for routing commit
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 Job waits for routing rollback
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 Part waits without holding its row and sees cancellation
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 Second completion alone readies the shared dependent
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 job refuses REPEATABLE READ and other non-READ COMMITTED levels
+OFFENCE case-not-passed foundation/tests/law/on-a-fresh-instance.test.ts > piece 20 — jobs, parts and the law > L8 part refuses REPEATABLE READ and other non-READ COMMITTED levels
+OFFENCE case-not-passed foundation/tests/law/without-the-bench.test.ts > piece 20 — the law without the bench > L5 The first form in 0016 equals the function file
+OFFENCE case-not-passed foundation/tests/law/without-the-bench.test.ts > piece 20 — the law without the bench > L9 Real files present, one door per family and static SQL
+OFFENCE case-not-passed foundation/tests/law/without-the-bench.test.ts > piece 20 — the law without the bench > L9 The catalogue has exactly the thirteen move words
+OFFENCE file-failed foundation/tests/law/on-a-fresh-instance.test.ts
+OFFENCE file-failed foundation/tests/law/without-the-bench.test.ts
+OFFENCE exit-nonzero 1
+LOCK_RED piece=piece-20 lock=57ae9995240866f23123357e7a9adb1656b927f8 candidate=f48e6a52b149b821a8e770beb7bda226040916bd offences=63

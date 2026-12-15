@@ -1,0 +1,23 @@
+01:53:00 bench reserved
+01:53:03 exit=0 snapshot/without-the-bench.test.ts — Tests  46 passed (46)
+01:53:10 exit=0 upgrade/without-the-bench.test.ts — Tests  102 passed (102)
+01:53:17 exit=0 outside/without-the-bench.test.ts — Tests  146 passed (146)
+01:53:19 exit=0 separation/without-the-bench.test.ts — Tests  94 passed (94)
+01:53:20 exit=0 workers/without-the-bench.test.ts — Tests  6 passed (6)
+01:53:21 exit=0 workers/the-rows-that-stand-without-the-bench.test.ts — Tests  4 passed (4)
+01:54:09 exit=0 auditor/on-a-fresh-instance.test.ts — Tests  698 passed (698)
+01:54:43 exit=0 liveness/on-a-fresh-instance.test.ts — Tests  32 passed (32)
+01:56:29 exit=0 outside/on-a-fresh-instance.test.ts — Tests  28 passed (28)
+01:57:01 exit=0 outside/the-third-file-on-a-fresh-instance.test.ts — Tests  8 passed (8)
+01:57:36 exit=0 separation/the-attempts-on-a-fresh-instance.test.ts — Tests  33 passed (33)
+01:58:40 exit=0 separation/the-text-on-a-fresh-instance.test.ts — Tests  45 passed (45)
+01:59:12 exit=0 separation/the-third-file-on-a-fresh-instance.test.ts — Tests  7 passed (7)
+01:59:45 exit=0 snapshot/a-file-left-out.test.ts — Tests  6 passed (6)
+02:00:41 exit=0 snapshot/on-a-fresh-instance.test.ts — Tests  68 passed (68)
+02:01:13 exit=0 upgrade/clean.test.ts — Tests  5 passed (5)
+02:01:50 exit=0 upgrade/upgraded.test.ts — Tests  13 passed (13)
+02:02:31 exit=0 workers/a-check-that-judges-no-standing-row-on-a-fresh-instance.test.ts — Tests  7 passed (7)
+02:03:08 exit=0 workers/a-rule-a-standing-row-breaks-on-a-fresh-instance.test.ts — Tests  14 passed (14)
+02:03:43 exit=0 workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts — Tests  11 passed (11)
+02:03:44 instance: INSTANCE_ABSENT
+02:03:44 RENAME_GREEN files=20
