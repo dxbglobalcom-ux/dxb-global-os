@@ -1,5 +1,5 @@
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { jobMove, partMove, reachJob, reachPart } from "../fixtures/moves.ts";
+import { jobMove, partMove, reachJob, reachPart, twoLosses } from "../fixtures/moves.ts";
 import { job, needs, part, withWork } from "../fixtures/work.ts";
 
 export function story(test: Step) {
@@ -41,10 +41,7 @@ export function story(test: Step) {
     await reachJob(w, other, "working");
     const capped = await part(w, other);
     await reachPart(w, capped, "working");
-    for (let attempt = 0; attempt < 2; attempt++) {
-      await partMove(w, capped, "working", "ready");
-      await partMove(w, capped, "ready", "working");
-    }
+    await twoLosses(w, capped);
     await partMove(w, capped, "working", "blocked");
   }));
 }

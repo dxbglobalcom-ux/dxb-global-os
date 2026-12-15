@@ -28,7 +28,7 @@ export function theWriter(test: Step) {
       const after = await read(w);
       exactLooks(before, after, topic, 1);
       expect(after).toEqual({ ...before, looks: after.looks, events: [...before.events, {
-        id, type, actor_id: w.actor, company_id, client_id, job_id, part_id: scope.part ?? null,
+        id, type, actor_id: w.actor, company_id, client_id, job_id, part_id: scope.part ?? null, run_id: null,
         own: client_id === null, payload, happened_at: expect.any(String), look_failed: null,
       }] });
     }
@@ -55,7 +55,7 @@ export function theWriter(test: Step) {
     const own = await job(w, { client_id: null });
     const p = await part(w, first);
     const same = await job(w);
-    const base = { type: "job.routed", actor_id: w.actor, payload: {}, company_id: w.company, job_id: first, client_id: w.client };
+    const base = { type: "job.routed", actor_id: w.actor, payload: {}, run_id: null, company_id: w.company, job_id: first, client_id: w.client };
     const event = (changes: object) => insert("events", { ...base, ...changes });
     await refused(w, event({ client_id: null }), constraint("23503", "events_job_own_fkey"));
     await refused(w, event({ client_id: w.neighbour }), constraint("23503", "events_job_client_fkey"));

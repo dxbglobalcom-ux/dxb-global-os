@@ -123,8 +123,9 @@ export async function kept(w: Work, table: string, verb: "DELETE" | "UPDATE" | "
   const sql = verb === "TRUNCATE" ? "truncate " + target + (cascade ? " cascade" : "")
     : (verb === "DELETE" ? "delete from " + target : "update " + target + " set needs_id = needs_id") + " where " + key + " = $1";
   const error = await refused(w, [sql, id ? [id] : []], { code: "23001", prefix: "os.fn_keep:" });
-  // Both roots reach events. Jobs and parts reference events through
-  // status_event_id, dependencies reference parts, and alerts reference events.
-  const reached = cascade ? ["os.jobs", "os.parts", "os.part_dependencies", "os.events", "os.alerts"] : [target];
+  // Both roots reach runs through parts, and attempts and calls through runs.
+  const reached = cascade ? [
+    "os.jobs", "os.parts", "os.part_dependencies", "os.events", "os.alerts", "os.runs", "os.run_attempts", "os.tool_calls",
+  ] : [target];
   expect(reached.map((name) => THE_KEEPER.refused(name, verb))).toContain(error.code + " " + error.message);
 }

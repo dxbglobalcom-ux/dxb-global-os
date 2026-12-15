@@ -16,10 +16,10 @@ import { job, part, withWork } from "../fixtures/work.ts";
 const tables = ["jobs", "parts", "part_dependencies"];
 const routines = ["fn_event", "fn_moved", "job_transition", "part_transition"];
 const signatures = [
-  "fn_event(text,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) type,actor,company,client,job,part,payload,alert bigint",
+  "fn_event(text,uuid,uuid,uuid,uuid,uuid,uuid,jsonb,boolean) type,actor,company,client,job,part,run,payload,alert bigint",
   "fn_moved()  trigger",
-  "job_transition(uuid,text,uuid,text) job,status,actor,waits_on bigint",
-  "part_transition(uuid,text,uuid) part,status,actor bigint",
+  "job_transition(uuid,text,uuid,text,uuid) job,status,actor,waits_on,run bigint",
+  "part_transition(uuid,text,uuid,uuid) part,status,actor,run bigint",
 ];
 
 // Inspect the ACLs themselves (including a NULL ACL's defaults, PUBLIC,
@@ -107,8 +107,8 @@ export function ownerOnly(test: Step, sysid: () => string) {
     const child = await part(w, parent);
     const before = await read(w);
     const requests: [string, Record<string, unknown>][] = [
-      ["job_transition", { job: parent, status: "routed", actor: w.actor, waits_on: null }],
-      ["part_transition", { part: child, status: "ready", actor: w.actor }],
+      ["job_transition", { job: parent, status: "routed", actor: w.actor, waits_on: null, run: null }],
+      ["part_transition", { part: child, status: "ready", actor: w.actor, run: null }],
     ];
     for (const [door, body] of requests) {
       const until = performance.now() + LOOK_MS;

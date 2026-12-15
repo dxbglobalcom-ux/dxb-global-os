@@ -1,5 +1,5 @@
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { block, jobMove, move, partDenied, partMove, reachJob, reachPart, taken } from "../fixtures/moves.ts";
+import { block, jobMove, move, partDenied, partMove, reachJob, reachPart, taken, twoLosses } from "../fixtures/moves.ts";
 import { job, needs, part, withWork, type Work } from "../fixtures/work.ts";
 
 async function working(w: Work) {
@@ -31,6 +31,7 @@ async function breakDependencyOfFailedPart(w: Work, end: "failed" | "blocked") {
   await partMove(w, b, "working", "failed");
   await partMove(w, a, "done", "waiting");
   await reachPart(w, a, "working");
+  if (end === "blocked") await twoLosses(w, a);
   await partMove(w, a, "working", end);
   return { a, b };
 }
@@ -47,6 +48,7 @@ export function dependencies(test: Step) {
         else await reachPart(w, required, status);
         // Deliberately past the opening door, after reaching the source.
         // On the last two roads the injected edge itself breaks the invariant.
+        // The owner supplies the run on entry or ends it on exit before asking.
         await needs(w, parent, id, required);
         await partDenied(w, id, to, "part.dependency_not_done");
       });
@@ -126,6 +128,7 @@ export function dependencies(test: Step) {
       await needs(w, parent, b, a);
       await needs(w, parent, c, b);
       await reachPart(w, a, "working");
+      if (end === "blocked") await twoLosses(w, a);
       await reachPart(w, d, "ready");
       // A ready dependent of a working part requires a late edge. No other
       // move intervenes before the failure restores the invariant.

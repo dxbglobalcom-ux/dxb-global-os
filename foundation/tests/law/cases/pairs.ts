@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { block, jobDenied, jobMove, partDenied, partMove, reachJob, reachPart } from "../fixtures/moves.ts";
-import { job, part, withWork } from "../fixtures/work.ts";
+import { block, jobDenied, jobMove, partDenied, partMove, reachJob, reachPart, twoLosses } from "../fixtures/moves.ts";
+import { job, needs, part, withWork } from "../fixtures/work.ts";
 
 // Each cell is a verdict. Columns are destinations, rows are sources.
 const jobs = ["received", "routed", "working", "waiting", "delivered", "closed", "cancelled", "failed"];
@@ -58,6 +58,12 @@ export function pairs(test: Step) {
           // to ready or working remove even the unmet dependency condition.
           if (to === "ready" || to === "working") await reachPart(w, cause, "done");
         } else await reachPart(w, id, from);
+        if (from === "working" && to === "blocked") await twoLosses(w, id);
+        if (from === "working" && to === "waiting") {
+          // The owner writes the run before adding a late edge. An outage
+          // with an unfinished dependency returns work to waiting.
+          await needs(w, parent, id, await part(w, parent));
+        }
         if (verdicts.split(" ")[index] === "+") await partMove(w, id, from, to);
         else await partDenied(w, id, to, "part.no_such_move");
       }

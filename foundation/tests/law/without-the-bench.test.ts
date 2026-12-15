@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { REAL_ROOT } from "../roles/fixtures/the-run.ts";
 import { exactLooks, type RecordOfWork } from "./fixtures/evidence.ts";
 import { ask, checkDenial, checkMove, move } from "./fixtures/moves.ts";
-import { doors, firstForms, guard, offences, required, schema, words } from "./fixtures/source.ts";
+import { argumentsOf, doors, firstForms, guard, lawArguments, offences, required, schema, words } from "./fixtures/source.ts";
 
 const other = "functions/another.sql";
 const plant = (sql: string) => `create or replace function os.another() returns pg_catalog.void
@@ -52,7 +52,7 @@ describe("piece 20 — the law without the bench", () => {
     expect(() => part(": approval")).toThrow();
 
     const unrouted = (text: string) => checkDenial(refusal("os.part_transition: part.job_not_routed" + text),
-      "part", ask("part", "p", "working", "a"), "part.job_not_routed");
+      "part", ask("part", "p", "working", "a", null, "r"), "part.job_not_routed");
     unrouted(": requested working");
     expect(() => unrouted(": job received")).toThrow();
     expect(() => unrouted(": route before leaving READY")).toThrow();
@@ -62,21 +62,22 @@ describe("piece 20 — the law without the bench", () => {
     const before: RecordOfWork = {
       jobs: [{ id: "j", company_id: "c", client_id: null }],
       parts: [
-        { id: "a", job_id: "j", status: "working", status_event_id: 1 },
-        { id: "b", job_id: "j", status: "waiting", status_event_id: null },
+        { id: "a", job_id: "j", status: "working", status_event_id: 1, attempts: 0, cap: 3 },
+        { id: "b", job_id: "j", status: "waiting", status_event_id: null, attempts: 0, cap: 3 },
       ],
+      runs: [{ id: "r", part_id: "a", ended_at: "now", outcome: "failed" }],
       edges: [{ part_id: "b", needs_id: "a" }], events: [], alerts: [], looks: [],
     };
     const message = (id: string) => ({
       id, topic: "os:job:j", event: "look", payload: { id }, extension: "broadcast", private: true,
       inserted_at: "now", updated_at: "now", binary_payload: null,
     });
-    const shared = { job_id: "j", company_id: "c", client_id: null, own: true, actor_id: "p", happened_at: "now", look_failed: null };
+    const shared = { job_id: "j", run_id: "r", company_id: "c", client_id: null, own: true, actor_id: "p", happened_at: "now", look_failed: null };
     const after = {
       ...before,
       parts: [
-        { id: "a", job_id: "j", status: "failed", status_event_id: 2 },
-        { id: "b", job_id: "j", status: "blocked", status_event_id: 4 },
+        { id: "a", job_id: "j", status: "failed", status_event_id: 2, attempts: 0, cap: 3 },
+        { id: "b", job_id: "j", status: "blocked", status_event_id: 4, attempts: 0, cap: 3 },
       ],
       looks: [message("00000000-0020-4000-8000-000000000001"), message("00000000-0020-4000-8000-000000000002")],
       events: [
@@ -85,7 +86,7 @@ describe("piece 20 — the law without the bench", () => {
       ],
     };
     const judge = (record: RecordOfWork) => checkMove(before, record, "p", 2, "part",
-      move("a", "working", "failed"), [move("b", "waiting", "blocked")]);
+      move("a", "working", "failed"), [move("b", "waiting", "blocked")], "r");
     judge(after);
     const timedOut = {
       ...after, looks: after.looks.slice(1),
@@ -99,7 +100,7 @@ describe("piece 20 — the law without the bench", () => {
     expect(() => judge({ ...after, looks: timedOut.looks })).toThrow();
     expect(() => judge({ ...after, events: [{ ...after.events[0], look_failed: "42501" }, after.events[1]] })).toThrow();
     for (const change of [
-      { actor_id: "other" }, { type: "part.ready" }, { payload: { from: "working", after: "a" } },
+      { run_id: null }, { run_id: "other" }, { actor_id: "other" }, { type: "part.ready" }, { payload: { from: "working", after: "a" } },
       { payload: { from: "waiting" } }, { payload: { from: "waiting", after: "b" } }, { part_id: "a" },
     ]) {
       expect(() => judge({ ...after, events: [after.events[0], { ...after.events[1], ...change }] })).toThrow();
@@ -107,7 +108,7 @@ describe("piece 20 — the law without the bench", () => {
     expect(() => judge({ ...after, events: after.events.slice(0, 1) })).toThrow();
     expect(() => judge({ ...after, events: after.events.slice().reverse() })).toThrow();
     expect(() => judge({ ...after, looks: after.looks.map((m) => ({ ...m, topic: "os:company:c" })) })).toThrow();
-    expect(() => judge({ ...after, alerts: [{ event_id: 4 }] })).toThrow();
+    expect(() => judge({ ...after, alerts: [{ id: "alert", event_id: 4 }] })).toThrow();
   });
 
   it("L9 Missing files turn the reading red", () => {
@@ -153,7 +154,7 @@ describe("piece 20 — the law without the bench", () => {
         `'${family}' /* a */ || '.' || -- b\n '${status}'`, `E'${family}\\x2e${status}'`,
         `U&'${family}\\002e${status}'`,
       ]) {
-        const sql = plant(`PERFORM "os" /* a */ . fn_event\n(${value}, null);`);
+        const sql = plant(`PERFORM "os" /* a */ . fn_event\n(${value}, actor, null, null, j, null, r, payload, false);`);
         for (const path of [other, wrong, schema]) expect(offences(path, sql), sql).toContain(word);
         expect(offences(own, sql), sql).toEqual([]);
       }
@@ -167,7 +168,7 @@ describe("piece 20 — the law without the bench", () => {
         `E'${family}\\x2e'`, `U&'${family}\\002e'`, `'${family}' /* dot */ || '.'`, `'${family}'\n'.'`,
         `'${family}.' || 'suffix'`,
       ]) {
-        const sql = plant(`PERFORM os.fn_event(${value} || v, null);`);
+        const sql = plant(`PERFORM os.fn_event(${value} || v, actor, null, null, j, null, r, payload, false);`);
         for (const path of [other, wrong, schema]) expect(offences(path, sql), sql).toContain(family + ".");
         expect(offences(own, sql), sql).toEqual([]);
       }
@@ -181,7 +182,7 @@ describe("piece 20 — the law without the bench", () => {
   it("L9 Outside the doors every fn_event call starts with one plain literal", () => {
     const issue = "fn_event requires a plain literal";
     for (const name of spellings("fn_event")) {
-      const call = (arg: string) => plant(`perform ${name} /* call */ (/* word */ ${arg} /* end */, actor, null, null, j, null, payload, false);`);
+      const call = (arg: string) => plant(`perform ${name} /* call */ (/* word */ ${arg} /* end */, actor, null, null, j, null, r, payload, false);`);
       for (const arg of [
         "'jo' || suffix", "concat('jo', suffix)", "chr(106) || suffix", "format('%s', v)",
         "U&'job!002erouted' UESCAPE '!'", "v", "(select v)", "'other'\n'word'", "'other'::text",
@@ -195,15 +196,25 @@ describe("piece 20 — the law without the bench", () => {
   });
 
   it("L9 Writer signatures are not calls, including the writer's own definition", () => {
-    const signature = '"os" /* schema */ . "fn_event"(pg_catalog.text)';
+    for (const [name, args] of Object.entries(lawArguments)) {
+      const definition = (params: string) => `create or replace function os.${name}(${params}) returns pg_catalog.int8`;
+      expect(argumentsOf(name, definition(args))).toBe(args);
+      expect(argumentsOf(name, definition(args.replace(", run uuid", "")))).not.toBe(args);
+      const call = (params: string) => plant(`perform os.${name}(${params});`);
+      const values = args.split(", ").map((arg) => arg.split(" ")[0] === "type" ? "'other.word'" : arg.split(" ")[0]);
+      expect(offences(other, call(values.join(", ")))).toEqual([]);
+      expect(offences(other, call(values.filter((v) => v !== "run").join(", ")))).toContain(
+        name + " requires " + values.length + " arguments");
+    }
+    const signature = '"os" /* schema */ . "fn_event"(pg_catalog.text, uuid, uuid, uuid, uuid, uuid, uuid, jsonb, bool)';
     for (const sql of [
       `create or replace function ${signature} returns void as $$ begin return; end $$ language plpgsql;`,
       `revoke all on function ${signature} from public;`,
       `comment on function ${signature} is 'the writer';`,
       `drop function if exists ${signature};`, `drop function ${signature};`,
-      "select other.fn_event(v); -- os.fn_event(v)",
+      "select other.fn_event(v); -- os.fn_event(v, actor, null, null, j, null, r, payload, false)",
     ]) expect(offences(other, sql), sql).toEqual([]);
-    const body = "begin perform os.fn_event(v, actor); end";
+    const body = "begin perform os.fn_event(v, actor, null, null, j, null, r, payload, false); end";
     for (const quoted of [`$$${body}$$`, `'${body}'`]) {
       const sql = `create function ${signature} returns void as ${quoted} language plpgsql;`;
       expect(offences("functions/fn_event.sql", sql)).toContain("fn_event requires a plain literal");
@@ -227,7 +238,7 @@ describe("piece 20 — the law without the bench", () => {
       "update os.jobs set priority = 1 where status = 'received';",
       "update os.parts set agent_id = null returning status;",
       "insert into os.jobs (status) values ('received');",
-      "insert into os.parts (status) values ('waiting') on conflict (id) do update set agent_id=null;",
+      "insert into os.parts (status, attempts, cap) values ('waiting', 0, 3) on conflict (id) do update set agent_id=null;",
       "update other.jobs set status = null;", 'update "OS".parts set status = null;',
       "select status from os.jobs for no key update;", "perform 'job.routed_later';",
     ]) expect(offences(other, plant(sql)), sql).toEqual([]);
@@ -251,7 +262,9 @@ describe("piece 20 — the law without the bench", () => {
   it("L9 Real files present, one door per family and static SQL", () => {
     const files = readFiles();
     const issues = [...files].flatMap(([path, text]) => offences(path, text).map((line) => path + " " + line));
-    expect({ missing: absent(files), issues }).toEqual({ missing: [], issues: [] });
+    const signatures = Object.fromEntries(Object.keys(lawArguments).map((name) =>
+      [name, argumentsOf(name, files.get("functions/" + name + ".sql") ?? "")]));
+    expect({ missing: absent(files), issues, signatures }).toEqual({ missing: [], issues: [], signatures: lawArguments });
   });
 
   it("L9 The catalogue has exactly the thirteen move words", () => {

@@ -5,6 +5,7 @@ import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { jobTopic, lookResult, looks, numberOf, read, rejection, writer } from "../fixtures/evidence.ts";
 import { ask, checkDenial, checkMove, move, reachJob, reachPart, type Family, type Move } from "../fixtures/moves.ts";
+import { stageRun } from "../fixtures/owner-run.ts";
 import { job, needs, part, withWork, type Work } from "../fixtures/work.ts";
 
 const backend = async (c: Client) => (await c.query("select pg_backend_pid() as pid")).rows[0].pid as number;
@@ -15,6 +16,7 @@ async function overlap<T>(w: Work, end: "commit" | "rollback", wait: boolean, se
   atBarrier?: () => Promise<void>): Promise<T> {
   return onTheInstance(async (other) => {
     await other.query("set role os_owner");
+    await other.query("set timezone = 'UTC'");
     await other.query("set statement_timeout = '12s'");
     const holder = await backend(w.owner);
     const waiter = await backend(other);
@@ -50,9 +52,10 @@ async function overlap<T>(w: Work, end: "commit" | "rollback", wait: boolean, se
 async function held(w: Work, family: Family, first: Move) {
   const before = await read(w);
   await w.owner.query("begin");
-  const made = await numberOf(w.owner, ask(family, first.id, first.to, w.actor));
+  const { staged, run } = family === "part" ? await stageRun(w, w.owner, before, first) : { staged: before, run: null };
+  const made = await numberOf(w.owner, ask(family, first.id, first.to, w.actor, null, run));
   const inside = await read(w, w.owner);
-  checkMove(before, inside, w.actor, made, family, first);
+  checkMove(staged, inside, w.actor, made, family, first, [], run);
   expect(await read(w), "nothing visible before commit").toEqual(before);
   return { before, inside };
 }
@@ -64,7 +67,8 @@ export function atOnce(test: Step) {
     const number = await overlap(w, "rollback", false, (c) => numberOf(c, writer(w, { job: id })));
     const after = await read(w);
     expect(after.jobs).toEqual(before.jobs);
-    expect(after.events).toEqual([expect.objectContaining({ id: number, job_id: id, type: "job.routed", look_failed: lookResult })]);
+    expect(after.alerts).toEqual(before.alerts);
+    expect(after.events).toEqual([expect.objectContaining({ id: number, job_id: id, run_id: null, type: "job.routed", look_failed: lookResult })]);
     looks(before, after, jobTopic(id), 1);
   }));
 
@@ -110,23 +114,48 @@ export function atOnce(test: Step) {
     await reachPart(w, a, "working");
     await reachPart(w, b, "working");
     const { inside } = await held(w, "part", move(a, "working", "done"));
-    const made = await overlap(w, "commit", true, (c) => numberOf(c, ask("part", b, "done", w.giver)));
-    checkMove(inside, await read(w), w.giver, made, "part", move(b, "working", "done"), [move(dependent, "waiting", "ready")]);
+    const second = move(b, "working", "done");
+    const { staged, run, made } = await overlap(w, "commit", true, async (c) => {
+      await c.query("begin");
+      const { staged, run } = await stageRun(w, c, inside, second);
+      const made = await numberOf(c, ask("part", b, "done", w.giver, null, run));
+      await c.query("commit");
+      return { staged, run, made };
+    });
+    checkMove(staged, await read(w), w.giver, made, "part", second, [move(dependent, "waiting", "ready")], run);
   }));
 
   test("L8 Part waits without holding its row and sees cancellation", LOOK_MS, () => withWork(async (w) => {
-    const parent = await job(w);
-    await reachJob(w, parent, "working");
-    const p = await part(w, parent);
-    await reachPart(w, p, "working");
-    const { inside } = await held(w, "job", move(parent, "working", "cancelled"));
-    const call = ask("part", p, "done", w.giver);
-    const error = await overlap(w, "commit", true,
-      (c) => rejection(c, call),
-      async () => {
+    // On completion the owner must lock the job before ending the run.
+    // Also make the door itself wait, without that preparatory lock.
+    for (const from of ["working", "waiting"]) {
+      const parent = await job(w);
+      await reachJob(w, parent, "working");
+      const p = await part(w, parent);
+      await reachPart(w, p, from);
+      const { inside } = await held(w, "job", move(parent, "working", "cancelled"));
+      const { error, call } = await overlap(w, "commit", true, async (c) => {
+        if (from === "waiting") {
+          const call = ask("part", p, "ready", w.giver);
+          return { error: await rejection(c, call), call };
+        }
+        await c.query("begin");
+        try {
+          const { run } = await stageRun(w, c, inside, move(p, from, "done"));
+          const call = ask("part", p, "done", w.giver, null, run);
+          return { error: await rejection(c, call), call };
+        } finally {
+          await c.query("rollback");
+        }
+      }, async () => {
+        if (from === "working") {
+          expect((await w.owner.query("select id from os.runs where part_id=$1 and ended_at is null for update nowait", [p])).rows)
+            .toEqual([{ id: expect.any(String) }]);
+        }
         expect((await w.owner.query("select id from os.parts where id=$1 for update nowait", [p])).rows).toEqual([{ id: p }]);
       });
-    checkDenial(error, "part", call, "part.job_ended");
-    expect(await read(w)).toEqual(inside);
+      checkDenial(error, "part", call, "part.job_ended");
+      expect(await read(w)).toEqual(inside);
+    }
   }));
 }

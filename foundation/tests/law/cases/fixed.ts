@@ -46,6 +46,7 @@ const keys = [
   "events events_job_own_fkey (job_id, own) REFERENCES os.jobs(id, own)",
   "events events_job_client_fkey (job_id, client_id) REFERENCES os.jobs(id, client_id)",
   "events events_part_fkey (job_id, part_id) REFERENCES os.parts(job_id, id)",
+  "events events_run_fkey (run_id) REFERENCES os.runs(id)",
 ];
 
 async function fixed(w: Work, table: string, id: string, changes: Row, inside = false) {
@@ -64,7 +65,7 @@ async function free(w: Work, table: string, row: Row, changes: Row) {
   }
   for (const id of [String(row.id), w.missing]) await kept(w, table, "DELETE", id);
   await kept(w, table, "TRUNCATE");
-  const referencing = table === "jobs" ? "(parts|events)" : "(events|part_dependencies)";
+  const referencing = table === "jobs" ? "(parts|events)" : "(events|part_dependencies|runs)";
   await refused(w, ["truncate os." + table, []], {
     code: "0A000", detail: new RegExp(`Table "${referencing}" references "${table}"`),
   });
@@ -109,7 +110,7 @@ export function fixedColumns(test: Step) {
     await free(w, "parts", row, { agent_id: w.agent, wake_at: FEB, not_after: MAR });
   }));
 
-  test("L3 L4 Seven complete triggers and every foreign key of 0016", LOOK_MS, () => asTheOwner(async (owner) => {
+  test("L3 L4 Seven complete triggers and every foreign key of 0016 plus the event run", LOOK_MS, () => asTheOwner(async (owner) => {
     const tables = ["os.jobs", "os.parts", "os.part_dependencies"];
     const definitions = await qualifiedLinesOf(owner, `
       select pg_get_triggerdef(oid) || ' enabled ' || tgenabled::text from pg_trigger

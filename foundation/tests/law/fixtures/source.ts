@@ -96,6 +96,23 @@ export function firstForms(text: string): string[] {
   return forms;
 }
 
+export const lawArguments = {
+  fn_event: "type text, actor uuid, company uuid, client uuid, job uuid, part uuid, run uuid, payload jsonb, alert bool",
+  job_transition: "job uuid, status text, actor uuid, waits_on text, run uuid",
+  part_transition: "part uuid, status text, actor uuid, run uuid",
+};
+
+// Read the definition, never its comments, revokes or the migration's DROP.
+export function argumentsOf(name: string, text: string) {
+  const run = tokens(text).map((t) => t.value);
+  const at = run.indexOf("function");
+  if (at < 0 || run.slice(at + 1, at + 5).join(" ") !== "os . " + name + " (") return null;
+  const end = run.indexOf(")", at + 5);
+  if (end < 0) return null;
+  return run.slice(at + 5, end).join(" ").replaceAll("pg_catalog . ", "").replaceAll(" ,", ",")
+    .replace(/\bboolean\b/g, "bool").replace(/(^|, )in /g, "$1");
+}
+
 type Table = keyof typeof doors;
 const protectedColumns: Record<Table, string[]> = { jobs: ["status", "waits_on", "status_event_id"], parts: ["status", "status_event_id"] };
 
@@ -148,13 +165,25 @@ const eventWord = new RegExp("(?<![a-z0-9_.])(" + words.map((s) => s.replace("."
 
 // A bare name may resolve to the writer too. Skip only a signature,
 // never the rest of the statement or the body of the writer itself.
-function callsWriter(run: string[], at: number) {
-  if (run[at] !== "fn_event" || run[at + 1] !== "(") return false;
+function callsLaw(run: string[], at: number) {
+  if (!Object.hasOwn(lawArguments, run[at]) || run[at + 1] !== "(") return false;
   if (run[at - 1] === "." && run[at - 2] !== "os") return false;
   let start = at;
   while (run[start - 1] === ".") start -= 2;
   if (run[start - 1] === "function") return false;
   return !(run[start - 3] === "function" && run[start - 2] === "if" && run[start - 1] === "exists");
+}
+
+function arity(run: string[], start: number) {
+  let depth = 0;
+  let count = 1;
+  for (let i = start; i < run.length; i++) {
+    if (!depth && run[i] === ")") return i === start ? 0 : count;
+    if (!depth && run[i] === ",") count++;
+    if (run[i] === "(" || run[i] === "[") depth++;
+    if (run[i] === ")" || run[i] === "]") depth--;
+  }
+  return -1;
 }
 
 function inspect(source: string, found: Set<string>, checkCalls: boolean) {
@@ -163,7 +192,11 @@ function inspect(source: string, found: Set<string>, checkCalls: boolean) {
   writes(run, found);
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
-    if (checkCalls && callsWriter(run, i)) {
+    if (callsLaw(run, i)) {
+      const name = run[i] as keyof typeof lawArguments;
+      const expected = lawArguments[name].split(",").length;
+      if (arity(run, i + 2) !== expected) found.add(name + " requires " + expected + " arguments");
+      if (!checkCalls || name !== "fn_event") continue;
       const first = list[i + 2];
       if (first?.literal === undefined || source[first.start] !== "'" || run[i + 3] !== ",") {
         found.add("fn_event requires a plain literal");
@@ -197,7 +230,8 @@ export function offences(path: string, text: string) {
   const errors: string[] = [];
   for (const item of found) {
     const table = item.split(".")[0];
-    const permitted = table === "jobs" || table === "job" ? doors.jobs : doors.parts;
+    const permitted = table === "jobs" || table === "job" ? doors.jobs
+      : table === "parts" || table === "part" ? doors.parts : undefined;
     if (path !== permitted) errors.push(item);
   }
   if (path.startsWith("functions/")) errors.push(...builtAtRunTime(text));

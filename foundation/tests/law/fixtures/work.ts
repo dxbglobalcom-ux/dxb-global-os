@@ -96,7 +96,7 @@ export function newPart(w: Work, job: string, overrides: Row = {}) {
   return {
     id, job_id: job, company_id: w.company, kind: "work", origin: "own", reason: null, rule: null,
     mandatory: true, lane: "seat", seat_role_id: w.seat, agent_id: null, wake_at: null,
-    not_after: null, status: "waiting", status_event_id: null, ...overrides,
+    not_after: null, status: "waiting", status_event_id: null, attempts: 0, cap: 3, ...overrides,
   };
 }
 

@@ -6,9 +6,10 @@ import type { Call, Work } from "./work.ts";
 
 export const jobTopic = (id: string) => "os:job:" + id;
 type Row = Record<string, unknown>;
+export type Run = Row & { id: string; part_id: string; ended_at: string | null };
 export type RecordOfWork = {
   jobs: Row[]; parts: Row[]; edges: Row[]; events: (Row & { id: number })[];
-  alerts: Row[]; looks: { id: string }[];
+  runs: Run[]; alerts: (Row & { id: string })[]; looks: { id: string }[];
 };
 
 // One snapshot. Include the actor's events even if the writer lost the job,
@@ -20,6 +21,7 @@ with events as (
 select
   array(select to_jsonb(j) from os.jobs j where j.id = any($1::uuid[]) order by j.id) jobs,
   array(select to_jsonb(p) from os.parts p where p.job_id = any($1::uuid[]) or p.id = any($2::uuid[]) order by p.id) parts,
+  array(select to_jsonb(r) from os.runs r where r.job_id = any($1::uuid[]) or r.part_id = any($2::uuid[]) order by r.id) runs,
   array(select to_jsonb(d) from os.part_dependencies d where d.job_id = any($1::uuid[]) order by d.part_id, d.needs_id) edges,
   array(select to_jsonb(e) from events e order by e.id) events,
   array(select to_jsonb(a) from os.alerts a join events e on e.id = a.event_id order by a.id) alerts,
@@ -102,10 +104,10 @@ export async function refused(w: Work, call: Call, expected: Failure, inside = f
 }
 
 export type Scope = { job?: string | null; part?: string | null; company?: string | null; client?: string | null };
-export function writer(w: Work, scope: Scope, type = "job.routed", payload: Row = { from: "received" }): Call {
+export function writer(w: Work, scope: Scope, type = "job.routed", payload: Row = { from: "received" }, run: string | null = null): Call {
   return [
-    "select os.fn_event($1::text,$2::uuid,$3::uuid,$4::uuid,$5::uuid,$6::uuid,$7::jsonb,$8::bool) as made",
-    [type, w.actor, scope.company ?? null, scope.client ?? null, scope.job ?? null, scope.part ?? null, payload, false],
+    "select os.fn_event($1::text,$2::uuid,$3::uuid,$4::uuid,$5::uuid,$6::uuid,$7::uuid,$8::jsonb,$9::bool) as made",
+    [type, w.actor, scope.company ?? null, scope.client ?? null, scope.job ?? null, scope.part ?? null, run, payload, false],
   ];
 }
 

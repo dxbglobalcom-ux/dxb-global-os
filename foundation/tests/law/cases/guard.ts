@@ -24,8 +24,8 @@ async function target(w: Work, family: Family) {
   const event = (where: Scope = scope, type = word, payload: object = { from }) =>
     writer(w, where, type, { ...payload });
   const datedEvent = (offset: string) => numberOf(w.owner, [
-    `insert into os.events(type,actor_id,company_id,client_id,job_id,part_id,payload,happened_at)
-     values ($1,$2,$3,$4,$5,$6,$7,transaction_timestamp()+$8::interval) returning id as made`,
+    `insert into os.events(type,actor_id,company_id,client_id,job_id,part_id,run_id,payload,happened_at)
+     values ($1,$2,$3,$4,$5,$6,null,$7,transaction_timestamp()+$8::interval) returning id as made`,
     [word, w.actor, w.company, w.client, parent, scope.part ?? null, { from }, offset],
   ]);
   async function staged(where: Scope = scope, type = word, payload: object = { from }) {
@@ -33,7 +33,7 @@ async function target(w: Work, family: Family) {
     const state = await read(w, w.owner);
     const jobId = where.part ? state.parts.find((r) => r.id === where.part)?.job_id : where.job ?? null;
     const actual = state.events.find((e) => e.id === number);
-    expect(actual).toMatchObject({ type, job_id: jobId, part_id: where.part ?? null, actor_id: w.actor });
+    expect(actual).toMatchObject({ type, job_id: jobId, part_id: where.part ?? null, run_id: null, actor_id: w.actor });
     expect(actual?.payload).toEqual(payload);
     return number;
   }
@@ -81,7 +81,7 @@ async function insideBlock(w: Work, t: Target) {
     });
   await w.owner.query(`do $probe$ begin begin ${statement}; exception when others then raise; end; end $probe$`);
   const event = (await read(w, w.owner)).events.at(-1);
-  expect(event?.type).toBe(t.word);
+  expect(event).toMatchObject({ type: t.word, run_id: null });
   return Number(event?.id);
 }
 
