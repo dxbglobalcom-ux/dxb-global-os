@@ -317,7 +317,8 @@ Not here, each named with its piece in §8: the birth (24), runs and the claim (
     part, its job ended; the
     pair (`no_such_move` — a move from a status to itself and from an end among them); then the conditions in
     the order decision 10 and 11 list them. A refusal leaves nothing — no row changed, no event, no send. No
-    message's text holds a value of a row (the server's own DETAIL of a key's refusal names the key's values). A later override (stage 2) names the rule by this name, never by a message
+    message's text holds a value of a row; after the rule's name a door's message holds no status word and no
+    `waits_on` word but those the caller gave — so a text that only explains is never read as the row's (the server's own DETAIL of a key's refusal names the key's values). A later override (stage 2) names the rule by this name, never by a message
     read apart. A door that must keep a record of a refusal is an outer door, which answers and does not raise
     (piece 19 §8).
 13. **One lock, one order, fresh eyes.** Every move of a job or of any of its parts first takes the job's row —
@@ -513,8 +514,8 @@ the logins, as the owner's acts unless a case says a login.
   job.
 - **L9 — one law, read from the real files:** the four files of §4 stand (a scan of none is red); no file of
   `db/functions/` but `job_transition.sql` changes `status`, `waits_on` or `status_event_id` of `os.jobs`, none
-  but `part_transition.sql` those of `os.parts`; none but those two names one of the thirteen words — or ends a
-  literal in `job.` or `part.`, the way a word is built from its family — and neither
+  but `part_transition.sql` those of `os.parts`; none but those two names one of the thirteen words — or has
+  `job.` or `part.` alone as a literal, the way a word is built from its family (a sentence that ends in "job." is none) — and neither
   a word of the other's family; no schema file changes those columns of a row. Each with a planted control that
   turns it red, in every spelling the server takes (piece 19's Done note).
 - **L10 — the writer with a job and a part:** by a job — company and client read from it, the topic
