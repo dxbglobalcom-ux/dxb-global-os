@@ -13,3 +13,11 @@ Sol found missing follow-up for unregistered work (A) and a stale threshold afte
 - Codex 0.177.4, temporary homes and mock Responses. The Stop handler on owned work at 50, 55 and 60 percent and an unregistered active goal at 60 issued one review and did not block the second Stop. The reason reached the model and the holder stayed unchanged. The real lead received the 50 percent notice during verification.
 - pnpm tools:test passed 991 of 992 before and after the fixes. The failing motion-graphics-film.host.test.ts case matches the earlier astra-ready run. pnpm foundation:verify --all --rev HEAD on the pre-change baseline 8b0abd15 produced LOCKS_RED pieces=18 red=1 owed=0. Only piece 20 was red, 60 failed and 9 passed, matching the pending test-first work. No foundation files changed.
 - Local logs are in blind/. The threshold mechanism requires hook events and a fresh footer or prior marker. It does not impose a token ceiling. A clean break, successor, receipt and accepted ownership still require the lead. The tests did not automate or simulate a real user's input.
+
+## Live observations at close
+
+The lead received the preparation notice at 50% and the urgent notice at 56%, in the 55% band. No unfinished implementation remained to hand over. A real reminder proves delivery of the notice only. The next live transfer still needs the successor receipt and acceptance checks.
+
+On 15 December, the consecutive usage events at 13:36:20 and 16:57:35 UTC were 3 hours 21 minutes apart. On return, 137,600 of 137,990 input tokens were cached (99.72%). The Astra idle clock reported NOT_ARMED. This is a single observation, not a guaranteed lifetime, a billing statement or a reduction in context occupancy. No clock settings changed.
+
+The suggested fallback team if Fable capacity runs out consists of an Astra lead, separate Astra writers and Opus for supporting work, with Opus Max proposed for independent review. This discussion did not transfer the foundation job or change its review requirements.
