@@ -25,6 +25,10 @@ plan had left open (`stage-1/piece-19/SPEC.md`; listed in §10, item w).
 A sentence marked **[1f]** entered on 2026-12-14 on his word <!-- CEO-OK: holding-checker-from-a-different-maker-2026-12-14 -->: a piece's
 checker comes from a different model maker than its author (§4, rule 3).
 
+A sentence marked **[1h]** entered with the contract of stage 1's piece 20 on 2026-12-15, under the same order: what
+the writing of jobs, parts and the law decided that this plan had left open (`stage-1/piece-20/SPEC.md`; listed in
+§10, item x).
+
 ## 0. What this is, in one paragraph
 
 The holding's operating system is written from zero. There is no earlier code, schema, test or data to read, to carry
@@ -347,6 +351,11 @@ possible are there. What is built now is the boundary a seat meets (C).
   write. A job cannot be delivered or closed while a mandatory part or check is open or failed, or while it waits on a
   choice. A part whose dependency failed is blocked with an event — it does not wait for ever, and a removed
   dependency never counts as met.
+  **[1h]** "Refuses any other write" is held in two parts: the database refuses a status, for everyone, unless the
+  same transaction wrote the event of exactly that move; that no code but the two doors writes one is held by
+  reading the files. A wait ends only by the record it waits for: each piece that brings such a record — a need, his
+  ruling, his choice, the client's approval, his release — brings its condition into the door. No part is worked
+  before its job is routed, and none moves after its job has ended.
 
 ### E. What the system tells
 
@@ -1690,6 +1699,14 @@ what was done with it is `stage-1/adapt-1c/WEIGHED.md` §2, and the text here is
   RESTRICT, and the first words (piece 20); a topic's grammar for a direct caller (piece 22); the window of one
   "look" a second (stage 2); assigning and muting an alert (stage 2).
 
+- x. **What [1h] decides** (the contract of stage 1's piece 20, 2026-12-15; the lead's, under the same order;
+  audited blind before its tests, its tests audited, and again over its commits — `stage-1/piece-20/SPEC.md` §9):
+  the **[1h]** sentences of §2 D. Read, not changed: the caller's reason (§2 D, §4 rule 2) is asked of a *work* part
+  opened for another seat, and a part the job's class fixes carries its rule instead; "its job's channel" (N.2) is
+  from here the topic of every event that names a job. At stage 1 a part has six statuses and no cancelling: that
+  arrives with stage 2's controls and the recorded replacement of what was cancelled. Neither door is granted to a
+  login: each piece that lets someone act brings its own outer door, which checks who acts and calls the law.
+
 Not asked now: the order of the board's rows on these stages — `reorder/ORDER.md` stands as he approved it.
 
 ## 11. Not in this job
@@ -1743,7 +1760,7 @@ company database still stood is read as a duty of the company's first install.
 | 17 | what the shape's first tables leave open **[1d]**: a use's or an authority's identity changed after it is written, an end written ahead, changed or cleared (closed by piece 19's mechanism, 2026-12-14 **[1g]**); intervals of one identity that overlap, closed or open; the holding's row removed or turned, a client's pair made again under a new key; what proves two parties are one outsider (an identifier row, with the door that opens a party); the kind of a company no home names; what an erasure writes over an account's own name; the rule of the `external` principal; the holding's legal company | stage 2 — the doors that open, end and change these rows; the first piece where a contact acts (24 or 26); stage 3 for the seller | each as `stage-1/piece-17/SPEC.md` §7 has it; the first and the third held today as cases named OPEN |
 | 18 | what who works, the menu and the register leave open **[1e]**: a book's row, a model's maker and name, a tool's slug and a principal's kind and agent changed after they are written (closed by piece 19's mechanism, 2026-12-14 **[1g]**); a signed version's needs added to or removed, and whose seat a need is (piece 24's contract, before piece 30 seeds a row); the seat role of an agent nothing names, an agent's status moved in any direction, a model's tier and status; a tool declared `door` that reaches the machine; a row of the menu given the slug `unclear`; a second row for one handler under another slug | stage 2 — the lifecycle door and the policy doors; pieces 19 and 24 for what they are named for; the runner of pieces 32 and 39 for a tool's real reach; stage 3's register | each held as a case named OPEN in `foundation/tests/workers`, turned by the piece that closes it |
 | 19 | what the guards, the events and the writer leave open **[1g]**: the owner changing a table and not a row — a trigger switched off or dropped, a function replaced (no door does; an event trigger that refused it is a superuser's); an event's keys onto a company and a client under NO ACTION; what a company's or a client's row says changing under an event that names it; a topic given to the guarded send by a direct caller; one send for one event, with no window; the service's own limit past a burst; a standing condition that alerts again | piece 20 for the two keys and the first words; piece 22 for a topic's grammar; stage 2 for the window, the change doors and an alert's assignment and muting; stage 5 (§6) for the event trigger | each as `stage-1/piece-19/SPEC.md` §7 has it, with its case in `foundation/tests/tells` and `fixed` where §7 names one |
-
+| 20 | what jobs, parts and the law leave open **[1h]**: a wait ended by whoever asks; a job delivered with no mandatory part; what a repaired failure left blocked, woken by nobody; code of the owner's that writes the right event and then the status; a part or a dependency opened wrongly; a part of an ended job still `working` | pieces 24 to 27 for the waits; 30 and 40 for the checks a class fixes; 33 and 40 for what a failure left behind; stage 2 for corrections, cancelling and the stop; stage 5 for a second authority over the status | each as `stage-1/piece-20/SPEC.md` §7 and §8 have it |
 
 ## 13. What the board's rows ask since the scan, and where each lands [1b]
 
