@@ -163,6 +163,8 @@ begin
      where e.id = new.status_event_id and e.type = TG_ARGV[0] || '.' || new.status
        and e.job_id = job_id_expected and e.part_id is not distinct from part_id_expected
        and e.payload ->> 'from' = old.status
+       -- The row keeps only the low half of the transaction number, so a wrap could bring back an old event.
+       and e.happened_at >= pg_catalog.transaction_timestamp() - '24 hours'::pg_catalog.interval
        and (TG_ARGV[0] <> 'job' or
             (wait_now is null and not (e.payload ? 'on')) or e.payload ->> 'on' = wait_now);
     if found then

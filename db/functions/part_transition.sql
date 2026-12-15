@@ -53,13 +53,16 @@ begin
     raise exception 'os.part_transition: part.no_such_move: the law allows no such move' using errcode = 'OS001';
   end if;
 
+  if status = 'working' and job_status = 'received' then
+    raise exception 'os.part_transition: part.job_not_routed: route the job first' using errcode = 'OS001';
+  end if;
   if previous = 'done' and exists (
     select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
      where d.needs_id = part and p.status in ('working', 'done')
   ) then
     raise exception 'os.part_transition: part.result_in_use: another part uses this result' using errcode = 'OS001';
   end if;
-  if previous = 'blocked' and exists (
+  if previous in ('failed', 'blocked') and exists (
     select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
      where d.part_id = part and p.status in ('failed', 'blocked')
   ) then

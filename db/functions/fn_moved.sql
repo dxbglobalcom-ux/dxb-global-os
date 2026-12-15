@@ -1,8 +1,8 @@
 -- A row starts without a move. From then on its status and the number of its event change together, and
 -- the event must tell this very move. The number only goes forward, so even a second trip between the same
 -- two statuses in one transaction calls for another event. Only a job has a wait to bind as well.
--- An event we can see whose insertion is still in progress is ours. Its time proves nothing, and comparing
--- its inserting transaction with the top one alone would refuse a savepoint or a nested block.
+-- Time alone cannot identify our event. Its insertion must still be in progress, and comparing its
+-- inserting transaction with the top one alone would refuse a savepoint or a nested block.
 -- This guard holds the bond for everyone, including the owner. Which moves the law allows is the doors'
 -- judgement. The reading of the files checks that only those doors make moves.
 create or replace function os.fn_moved() returns pg_catalog.trigger
@@ -49,6 +49,8 @@ begin
      where e.id = new.status_event_id and e.type = TG_ARGV[0] || '.' || new.status
        and e.job_id = job_id_expected and e.part_id is not distinct from part_id_expected
        and e.payload ->> 'from' = old.status
+       -- The row keeps only the low half of the transaction number, so a wrap could bring back an old event.
+       and e.happened_at >= pg_catalog.transaction_timestamp() - '24 hours'::pg_catalog.interval
        and (TG_ARGV[0] <> 'job' or
             (wait_now is null and not (e.payload ? 'on')) or e.payload ->> 'on' = wait_now);
     if found then

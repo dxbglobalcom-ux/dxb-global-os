@@ -3,9 +3,8 @@
 -- says "look" through os.fn_look, writes the event's row and, asked to, raises the alert that names that event.
 -- It answers the event's number. It is granted to no one: only the owner's own doors call it, and the door says
 -- who acted — a door acts for a session's principal or for the agent whose run it serves, and knows which.
--- A send that fails never undoes the door's work: os.fn_look answers the server's code for it, and the event is
--- written all the same and carries that code in look_failed. The send comes first, so the row can say what became
--- of it; an event that is then refused takes the send back with it.
+-- A class 40 error or cancellation during the send undoes the door's work. For other send failures,
+-- os.fn_look returns the code recorded in look_failed. Refusing the event rolls back the send.
 -- The caller names a part or its job alone. Read the scope before sending, so a missing row never asks a
 -- surface to look. A part speaks on its job's topic. Without a job the topic is the company's, or os:shared
 -- for the shared organisation when the event names no company.
