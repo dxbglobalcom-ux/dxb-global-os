@@ -757,25 +757,27 @@ function-body os.fn_moved() 00039|      from os.events e
 function-body os.fn_moved() 00040|     where e.id = new.status_event_id and e.type = TG_ARGV[0] || '.' || new.status
 function-body os.fn_moved() 00041|       and e.job_id = job_id_expected and e.part_id is not distinct from part_id_expected
 function-body os.fn_moved() 00042|       and e.payload ->> 'from' = old.status
-function-body os.fn_moved() 00043|       and (TG_ARGV[0] <> 'job' or
-function-body os.fn_moved() 00044|            (wait_now is null and not (e.payload ? 'on')) or e.payload ->> 'on' = wait_now);
-function-body os.fn_moved() 00045|    if found then
-function-body os.fn_moved() 00046|      -- xmin has only the low 32 bits. Count forward from our full number to include children even
-function-body os.fn_moved() 00047|      -- across a wrap. The other half of the circle is older, never a child of this transaction.
-function-body os.fn_moved() 00048|      top_id := pg_catalog.pg_current_xact_id()::pg_catalog.text::pg_catalog.numeric;
-function-body os.fn_moved() 00049|      distance := pg_catalog.mod(inserted_by::pg_catalog.text::pg_catalog.numeric
-function-body os.fn_moved() 00050|                                 - pg_catalog.mod(top_id, 4294967296) + 4294967296, 4294967296);
-function-body os.fn_moved() 00051|      if distance < 2147483648 then
-function-body os.fn_moved() 00052|        if pg_catalog.pg_xact_status((top_id + distance)::pg_catalog.text::pg_catalog.xid8) = 'in progress' then
-function-body os.fn_moved() 00053|          return null;
-function-body os.fn_moved() 00054|        end if;
-function-body os.fn_moved() 00055|      end if;
-function-body os.fn_moved() 00056|    end if;
-function-body os.fn_moved() 00057|  end if;
-function-body os.fn_moved() 00058|  raise exception 'os.fn_moved: a change to %.% must name the event of this move in this transaction', TG_TABLE_SCHEMA, TG_TABLE_NAME
-function-body os.fn_moved() 00059|    using errcode = 'restrict_violation';
-function-body os.fn_moved() 00060|end
-function-body os.fn_moved() 00061|
+function-body os.fn_moved() 00043|       -- The row keeps only the low half of the transaction number, so a wrap could bring back an old event.
+function-body os.fn_moved() 00044|       and e.happened_at >= pg_catalog.transaction_timestamp() - '24 hours'::pg_catalog.interval
+function-body os.fn_moved() 00045|       and (TG_ARGV[0] <> 'job' or
+function-body os.fn_moved() 00046|            (wait_now is null and not (e.payload ? 'on')) or e.payload ->> 'on' = wait_now);
+function-body os.fn_moved() 00047|    if found then
+function-body os.fn_moved() 00048|      -- xmin has only the low 32 bits. Count forward from our full number to include children even
+function-body os.fn_moved() 00049|      -- across a wrap. The other half of the circle is older, never a child of this transaction.
+function-body os.fn_moved() 00050|      top_id := pg_catalog.pg_current_xact_id()::pg_catalog.text::pg_catalog.numeric;
+function-body os.fn_moved() 00051|      distance := pg_catalog.mod(inserted_by::pg_catalog.text::pg_catalog.numeric
+function-body os.fn_moved() 00052|                                 - pg_catalog.mod(top_id, 4294967296) + 4294967296, 4294967296);
+function-body os.fn_moved() 00053|      if distance < 2147483648 then
+function-body os.fn_moved() 00054|        if pg_catalog.pg_xact_status((top_id + distance)::pg_catalog.text::pg_catalog.xid8) = 'in progress' then
+function-body os.fn_moved() 00055|          return null;
+function-body os.fn_moved() 00056|        end if;
+function-body os.fn_moved() 00057|      end if;
+function-body os.fn_moved() 00058|    end if;
+function-body os.fn_moved() 00059|  end if;
+function-body os.fn_moved() 00060|  raise exception 'os.fn_moved: a change to %.% must name the event of this move in this transaction', TG_TABLE_SCHEMA, TG_TABLE_NAME
+function-body os.fn_moved() 00061|    using errcode = 'restrict_violation';
+function-body os.fn_moved() 00062|end
+function-body os.fn_moved() 00063|
 function-body os.next_ticket(text,double precision) 00001|select prefix || nextval('os.ticket_seq')::text || (scale * 1)::text
 function-body os.widgets_touch() 00001|
 function-body os.widgets_touch() 00002|begin
@@ -1509,7 +1511,7 @@ ledger 12 0012-who-works.sql schema 56576b777dcbe5e9a89a2d9f497c7417bff26f8c198e
 ledger 13 0013-the-menu-and-the-register.sql schema 4ee0a9add32d3dc5d44db5dbf457bfc9494424efb7d94071c089593d0a02fe8e runner 1
 ledger 14 0014-what-stands-fixed.sql schema a0051a02507babbfe0fd79a40e4e7bbd0f753cad60cad25313672cac266ea6c5 runner 1
 ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d14a53a8bdd1c80f93a2cee04d6f7467ad runner 1
-ledger 16 0016-jobs-parts-and-the-law.sql schema 633a944e672b0dceb68d8f7de39cdae4c8d1e0c2f6dc6d02c86cfa78fb9137bd runner 1
+ledger 16 0016-jobs-parts-and-the-law.sql schema fd5d0f26ca17c6fc915e3d4ce4322bd01a05101e1dea9cf5110907ae84ab5d18 runner 1
 ledger 17 9003-inside.sql schema 13a3302273963eb8556b39a167fdad49fb0a448839ef2daeb595455e45be9560 runner 1
 ledger 18 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1

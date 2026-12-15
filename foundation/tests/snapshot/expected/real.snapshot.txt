@@ -822,25 +822,27 @@ function-body os.fn_moved() 00039|      from os.events e
 function-body os.fn_moved() 00040|     where e.id = new.status_event_id and e.type = TG_ARGV[0] || '.' || new.status
 function-body os.fn_moved() 00041|       and e.job_id = job_id_expected and e.part_id is not distinct from part_id_expected
 function-body os.fn_moved() 00042|       and e.payload ->> 'from' = old.status
-function-body os.fn_moved() 00043|       and (TG_ARGV[0] <> 'job' or
-function-body os.fn_moved() 00044|            (wait_now is null and not (e.payload ? 'on')) or e.payload ->> 'on' = wait_now);
-function-body os.fn_moved() 00045|    if found then
-function-body os.fn_moved() 00046|      -- xmin has only the low 32 bits. Count forward from our full number to include children even
-function-body os.fn_moved() 00047|      -- across a wrap. The other half of the circle is older, never a child of this transaction.
-function-body os.fn_moved() 00048|      top_id := pg_catalog.pg_current_xact_id()::pg_catalog.text::pg_catalog.numeric;
-function-body os.fn_moved() 00049|      distance := pg_catalog.mod(inserted_by::pg_catalog.text::pg_catalog.numeric
-function-body os.fn_moved() 00050|                                 - pg_catalog.mod(top_id, 4294967296) + 4294967296, 4294967296);
-function-body os.fn_moved() 00051|      if distance < 2147483648 then
-function-body os.fn_moved() 00052|        if pg_catalog.pg_xact_status((top_id + distance)::pg_catalog.text::pg_catalog.xid8) = 'in progress' then
-function-body os.fn_moved() 00053|          return null;
-function-body os.fn_moved() 00054|        end if;
-function-body os.fn_moved() 00055|      end if;
-function-body os.fn_moved() 00056|    end if;
-function-body os.fn_moved() 00057|  end if;
-function-body os.fn_moved() 00058|  raise exception 'os.fn_moved: a change to %.% must name the event of this move in this transaction', TG_TABLE_SCHEMA, TG_TABLE_NAME
-function-body os.fn_moved() 00059|    using errcode = 'restrict_violation';
-function-body os.fn_moved() 00060|end
-function-body os.fn_moved() 00061|
+function-body os.fn_moved() 00043|       -- The row keeps only the low half of the transaction number, so a wrap could bring back an old event.
+function-body os.fn_moved() 00044|       and e.happened_at >= pg_catalog.transaction_timestamp() - '24 hours'::pg_catalog.interval
+function-body os.fn_moved() 00045|       and (TG_ARGV[0] <> 'job' or
+function-body os.fn_moved() 00046|            (wait_now is null and not (e.payload ? 'on')) or e.payload ->> 'on' = wait_now);
+function-body os.fn_moved() 00047|    if found then
+function-body os.fn_moved() 00048|      -- xmin has only the low 32 bits. Count forward from our full number to include children even
+function-body os.fn_moved() 00049|      -- across a wrap. The other half of the circle is older, never a child of this transaction.
+function-body os.fn_moved() 00050|      top_id := pg_catalog.pg_current_xact_id()::pg_catalog.text::pg_catalog.numeric;
+function-body os.fn_moved() 00051|      distance := pg_catalog.mod(inserted_by::pg_catalog.text::pg_catalog.numeric
+function-body os.fn_moved() 00052|                                 - pg_catalog.mod(top_id, 4294967296) + 4294967296, 4294967296);
+function-body os.fn_moved() 00053|      if distance < 2147483648 then
+function-body os.fn_moved() 00054|        if pg_catalog.pg_xact_status((top_id + distance)::pg_catalog.text::pg_catalog.xid8) = 'in progress' then
+function-body os.fn_moved() 00055|          return null;
+function-body os.fn_moved() 00056|        end if;
+function-body os.fn_moved() 00057|      end if;
+function-body os.fn_moved() 00058|    end if;
+function-body os.fn_moved() 00059|  end if;
+function-body os.fn_moved() 00060|  raise exception 'os.fn_moved: a change to %.% must name the event of this move in this transaction', TG_TABLE_SCHEMA, TG_TABLE_NAME
+function-body os.fn_moved() 00061|    using errcode = 'restrict_violation';
+function-body os.fn_moved() 00062|end
+function-body os.fn_moved() 00063|
 function-body os.job_transition(uuid,text,uuid,text) 00001|
 function-body os.job_transition(uuid,text,uuid,text) 00002|declare
 function-body os.job_transition(uuid,text,uuid,text) 00003|  previous pg_catalog.text;
@@ -956,69 +958,72 @@ function-body os.part_transition(uuid,text,uuid) 00043|  ) then
 function-body os.part_transition(uuid,text,uuid) 00044|    raise exception 'os.part_transition: part.no_such_move: the law allows no such move' using errcode = 'OS001';
 function-body os.part_transition(uuid,text,uuid) 00045|  end if;
 function-body os.part_transition(uuid,text,uuid) 00046|
-function-body os.part_transition(uuid,text,uuid) 00047|  if previous = 'done' and exists (
-function-body os.part_transition(uuid,text,uuid) 00048|    select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
-function-body os.part_transition(uuid,text,uuid) 00049|     where d.needs_id = part and p.status in ('working', 'done')
-function-body os.part_transition(uuid,text,uuid) 00050|  ) then
-function-body os.part_transition(uuid,text,uuid) 00051|    raise exception 'os.part_transition: part.result_in_use: another part uses this result' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00052|  end if;
-function-body os.part_transition(uuid,text,uuid) 00053|  if previous = 'blocked' and exists (
-function-body os.part_transition(uuid,text,uuid) 00054|    select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
-function-body os.part_transition(uuid,text,uuid) 00055|     where d.part_id = part and p.status in ('failed', 'blocked')
-function-body os.part_transition(uuid,text,uuid) 00056|  ) then
-function-body os.part_transition(uuid,text,uuid) 00057|    raise exception 'os.part_transition: part.dependency_broken: repair the dependency first' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00058|  end if;
-function-body os.part_transition(uuid,text,uuid) 00059|
-function-body os.part_transition(uuid,text,uuid) 00060|  dependent_move := case when status in ('failed', 'blocked') then 'blocked'
-function-body os.part_transition(uuid,text,uuid) 00061|                         when status = 'done' then 'ready'
-function-body os.part_transition(uuid,text,uuid) 00062|                         when previous = 'done' then 'waiting' end;
-function-body os.part_transition(uuid,text,uuid) 00063|  -- UNION visits a part once even when several paths reach it. Only a failure follows a second edge.
-function-body os.part_transition(uuid,text,uuid) 00064|  affected := array(
-function-body os.part_transition(uuid,text,uuid) 00065|    with recursive reached(id) as (
-function-body os.part_transition(uuid,text,uuid) 00066|      select part
-function-body os.part_transition(uuid,text,uuid) 00067|      union
-function-body os.part_transition(uuid,text,uuid) 00068|      select d.part_id from reached r join os.part_dependencies d on d.needs_id = r.id
-function-body os.part_transition(uuid,text,uuid) 00069|       where d.job_id = parent and dependent_move is not null and (r.id = part or dependent_move = 'blocked')
-function-body os.part_transition(uuid,text,uuid) 00070|    )
-function-body os.part_transition(uuid,text,uuid) 00071|    select p.id from reached r join os.parts p on p.id = r.id
-function-body os.part_transition(uuid,text,uuid) 00072|     where p.job_id = parent and
-function-body os.part_transition(uuid,text,uuid) 00073|           (p.id = part or
-function-body os.part_transition(uuid,text,uuid) 00074|            (dependent_move = 'blocked' and p.status in ('waiting', 'ready')) or
-function-body os.part_transition(uuid,text,uuid) 00075|            (dependent_move = 'ready' and p.status = 'waiting') or
-function-body os.part_transition(uuid,text,uuid) 00076|            (dependent_move = 'waiting' and p.status = 'ready'))
-function-body os.part_transition(uuid,text,uuid) 00077|     order by p.id for no key update of p
-function-body os.part_transition(uuid,text,uuid) 00078|  );
-function-body os.part_transition(uuid,text,uuid) 00079|
-function-body os.part_transition(uuid,text,uuid) 00080|  for moving, leaving in
-function-body os.part_transition(uuid,text,uuid) 00081|    select p.id, p.status from os.parts p where p.id = any(affected)
-function-body os.part_transition(uuid,text,uuid) 00082|     order by (p.id = part) desc, p.id
-function-body os.part_transition(uuid,text,uuid) 00083|  loop
-function-body os.part_transition(uuid,text,uuid) 00084|    arriving := case when moving = part then status else dependent_move end;
-function-body os.part_transition(uuid,text,uuid) 00085|    if arriving in ('ready', 'working') then
-function-body os.part_transition(uuid,text,uuid) 00086|      if exists (
-function-body os.part_transition(uuid,text,uuid) 00087|        select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
-function-body os.part_transition(uuid,text,uuid) 00088|         where d.part_id = moving and p.status <> 'done'
-function-body os.part_transition(uuid,text,uuid) 00089|      ) then
-function-body os.part_transition(uuid,text,uuid) 00090|        if moving = part then
-function-body os.part_transition(uuid,text,uuid) 00091|          raise exception 'os.part_transition: part.dependency_not_done: every dependency must finish first' using errcode = 'OS001';
-function-body os.part_transition(uuid,text,uuid) 00092|        end if;
-function-body os.part_transition(uuid,text,uuid) 00093|        continue;
-function-body os.part_transition(uuid,text,uuid) 00094|      end if;
-function-body os.part_transition(uuid,text,uuid) 00095|    end if;
-function-body os.part_transition(uuid,text,uuid) 00096|
-function-body os.part_transition(uuid,text,uuid) 00097|    payload := pg_catalog.jsonb_build_object('from', leaving);
-function-body os.part_transition(uuid,text,uuid) 00098|    if moving <> part then
-function-body os.part_transition(uuid,text,uuid) 00099|      payload := payload || pg_catalog.jsonb_build_object('after', part);
-function-body os.part_transition(uuid,text,uuid) 00100|    end if;
-function-body os.part_transition(uuid,text,uuid) 00101|    made := os.fn_event('part.' || arriving, actor, null, null, null, moving, payload, false);
-function-body os.part_transition(uuid,text,uuid) 00102|    update os.parts p set status = arriving, status_event_id = made where p.id = moving;
-function-body os.part_transition(uuid,text,uuid) 00103|    if moving = part then
-function-body os.part_transition(uuid,text,uuid) 00104|      asked_event := made;
-function-body os.part_transition(uuid,text,uuid) 00105|    end if;
-function-body os.part_transition(uuid,text,uuid) 00106|  end loop;
-function-body os.part_transition(uuid,text,uuid) 00107|  return asked_event;
-function-body os.part_transition(uuid,text,uuid) 00108|end
-function-body os.part_transition(uuid,text,uuid) 00109|
+function-body os.part_transition(uuid,text,uuid) 00047|  if status = 'working' and job_status = 'received' then
+function-body os.part_transition(uuid,text,uuid) 00048|    raise exception 'os.part_transition: part.job_not_routed: route the job first' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid) 00049|  end if;
+function-body os.part_transition(uuid,text,uuid) 00050|  if previous = 'done' and exists (
+function-body os.part_transition(uuid,text,uuid) 00051|    select 1 from os.part_dependencies d join os.parts p on p.id = d.part_id
+function-body os.part_transition(uuid,text,uuid) 00052|     where d.needs_id = part and p.status in ('working', 'done')
+function-body os.part_transition(uuid,text,uuid) 00053|  ) then
+function-body os.part_transition(uuid,text,uuid) 00054|    raise exception 'os.part_transition: part.result_in_use: another part uses this result' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid) 00055|  end if;
+function-body os.part_transition(uuid,text,uuid) 00056|  if previous in ('failed', 'blocked') and exists (
+function-body os.part_transition(uuid,text,uuid) 00057|    select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
+function-body os.part_transition(uuid,text,uuid) 00058|     where d.part_id = part and p.status in ('failed', 'blocked')
+function-body os.part_transition(uuid,text,uuid) 00059|  ) then
+function-body os.part_transition(uuid,text,uuid) 00060|    raise exception 'os.part_transition: part.dependency_broken: repair the dependency first' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid) 00061|  end if;
+function-body os.part_transition(uuid,text,uuid) 00062|
+function-body os.part_transition(uuid,text,uuid) 00063|  dependent_move := case when status in ('failed', 'blocked') then 'blocked'
+function-body os.part_transition(uuid,text,uuid) 00064|                         when status = 'done' then 'ready'
+function-body os.part_transition(uuid,text,uuid) 00065|                         when previous = 'done' then 'waiting' end;
+function-body os.part_transition(uuid,text,uuid) 00066|  -- UNION visits a part once even when several paths reach it. Only a failure follows a second edge.
+function-body os.part_transition(uuid,text,uuid) 00067|  affected := array(
+function-body os.part_transition(uuid,text,uuid) 00068|    with recursive reached(id) as (
+function-body os.part_transition(uuid,text,uuid) 00069|      select part
+function-body os.part_transition(uuid,text,uuid) 00070|      union
+function-body os.part_transition(uuid,text,uuid) 00071|      select d.part_id from reached r join os.part_dependencies d on d.needs_id = r.id
+function-body os.part_transition(uuid,text,uuid) 00072|       where d.job_id = parent and dependent_move is not null and (r.id = part or dependent_move = 'blocked')
+function-body os.part_transition(uuid,text,uuid) 00073|    )
+function-body os.part_transition(uuid,text,uuid) 00074|    select p.id from reached r join os.parts p on p.id = r.id
+function-body os.part_transition(uuid,text,uuid) 00075|     where p.job_id = parent and
+function-body os.part_transition(uuid,text,uuid) 00076|           (p.id = part or
+function-body os.part_transition(uuid,text,uuid) 00077|            (dependent_move = 'blocked' and p.status in ('waiting', 'ready')) or
+function-body os.part_transition(uuid,text,uuid) 00078|            (dependent_move = 'ready' and p.status = 'waiting') or
+function-body os.part_transition(uuid,text,uuid) 00079|            (dependent_move = 'waiting' and p.status = 'ready'))
+function-body os.part_transition(uuid,text,uuid) 00080|     order by p.id for no key update of p
+function-body os.part_transition(uuid,text,uuid) 00081|  );
+function-body os.part_transition(uuid,text,uuid) 00082|
+function-body os.part_transition(uuid,text,uuid) 00083|  for moving, leaving in
+function-body os.part_transition(uuid,text,uuid) 00084|    select p.id, p.status from os.parts p where p.id = any(affected)
+function-body os.part_transition(uuid,text,uuid) 00085|     order by (p.id = part) desc, p.id
+function-body os.part_transition(uuid,text,uuid) 00086|  loop
+function-body os.part_transition(uuid,text,uuid) 00087|    arriving := case when moving = part then status else dependent_move end;
+function-body os.part_transition(uuid,text,uuid) 00088|    if arriving in ('ready', 'working') then
+function-body os.part_transition(uuid,text,uuid) 00089|      if exists (
+function-body os.part_transition(uuid,text,uuid) 00090|        select 1 from os.part_dependencies d join os.parts p on p.id = d.needs_id
+function-body os.part_transition(uuid,text,uuid) 00091|         where d.part_id = moving and p.status <> 'done'
+function-body os.part_transition(uuid,text,uuid) 00092|      ) then
+function-body os.part_transition(uuid,text,uuid) 00093|        if moving = part then
+function-body os.part_transition(uuid,text,uuid) 00094|          raise exception 'os.part_transition: part.dependency_not_done: every dependency must finish first' using errcode = 'OS001';
+function-body os.part_transition(uuid,text,uuid) 00095|        end if;
+function-body os.part_transition(uuid,text,uuid) 00096|        continue;
+function-body os.part_transition(uuid,text,uuid) 00097|      end if;
+function-body os.part_transition(uuid,text,uuid) 00098|    end if;
+function-body os.part_transition(uuid,text,uuid) 00099|
+function-body os.part_transition(uuid,text,uuid) 00100|    payload := pg_catalog.jsonb_build_object('from', leaving);
+function-body os.part_transition(uuid,text,uuid) 00101|    if moving <> part then
+function-body os.part_transition(uuid,text,uuid) 00102|      payload := payload || pg_catalog.jsonb_build_object('after', part);
+function-body os.part_transition(uuid,text,uuid) 00103|    end if;
+function-body os.part_transition(uuid,text,uuid) 00104|    made := os.fn_event('part.' || arriving, actor, null, null, null, moving, payload, false);
+function-body os.part_transition(uuid,text,uuid) 00105|    update os.parts p set status = arriving, status_event_id = made where p.id = moving;
+function-body os.part_transition(uuid,text,uuid) 00106|    if moving = part then
+function-body os.part_transition(uuid,text,uuid) 00107|      asked_event := made;
+function-body os.part_transition(uuid,text,uuid) 00108|    end if;
+function-body os.part_transition(uuid,text,uuid) 00109|  end loop;
+function-body os.part_transition(uuid,text,uuid) 00110|  return asked_event;
+function-body os.part_transition(uuid,text,uuid) 00111|end
+function-body os.part_transition(uuid,text,uuid) 00112|
 function-body os_clock.create_queue(text,jsonb) 00001|
 function-body os_clock.create_queue(text,jsonb) 00002|    DECLARE
 function-body os_clock.create_queue(text,jsonb) 00003|      tablename varchar := CASE WHEN options->>'partition' = 'true'
@@ -1704,7 +1709,7 @@ ledger 12 0012-who-works.sql schema 56576b777dcbe5e9a89a2d9f497c7417bff26f8c198e
 ledger 13 0013-the-menu-and-the-register.sql schema 4ee0a9add32d3dc5d44db5dbf457bfc9494424efb7d94071c089593d0a02fe8e runner 1
 ledger 14 0014-what-stands-fixed.sql schema a0051a02507babbfe0fd79a40e4e7bbd0f753cad60cad25313672cac266ea6c5 runner 1
 ledger 15 0015-what-the-system-tells.sql schema f7a6231cd70088721e7b221e070b78d14a53a8bdd1c80f93a2cee04d6f7467ad runner 1
-ledger 16 0016-jobs-parts-and-the-law.sql schema 633a944e672b0dceb68d8f7de39cdae4c8d1e0c2f6dc6d02c86cfa78fb9137bd runner 1
+ledger 16 0016-jobs-parts-and-the-law.sql schema fd5d0f26ca17c6fc915e3d4ce4322bd01a05101e1dea9cf5110907ae84ab5d18 runner 1
 ledger 2 0002-os.sql schema 5b814cb9fd1e86a0a7f68ae70c7938c86afc578f0964ffa2f8f0630de45a2d0f runner 1
 ledger 3 0003-definer-functions-closed.sql schema 3af9f1be460c727cc9ef75dc2eb5cd0ebd356806ee9d255ef7a2ee697642f72c runner 1
 ledger 4 0004-liveness.sql schema 25d7cecd04fc20ab7d6ae6755a3b4a445a065f7b8e4f4e525ed827ea3917df88 runner 1
