@@ -8,29 +8,41 @@ async function source(w: Work, family: Family) {
   return family === "job" ? parent : part(w, parent);
 }
 
+function malformed(w: Work, family: Family, id: string, to: string) {
+  return [
+    ask(family, null, to, w.actor), ask(family, id, null, w.actor), ask(family, id, to, null),
+    ask(family, id, "", w.actor), ask(family, id, "unknown", w.actor),
+    ...(family === "job" ? [
+      ask("job", id, "waiting", w.actor), ask("job", id, "waiting", w.actor, "other"),
+      ask("job", id, "working", w.actor, "choice"),
+    ] : []),
+  ];
+}
+
 export function questions(test: Step) {
   for (const family of ["job", "part"] as const) {
     const title = family === "job" ? "L6 Job" : "L7 Part";
     const to = family === "job" ? "working" : "ready";
     test(title + " malformed calls, missing row and unknown actor", LOOK_MS, () => withWork(async (w) => {
       const id = await source(w, family);
-      for (const call of [
-        ask(family, null, to, w.actor), ask(family, id, null, w.actor), ask(family, id, to, null),
-        ask(family, id, "", w.actor), ask(family, id, "unknown", w.actor), ask(family, w.missing, to, w.actor),
-        ...(family === "job" ? [
-          ask("job", id, "waiting", w.actor), ask("job", id, "waiting", w.actor, "other"),
-          ask("job", id, "working", w.actor, "choice"),
-        ] : []),
-      ]) await denied(w, family, call, "22023");
+      for (const call of malformed(w, family, id, to)) await denied(w, family, call, "22023");
+      await denied(w, family, ask(family, w.missing, to, w.actor), "22023");
       await denied(w, family, ask(family, id, to, w.missing), "events_actor_id_fkey");
     }));
 
     test(title + " shape before isolation", LOOK_MS, () => withWork(async (w) => {
       const id = await source(w, family);
-      for (const call of [ask(family, id, to, null), ask(family, id, "unknown", w.actor),
-        ...(family === "job" ? [ask("job", id, "waiting", w.actor)] : [])]) {
+      for (const call of malformed(w, family, id, to)) {
         await denied(w, family, call, "22023", "repeatable read");
       }
+    }));
+
+    test(title + " shape before a refused pair", LOOK_MS, () => withWork(async (w) => {
+      // Neither a received job nor a waiting part can move straight to working.
+      const id = family === "job" ? await job(w) : await source(w, "part");
+      for (const call of malformed(w, family, id, "working")) await denied(w, family, call, "22023");
+      await denied(w, family, ask(family, id, "working", w.actor), family + ".no_such_move");
+      if (family === "job") await jobDenied(w, id, "waiting", "job.no_such_move", "choice");
     }));
 
     test(title + " isolation before missing row", LOOK_MS, () => withWork(async (w) => {
@@ -38,7 +50,7 @@ export function questions(test: Step) {
       await denied(w, family, ask(family, w.missing, to, w.actor), "law.read_committed", "repeatable read");
     }));
 
-    test(title + " row before a decision about its status", LOOK_MS, () => withWork(async (w) => {
+    test(title + " same target refused for a missing row and a present row", LOOK_MS, () => withWork(async (w) => {
       // No source status exists for an absent row. Ask for the same target
       // from an existing row where it must be refused by the next rule.
       const id = await source(w, family);
@@ -55,6 +67,12 @@ export function questions(test: Step) {
       }
     }));
   }
+
+  test("L6 Pair before type on a cancelled unclear job", LOOK_MS, () => withWork(async (w) => {
+    const id = await job(w, { job_type_id: null, book_id: null });
+    await jobMove(w, id, "received", "cancelled");
+    await jobDenied(w, id, "routed", "job.no_such_move");
+  }));
 
   test("L6 Pair before delivery conditions", LOOK_MS, () => withWork(async (w) => {
     const id = await job(w);

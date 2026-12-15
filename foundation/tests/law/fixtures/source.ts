@@ -159,12 +159,15 @@ function inspect(source: string, found: Set<string>) {
       inspect(text, found);
       continue;
     }
-    // Adjacent strings across a newline and constant concatenations.
-    for (let next = i + 1; next < list.length;) {
+    // Test the literal itself and each constant join before a variable
+    // or a further literal can hide a family. A sentence that ends in
+    // "job." builds no word and is left alone.
+    for (let next = i + 1; ; next++) {
+      const family = /^(?:job|part)\.$/i.exec(text);
+      if (family) found.add(family[0].toLowerCase());
       if (run[next] === "|" && run[next + 1] === "|") next += 2;
       if (list[next]?.literal === undefined) break;
       text += list[next].literal;
-      next++;
     }
     for (const match of text.matchAll(eventWord)) found.add(match[1]);
     if (/\b(update|insert|merge)\b/i.test(text)) inspect(text, found);

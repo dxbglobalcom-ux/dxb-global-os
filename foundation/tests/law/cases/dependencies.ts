@@ -8,6 +8,18 @@ async function working(w: Work) {
   return parent;
 }
 
+async function blockedChain(w: Work) {
+  const parent = await working(w);
+  const a = await part(w, parent);
+  const b = await part(w, parent);
+  const c = await part(w, parent);
+  await needs(w, parent, b, a);
+  await needs(w, parent, c, b);
+  await reachPart(w, a, "working");
+  await partMove(w, a, "working", "failed", move(b, "waiting", "blocked"), move(c, "waiting", "blocked"));
+  return { a, b, c };
+}
+
 export function dependencies(test: Step) {
   test("L7 Readiness on all three roads, including a late dependency", 3 * LOOK_MS, async () => {
     for (const [from, to] of [["waiting", "ready"], ["ready", "working"], ["working", "ready"]]) {
@@ -41,19 +53,33 @@ export function dependencies(test: Step) {
   }));
 
   test("L7 Broken dependency prevents return until repaired", LOOK_MS, () => withWork(async (w) => {
-    const parent = await working(w);
-    const a = await part(w, parent);
-    const b = await part(w, parent);
-    const c = await part(w, parent);
-    await needs(w, parent, b, a);
-    await needs(w, parent, c, b);
-    await reachPart(w, a, "working");
-    await partMove(w, a, "working", "failed", move(b, "waiting", "blocked"), move(c, "waiting", "blocked"));
+    const { a, b, c } = await blockedChain(w);
     await partDenied(w, b, "waiting", "part.dependency_broken");
     await partDenied(w, c, "waiting", "part.dependency_broken");
     await partMove(w, a, "failed", "waiting");
     await partMove(w, b, "blocked", "waiting");
     await partMove(w, c, "blocked", "waiting");
+  }));
+
+  test("L7 A second failure leaves the blocked chain and its events intact", LOOK_MS, () => withWork(async (w) => {
+    const { a } = await blockedChain(w);
+    await partMove(w, a, "failed", "waiting");
+    await reachPart(w, a, "working");
+    await partMove(w, a, "working", "failed");
+  }));
+
+  test("L7 Failure after return leaves a failed dependent and its event intact", LOOK_MS, () => withWork(async (w) => {
+    const parent = await working(w);
+    const a = await part(w, parent);
+    const c = await part(w, parent);
+    await needs(w, parent, c, a);
+    await reachPart(w, a, "working");
+    await partMove(w, a, "working", "done", move(c, "waiting", "ready"));
+    await partMove(w, c, "ready", "working");
+    await partMove(w, c, "working", "failed");
+    await partMove(w, a, "done", "waiting");
+    await reachPart(w, a, "working");
+    await partMove(w, a, "working", "failed");
   }));
 
   test("L7 All targets freeze after delivery, close, cancellation and failure", 4 * LOOK_MS, async () => {

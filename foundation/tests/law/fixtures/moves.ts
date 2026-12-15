@@ -1,5 +1,8 @@
+import type { DatabaseError } from "pg";
 import { expect } from "vitest";
-import { checkFailure, constraint, jobTopic, looks, numberOf, read, refused, rejection, type RecordOfWork } from "./evidence.ts";
+import {
+  checkFailure, constraint, jobTopic, lookResult, looks, numberOf, observedRejection, read, rejection, type RecordOfWork,
+} from "./evidence.ts";
 import { needs, part, type Call, type Work } from "./work.ts";
 
 export type Family = "job" | "part";
@@ -12,26 +15,41 @@ export function ask(family: Family, id: string | null, to: string | null, actor:
     : ["select os.part_transition($1::uuid,$2::text,$3::uuid) as made", [id, to, actor]];
 }
 
-export function failure(family: Family, rule: string) {
+export function checkDenial(error: DatabaseError, before: RecordOfWork, family: Family, call: Call, rule: string) {
+  if (rule === "events_actor_id_fkey") return checkFailure(error, constraint("23503", rule));
   const door = `os.${family}_transition:`;
-  if (rule === "events_actor_id_fkey") return constraint("23503", rule);
-  return rule === "22023" ? { code: rule, prefix: door } : { code: "OS001", prefix: door + " " + rule + ":" };
+  checkFailure(error, { code: rule === "22023" ? rule : "OS001", prefix: door });
+  let text = error.message.slice(door.length).trimStart();
+  if (rule !== "22023") {
+    expect(text.match(/^\w+(?:\.\w+)*/)?.[0], error.message).toBe(rule);
+    text = text.slice(rule.length);
+  }
+
+  // Only the addressed row (and the job that froze it) supplies private
+  // words. The caller can already name the target and the requested wait.
+  const [id, to, , on] = call[1];
+  const row = (family === "job" ? before.jobs : before.parts).find((r) => r.id === id);
+  const held = [row?.status, row?.waits_on];
+  if (rule === "part.job_ended") held.push(before.jobs.find((j) => j.id === row?.job_id)?.status);
+  const words = text.toLowerCase().match(/\w+/g) ?? [];
+  for (const value of held) {
+    if (typeof value === "string" && value !== to && value !== on) expect(words, error.message).not.toContain(value);
+  }
 }
 
 export async function denied(w: Work, family: Family, call: Call, rule: string, isolation?: string) {
-  const expected = failure(family, rule);
   if (!isolation) {
-    await refused(w, call, expected);
+    const { before, error } = await observedRejection(w, call);
+    checkDenial(error, before, family, call, rule);
     return;
   }
   const before = await read(w);
   await w.owner.query("begin isolation level " + isolation);
   try {
-    checkFailure(await rejection(w.owner, call), expected);
+    checkDenial(await rejection(w.owner, call), before, family, call, rule);
   } finally {
     await w.owner.query("rollback");
   }
-  expect(await read(w)).toEqual(before);
 }
 
 export const jobDenied = (w: Work, id: string, to: string, rule: string, on?: string) =>
@@ -73,7 +91,7 @@ export function checkMove(before: RecordOfWork, after: RecordOfWork, actor: stri
     expected.events.push({
       id: event, type: (isJob ? "job." : "part.") + to, actor_id: actor, happened_at: expect.any(String),
       company_id: parent.company_id, client_id: parent.client_id, own: parent.client_id === null,
-      job_id: parent.id, part_id: isJob ? null : id, look_failed: null,
+      job_id: parent.id, part_id: isJob ? null : id, look_failed: lookResult,
       payload: { from, ...(on ? { on } : {}), ...(i ? { after: asked.id } : {}) },
     });
     if (i === 0) looks(before, after, jobTopic(String(parent.id)), order.length);

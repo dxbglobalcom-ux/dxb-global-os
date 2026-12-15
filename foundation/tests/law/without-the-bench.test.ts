@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { DatabaseError } from "pg";
 import { describe, expect, it } from "vitest";
 import { REAL_ROOT } from "../roles/fixtures/the-run.ts";
 import type { RecordOfWork } from "./fixtures/evidence.ts";
-import { checkMove, move } from "./fixtures/moves.ts";
+import { ask, checkDenial, checkMove, move } from "./fixtures/moves.ts";
 import { doors, firstForms, guard, offences, required, schema, words } from "./fixtures/source.ts";
 
 const other = "functions/another.sql";
@@ -24,6 +25,36 @@ const readFiles = () => new Map(["functions", "schema"].flatMap((dir) =>
 const absent = (files: Map<string, string>) => required.filter((file) => !files.get(file)?.trim());
 
 describe("piece 20 — the law without the bench", () => {
+  it("L6 L7 Refusals hide stored words while allowing the rule and caller's words", () => {
+    const before: RecordOfWork = {
+      jobs: [{ id: "j", status: "waiting", waits_on: "choice" }],
+      parts: [{ id: "p", status: "done", job_id: "j" }],
+      edges: [], events: [], alerts: [], looks: [],
+    };
+    const refusal = (message: string, code = "OS001") => {
+      const error = new DatabaseError(message, 0, "error");
+      error.code = code;
+      return error;
+    };
+    const judge = (message: string, to = "delivered", on: string | null = null) =>
+      checkDenial(refusal("os.job_transition: " + message), before, "job", ask("job", "j", to, "a", on), "job.no_such_move");
+    judge("job.no_such_move");
+    judge("job.no_such_move: requested waiting on choice", "waiting", "choice");
+    expect(() => judge("job.no_such_move_extra")).toThrow();
+    expect(() => judge("job.no_such_move: from WAITING")).toThrow();
+    expect(() => judge("job.no_such_move: 'choice'", "waiting", "need")).toThrow();
+
+    const malformed = (text: string) => checkDenial(refusal("os.job_transition: " + text, "22023"),
+      before, "job", ask("job", "j", "working", null), "22023");
+    malformed("actor required");
+    expect(() => malformed("actor required for choice")).toThrow();
+
+    const part = (text: string) => checkDenial(refusal("os.part_transition: part.dependency_not_done" + text),
+      before, "part", ask("part", "p", "ready", "a"), "part.dependency_not_done");
+    part(": requested ready");
+    expect(() => part(": from done")).toThrow();
+  });
+
   it("L6 L7 Event comparison rejects planted changes to a cascade", () => {
     const before: RecordOfWork = {
       jobs: [{ id: "j", company_id: "c", client_id: null }],
@@ -53,6 +84,14 @@ describe("piece 20 — the law without the bench", () => {
     const judge = (record: RecordOfWork) => checkMove(before, record, "p", 2, "part",
       move("a", "working", "failed"), [move("b", "waiting", "blocked")]);
     judge(after);
+    const timedOut = {
+      ...after, looks: after.looks.slice(1),
+      events: [{ ...after.events[0], look_failed: "55P03" }, after.events[1]],
+    };
+    judge(timedOut);
+    expect(() => judge({ ...timedOut, looks: after.looks })).toThrow();
+    expect(() => judge({ ...after, looks: timedOut.looks })).toThrow();
+    expect(() => judge({ ...after, events: [{ ...after.events[0], look_failed: "42501" }, after.events[1]] })).toThrow();
     for (const change of [
       { actor_id: "other" }, { type: "part.ready" }, { payload: { from: "working", after: "a" } },
       { payload: { from: "waiting" } }, { payload: { from: "waiting", after: "b" } }, { part_id: "a" },
@@ -112,6 +151,24 @@ describe("piece 20 — the law without the bench", () => {
         for (const path of [other, wrong, schema]) expect(offences(path, sql), sql).toContain(word);
         expect(offences(own, sql), sql).toEqual([]);
       }
+    }
+  });
+
+  it("L9 Only its own door may build a word from a family literal", () => {
+    for (const [family, own, wrong] of [["job", doors.jobs, doors.parts], ["part", doors.parts, doors.jobs]]) {
+      for (const value of [
+        `'${family}.'`, `'' || '${family}.'`, `'${family.toUpperCase()}.'`, `$q$${family}.$q$`,
+        `E'${family}\\x2e'`, `U&'${family}\\002e'`, `'${family}' /* dot */ || '.'`, `'${family}'\n'.'`,
+        `'${family}.' || 'suffix'`,
+      ]) {
+        const sql = plant(`PERFORM os.fn_event(${value} || v, null);`);
+        for (const path of [other, wrong, schema]) expect(offences(path, sql), sql).toContain(family + ".");
+        expect(offences(own, sql), sql).toEqual([]);
+      }
+    }
+    for (const path of [other, doors.jobs, doors.parts, schema]) {
+      expect(offences(path, plant("PERFORM os.fn_look('os:job:' || v);"))).toEqual([]);
+      expect(offences(path, plant("RAISE EXCEPTION 'the part names no job.';"))).toEqual([]);
     }
   });
 

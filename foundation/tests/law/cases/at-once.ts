@@ -3,8 +3,8 @@ import type { Client } from "pg";
 import { expect } from "vitest";
 import { onTheInstance } from "../../chain/fixtures/throwaway-database.ts";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
-import { checkFailure, jobTopic, looks, numberOf, read, rejection, writer } from "../fixtures/evidence.ts";
-import { ask, checkMove, failure, move, reachJob, reachPart, type Family, type Move } from "../fixtures/moves.ts";
+import { jobTopic, lookResult, looks, numberOf, read, rejection, writer } from "../fixtures/evidence.ts";
+import { ask, checkDenial, checkMove, move, reachJob, reachPart, type Family, type Move } from "../fixtures/moves.ts";
 import { job, needs, part, withWork, type Work } from "../fixtures/work.ts";
 
 const backend = async (c: Client) => (await c.query("select pg_backend_pid() as pid")).rows[0].pid as number;
@@ -64,7 +64,7 @@ export function atOnce(test: Step) {
     const number = await overlap(w, "rollback", false, (c) => numberOf(c, writer(w, { job: id })));
     const after = await read(w);
     expect(after.jobs).toEqual(before.jobs);
-    expect(after.events).toEqual([expect.objectContaining({ id: number, job_id: id, type: "job.routed", look_failed: null })]);
+    expect(after.events).toEqual([expect.objectContaining({ id: number, job_id: id, type: "job.routed", look_failed: lookResult })]);
     looks(before, after, jobTopic(id), 1);
   }));
 
@@ -77,7 +77,7 @@ export function atOnce(test: Step) {
         const made = await overlap(w, end, true, (c) => numberOf(c, call));
         checkMove(inside, await read(w), w.giver, made, "job", move(id, "routed", "working"));
       } else {
-        checkFailure(await overlap(w, end, true, (c) => rejection(c, call)), failure("job", "job.no_such_move"));
+        checkDenial(await overlap(w, end, true, (c) => rejection(c, call)), before, "job", call, "job.no_such_move");
         expect(await read(w)).toEqual(before);
       }
     }));
@@ -93,7 +93,7 @@ export function atOnce(test: Step) {
         const made = await overlap(w, end, true, (c) => numberOf(c, call));
         checkMove(inside, await read(w), w.giver, made, "job", move(id, "working", "delivered"));
       } else {
-        checkFailure(await overlap(w, end, true, (c) => rejection(c, call)), failure("job", "job.mandatory_part_not_done"));
+        checkDenial(await overlap(w, end, true, (c) => rejection(c, call)), before, "job", call, "job.mandatory_part_not_done");
         expect(await read(w)).toEqual(before);
       }
     }));
@@ -120,12 +120,13 @@ export function atOnce(test: Step) {
     const p = await part(w, parent);
     await reachPart(w, p, "working");
     const { inside } = await held(w, "job", move(parent, "working", "cancelled"));
+    const call = ask("part", p, "done", w.giver);
     const error = await overlap(w, "commit", true,
-      (c) => rejection(c, ask("part", p, "done", w.giver)),
+      (c) => rejection(c, call),
       async () => {
         expect((await w.owner.query("select id from os.parts where id=$1 for update nowait", [p])).rows).toEqual([{ id: p }]);
       });
-    checkFailure(error, failure("part", "part.job_ended"));
+    checkDenial(error, inside, "part", call, "part.job_ended");
     expect(await read(w)).toEqual(inside);
   }));
 }

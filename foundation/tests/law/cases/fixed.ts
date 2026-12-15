@@ -18,6 +18,13 @@ const triggers = [
   "CREATE TRIGGER part_dependencies_kept BEFORE DELETE OR UPDATE OR TRUNCATE ON os.part_dependencies FOR EACH STATEMENT EXECUTE FUNCTION os.fn_keep()",
 ];
 
+// Decision 3 fixes membership. Keep duplicates visible and preserve
+// argument order on every other trigger, especially fn_moved.
+function fixedOrder(line: string) {
+  return line.replace(/os\.fn_fixed\(([^)]*)\)/, (_, args: string) =>
+    "os.fn_fixed(" + args.split(", ").sort().join(", ") + ")");
+}
+
 // A dash stands for a single-column key whose name the contract leaves open.
 const keys = [
   "jobs - (company_id) REFERENCES os.companies(id)",
@@ -104,9 +111,10 @@ export function fixedColumns(test: Step) {
 
   test("L3 L4 Seven complete triggers and every foreign key of 0016", LOOK_MS, () => asTheOwner(async (owner) => {
     const tables = ["os.jobs", "os.parts", "os.part_dependencies"];
-    expect(await qualifiedLinesOf(owner, `
+    const definitions = await qualifiedLinesOf(owner, `
       select pg_get_triggerdef(oid) || ' enabled ' || tgenabled::text from pg_trigger
-      where not tgisinternal and tgrelid = any($1::regclass[])`, [tables])).toEqual(triggers.map((s) => s + " enabled A").sort());
+      where not tgisinternal and tgrelid = any($1::regclass[])`, [tables]);
+    expect(definitions.map(fixedOrder).sort()).toEqual(triggers.map((s) => fixedOrder(s) + " enabled A").sort());
     const actual = await qualifiedLinesOf(owner, `
       select t.relname || ' ' || case when cardinality(c.conkey) = 1 and t.relname <> 'events'
         and not (t.relname = 'jobs' and c.conkey[1] = (select attnum from pg_attribute where attrelid = t.oid and attname = 'job_type_id')) then '-' else c.conname::text end

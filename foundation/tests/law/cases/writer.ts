@@ -1,7 +1,7 @@
 import { expect } from "vitest";
 import { LOOK_MS, type Step } from "../../roles/fixtures/the-run.ts";
 import { THE_SHARED_TOPIC, theCompanysTopic } from "../../tells/fixtures/the-looks.ts";
-import { constraint, jobTopic, looks, numberOf, read, refused, writer, type Scope } from "../fixtures/evidence.ts";
+import { constraint, jobTopic, lookResult, looks, numberOf, read, refused, writer, type Scope } from "../fixtures/evidence.ts";
 import { insert, job, part, withWork } from "../fixtures/work.ts";
 
 export function theWriter(test: Step) {
@@ -29,7 +29,7 @@ export function theWriter(test: Step) {
       looks(before, after, topic, 1);
       expect(after).toEqual({ ...before, looks: after.looks, events: [...before.events, {
         id, type, actor_id: w.actor, company_id, client_id, job_id, part_id: scope.part ?? null,
-        own: client_id === null, payload, happened_at: expect.any(String), look_failed: null,
+        own: client_id === null, payload, happened_at: expect.any(String), look_failed: lookResult,
       }] });
     }
   }));
@@ -45,8 +45,7 @@ export function theWriter(test: Step) {
       { part: p, company: w.otherCompany }, { part: p, client: w.client }, { part: p, client: w.neighbour },
       { job: w.missing }, { part: w.missing },
     ]) {
-      const error = await refused(w, writer(w, scope), { code: "22023" });
-      expect(error.message + " " + error.where).toMatch(/\bfn_event\b/);
+      await refused(w, writer(w, scope), { code: "22023", prefix: "os.fn_event:" });
     }
   }));
 

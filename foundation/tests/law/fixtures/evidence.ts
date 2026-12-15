@@ -39,11 +39,17 @@ export async function read(w: Work, session = w.reader): Promise<RecordOfWork> {
   }
 }
 
+// T4.6 in tells/ proves the send's lock timeout. Only that failure
+// excuses a missing look, and a timed-out send must leave no message.
+const lockTimeout = "55P03";
+export const lookResult = expect.toBeOneOf([null, lockTimeout]);
+
 export function looks(before: RecordOfWork, after: RecordOfWork, topic: string, n: number) {
+  const timedOut = after.events.slice(before.events.length).filter((e) => e.look_failed === lockTimeout);
   const prior = new Set(before.looks.map((m) => m.id));
   const added = after.looks.filter((m) => !prior.has(m.id));
   expect(after.looks.filter((m) => prior.has(m.id))).toEqual(before.looks);
-  expect(added).toHaveLength(n);
+  expect(added).toHaveLength(n - timedOut.length);
   expect(added).toEqual(added.map(({ id }) => aPrivateBroadcast(topic, "look", { id })));
 }
 
@@ -68,22 +74,25 @@ export function checkFailure(error: DatabaseError, expected: Failure) {
   if (prefix && !expected.constraint) expect(error.message).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
 }
 
-// A probe inside a transaction must see even the uncommitted rows. Other
-// refusals are autocommit statements, observed in a different session.
+// Only an autocommit refusal can be observed independently of our own rollback.
+export async function observedRejection(w: Work, call: Call) {
+  const before = await read(w);
+  const error = await rejection(w.owner, call);
+  expect(await read(w), call[0]).toEqual(before);
+  return { before, error };
+}
+
 export async function refused(w: Work, call: Call, expected: Failure, inside = false) {
-  const session = inside ? w.owner : w.reader;
-  const before = await read(w, session);
-  if (inside) await w.owner.query("savepoint refusal");
   let error: DatabaseError;
-  try {
-    error = await rejection(w.owner, call);
-  } finally {
-    if (inside) {
+  if (inside) {
+    await w.owner.query("savepoint refusal");
+    try {
+      error = await rejection(w.owner, call);
+    } finally {
       await w.owner.query("rollback to refusal");
       await w.owner.query("release refusal");
     }
-  }
-  expect(await read(w, session), call[0]).toEqual(before);
+  } else error = (await observedRejection(w, call)).error;
   checkFailure(error, expected);
   return error;
 }
