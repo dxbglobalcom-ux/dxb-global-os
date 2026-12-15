@@ -128,7 +128,7 @@
     "foundation/tests/workers/expected/the-chain-at-file-11.snapshot.txt": "08de20c5b3ff07ffe51ec8e061f83abdd911906d",
     "foundation/tests/workers/fixtures/rows-a-case-commits.ts": "7a485a0f431784f8c0daafbafdd1cbde0c5c7e31",
     "foundation/tests/workers/fixtures/the-root.ts": "0d5facb677aa512b5efeb7d8f93cc1d51f6c0f61",
-    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "e5edff0f08d8ac22e10a0fd6707a8e1770c56ee6",
+    "foundation/tests/workers/fixtures/the-rows-that-stand.ts": "ceb38194b74e160817c03e1635c95534eaf91410",
     "foundation/tests/workers/fixtures/the-workers.ts": "b0210826057562f7c02b2d0be71ed17795bce3ee",
     "foundation/tests/workers/the-agents-principal-on-a-fresh-instance.test.ts": "dc802231a1804547563f67156f044d1d40fcd995",
     "foundation/tests/workers/the-change-over-rows-that-stand-on-a-fresh-instance.test.ts": "01e7f13b270f283e0bfdfac4bcbb123ade7c1458",
@@ -262,7 +262,7 @@
       "suite": [
         "piece 18 — red twin one, on a fresh instance: a 0012 whose rule a standing row breaks is refused at that file and leaves the chain at file 11 and its rows as they stood; the true files then go up over it"
       ],
-      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1848, exit 0, and nothing else",
+      "name": "T3 red twin one, after the true files: the snapshot equals today's committed text — snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1853, exit 0, and nothing else",
       "count": 1
     },
     {
@@ -462,7 +462,7 @@
       "suite": [
         "piece 18 — the first change over rows that stand, on a fresh instance: the chain as it stood at file 11 with its rows — the CEO's bound, a second human's — and the whole chain delivered over it"
       ],
-      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1848, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
+      "name": "T3 the snapshot equals the committed text: snapshot --check foundation/tests/snapshot/expected/real.snapshot.txt → SNAPSHOT_EQUAL lines=1853, exit 0, and nothing else — the delivery over rows leaves the database the clean build's",
       "count": 1
     },
     {
