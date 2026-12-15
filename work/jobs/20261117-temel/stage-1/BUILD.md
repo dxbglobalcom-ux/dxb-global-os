@@ -445,7 +445,8 @@ high and one at max, write the same code from the same contract and tests in cop
 at max and Sol audit at once without being told which is which. Brought to him: faults, minutes, quota, side by
 side; the contract's blind findings beside piece 20's nine. The trial of five workers on one job, and one failure
 over five hundred parts timed, are this piece's. What Astra at max proved goes into the door in one sentence, or not at all.
-What the pg-boss trial found for this engine: `work/jobs/20261214-pgboss-tezgah/REPORT.md`, its last table but one.
+What the pg-boss trial found for this engine: `work/jobs/20261214-pgboss-tezgah/REPORT.md`, "What the
+trial found for the plan's OWN engine".
 
 **22 — the desk.** [F-h] `desk_entries`, append-only, in two layers — the record, and what is in force. The write
 door limits a result's length. `desk_read(job, part)` — code — hands a seat the brief, the plan and the decisions
