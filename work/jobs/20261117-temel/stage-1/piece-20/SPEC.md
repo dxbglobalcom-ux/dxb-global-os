@@ -218,7 +218,13 @@ Not here, each named with its piece in §8: the birth (24), runs and the claim (
      value is null refused; (e) has a number greater than the
      one the row named before, any number where it named none; (f) was written by this transaction — read from
      the event row's own transaction, which is still in progress, a savepoint's and a nested block's included;
-     never from its time, which a concurrent transaction and a forged row both pass (`evidence/TRIAL.md` §0.1).
+     never from its time alone, which a concurrent transaction and a forged row both pass (`evidence/TRIAL.md`
+     §0.1). The row keeps only the low half of that transaction's number, so one line closes what a wrap of those
+     numbers would open: an event whose time lies more than a day before this transaction began is not its own.
+     A day, not the exact moment, so that a clock set back a little refuses no right move.
+   - *A number no event holds* is refused before the guard is asked, by the row's own key (`23503`,
+     `jobs_status_event_id_fkey`, `parts_status_event_id_fkey`): the server fires a row's triggers in the order of
+     their names. Either way the status does not move.
    - *Refused* with `23001`, the message opening `os.fn_moved:` and naming the table — never a value of a row. Hung
      wrongly (no AFTER trigger of each row on INSERT or UPDATE, or not exactly two arguments): `39P01`.
    - *A row of these two tables never leaves*: `jobs_kept` and `parts_kept`, `os.fn_keep`, before DELETE or
@@ -270,12 +276,17 @@ Not here, each named with its piece in §8: the birth (24), runs and the claim (
     | From | To | Condition |
     |---|---|---|
     | `waiting` | `ready` | *may be ready* |
-    | `ready` | `working` | *may be ready*, read again |
+    | `ready` | `working` | the job is no longer `received` (`part.job_not_routed`); then *may be ready*, read again |
     | `working` | `ready` | *may be ready* |
     | `working` | `done`, `failed`, `waiting`, `blocked` | — |
-    | `failed` | `waiting` | — |
+    | `failed` | `waiting` | no part it depends on is `failed` or `blocked` (`part.dependency_broken`) |
     | `done` | `waiting` | no part that depends on it directly is `working` or `done` (`part.result_in_use`) |
     | `blocked` | `waiting` | no part it depends on is `failed` or `blocked` (`part.dependency_broken`) |
+
+    *Why a part is not worked under a `received` job:* routing is deciding what the job is (decision 1), and a part
+    worked before it spends on a job nobody has understood. Such a part may be made `ready`; it is not worked.
+    *Why `failed → waiting` asks what `blocked → waiting` asks:* a failed part whose own dependency broke after it
+    would otherwise wait behind a failure that has already spoken, and nothing would ever block it again.
 
     **One predicate, *may be ready***: every part it depends on is `done` (`part.dependency_not_done`). Every
     road into `ready` — asked or unasked — and the move into `working` pass through it and through nothing else;
@@ -307,9 +318,10 @@ Not here, each named with its piece in §8: the birth (24), runs and the claim (
       first and has the smallest number; the unasked events follow in the order of their parts' ids.
 12. **A refusal names its rule** (PLAN.md §2 H). A refusal of the law is SQLSTATE **`OS001`** **[choice]** — a
     class of the holding's own, so that a caller tells "the law said no" from a fault — and its message opens
-    with the door's name, then the rule's name: `os.job_transition: job.no_such_move: …`. The rules, ten:
+    with the door's name, then the rule's name: `os.job_transition: job.no_such_move: …`. The rules, eleven:
     `job.no_such_move`, `job.type_unknown`, `job.mandatory_part_not_done`, `job.part_open`; `part.job_ended`,
-    `part.no_such_move`, `part.dependency_not_done`, `part.dependency_broken`, `part.result_in_use`; and
+    `part.no_such_move`, `part.job_not_routed`, `part.dependency_not_done`, `part.dependency_broken`,
+    `part.result_in_use`; and
     `law.read_committed` (decision 13). A call that is no question is `22023`, the message opening with the
     door's name: an empty job, part, status or actor; a status that is no word of the table; a job or a part no
     row holds; `waits_on` given or missing against decision 10. **The order a door judges in**, so that one call
@@ -466,6 +478,8 @@ the logins, as the owner's acts unless a case says a login.
   is not the status left; a `job.waiting` event whose `on` is another word, and a `job.working` event that
   carries an `on`; the event the row already names; an event of the right word, row and `from`
   written and committed by an earlier transaction, by a concurrent one, and by a direct write with a time ahead;
+  one written by this transaction that says a time two days back; one whose savepoint was rolled back and any
+  number no event holds (both `23503` at the row's own key, decision 9);
   taken: the right event written inside a savepoint and inside a nested block of this transaction. The same through an upsert's update arm and through MERGE. An UPDATE that
   touches none of the three, accepted. With the replication role set aside, still refused. **Said as the limit
   of decision 9, with its case:** the right event written through the writer in the same transaction by the
@@ -494,8 +508,10 @@ the logins, as the owner's acts unless a case says a login.
   `part.dependency_not_done`; a dependency written by the case after its part became `ready` — `working`
   refused, said as the law's second line behind the opening door. *Return*: `done → waiting` with a direct
   dependent `working`, and `done` — `part.result_in_use`; with it `failed`, `waiting`, `blocked` — accepted;
-  `blocked → waiting` with a dependency `failed`, and `blocked` — `part.dependency_broken` — and accepted once
-  that part is `waiting` again. *An ended job*: every asked move of a part whose job is `delivered`, `closed`,
+  `blocked → waiting` and `failed → waiting`, each with a dependency `failed`, and `blocked` —
+  `part.dependency_broken` — and accepted once that part is `waiting` again. *A job not routed*: a part of a
+  `received` job made `ready`, accepted; `working` asked, `part.job_not_routed` — with a dependency not done
+  beside it, still that rule; after `routed`, accepted. *An ended job*: every asked move of a part whose job is `delivered`, `closed`,
   `cancelled`, `failed` — `part.job_ended`. *Unasked*: in a chain A ← B ← C with a side branch D ← A, A
   `failed` — B, C and D that were `waiting` or `ready` are `blocked`, each event carrying `from` and `after` = A,
   in the order of their ids after A's own; a dependent attached to two parts, one `done` — stands until the
@@ -516,11 +532,13 @@ the logins, as the owner's acts unless a case says a login.
   `db/functions/` but `job_transition.sql` changes `status`, `waits_on` or `status_event_id` of `os.jobs`, none
   but `part_transition.sql` those of `os.parts`; none but those two names one of the thirteen words — or has
   `job.` or `part.` alone as a literal, the way a word is built from its family (a sentence that ends in "job." is none) — and neither
-  a word of the other's family; no schema file changes those columns of a row. Each with a planted control that
+  a word of the other's family; every other call of `os.fn_event` gives its word as one plain literal, so that a
+  word put together at run time is seen; no schema file changes those columns of a row. Each with a planted control that
   turns it red, in every spelling the server takes (piece 19's Done note).
 - **L10 — the writer with a job and a part:** by a job — company and client read from it, the topic
   `os:job:<id>`, the "look" a row of `realtime.messages` on that topic with the message's id and nothing else;
-  by a part — its job, company and client; an own job's event carries no client and `own` true; the three old
+  by a part — its job, company and client; for both, with nobody holding a lock, exactly one "look" and
+  `look_failed` empty — a send that timed out is a case of its own; an own job's event carries no client and `own` true; the three old
   scopes as they were. Refused `22023`, nothing sent: a job with a company given, with a client given — also
   the job's own; a part with a job given, with a company, with a client; a job and a part no row holds. By
   direct writes as the owner, each refused at its named key or check: an event of a client's job with no client,
@@ -605,8 +623,11 @@ one at a time, under the shared tree's reservation.
 - **One event, one send**: a failure that blocks more than sixty parts in one transaction passes the server's
   cache of subtransactions (piece 19 §7); T-f measures seventy and three hundred, and the "look" window that
   ends it is stage 2's.
-- **The guard's sixth condition reads a row's transaction number**: across the server's wrap of those numbers
-  and on a frozen row it is not measured (TRIAL §0.1) — an event of this transaction is neither.
+- **The guard's sixth condition across a wrap of the server's transaction numbers** is held by the event's time
+  (decision 9), tried by a row that says an old time; a real wrap was not run. Only code of the owner's that writes
+  a false time, four thousand million transactions later to the number, would pass.
+- **A view over a job's or a part's row, and a statement built at run time, are not seen by L9's reading**; the
+  guard still asks such a write for its event.
 - **While `0016` is applied over a standing database**, a caller of the old writer is answered "no such
   function" until the functions pass has run: an upgrade runs with the resident services stopped (the install's).
 - **`truncate … cascade`** of any of the three tables, or of any table a job names, is refused; a test's own
@@ -624,16 +645,17 @@ parts, the reason asked of called work parts only (R1's C1), the wait that ends 
 
 | For | What this contract hands it |
 |---|---|
-| 21 | its outer door checks the part's current attempt, takes the job's row before a part's (decision 13) and calls `os.part_transition`; `working → blocked` at the cap, asked once, with its attempt counted and one alert in the same transaction; `working → ready` for a lease that ran out, an outage counting no attempt; attempts and the cap as columns; the run on `os.events`, in the writer and in the doors' signatures; findings 1–3 of the pg-boss trial |
+| 21 | its outer door checks the part's current attempt, takes the job's row before a part's (decision 13) and calls `os.part_transition`; `working → blocked` at the cap, asked once, with its attempt counted and one alert in the same transaction; `working → ready` for a lease that ran out, an outage counting no attempt; attempts and the cap as columns; the run on `os.events` — a part blocked unasked carries the run that caused it, which may be another part's, so no key ties an event's run to its part; the trial of five workers on one job, and one failure over five hundred parts timed; the run in the writer and in the doors' signatures; findings 1–3 of the pg-boss trial |
 | 22, 23 | a row that hangs from a job and carries a client takes decision 4's pair of keys; scope is read through the job; a part's spec and the inputs it names — with 26, one shared case of a stale version and of another client's |
 | 24 | the birth: the job and its first parts written in their first statuses under the job's lock and moved through the doors; the birth's word, and the "look" on the company's topic by its own call, its answer kept; the `external` giver — that principal's rule brought forward from 26, the key of `os.jobs` standing; a source verified against `came_through`; `own` checked against the owner's seat; a dependency written only onto a `waiting` part, never onto a failed one, never closing a cycle; no part and no dependency opened on an ended job; the needs check before `routed → waiting`, with its alert, and its condition on **every** move into `working` |
 | 25 | `waits_on = 'ruling'` and its condition on the resume; the refusal before a birth, recorded |
-| 26, 27 | the conditions on `waiting → working` for a choice, an approval and a release, each by its record; "no delivery without the choice its class asks"; what a part waits on, inside *may be ready*; the key from a job's `waits_on` to the record waited for; the input's version in the cases (A3) |
+| 26, 27 | the conditions on `waiting → working` for a choice, an approval and a release, each by its record; "no delivery without the choice its class asks"; what a part waits on, inside *may be ready*; the key from a job's `waits_on` to the record waited for, and with that column the guard said again — in its schema file and in `fn_moved.sql` together — so that the record cannot be changed while the job waits; a resume names the very wait it ends (`status_event_id`), not only its word; the input's version in the cases (A3) |
 | 30 | the checks a class fixes, as mandatory `class` parts with their rules' names |
 | 31 | the story's own case "a choice pending, a resume tried, nothing delivered" |
+| 33 | the sweep asks `ready` for every `waiting` part that may be ready, and finds every `blocked` part whose dependencies are whole again — nothing else will wake either, with its case; an event's number is no order of commits between jobs, so no cursor rests on it alone |
 | 34, 35 | a `working` part of an ended job shown as ended work; the topics a screen opens and what a list needs (decision 8); beside a status, as separate facts: who opened the row, who works it, the last mover and when — the event `status_event_id` names — and what it waits on |
 | 39 | the tool door's outer doors for a part's result and new parts; `called` and its reason checked there |
-| 40 | "a failed check returns the part" as `done → waiting` of the checked part, from the last part upward; whose it then is |
+| 40 | "a failed check returns the part" as `done → waiting` of the checked part, from the last part upward, and with it everything its failure had blocked, asked back to `waiting` from the top down — the law does not do that unasked — with the case "a repaired check, and what stood behind it runs"; whose it then is |
 | 41 | the delivery's receipt as the condition of `working → delivered`; a late outcome after a wait changed |
 | stage 2 | a part's `cancelled`, with the recorded replacement of a part and of a dependency; cancel reaching the parts of an ended job; the rule table and the key from `parts.rule`; the doors that change an owner, a tier, a priority, an agent, each keeping what stood before; the door that types an unclear job; his override of a refusal by its rule's name; the "look" window |
 | stage 5 | a second authority that alone may write a status, weighed with the install |
@@ -665,3 +687,16 @@ stricter readings are the contract's (decisions 9 and 13), the two lines stay; F
 fixed (L3). **Handed on:** F9, "the writer reads the row before it sends", is read in the code's audit. **Said as
 the limit of L9:** a word built by `concat()`, `chr()`, `U&'…' UESCAPE` or at run time, and an update through a view,
 are not seen by its reading; the code's audit reads for them.
+
+**The build's audit, and what was taken (2026-12-15).** Fable 5.2 at high and Sol at xhigh read the two commits blind
+from one brief (`build-audit/fable-audit.md`, `build-audit/SOL.md`). **Fixed in the code:** a failed part returned
+while its own dependency stands broken (Sol A2); a part worked under a job never routed (Fable 2); an old event
+taken for this transaction's after a wrap (Sol A1 — classed B by the lead: it needs an event of that very move that
+moved nothing, and the exact distance of four thousand million transactions; one line closes it). **Fixed in the
+tests:** the "look" counted exactly where nobody holds a lock (Sol B2); a case that claimed one condition and held
+three, and the rolled-back savepoint (B3); a number no event holds (B5); a word built at run time, seen at the
+writer's call (B1). **Handed on in §8:** who wakes what a repaired failure left behind (Fable 1), the record a job
+waits for under the guard (Fable 3). **Not taken, with the reason:** the view in L9's reading (B1) — a view that shows
+a status is a right thing to build, and the guard holds its writes; the chain's full count spelled in `law/` too
+(B4) — `snapshot/` holds it, and a second place would move this lock with every later file. **C1**, the writer's
+comment that promised more than its "look" does, is put right with the rest.
