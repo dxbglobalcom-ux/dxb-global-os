@@ -63,6 +63,6 @@ it("routes only Claude rate limits to the continuity handler", () => {
   expect(hooks.StopFailure).toEqual([{
     matcher: "rate_limit",
     hooks: [{ type: "command", timeout: 10,
-      command: 'python3 -B "$CLAUDE_PROJECT_DIR/tools/scripts/ops/dxb_session.py" fable' }],
+      command: '/usr/bin/setsid --fork /usr/bin/timeout 9s python3 -B "$CLAUDE_PROJECT_DIR/tools/scripts/ops/dxb_session.py" fable >/dev/null 2>&1' }],
   }]);
 });

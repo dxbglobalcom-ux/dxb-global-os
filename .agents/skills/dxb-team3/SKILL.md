@@ -107,7 +107,9 @@ it before it opens a writing hand and when one returns. A window that cannot car
 piece does not get it: the lead divides the work when it divides — a part is finished, verified and committed,
 the rest follows — and waits for the reset when it does not (a film, a tightly bound piece), telling him in one
 line. The quota never lowers the model or the level: an important piece stays Fable 5.2's at `high`, and a
-lighter hand takes a piece only because the piece is light (§2).
+lighter hand takes a piece only because the piece is light (§2). For an assigned workstation fallback,
+the Fable owner can arm a dedicated managed Astra while capacity is available. See the standby checks
+and the two recovery lanes in `continuity.md`. A limit notice carries no assignment.
 
 **Shared work.** For a job that may change hands, open `continuity.md` before writing. It covers the
 local job record, file and bench ownership, the CEO's choice of lead, both quota cases and the return.

@@ -14,6 +14,7 @@ import subprocess
 import sys
 import uuid
 
+import dxb_standby as standby
 from dxb_standby import managed_recipient
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -114,7 +115,7 @@ class Registry:
 
     @contextlib.contextmanager
     def records(self, write=False, job=None, owner=None):
-        with self.database(write) as db:
+        with standby.guard(self.file, write), self.database(write) as db:
             if db is None:
                 yield {}
                 return
@@ -165,11 +166,8 @@ class Registry:
                 if action == "accept":
                     require(row.get("to") == owner and row["phase"] == "offered", "Wrong recipient")
                 else:
-                    expected = row.get("to") if row["phase"] == "offered" else row.get("armed")
-                    standby = row.get("armed") == owner and row["phase"] == "active"
-                    require((standby and not recipient) or
-                            (not standby and recipient == expected and owner != expected),
-                            "Verify the exact lost recipient as well as the previous owner")
+                    require(standby.may_recover(row, owner, recipient, lane),
+                            "Verify the current interruption or both lost sessions")
                     row["recovered"] = True
                 row.pop("to", None)
                 row.pop("ready", None)
@@ -188,9 +186,8 @@ class Registry:
                         and to and to.startswith("astra/") and to == row.get("ready")
                         and not row.get("armed"), "Check assignment, next step and exact managed recipient")
                 identity(*to.split("/", 1))
-                require(not any(j["owner"] == to or (k != job and j.get("ready") == to)
-                                for k, j in jobs.items())
-                        and managed_recipient(to, self.root), "Use a dedicated managed Astra session")
+                require(standby.dedicated(jobs, job, owner, to)
+                        and managed_recipient(to, self.root), "Use one job and a dedicated managed Astra session")
                 row["armed"] = to
             elif action == "offer":
                 to = to or row.get("ready")
@@ -219,7 +216,9 @@ class Registry:
             if action in ("accept", "recover", "cancel", "offer", "close"):
                 row.pop("armed", None)
             if not row.get("armed"):
-                row.pop("rate_limit", None)
+                standby.clear(row)
+            require(all(standby.dedicated(jobs, k, v["owner"], v["armed"])
+                        for k, v in jobs.items() if v.get("armed")), "Cancel standby before sharing a seat")
             for field, value in (notes or {}).items():
                 require(field in FIELDS and action in ("claim", "note") and valid_note(value),
                         "Use short, single-line, non-sensitive notes")
@@ -234,28 +233,10 @@ class Registry:
             row.update(updated=now(), revision=row["revision"] + 1, head=self.head())
             return row
 
-    def interrupt(self, owner):
-        """Consume the given assignment once before attempting any external queue operation."""
-        if not self.file.exists():
-            return
-        with self.records(True) as jobs:
-            matches = [(k, j) for k, j in jobs.items() if j["owner"] == owner and j["phase"] == "active"]
-            if len(matches) != 1 or not owner.startswith("fable/"):
-                return
-            job, row = matches[0]
-            to = row.get("armed")
-            if (not to or to != row.get("ready") or row.get("rate_limit") or not row.get("next")
-                    or not to.startswith("astra/") or any(j["owner"] == to or (k != job and j.get("ready") == to)
-                                                         for k, j in jobs.items())
-                    or not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,47}", job)):
-                return
-            identity(*to.split("/", 1))
-            revision = row["revision"] + 1
-            row.update(activity="interrupted", observed=now(), observed_head=self.head(), revision=revision,
-                       rate_limit={"revision": revision, "delivery": "unconfirmed"})
-            return job, to, revision
+    def interrupt(self, owner, prompt_id):
+        return standby.interrupt(self, owner, prompt_id, now())
 
-    def observe(self, owner, event, counts=None):
+    def observe(self, owner, event, counts=None, prompt_id=None):
         # A tool returning is not evidence that the underlying check passed.
         if event not in ("command", "edit", "worker", "stop", "interrupted"):
             return
@@ -266,12 +247,15 @@ class Registry:
             if len(matches) != 1:
                 return
             j = matches[0]
+            warning = standby.resume(j, prompt_id, event)
             j.update(activity=event, observed=now(), observed_head=self.head(),
                      revision=j["revision"] + 1)
             if (event == "command" and isinstance(counts, tuple) and len(counts) == 2
                     and all(type(n) is int for n in counts) and 0 <= counts[0] <= counts[1] <= 999999):
                 j["test_hint"] = {"passed": counts[0], "total": counts[1],
                                   "at": j["observed"], "head": j["observed_head"]}
+
+            return warning
 
     def check(self, job, owner, paths):
         j = self.snapshot().get(job)

@@ -39,6 +39,7 @@ _HYPOTHETICAL = re.compile(
     r"eger|varsay\w*|dersem|desem|deseydim|dedigimde|ne demek|ne olur)\b"
 )
 _EXAMPLE = re.compile(r"\b(?:example|ornek|ornegin|mesela)\b")
+_REPORTED = re.compile(r"\b(?:dedi\w*|diyor\w*|soyledi\w*|soyluyor\w*|demisti\w*|said|told)\b")
 _DESIGN = re.compile(
     r"\b(?:mimari\w*|architectur\w*|design\w*|tasarla\w*|tasarim\w*|planla\w*|planning|"
     r"plan (?:yap|hazirla|cikar|olustur|konus\w*|the|a|an)|"
@@ -57,6 +58,12 @@ _CODE = re.compile(
     r"\b(?:kod|kodu|kodun\w*|kodla\w*|code|coding|implement\w*|refactor\w*|debug\w*|"
     r"bug|fix|hata\w*|fonksiyon\w*|function|patch|test yaz|write tests?)\b"
 )
+_WRITE_CODE = re.compile(
+    r"\b(?:(?:kod\w*|hata\w*|fonksiyon\w*|test\w*) (?:sen )?(?:yaz|duzelt|duzenle|degistir|ekle)|"
+    r"kodla|implement|refactor|debug|(?<!the )(?<!a )fix \w+|"
+    r"(?:write|edit|update|change|patch|add) (?:(?:the|this|a|new) )?(?:code|function|tests?))\b"
+)
+_CONTINUE = re.compile(r"\b(?:devam et|surdur|continue|keep going)\b")
 _ROUTINE = re.compile(
     r"\b(?:basit|siradan|adini degistir|oku|acikla|ozetle|simple|ordinary|routine|"
     r"rename|read|explain|summarize)\b"
@@ -84,28 +91,35 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         return "low"
     plain = _QUOTED.sub(" ", prompt).lower().translate(str.maketrans("ıçğöşü", "icgosu", "\u0307"))
     sentences = []
-    takeover = manage = False
+    takeover = manage = writing = continuing = False
     requested = None
     parts = re.split(r"[.?!;\n]+", plain.strip(" .!;\n"))
     for part in parts:
-        phrase = re.sub(r"[^a-z0-9]+", " ", part).strip()
+        # Preserve dictated task boundaries without breaking "Low, please".
+        clauses = [re.sub(r"[^a-z0-9]+", " ", item).strip() for item in part.split(",")]
+        phrase = " ".join(filter(None, clauses))
         # Turkish voice input also transcribes X-High as "x hayli" or "X-Hide'e".
         phrase = re.sub(r"\b(?:(?:x|extra) high|x hayli|x hide(?= e dusun))\b", "xhigh", phrase)
         if not phrase or _HYPOTHETICAL.search(phrase):
             continue
         if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
             return bare[1]
-        sentences.append(phrase)
-        # Examples can still request analysis, but cannot order a takeover or a level.
-        if _EXAMPLE.search(phrase):
+        sentences.extend(filter(None, clauses))
+        # A spoken filler can introduce a direct level, never a transfer.
+        example = _EXAMPLE.search(phrase)
+        if not example or (example[0] in ("mesela", "ornegin") and not _REPORTED.search(phrase)):
+            for request in _REQUEST.finditer(phrase):
+                if _affirmative(request):
+                    requested = request[1] or request[2]
+        if example:
             continue
-        for request in _REQUEST.finditer(phrase):
-            if _affirmative(request):
-                requested = request[1] or request[2]
         if any(_affirmative(match) for match in _TAKEOVER.finditer(phrase)):
             takeover = True
         if any(_affirmative(match) for match in _MANAGE.finditer(phrase)):
             manage = True
+        if leading:
+            writing |= any(_affirmative(m) for m in _WRITE_CODE.finditer(phrase))
+            continuing |= any(_affirmative(m) for m in _CONTINUE.finditer(phrase))
     if requested:
         return requested
     if takeover:
@@ -121,8 +135,10 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         return "xhigh"
     # A registered takeover raises management effort, including reviews of code.
     # A request to write code still follows the writer's scale.
-    if manage or design or decision or _ADVICE.search(text) or _REVIEW.search(text):
+    if manage or design or decision:
         return "xhigh" if leading else "high"
+    if continuing or _ADVICE.search(text) or _REVIEW.search(text):
+        return "xhigh" if leading and not writing else "high"
     if critical or re.search(
         r"\b(?:onemli (?:bir )?(?:is|gorev)|important (?:work|task)|migration|"
         r"security|guvenlik|refactor\w*|debug\w*)\b", text

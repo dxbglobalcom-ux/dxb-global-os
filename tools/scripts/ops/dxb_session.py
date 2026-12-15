@@ -14,7 +14,7 @@ import time
 from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_effort import apply_turn, choose
 from dxb_recall import suggestions
-from dxb_standby import wake_standby
+from dxb_standby import fable_prompt, wake_standby
 
 
 RUNTIME = Path(f"/run/user/{os.getuid()}/dxb-astra")
@@ -91,10 +91,12 @@ def handle(client, data, registry):
     event = data.get("hook_event_name")
     if event == "UserPromptSubmit":
         prompt = data.get("prompt")
-        if not isinstance(prompt, str) or not prompt or len(prompt) > 32768:
-            return
+        valid = isinstance(prompt, str) and 0 < len(prompt) <= 32768
         if client == "fable":
-            return registry.related(prompt), None
+            warning = fable_prompt(registry, owner, data.get("prompt_id"))
+            return "\n".join(filter(None, (warning, registry.related(prompt) if valid else ""))), None
+        if not valid:
+            return
         unavailable = False
         try:
             active = [k for k, v in registry.snapshot(owner=owner).items()
@@ -121,11 +123,14 @@ def handle(client, data, registry):
             context.append(hint)
         return "\n".join(context), sid
     if event == "StopFailure" and client == "fable" and data.get("error") == "rate_limit":
-        wake_standby(registry, owner)
+        wake_standby(registry, owner, data.get("prompt_id"))
     elif event == "Stop":
         registry.observe(owner, "stop")
     elif event == "PostToolUse":
-        registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data))
+        warning = registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data),
+                                   data.get("prompt_id"))
+        if warning:
+            return warning, None
         if client == "astra":
             return "", sid
 

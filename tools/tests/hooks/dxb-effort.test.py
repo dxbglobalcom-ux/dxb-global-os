@@ -81,6 +81,40 @@ class Routing(unittest.TestCase):
                        "Medium'da düşün. Kritik mimariyi değerlendir."):
             self.assertEqual("medium", effort.choose(prompt, leading=True), prompt)
 
+    def test_lead_writes_then_verifies_at_writer_effort(self):
+        examples = {
+            "high": ("Kodu düzelt. Sonra sonucu doğrula.", "Kodu yaz ve doğrula.",
+                     "Kodu düzenle, ardından denetle.", "Hatayı düzelt ve sonucu değerlendir.",
+                     "Fix the bug and verify the result.", "Write tests, then review the results.",
+                     "Implement it. Then verify it.", "Review the code and fix the bug."),
+            "xhigh": ("Review the fix.", "Review the fix for the bug.", "Review the code. Do not fix the bug.",
+                      "Kodu düzeltme, yalnızca sonucu doğrula.", "Kodu yaz demedim, denetle.",
+                      "Verify the team's implementation.", "Review the code and continue.",
+                      "Güvenlik işine devam et.", "Continue the security work.",
+                      "İşe devam et, bitince tek satırda yaz."),
+            "medium": ("Use medium effort. Fix the bug and verify the result.", "Basit bir fonksiyon yaz."),
+            "low": ("Fix a typo.", "Çok basit bir fonksiyon yaz."),
+        }
+        for expected, cases in examples.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual(expected, effort.choose(prompt, leading=True))
+
+    def test_spoken_commas_and_fillers(self):
+        examples = {
+            "high": ("Kodu düzelt, tek satırda yanıtla", "Kodu oku, hatayı düzelt",
+                     "Read this code, fix the error.", "Mesela bunu high'da düşün.",
+                     "Mesela, high kullan.", "Örneğin bu sefer high'da çalış."),
+            "medium": ("Mesela bunu high'da düşün dersem?", "Mesela high kullan dedim.",
+                       "Mesela high kullan demiyorum.", "Mesela 'high kullan' cümlesini oku.",
+                       "Mesela işi devral.", "Mesela sakın high kullan."),
+            "low": ("Mesela low kullan, kodu yaz.", "Low, please."),
+        }
+        for expected, cases in examples.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual(expected, effort.choose(prompt))
+
     def test_examples_small_talk_and_mixed_work(self):
         examples = {
             "medium": ("Nasıl gidiyor?", "Bugün nasıl hissediyorsun?", "How do you feel?",
