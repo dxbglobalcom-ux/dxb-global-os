@@ -414,6 +414,21 @@ the job's row first — and READ COMMITTED; neither door granted to anyone yet; 
 for "an absent client matches nothing"; thirteen words. What it hands later pieces is SPEC §8, written into §11
 at the build's close.
 
+*Done 2026-12-15* (`piece-20/SPEC.md`, §9 what each pass found; code `48a55a46` and, after the audit, `b2fd45aa`).
+Sixteen schema files, eleven functions, four vocabularies, thirteen event words; no grant, no door a login may call.
+**Astra's tests in numbers:** 69 cases from the contract; Fable 5.2's audit of them, no A and seven B; 76 after it,
+all green at the code's first run; 87 after the build's audit, six of them red on the code that stood and green on
+the corrected. **The build's own pass, Fable 5.2 and Sol:** three faults of the law — a failed part returned behind a
+broken dependency, a part worked before its job was routed, an old event after a wrap of the server's numbers — all
+three the contract's, which the code had followed; four weak spots of the tests. **The verdict:** at `b2fd45aa` the
+typecheck, `tools:test` 994 of 994, and seventeen of eighteen locks; the eighteenth was red on one spelled line count
+of the snapshot (1848 for 1853), put right at `032e40bc`, where the three locks it touches are green — the other
+fifteen were not run again: no file of theirs changed (`piece-20/evidence/verdict/`). **What it cost:** three lead
+sessions; two reading hands and one trial on the bench (Opus); seven Astra sessions at high, 1.21 million tokens, the
+code itself in eight and in four minutes; Sol twice, 163k and 230k; Fable 5.2 twice. **For the next chain piece:**
+when an expected text gains or loses a line, its count is spelled in `workers/fixtures/the-rows-that-stand.ts` too;
+`piece-20/evidence/move-bodies.py` writes the functions' body lines from the files.
+
 **21 — runs, attempts and the claim.** [F-h] `runs`, `run_attempts` (model — a register row — outcome, tokens, cost:
 NULL when unknown, never zero), `tool_calls`. The first claim is atomic; every claim makes a new attempt; renewing
 and finishing are accepted only from the part's current attempt; an expired lease returns the part to ready with
@@ -423,6 +438,14 @@ granted by name by the bench's privileged set-up and tried with PUBLIC's taken a
 to a successor while the first worker returns late; two claims at once; two events committing in reverse order, a
 lost and a false wake, and the reader of state missing nothing; the cap; an engine's outage against a worker's
 real failure. *Measured first, on paper:* whether a model check of the protocol earns its place beside the cases.
+
+*How it is built, agreed with him on 2026-12-15:* the contract is thought and written by Fable 5.2 at xhigh; GPT-6.3
+Astra at max reads it blind before any test; one Astra session at high writes the tests; two Astra sessions, one at
+high and one at max, write the same code from the same contract and tests in copies apart, and Fable 5.2, Opus 5.5
+at max and Sol audit at once without being told which is which. Brought to him: faults, minutes, quota, side by
+side; the contract's blind findings beside piece 20's nine. The trial of five workers on one job, and one failure
+over five hundred parts timed, are this piece's. What Astra at max proved goes into the door in one sentence, or not at all.
+What the pg-boss trial found for this engine: `work/jobs/20261214-pgboss-tezgah/REPORT.md`, its last table but one.
 
 **22 — the desk.** [F-h] `desk_entries`, append-only, in two layers — the record, and what is in force. The write
 door limits a result's length. `desk_read(job, part)` — code — hands a seat the brief, the plan and the decisions

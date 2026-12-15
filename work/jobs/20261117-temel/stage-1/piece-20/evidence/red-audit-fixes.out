@@ -1,0 +1,12 @@
+   × piece 20 — jobs, parts and the law > L5 job this transaction's event dated two days back is too old 34ms
+   × piece 20 — jobs, parts and the law > L5 part this transaction's event dated two days back is too old 33ms
+   × piece 20 — jobs, parts and the law > L7 A received job permits readiness but work needs routing 39ms
+   × piece 20 — jobs, parts and the law > L7 Routing before an unfinished dependency 42ms
+   × piece 20 — jobs, parts and the law > L7 Failed part waits for repair of its failed dependency 82ms
+   × piece 20 — jobs, parts and the law > L7 Failed part waits for repair of its blocked dependency 84ms
+Error: accepted: update os.jobs set status = $2, status_event_id = $3, waits_on = $4 where id=$1
+Error: accepted: update os.parts set status = $2, status_event_id = $3 where id=$1
+Error: accepted: select os.part_transition($1::uuid,$2::text,$3::uuid) as made
+Error: accepted: select os.part_transition($1::uuid,$2::text,$3::uuid) as made
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 81 passed (87)
