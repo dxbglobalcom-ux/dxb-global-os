@@ -45,6 +45,57 @@ class Routing(unittest.TestCase):
         self.assertEqual("medium", effort.choose("Medium'da çalış", leading=True))
         self.assertEqual("low", effort.choose("WARM_PING (1/5). Only acknowledge with a dot.", leading=True))
 
+    def test_talk_and_ordinary_work(self):
+        examples = {
+            "low": ("Tek satırda cevap ver.", "Reply in one line.", "Çok basit bir fonksiyon yaz.",
+                    "Write a trivial function.", "Fix a typo in the code."),
+            "medium": ("Neredeyiz, neler yaptık?", "How are you?", "What is the current status?",
+                       "Bu kodu oku.", "Read this code.", "Basit bir fonksiyon yaz.",
+                       "Write a simple function.", "Kodda değişkenin adını değiştir.",
+                       "Rename this function.", "Explain this code.", "Fikrimi anlatayım."),
+            "high": ("Önerin ne?", "Sen ne önerirsin?", "Bana ne tavsiye edersin?",
+                     "What would you recommend?", "Which one should we choose?",
+                     "Nasıl yapacağız?", "Bu iş nasıl yapılır?", "Devir nasıl çalışıyor?",
+                     "How would you do this?", "How does the handoff work?",
+                     "Bunu değerlendirmeni istiyorum.", "İki seçeneği değerlendir.",
+                     "Evaluate these options.", "Assess the risks.", "Karar ver.",
+                     "İki yaklaşımı karşılaştır.", "Review the team's results.",
+                     "Yardımcıya görev tanımını yaz.", "Mimariyi tasarla.", "Plan konuşalım.",
+                     "Tek satırda yanıtla. Bu riskleri nasıl yönetelim?",
+                     "Write a simple function for a database migration."),
+            "xhigh": ("Karmaşık geçişi planla.", "Design a critical service.",
+                      "Prepare a plan for a complex migration.", "Kritik tasarımı değerlendir."),
+        }
+        for expected, cases in examples.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual(expected, effort.choose(prompt))
+
+    def test_takeover_management_and_explicit_priority(self):
+        for prompt in ("Ekibin kodunu denetle.", "Review the team's code.",
+                       "Yardımcıların sonuçlarını değerlendir.", "Planı kontrol et ve ilerle.",
+                       "Verify the workers' results and continue."):
+            self.assertEqual("xhigh", effort.choose(prompt, leading=True), prompt)
+        for prompt in ("Medium seviyesinde yanıtla, sen ne önerirsin?",
+                       "Use medium effort. Review the team's code.",
+                       "Medium'da düşün. Kritik mimariyi değerlendir."):
+            self.assertEqual("medium", effort.choose(prompt, leading=True), prompt)
+
+    def test_examples_small_talk_and_mixed_work(self):
+        examples = {
+            "medium": ("Nasıl gidiyor?", "Bugün nasıl hissediyorsun?", "How do you feel?",
+                       "What would happen if I said take over?", "Mesela sen yönet desem?",
+                       "Örnek olarak high kullan dedim.", "Tek satırda yanıtla. Raporu oku."),
+            "high": ("Mesela bu mimariyi değerlendir.", "Örneğin böyle bir işi nasıl yaparız?",
+                     "What would you do?", "What would you suggest?",
+                     "Bu kodu oku. Sonra hatayı düzelt.", "Kodu düzelt. Tek satırda yanıtla.",
+                     "Fix a typo. Then implement the feature.", "Read the code and fix the bug."),
+        }
+        for expected, cases in examples.items():
+            for prompt in cases:
+                with self.subTest(prompt=prompt):
+                    self.assertEqual(expected, effort.choose(prompt))
+
     def test_explicit_requests_are_sentence_local(self):
         examples = {
             "Bunu low seviyesinde yap. Hata olursa örnek ver.": "low",

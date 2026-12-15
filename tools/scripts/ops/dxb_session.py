@@ -14,6 +14,7 @@ import time
 from dxb_continuity import Conflict, Registry, ROOT, identity
 from dxb_effort import apply_turn, choose
 from dxb_recall import suggestions
+from dxb_standby import wake_standby
 
 
 RUNTIME = Path(f"/run/user/{os.getuid()}/dxb-astra")
@@ -119,7 +120,9 @@ def handle(client, data, registry):
         if hint := suggestions(prompt, registry.root):
             context.append(hint)
         return "\n".join(context), sid
-    if event == "Stop":
+    if event == "StopFailure" and client == "fable" and data.get("error") == "rate_limit":
+        wake_standby(registry, owner)
+    elif event == "Stop":
         registry.observe(owner, "stop")
     elif event == "PostToolUse":
         registry.observe(owner, EVENTS.get(data.get("tool_name")), test_counts(data))

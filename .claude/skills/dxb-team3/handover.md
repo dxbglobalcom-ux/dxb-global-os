@@ -8,8 +8,8 @@ terminal and clipboard steps below apply only to an ordinary Claude-to-Claude su
 ## Astra to Astra on this workstation
 
 The same clean breaks in §7 apply. In a fresh interactive Bash shell at the checkout root,
-bare `codex` opens the separate workstation server. The explicit launcher is
-`~/.local/bin/dxb-astra-cli`. The current terminal keeps its original connection.
+bare `codex` opens the managed server shared with the phone. For an isolated conversation
+use `~/.local/bin/dxb-astra-cli`. The current terminal keeps its original connection.
 A shared server restart need not interrupt that separate server. A new context needs a new
 terminal without `resume`. Use `resume UUID` only to reconnect to the same context.
 

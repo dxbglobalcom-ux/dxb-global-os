@@ -57,3 +57,12 @@ it("uses the same project-local handler with separate seats", () => {
     }
   }
 });
+
+it("routes only Claude rate limits to the continuity handler", () => {
+  const { hooks } = JSON.parse(readFileSync(".claude/settings.json", "utf8"));
+  expect(hooks.StopFailure).toEqual([{
+    matcher: "rate_limit",
+    hooks: [{ type: "command", timeout: 10,
+      command: 'python3 -B "$CLAUDE_PROJECT_DIR/tools/scripts/ops/dxb_session.py" fable' }],
+  }]);
+});

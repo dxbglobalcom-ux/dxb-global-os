@@ -33,8 +33,35 @@ _LEAD = re.compile(
     r"(?:delegate|distribute|assign) (?:the )?(?:tasks|work|jobs))\b"
 )
 _HYPOTHETICAL = re.compile(
-    r"\b(?:if|suppose|hypothetical|example|what would|what does|what happens|"
-    r"eger|ornek|ornegin|mesela|varsay\w*|dersem|desem|deseydim|dedigimde|ne demek|ne olur)\b"
+    r"\b(?:if|suppose|hypothetical|what would(?! you (?:recommend|suggest|advise|do))|what does|what happens|"
+    r"eger|varsay\w*|dersem|desem|deseydim|dedigimde|ne demek|ne olur)\b"
+)
+_EXAMPLE = re.compile(r"\b(?:example|ornek|ornegin|mesela)\b")
+_DESIGN = re.compile(
+    r"\b(?:mimari\w*|architectur\w*|design\w*|tasarla\w*|tasarim\w*|planla\w*|planning|"
+    r"plan (?:yap|hazirla|cikar|olustur|konus\w*|the|a|an)|"
+    r"(?:make|write|prepare|create|discuss) (?:a |the )?plan)\b"
+)
+_ADVICE = re.compile(
+    r"\b(?:oner\w*|tavsiye\w*|ne yapalim|hangisini|hangisi daha|nasil (?!gidiyor|hisset|hissed)\w+|"
+    r"recommend\w*|suggest\w*|advise|advice|how (?:to|do(?! you feel)|does|can|would|should|could)|"
+    r"(?:what|which) should|what would you do|degerlendir\w*|karsilastir\w*|evaluate|assess|compare|weigh)\b"
+)
+_REVIEW = re.compile(
+    r"\b(?:denetle\w*|dogrula\w*|kontrol et\w*|gorev tanim\w*|yardimci (?:ac|cagir)|"
+    r"review|verify|audit|(?:write|prepare) (?:a |the )?brief|(?:open|spawn) (?:an? )?agent)\b"
+)
+_CODE = re.compile(
+    r"\b(?:kod|kodu|kodun\w*|kodla\w*|code|coding|implement\w*|refactor\w*|debug\w*|"
+    r"bug|fix|hata\w*|fonksiyon\w*|function|patch|test yaz|write tests?)\b"
+)
+_ROUTINE = re.compile(
+    r"\b(?:basit|siradan|adini degistir|oku|acikla|ozetle|simple|ordinary|routine|"
+    r"rename|read|explain|summarize)\b"
+)
+_TRIVIAL = re.compile(
+    r"\b(?:tek (?:satirda|cumlede)|(?:reply|answer|respond) in one (?:line|sentence)|"
+    r"cok basit|trivial|yazim hatasi\w*|typo)\b"
 )
 
 
@@ -67,6 +94,9 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         if len(parts) == 1 and (bare := re.fullmatch(_LEVEL + r"(?: please| lutfen)?", phrase)):
             return bare[1]
         sentences.append(phrase)
+        # Examples can still request analysis, but cannot order a takeover or a level.
+        if _EXAMPLE.search(phrase):
+            continue
         for request in _REQUEST.finditer(phrase):
             if _affirmative(request):
                 requested = request[1] or request[2]
@@ -82,17 +112,30 @@ def choose(prompt: str, *, leading: bool = False) -> str:
         return "low"
     critical = re.search(r"\b(?:kritik|karmasik|cok asamali|complex|critical|irreversible|high risk|stratejik|strategic)\b", text)
     decision = re.search(r"\b(?:karar\w*|decisions?|decide|trade offs?|secim\w*|choose|secelim)\b", text)
-    architecture = re.search(r"\b(?:mimari\w*|architecture|architectural|system design|sistem tasarim\w*)\b", text)
-    if critical and (decision or architecture):
+    design = _DESIGN.search(text)
+    if critical and (decision or design):
         return "xhigh"
-    if critical or architecture or re.search(
-        r"\b(?:design|tasarla\w*|tasarim\w*|planla\w*|plan (?:yap|hazirla|cikar|olustur|the|a|an)|"
-        r"(?:make|write|prepare|create) (?:a |the )?plan|"
-        r"onemli (?:bir )?(?:is|gorev|karar)|important (?:work|task|decision))\b|"
-        r"\b(?:kod|kodu|kodun\w*|kodla\w*|code|coding|implement\w*|refactor\w*|debug\w*|"
-        r"bug|fix|hata\w*|fonksiyon\w*|function|patch|migration|test yaz|write tests?)\b", text
+    # A registered takeover raises management effort, including reviews of code.
+    # A request to write code still follows the writer's scale.
+    if design or decision or _ADVICE.search(text) or _REVIEW.search(text):
+        return "xhigh" if leading else "high"
+    if critical or re.search(
+        r"\b(?:onemli (?:bir )?(?:is|gorev)|important (?:work|task)|migration|"
+        r"security|guvenlik|refactor\w*|debug\w*)\b", text
     ):
         return "high"
+    # A short requested reply must not downgrade a separate implementation task.
+    code = False
+    for sentence in sentences:
+        for task in re.split(r"\b(?:and|then|ve|sonra)\b", sentence):
+            if _CODE.search(task):
+                if not (_TRIVIAL.search(task) or _ROUTINE.search(task)):
+                    return "high"
+                code = True
+    if len(sentences) == 1 and _TRIVIAL.search(text):
+        return "low"
+    if code:
+        return "medium"
     return "xhigh" if leading else "medium"
 
 

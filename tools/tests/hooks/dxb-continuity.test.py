@@ -16,9 +16,10 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts/ops"))
 from dxb_continuity import Conflict, Registry, identity
 from dxb_session import main
+from dxb_standby_cases import StandbyCases
 
 
-class Jobs(unittest.TestCase):
+class Jobs(StandbyCases, unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -194,24 +195,6 @@ class Jobs(unittest.TestCase):
         self.run_job("offer", self.b, to=self.a, checked=True)
         self.assertRaises(Conflict, self.run_job, "accept", self.a, revision=offer["revision"],
                           previous=self.b, checked=True)
-
-    def test_exact_ready_recipient_and_double_loss(self):
-        self.start()
-        self.run_job("ready", self.a)
-        self.assertRaises(Conflict, self.run_job, "ready", self.c)
-        self.assertRaises(Conflict, self.run_job, "offer", self.b, to=self.c, checked=True)
-        offer = self.run_job("offer", self.b, checked=True)
-        self.assertEqual(self.a, offer["to"])
-        opts = dict(previous=self.b, revision=offer["revision"], checked=True)
-        self.assertRaises(Conflict, self.run_job, "recover", self.c, recipient=self.c, **opts)
-        self.assertRaises(Conflict, self.run_job, "recover", self.c, recipient=self.a,
-                          **{**opts, "revision": 1})
-        record = self.run_job("recover", self.c, recipient=self.a, **opts)
-        self.assertEqual(record["owner"], self.c)
-        self.assertNotIn("ready", record)
-        self.assertNotIn("to", record)
-        self.assertRaises(Conflict, self.run_job, "accept", self.a, **opts)
-        self.reg.check("job", self.c, ["@bench"])
 
     def test_done_keeps_the_evidence_revision(self):
         self.start()

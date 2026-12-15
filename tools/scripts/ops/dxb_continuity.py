@@ -14,6 +14,8 @@ import subprocess
 import sys
 import uuid
 
+from dxb_standby import managed_recipient
+
 ROOT = Path(__file__).resolve().parents[3]
 FIELDS = ("done", "said", "unsure", "avoid", "next")
 LANES = ("regular", "fable-limit", "claude-limit")
@@ -163,9 +165,11 @@ class Registry:
                 if action == "accept":
                     require(row.get("to") == owner and row["phase"] == "offered", "Wrong recipient")
                 else:
-                    require((row["phase"] == "active" and not recipient) or
-                            (row["phase"] == "offered" and recipient and recipient == row.get("to")),
-                            "Outstanding offer requires verification of its exact recipient")
+                    expected = row.get("to") if row["phase"] == "offered" else row.get("armed")
+                    standby = row.get("armed") == owner and row["phase"] == "active"
+                    require((standby and not recipient) or
+                            (not standby and recipient == expected and owner != expected),
+                            "Verify the exact lost recipient as well as the previous owner")
                     row["recovered"] = True
                 row.pop("to", None)
                 row.pop("ready", None)
@@ -179,6 +183,15 @@ class Registry:
                 row["phase"] = "active"
             elif row["phase"] != "active":
                 raise Conflict("Frozen for handoff")
+            elif action == "arm":
+                require(checked and owner.startswith("fable/") and row.get("next")
+                        and to and to.startswith("astra/") and to == row.get("ready")
+                        and not row.get("armed"), "Check assignment, next step and exact managed recipient")
+                identity(*to.split("/", 1))
+                require(not any(j["owner"] == to or (k != job and j.get("ready") == to)
+                                for k, j in jobs.items())
+                        and managed_recipient(to, self.root), "Use a dedicated managed Astra session")
+                row["armed"] = to
             elif action == "offer":
                 to = to or row.get("ready")
                 require(row.get("ready") and row["ready"] == to, "Register the exact recipient with ready first")
@@ -200,7 +213,13 @@ class Registry:
                         continue
                     require(not any(overlaps(a, b) for a in wanted for b in other["paths"]),
                             f"Resources held by {key}")
+                if wanted != row.get("paths"):
+                    row.pop("armed", None)
                 row["paths"] = wanted
+            if action in ("accept", "recover", "cancel", "offer", "close"):
+                row.pop("armed", None)
+            if not row.get("armed"):
+                row.pop("rate_limit", None)
             for field, value in (notes or {}).items():
                 require(field in FIELDS and action in ("claim", "note") and valid_note(value),
                         "Use short, single-line, non-sensitive notes")
@@ -214,6 +233,27 @@ class Registry:
                 row["tags"] = sorted(topic_words(" ".join(tags)))
             row.update(updated=now(), revision=row["revision"] + 1, head=self.head())
             return row
+
+    def interrupt(self, owner):
+        """Consume the given assignment once before attempting any external queue operation."""
+        if not self.file.exists():
+            return
+        with self.records(True) as jobs:
+            matches = [(k, j) for k, j in jobs.items() if j["owner"] == owner and j["phase"] == "active"]
+            if len(matches) != 1 or not owner.startswith("fable/"):
+                return
+            job, row = matches[0]
+            to = row.get("armed")
+            if (not to or to != row.get("ready") or row.get("rate_limit") or not row.get("next")
+                    or not to.startswith("astra/") or any(j["owner"] == to or (k != job and j.get("ready") == to)
+                                                         for k, j in jobs.items())
+                    or not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,47}", job)):
+                return
+            identity(*to.split("/", 1))
+            revision = row["revision"] + 1
+            row.update(activity="interrupted", observed=now(), observed_head=self.head(), revision=revision,
+                       rate_limit={"revision": revision, "delivery": "unconfirmed"})
+            return job, to, revision
 
     def observe(self, owner, event, counts=None):
         # A tool returning is not evidence that the underlying check passed.
@@ -301,7 +341,7 @@ def lookup_words(prompt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["opening", "recall", "status", "claim", "note", "ready", "offer", "accept",
+    parser.add_argument("action", choices=["opening", "recall", "status", "claim", "note", "ready", "arm", "offer", "accept",
                                           "cancel", "recover", "close", "check", "rebase"])
     parser.add_argument("job", nargs="?")
     parser.add_argument("--lane", choices=LANES)
