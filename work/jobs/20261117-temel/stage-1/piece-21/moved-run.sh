@@ -7,7 +7,7 @@ echo 100 > /proc/self/oom_score_adj 2>/dev/null
 files=("$@")
 [ ${#files[@]} -gt 0 ] || files=(
   snapshot/without-the-bench upgrade/without-the-bench outside/without-the-bench separation/without-the-bench
-  snapshot/on-a-fresh-instance tells/what-is-kept-on-a-fresh-instance tells/the-log-over-file-fifteen-on-a-fresh-instance
+  snapshot/on-a-fresh-instance tells/the-claim-over-file-sixteen-on-a-fresh-instance tells/what-is-kept-on-a-fresh-instance tells/the-log-over-file-fifteen-on-a-fresh-instance
   auditor/on-a-fresh-instance tells/what-the-system-tells-on-a-fresh-instance outside/the-third-file-on-a-fresh-instance
   outside/on-a-fresh-instance snapshot/a-file-left-out upgrade/clean upgrade/upgraded liveness/on-a-fresh-instance
   separation/the-text-on-a-fresh-instance workers/the-change-over-rows-that-stand-on-a-fresh-instance
@@ -16,7 +16,8 @@ files=("$@")
   workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance identity/the-ninth-file-on-a-fresh-instance
   bench/the-ceo-step-proves-what-it-binds clock/on-a-platform-closed-to-public
   separation/the-attempts-on-a-fresh-instance separation/the-third-file-on-a-fresh-instance
-  workers/the-agents-principal-on-a-fresh-instance law/on-a-fresh-instance law/without-the-bench tells/without-the-bench)
+  workers/the-agents-principal-on-a-fresh-instance law/on-a-fresh-instance law/without-the-bench tells/without-the-bench
+  workers/the-rows-that-stand-without-the-bench auditor/without-the-bench)
 red=0
 for f in "${files[@]}"; do
   o="$E/moved/${f//\//_}.out"

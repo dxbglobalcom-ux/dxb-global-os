@@ -1,0 +1,411 @@
+ M db/functions/fn_event.sql
+ M db/functions/job_transition.sql
+ M db/functions/part_transition.sql
+ M foundation/tests/runs/cases/at-once.ts
+ M foundation/tests/runs/cases/barrier.ts
+ M foundation/tests/runs/cases/claim-races.ts
+ M foundation/tests/runs/cases/claims.ts
+ M foundation/tests/runs/cases/ends.ts
+ M foundation/tests/runs/cases/law.ts
+ M foundation/tests/runs/cases/permissions.ts
+ M foundation/tests/runs/cases/spending.ts
+ M foundation/tests/runs/five-workers.test.ts
+ M foundation/tests/runs/fixtures/stage.ts
+ M foundation/tests/runs/on-a-fresh-instance.test.ts
+ M foundation/tests/runs/without-the-bench.test.ts
+?? db/functions/attempt_end.sql
+?? db/functions/attempt_start.sql
+?? db/functions/call_end.sql
+?? db/functions/call_start.sql
+?? db/functions/engine_start.sql
+?? db/functions/engine_sweep.sql
+?? db/functions/fn_run_may_act.sql
+?? db/functions/fn_run_over.sql
+?? db/functions/run_claim.sql
+?? db/functions/run_end.sql
+?? db/functions/run_renew.sql
+?? db/schema/0017-runs-and-the-claim.sql
+?? foundation/tests/runs/cases/caps.ts
+?? foundation/tests/runs/cases/concurrent-ends.ts
+?? foundation/tests/runs/cases/private-ends.ts
+?? foundation/tests/runs/fixtures/explanation.ts
+7a3c550132513e5a699fa6e7a56d7b9e8a1bbddb8480f52ebe3fe005bd79ef18  -
+
+ RUN  v3.2.6 /home/dxb/dxb-p21-b/foundation/tests
+
+ ❯ runs/on-a-fresh-instance.test.ts (192 tests | 20 failed) 71700ms
+   ✓ piece 21 — runs, attempts and the claim > Fresh instance  28256ms
+   ✓ piece 21 — runs, attempts and the claim > Real chain and four logins  795ms
+   ✓ piece 21 — runs, attempts and the claim > K Before first start, shape precedes engine.not_started 58ms
+   ✓ piece 21 — runs, attempts and the claim > C Two first starts with no engine row, first rollback 57ms
+   ✓ piece 21 — runs, attempts and the claim > C Two first starts with no engine row, first commit 53ms
+   ✓ piece 21 — runs, attempts and the claim > K Lane and life shapes, stale and future life, empty queue 83ms
+   ✓ piece 21 — runs, attempts and the claim > K Order by priority 93ms
+   ✓ piece 21 — runs, attempts and the claim > K Order by earlier due 92ms
+   ✓ piece 21 — runs, attempts and the claim > K Order by undated last 89ms
+   ✓ piece 21 — runs, attempts and the claim > K Order by earliest eligible event, then part event against both ids 104ms
+   ✓ piece 21 — runs, attempts and the claim > K Job order ignores an earlier ready part with an unfinished dependency 104ms
+   ✓ piece 21 — runs, attempts and the claim > K Job order ignores an earlier ready part with no worker 99ms
+   ✓ piece 21 — runs, attempts and the claim > K Order by job id on an owner-planted event tie 94ms
+   ✓ piece 21 — runs, attempts and the claim > K Lane, readiness, dependencies, job status and time windows 151ms
+   ✓ piece 21 — runs, attempts and the claim > K A ready part in a cancelled or failed job is skipped 82ms
+   ✓ piece 21 — runs, attempts and the claim > K A single unmet dependency among completed ones excludes the first job 109ms
+   ✓ piece 21 — runs, attempts and the claim > K Only ready parts enter the lane, including after a worker leaves 145ms
+   ✓ piece 21 — runs, attempts and the claim > K Named worker on seat requires active status and a principal 90ms
+   ✓ piece 21 — runs, attempts and the claim > K Named worker on machine requires active status and a principal 95ms
+   ✓ piece 21 — runs, attempts and the claim > K Named worker on studio requires active status and a principal 98ms
+   ✓ piece 21 — runs, attempts and the claim > K Unnamed worker by open load then id, or no eligible seat 126ms
+   ✓ piece 21 — runs, attempts and the claim > K Seat assignment counts open machine and studio runs across jobs 123ms
+   ✓ piece 21 — runs, attempts and the claim > K Seat load counts an open run the owner wrote for another service 94ms
+   ✓ piece 21 — runs, attempts and the claim > K Lower worker id wins a tie even when inserted last 75ms
+   ✓ piece 21 — runs, attempts and the claim > K Unnamed studio and machine runs have no agent and answer as the service 88ms
+   ✓ piece 21 — runs, attempts and the claim > K Whole run, next number, service events and one routing move 82ms
+   ✓ piece 21 — runs, attempts and the claim > W Entry needs this part's open run, after pair and routing, before readiness 134ms
+   ✓ piece 21 — runs, attempts and the claim > W Owner writes an open run, omission or substitution still refuses entry 104ms
+   ✓ piece 21 — runs, attempts and the claim > W Owner writes the ready part's own open run, entry still needs its dependency done 97ms
+   ✓ piece 21 — runs, attempts and the claim > W Open run bars all five exits even without the run argument 162ms
+   ✓ piece 21 — runs, attempts and the claim > W No alert on any job move or non-cap part move 176ms
+   ✓ piece 21 — runs, attempts and the claim > W Missing run at the writer and both moves, real run may act across jobs 125ms
+   ✓ piece 21 — runs, attempts and the claim > W Count survives until done returns to waiting 86ms
+   ✓ piece 21 — runs, attempts and the claim > W Count survives until failed returns to waiting 82ms
+   ✓ piece 21 — runs, attempts and the claim > W Count survives until blocked returns to waiting 81ms
+   ✓ piece 21 — runs, attempts and the claim > W Only the asked block alerts, the entire cascade carries its run 100ms
+   ✓ piece 21 — runs, attempts and the claim > W Unasked ready and waiting retain the count and carry the acting run 79ms
+   ✓ piece 21 — runs, attempts and the claim > W A worker can finish while the job waits, its failure blocks without an alert 82ms
+   ✓ piece 21 — runs, attempts and the claim > W Three readies wake once at commit, never on rollback, route and resume wake, claim does not 119ms
+   ✓ piece 21 — runs, attempts and the claim > W False wake changes nothing, missed wake costs no part 87ms
+   ✓ piece 21 — runs, attempts and the claim > W A later event commits first, both parts are claimed 92ms
+   ✓ piece 21 — runs, attempts and the claim > E A vetoed part move rolls back the claim or the whole end 129ms
+   ✓ piece 21 — runs, attempts and the claim > E End table done 81ms
+   ✓ piece 21 — runs, attempts and the claim > E End table failed 87ms
+   ✓ piece 21 — runs, attempts and the claim > E End table broken 91ms
+   ✓ piece 21 — runs, attempts and the claim > E End table lost 103ms
+   ✓ piece 21 — runs, attempts and the claim > E End table outage 93ms
+   ✓ piece 21 — runs, attempts and the claim > E End table withdrawn 90ms
+   ✓ piece 21 — runs, attempts and the claim > E End table job_ended 85ms
+   ✓ piece 21 — runs, attempts and the claim > E Three silent losses stop the part and alert once 125ms
+   ✓ piece 21 — runs, attempts and the claim > E Three times outage costs no loss 92ms
+   ✓ piece 21 — runs, attempts and the claim > E Three times withdrawn costs no loss 95ms
+   ✓ piece 21 — runs, attempts and the claim > E Unfinished dependency sends broken to waiting 74ms
+   ✓ piece 21 — runs, attempts and the claim > E Unfinished dependency sends lost to waiting 87ms
+   ✓ piece 21 — runs, attempts and the claim > E Unfinished dependency sends outage to waiting 80ms
+   ✓ piece 21 — runs, attempts and the claim > E Unfinished dependency sends withdrawn to waiting 77ms
+   ✓ piece 21 — runs, attempts and the claim > E Look threshold 29, 30, many calls and a clock ahead 86ms
+   ✓ piece 21 — runs, attempts and the claim > E A day costs one look, a beat resets four looks and sends nothing 126ms
+   ✓ piece 21 — runs, attempts and the claim > E Oldest beat breaks a tie within job_ended 95ms
+   ✓ piece 21 — runs, attempts and the claim > E Oldest beat breaks a tie within outage 99ms
+   ✓ piece 21 — runs, attempts and the claim > E Oldest beat breaks a tie within withdrawn 100ms
+   ✓ piece 21 — runs, attempts and the claim > E A day without looks does not end a silent run until its fourth look 87ms
+   ✓ piece 21 — runs, attempts and the claim > E Four looks old but unswept can renew 92ms
+   ✓ piece 21 — runs, attempts and the claim > E Four looks old but unswept can finish 88ms
+   ✓ piece 21 — runs, attempts and the claim > E Sweep orders job end, outage, withdrawal, loss and oldest beat, one per call 162ms
+   × piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records done 48ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records failed 42ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records broken 41ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records lost 40ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records outage 39ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records withdrawn 42ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records job_ended 41ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over rejects job_ended on a live job without writing 41ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over overrides broken on a cancelled job 39ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over waits for the job with the run still free 40ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over holds the job while waiting for the run 41ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over refuses run.not_current after the holder commits an end 41ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E fn_run_over lost waits or refuses while the part alone is held 41ms
+     → return type mismatch in function declared to return record
+   × piece 21 — runs, attempts and the claim > E Broken immediately after lowering the cap to 2 blocks without another look 117ms
+     → new row for relation "parts" violates check constraint "parts_attempts_check"
+   × piece 21 — runs, attempts and the claim > E Broken immediately after lowering the cap to 1 blocks without another look 96ms
+     → new row for relation "parts" violates check constraint "parts_attempts_check"
+   × piece 21 — runs, attempts and the claim > E Cap lowered to 2 under a run — broken blocks once, next sweep ends the later run 146ms
+     → new row for relation "parts" violates check constraint "parts_attempts_check"
+   × piece 21 — runs, attempts and the claim > E Cap lowered to 2 under a run — lost blocks once, next sweep ends the later run 148ms
+     → new row for relation "parts" violates check constraint "parts_attempts_check"
+   × piece 21 — runs, attempts and the claim > E Cap lowered to 1 under a run — broken blocks once, next sweep ends the later run 124ms
+     → new row for relation "parts" violates check constraint "parts_attempts_check"
+   × piece 21 — runs, attempts and the claim > E Cap lowered to 1 under a run — lost blocks once, next sweep ends the later run 125ms
+     → new row for relation "parts" violates check constraint "parts_attempts_check"
+   ✓ piece 21 — runs, attempts and the claim > E One sweep blocks a silent part and two levels behind it on its third loss 134ms
+   ✓ piece 21 — runs, attempts and the claim > E A held grandchild leaves the third loss untouched until release 153ms
+   ✓ piece 21 — runs, attempts and the claim > E The private act check returns the run's job, part and acting principal 99ms
+   ✓ piece 21 — runs, attempts and the claim > E Missing and empty ids, invalid worker ends, shape before current life  456ms
+   ✓ piece 21 — runs, attempts and the claim > E run.not_current precedes a missing model row 91ms
+   ✓ piece 21 — runs, attempts and the claim > E run.not_current precedes a missing tool row 88ms
+   ✓ piece 21 — runs, attempts and the claim > E run.not_current precedes a missing replaces row 92ms
+   ✓ piece 21 — runs, attempts and the claim > E Empty model and tool ids precede run.not_current 105ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive swept 273ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive successor 272ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive one start 292ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive two starts  309ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive worker ended 258ms
+   ✓ piece 21 — runs, attempts and the claim > E Rolled back start leaves all acts, claim and sweep available 200ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, done  346ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, failed  353ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, broken  356ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, sweep  357ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, done  357ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, failed  359ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, broken  357ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, sweep  360ms
+   ✓ piece 21 — runs, attempts and the claim > E run_end records job_ended even when the agent is suspended 73ms
+   ✓ piece 21 — runs, attempts and the claim > E Job end precedes suspension, earlier life precedes both for the worker 279ms
+   ✓ piece 21 — runs, attempts and the claim > E A missing agent principal stops acts and causes withdrawal 172ms
+   ✓ piece 21 — runs, attempts and the claim > S Overlap, replacement, failed spend and unknown spend, one look per act  356ms
+   ✓ piece 21 — runs, attempts and the claim > S Four model statuses, only this seat's tool, model before replacement  340ms
+   ✓ piece 21 — runs, attempts and the claim > S Machine and studio reject a mismatched agent and use the part's role without one 223ms
+   ✓ piece 21 — runs, attempts and the claim > S End shapes, finite positive spend, each counter and the failure code  709ms
+   ✓ piece 21 — runs, attempts and the claim > S attempt_end keeps its record when realtime.messages is locked  400ms
+   ✓ piece 21 — runs, attempts and the claim > S call_end keeps its record when realtime.messages is locked  400ms
+   ✓ piece 21 — runs, attempts and the claim > S Owner writes another service's run, no act, spend or sweep crosses services  568ms
+   ✓ piece 21 — runs, attempts and the claim > C Two claims on one part, first commit 109ms
+   ✓ piece 21 — runs, attempts and the claim > C Two claims on two parts of one job, first commit 120ms
+   ✓ piece 21 — runs, attempts and the claim > C Cancellation wins the job before the claim, first commit 71ms
+   ✓ piece 21 — runs, attempts and the claim > C Claim wins the job before cancellation, first commit 77ms
+   ✓ piece 21 — runs, attempts and the claim > C Two claims on one part, first rollback 115ms
+   ✓ piece 21 — runs, attempts and the claim > C Two claims on two parts of one job, first rollback 118ms
+   ✓ piece 21 — runs, attempts and the claim > C Cancellation wins the job before the claim, first rollback 81ms
+   ✓ piece 21 — runs, attempts and the claim > C Claim wins the job before cancellation, first rollback 73ms
+   ✓ piece 21 — runs, attempts and the claim > C Claim waiting on its only job sees engine.life_over after restart 97ms
+   ✓ piece 21 — runs, attempts and the claim > C Two held jobs give again after one bounded wait on the first  1110ms
+   ✓ piece 21 — runs, attempts and the claim > C Held first job does not delay a claim on the second 94ms
+   ✓ piece 21 — runs, attempts and the claim > C After a stale first choice the taken job is held and the untried job is free 109ms
+   ✓ piece 21 — runs, attempts and the claim > C The only job starts waiting after the read, claim answers again without a write 100ms
+   ✓ piece 21 — runs, attempts and the claim > C First job held, second loses its only eligible part, again without a row wait 127ms
+   ✓ piece 21 — runs, attempts and the claim > C The one-second wait gives again and restores the caller's lock_timeout  1117ms
+   ✓ piece 21 — runs, attempts and the claim > C A timeout on the part is an error, never again  1123ms
+   ✓ piece 21 — runs, attempts and the claim > C run_renew before fourth sweep, first commit 129ms
+   ✓ piece 21 — runs, attempts and the claim > C Fourth sweep before run_renew, first commit 150ms
+   ✓ piece 21 — runs, attempts and the claim > C run_end before fourth sweep, first commit 131ms
+   ✓ piece 21 — runs, attempts and the claim > C Fourth sweep before run_end, first commit 150ms
+   ✓ piece 21 — runs, attempts and the claim > C attempt_start before fourth sweep, first commit 133ms
+   ✓ piece 21 — runs, attempts and the claim > C Fourth sweep before attempt_start, first commit 153ms
+   ✓ piece 21 — runs, attempts and the claim > C Renewal waits for renewal and reads the new look, first commit 103ms
+   ✓ piece 21 — runs, attempts and the claim > C run_renew before fourth sweep, first rollback 127ms
+   ✓ piece 21 — runs, attempts and the claim > C Fourth sweep before run_renew, first rollback 122ms
+   ✓ piece 21 — runs, attempts and the claim > C run_end before fourth sweep, first rollback 126ms
+   ✓ piece 21 — runs, attempts and the claim > C Fourth sweep before run_end, first rollback 122ms
+   ✓ piece 21 — runs, attempts and the claim > C attempt_start before fourth sweep, first rollback 125ms
+   ✓ piece 21 — runs, attempts and the claim > C Fourth sweep before attempt_start, first rollback 125ms
+   ✓ piece 21 — runs, attempts and the claim > C Renewal waits for renewal and reads the new look, first rollback 96ms
+   ✓ piece 21 — runs, attempts and the claim > C Sweep skips the first held os.jobs row and leaves another job claimable 138ms
+   ✓ piece 21 — runs, attempts and the claim > C Sweep skips the first held os.runs row and leaves another job claimable 136ms
+   ✓ piece 21 — runs, attempts and the claim > C Sweep reads again after a renewal during its lock acquisition 122ms
+   ✓ piece 21 — runs, attempts and the claim > C Two acts on one run each renew without a lock upgrade 102ms
+   ✓ piece 21 — runs, attempts and the claim > C Renewal never waits for the job 87ms
+   ✓ piece 21 — runs, attempts and the claim > C The act that read a live job can commit beside cancellation 109ms
+   ✓ piece 21 — runs, attempts and the claim > C A waiting renewal sees cancellation committed behind its run lock 111ms
+   ✓ piece 21 — runs, attempts and the claim > C Two attempt ends, first commit 141ms
+   ✓ piece 21 — runs, attempts and the claim > C Two call ends, first commit 142ms
+   ✓ piece 21 — runs, attempts and the claim > C Two attempt ends, first rollback 114ms
+   ✓ piece 21 — runs, attempts and the claim > C Two call ends, first rollback 117ms
+   ✓ piece 21 — runs, attempts and the claim > C A new engine against engine_sweep, first commit 114ms
+   ✓ piece 21 — runs, attempts and the claim > C A new engine against engine_start, first commit 87ms
+   ✓ piece 21 — runs, attempts and the claim > C A new engine against engine_sweep, first rollback 86ms
+   ✓ piece 21 — runs, attempts and the claim > C A new engine against engine_start, first rollback 95ms
+   ✓ piece 21 — runs, attempts and the claim > C A new engine beside an old-life run_claim that acted first 144ms
+   ✓ piece 21 — runs, attempts and the claim > C A new engine beside an old-life run_renew that acted first 115ms
+   ✓ piece 21 — runs, attempts and the claim > C A new engine beside an old-life run_end that acted first 118ms
+   ✓ piece 21 — runs, attempts and the claim > C A waiting run_renew reads the new engine life after the run lock 116ms
+   ✓ piece 21 — runs, attempts and the claim > C A waiting run_end reads the new engine life after the run lock 117ms
+   ✓ piece 21 — runs, attempts and the claim > C A waiting attempt_start reads the new engine life after the run lock 117ms
+   ✓ piece 21 — runs, attempts and the claim > C Two run_end calls, done then broken, first commit 141ms
+   ✓ piece 21 — runs, attempts and the claim > C Two run_end calls, done then broken, first rollback 119ms
+   ✓ piece 21 — runs, attempts and the claim > C Two run_end calls, broken then done, first commit 148ms
+   ✓ piece 21 — runs, attempts and the claim > C Two run_end calls, broken then done, first rollback 113ms
+   ✓ piece 21 — runs, attempts and the claim > C run_end waiting on cancellation commits job_ended without counting broken 110ms
+   ✓ piece 21 — runs, attempts and the claim > C Two sweeps count one due fourth look and each end one silent run 128ms
+   × piece 21 — runs, attempts and the claim > P Fourteen sole signatures, owners, direct and effective privileges 10ms
+     → expected [ …(14) ] to deeply equal [ …(14) ]
+   ✓ piece 21 — runs, attempts and the claim > P Four real logins denied at the schema or the named table and private doors  1814ms
+   ✓ piece 21 — runs, attempts and the claim > P His signed-in HTTP session receives 403 42501 at each of fourteen doors and four tables  3454ms
+   ✓ piece 21 — runs, attempts and the claim > P Nine doors require READ COMMITTED and an actor, with shape before isolation and isolation before actor  1571ms
+   ✓ piece 21 — runs, attempts and the claim > P Empty ids precede isolation and actor, missing rows follow both  1017ms
+   ✓ piece 21 — runs, attempts and the claim > P All nine engine doors work with PUBLIC denied advisory locks and pg_notify 244ms
+   ✓ piece 21 — runs, attempts and the claim > R Columns, defaults, always-enabled guards and both partial indexes 46ms
+   ✓ piece 21 — runs, attempts and the claim > R Every reference is immediate and RESTRICT, primary and unique pairs 44ms
+   ✓ piece 21 — runs, attempts and the claim > R Engines — keys, life, looks and finite times  551ms
+   ✓ piece 21 — runs, attempts and the claim > R Parts — cap and both bounds on counted losses 193ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — one open, number per part, identity, scope and references  564ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — seven ends, life, number, look and reversed times  516ms
+   ✓ piece 21 — runs, attempts and the claim > R run_attempts — words, paired end, failure, time, identity and references  884ms
+   ✓ piece 21 — runs, attempts and the claim > R tool_calls — words, paired end, failure, time, identity and references  1181ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts — replacing another run’s, a missing one or itself 182ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts — zero counts, unknown spend, positive finite cost with currency  745ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes an ended run — fixed columns, end, beat and removal  562ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts and calls — fixed columns, every field written at the end and removal  1008ms
+   ✓ piece 21 — runs, attempts and the claim > Instance down  1516ms
+ ✓ law/on-a-fresh-instance.test.ts (74 tests) 42618ms
+   ✓ piece 20 — jobs, parts and the law > Fresh instance  28085ms
+   ✓ piece 20 — jobs, parts and the law > Real chain and four logins  804ms
+   ✓ piece 20 — jobs, parts and the law > L6 All 64 job pairs  950ms
+   ✓ piece 20 — jobs, parts and the law > L7 All 36 part pairs  1300ms
+   ✓ piece 20 — jobs, parts and the law > L6 Delivery with mandatory and optional work, including no parts  575ms
+   ✓ piece 20 — jobs, parts and the law > L7 Readiness on all three roads, including a late dependency  749ms
+   ✓ piece 20 — jobs, parts and the law > L7 All targets freeze after delivery, close, cancellation and failure  668ms
+   ✓ piece 20 — jobs, parts and the law > L11 His signed-in HTTP calls find both doors and receive 403 42501  3162ms
+   ✓ piece 20 — jobs, parts and the law > L12 Screening to close, a failed check and rework, then the cap road  404ms
+   ✓ piece 20 — jobs, parts and the law > Instance down  1692ms
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+DXB_RUNS_SEED=1087712766
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+RUNS_TRIAL minutes=0.0216 claims_per_second=57.86
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Measure one failure across five hundred parts
+RUNS_FAILURE parts=500 result=failed blocked=499 milliseconds=126.4
+
+ ✓ runs/five-workers.test.ts (6 tests) 35146ms
+   ✓ piece 21 — five workers > Fresh instance  28969ms
+   ✓ piece 21 — five workers > Real chain and four logins  794ms
+   ✓ piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses  1570ms
+   ✓ piece 21 — five workers > C Measure one failure across five hundred parts  1873ms
+   ✓ piece 21 — five workers > Instance down  1606ms
+ ✓ law/without-the-bench.test.ts (13 tests) 251ms
+ ✓ runs/without-the-bench.test.ts (15 tests) 161ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records done
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records failed
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records broken
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records lost
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records outage
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records withdrawn
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over returns one row and records job_ended
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over rejects job_ended on a live job without writing
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over overrides broken on a cancelled job
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over waits for the job with the run still free
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over holds the job while waiting for the run
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over refuses run.not_current after the holder commits an end
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E fn_run_over lost waits or refuses while the part alone is held
+error: return type mismatch in function declared to return record
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ runs/cases/private-ends.ts:15:5
+     13| function direct(test: Step, title: string, body: (w: Stage) => Promise…
+     14|   test("E fn_run_over " + title, LOOK_MS, () => stage(async (w) => {
+     15|     await w.owner.query(`create function os.${probe}(pg_catalog.uuid,p…
+       |     ^
+     16|       returns table(ended_as pg_catalog.text,became pg_catalog.text)
+     17|       language sql security definer set search_path = pg_catalog, pg_t…
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Broken immediately after lowering the cap to 2 blocks without another look
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Broken immediately after lowering the cap to 1 blocks without another look
+error: new row for relation "parts" violates check constraint "parts_attempts_check"
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ runs/cases/caps.ts:60:14
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Cap lowered to 2 under a run — broken blocks once, next sweep ends the later run
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Cap lowered to 1 under a run — broken blocks once, next sweep ends the later run
+error: new row for relation "parts" violates check constraint "parts_attempts_check"
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ scalar runs/fixtures/stage.ts:34:32
+ ❯ runs/cases/caps.ts:83:16
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Cap lowered to 2 under a run — lost blocks once, next sweep ends the later run
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > E Cap lowered to 1 under a run — lost blocks once, next sweep ends the later run
+error: new row for relation "parts" violates check constraint "parts_attempts_check"
+ ❯ ../../node_modules/.pnpm/pg@8.22.0/node_modules/pg/lib/client.js:652:17
+ ❯ one runs/fixtures/stage.ts:24:20
+     22| 
+     23| export async function one(c: Client, sql: string, values: unknown[] = …
+     24|   const { rows } = await c.query(sql, values);
+       |                    ^
+     25|   expect(rows, sql).toHaveLength(1);
+     26|   return rows[0];
+ ❯ runs/cases/caps.ts:85:16
+ ❯ runs/fixtures/stage.ts:145:7
+ ❯ asLogin roles/fixtures/tcp-logins.ts:46:12
+ ❯ law/fixtures/work.ts:69:7
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  runs/on-a-fresh-instance.test.ts > piece 21 — runs, attempts and the claim > P Fourteen sole signatures, owners, direct and effective privileges
+AssertionError: expected [ …(14) ] to deeply equal [ …(14) ]
+
+- Expected
++ Received
+
+@@ -5,11 +5,11 @@
+    "call_start(run uuid,tool uuid) uuid",
+    "engine_start() bigint",
+    "engine_sweep(life bigint) answer text,run uuid,became text",
+    "fn_event(type text,actor uuid,company uuid,client uuid,job uuid,part uuid,run uuid,payload jsonb,alert boolean) bigint",
+    "fn_run_may_act(run uuid) job uuid,part uuid,actor uuid",
+-   "fn_run_over(run uuid,outcome text) ended_as text,became text",
++   "fn_run_over(run uuid,outcome text) text",
+    "job_transition(job uuid,status text,actor uuid,waits_on text,run uuid) bigint",
+    "part_transition(part uuid,status text,actor uuid,run uuid) bigint",
+    "run_claim(lane text,life bigint) answer text,run uuid,job uuid,part uuid,agent uuid",
+    "run_end(run uuid,outcome text) text",
+    "run_renew(run uuid) void",
+
+ ❯ catalogue runs/cases/permissions.ts:87:57
+     85|   await c.query("set search_path = pg_catalog, pg_temp");
+     86|   const functions = await c.query(signatures, [allDoors]);
+     87|   expect(functions.rows.map((r) => r.signature).sort()).toEqual(declar…
+       |                                                         ^
+     88|   expect(functions.rows.filter((r) => !r.secured)).toEqual([]);
+     89|   const owned = await c.query(`
+ ❯ connected chain/fixtures/throwaway-database.ts:39:12
+ ❯ runs/fixtures/instance.ts:33:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  20 failed | 280 passed (300)
+   Start at  00:13:29
+   Duration  150.87s (transform 277ms, setup 0ms, collect 479ms, tests 149.88s, environment 0ms, prepare 150ms)
+

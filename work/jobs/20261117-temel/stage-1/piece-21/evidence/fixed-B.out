@@ -1,0 +1,106 @@
+ M db/functions/fn_event.sql
+ M db/functions/job_transition.sql
+ M db/functions/part_transition.sql
+ M foundation/tests/runs/cases/at-once.ts
+ M foundation/tests/runs/cases/barrier.ts
+ M foundation/tests/runs/cases/claim-races.ts
+ M foundation/tests/runs/cases/claims.ts
+ M foundation/tests/runs/cases/ends.ts
+ M foundation/tests/runs/cases/law.ts
+ M foundation/tests/runs/cases/permissions.ts
+ M foundation/tests/runs/cases/spending.ts
+ M foundation/tests/runs/five-workers.test.ts
+ M foundation/tests/runs/fixtures/stage.ts
+ M foundation/tests/runs/on-a-fresh-instance.test.ts
+ M foundation/tests/runs/without-the-bench.test.ts
+?? db/functions/attempt_end.sql
+?? db/functions/attempt_start.sql
+?? db/functions/call_end.sql
+?? db/functions/call_start.sql
+?? db/functions/engine_start.sql
+?? db/functions/engine_sweep.sql
+?? db/functions/fn_run_may_act.sql
+?? db/functions/fn_run_over.sql
+?? db/functions/run_claim.sql
+?? db/functions/run_end.sql
+?? db/functions/run_renew.sql
+?? db/schema/0017-runs-and-the-claim.sql
+?? foundation/tests/runs/cases/caps.ts
+?? foundation/tests/runs/cases/concurrent-ends.ts
+?? foundation/tests/runs/cases/private-ends.ts
+?? foundation/tests/runs/fixtures/explanation.ts
+efba5b50a27d5f36c734a2ec9444a9299107af6604d1f3cbb72b2fff4b4cc967  -
+
+ RUN  v3.2.6 /home/dxb/dxb-p21-b/foundation/tests
+
+ ✓ runs/on-a-fresh-instance.test.ts (192 tests) 74197ms
+   ✓ piece 21 — runs, attempts and the claim > Fresh instance  28429ms
+   ✓ piece 21 — runs, attempts and the claim > Real chain and four logins  774ms
+   ✓ piece 21 — runs, attempts and the claim > E Missing and empty ids, invalid worker ends, shape before current life  499ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive one start  313ms
+   ✓ piece 21 — runs, attempts and the claim > E Fenced at every act, late records alone survive two starts  313ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, done  376ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, failed  373ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, broken  380ms
+   ✓ piece 21 — runs, attempts and the claim > E job_ended before four looks, sweep  385ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, done  385ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, failed  385ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, broken  392ms
+   ✓ piece 21 — runs, attempts and the claim > E withdrawn before four looks, sweep  388ms
+   ✓ piece 21 — runs, attempts and the claim > E Job end precedes suspension, earlier life precedes both for the worker  301ms
+   ✓ piece 21 — runs, attempts and the claim > S Overlap, replacement, failed spend and unknown spend, one look per act  386ms
+   ✓ piece 21 — runs, attempts and the claim > S Four model statuses, only this seat's tool, model before replacement  357ms
+   ✓ piece 21 — runs, attempts and the claim > S End shapes, finite positive spend, each counter and the failure code  766ms
+   ✓ piece 21 — runs, attempts and the claim > S attempt_end keeps its record when realtime.messages is locked  404ms
+   ✓ piece 21 — runs, attempts and the claim > S call_end keeps its record when realtime.messages is locked  403ms
+   ✓ piece 21 — runs, attempts and the claim > S Owner writes another service's run, no act, spend or sweep crosses services  604ms
+   ✓ piece 21 — runs, attempts and the claim > C Two held jobs give again after one bounded wait on the first  1109ms
+   ✓ piece 21 — runs, attempts and the claim > C The one-second wait gives again and restores the caller's lock_timeout  1119ms
+   ✓ piece 21 — runs, attempts and the claim > C A timeout on the part is an error, never again  1129ms
+   ✓ piece 21 — runs, attempts and the claim > P Four real logins denied at the schema or the named table and private doors  1923ms
+   ✓ piece 21 — runs, attempts and the claim > P His signed-in HTTP session receives 403 42501 at each of fourteen doors and four tables  3704ms
+   ✓ piece 21 — runs, attempts and the claim > P Nine doors require READ COMMITTED and an actor, with shape before isolation and isolation before actor  1659ms
+   ✓ piece 21 — runs, attempts and the claim > P Empty ids precede isolation and actor, missing rows follow both  1097ms
+   ✓ piece 21 — runs, attempts and the claim > R Engines — keys, life, looks and finite times  606ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — one open, number per part, identity, scope and references  585ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes runs — seven ends, life, number, look and reversed times  546ms
+   ✓ piece 21 — runs, attempts and the claim > R run_attempts — words, paired end, failure, time, identity and references  932ms
+   ✓ piece 21 — runs, attempts and the claim > R tool_calls — words, paired end, failure, time, identity and references  1247ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts — zero counts, unknown spend, positive finite cost with currency  761ms
+   ✓ piece 21 — runs, attempts and the claim > R Owner writes an ended run — fixed columns, end, beat and removal  592ms
+   ✓ piece 21 — runs, attempts and the claim > R Attempts and calls — fixed columns, every field written at the end and removal  1073ms
+   ✓ piece 21 — runs, attempts and the claim > Instance down  1540ms
+ ✓ law/on-a-fresh-instance.test.ts (74 tests) 43321ms
+   ✓ piece 20 — jobs, parts and the law > Fresh instance  28995ms
+   ✓ piece 20 — jobs, parts and the law > Real chain and four logins  806ms
+   ✓ piece 20 — jobs, parts and the law > L6 All 64 job pairs  961ms
+   ✓ piece 20 — jobs, parts and the law > L7 All 36 part pairs  1297ms
+   ✓ piece 20 — jobs, parts and the law > L6 Delivery with mandatory and optional work, including no parts  554ms
+   ✓ piece 20 — jobs, parts and the law > L7 Readiness on all three roads, including a late dependency  747ms
+   ✓ piece 20 — jobs, parts and the law > L7 All targets freeze after delivery, close, cancellation and failure  662ms
+   ✓ piece 20 — jobs, parts and the law > L11 His signed-in HTTP calls find both doors and receive 403 42501  3161ms
+   ✓ piece 20 — jobs, parts and the law > L12 Screening to close, a failed check and rework, then the cap road  350ms
+   ✓ piece 20 — jobs, parts and the law > Instance down  1577ms
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+DXB_RUNS_SEED=2174364692
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses
+RUNS_TRIAL minutes=0.0215 claims_per_second=57.47
+
+stdout | runs/five-workers.test.ts > piece 21 — five workers > C Measure one failure across five hundred parts
+RUNS_FAILURE parts=500 result=failed blocked=499 milliseconds=141.3
+
+ ✓ runs/five-workers.test.ts (6 tests) 34632ms
+   ✓ piece 21 — five workers > Fresh instance  28507ms
+   ✓ piece 21 — five workers > Real chain and four logins  795ms
+   ✓ piece 21 — five workers > C Five workers, forty parts, diamonds and silent losses  1538ms
+   ✓ piece 21 — five workers > C Measure one failure across five hundred parts  1860ms
+   ✓ piece 21 — five workers > Instance down  1592ms
+ ✓ law/without-the-bench.test.ts (13 tests) 249ms
+ ✓ runs/without-the-bench.test.ts (15 tests) 158ms
+
+ Test Files  5 passed (5)
+      Tests  300 passed (300)
+   Start at  00:16:01
+   Duration  153.56s (transform 285ms, setup 0ms, collect 489ms, tests 152.56s, environment 0ms, prepare 147ms)
+
