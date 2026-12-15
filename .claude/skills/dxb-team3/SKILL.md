@@ -3,11 +3,11 @@ name: dxb-team3
 description: Use when the CEO hands the construction a job, or says a plan will be talked ("plan konuşacağız", "plan moduna geçelim") — the default construction door. The lead (the session) holds the whole and chooses who writes — itself, a fork, helpers, or a fork with helpers — and verifies every piece; the auditor audits blind, read-only, Fable 5.2 beside it on an important job; their findings are fixed and tested; the session sets its own effort, low to xhigh, never max. Trigger `/dxb-team3 <the job in one sentence>`.
 ---
 
-# The team — one lead, the hands it chooses, two blind auditors
+# The team — one lead, the hands it chooses, its blind auditors
 
 `dxb-team3` is the construction's default door, for a lead that runs on Fable 5.2 (CEO 2026-11-10 <!-- CEO-OK: dxb-team3-default-door-fable-5-2-2026-11-10 -->),
 and a lean one <!-- CEO-OK: dxb-team2-lean-2026-10-06 -->: no score card, no done-list, no paperwork per job — the work, a blind check, the
-fixes, the tests; on an important job a second Fable 5.2, walled off, audits beside the auditor (§3, §4) <!-- CEO-OK: lead-chooses-freely-fable-audits-important-jobs-2026-11-10 -->. Every holding build runs
+fixes, the tests; a very critical piece is audited by three at once (§3, §4) <!-- CEO-OK: auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15 -->. Every holding build runs
 through it, so the standard is the Ferrari's: fast because nothing in it is ceremony, right because
 nothing reaches him unchecked. The laws it obeys are in `.claude/CLAUDE.md`; it opens `dxb-verify`
 and `dxb-close-row`.
@@ -37,7 +37,7 @@ BUILD     the hands write and run their own tests; the lead verifies every piece
    │
 TEST      code changed → typecheck and the suite, by the piece's weight (§4, §5), ended before the auditor starts
    │
-AUDIT     the auditor — and on an important job Fable beside it — one blind, read-only pass, over the job's commits, the
+AUDIT     the auditor — on a very critical piece three at once — one blind, read-only pass, over the job's commits, the
           suite's output in hand (§4) — A blocks · B fixed now · C in the report
    │
 FIX       a fork or a writing helper fixes; the lead verifies; no second audit round; the touched tests,
@@ -85,8 +85,8 @@ Before the first turn of a job whose level you choose: read `effort.md` — the 
 - **Gatherer** — `gatherer` — Sonnet 5.5 · `medium`
 - **Reader** — a one-shot `scout` or `Explore`
 - **Stand-in planner** — the `Plan` agent — Opus 5.5 · `high` or `max`
-- **Auditor** — `tools/scripts/governance/refuter.sh` — the default auditor; `--model astra` on a very critical job, the lead's call
-- **Second auditor** — `tools/scripts/governance/fable-audit.sh` — Fable 5.2 · `high`
+- **Auditor** — `tools/scripts/governance/refuter.sh` — GPT-6.2 Sol · `high` or `xhigh`, for what an Anthropic model wrote
+- **Auditor** — `tools/scripts/governance/fable-audit.sh` — Opus 5.5 · `max`, for what Astra wrote; Fable 5.2 · `high`, the third on a very critical piece
 
 Before you open the first hand of a job, write a brief, or write the first line of code yourself: read `hands.md` — what each seat does and never does, who writes by weight, the rules of a brief, the principles a writer writes by, a failing piece's step up, the four prompts. Every brief, a hand's and an auditor's alike — in a job with no plan too — is written by step 1 of `plan.md`: read it before the first brief.
 
@@ -129,7 +129,7 @@ After the plan is talked through and he says yes, the lead looks at the job and 
 one of the four by its own judgement, and tells him in one line which and why. Writing itself is one of the
 four, not the default.
 
-## 4. The audit — the auditor, Fable beside it on an important job
+## 4. The audit — one auditor, three on a very critical piece
 
 Every job that changes code, a rule or a door gets one audit pass after BUILD — the light lane excepted. Before TEST and before you launch an audit: read `audit.md`. In a build cut into pieces, read it before you write a piece's contract — the piece's weight is said there — and `plan.md` with it: a contract that touches money, security, the approval gate or the halal boundary has its one pass before the build, plan or no plan.
 

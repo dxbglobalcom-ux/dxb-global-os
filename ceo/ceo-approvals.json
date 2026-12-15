@@ -4821,5 +4821,12 @@
     "what": "The web office's plan of 2026-12-10 is set aside: he wants it worked by Fable and Astra, and it was not — Opus 5.5 designed and wrote it and made the corrections (Fable's quota was spent that evening; the Fable 5.2 lead gave the brief and managed), Sol audited it once, Astra never touched it. It is no longer waiting for his yes; it is the material the two start from when he opens it.",
     "verbatim": "Bu plan kimin tarafından hazırlandı? Kimler çalıştı üzerinde? Fable ve Astra'nın çalışmasını istemiştim ben. Onlar çalışmadıysa bir kenarda dursun.",
     "where": "work/STATE.md, Waiting on his approval; board/rows/B84.md; work/jobs/20261210-web-studio-sistemi/PLAN.md"
+  },
+  "auditors-by-who-wrote-and-three-at-once-on-the-very-critical-2026-12-15": {
+    "date": "2026-12-15",
+    "what": "Who audits follows who wrote: an ordinary piece Astra wrote is audited by Opus 5.5 alone, at max; a piece an Anthropic model wrote by GPT-6.2 Sol, at the level it already had; a very critical piece by Fable 5.2, Opus 5.5 and Sol at the same moment, blind to each other, in one pass. Written into dxb-team3 in place of the old auditor sentences, so that the door does not grow. GPT-6.3 Astra at max enters the door only after piece 21 has measured it: as the contract's auditor before the code, and as the writer of the code beside Astra at high.",
+    "verbatim": "Evet, max sol denetlesin. Opus max denetlesin. Şimdi 21. parçadan sonra yazılacak olan. Tamam, sen 21. parçayı yazıp Astra Max sınamasın mı şimdi?\" — then, at once: \"O max sol falan onu yanlış yazmışsın. Opus max demek istedim.\"",
+    "conditions": "Said on the lead's proposal of the same evening, after: \"Ama çok önemli işlerde istiyorsan üçünü de birden çalıştır yani. … Üçü aynı anda ama tek tek değil.\" and \"Tabii şişirmeyecek şekilde\". He corrected the dictation himself: max is Opus's; Fable and Sol keep their levels.",
+    "where": ".claude/skills/dxb-team3/SKILL.md §3, §4; hands.md; audit.md §4; tools/scripts/governance/fable-audit.sh; refuter.sh"
   }
 }

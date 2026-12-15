@@ -81,6 +81,21 @@ describe("fable-audit.sh", () => {
     expect(seen).toContain("sealed=absent"); // never the key or the originals
   });
 
+  it("runs Opus 5.5 in the same box when asked, beside Fable's own audit, and nobody else", () => {
+    const t = setup();
+    expect(t.run([t.job, t.brief]).status).toBe(0);
+    const r = t.run([t.job, t.brief, "max", "opus"]);
+    expect(r.status, r.stderr).toBe(0);
+    expect(readFileSync(join(t.job, "opus-audit.md"), "utf8")).toBe(`${VERDICT}\n`);
+    expect(t.after("--model")).toBe("claude-opus-5-5");
+    expect(t.after("--effort")).toBe("max");
+    expect(t.after("--tools")).toBe("Read,Grep,Glob");
+    expect(t.seen()).toContain("repo-write=refused");
+    const other = t.run([t.job, t.brief, "max", "sonnet"]);
+    expect(other.status).toBe(1);
+    expect(other.stderr).toContain("the auditor is fable or opus");
+  });
+
   it("cannot write the repository: a brief asking it to create a file leaves none behind", () => {
     const t = setup();
     expect(t.run([t.job, t.brief]).status).toBe(0);

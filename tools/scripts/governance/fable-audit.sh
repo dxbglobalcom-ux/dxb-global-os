@@ -5,23 +5,24 @@
 # hooks off, no MCP server. A plan audit's A and B are not in HEAD, so the job's blind/ view — and only
 # it, never sealed/ with the key and the originals — is bound read-only at its own path.
 # Effort: high for a normal job, max for an important or complex one.
-# Usage: fable-audit.sh <job-folder-abs> <brief-file> [high|max]
+# Usage: fable-audit.sh <job-folder-abs> <brief-file> [high|max] [fable|opus]
+#   opus: Opus 5.5 in the same box (CEO 2026-12-15), writing opus-audit.* — the rest is the same.
 #   Writes <job>/fable-audit.md (the audit) and <job>/fable-audit.err; its last stdout line is
 #   FABLE_AUDIT_DONE exit=<n>, and it exits <n>. Runs detached: setsid nohup fable-audit.sh … &
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 CLAUDE="${DXB_CLAUDE_BIN:-/home/dxb/.local/bin/claude}"
-# Fable 5.2 since 2026-11-10, on the CEO's word: Fable 5.2 takes Fable 5.1's place.
-MODEL=claude-fable-5-2
 # shellcheck source=walled-box.sh
 . "$REPO/tools/scripts/governance/walled-box.sh"
 
 die() { echo "fable-audit: $*" >&2; exit 1; }
 
-job="${1:-}"; brief="${2:-}"; effort="${3:-high}"
-[[ "$job" == /* ]] || die "usage: fable-audit.sh <job-folder-abs> <brief-file> [high|max] — the job folder must be absolute"
+job="${1:-}"; brief="${2:-}"; effort="${3:-high}"; who="${4:-fable}"
+# Fable 5.2 since 2026-11-10, on the CEO's word: Fable 5.2 takes Fable 5.1's place.
+case "$who" in fable) MODEL=claude-fable-5-2 ;; opus) MODEL=claude-opus-5-5 ;; *) die "the auditor is fable or opus, not: $who" ;; esac
+[[ "$job" == /* ]] || die "usage: fable-audit.sh <job-folder-abs> <brief-file> [high|max] [fable|opus] — the job folder must be absolute"
 [ -f "$brief" ] || die "no brief file: $brief"
-case "$effort" in high|max) ;; *) die "Fable's audit effort is high or max, not: $effort" ;; esac
+case "$effort" in high|max) ;; *) die "the audit effort is high or max, not: $effort" ;; esac
 # The box has HEAD at its working directory, and the live repository's path does not exist in it: a brief that
 # names that path sends the auditor to files it is refused (measured 2026-11-22 — an audit lost every source
 # but blind/). Only the job's blind folder is bound at its own path. Refused here, before the pass is spent.
@@ -29,11 +30,11 @@ text="$(<"$brief")"
 text="${text//"$job/blind"/}"
 [[ "$text" != *"$REPO"* ]] || die "the brief names the live repository's path, which the box does not have — write repository paths relative (HEAD is the box's working directory); only $job/blind keeps its own path:
 $(grep -nF -- "$REPO" "$brief" | grep -vF -- "$job/blind" | head -5 | sed "s|^|$(basename "$brief"):|")"
-out="$job/fable-audit.md"
+out="$job/$who-audit.md"
 [ ! -e "$out" ] || die "already audited: $out exists — one pass only"
 mkdir -p "$job"
 
-box="$(box_make fable-audit)" || die "the box could not be made"
+box="$(box_make "$who-audit")" || die "the box could not be made"
 trap 'rm -rf "$box"' EXIT
 settings="{\"disableAllHooks\":true,\"permissions\":{\"deny\":[\"Read(//tmp/**)\",\"Read(/$job/sealed/**)\",\"Read(//home/dxb/.claude/**)\",\"Read(//home/dxb/.claude-mem/**)\"]}}"
 view=()
@@ -41,7 +42,7 @@ view=()
 [ ! -d "$job/blind" ] || { view=(--ro-bind "$job/blind" "$job/blind"); export DXB_BOX_ADD_DIR="$job/blind"; }
 
 set +e
-box_run "$box" "$MODEL" "$effort" "$settings" "${view[@]}" <"$brief" >"$out" 2>"$job/fable-audit.err"
+box_run "$box" "$MODEL" "$effort" "$settings" "${view[@]}" <"$brief" >"$out" 2>"$job/$who-audit.err"
 rc=$?
 set -e
 echo "FABLE_AUDIT_DONE exit=$rc"
