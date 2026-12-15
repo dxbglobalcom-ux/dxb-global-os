@@ -89,17 +89,17 @@
     "foundation/tests/shape/fixtures/the-owners-acts.ts": "d1440ad01b1d10681abd71343643af5befab74b5",
     "foundation/tests/shape/fixtures/the-root.ts": "4470ab7cce875486d984d896a30273f9c9395c97",
     "foundation/tests/shape/fixtures/the-shape.ts": "b086471f67eb4fea79c222bb06638e2334ad909a",
-    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "4a0787f8be75dd6de235341ea09eb72550559517",
+    "foundation/tests/snapshot/expected/fixture.snapshot.txt": "838c3b28731e0d056cb14a88aa563f39044992ee",
     "foundation/tests/snapshot/expected/real.snapshot.txt": "fe17d3cdc303d52ca4bf108f06dd85b773b2b766",
     "foundation/tests/snapshot/fixtures/changes.ts": "0b1c0a175e18ff53d85a4f2b66613f1f6f6766ee",
     "foundation/tests/snapshot/fixtures/superuser.ts": "1df6ea1c04d4d9d36a4d351a4edd205aae5a286e",
-    "foundation/tests/snapshot/fixtures/the-chains.ts": "3a54661dc58832afbcdf5ad2ba2483778e33c13e",
+    "foundation/tests/snapshot/fixtures/the-chains.ts": "b2fe9c7a3eaa2fcc95dbf856c5dbc3be26b8bb9b",
     "foundation/tests/snapshot/fixtures/the-check.ts": "62f9d45901721987cc3bbdfc489b568e654ed903",
     "foundation/tests/snapshot/fixtures/the-form.ts": "6d959b855b6e25ab9ed988c6772fcb9b33ede6f5",
     "foundation/tests/upgrade/fixtures/a-repository-bent.ts": "b5c0219398c506127e4573a8d797ce9ec3cd560a",
     "foundation/tests/upgrade/fixtures/a-repository.ts": "7f008d2f08401a310932b7e1359aa5f7bd9310d6",
-    "foundation/tests/upgrade/fixtures/rows.sql": "e497a52afcfa97c2714077f790ea628d8e566c29",
-    "foundation/tests/upgrade/fixtures/the-roots.ts": "d4f8616ed53c85f057e73899cadab102ebffb45a",
+    "foundation/tests/upgrade/fixtures/rows.sql": "a7cd48dcf6c6cd90cd21415e38d833edaf300c20",
+    "foundation/tests/upgrade/fixtures/the-roots.ts": "45675526c9cb4f69aca7ff9e693c1f8abcc69025",
     "foundation/tests/upgrade/fixtures/the-rows-form.ts": "6ff045f60d8662aa57f0454d1e91da9952f2e0ca",
     "foundation/tests/upgrade/fixtures/the-rows-given.ts": "4dec541124a03736e3e7329d7aa215cb645385c7",
     "foundation/tests/upgrade/fixtures/the-rows.ts": "9697bd9194148028963f1c0163ff60f16e4f3b53",
@@ -136,7 +136,7 @@
     "foundation/tests/workers/the-owner-alone-and-what-stays-open-on-a-fresh-instance.test.ts": "b712cfb0ef7fd7969f1c26655c4564a3a562829e",
     "foundation/tests/workers/the-rows-that-stand-without-the-bench.test.ts": "ee0dc18250b206d2990e85c324aa99d303127f82",
     "foundation/tests/workers/who-works-on-a-fresh-instance.test.ts": "6f7d259650b7a5e5462e1ae25d2b8330ec8be4f2",
-    "foundation/tests/workers/without-the-bench.test.ts": "26080cfc2e7a3f3014046121275d41d9bb440c65",
+    "foundation/tests/workers/without-the-bench.test.ts": "dd7bc8bf465a06e8dad0cd0d7f27e1b267395da9",
     "foundation/tsconfig.json": "bdca1be9f9b7bccdf41061e96fdf6b5181c2dc5b",
     "pnpm-lock.yaml": "13238157cfea59be323e9737ee344eb404d24d49",
     "pnpm-workspace.yaml": "8cfcbed158ca42eed143224f35562050c1fdb3b4"
@@ -1062,7 +1062,13 @@
       "suite": [
         "piece 18 — the shape's two files, without the bench"
       ],
-      "name": "what the two files make in os, by name: 0012 makes departments, tools, seat_roles, seat_role_tools and agents, and alters os.principals alone; 0013 makes job_types, books, book_tools, model_makers and models, and alters nothing; neither makes a view, a sequence, a type, a domain, a collation or a schema; and neither names an object the fixture chains own in os — kinds, parts, parts_view, notes, ticket_seq, the type mood, next_ticket, parts_touch, the domain code, the collation bytes, the function count_parts",
+      "name": "what the two files make in os, by name: 0012 makes departments, tools, seat_roles, seat_role_tools and agents, and alters os.principals alone; 0013 makes job_types, books, book_tools, model_makers and models, and alters nothing; neither makes a view, a sequence, a type, a domain, a collation or a schema; and neither names an object the fixture chains own in os — kinds, widgets, widgets_view, notes, ticket_seq, the type mood, next_ticket, widgets_touch, the domain code, the collation bytes, the function count_widgets",
+      "count": 1
+    },
+    {
+      "file": "foundation/tests/workers/without-the-bench.test.ts",
+      "suite": [],
+      "name": "no schema file of the real chain creates an object in os under a name the fixture chains own",
       "count": 1
     }
   ]

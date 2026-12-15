@@ -3,17 +3,17 @@ row os.companies {"id": "00000000-0000-4000-8000-000000000101", "kind": "holding
 row os.liveness {"id": "engine", "kind": "process", "login": "os_engine", "failure": null, "observed": "answers", "readiness": null, "observed_at": "2026-11-28T09:00:00+00:00"}
 row os.liveness {"id": "executor", "kind": "process", "login": "os_executor", "failure": "the queue did not answer", "observed": "failed", "readiness": null, "observed_at": "2026-11-28T09:05:00+00:00"}
 row os.liveness {"id": "intake", "kind": "process", "login": "os_intake", "failure": null, "observed": null, "readiness": null, "observed_at": null}
-row os.parts {"id": 10, "qty": 1, "code": "P-1", "kind": "bolt", "amount": 0.3333, "ratio4": 0.1, "ratio8": 0.0000001}
-row os.parts {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}
-row os.parts {"id": 30, "qty": 3, "code": "P-3", "kind": null, "amount": null, "ratio4": null, "ratio8": null}
-row os.parts {"id": 40, "qty": 4, "code": "P-4 one\\ntwo\\\\three\\rfour ş", "kind": "bolt", "amount": -7.0001, "ratio4": 1.25, "ratio8": -0.000000025}
-row os.parts {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "amount": 0.0000, "ratio4": -0.75, "ratio8": 100}
 row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null, "agent_id": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null, "agent_id": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null, "agent_id": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null, "agent_id": null}
 row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null}
+row os.widgets {"id": 10, "qty": 1, "code": "P-1", "kind": "bolt", "amount": 0.3333, "ratio4": 0.1, "ratio8": 0.0000001}
+row os.widgets {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}
+row os.widgets {"id": 30, "qty": 3, "code": "P-3", "kind": null, "amount": null, "ratio4": null, "ratio8": null}
+row os.widgets {"id": 40, "qty": 4, "code": "P-4 one\\ntwo\\\\three\\rfour ş", "kind": "bolt", "amount": -7.0001, "ratio4": 1.25, "ratio8": -0.000000025}
+row os.widgets {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "amount": 0.0000, "ratio4": -0.75, "ratio8": 100}
 row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}
 sequence-position os.events_id_seq 1 called f ascending t
-sequence-position os.parts_id_seq 50 called t ascending t
 sequence-position os.ticket_seq 110 called t ascending t
+sequence-position os.widgets_id_seq 50 called t ascending t

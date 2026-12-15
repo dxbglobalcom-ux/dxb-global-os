@@ -86,7 +86,7 @@ export function theTextsCases(): void {
       expect(objectOf("added acl pg_class table public.x has os_reader=r/postgres")).toBe("table public.x");
       expect(objectOf("added owner pg_class table s.owned is os_owner")).toBe("table s.owned");
       expect(objectOf("changed held rows auth.users")).toBe("auth.users");
-      expect(["table os.parts", "table column os_chain.ledger.file", "schema os", "role os_owner", "role membership membership of role postgres in role os_owner", "default acl for role os_owner on functions", "policy p on os.parts"].map(isInside)).toEqual([true, true, true, true, true, true, true]);
+      expect(["table os.widgets", "table column os_chain.ledger.file", "schema os", "role os_owner", "role membership membership of role postgres in role os_owner", "default acl for role os_owner on functions", "policy p on os.widgets"].map(isInside)).toEqual([true, true, true, true, true, true, true]);
       expect(["table public.snap_probe", "schema snap_elsewhere", "role further_role", "trigger owned_touch on snap_elsewhere.owned", "schema os_elsewhere", "default acl for role postgres on functions"].map(isInside)).toEqual([false, false, false, false, false, false]);
     });
 

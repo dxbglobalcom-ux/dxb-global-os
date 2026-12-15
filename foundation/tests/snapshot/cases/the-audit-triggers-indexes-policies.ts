@@ -9,16 +9,16 @@ import { check, differenceSaid, shown, snapshotPrinted, sortedByBytes } from "..
 // identity and cluster flags and the database's connection limit; a policy outside os that names a login, and a
 // table outside os that inherits one of os. Each difference written down whole from SPEC §4.3 as it now reads.
 
-// The fixture's foreign key os.parts (kind) → os.kinds (name), on delete restrict: two internal triggers on each side
+// The fixture's foreign key os.widgets (kind) → os.kinds (name), on delete restrict: two internal triggers on each side
 // (measured on the bench, 2026-11-23: `tgfoid::regprocedure` under an empty search_path, pg_catalog's own unqualified).
-const PARTS_TRIGGER = "trigger os.parts parts_touch enabled O def CREATE TRIGGER parts_touch BEFORE INSERT OR UPDATE ON os.parts FOR EACH ROW EXECUTE FUNCTION os.parts_touch()";
-const SILENCED_ON_PARTS = [
-  'trigger-internal os.parts parts_kind_fkey "RI_FKey_check_ins"() enabled D',
-  'trigger-internal os.parts parts_kind_fkey "RI_FKey_check_upd"() enabled D',
+const WIDGETS_TRIGGER = "trigger os.widgets widgets_touch enabled O def CREATE TRIGGER widgets_touch BEFORE INSERT OR UPDATE ON os.widgets FOR EACH ROW EXECUTE FUNCTION os.widgets_touch()";
+const SILENCED_ON_WIDGETS = [
+  'trigger-internal os.widgets widgets_kind_fkey "RI_FKey_check_ins"() enabled D',
+  'trigger-internal os.widgets widgets_kind_fkey "RI_FKey_check_upd"() enabled D',
 ];
 const SILENCED_ON_KINDS = [
-  'trigger-internal os.kinds parts_kind_fkey "RI_FKey_noaction_upd"() enabled D',
-  'trigger-internal os.kinds parts_kind_fkey "RI_FKey_restrict_del"() enabled D',
+  'trigger-internal os.kinds widgets_kind_fkey "RI_FKey_noaction_upd"() enabled D',
+  'trigger-internal os.kinds widgets_kind_fkey "RI_FKey_restrict_del"() enabled D',
 ];
 
 /** The server's generated name of an internal trigger (`RI_ConstraintTrigger_a_<oid>`): never a field of the text. */
@@ -37,15 +37,15 @@ async function redWithoutAGeneratedName(expected: { expectedOnly?: readonly stri
   expect(printed.stdout.includes(GENERATED_NAME)).toBe(false);
 }
 
-const PARTS = "relation os.parts kind r owner os_owner persistence p rowsecurity t force t replident d options autovacuum_enabled=false,fillfactor=90";
-const PARTS_PKEY = "index os.parts valid t replident f clustered f def CREATE UNIQUE INDEX parts_pkey ON os.parts USING btree (id)";
+const WIDGETS = "relation os.widgets kind r owner os_owner persistence p rowsecurity t force t replident d options autovacuum_enabled=false,fillfactor=90";
+const WIDGETS_PKEY = "index os.widgets valid t replident f clustered f def CREATE UNIQUE INDEX widgets_pkey ON os.widgets USING btree (id)";
 const DATABASE = "database postgres owner postgres encoding UTF8 collate en_US.UTF-8 ctype en_US.UTF-8 connlimit -1";
 
 export function theAuditTriggersIndexesPolicies(step: Step): void {
   aChange(step, "§11.1 row 1 a foreign key silenced on its referencing side (the superuser: disable trigger all): its two trigger-internal lines in, the table's own trigger O out and D in — no generated name anywhere; enable trigger all: equal", {
-    change: () => asTheSuperuser("alter table os.parts disable trigger all"),
-    undo: () => asTheSuperuser("alter table os.parts enable trigger all"),
-    red: () => redWithoutAGeneratedName({ expectedOnly: [PARTS_TRIGGER], actualOnly: [PARTS_TRIGGER.replace(" enabled O ", " enabled D "), ...SILENCED_ON_PARTS] }),
+    change: () => asTheSuperuser("alter table os.widgets disable trigger all"),
+    undo: () => asTheSuperuser("alter table os.widgets enable trigger all"),
+    red: () => redWithoutAGeneratedName({ expectedOnly: [WIDGETS_TRIGGER], actualOnly: [WIDGETS_TRIGGER.replace(" enabled O ", " enabled D "), ...SILENCED_ON_WIDGETS] }),
   });
 
   aChange(step, "§11.1 row 1 the same foreign key silenced on its referenced side (os.kinds, no trigger of its own): its two trigger-internal lines in, nothing out; enable: equal", {
@@ -55,17 +55,17 @@ export function theAuditTriggersIndexesPolicies(step: Step): void {
   });
 
   aChange(step, "§11.1 row 2 replica identity using the primary key's index: the relation line replident d → i, the index line replident f → t; default again: equal", {
-    change: () => asTheOwner("alter table os.parts replica identity using index parts_pkey"),
-    undo: () => asTheOwner("alter table os.parts replica identity default"),
-    expectedOnly: [PARTS, PARTS_PKEY],
-    actualOnly: [PARTS.replace(" replident d ", " replident i "), PARTS_PKEY.replace(" replident f ", " replident t ")],
+    change: () => asTheOwner("alter table os.widgets replica identity using index widgets_pkey"),
+    undo: () => asTheOwner("alter table os.widgets replica identity default"),
+    expectedOnly: [WIDGETS, WIDGETS_PKEY],
+    actualOnly: [WIDGETS.replace(" replident d ", " replident i "), WIDGETS_PKEY.replace(" replident f ", " replident t ")],
   });
 
   aChange(step, "§11.1 row 2 cluster on the primary key's index: the index line clustered f → t; set without cluster: equal", {
-    change: () => asTheOwner("alter table os.parts cluster on parts_pkey"),
-    undo: () => asTheOwner("alter table os.parts set without cluster"),
-    expectedOnly: [PARTS_PKEY],
-    actualOnly: [PARTS_PKEY.replace(" clustered f ", " clustered t ")],
+    change: () => asTheOwner("alter table os.widgets cluster on widgets_pkey"),
+    undo: () => asTheOwner("alter table os.widgets set without cluster"),
+    expectedOnly: [WIDGETS_PKEY],
+    actualOnly: [WIDGETS_PKEY.replace(" clustered f ", " clustered t ")],
   });
 
   // A high limit: the bench's own services hold connections to this database, and a low one would refuse them.

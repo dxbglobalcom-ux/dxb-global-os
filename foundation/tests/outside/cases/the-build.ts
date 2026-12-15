@@ -41,19 +41,19 @@ const CATALOGUES = "select c.relname::text from pg_catalog.pg_class c where c.re
 /** What 9003 makes in os, by the identity pg_identify_object gives it — each read, marked in, and no line of the outside text. */
 const MADE_IN_OS_BY_9003 = [
   "pg_class table os.kinds",
-  "pg_class table os.parts",
-  "pg_class view os.parts_view",
+  "pg_class table os.widgets",
+  "pg_class view os.widgets_view",
   "pg_class sequence os.ticket_seq",
-  "pg_class sequence os.parts_id_seq",
-  "pg_class index os.parts_kind_idx",
+  "pg_class sequence os.widgets_id_seq",
+  "pg_class index os.widgets_kind_idx",
   "pg_type type os.mood",
   "pg_type type os.code",
   "pg_collation collation os.bytes",
-  "pg_trigger trigger parts_touch on os.parts",
-  "pg_policy policy parts_read on os.parts",
-  "pg_policy policy parts_write on os.parts",
-  "pg_proc function os.parts_touch()",
-  "pg_description table os.parts",
+  "pg_trigger trigger widgets_touch on os.widgets",
+  "pg_policy policy widgets_read on os.widgets",
+  "pg_policy policy widgets_write on os.widgets",
+  "pg_proc function os.widgets_touch()",
+  "pg_description table os.widgets",
   "pg_default_acl default acl for role os_owner in schema os on tables",
 ];
 
@@ -67,12 +67,12 @@ const COUNTED = ["pg_authid", "pg_database", "pg_extension", "pg_language", "pg_
 const escaped = (text: string): string => text.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
- * The two lines of the fixture's outside text that name os: its trigger outside calls os.parts_touch() (9004), and the
+ * The two lines of the fixture's outside text that name os: its trigger outside calls os.widgets_touch() (9004), and the
  * real chain's read policy on realtime.messages asks os.fn_is_ceo() (its ninth file, piece 16).
  */
 const THE_LINES_NAMING_OS = [
   "added row pg_depend policy os_broadcast_read on realtime.messages -> function os.fn_is_ceo() n",
-  "added row pg_depend trigger owned_touch on snap_elsewhere.owned -> function os.parts_touch() n",
+  "added row pg_depend trigger owned_touch on snap_elsewhere.owned -> function os.widgets_touch() n",
 ];
 
 export function theBuild(step: Step, run: TheRun): void {

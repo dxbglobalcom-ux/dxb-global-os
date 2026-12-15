@@ -255,7 +255,7 @@ describe("A.3 the texts carry the chains' ledger: each schema file's SHA-256, as
     expect(readChain(root).offences).toEqual([]);
     const passes = readPasses(root);
     expect(passes.offences).toEqual([]);
-    expect(passes.functions?.map((file) => file.name)).toEqual(["count_parts.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "next_ticket.sql", "parts_touch.sql"]);
+    expect(passes.functions?.map((file) => file.name)).toEqual(["count_widgets.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "next_ticket.sql", "widgets_touch.sql"]);
     // The real chain's four are its own bytes, read from db/functions at run time — no copy stands in the repository.
     for (const name of REAL_FUNCTION_FILES) expect(readFileSync(join(root, "functions", name)).equals(readFileSync(join(REAL_ROOT, "functions", name))), name).toBe(true);
     expect(passes.reference?.map((file) => file.name)).toEqual(["channel_kinds.json", "event_types.json", "kinds.json", "platforms.json", "relationship_kinds.json"]);

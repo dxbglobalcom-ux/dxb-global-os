@@ -24,7 +24,7 @@ export function theRealTextCases(): void {
         [`${FIRST_LINE}\nschema os owner os_owner\n`, "line 2 is of no kind §4 names: schema"],
         [`${FIRST_LINE}\npower postgres flies by attribute\n`, "line 2 is not of its kind's shape: power postgres flies by attribute"],
         [`${FIRST_LINE}\nowner index os_chain.ledger_pkey postgres\n`, "line 2 is not of its kind's shape: owner index os_chain.ledger_pkey postgres"],
-        [`${FIRST_LINE}\ndepends on table os.parts\n`, "line 2 is not of its kind's shape: depends on table os.parts"],
+        [`${FIRST_LINE}\ndepends on table os.widgets\n`, "line 2 is not of its kind's shape: depends on table os.widgets"],
         [`${FIRST_LINE}\nevent-trigger watch on sql_drop enabled Q executes public.watch() owner postgres\n`, "line 2 is not of its kind's shape: event-trigger watch on sql_drop enabled Q executes public.watch() owner postgres"],
         [`${FIRST_LINE}\npublishes supabase_realtime everything\n`, "line 2 is not of its kind's shape: publishes supabase_realtime everything"],
         [`${FIRST_LINE}\ndefiner trigger public.f() owner postgres\n`, "line 2 is not of its kind's shape: definer trigger public.f() owner postgres"],

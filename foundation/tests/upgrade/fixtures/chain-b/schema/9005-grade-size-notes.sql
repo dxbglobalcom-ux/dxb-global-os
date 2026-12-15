@@ -2,17 +2,17 @@
 -- Kept as small as §6 allows: every line it makes is a line of expected/b.snapshot.txt, written by hand.
 set local role os_owner;
 -- A column with a default and not null; a second one filled from each row's own values, then not null.
-alter table os.parts add column grade integer not null default 3;
-alter table os.parts add column size integer;
--- os.parts forces row security on its owner, whom no policy names: the update would see no row. Lifted for the
+alter table os.widgets add column grade integer not null default 3;
+alter table os.widgets add column size integer;
+-- os.widgets forces row security on its owner, whom no policy names: the update would see no row. Lifted for the
 -- update alone and put back in the same transaction.
-alter table os.parts no force row level security;
-update os.parts set size = qty * 10;
-alter table os.parts force row level security;
-alter table os.parts alter column size set not null;
+alter table os.widgets no force row level security;
+update os.widgets set size = qty * 10;
+alter table os.widgets force row level security;
+alter table os.widgets alter column size set not null;
 -- A CHECK the given rows satisfy, and an index.
-alter table os.parts add constraint parts_size_check check (size > 0);
-create index parts_code_idx on os.parts (code);
+alter table os.widgets add constraint widgets_size_check check (size > 0);
+create index widgets_code_idx on os.widgets (code);
 -- A table of his policy (no vocabulary mark), with one seeded row.
 create table os.notes (note text not null);
 insert into os.notes (note) values ('seeded by B');

@@ -15,7 +15,7 @@ import { B_SCHEMA_FILE, EXPECTED_A_ROWS, EXPECTED_B, EXPECTED_B_ROWS, EXPECTED_F
 const A_ONLY = [
   "function os.next_ticket(text,double precision) kind f owner os_owner language sql returns text definer f volatility v strict f parallel u leakproof f cost 100 rows 0",
   "function-arguments os.next_ticket(text,double precision) prefix text DEFAULT 'T-'::text, scale double precision DEFAULT 0.1",
-  "function-body os.count_parts(integer) 00001|select count(*) from os.parts where qty >= min_qty",
+  "function-body os.count_widgets(integer) 00001|select count(*) from os.widgets where qty >= min_qty",
   "function-body os.next_ticket(text,double precision) 00001|select prefix || nextval('os.ticket_seq')::text || (scale * 1)::text",
   "grant function os.next_ticket(text,double precision) to os_owner EXECUTE option f by os_owner stored",
   'reference os.kinds {"name": "bolt", "label": "Bolt", "weight": 0.1}',
@@ -23,18 +23,18 @@ const A_ONLY = [
 ];
 const B_ONLY = [
   "column os.notes 1 note type text not-null t identity - generated - collation - default -",
-  "column os.parts 8 grade type integer not-null t identity - generated - collation - default 3",
-  "column os.parts 9 size type integer not-null t identity - generated - collation - default -",
-  "constraint os.parts parts_size_check type c deferrable f deferred f validated t def CHECK ((size > 0))",
+  "column os.widgets 8 grade type integer not-null t identity - generated - collation - default 3",
+  "column os.widgets 9 size type integer not-null t identity - generated - collation - default -",
+  "constraint os.widgets widgets_size_check type c deferrable f deferred f validated t def CHECK ((size > 0))",
   "function os.next_ticket(text) kind f owner os_owner language sql returns text definer f volatility v strict f parallel u leakproof f cost 100 rows 0",
   "function-arguments os.next_ticket(text) prefix text DEFAULT 'T-'::text",
-  "function-body os.count_parts(integer) 00001|select count(*) from os.parts where qty > min_qty",
+  "function-body os.count_widgets(integer) 00001|select count(*) from os.widgets where qty > min_qty",
   "function-body os.next_ticket(text) 00001|select prefix || nextval('os.ticket_seq')::text",
   "grant function os.next_ticket(text) to os_owner EXECUTE option f by os_owner stored",
   ...["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"].map((privilege) => `grant relation os.notes to os_owner ${privilege} option f by os_owner stored`),
   "grant relation os.notes to os_reader SELECT option f by os_owner stored",
-  "index os.parts valid t replident f clustered f def CREATE INDEX parts_code_idx ON os.parts USING btree (code)",
-  "ledger 18 9005-grade-size-notes.sql schema 84045c55951c232b139cd8a61ce7840d4d8051e0cf32b430fb055ec0dd56a20d runner 1",
+  "index os.widgets valid t replident f clustered f def CREATE INDEX widgets_code_idx ON os.widgets USING btree (code)",
+  "ledger 18 9005-grade-size-notes.sql schema edbe4693e97a88b45c57d9df8ea694322232e89457c65f9e900b6cc561bf002e runner 1",
   'reference os.kinds {"name": "bolt", "label": "Bolt, steel", "weight": 0.1}',
   'reference os.kinds {"name": "pin", "label": "Pin", "weight": 2.5}',
   "relation os.notes kind r owner os_owner persistence p rowsecurity f force f replident d options -",
@@ -71,8 +71,8 @@ export function theTextsCases(): void {
 
     it("a.rows.txt holds the holding's row of os.companies the real chain seeds (piece 17), the three rows of os.liveness, the five rows given, the five rows of os.principals the real chain seeds, the clock's version row and the three sequences — os.events' identity's (piece 19) and the fixture's two; b.rows.txt the same one, three, five, five and one, the seeded row and the same three", () => {
       const kinds = (path: string): string[] => readFileSync(path, "utf8").split("\n").slice(1, -1).map((line) => line.split(" ").slice(0, 2).join(" "));
-      expect(kinds(EXPECTED_A_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), ...Array(5).fill("row os.parts"), ...Array(5).fill("row os.principals"), "row os_clock.version", "sequence-position os.events_id_seq", "sequence-position os.parts_id_seq", "sequence-position os.ticket_seq"]);
-      expect(kinds(EXPECTED_B_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), "row os.notes", ...Array(5).fill("row os.parts"), ...Array(5).fill("row os.principals"), "row os_clock.version", "sequence-position os.events_id_seq", "sequence-position os.parts_id_seq", "sequence-position os.ticket_seq"]);
+      expect(kinds(EXPECTED_A_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), ...Array(5).fill("row os.principals"), ...Array(5).fill("row os.widgets"), "row os_clock.version", "sequence-position os.events_id_seq", "sequence-position os.ticket_seq", "sequence-position os.widgets_id_seq"]);
+      expect(kinds(EXPECTED_B_ROWS)).toEqual(["row os.companies", ...Array(3).fill("row os.liveness"), "row os.notes", ...Array(5).fill("row os.principals"), ...Array(5).fill("row os.widgets"), "row os_clock.version", "sequence-position os.events_id_seq", "sequence-position os.ticket_seq", "sequence-position os.widgets_id_seq"]);
     });
 
     // Piece 8's SPEC §5 T2.4: what was observed before the upgrade is what the upgraded rows say, byte for byte.
@@ -88,7 +88,7 @@ export function theTextsCases(): void {
       expect(offencesOf(readFileSync(EXPECTED_B, "utf8"))).toEqual([]);
     });
 
-    it("against 6a's committed fixture text: out the lines A's next_ticket, count_parts body and two vocabulary rows made; in the lines B's files make", () => {
+    it("against 6a's committed fixture text: out the lines A's next_ticket, count_widgets body and two vocabulary rows made; in the lines B's files make", () => {
       expect(differenceOf(readFileSync(EXPECTED_FIXTURE, "utf8"), readFileSync(EXPECTED_B, "utf8"))).toEqual({ expectedOnly: A_ONLY, actualOnly: B_ONLY });
     });
 
@@ -108,7 +108,7 @@ export function theTextsCases(): void {
         expect(chain.files.map((file) => file.name).at(-1)).toBe(last);
         const passes = readPasses(root);
         expect(passes.offences).toEqual([]);
-        expect(passes.functions?.map((file) => file.name)).toEqual(["count_parts.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "next_ticket.sql", "parts_touch.sql"]);
+        expect(passes.functions?.map((file) => file.name)).toEqual(["count_widgets.sql", "fn_actor.sql", "fn_fixed.sql", "fn_is_ceo.sql", "fn_keep.sql", "next_ticket.sql", "widgets_touch.sql"]);
         expect(passes.reference?.map((file) => file.name)).toEqual(["channel_kinds.json", "event_types.json", "kinds.json", "platforms.json", "relationship_kinds.json"]);
         expect(passes.functions?.find((file) => file.name === "next_ticket.sql")?.text).toBe(bFile("functions", "next_ticket.sql").toString("utf8"));
       }

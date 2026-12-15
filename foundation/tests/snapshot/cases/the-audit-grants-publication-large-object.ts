@@ -57,19 +57,19 @@ export function theAuditGrantsPublicationLargeObject(step: Step): void {
     },
   });
 
-  // The installer may make a publication of os.parts on this bench (measured: the platform lets its privileged
+  // The installer may make a publication of os.widgets on this bench (measured: the platform lets its privileged
   // role). Columns are named out of order in the statement; the line names them in the table's column order.
   step("§11.1 row 5 a publication with a column list and a filter: its line; the filter changed: one line out, one in; no list and no filter: * and -; dropped: equal", CASE_MS, async () => {
-    const LINE = (columns: string, where: string): string => `publication snap_pub has os.parts columns ${columns} where ${where}`;
-    await asTheInstaller("create publication snap_pub for table os.parts (code, id) where (qty > 5)");
+    const LINE = (columns: string, where: string): string => `publication snap_pub has os.widgets columns ${columns} where ${where}`;
+    await asTheInstaller("create publication snap_pub for table os.widgets (code, id) where (qty > 5)");
     try {
       await expectRedBy(EXPECTED_FIXTURE, { actualOnly: [LINE("id,code", "(qty > 5)")] });
       const before = await snapshotOf({ connectionString: connectionString() });
-      await asTheInstaller("alter publication snap_pub set table os.parts (code, id) where (qty > 6)");
+      await asTheInstaller("alter publication snap_pub set table os.widgets (code, id) where (qty > 6)");
       await expectRedBy(EXPECTED_FIXTURE, { actualOnly: [LINE("id,code", "(qty > 6)")] });
       const after = await snapshotOf({ connectionString: connectionString() });
       expect(differenceOf(before, after)).toEqual({ expectedOnly: [LINE("id,code", "(qty > 5)")], actualOnly: [LINE("id,code", "(qty > 6)")] });
-      await asTheInstaller("alter publication snap_pub set table os.parts");
+      await asTheInstaller("alter publication snap_pub set table os.widgets");
       await expectRedBy(EXPECTED_FIXTURE, { actualOnly: [LINE("*", "-")] });
     } finally {
       await asTheInstaller("drop publication if exists snap_pub");

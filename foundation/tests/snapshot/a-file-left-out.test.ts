@@ -17,13 +17,13 @@ import { COMMAND_MS, expectRedBy } from "./fixtures/the-check.ts";
 
 const step = orderedSteps();
 
-const PARTS_TOUCH_AS_ITS_FILE_MAKES_IT = [
-  "function-body os.parts_touch() 00001|",
-  "function-body os.parts_touch() 00002|begin",
-  "function-body os.parts_touch() 00003|  new.qty := coalesce(new.qty, 1);",
-  "function-body os.parts_touch() 00004|  return new;",
-  "function-body os.parts_touch() 00005|end;",
-  "function-body os.parts_touch() 00006|",
+const WIDGETS_TOUCH_AS_ITS_FILE_MAKES_IT = [
+  "function-body os.widgets_touch() 00001|",
+  "function-body os.widgets_touch() 00002|begin",
+  "function-body os.widgets_touch() 00003|  new.qty := coalesce(new.qty, 1);",
+  "function-body os.widgets_touch() 00004|  return new;",
+  "function-body os.widgets_touch() 00005|end;",
+  "function-body os.widgets_touch() 00006|",
 ];
 
 const OWNED_GRANTS = ["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"].map(
@@ -52,7 +52,7 @@ describe("piece 6a — a file left out, on a second fresh instance, in order", (
         ...OWNED_GRANTS,
         "grant schema snap_elsewhere to os_owner CREATE option f by postgres stored",
         "grant schema snap_elsewhere to os_owner USAGE option f by postgres stored",
-        "ledger 17 9004-outside.sql schema 0662df2a2f858496760b78a70113ad9443820745cf0e11b641ba587b91cd9ebe runner 1",
+        "ledger 17 9004-outside.sql schema bd7fbc6021beec85907e9cdbf3e84ceca8e4e1f3db47648a68fb66db9a538eed runner 1",
         "outside granted os_owner schema snap_elsewhere",
         "outside granted os_reader table public.snap_probe",
         "outside in-policy os_reader policy snap_probe_reader on public.snap_probe",
@@ -68,11 +68,11 @@ describe("piece 6a — a file left out, on a second fresh instance, in order", (
 
   step("C.2 every schema file and one function file left out: the last schema file makes that function's first form, the manifest is red, and the check is red by that function's body", 3 * COMMAND_MS, async () => {
     const said = await chainCommand(["up", "--root", fixtureRoot({ functions: [LEFT_OUT_FUNCTION] })], COMMAND_MS);
-    expect(said.lines, said.stderr.slice(-1_500)).toEqual(["OFFENCE orphan parts_touch()", "CHAIN_RED manifest offences=1 applied=1"]);
+    expect(said.lines, said.stderr.slice(-1_500)).toEqual(["OFFENCE orphan widgets_touch()", "CHAIN_RED manifest offences=1 applied=1"]);
     expect(said.code).toBe(1);
     await expectRedBy(EXPECTED_FIXTURE, {
-      expectedOnly: PARTS_TOUCH_AS_ITS_FILE_MAKES_IT,
-      actualOnly: ["function-body os.parts_touch() 00001| begin return new; end "],
+      expectedOnly: WIDGETS_TOUCH_AS_ITS_FILE_MAKES_IT,
+      actualOnly: ["function-body os.widgets_touch() 00001| begin return new; end "],
     });
   });
 

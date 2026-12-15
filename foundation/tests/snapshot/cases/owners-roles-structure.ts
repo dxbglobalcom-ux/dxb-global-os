@@ -7,9 +7,9 @@ import { asTheSuperuser } from "../fixtures/superuser.ts";
 
 const NEXT_TICKET = "function os.next_ticket(text,double precision) kind f owner os_owner language sql returns text definer f volatility v strict f parallel u leakproof f cost 100 rows 0";
 const READER = "role os_reader super f inherit f createrole f createdb f login t replication f bypassrls f connlimit -1 validuntil -";
-const PARTS = "relation os.parts kind r owner os_owner persistence p rowsecurity t force t replident d options autovacuum_enabled=false,fillfactor=90";
-const TRIGGER = "trigger os.parts parts_touch enabled O def CREATE TRIGGER parts_touch BEFORE INSERT OR UPDATE ON os.parts FOR EACH ROW EXECUTE FUNCTION os.parts_touch()";
-const QTY = "column os.parts 3 qty type integer not-null t identity - generated - collation - default 1";
+const WIDGETS = "relation os.widgets kind r owner os_owner persistence p rowsecurity t force t replident d options autovacuum_enabled=false,fillfactor=90";
+const TRIGGER = "trigger os.widgets widgets_touch enabled O def CREATE TRIGGER widgets_touch BEFORE INSERT OR UPDATE ON os.widgets FOR EACH ROW EXECUTE FUNCTION os.widgets_touch()";
+const QTY = "column os.widgets 3 qty type integer not-null t identity - generated - collation - default 1";
 const TICKETS = "sequence os.ticket_seq type bigint start 100 increment 5 min 1 max 9223372036854775807 cache 1 cycle f owned-by -";
 
 export function ownersRolesStructure(step: Step): void {
@@ -37,41 +37,41 @@ export function ownersRolesStructure(step: Step): void {
   });
 
   aChange(step, "B.8 a trigger disabled: the trigger line, enabled O out, D in", {
-    change: () => asTheOwner("alter table os.parts disable trigger parts_touch"),
-    undo: () => asTheOwner("alter table os.parts enable trigger parts_touch"),
+    change: () => asTheOwner("alter table os.widgets disable trigger widgets_touch"),
+    undo: () => asTheOwner("alter table os.widgets enable trigger widgets_touch"),
     expectedOnly: [TRIGGER],
     actualOnly: [TRIGGER.replace(" enabled O ", " enabled D ")],
   });
 
   aChange(step, "B.8 row security off: the relation line, rowsecurity t out, f in", {
-    change: () => asTheOwner("alter table os.parts disable row level security"),
-    undo: () => asTheOwner("alter table os.parts enable row level security"),
-    expectedOnly: [PARTS],
-    actualOnly: [PARTS.replace(" rowsecurity t ", " rowsecurity f ")],
+    change: () => asTheOwner("alter table os.widgets disable row level security"),
+    undo: () => asTheOwner("alter table os.widgets enable row level security"),
+    expectedOnly: [WIDGETS],
+    actualOnly: [WIDGETS.replace(" rowsecurity t ", " rowsecurity f ")],
   });
 
   aChange(step, "B.8 force off: the relation line, force t out, f in", {
-    change: () => asTheOwner("alter table os.parts no force row level security"),
-    undo: () => asTheOwner("alter table os.parts force row level security"),
-    expectedOnly: [PARTS],
-    actualOnly: [PARTS.replace(" force t ", " force f ")],
+    change: () => asTheOwner("alter table os.widgets no force row level security"),
+    undo: () => asTheOwner("alter table os.widgets force row level security"),
+    expectedOnly: [WIDGETS],
+    actualOnly: [WIDGETS.replace(" force t ", " force f ")],
   });
 
   aChange(step, "B.8 an index dropped: its index line out", {
-    change: () => asTheOwner("drop index os.parts_kind_idx"),
-    undo: () => asTheOwner("create index parts_kind_idx on os.parts (kind) where qty > 1"),
-    expectedOnly: ["index os.parts valid t replident f clustered f def CREATE INDEX parts_kind_idx ON os.parts USING btree (kind) WHERE (qty > 1)"],
+    change: () => asTheOwner("drop index os.widgets_kind_idx"),
+    undo: () => asTheOwner("create index widgets_kind_idx on os.widgets (kind) where qty > 1"),
+    expectedOnly: ["index os.widgets valid t replident f clustered f def CREATE INDEX widgets_kind_idx ON os.widgets USING btree (kind) WHERE (qty > 1)"],
   });
 
   aChange(step, "B.8 a constraint dropped: its constraint line out", {
-    change: () => asTheOwner("alter table os.parts drop constraint parts_qty_check"),
-    undo: () => asTheOwner("alter table os.parts add constraint parts_qty_check check (qty > 0)"),
-    expectedOnly: ["constraint os.parts parts_qty_check type c deferrable f deferred f validated t def CHECK ((qty > 0))"],
+    change: () => asTheOwner("alter table os.widgets drop constraint widgets_qty_check"),
+    undo: () => asTheOwner("alter table os.widgets add constraint widgets_qty_check check (qty > 0)"),
+    expectedOnly: ["constraint os.widgets widgets_qty_check type c deferrable f deferred f validated t def CHECK ((qty > 0))"],
   });
 
   aChange(step, "B.8 a column's default: the column line, default 1 out, 2 in", {
-    change: () => asTheOwner("alter table os.parts alter column qty set default 2"),
-    undo: () => asTheOwner("alter table os.parts alter column qty set default 1"),
+    change: () => asTheOwner("alter table os.widgets alter column qty set default 2"),
+    undo: () => asTheOwner("alter table os.widgets alter column qty set default 1"),
     expectedOnly: [QTY],
     actualOnly: [QTY.replace(/ default 1$/, " default 2")],
   });
@@ -96,10 +96,10 @@ export function ownersRolesStructure(step: Step): void {
   });
 
   aChange(step, "B.8 the view: the one view line that changed, out and in", {
-    change: () => asTheOwner("create or replace view os.parts_view as select id, ratio8 * 3 as twice from os.parts where qty > 0"),
-    undo: () => asTheOwner("create or replace view os.parts_view as select id, ratio8 * 2 as twice from os.parts where qty > 0"),
-    expectedOnly: ["view os.parts_view 00002|    (ratio8 * (2)::double precision) AS twice"],
-    actualOnly: ["view os.parts_view 00002|    (ratio8 * (3)::double precision) AS twice"],
+    change: () => asTheOwner("create or replace view os.widgets_view as select id, ratio8 * 3 as twice from os.widgets where qty > 0"),
+    undo: () => asTheOwner("create or replace view os.widgets_view as select id, ratio8 * 2 as twice from os.widgets where qty > 0"),
+    expectedOnly: ["view os.widgets_view 00002|    (ratio8 * (2)::double precision) AS twice"],
+    actualOnly: ["view os.widgets_view 00002|    (ratio8 * (3)::double precision) AS twice"],
   });
 
   const STRAY_GRANTS = ["DELETE", "INSERT", "MAINTAIN", "REFERENCES", "SELECT", "TRIGGER", "TRUNCATE", "UPDATE"].map(

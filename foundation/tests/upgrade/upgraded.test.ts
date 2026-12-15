@@ -49,9 +49,9 @@ function withTheTicketDrawn(file: string): string {
  * start. Against b.rows.txt, the committed text: its `-` line is the file's (110), not where C.3 left the instance (115).
  */
 const C_LOST_AND_BACK = [
-  '- row os.parts {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 3, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}',
-  '+ row os.parts {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 4, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}',
-  '- row os.parts {"id": 30, "qty": 3, "code": "P-3", "kind": null, "size": 30, "grade": 3, "amount": null, "ratio4": null, "ratio8": null}',
+  '- row os.widgets {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 3, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}',
+  '+ row os.widgets {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 4, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}',
+  '- row os.widgets {"id": 30, "qty": 3, "code": "P-3", "kind": null, "size": 30, "grade": 3, "amount": null, "ratio4": null, "ratio8": null}',
   "+ sequence-position os.ticket_seq 100 called f ascending t",
   "- sequence-position os.ticket_seq 110 called t ascending t",
   "ROWS_RED lost=2 back=1",
@@ -104,7 +104,7 @@ describe("piece 6b — built at A, given rows, upgraded: on a second fresh insta
       expect(await aPlainSessionReads(hostile, `select pg_catalog.current_setting('${name}')`), name).toBe(value);
     }
     // The instrument bites: a session that says nothing of its own reads P-2's float otherwise than the text does.
-    expect(await aPlainSessionReads(hostile, "select ratio8::text from os.parts where id = 20")).toBe("0.3");
+    expect(await aPlainSessionReads(hostile, "select ratio8::text from os.widgets where id = 20")).toBe("0.3");
     expect(await rowsOf({ connectionString: hostile })).toBe(textOf(EXPECTED_A_ROWS));
   });
 
@@ -123,7 +123,7 @@ describe("piece 6b — built at A, given rows, upgraded: on a second fresh insta
   step("C.3 a change a populated table refuses: chain up --root <refused-when-populated> is red at 9005; the snapshot still A's — no ledger row for it; rows is a.rows.txt but for os.ticket_seq, drawn once: 115 called t — the row the file wrote is gone; the rows kept", 4 * COMMAND_MS, async () => {
     const said = await chainCommand(["up", "--root", rootRefusedWhenPopulated()], COMMAND_MS);
     expect(said.lines, said.stderr.slice(-1_500)).toEqual([
-      'FAILED 9005-not-null-no-default.sql column "must" of relation "parts" contains null values',
+      'FAILED 9005-not-null-no-default.sql column "must" of relation "widgets" contains null values',
       "CHAIN_RED file-failed applied=0",
     ]);
     expect(said.code).toBe(1);

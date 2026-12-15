@@ -124,7 +124,7 @@ export const FIXTURE_SCHEMA_FILES = ["9003-inside.sql", "9004-outside.sql"] as c
 export const LAST_SCHEMA_FILE = "9004-outside.sql";
 
 /** The function file C.2 leaves out: its function's first form is made again by the last schema file. */
-export const LEFT_OUT_FUNCTION = "parts_touch.sql";
+export const LEFT_OUT_FUNCTION = "widgets_touch.sql";
 
 /** The reference file C.3 leaves out. */
 export const LEFT_OUT_REFERENCE = "kinds.json";

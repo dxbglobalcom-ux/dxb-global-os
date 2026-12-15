@@ -64,7 +64,7 @@ added row pg_depend policy snap_probe_reader on public.snap_probe -> table publi
 added row pg_depend table constraint snap_probe_pkey on public.snap_probe -> table column public.snap_probe.id a
 added row pg_depend table public.snap_probe -> schema public n
 added row pg_depend table snap_elsewhere.owned -> schema snap_elsewhere n
-added row pg_depend trigger owned_touch on snap_elsewhere.owned -> function os.parts_touch() n
+added row pg_depend trigger owned_touch on snap_elsewhere.owned -> function os.widgets_touch() n
 added row pg_depend trigger owned_touch on snap_elsewhere.owned -> table snap_elsewhere.owned a
 added row pg_depend type public.snap_probe -> table public.snap_probe i
 added row pg_depend type public.snap_probe[] -> type public.snap_probe i

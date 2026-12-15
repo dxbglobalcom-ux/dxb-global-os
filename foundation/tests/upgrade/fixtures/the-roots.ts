@@ -30,15 +30,15 @@ export const C_FILE = "9006-rows-decide.sql";
 /** The applied file the variant *edited* changes in place. */
 export const EDITED_FILE = "9003-inside.sql";
 /** The one statement *edited* adds inside it. */
-export const EDITED_STATEMENT = "comment on column os.parts.code is 'edited in place';\n";
+export const EDITED_STATEMENT = "comment on column os.widgets.code is 'edited in place';\n";
 
 /**
  * The two lines of the database's that C's 9006 adds to B's text on a populated instance (SPEC §6 C.5), written by
  * hand from 6a §4.3: its ledger line — the SHA-256 of variants/9006-rows-decide.sql, read from os_chain.ledger after
  * the runner wrote it — which a clean build has too, and the index it makes only on rows, which a clean build has not.
  */
-export const C_LEDGER_LINE = "ledger 19 9006-rows-decide.sql schema 08dc15e38c53af79086ebedace4314928338fe958e26ab928b3048e5577b7923 runner 1";
-export const C_INDEX_LINE = "index os.parts valid t replident f clustered f def CREATE INDEX parts_grade_idx ON os.parts USING btree (grade)";
+export const C_LEDGER_LINE = "ledger 19 9006-rows-decide.sql schema 1e34c2fc0e89c6a5a10c56290030dc1bd5447e950e185dfc13b4eb8e36e26cec runner 1";
+export const C_INDEX_LINE = "index os.widgets valid t replident f clustered f def CREATE INDEX widgets_grade_idx ON os.widgets USING btree (grade)";
 
 /** The bytes of one of B's own files, by its pass and name. */
 export const bFile = (pass: "schema" | "functions" | "reference", name: string): Buffer => readFileSync(join(B_FILES, pass, name));

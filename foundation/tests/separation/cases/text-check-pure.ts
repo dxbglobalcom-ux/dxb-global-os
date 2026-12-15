@@ -13,9 +13,9 @@ const BECOMES = "becomes postgres os_owner";
 const OWNER = "owner relation os.planted supabase_admin";
 const DEFINER = "definer function public.ranked(text) owner postgres";
 const DEFINER_PROCEDURE = "definer procedure os.closes(double precision) owner os_owner";
-const DEPENDS = 'depends rule "_RETURN" on public.window on table column os.parts.id';
+const DEPENDS = 'depends rule "_RETURN" on public.window on table column os.widgets.id';
 const EVENT_TRIGGER = "event-trigger pgrst_ddl_watch on ddl_command_end enabled O executes extensions.pgrst_ddl_watch() owner supabase_admin";
-const PUBLISHES = "publishes supabase_realtime relation os.parts";
+const PUBLISHES = "publishes supabase_realtime relation os.widgets";
 
 /** One line of every kind §4 names, and of each form a kind has. */
 const SAMPLE: readonly string[] = [
@@ -29,7 +29,7 @@ const SAMPLE: readonly string[] = [
   "grant column public.items.name to os_reader SELECT option f by postgres stored",
   "grant database postgres to PUBLIC CONNECT option f by postgres stored",
   "grant function net.http_delete(text,jsonb,jsonb,integer,jsonb) to PUBLIC EXECUTE option f by supabase_admin default",
-  "grant relation os.parts to authenticated SELECT option t by os_owner stored",
+  "grant relation os.widgets to authenticated SELECT option t by os_owner stored",
   "grant schema os to anon USAGE option f by os_owner stored",
   MEMBER,
   "owner function os.f(double precision) supabase_admin",
@@ -63,7 +63,7 @@ const CHANGED: [string, string, string][] = [
   ["power", "power postgres reads-all by pg_read_all_data", "power postgres reads-all by superuser"],
   ["becomes", BECOMES, "becomes postgres os_engine"],
   ["definer", DEFINER, "definer function public.ranked(text) owner supabase_admin"],
-  ["depends", DEPENDS, 'depends rule "_RETURN" on public.window on table os.parts'],
+  ["depends", DEPENDS, 'depends rule "_RETURN" on public.window on table os.widgets'],
   ["event-trigger", EVENT_TRIGGER, EVENT_TRIGGER.replace(" enabled O ", " enabled D ")],
   ["publishes", PUBLISHES, "publishes supabase_realtime relation os.ledger"],
 ];
@@ -121,7 +121,7 @@ export function theCheckCases(): void {
       ["an unsorted file: two lines out of order", `${FIRST_LINE}\n${ROLE}\n${MEMBER}\n`],
       ["an unsorted file: in order by UTF-16 code units, out of order by UTF-8 bytes", `${FIRST_LINE}\n${UTF16_FIRST}\n${BYTES_FIRST}\n`],
       ["a line of no kind: a snapshot's schema line", textOf([...SAMPLE, "schema os owner os_owner"])],
-      ["a line of no kind: a snapshot's publication line", textOf([...SAMPLE, "publication supabase_realtime has os.parts columns * where -"])],
+      ["a line of no kind: a snapshot's publication line", textOf([...SAMPLE, "publication supabase_realtime has os.widgets columns * where -"])],
       ["a line of no kind: a snapshot's role-setting line", textOf([...SAMPLE, "role-setting * in postgres app.settings.jwt_exp=<hidden>"])],
       ["a line of no kind: a kind's word misspelled", textOf([...SAMPLE, "grants schema os to anon USAGE option f by os_owner stored"])],
       ["a line of no kind: a kind's word in capitals", textOf([...SAMPLE, ROLE.replace("role ", "Role ")])],

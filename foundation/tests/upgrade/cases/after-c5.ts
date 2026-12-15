@@ -40,7 +40,7 @@ const MADE_BY_THE_SUPERUSER = [
  * under the parent's; the parent's own row and the child's each under its own table; two equal `{}` lines; the quoted
  * table as `regclass` spells it, its key `a"b` escaped by JSON and its backslash doubled by the text. Beside them, what
  * C.5 left: the holding's row of os.companies the real chain's 0010 seeds (piece 17), the three rows of os.liveness as
- * they were given (piece 8), B's seeded row, os.parts without P-3 and with P-2's grade 4, the five rows of os.principals
+ * they were given (piece 8), B's seeded row, os.widgets without P-3 and with P-2's grade 4, the five rows of os.principals
  * the real chain's 0008 seeds (piece 15), the clock's version row (piece 10), os.ticket_seq at its start, and the
  * sequence of os.events' identity the real chain's 0015 makes (piece 19), never drawn. jsonb orders
  * a row's keys shorter first.
@@ -59,31 +59,31 @@ const C6_TEXT = [
   'row os.notes {"note": "seeded by B"}',
   "row os.nothing {}",
   "row os.nothing {}",
-  'row os.parts {"id": 10, "qty": 1, "code": "P-1", "kind": "bolt", "size": 10, "grade": 3, "amount": 0.3333, "ratio4": 0.1, "ratio8": 0.0000001}',
-  'row os.parts {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 4, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}',
-  String.raw`row os.parts {"id": 40, "qty": 4, "code": "P-4 one\\ntwo\\\\three\\rfour ş", "kind": "bolt", "size": 40, "grade": 3, "amount": -7.0001, "ratio4": 1.25, "ratio8": -0.000000025}`,
-  'row os.parts {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "size": 50, "grade": 3, "amount": 0.0000, "ratio4": -0.75, "ratio8": 100}',
   'row os.principals {"id": "00000000-0000-4000-8000-000000000001", "kind": "human", "login": null, "is_ceo": true, "sign_in": null, "agent_id": null}',
   'row os.principals {"id": "00000000-0000-4000-8000-000000000011", "kind": "service", "login": "os_engine", "is_ceo": false, "sign_in": null, "agent_id": null}',
   'row os.principals {"id": "00000000-0000-4000-8000-000000000012", "kind": "service", "login": "os_executor", "is_ceo": false, "sign_in": null, "agent_id": null}',
   'row os.principals {"id": "00000000-0000-4000-8000-000000000013", "kind": "service", "login": "os_intake", "is_ceo": false, "sign_in": null, "agent_id": null}',
   'row os.principals {"id": "00000000-0000-4000-8000-000000000014", "kind": "service", "login": "os_reader", "is_ceo": false, "sign_in": null, "agent_id": null}',
   'row os.scratch {"id": 7}',
+  'row os.widgets {"id": 10, "qty": 1, "code": "P-1", "kind": "bolt", "size": 10, "grade": 3, "amount": 0.3333, "ratio4": 0.1, "ratio8": 0.0000001}',
+  'row os.widgets {"id": 20, "qty": 2, "code": "P-2", "kind": "nut", "size": 20, "grade": 4, "amount": 12.5000, "ratio4": 0.5, "ratio8": 0.30000000000000004}',
+  String.raw`row os.widgets {"id": 40, "qty": 4, "code": "P-4 one\\ntwo\\\\three\\rfour ş", "kind": "bolt", "size": 40, "grade": 3, "amount": -7.0001, "ratio4": 1.25, "ratio8": -0.000000025}`,
+  'row os.widgets {"id": 50, "qty": 5, "code": "P-5", "kind": "nut", "size": 50, "grade": 3, "amount": 0.0000, "ratio4": -0.75, "ratio8": 100}',
   'row os_clock.version {"bam_on": null, "cron_on": null, "flow_on": null, "version": 36}',
   "sequence-position os.events_id_seq 1 called f ascending t",
-  "sequence-position os.parts_id_seq 50 called t ascending t",
   "sequence-position os.ticket_seq 100 called f ascending t",
+  "sequence-position os.widgets_id_seq 50 called t ascending t",
   "",
 ].join("\n");
 
 /** The login of rows 7 and 10: os_reader over TCP, with the password the install step gave it — never printed. */
 const theReader = (): { connectionString: string } => ({ connectionString: loginConnectionString("os_reader") });
 
-/** What os_reader may do, said by its own session: USAGE on os and on os_chain, SELECT on os.parts. */
+/** What os_reader may do, said by its own session: USAGE on os and on os_chain, SELECT on os.widgets. */
 const whatTheReaderMay = (): Promise<unknown> =>
   asLogin(theReader().connectionString, async (client) => {
     const { rows } = await client.query({
-      text: "select pg_catalog.has_schema_privilege('os', 'USAGE'), pg_catalog.has_schema_privilege('os_chain', 'USAGE'), pg_catalog.has_table_privilege('os.parts', 'SELECT')",
+      text: "select pg_catalog.has_schema_privilege('os', 'USAGE'), pg_catalog.has_schema_privilege('os_chain', 'USAGE'), pg_catalog.has_table_privilege('os.widgets', 'SELECT')",
       rowMode: "array",
     });
     return rows[0];
@@ -96,7 +96,7 @@ export function afterC5(step: Step, cLostAndBack: readonly string[]): void {
     expect(await rowsOf({ connectionString: connectionString() })).toBe(C6_TEXT);
   });
 
-  step("C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.parts — its policy parts_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text", 3 * COMMAND_MS, async () => {
+  step("C.7 (§10.1 row 10) os_reader, given SELECT on every table and sequence of the foundation's schemas the text reads: os and os_clock, with row security standing on os.widgets — its policy widgets_read would filter: rowsOf through it rejects with the server's refusal of row security, and gives no text", 3 * COMMAND_MS, async () => {
     const said = await logins(COMMAND_MS);
     expect(said.lastLine).toMatch(/^LOGINS_SET logins=4 /);
     expect(said.code).toBe(0);
@@ -107,18 +107,18 @@ export function afterC5(step: Step, cLostAndBack: readonly string[]): void {
     await asTheSuperuser("grant usage on schema os_clock to os_reader");
     await asTheSuperuser("grant select on all tables in schema os_clock to os_reader");
     expect(await whatTheReaderMay()).toEqual([true, false, true]);
-    await expect(rowsOf(theReader())).rejects.toThrow('query would be affected by row-level security policy for table "parts"');
+    await expect(rowsOf(theReader())).rejects.toThrow('query would be affected by row-level security policy for table "widgets"');
   });
 
-  step("C.8 (§10.1 row 7) the same login, row security lifted from os.parts by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back", 3 * COMMAND_MS, async () => {
-    await asTheSuperuser("alter table os.parts no force row level security");
-    await asTheSuperuser("alter table os.parts disable row level security");
+  step("C.8 (§10.1 row 7) the same login, row security lifted from os.widgets by the superuser and still no USAGE on os_chain: rowsOf through it is C.6's text — the ledger it is not asked to read refuses nothing; row security put back", 3 * COMMAND_MS, async () => {
+    await asTheSuperuser("alter table os.widgets no force row level security");
+    await asTheSuperuser("alter table os.widgets disable row level security");
     try {
       expect(await whatTheReaderMay()).toEqual([true, false, true]);
       expect(await rowsOf(theReader())).toBe(C6_TEXT);
     } finally {
-      await asTheSuperuser("alter table os.parts enable row level security");
-      await asTheSuperuser("alter table os.parts force row level security");
+      await asTheSuperuser("alter table os.widgets enable row level security");
+      await asTheSuperuser("alter table os.widgets force row level security");
     }
   });
 
