@@ -189,7 +189,8 @@ Not here, each named with its piece in §8: the birth (24), runs and the claim (
      given empty and the writer reads them from the part's job. With a job and no part: `company` and `client`
      are given empty and read from the job. With neither: as piece 19, its three scopes. A caller that names a
      row and also anything that stands above it is refused (`22023`) even where the two agree, and so is a part
-     or a job no row holds — the writer reads the row before it sends, so nothing is sent.
+     or a job no row holds — the writer reads the row before it sends, so nothing is sent. Its refusals open with
+     `os.fn_event:`, as they do now.
    - *The topic of an event that names a job is `os:job:<the job's uuid>`* — a part's event too: PLAN.md N.2's
      "its job's channel". One send for one event, as before. **Nothing of a job is said on its company's topic by
      the writer** **[choice]**: a job's birth is — by its own door, which calls `os.fn_look` on the company's
@@ -213,7 +214,8 @@ Not here, each named with its piece in §8: the birth (24), runs and the claim (
      asked. Otherwise `status` and `status_event_id` both differ, and the event `status_event_id` now names
      (a) is of the word `<family>.<the new status>`; (b) names this row — a job's event names the job and no
      part, a part's names the part; (c) carries in `from` the status the row had; (d) on a job, carries in `on`
-     what the row now waits on, and carries no `on` where it waits on nothing; (e) has a number greater than the
+     what the row now waits on, and carries no `on` where it waits on nothing — the name absent, an `on` whose
+     value is null refused; (e) has a number greater than the
      one the row named before, any number where it named none; (f) was written by this transaction — read from
      the event row's own transaction, which is still in progress, a savepoint's and a nested block's included;
      never from its time, which a concurrent transaction and a forged row both pass (`evidence/TRIAL.md` §0.1).
@@ -321,7 +323,8 @@ Not here, each named with its piece in §8: the birth (24), runs and the claim (
 13. **One lock, one order, fresh eyes.** Every move of a job or of any of its parts first takes the job's row —
     with the lock a key onto the job does not wait for (`for no key update`) — then a part's rows in the order of
     their ids, and **judges only what it reads after it holds the job's row**. A door called in a transaction
-    that is not READ COMMITTED is refused (`law.read_committed`): under an older snapshot it would judge parts as
+    that is not READ COMMITTED is refused (`law.read_committed`) — READ UNCOMMITTED too, though this server runs it
+    as the same: one level is named and no other: under an older snapshot it would judge parts as
     they were. So the moves of one job run one after another, `job_transition` judges the parts under that one
     lock, and two doors cannot hold two rows in opposite orders (pg-boss trial, finding 4). **The protocol binds
     every later write the law judges:** a part's opening, a dependency's writing, a wait's resolving and an
@@ -443,7 +446,8 @@ the logins, as the owner's acts unless a case says a login.
   of a job with no client needing a part of a client's job**, a part of a client's job needing one of an own
   job, and a part needing a part of another job of the same client (`23503`, at `part_dependencies_needs_fkey`);
   the same pair twice. Kept: an UPDATE, a DELETE (each also where no row matches), a TRUNCATE of the table itself, and
-  `truncate … cascade` of `os.parts` and of `os.jobs` — refused, `23001`, by `os.fn_keep`; the trigger read whole from the
+  `truncate … cascade` of `os.parts` and of `os.jobs` — refused, `23001`, by `os.fn_keep`, in whichever kept table's
+  sentence the server reaches first; the trigger read whole from the
   catalogue, `enabled A`.
 - **L4 — fixed, and kept.** For each column of decision 3's two lists, the one column changed to a value the
   table's own rules accept, on a row nothing names where a key would speak first: refused, `23001`, `os.fn_fixed`
@@ -478,7 +482,8 @@ the logins, as the owner's acts unless a case says a login.
   with no part at all, accepted — said as the limit of §7. **A job that waits on a choice**: `delivered`
   refused; resumed and delivered — accepted, said as the hand-over of decision 10 that piece 26 turns. *The
   order of refusals*: a call that breaks two rules is answered by the first of decision 12's order — one case
-  for each neighbouring pair. *No question*, each `22023` and nothing written: an empty job, status, actor; a
+  for each neighbouring pair that one call can break together (a row that is absent breaks nothing after it); every
+  kind of malformed call against the isolation and against the pair; the pair before `job.type_unknown`. *No question*, each `22023` and nothing written: an empty job, status, actor; a
   status that is no word; a job no row holds; `waiting` with no `waits_on`, with a word outside the list;
   `working` with one. An actor that is no principal, refused at the event's key. After every refusal: the row
   as it was, no event of the job, no row of `realtime.messages` on its topic — read from a second session.
@@ -494,7 +499,9 @@ the logins, as the owner's acts unless a case says a login.
   `failed` — B, C and D that were `waiting` or `ready` are `blocked`, each event carrying `from` and `after` = A,
   in the order of their ids after A's own; a dependent attached to two parts, one `done` — stands until the
   second is `done`, then is `ready`; a part `done → waiting` — its `ready` dependent is `waiting` again;
-  `working → blocked` asked — its event carries no `after`, and what depends on it is `blocked` with one. After
+  `working → blocked` asked — its event carries no `after`, and what depends on it is `blocked` with one; **a second failure over a chain
+  already blocked** — A fails, is returned, works and fails again: taken, A's one event and none for what stands
+  `blocked`; a direct dependent that stands `failed` left as it is, with no event. After
   each: the sentence of decision 11 read over every part of the job. Every unasked event's actor is the asked
   move's. *No question* and *the order of refusals*, as L6.
 - **L8 — at once**, with two sessions held at a barrier and the wait read from `pg_blocking_pids`: a job's row
@@ -506,7 +513,8 @@ the logins, as the owner's acts unless a case says a login.
   job.
 - **L9 — one law, read from the real files:** the four files of §4 stand (a scan of none is red); no file of
   `db/functions/` but `job_transition.sql` changes `status`, `waits_on` or `status_event_id` of `os.jobs`, none
-  but `part_transition.sql` those of `os.parts`; none but those two names one of the thirteen words, and neither
+  but `part_transition.sql` those of `os.parts`; none but those two names one of the thirteen words — or ends a
+  literal in `job.` or `part.`, the way a word is built from its family — and neither
   a word of the other's family; no schema file changes those columns of a row. Each with a planted control that
   turns it red, in every spelling the server takes (piece 19's Done note).
 - **L10 — the writer with a job and a part:** by a job — company and client read from it, the topic
@@ -647,3 +655,12 @@ included; three sentences corrected (§3). **Not taken, with the reason:** a sec
 records behind a wait, a check's version and a class's recipe — their tables are later pieces', and a column
 that waits for its key is a column nothing checks (A2, A3); the external giver built here — it is piece 24's by
 BUILD §11, named again in §8 (A6); a bound on how many parts one failure may reach — measured instead (B7).
+
+**The tests' audit, and what was taken (2026-12-15, the successor lead).** A fresh Fable 5.2 read `law/` against §5
+(`fable-audit.md`): no A, seven B. **Taken by the test side:** F1 (a second failure over a blocked chain, a `failed`
+dependent left alone — now in L7), F2 (the order of refusals — L6), F3 (a word built from its family — L9), F6, F7
+(no status word or `waits_on` word of the row in a message), F8 (the writer's own opening). **Settled here:** F4 — both
+stricter readings are the contract's (decisions 9 and 13), the two lines stay; F5 — the cascade's sentence is not
+fixed (L3). **Handed on:** F9, "the writer reads the row before it sends", is read in the code's audit. **Said as
+the limit of L9:** a word built by `concat()`, `chr()`, `U&'…' UESCAPE` or at run time, and an update through a view,
+are not seen by its reading; the code's audit reads for them.

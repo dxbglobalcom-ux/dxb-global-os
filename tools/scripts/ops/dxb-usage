@@ -21,12 +21,11 @@ week}}}. A percentage that is no finite number from 0 to 100, or a reset that is
 leaves that model out. A request that fails leaves the record as it was; a record older than 30 minutes is not
 known.
 
-When to ask (the CEO, 2026-11-13: only near 80 %, then every ten minutes; never below) is known without asking:
-a model's own week can rise at most 100 / share times what the all-models week rises, and the status line has the
-all-models week on every turn. due() says it -- the hook and the clock ask it before they start a --refresh.
---refresh keeps the same rule itself: no request while near() says no, and one at most in ten minutes on the whole
-machine, failed ones counted, by the stamp usage-scoped.asked (the epoch second of the last request). Exit 0; 2 for
-bad usage.
+When to ask (the CEO, 2026-12-15: the bar shows the figure the quota itself gives, at any level; this replaced his
+"only near 80 %" of 2026-11-13): one request at most in ten minutes on the whole machine, failed ones counted, by
+the stamp usage-scoped.asked (the epoch second of the last request). due() says it -- the hook asks it before it
+starts a --refresh, the status line reads the same stamp, and --refresh keeps the rule itself. Exit 0; 2 for bad
+usage.
 """
 
 import datetime
@@ -39,8 +38,8 @@ import sys
 import time
 
 URL = "https://api.anthropic.com/api/oauth/usage"
-NEAR_PCT = 80          # his word (2026-11-13): a model's week is asked about, and said, from here
-INTERVAL_S = 10 * 60   # ... and asked about at most this often, for the whole machine
+NEAR_PCT = 80          # his word (2026-11-13): the hook's quota line says a model's week from here
+INTERVAL_S = 10 * 60   # a model's week is asked about at most this often, for the whole machine
 TIMEOUT_S = 10
 MAX_AGE_S = 30 * 60    # an older reading is not known
 WEEK_S = 7 * 86400     # no reset is further away than a week: one that is, is no reset to sleep to
@@ -153,36 +152,9 @@ def model_weeks(answer):
     return weeks
 
 
-def bound(reading, week_then, week, now):
-    """The most that model's week can stand at now, or None when it cannot be told: no share, the all-models
-    week not known, or fallen since the reading (it has reset, and how far it rose before is lost)."""
-    share = percent(reading.get("share"))
-    if not share or week is None:
-        return None
-    if reading["resets_at"] <= now:
-        return 100 / share * week  # a new week of its own, which rose at most that much since its reset
-    if week_then is None or week < week_then:
-        return None
-    return reading["used"] + 100 / share * (week - week_then)
-
-
 def due(now):
-    """Whether the rule asks for a request now: the last one ten minutes ago or more, and near()."""
-    return not asked_lately(last_asked(), now) and near(now)
-
-
-def near(now):
-    """Whether some model's week may stand at NEAR_PCT or more now -- or that cannot be told."""
-    record = read_json(RECORD) or {}
-    models = record.get("models")
-    if not isinstance(models, dict) or not models:
-        return True  # no share known
-    week = week_now()
-    try:
-        bounds = [bound(reading, record.get("week"), week, now) for reading in models.values()]
-    except (LookupError, TypeError, AttributeError):
-        return True
-    return any(highest is None or highest >= NEAR_PCT for highest in bounds)
+    """Whether the rule asks for a request now: the last one ten minutes ago or more."""
+    return not asked_lately(last_asked(), now)
 
 
 def readings(now):
@@ -247,8 +219,6 @@ def refresh(now):
     token = access_token()
     if token is None:
         return "no sign-in key to read"
-    if not near(now):
-        return f"no model's own week can stand at {NEAR_PCT}% yet"
     if not take_turn(now):
         return "asked less than ten minutes ago, or being asked now"
     request = urllib.request.Request(URL, headers={"Authorization": f"Bearer {token}", "anthropic-beta": "oauth-2025-04-20",

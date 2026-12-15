@@ -907,18 +907,53 @@ describe("a model's own week, from dxb-usage's record (2026-11-13)", () => {
     expect(line).toContain("Fable's own week is 85% used");
     expect(startedReading(fifo, 5000)).toBe(true);
   });
-  it("no reading while it cannot reach 80 %, and none within ten minutes of the last request", () => {
-    for (const [name, arrange] of [
-      ["70 %, the all-models week risen by 4 since: at most 78", (dir: string) => { ownWeeks(dir, { fable: fable(70) }, 15 * 60, 55); askedAgo(dir, 15 * 60); }],
-      ["85 %, asked 9 minutes ago", (dir: string) => { ownWeeks(dir, { fable: fable(85) }, 9 * 60); askedAgo(dir, 9 * 60); }],
-    ] as const) {
+  it("a reading is started below 80 % too (the CEO, 2026-12-15), and none within ten minutes of the last request", () => {
+    for (const [name, used, minutes, started] of [["12 %, asked 15 minutes ago", 12, 15, true], ["85 %, asked 9 minutes ago", 85, 9, false]] as const) {
       const dir = box();
       record(dir, SID, "high", 2);
       windows(dir);
-      arrange(dir);
+      ownWeeks(dir, { fable: fable(used) }, minutes * 60);
+      askedAgo(dir, minutes * 60);
       const fifo = blockingSignIn(dir);
       quotaText(dir);
-      expect(startedReading(fifo, 1500), name).toBe(false);
+      expect(startedReading(fifo, started ? 5000 : 1500), name).toBe(started);
+    }
+  });
+
+  // 2026-12-15 (CEO: "kotada ne yazıyorsa onu yaz"): the repository's bar, the figure that was read and no estimate
+  const BAR = join(process.cwd(), "tools", "scripts", "ops", "dxb-statusline.js");
+  const bar = (dir: string): string => {
+    const installed = join(dir, "bar.js"); // it runs outside the repository, whose package.json makes a .js a module
+    writeFileSync(installed, readFileSync(BAR, "utf8"));
+    writeFileSync(join(dir, "dxb-statusline-own-weeks.js"), readFileSync(BAR.replace(/\.js$/, "-own-weeks.js"), "utf8"));
+    const r = spawnSync(process.execPath, [installed], {
+      encoding: "utf8", timeout: LIMIT_MS, env: { ...env(dir, SID), HOME: dir },
+      input: JSON.stringify({ session_id: SID, workspace: { current_dir: dir, project_dir: process.cwd() }, rate_limits: { seven_day: { used_percentage: 60, resets_at: epoch(3600) } } }),
+    });
+    return r.stdout.replace(/\x1b\[[0-9;]*m/g, "");
+  };
+  it("the bar says the figure read; an old one with its age; one reset since not at all; never an estimate", () => {
+    for (const [used, reset, readAgo, want] of [
+      [14, 3600, 120, /Fable hafta 14%(?! \()/], [14, 3600, 2 * 3600 + 60, /Fable hafta 14% \(2 sa önce\)/], [99, -60, 120, null],
+    ] as const) {
+      const dir = box();
+      ownWeeks(dir, { fable: fable(used, reset) }, readAgo, 20);
+      askedAgo(dir, 120);
+      const said = bar(dir);
+      expect(said).toContain("hafta 60%");
+      expect(said).not.toContain("≤");
+      if (want) expect(said).toMatch(want);
+      else expect(said).not.toContain("Fable");
+    }
+  });
+  it("the bar starts the reading when the last request is ten minutes old, and does not wait for it", () => {
+    for (const [minutes, started] of [[11, true], [9, false]] as const) {
+      const dir = box();
+      ownWeeks(dir, { fable: fable(14) }, minutes * 60);
+      askedAgo(dir, minutes * 60);
+      const fifo = blockingSignIn(dir);
+      expect(bar(dir)).toContain("Fable hafta 14%");
+      expect(startedReading(fifo, started ? 5000 : 1500), String(minutes)).toBe(started);
     }
   });
 });

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for dxb-usage: what it keeps of the answer, that the sign-in key never leaves the one request's header,
-when it asks (from 80 %, then every ten minutes, never below), and what it says. No real network and no real
+when it asks (every ten minutes at most, at any level), and what it says. No real network and no real
 key: a fake home holds a dummy key, and a fake answer stands in the place of the one network call."""
 import atexit
 import contextlib
@@ -319,57 +319,19 @@ def an_old_record_is_not_known():
 
 
 @section
-def no_request_while_the_bound_stays_below_80():
-    # Fable's share of the all-models week is 50 %: its own week can rise at most twice what the week rises.
+def below_80_it_is_asked_too():
+    # the CEO, 2026-12-15: the bar shows the quota's own figure at any level; his "never below 80" is replaced
     fresh_world()
     week(20)
-    run("--refresh", address=Address(answer(percent=30)))
-    check("just read: not due", usage.due(NOW + MIN), False)
-    for week_now, due in ((44, False), (45, True)):  # 30 + 2 x 24 = 78; 30 + 2 x 25 = 80
-        week(week_now)
-        check(f"read at 30 % with the week at 20, the week now {week_now}: due {due}, an hour on", usage.due(NOW + 60 * MIN), due)
-        check(f"... and twelve hours on, its own week not yet reset", usage.due(NOW + 12 * 3600), due)
-
-    # once the model's week has reset: twice the week now
-    for week_now, due in ((39, False), (40, True)):
-        week(week_now)
-        check(f"its week reset since, the week now {week_now}: due {due}", usage.due(FABLE_RESET + 60), due)
-
-    fresh_world()
-    week(20)
-    run("--refresh", address=Address(answer(percent=30)))
-    week(10)
-    check("the all-models week fell (it reset): the bound cannot be told, due", usage.due(NOW + 11 * MIN), True)
-    week(None)
-    check("the all-models week is not known: due", usage.due(NOW + 11 * MIN), True)
-
-    fresh_world()
-    week(20)
-    check("no reading yet, so no share: due", usage.due(NOW), True)
-    run("--refresh", address=Address(answer(percent=30, share=None)))
-    check("a reading with no share: due every ten minutes", (usage.due(NOW + 9 * MIN), usage.due(NOW + 10 * MIN)), (False, True))
-
-    # the whole run, as the hook and the clock see it: below 80 nothing is asked however long it goes
-    fresh_world()
-    week(20)
-    run("--refresh", address=Address(answer(percent=30)))
-    asked = [moment for moment in range(int(NOW), int(NOW + 6 * 3600), 60) if usage.due(moment)]
-    check("six hours with the bound at 30: not one request", asked, [])
-
-    # Sol's B2: a --refresh run by hand kept only the ten minutes, and asked below 80
-    address = Address(answer(percent=30))
-    code, out, _ = run("--refresh", at=NOW + 11 * MIN, address=address)
-    check("read at 30 %, the week unchanged: --refresh sends no request", (code, out.startswith("not read: "), len(address.requests)), (0, True, 0))
-    fresh_world()
-    week(20)
-    run("--refresh", address=Address(answer(percent=30, share=None)))
-    address = Address(answer(percent=30, share=None))
-    run("--refresh", at=NOW + 10 * MIN, address=address)
-    check("read at 30 % with no share known: --refresh asks again at ten minutes", len(address.requests), 1)
+    run("--refresh", address=Address(answer(percent=12)))
+    check("read at 12 %: due at ten minutes, not at nine", (usage.due(NOW + 9 * MIN), usage.due(NOW + 10 * MIN)), (False, True))
+    address = Address(answer(percent=13))
+    code, out, _ = run("--refresh", at=NOW + 10 * MIN, address=address)
+    check("... and --refresh asks", (code, out, len(address.requests), record()["models"]["fable"]["used"]), (0, "read\n", 1, 13))
 
 
 @section
-def from_80_one_request_at_most_every_ten_minutes():
+def one_request_at_most_every_ten_minutes():
     fresh_world()
     week(59)
     run("--refresh", address=Address(answer(percent=85)))

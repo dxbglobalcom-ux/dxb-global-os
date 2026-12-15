@@ -4809,5 +4809,17 @@
     "verbatim": "Bunu sormuş. Bundaki önerin neyse onu yapalım. Kaliteden ödün verilmeyecekse tamam mı? Yani bunu bir düşün. X ayda istersen düşün. Ve bana cevap ver.",
     "conditions": "Quality is not given up. Said on the open decision the predecessor lead left him on 2026-12-14; the lead's answer to him, with the measurement behind (1) — 135 of 135 test files stand under a lock — is in the same conversation.",
     "where": ".claude/skills/dxb-team3/audit.md §5; work/jobs/20261117-temel/stage-1/BUILD.md §3 choice 12"
+  },
+  "bar-shows-the-quotas-own-figure-2026-12-15": {
+    "date": "2026-12-15",
+    "what": "The status line shows each quota exactly as the quota itself gives it, Claude's and Fable's own week as Astra's is shown: the figure read, never an estimate such as '≤30%'. So a model's own week is read at any level, at most once in ten minutes. This replaces the 'only from 80 %, never below' of model-week-read-from-usage-address-2026-11-13; the rest of that entry stands.",
+    "verbatim": "Şu Fable haftası eşittir bir eşittir daha az %30 diyor ya. Ya onu tam net görüyorsan kotada ne yazıyorsa onu yaz. Tamam mı? Kotada ne yazılıyorsa şu an kullandığımız oran o yazılsın. Mesela Astra'da kaç kullanılmış mesela yazmışsın %6. Aynı öyle şekilde. Cloud'da kaç kullanılmış? Tam ne kadar kullandığımızı orada göreyim. Sürekli ben o şeyi açmayayım",
+    "where": "tools/scripts/ops/dxb-statusline.js; tools/scripts/ops/dxb-usage"
+  },
+  "web-office-plan-set-aside-until-fable-and-astra-work-it-2026-12-15": {
+    "date": "2026-12-15",
+    "what": "The web office's plan of 2026-12-10 is set aside: he wants it worked by Fable and Astra, and it was not — Opus 5.5 wrote it, a Fable 5.2 lead managed and corrected it, Sol audited it once, Astra never touched it. It is no longer waiting for his yes; it is the material the two start from when he opens it.",
+    "verbatim": "Bu plan kimin tarafından hazırlandı? Kimler çalıştı üzerinde? Fable ve Astra'nın çalışmasını istemiştim ben. Onlar çalışmadıysa bir kenarda dursun.",
+    "where": "work/STATE.md, Waiting on his approval; board/rows/B84.md; work/jobs/20261210-web-studio-sistemi/PLAN.md"
   }
 }

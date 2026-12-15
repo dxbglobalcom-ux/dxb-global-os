@@ -20,6 +20,7 @@
 const { execSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { ownWeeksPart, quotaColour } = require('./dxb-statusline-own-weeks.js'); // installed beside this file
 
 const AUTO_COMPACT_DEFAULT_PCT = 16.5;
 
@@ -294,7 +295,6 @@ function codexRateLimits() {
   return null;
 }
 
-const quotaColour = used => (used < 50 ? '2' : used < 80 ? '33' : '31');
 const windowName = minutes => (minutes === 10080 ? 'hafta' : minutes === 300 ? '5sa' : minutes === 1440 ? 'gün'
   : minutes % 1440 === 0 ? `${minutes / 1440}g` : `${Math.round(minutes / 60)}sa`);
 
@@ -308,42 +308,6 @@ function quotaPart(label, windows, nowS = Date.now() / 1000) {
   return parts.length ? ` \x1b[2m· ${label}\x1b[0m ${parts.join(' ')}` : '';
 }
 
-// 2026-12-14, the same afternoon (CEO: "Fable haftayı da koy"): beside the account's two windows a model has a week of
-// its own (Fable 5.2's ran out on 2026-11-13 while the account's stood at 59 %). The bar is not given it;
-// tools/scripts/ops/dxb-usage reads it, and by his word of 2026-11-13 asks only from 80 %. So the bar says the
-// reading itself while it is fresh (30 minutes, dxb-usage's MAX_AGE_S), and otherwise the most that week can stand
-// at -- dxb-usage's own bound(): it rises at most 100 / share times what the account's week rises -- written "≤".
-const OWN_WEEK_FRESH_S = 30 * 60;
-
-function ownWeeksPart(accountWeek, nowS = Date.now() / 1000) {
-  try {
-    const dir = path.join(process.env.XDG_RUNTIME_DIR || '/tmp', 'claude-ctx');
-    const rec = JSON.parse(fs.readFileSync(path.join(dir, 'usage-scoped.json'), 'utf8'));
-    const pct = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 ? v : null);
-    let out = '';
-    for (const [name, m] of Object.entries(rec.models || {}).sort()) {
-      if (!/^[a-z0-9 .-]{1,24}$/.test(name) || !m || typeof m.resets_at !== 'number') continue;
-      const label = name.charAt(0).toUpperCase() + name.slice(1);
-      const used = pct(m.used);
-      const fresh = typeof rec.read_at === 'number' && nowS - rec.read_at >= 0 && nowS - rec.read_at <= OWN_WEEK_FRESH_S;
-      if (fresh && m.resets_at > nowS && used != null) {
-        out += ` \x1b[2m· ${label}\x1b[0m \x1b[${quotaColour(used)}mhafta ${Math.round(used)}%\x1b[0m`;
-        continue;
-      }
-      const share = pct(m.share);
-      const week = pct(accountWeek);
-      if (!share || week == null) continue;
-      let most;
-      if (m.resets_at <= nowS) most = (100 / share) * week;
-      else if (pct(rec.week) != null && week >= rec.week && used != null) most = used + (100 / share) * (week - rec.week);
-      else continue;
-      most = Math.min(100, Math.ceil(most));
-      out += ` \x1b[2m· ${label}\x1b[0m \x1b[${quotaColour(most)}mhafta ≤${most}%\x1b[0m`;
-    }
-    return out;
-  } catch { return ''; } // no record, or one that cannot be read: nothing is said
-}
-
 function quotaTag(data) {
   const c = data.rate_limits && typeof data.rate_limits === 'object' ? data.rate_limits : {};
   const claude = quotaPart('Claude', [
@@ -355,7 +319,7 @@ function quotaTag(data) {
     .filter(w => w && typeof w === 'object')
     .sort((a, b) => (a.window_minutes ?? 0) - (b.window_minutes ?? 0))
     .map(w => ({ name: windowName(w.window_minutes), used: w.used_percent, resets_at: w.resets_at }))) : '';
-  return claude + ownWeeksPart(c.seven_day?.used_percentage) + astra;
+  return claude + ownWeeksPart(data.workspace?.project_dir || data.workspace?.current_dir) + astra;
 }
 
 let input = '';
